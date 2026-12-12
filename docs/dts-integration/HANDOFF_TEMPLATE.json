@@ -1,0 +1,42 @@
+{
+  "schema": "dts-lane-handoff-v1",
+  "lane": "<LANE>",
+  "id": "<unique candidate SHA>",
+  "status": "ADAY",
+  "base": {
+    "commit": null,
+    "tree": null
+  },
+  "candidate": {
+    "commit": null,
+    "tree": null,
+    "parent": null
+  },
+  "previousCandidate": null,
+  "delta": {
+    "path": null,
+    "blob": null,
+    "format": "path/before/after mode/type/sha",
+    "count": null
+  },
+  "preservation": {
+    "archive": null,
+    "sha256": null,
+    "locator": null,
+    "readback": "NOT_RUN"
+  },
+  "features": [],
+  "dashboard": {
+    "requests": [],
+    "entry": null,
+    "return": null,
+    "dependencies": [],
+    "storageSchema": null,
+    "offline": null,
+    "packagePaths": []
+  },
+  "tests": [],
+  "openGates": [],
+  "blockers": [],
+  "next": "<single next task>"
+}

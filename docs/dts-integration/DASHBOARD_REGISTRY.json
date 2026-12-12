@@ -1,0 +1,84 @@
+{
+  "schema": "dts-dashboard-v1",
+  "owner": "ANA",
+  "live_source": {
+    "path": "dist/index.html",
+    "blob": "185947c7cd585b55516cce1352a1a0692db54fdf"
+  },
+  "entries": [
+    {
+      "id": "control",
+      "lane": "ANA",
+      "locked": true,
+      "kind": "mode",
+      "target": "control",
+      "label": "Kumanda Devreleri Tasarımı"
+    },
+    {
+      "id": "building",
+      "lane": "ANA",
+      "locked": true,
+      "kind": "mode",
+      "target": "building",
+      "label": "Tesisat ve Dağıtım Devreleri Tasarımı"
+    },
+    {
+      "id": "panel",
+      "lane": "ANA",
+      "locked": true,
+      "kind": "mode",
+      "target": "panel",
+      "label": "Pano Tasarımı"
+    },
+    {
+      "id": "arduino",
+      "lane": "ANA",
+      "locked": true,
+      "kind": "mode",
+      "target": "arduino",
+      "label": "Arduino Atölyesi"
+    },
+    {
+      "id": "tutorial",
+      "lane": "TUTORIAL",
+      "kind": "button",
+      "target": "[data-open-tutorial]",
+      "label": "Öğretici Modu"
+    },
+    {
+      "id": "sec",
+      "lane": "SEC",
+      "kind": "href",
+      "target": "dist/security-academy.html",
+      "label": "Güvenlik Sistemleri"
+    },
+    {
+      "id": "sen",
+      "lane": "SEN",
+      "kind": "href",
+      "target": "dist/sensor-lab-hub-sen12c.html",
+      "label": "Sensörler Laboratuvarı"
+    },
+    {
+      "id": "lab",
+      "lane": "LAB",
+      "kind": "href",
+      "target": "dist/lab-k4/index.html",
+      "label": "Motorlar ve Transformatörler Laboratuvarı"
+    }
+  ],
+  "fixed_sections": [
+    {
+      "id": "teachCenter36Open",
+      "label": "ANA Eğitim Merkezi",
+      "topics": 114,
+      "experiments": 48
+    },
+    {
+      "id": "projectCards",
+      "label": "Projelerim"
+    }
+  ],
+  "scale_policy": "Existing libraries and physical workspaces; independent workshop route only after real source inventory.",
+  "status": "SOURCE_REGISTRY_ONLY; native acceptance open"
+}

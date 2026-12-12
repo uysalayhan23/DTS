@@ -1,0 +1,74 @@
+{
+  "schema": "dts-product-inventory-v1",
+  "owner": "ANA",
+  "historical_inventory": "docs/DTS_V3_ATOLYE_ENVANTERI.md",
+  "entries": [
+    {
+      "id": "ANA-R60",
+      "lane": "ANA",
+      "state": "BUTUNLESIK_ADAY",
+      "candidate": "7879ca2403d036f4296da00748023e9e4defa7f0"
+    },
+    {
+      "id": "LAB-K4",
+      "lane": "LAB",
+      "state": "BUTUNLESIK_ADAY",
+      "candidate": "4196f728f669437364c3917d68ac56489a2e31b1",
+      "route": "dist/lab-k4/index.html",
+      "return": "dist/index.html",
+      "source": "291e896b2a1094133a7afeebc36ca0dc64d19ef9",
+      "handoff": "8eece4611b882691446f138a4a051c3eae48777a"
+    },
+    {
+      "id": "LAB-EDU15",
+      "lane": "LAB",
+      "state": "KAYNAK_BEKLENIYOR"
+    },
+    {
+      "id": "SEN",
+      "lane": "SEN",
+      "state": "BAGLANTI_VAR_KABUL_ACIK",
+      "route": "dist/sensor-lab-hub-sen12c.html",
+      "latestUnpublished": "UNKNOWN"
+    },
+    {
+      "id": "SEC",
+      "lane": "SEC",
+      "state": "BAGLANTI_VAR_KABUL_ACIK",
+      "route": "dist/security-academy.html",
+      "latestUnpublished": "UNKNOWN"
+    },
+    {
+      "id": "SCALE-COMMON",
+      "lane": "SCALE",
+      "state": "KAYNAK_BEKLENIYOR"
+    },
+    {
+      "id": "SCALE-PID",
+      "lane": "SCALE",
+      "state": "KAYNAK_BEKLENIYOR"
+    },
+    {
+      "id": "SCALE-PLC",
+      "lane": "SCALE",
+      "state": "KAYNAK_BEKLENIYOR"
+    },
+    {
+      "id": "SCALE-MOTOR",
+      "lane": "SCALE",
+      "state": "KAYNAK_BEKLENIYOR"
+    },
+    {
+      "id": "SCALE-ACDC",
+      "lane": "SCALE",
+      "state": "KAYNAK_BEKLENIYOR"
+    },
+    {
+      "id": "TUTORIAL",
+      "lane": "TUTORIAL",
+      "state": "KAYNAK_BEKLENIYOR",
+      "curriculum": 1686,
+      "latestUnpublished": "UNKNOWN"
+    }
+  ]
+}

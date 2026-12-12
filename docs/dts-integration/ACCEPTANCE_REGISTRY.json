@@ -1,0 +1,23 @@
+{
+  "schema": "dts-acceptance-v1",
+  "owner": "ANA",
+  "candidate": "4196f728f669437364c3917d68ac56489a2e31b1",
+  "historical": {
+    "R60": "isolated Windows 10/10; see qa/ana-r60-remote/R60-FINAL-ACCEPTANCE.md",
+    "LAB": "13755 historical targeted"
+  },
+  "reportedTargeted": {
+    "R60": "23/23 JS syntax and mocked functions; preceding candidate",
+    "LAB": "13485/13485 exact source assertions in JS isolate; not Node or browser"
+  },
+  "gates": {
+    "fullRegression": "NOT_RUN",
+    "check": "NOT_RUN",
+    "lessonGate": "NOT_RUN",
+    "package": "NOT_RUN",
+    "crc": "NOT_RUN",
+    "windowsEdge": "NOT_RUN",
+    "publication": "NOT_DONE"
+  },
+  "notes": "Prior turn reported targeted results, no fresh runtime tests this metadata turn. Do not conflate Git inventory with physical package."
+}

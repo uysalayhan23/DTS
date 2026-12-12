@@ -1,0 +1,57 @@
+{
+  "schema": "dts-central-v1",
+  "protocol": "docs/dts-integration/PROTOCOL.md",
+  "initial_main": "8c8c0dd123821d263ea0dade260d2e67e166d795",
+  "initial_tree": "8b031c4889cbb5a899d2fda19d836b0ec40b19e8",
+  "owner": "ANA",
+  "lanes": [
+    {
+      "lane": "ANA",
+      "owner": "Ana dashboard, alt menü bütünleşmesi, navigasyon, ortak depolama, paketleme ve yayın",
+      "latest": "docs/dts-integration/ANA/latest.json",
+      "history": "docs/dts-integration/ANA/history/"
+    },
+    {
+      "lane": "LAB",
+      "owner": "Motorlar ve transformatörler: deney, model, CGI ve pedagojik kaynaklar",
+      "latest": "docs/dts-integration/LAB/latest.json",
+      "history": "docs/dts-integration/LAB/history/"
+    },
+    {
+      "lane": "SEN",
+      "owner": "Sensör mühendisliği, deneyler, modeller, CGI",
+      "latest": "docs/dts-integration/SEN/latest.json",
+      "history": "docs/dts-integration/SEN/history/"
+    },
+    {
+      "lane": "SEC",
+      "owner": "Güvenlik sistemleri akademisi ve runtime",
+      "latest": "docs/dts-integration/SEC/latest.json",
+      "history": "docs/dts-integration/SEC/history/"
+    },
+    {
+      "lane": "SCALE",
+      "owner": "Fiziksel ölçüler, terminal geometrisi, kütüphane ve çalışma uzayı oranları",
+      "latest": "docs/dts-integration/SCALE/latest.json",
+      "history": "docs/dts-integration/SCALE/history/"
+    },
+    {
+      "lane": "TUTORIAL",
+      "owner": "1686 dersin kaynak temelli toplu geliştirilmesi",
+      "latest": "docs/dts-integration/TUTORIAL/latest.json",
+      "history": "docs/dts-integration/TUTORIAL/history/"
+    }
+  ],
+  "candidate": {
+    "commit": "4196f728f669437364c3917d68ac56489a2e31b1",
+    "tree": "6c2375915b51f50b391a0cab5ec9883def31892c",
+    "parent": "7879ca2403d036f4296da00748023e9e4defa7f0",
+    "status": "BUTUNLESIK_ADAY",
+    "included": [
+      "ANA R60 exact 8-path overlay",
+      "LAB K4 exact 62-path overlay"
+    ],
+    "notPublished": true
+  },
+  "next": "SEN latest verified handoff, then SEC SCALE TUTORIAL; retain current candidate; refresh all acceptance gates before runtime publication"
+}

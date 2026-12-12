@@ -133,3 +133,6 @@ Kullanıcının yeni açık kararı gereği [Ortak main koordinasyon protokolü]
 
 ## 2026-12-12 — Zorunlu Ürün Bütünleşme Protokolü
 Kullanıcının açık kararı: [Zorunlu Ürün Bütünleşme Protokolü V1.0](docs/DTS_V3_URUN_BUTUNLESME_PROTOKOLU.md) ve [tek atölye envanteri](docs/DTS_V3_ATOLYE_ENVANTERI.md) bütün DTS hatları için bağlayıcıdır. Önce önceki adayların kayıpsız ana ürün bütünleşmesi; yeni bağımsız atölye üretme. Bağımsız ZIP/HTML nihai teslim değildir. Eski güvenlik ve kabul kilitleri korunur.
+
+## 2026-12-13 — Merkezi DTS V3 koordinasyonu V1.0 (LOCKED)
+Kullanıcının açık talimatı: [Merkezi Geliştirme ve Bütünleşme Sistemi](docs/dts-integration/PROTOCOL.md) ANA, LAB, SEN, SEC, SCALE ve Öğretici Modu için her manuel/saatlik turda bağlayıcıdır. Canlı main doğrulamasından sonra merkezi kayıtları ve altı latest işaretçisini oku. Her yeni aday için kendi hat dizinine değişmez devir kaydı ve latest işaretçisi, doğrulanmış metadata-only [skip ci] expected-HEAD teslimi; mevcut runtime yayın/kabul, dosya sahipliği, otomasyon, Golden ve diğer kilitler korunur. Her tur sonunda yeni sohbet promptu bu protokolü ve aynı tur sonu zincirini taşır.
