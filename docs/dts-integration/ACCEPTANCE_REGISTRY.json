@@ -1,7 +1,7 @@
 {
   "schema": "dts-acceptance-v1",
   "owner": "ANA",
-  "candidate": "34fc5189afdfccd88e608a8a12b12b9d2c0c28dc",
+  "candidate": "024c192db46a1c841a83c81450e479c45880ad34",
   "historical": {
     "R60": "isolated Windows 10/10; see qa/ana-r60-remote/R60-FINAL-ACCEPTANCE.md",
     "LAB": "13755 historical targeted"
@@ -12,8 +12,9 @@
     "SEC": "3 incremental original resistor runtime paths exact",
     "TUTORIAL": "10 incremental paths exact; shared diffs inspected; native five tests NOT_RUN",
     "SEN": "52 historical paths exact, native tests NOT_RUN",
-    "SCALE": "B24 five incremental paths exact; CAD raw/packaging and index adaptation open",
-    "combinedIncremental": "10/10 JavaScript parse via V8 new Function on candidate readback; complete recursive tree zero mismatches; not Node/Windows"
+    "SCALE": "B25 3 superseding text paths exact; raw binaries not present; package NOT_RUN",
+    "combinedIncremental": "10/10 JavaScript parse via V8 new Function on candidate readback; complete recursive tree zero mismatches; not Node/Windows",
+    "ANAIndex": "12 script revision values use exact integrated blob prefixes; reversible byte-equivalent original index; 173 static local reference occurrences, 0 missing; native NOT_RUN"
   },
   "gates": {
     "fullRegression": "NOT_RUN",
@@ -24,5 +25,5 @@
     "windowsEdge": "NOT_RUN",
     "publication": "NOT_DONE"
   },
-  "notes": "258 distinct source paths, 265 overlay operations; no combined runtime acceptance or publication."
+  "notes": "259 distinct source paths, 269 overlay operations; full gates NOT_RUN."
 }

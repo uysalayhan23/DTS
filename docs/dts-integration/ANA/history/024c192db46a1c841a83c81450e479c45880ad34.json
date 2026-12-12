@@ -1,0 +1,187 @@
+{
+  "schema": "dts-ana-intake-v1",
+  "lane": "ANA",
+  "candidate": {
+    "commit": "024c192db46a1c841a83c81450e479c45880ad34",
+    "tree": "776ff1ea8f0522c3fe80987b8d6604f127ac03da",
+    "parent": "5f37ef96595ab1b853d86b240bd1cd57e5a478d5",
+    "status": "BUTUNLESIK_ADAY",
+    "included": [
+      "ANA R60 8-path overlay",
+      "LAB K4 62-path overlay",
+      "SEC academy 57-path overlay",
+      "TUTORIAL 59-path overlay for shared ownership review",
+      "SEN R21 3-path overlay",
+      "SCALE B23 exact six-path overlay",
+      "SEN 52 historical tests/docs",
+      "SEC R27 3 resistor runtime paths",
+      "SCALE B24 5 incremental paths",
+      "TUTORIAL 10 incremental paths (5 shared runtime, 5 tests)",
+      "SCALE B25 3 superseding source paths",
+      "ANA 12 script revision alignment, unchanged dashboard"
+    ],
+    "notPublished": true
+  },
+  "base": {
+    "commit": "5f37ef96595ab1b853d86b240bd1cd57e5a478d5",
+    "tree": "3fc8974b952ae988fce4801e1137b2441c767ec5"
+  },
+  "previousCandidate": "34fc5189afdfccd88e608a8a12b12b9d2c0c28dc",
+  "entries": [
+    {
+      "path": "dist/assets/cad/8540300000/cad-geometry-evidence.json",
+      "before": {
+        "sha": "1092623455e20408645e0abee493c2321b821c9c",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "c20ed50a3b0ebc1fc5aace95f75ee6a969ec6556",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "bytes": 17526
+    },
+    {
+      "path": "dist/instrument-ui.js",
+      "before": {
+        "sha": "5156c0ae53fc700be56114a1c5f6cc552e30c9b9",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "7eddb70be4c3ad99dc644faee6d02a7838f3a161",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "bytes": 20459
+    },
+    {
+      "path": "dist/physical-metadata.js",
+      "before": {
+        "sha": "04143a1312d54b4803dd8b27756093f3e0931f59",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "557ccaf19072d23e1135f68d2a4d0a880e18e222",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "bytes": 67147
+    },
+    {
+      "path": "dist/index.html",
+      "before": {
+        "sha": "185947c7cd585b55516cce1352a1a0692db54fdf",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "eab05b3f12ee45d57fc803507fc9385edf956af0",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anchor": "docs/dts-integration/ANA/carriers/024c192db46a1c841a83c81450e479c45880ad34/eab05b3f12ee45d57fc803507fc9385edf956af0.blob"
+    }
+  ],
+  "preservation": {
+    "manifest": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/manifest.json",
+    "manifestBlob": "d0915979c471d95ef024dc52e68fe559a8bf1f06",
+    "deltaCount": 189,
+    "existingMainAnchors": 8,
+    "newCarrierBlobs": 181,
+    "scaleManifest": "docs/dts-integration/SCALE/carriers/56b5469c5f409d04408ce14e61676fb08a9a5ef6/manifest.json",
+    "scaleManifestBlob": "35937ade9345d1907a7a5e760134ad78edf6ef3a",
+    "scaleDeltaCount": 6,
+    "scope": "259 distinct source paths, 269 historical overlay operations; latest index exact anchor and three B25 variants retained. Original combined commit not durable by ref alone.",
+    "incrementalAnchors": [
+      {
+        "path": "docs/dts-integration/SEN/history/45d6bac432980edd5245f5f9e22eb463e001e3aa.json",
+        "blob": "392421475e26a9a2e87c25c6ed46f573fcc57833",
+        "count": 52
+      },
+      {
+        "path": "docs/dts-integration/SEC/history/1b9657cd17f5947cf6b76ef7bca087c369203c86.json",
+        "blob": "10a307ec369a9072ddc7cd7f1561a496eb7d2beb",
+        "count": 3
+      },
+      {
+        "path": "docs/dts-integration/SCALE/carriers/6dff5a7bb6af5baacaf3e82427d87dd541c9b1f3/manifest.json",
+        "blob": "7bdc50f11b4a9f6d3b86e6d70f601f7df7075b72",
+        "count": 5
+      },
+      {
+        "path": "docs/dts-integration/TUTORIAL/carriers/a65defa06b6e17502e3e13a9175a3ecf12bbfe4e/manifest.json",
+        "blob": "12e7ec8e445dfc10c7791962bed891e0ca43e820",
+        "count": 10
+      },
+      {
+        "path": "docs/dts-integration/SCALE/carriers/47d9fef137b07a8febee2038a9f19cff733bbd63/manifest.json",
+        "blob": "9c11ee26dd42ae786c088319aefb8450d7e02595",
+        "count": 3
+      }
+    ],
+    "anaIndexAnchor": {
+      "path": "docs/dts-integration/ANA/carriers/024c192db46a1c841a83c81450e479c45880ad34/eab05b3f12ee45d57fc803507fc9385edf956af0.blob",
+      "sha": "eab05b3f12ee45d57fc803507fc9385edf956af0"
+    }
+  },
+  "findings": {
+    "SEN": {
+      "tree": "b401414b034498fc1ff986d6b22621ed050e07ca",
+      "path": "docs/dts-recovery/candidates/sen-final-acceptance/candidate",
+      "files": 813,
+      "bytes": 103701503,
+      "sensorPaths": 195,
+      "exact": 184,
+      "different": 11,
+      "missing": 0,
+      "limit": "Native62 historical Git tree located, not exact Studio archive; semantic comparison 11 differences remains."
+    },
+    "LAB": {
+      "file": "DTS-LAB-Ilk-Dersler-R12.html",
+      "libraryFileId": "libfile_851ce279bed48191a3a0409ac0102795",
+      "bytes": 1247819,
+      "sha256": "f06711af903df1c555b0c2c9e51bb83ed51c5bb251877ab77e5f88dc112bc5ba",
+      "computedGitBlob": "f5740a7d8c915f2cac28d8ed2bdc986f3142d905",
+      "gitBlobPresent": false,
+      "log": "EDU15R12-Bagimsiz-Dogrulama.log",
+      "limit": "Original standalone R12 HTML locally acquired from Library; full EDU15 ZIP not found, log historical only; no product integration."
+    },
+    "SEC": {
+      "manifest": "docs/dts-integration/SEC/carriers/late-r27-20261212/manifest.json",
+      "blob": "eb9726ddba01544d130081170f5b437746df1af0",
+      "verified": 2,
+      "target": 444,
+      "limit": "Historical index and package variants, not replacement; 442 not verified."
+    },
+    "SCALE": {
+      "manifest": "docs/dts-integration/SCALE/carriers/47d9fef137b07a8febee2038a9f19cff733bbd63/manifest.json",
+      "blob": "9c11ee26dd42ae786c088319aefb8450d7e02595",
+      "rawCAD": "Expert reported exact local recovery, binary paths absent from candidate and Git; no links activated.",
+      "packagePolicy": "Existing dist/ prefix admits evidence JSON; raw CAD files absent; actual ZIP not run."
+    }
+  },
+  "readback": {
+    "incoming": 4,
+    "uniqueCurrentDelta": 259,
+    "overlayOperations": 269,
+    "metadataDelta": 14,
+    "files": 5400,
+    "treeMismatches": 0,
+    "scriptRevisionCount": 12,
+    "staticReferences": 173,
+    "missing": 0
+  },
+  "gates": {
+    "fullRegression": "NOT_RUN",
+    "check": "NOT_RUN",
+    "lessonGate": "NOT_RUN",
+    "package": "NOT_RUN",
+    "crc": "NOT_RUN",
+    "windowsEdge": "NOT_RUN",
+    "publication": "NOT_DONE"
+  },
+  "next": "Compare eleven Native62 SEN variants semantically, recover original Studio/V44/V46; integrate original LAB R12 preview only with newest EDU15 reconciliation and safe navigation; recover SEC late R27 and SCALE B15, binary CAD carrier. Verify runtime package and native gates. Keep dashboard unchanged and do not repeat 259-path overlay."
+}

@@ -13,7 +13,7 @@
       "id": "LAB-K4",
       "lane": "LAB",
       "state": "BUTUNLESIK_ADAY",
-      "candidate": "34fc5189afdfccd88e608a8a12b12b9d2c0c28dc",
+      "candidate": "024c192db46a1c841a83c81450e479c45880ad34",
       "route": "dist/lab-k4/index.html",
       "return": "dist/index.html",
       "source": "291e896b2a1094133a7afeebc36ca0dc64d19ef9",
@@ -22,7 +22,17 @@
     {
       "id": "LAB-EDU15",
       "lane": "LAB",
-      "state": "KAYNAK_BEKLENIYOR"
+      "state": "KAYNAK_BEKLENIYOR",
+      "partialRecovery": {
+        "file": "DTS-LAB-Ilk-Dersler-R12.html",
+        "libraryFileId": "libfile_851ce279bed48191a3a0409ac0102795",
+        "bytes": 1247819,
+        "sha256": "f06711af903df1c555b0c2c9e51bb83ed51c5bb251877ab77e5f88dc112bc5ba",
+        "computedGitBlob": "f5740a7d8c915f2cac28d8ed2bdc986f3142d905",
+        "gitBlobPresent": false,
+        "log": "EDU15R12-Bagimsiz-Dogrulama.log",
+        "limit": "Original standalone R12 HTML locally acquired from Library; full EDU15 ZIP not found, log historical only; no product integration."
+      }
     },
     {
       "id": "SEN",
@@ -31,9 +41,20 @@
       "route": "dist/sensor-lab-hub-sen12c.html",
       "latestUnpublished": "See SEN/latest.json",
       "source": "45d6bac432980edd5245f5f9e22eb463e001e3aa",
-      "receivedIn": "34fc5189afdfccd88e608a8a12b12b9d2c0c28dc",
+      "receivedIn": "024c192db46a1c841a83c81450e479c45880ad34",
       "deltaCount": 55,
-      "scope": "3 R21 plus 52 historic paths (50 tests); original Studio and V44/V46 open"
+      "scope": "3 R21 plus 52 historic paths (50 tests); original Studio and V44/V46 open",
+      "native62Recovery": {
+        "tree": "b401414b034498fc1ff986d6b22621ed050e07ca",
+        "path": "docs/dts-recovery/candidates/sen-final-acceptance/candidate",
+        "files": 813,
+        "bytes": 103701503,
+        "sensorPaths": 195,
+        "exact": 184,
+        "different": 11,
+        "missing": 0,
+        "limit": "Native62 historical Git tree located, not exact Studio archive; semantic comparison 11 differences remains."
+      }
     },
     {
       "id": "SEC",
@@ -42,19 +63,26 @@
       "route": "dist/security-academy.html",
       "latestUnpublished": "See SEC/latest.json",
       "academyCandidate": "1b9657cd17f5947cf6b76ef7bca087c369203c86",
-      "receivedIn": "34fc5189afdfccd88e608a8a12b12b9d2c0c28dc",
+      "receivedIn": "024c192db46a1c841a83c81450e479c45880ad34",
       "academyDeltaCount": 57,
       "runtimeR27": "3 resistor runtime paths received; late 444-source reconciliation open",
-      "runtimeDeltaCount": 3
+      "runtimeDeltaCount": 3,
+      "lateR27": {
+        "manifest": "docs/dts-integration/SEC/carriers/late-r27-20261212/manifest.json",
+        "blob": "eb9726ddba01544d130081170f5b437746df1af0",
+        "verified": 2,
+        "target": 444,
+        "limit": "Historical index and package variants, not replacement; 442 not verified."
+      }
     },
     {
       "id": "SCALE-COMMON",
       "lane": "SCALE",
       "state": "BUTUNLESIK_ADAY",
-      "source": "6dff5a7bb6af5baacaf3e82427d87dd541c9b1f3",
-      "receivedIn": "34fc5189afdfccd88e608a8a12b12b9d2c0c28dc",
+      "source": "47d9fef137b07a8febee2038a9f19cff733bbd63",
+      "receivedIn": "024c192db46a1c841a83c81450e479c45880ad34",
       "deltaCount": 9,
-      "scope": "B24 9 cumulative paths; index revision, packaging/CAD raw and B15 open"
+      "scope": "B25 9 cumulative text paths; raw CAD exact local report, missing Git binaries; B15 open"
     },
     {
       "id": "SCALE-PID",
@@ -83,7 +111,7 @@
       "curriculum": 1686,
       "latestUnpublished": "See TUTORIAL/latest.json",
       "source": "a65defa06b6e17502e3e13a9175a3ecf12bbfe4e",
-      "receivedIn": "34fc5189afdfccd88e608a8a12b12b9d2c0c28dc",
+      "receivedIn": "024c192db46a1c841a83c81450e479c45880ad34",
       "deltaCount": 64,
       "reportedUniqueDeveloped": 936,
       "reportedAccessibleLessons": 1656,
