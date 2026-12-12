@@ -2,8 +2,26 @@
   "schema": "dts-lane-pointer-v1",
   "lane": "SEC",
   "owner": "Güvenlik sistemleri akademisi ve runtime",
-  "status": "KAYNAK_BEKLENIYOR",
-  "candidate": null,
-  "history": null,
-  "next": "Publish latest real cumulative handoff under protocol."
+  "status": "ADAY",
+  "candidate": {
+    "commit": "9099c09752688b0ec4a2bfc2687b5721aff14570",
+    "tree": "6ef56e0d997a4c204415a43f9ce94b2e70f6304a",
+    "parent": "dc8c67d7d34aa5129b0243c96a0729b41d569384"
+  },
+  "history": "docs/dts-integration/SEC/history/9099c09752688b0ec4a2bfc2687b5721aff14570.json",
+  "historyBlob": "d24b2bf5951f8aceccb5da5cd76c8f53ecdb7bba",
+  "deltaCount": 57,
+  "base": {
+    "commit": "762ba4eb1320c2cb7872257cf711b033be85d235",
+    "tree": "8b752f592dccf10530cbe4873db30c9eff61c26d"
+  },
+  "receivedIn": null,
+  "next": "Verify and preserve separate R27 runtime carrier delta; then continue V8 device geometry without altering ANA-owned integration.",
+  "preservation": {
+    "archive": null,
+    "sha256": null,
+    "locator": "Git candidate 9099c09752688b0ec4a2bfc2687b5721aff14570; candidate tree and all 57 delta identities reachable at handoff; no durable ref or archive verified",
+    "readback": "TREE_READBACK_PASS; 2 new paths source readback PASS",
+    "retentionRisk": "Unreferenced candidate; durable source archive or authorized carrier remains open"
+  }
 }
