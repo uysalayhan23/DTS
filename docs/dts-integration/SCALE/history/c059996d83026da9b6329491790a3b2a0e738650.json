@@ -1,0 +1,133 @@
+{
+  "schema": "dts-lane-handoff-v1",
+  "lane": "SCALE",
+  "status": "ADAY",
+  "base": {
+    "commit": "b2c7d6534a0427d99fafa1db155d1d89fbbb820f",
+    "tree": "076cd1de72c66111366f3b4627f65e412ffe80f4"
+  },
+  "scope": "B16-B21 only",
+  "features": [
+    {
+      "id": "SCALE-B16-UK5N",
+      "count": 12
+    },
+    {
+      "id": "SCALE-B17-UT4PE",
+      "count": 1
+    },
+    {
+      "id": "SCALE-B18-QC6",
+      "count": 2
+    },
+    {
+      "id": "SCALE-B19-WSI6",
+      "count": 12
+    },
+    {
+      "id": "SCALE-B20-FUSES",
+      "count": 2
+    },
+    {
+      "id": "SCALE-B21-PDB",
+      "count": 1
+    }
+  ],
+  "dashboard": {
+    "requests": [],
+    "entry": "dist/index.html -> existing material libraries",
+    "return": "existing dashboard navigation",
+    "category": "existing library; no new card",
+    "dependencies": [
+      "dist/workspace-space.js",
+      "dist/library.js",
+      "dist/materials-v115.js",
+      "dist/materials-v111.js",
+      "dist/symbols.js",
+      "dist/assemblies.js",
+      "dist/styles.css",
+      "dist/assets/products/wsi-top-v111.png"
+    ],
+    "storageSchema": "unchanged; no migration",
+    "offline": "local JS/SVG/asset; native file:// NOT_RUN",
+    "packagePaths": [
+      "dist/library.js",
+      "dist/materials-v115.js",
+      "dist/materials-v111.js",
+      "dist/symbols.js"
+    ]
+  },
+  "openGates": [
+    "B15 source retrieval and three-way replay",
+    "native browser/pointer",
+    "Windows/Edge and file://",
+    "CAD/CGI Q1-Q4",
+    "RUN",
+    "full regression/check/gate/package/CRC on integrated candidate",
+    "ANA acceptance/publication"
+  ],
+  "blockers": [
+    {
+      "id": "B15",
+      "reason": "Original 919955-byte archive inaccessible; historical 95 original patches, 21 blocks, 2496 DIP and 64 Arduino not regenerated or superseded.",
+      "sha256": "32cc9b5eb01a89d7b2047e2153d515dc1b2bf107a01eaad2ac31db23aa48063e",
+      "reopen": "Retrieve exact archive or equivalent original verified patch set."
+    },
+    {
+      "id": "LIBRARY_QUOTA",
+      "reason": "Original B21 archive Library upload rejected by storage limit; source and exact insert groups carried in docs; original nested ZIP local only.",
+      "reopen": "Library capacity available."
+    },
+    {
+      "id": "INDEPENDENT_WORKSHOPS",
+      "reason": "PID/PLC/motor/ACDC original independent source and entry not verified; historical qa/scale-remote/candidate/dist/index.html blob ecb4693546dd59428001910d342bb39d4576f9ac exists but is not proof of those routes.",
+      "reopen": "Obtain exact original sources and entry/return mapping."
+    }
+  ],
+  "workspace": {
+    "widthMm": 3200,
+    "heightMm": 2100,
+    "sceneUnitsPerMm": 2,
+    "userLocksPreserved": true
+  },
+  "ANAComparison": {
+    "candidate": "5de8cc3a8cb5bcd67655c6355e1d233b791126c9",
+    "fourBaseBlobsMatch": true,
+    "directConflicts": 0,
+    "received": false
+  },
+  "next": "Use B22 child; do not replay B21 separately.",
+  "id": "c059996d83026da9b6329491790a3b2a0e738650",
+  "candidate": {
+    "commit": "c059996d83026da9b6329491790a3b2a0e738650",
+    "tree": "c1bd7df55aeb68d158f074237f6d51f4bc61de22",
+    "parent": "b2c7d6534a0427d99fafa1db155d1d89fbbb820f"
+  },
+  "previousCandidate": null,
+  "delta": {
+    "path": "docs/dts-integration/SCALE/carriers/3ece3bcf3c1a2ec32c0041132789461095ffa56c/manifest-b21.json",
+    "blob": "7bd74e0b07309c985799c16e0cddfa663549e6dd",
+    "format": "path/before/after mode/type/sha",
+    "count": 4
+  },
+  "preservation": {
+    "archive": "DTS-SCALE-01-R12-Butunlesme-21-PDB-Adayi.zip",
+    "bytes": 46190,
+    "sha256": "534a0569fd8ace58fd7434f24a6c5330cc72797055dc1175fa36b354626051e8",
+    "locator": "docs/dts-integration/SCALE/carriers/3ece3bcf3c1a2ec32c0041132789461095ffa56c/manifest-b21.json",
+    "readback": "Original local SHA/CRC PASS; remote 4/4 source readback PASS; Library quota blocked"
+  },
+  "tests": [
+    {
+      "environment": "V8 JavaScript isolate; real remote source",
+      "checks": 123,
+      "status": "PASS",
+      "records": 703,
+      "changed": 30,
+      "unchanged": 673,
+      "syntax": 4,
+      "readback": 4,
+      "notes": "11 multi-row UK5N variants nominal hit overlap 5.6 scene, fixed by child B22"
+    }
+  ]
+}
