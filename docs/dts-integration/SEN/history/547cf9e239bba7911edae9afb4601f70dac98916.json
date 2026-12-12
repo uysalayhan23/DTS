@@ -1,0 +1,200 @@
+{
+  "schema": "dts-lane-handoff-v1",
+  "lane": "SEN",
+  "id": "547cf9e239bba7911edae9afb4601f70dac98916",
+  "status": "ADAY",
+  "base": {
+    "commit": "c26530701bb3af0b34b0960894b7269d02bf3352",
+    "tree": "3b0bdf8a438b731bfc1b86d3192974d21d2b2402"
+  },
+  "candidate": {
+    "commit": "547cf9e239bba7911edae9afb4601f70dac98916",
+    "tree": "37e25acf523454b41f114d1cd0c5277c7d72b886",
+    "parent": "c26530701bb3af0b34b0960894b7269d02bf3352"
+  },
+  "previousCandidate": null,
+  "scope": "First centralized SEN handoff: incremental R21 fix against actual published SEN14 sources. Original V44 independent R1–R20 prototypes are NOT merged into this candidate. Do not treat this as complete cumulative SEN integration or overwrite existing experiments.",
+  "delta": {
+    "path": "docs/dts-integration/SEN/history/547cf9e239bba7911edae9afb4601f70dac98916.json#/delta/entries",
+    "blob": "52e7526f6572f2e140b111293b21dc9bb91db1a3",
+    "format": "path/before/after mode/type/sha",
+    "count": 3,
+    "serialization": "JSON.stringify(entries,null,2)+LF; embedded immutable manifest; standalone Git blob for identity",
+    "entries": [
+      {
+        "path": "dist/sensor-lab-sen14r21-model.js",
+        "before": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "a07315f072cecbd10dff3a0f064c1ec7ce43bfcc"
+        },
+        "after": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "4b506277a3d1fdc7604b7a763af57ccb07608449"
+        }
+      },
+      {
+        "path": "dist/sensor-lab-sen14r21.js",
+        "before": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "b6b1bad4852cf256d26673b3406d65bc25f2f8d9"
+        },
+        "after": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "1d9e935b7ca1c14c9ca2b39d5630157d963b31a3"
+        }
+      },
+      {
+        "path": "tests/sensor-lab-sen14r21-bound-integrity.test.cjs",
+        "before": null,
+        "after": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "d43b194246854b899b6e98126a15454b64196b2e"
+        }
+      }
+    ],
+    "added": [
+      "tests/sensor-lab-sen14r21-bound-integrity.test.cjs"
+    ],
+    "deleted": [],
+    "unchangedNonTreeEntries": 4955,
+    "baseNonTreeEntries": 4957,
+    "candidateNonTreeEntries": 4958,
+    "readback": "3/3 candidate file blob IDs confirmed; complete recursive tree not truncated"
+  },
+  "preservation": {
+    "archive": "DTS-SEN-V44-R1-R20-Kalite-Kaynak.zip",
+    "sha256": "03376d4e58ca997df3a63df729959a6080225d9ec820aa5bee29e6cdda5f8e34",
+    "bytes": 36528296,
+    "locator": {
+      "kind": "conversation_attachment",
+      "fileId": "file_0000000009ac81f4b6e77f2b4a0f8a07",
+      "crossChatAccess": "UNVERIFIED"
+    },
+    "readback": "Local archive CRC PASS, 385 entries, previous V43 372/372 byte equal; Library upload FAILED storage quota, no deletion; no durable Library locator.",
+    "inventory": {
+      "name": "SEN-V44-ARSIV-ENVANTERI.json",
+      "sha256": "33ad79be070c20c81d015bfeb05d8bff9538bb46e0d7ff62386dc4ac1497af23",
+      "status": "local conversation artifact; not remotely persisted"
+    },
+    "approvedR7": {
+      "path": "SEN-R7-Onayli-Gorsel/R7-S7-1211C-Onayli-Tasarim.png",
+      "sha256": "8106e5e959af86e102c281cf84a7b282a2dc34240a3987b285bfa2c9e3da930b",
+      "gitBlobIdentity": "131222e862027433b5fc4d5b1c59f75f48c601ba",
+      "status": "unchanged in verified V44 archive; approved static design reference, not accepted live 3D"
+    },
+    "nestedPt100": {
+      "entries": 216,
+      "sha256": "96cbb6370c4e9e24c1e23e4be3ab4a37aec3597bdb583bad04e2c020143b799a",
+      "crc": "PASS"
+    },
+    "candidateRetention": "Unreferenced Git commit accessible now, long-term retention not guaranteed; exact base/after hashes and patch anchors recorded. No source or test publication to main."
+  },
+  "features": [
+    {
+      "id": "SEN14-R21-BOUND-INTEGRITY",
+      "function": "When simulated true forward/reverse delay asymmetry exceeds the assumed upper bound, suppress trust verdict (unavailable), retain conditional numerical uncertainty and data history, explicit Turkish UI warning. Valid assumptions keep former outcomes.",
+      "scope": "Existing R21 model and UI; no new independent workshop."
+    }
+  ],
+  "dashboard": {
+    "requests": [
+      {
+        "category": "Sensörler Laboratuvarı / Zaman metrolojisi",
+        "action": "Retain existing R21 link; no new card or menu"
+      }
+    ],
+    "entry": "dist/sensor-lab-sen14r21.html",
+    "entryBlob": "972d2e28e26a2dd2e20de70b952883fc65b9778b",
+    "return": "dist/sensor-lab-hub-sen12c.html",
+    "returnBlob": "3403eba2b525bcee30d39a5619b221d2a1b80155",
+    "dependencies": [
+      "dist/sensor-lab-sen14r20-model.js",
+      "dist/sensor-lab-sen14r19-model.js",
+      "dist/sensor-lab-sen14r18-model.js",
+      "dist/sensor-lab-sen14r17-model.js",
+      "dist/sensor-lab-sen14r16-model.js",
+      "dist/sensor-lab-sen14r15-model.js",
+      "dist/sensor-lab-sen14r14-model.js",
+      "dist/sensor-lab-sen14r13-model.js",
+      "dist/sensor-lab-sen14r11-model.js",
+      "dist/sensor-lab-sen04-models.js",
+      "dist/sensor-lab-sen14r4-model.js"
+    ],
+    "storageSchema": {
+      "change": "none",
+      "migration": "none"
+    },
+    "offline": "No added network imports or dependencies; file:// browser acceptance NOT_RUN",
+    "packagePaths": [
+      "dist/sensor-lab-sen14r21-model.js",
+      "dist/sensor-lab-sen14r21.js"
+    ]
+  },
+  "tests": [
+    {
+      "environment": "Connector JavaScript isolate (new Function CommonJS loader using 12 actual base model files); not native Node, browser or hardware",
+      "method": "9 positive/negative asymmetry boundary scenarios, 1 default replay, 1 UI syntax parse",
+      "result": "11/11 targeted checks PASS",
+      "details": "4 out-of-bound scenarios ×79 finite decisions = 316/316 unavailable; before: 314 indeterminate and 2 within. 5 valid scenarios and default preserve decision data excluding new marker; packet/event/version arrays unchanged in 9 scenarios.",
+      "nativeTestPath": "tests/sensor-lab-sen14r21-bound-integrity.test.cjs",
+      "nativeTestStatus": "NOT_RUN",
+      "readback": "3/3 candidate source/test blob IDs confirmed"
+    }
+  ],
+  "openGates": [
+    "V44 independent candidates vs original production 23 labs scope/delta reconciliation",
+    "V44 persistent retention/readback across chats",
+    "Original full-product latest unreleased 90 MB archive not acquired",
+    "Q2 photorealism and real interactive 3D, preserve approved R7 reference",
+    "Native Node full regression",
+    "check/gate/package",
+    "integrated CRC/manifest",
+    "Windows/Edge/file://",
+    "ANA integrated acceptance and runtime publication"
+  ],
+  "blockers": [
+    {
+      "id": "SEN-V44-LIBRARY-QUOTA",
+      "reason": "Library upload failed with library_storage_limit_exceeded, excess 36527932 bytes. Local archive remains intact; no user file deleted. Cross-chat retrieval not established.",
+      "reopen": "An authorized durable archive carrier with enough capacity is available; verify SHA256 readback before claiming preservation."
+    },
+    {
+      "id": "SEN-V44-ORIGINAL-SCOPE",
+      "reason": "V44 independent prototypes do not use original dist paths; no exact production port manifest for V30–V44 yet. Do not overwrite original lab HTML or republish existing resources.",
+      "reopen": "Read back archive and map each original model/UI/CGI dependency, establish minimal non-overwriting delta."
+    }
+  ],
+  "reconstruction": {
+    "model": [
+      {
+        "before": "const p={...defaults,...input};validate(p);const base=",
+        "after": "const p={...defaults,...input};validate(p);const boundAssumptionValid=Math.abs(p.asymmetry)<=p.asymBound+eps;const base="
+      },
+      {
+        "before": "baseU:d.b,flag:R20.confidence(residual,u,p.threshold,p.confidenceK)",
+        "after": "baseU:d.b,boundAssumptionValid,flag:boundAssumptionValid?R20.confidence(residual,u,p.threshold,p.confidenceK):'unavailable'"
+      }
+    ],
+    "ui": "Candidate exact blob; conditional u label and Turkish verdict, existing asymmetry warning updated; no other UI changes.",
+    "test": "Candidate exact blob; nine parameter cases above. Metadata does not publish the executable test."
+  },
+  "next": "Recover durable V44 archive retention and compare actual independent V30–V44 content to original 23 main laboratories; preserve R21 candidate and port only verified missing gains. No new standalone workshops.",
+  "publication": {
+    "metadataOnly": true,
+    "runtimePublished": false,
+    "otherLanesUntouched": true,
+    "headBeforeMetadata": "fa4c5b2bca390721a83c0f9c2c5bcc39c27b5344",
+    "treeBeforeMetadata": "286e04a18545d475c7146260d68e411a77851f22",
+    "liveMetadataChangesSinceCandidateBase": [
+      "docs/dts-integration/SEC/latest.json",
+      "docs/dts-integration/TUTORIAL/latest.json",
+      "docs/dts-integration/SEC/history/9099c09752688b0ec4a2bfc2687b5721aff14570.json",
+      "docs/dts-integration/TUTORIAL/history/3f3ecb99ec325cf3882b6f59591740b6d1be0840.json"
+    ]
+  }
+}

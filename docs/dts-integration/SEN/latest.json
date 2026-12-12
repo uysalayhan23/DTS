@@ -2,8 +2,29 @@
   "schema": "dts-lane-pointer-v1",
   "lane": "SEN",
   "owner": "Sensör mühendisliği, deneyler, modeller, CGI",
-  "status": "KAYNAK_BEKLENIYOR",
-  "candidate": null,
-  "history": null,
-  "next": "Publish latest real cumulative handoff under protocol."
+  "status": "ADAY",
+  "candidate": {
+    "commit": "547cf9e239bba7911edae9afb4601f70dac98916",
+    "tree": "37e25acf523454b41f114d1cd0c5277c7d72b886",
+    "parent": "c26530701bb3af0b34b0960894b7269d02bf3352"
+  },
+  "history": "docs/dts-integration/SEN/history/547cf9e239bba7911edae9afb4601f70dac98916.json",
+  "historyBlob": "fa904da3eb1127c1e12de3961b0330430adea2b8",
+  "deltaCount": 3,
+  "deltaBlob": "52e7526f6572f2e140b111293b21dc9bb91db1a3",
+  "scope": "Original R21 incremental fix; V44 independent archive not merged; preservation blocked by Library quota",
+  "previousCandidate": null,
+  "notPublished": true,
+  "next": "Recover durable V44 archive retention and compare actual independent V30–V44 content to original 23 main laboratories; preserve R21 candidate and port only verified missing gains. No new standalone workshops.",
+  "openGates": [
+    "V44 independent candidates vs original production 23 labs scope/delta reconciliation",
+    "V44 persistent retention/readback across chats",
+    "Original full-product latest unreleased 90 MB archive not acquired",
+    "Q2 photorealism and real interactive 3D, preserve approved R7 reference",
+    "Native Node full regression",
+    "check/gate/package",
+    "integrated CRC/manifest",
+    "Windows/Edge/file://",
+    "ANA integrated acceptance and runtime publication"
+  ]
 }
