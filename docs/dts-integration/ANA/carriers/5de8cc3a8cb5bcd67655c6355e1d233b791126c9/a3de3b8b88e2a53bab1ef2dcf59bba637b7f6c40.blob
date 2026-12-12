@@ -1,0 +1,20 @@
+'use strict';
+const {test}=require('node:test'),assert=require('node:assert/strict');
+const A=require('../dist/security-academy-access-exhibit.js');
+test('identity is not permission and neither implies passage',()=>{
+ for(const id of ['SEC-5-01','SEC-5-06']){
+  assert.equal(A.observe(id,1).read,true);assert.equal(A.observe(id,1).auth,false);
+  assert.equal(A.observe(id,2).auth,null);assert.equal(A.observe(id,0).rows[2][1],'Bilinmiyor');
+ }
+});
+test('interface, request, command and confirmed passage remain distinct',()=>{
+ assert.equal(A.observe('SEC-5-02',2).rows[1][1],'Enerji');
+ assert.equal(A.observe('SEC-5-03',2).position,null);assert.equal(A.drawing('SEC-5-03',2).includes('data-door-position'),false);
+ assert.equal(A.observe('SEC-5-04',2).rows[2][1],'Bilinmiyor');
+ assert.equal(A.observe('SEC-5-05',2).permits,2);assert.equal(A.observe('SEC-5-05',2).passes,1);assert.equal(A.observe('SEC-5-05',0).passes,0);
+});
+test('six lessons, 19 case choices and invalid arguments',()=>{
+ assert.equal(A.ids.length,6);assert.equal(A.ids.reduce((n,id)=>n+A.model(id).cases.length,0),19);
+ for(const id of A.ids)for(let i=0;i<A.model(id).cases.length;i++)assert.ok(A.drawing(id,i).startsWith('<svg'));
+ for(const args of [['SEC-5-01',-1],['SEC-5-02',3],['SEC-5-05','1'],['SEC-3-02',0]])assert.throws(()=>A.observe(...args),RangeError);
+});

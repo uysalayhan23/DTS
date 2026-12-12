@@ -1,0 +1,30 @@
+const fs=require('node:fs'),path=require('node:path');const root={};for(const n of ["tutorial-lessons.js","tutorial-expanded-lessons.js","tutorial-source-outline.js","tutorial-pedagogy.js","sensors.js","library.js","arduino-library.js","components.js","device-behavior.js","v20.js","acs800.js","simulation.js","arduino-runtime.js"])new Function('window','module',fs.readFileSync(path.join(__dirname,'../dist',n),'utf8'))(root,undefined);
+function check(root){
+ const L=root.DTSTutorialLessons,A=root.DTSArduino,lib=root.DTSArduinoLibrary,defs=Object.fromEntries(root.COMPONENT_LIBRARY.map(d=>[d.id,d])),l=L.byId['sensor-analog-apps-outline-134'],q=JSON.parse(JSON.stringify(l.project)),s=q.components.find(c=>c.id==='slot'),b=q.components.find(c=>c.id==='board'),ps=q.components.find(c=>c.id==='ps'),scope=q.components.find(c=>c.id==='scope'),w=q.wires.slice();
+ let n=0;const ck=(name,v)=>{if(!v)throw Error(name);n++},tick=t=>A.tick(q,defs,{now:t}),m=()=>s._slotMeasurement;
+ ck('specific manufacturer component',defs[s.typeId].slotsPerTurn===20&&defs[s.typeId].physicalModuleMm.gap===6);
+ ck('7 wires and lesson steps',q.wires.length===7&&l.steps.length===7&&q.wires.every(w=>[w.from,w.to].every(e=>defs[q.components.find(c=>c.id===e.c).typeId].pins.some(p=>p.id===e.p))));
+ ck('valid sketch',A.verify(b.arduinoSketch).ok);
+ tick(0);ck('first gate pending',m().valid&&m().count===null);
+ tick(1000);ck('stop 0 Hz',m().hz===0&&m().rpm===0&&m().count===0);
+ s.state=true;tick(1100);ck('start new gate',m().count===null);
+ tick(1110);ck('light through HIGH',s._slotLevel===1);
+ tick(1130);ck('opaque LOW',s._slotLevel===0);
+ ck('disk rotated',s._slotAngle>0);
+ tick(2100);ck('20 edges 20 Hz 60 RPM',m().count===20&&m().hz===20&&m().rpm===60);
+ ck('scope waveform both rails',scope._scopeRaw1.includes(0)&&scope._scopeRaw1.includes(5));
+ ck('measured scope frequency',Math.abs(scope._scopeFrequency1-20)<.3);
+ ck('disk graphic',lib.art(defs[s.typeId],s).includes('data-slot-disk')&&lib.art(defs[s.typeId],s).includes('60.0 RPM'));
+ q.wires=w.filter(x=>x.to.p!=='D2');tick(2110);ck('D2 open meter invalid',!m().valid&&m().rpm===null&&!b._slotInputValid);
+ ck('scope independent of D2',scope._scopeRaw1.includes(5));
+ q.wires=w;tick(2120);ck('reconnect new gate',m().valid&&m().count===null);
+ tick(3120);ck('restored 20 edges',m().count===20);
+ q.wires=w.filter(x=>!(x.to.c==='scope'&&x.to.p==='GND'));tick(3130);ck('scope GND missing',!scope._scopeGrounded&&scope._scopeRaw1.every(x=>x===0));
+ q.wires=w;ps.dcVoltage=0;tick(3140);ck('zero supply',!s._slotPowered&&!m().valid&&scope._scopeRaw1.every(x=>x===0));
+ ps.dcVoltage=5;q.wires=[...w,{from:{c:'slot',p:'DOUT'},to:{c:'ps',p:'P'}}];tick(3150);ck('signal short invalid',!m().valid);
+ q.wires=w;tick(3160);ck('power recovered pending',m().valid&&m().count===null);
+ s.state=false;tick(3200);tick(4200);ck('stopped again',m().count===0&&m().rpm===0);
+ A.clear(q);ck('clear removes stale measurement',!('_slotMeasurement' in s)&&!('_slotInputValid' in b));
+ return n;
+}
+console.log(check(root)+' slot optical checks PASS');

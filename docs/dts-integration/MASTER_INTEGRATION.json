@@ -43,15 +43,25 @@
     }
   ],
   "candidate": {
-    "commit": "4196f728f669437364c3917d68ac56489a2e31b1",
-    "tree": "6c2375915b51f50b391a0cab5ec9883def31892c",
-    "parent": "7879ca2403d036f4296da00748023e9e4defa7f0",
+    "commit": "5de8cc3a8cb5bcd67655c6355e1d233b791126c9",
+    "tree": "195224c47097918e2add48e2fe08f900fac0cb7f",
+    "parent": "6a314ae2de5ea7e7ad03fea99bbef985c93cd80a",
     "status": "BUTUNLESIK_ADAY",
     "included": [
-      "ANA R60 exact 8-path overlay",
-      "LAB K4 exact 62-path overlay"
+      "ANA R60 8-path overlay",
+      "LAB K4 62-path overlay",
+      "SEC academy 57-path overlay",
+      "TUTORIAL 59-path overlay for shared ownership review",
+      "SEN R21 3-path overlay"
     ],
     "notPublished": true
   },
-  "next": "SEN latest verified handoff, then SEC SCALE TUTORIAL; retain current candidate; refresh all acceptance gates before runtime publication"
+  "next": "Read all central latest records; reconcile SCALE and shared TUTORIAL/SEN runtime, SEC R27 separate carrier, SEN V30–V44 exact archive and LAB EDU15; retain 189-path candidate; complete final combined acceptance.",
+  "preservation": {
+    "manifest": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/manifest.json",
+    "deltaCount": 189,
+    "newCarrierBlobs": 181,
+    "existingMainAnchors": 8,
+    "status": "EXACT_CARRIER_MAP; verify live tree before claiming persistence"
+  }
 }

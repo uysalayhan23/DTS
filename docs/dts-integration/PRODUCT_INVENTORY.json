@@ -13,7 +13,7 @@
       "id": "LAB-K4",
       "lane": "LAB",
       "state": "BUTUNLESIK_ADAY",
-      "candidate": "4196f728f669437364c3917d68ac56489a2e31b1",
+      "candidate": "5de8cc3a8cb5bcd67655c6355e1d233b791126c9",
       "route": "dist/lab-k4/index.html",
       "return": "dist/index.html",
       "source": "291e896b2a1094133a7afeebc36ca0dc64d19ef9",
@@ -27,16 +27,24 @@
     {
       "id": "SEN",
       "lane": "SEN",
-      "state": "BAGLANTI_VAR_KABUL_ACIK",
+      "state": "BUTUNLESIK_ADAY",
       "route": "dist/sensor-lab-hub-sen12c.html",
-      "latestUnpublished": "UNKNOWN"
+      "latestUnpublished": "See SEN/latest.json",
+      "source": "547cf9e239bba7911edae9afb4601f70dac98916",
+      "receivedIn": "5de8cc3a8cb5bcd67655c6355e1d233b791126c9",
+      "deltaCount": 3,
+      "scope": "R21 only; original production and V30–V44 reconciliation open"
     },
     {
       "id": "SEC",
       "lane": "SEC",
-      "state": "BAGLANTI_VAR_KABUL_ACIK",
+      "state": "BUTUNLESIK_ADAY",
       "route": "dist/security-academy.html",
-      "latestUnpublished": "UNKNOWN"
+      "latestUnpublished": "See SEC/latest.json",
+      "academyCandidate": "9099c09752688b0ec4a2bfc2687b5721aff14570",
+      "receivedIn": "5de8cc3a8cb5bcd67655c6355e1d233b791126c9",
+      "academyDeltaCount": 57,
+      "runtimeR27": "REVIEW"
     },
     {
       "id": "SCALE-COMMON",
@@ -66,9 +74,15 @@
     {
       "id": "TUTORIAL",
       "lane": "TUTORIAL",
-      "state": "KAYNAK_BEKLENIYOR",
+      "state": "BUTUNLESIK_ADAY",
       "curriculum": 1686,
-      "latestUnpublished": "UNKNOWN"
+      "latestUnpublished": "See TUTORIAL/latest.json",
+      "source": "3f3ecb99ec325cf3882b6f59591740b6d1be0840",
+      "receivedIn": "5de8cc3a8cb5bcd67655c6355e1d233b791126c9",
+      "deltaCount": 59,
+      "reportedUniqueDeveloped": 936,
+      "reportedAccessibleLessons": 1656,
+      "sharedRuntimeOwnership": "REVIEW"
     }
   ]
 }

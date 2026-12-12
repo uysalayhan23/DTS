@@ -1,0 +1,6 @@
+'use strict';
+const {test}=require('node:test'),assert=require('node:assert/strict');
+const R=require('../dist/security-academy-ray-3d.js'),A=require('../dist/security-academy-device-3d.js'),C=require('../dist/security-academy-contact-3d.js');
+test('ideal contacts touch only in the closed observation',()=>{for(const id of A.ids)for(let p=0;p<2;p++){const g=A.geometry(id,p),f=g.find(o=>o.name===(id==='SEC-2-02'?'fixed pad':'fixed contact')),m=g.find(o=>o.name===(id==='SEC-2-02'?'moving pad':'moving contact'));const gap=Math.hypot(...m.c.map((v,j)=>v-f.c[j]))-m.r-f.r;assert.ok(p?Math.abs(gap)<1e-10:gap>0);assert.equal(A.state(id,p).closed,!!p);assert.equal(A.state(id,p).feedback,null);}});
+test('ray raster changes with geometry and camera',()=>{for(const id of ['SEC-2-02','SEC-4-10']){const a=R.renderScene(A.geometry(id,0),96,64),b=R.renderScene(A.geometry(id,1),96,64),c=R.renderScene(A.geometry(id,0),96,64,1);assert.equal(a.length,96*64*4);assert.ok(a.some((v,i)=>v!==b[i]));assert.ok(a.some((v,i)=>v!==c[i]));}});
+test('shared renderer preserves existing contact raster',()=>{const a=C.render(0,96,64),b=R.renderScene(C.geometry(0),96,64);assert.ok(a.every((v,i)=>v===b[i]));});

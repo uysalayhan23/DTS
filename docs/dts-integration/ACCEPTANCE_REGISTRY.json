@@ -1,14 +1,17 @@
 {
   "schema": "dts-acceptance-v1",
   "owner": "ANA",
-  "candidate": "4196f728f669437364c3917d68ac56489a2e31b1",
+  "candidate": "5de8cc3a8cb5bcd67655c6355e1d233b791126c9",
   "historical": {
     "R60": "isolated Windows 10/10; see qa/ana-r60-remote/R60-FINAL-ACCEPTANCE.md",
     "LAB": "13755 historical targeted"
   },
   "reportedTargeted": {
     "R60": "23/23 JS syntax and mocked functions; preceding candidate",
-    "LAB": "13485/13485 exact source assertions in JS isolate; not Node or browser"
+    "LAB": "13485/13485 exact source assertions in JS isolate; not Node or browser",
+    "SEC": "25/25 JS syntax; 34/34 academy static references, 29/29 declared dependencies present; not runtime acceptance",
+    "TUTORIAL": "936 changed unique lesson records per expert source comparison; exact 59-path overlay verified; shared runtime ownership and fresh tests open",
+    "SEN": "R21 exact 3-path delta verified; V44 archive retention and production port open"
   },
   "gates": {
     "fullRegression": "NOT_RUN",
@@ -19,5 +22,5 @@
     "windowsEdge": "NOT_RUN",
     "publication": "NOT_DONE"
   },
-  "notes": "Prior turn reported targeted results, no fresh runtime tests this metadata turn. Do not conflate Git inventory with physical package."
+  "notes": "Earlier targeted ANA/LAB evidence retained; current combined regression and Windows acceptance NOT_RUN."
 }

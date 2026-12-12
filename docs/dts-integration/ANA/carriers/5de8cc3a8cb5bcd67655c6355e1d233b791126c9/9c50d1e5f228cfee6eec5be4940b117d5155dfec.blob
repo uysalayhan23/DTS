@@ -1,0 +1,21 @@
+(function(){
+ 'use strict';
+ const $=id=>document.getElementById(id),host=$('lab-wiring-tasks'),A=window.DTSLabWiringTasks;
+ if(!host||!A)return;
+ let m=null,kind='',evidence=null,prediction=null,key='';
+ const fmt=v=>Number.isFinite(v)?v.toLocaleString('tr-TR',{maximumFractionDigits:3}):'—';
+ host.innerHTML='<h2>Uygulamalı görev · Tahmin et, bağla, ölç</h2><p>Önce tahminini kaydet. Sonra mevcut atölyedeki kabloları kur ve sanal enerjiyi aç. Voltmetrede doğru iki probu seç; görev gerçek ölçümle doğrulanır.</p><label>Görev <select id="wt-task"></select></label><p id="wt-goal"></p><div class="controls" style="display:flex;flex-wrap:wrap"><label>Beklenen RMS (V) <input id="wt-prediction" type="number" min="0" step="any"></label><button id="wt-predict" type="button">Tahmini kaydet</button><button id="wt-capture" type="button">Voltmetre ölçümünü al</button><button id="wt-grade" type="button">Deneyi değerlendir</button><button id="wt-reset" type="button">Yeni deneme</button></div><p id="wt-state" role="status" aria-live="polite"></p><p id="wt-result"></p><p class="muted">Tahmin toleransı %1 veya en az 0,1 V (yalnız eğitim puanlaması). Bağlantı/ayar/enerji veya prob seçimi değişirse ölçüm kanıtı geçersiz olur. Sonuçlar oturum içidir, gerçek saha uygunluğu değildir.</p>';
+ const current=()=>A.tasks.find(t=>t.id===$('wt-task').value);
+ function state(message){$('wt-state').textContent=message;$('wt-predict').disabled=prediction!==null;$('wt-prediction').disabled=prediction!==null;$('wt-capture').disabled=prediction===null||!m?.energized;$('wt-grade').disabled=!evidence;}
+ function reset(){evidence=null;prediction=null;$('wt-prediction').value='';$('wt-result').textContent='';$('wt-goal').textContent=current()?.goal||'';state('Önce tahminini kaydet.');}
+ $('wt-task').onchange=reset;$('wt-reset').onclick=reset;
+ $('wt-predict').onclick=()=>{const x=$('wt-prediction').valueAsNumber;if(!Number.isFinite(x)||x<0){state('Geçerli, negatif olmayan RMS tahmini gir.');return;}prediction=x;evidence=null;state('Tahmin kaydedildi: '+fmt(x)+' V. Bağlantıyı kur, enerjiyi aç ve probları seç.');};
+ $('wt-capture').onclick=()=>{if(prediction===null)return;const r=A.capture(m,current().id,$('wm-red').value,$('wm-black').value);evidence=r.ok?r:null;$('wt-result').textContent='';state(r.ok?'Ölçüm kanıtı alındı: '+fmt(r.rms)+' V RMS.':({kind:'Yanlış atölye.',power:'Geçerli enerjili sanal devre gerekli.',topology:'Görevdeki bağlantı, yön veya ayar henüz sağlanmadı.',probes:'Görevde istenen iki probu doğru yönde seç.',measurement:'Ölçüm görevle uyuşmadı.'})[r.reason]);};
+ $('wt-grade').onclick=()=>{probesChanged($('wm-red').value,$('wm-black').value);if(!evidence)return;const r=A.grade(m,current().id,prediction,evidence);if(r.reason==='stale'){evidence=null;$('wt-result').textContent='';state('Kanıt güncel değil; yeniden ölç.');return;}state(r.passed?'Görev başarılı.':'Tahmin ile ölçüm uyuşmadı. Yeni deneme yapabilirsin.');$('wt-result').textContent='Tahmin: '+fmt(prediction)+' V · Ölçüm: '+fmt(r.measured)+' V · Fark: '+fmt(r.error)+' V. '+r.explain;};
+ function probesChanged(red,black){if(evidence&&(evidence.red!==red||evidence.black!==black)){evidence=null;$('wt-result').textContent='';state('Prob seçimi değişti; önceki kanıt geçersiz. Yeniden ölç.');}}
+ window.DTSLabWiringTasksUI=Object.freeze({probesChanged,update(next){
+  m=next;const sig=A.signature(m);
+  if(kind!==m.kind){kind=m.kind;const select=$('wt-task');select.replaceChildren();for(const t of A.tasks.filter(t=>t.kind===kind)){const o=document.createElement('option');o.value=t.id;o.textContent=t.title;select.append(o);}select.value=A.tasks.find(t=>t.kind===kind).id;key=sig;reset();return;}
+  if(key!==sig){key=sig;const had=!!evidence;evidence=null;$('wt-result').textContent='';state(had?'Devre durumu değişti; önceki kanıt geçersiz.':prediction===null?'Önce tahminini kaydet.':'Tahmin saklandı; güncel devrede ölçüm al.');}
+ }});
+})();

@@ -1,0 +1,25 @@
+'use strict';
+const {test}=require('node:test'),assert=require('node:assert/strict');
+const M=require('../dist/security-academy-io-cutaway.js');
+test('single and dual input channels preserve independent and unknown evidence',()=>{
+ assert.equal(M.observe('SEC-4-08',1).a,true);assert.equal(M.observe('SEC-4-08',1).b,false);
+ assert.equal(M.observe('SEC-4-08',2).a,false);assert.equal(M.observe('SEC-4-08',2).b,true);
+ assert.equal(M.observe('SEC-4-08',4).a,null);assert.equal(M.observe('SEC-4-08',4).b,true);
+ for(const id of ['SEC-4-07','SEC-4-09'])for(let i=0;i<3;i++){
+  assert.equal(M.observe(id,i).dual,false);assert.equal(M.drawing(id,i).includes('Giriş B'),false);
+ }
+});
+test('relay coil, contact and independent feedback are separate; unknown contact is not drawn',()=>{
+ for(const id of ['SEC-4-10','SEC-4-11','SEC-4-13'])for(let i=0;i<4;i++){
+  const s=M.observe(id,i),v=M.interpretation(id,i),svg=M.drawing(id,i);
+  assert.equal(s.coil,i!==0);assert.equal(s.contact,[false,true,null,true][i]);
+  assert.equal(s.feedback,i===3?true:null);
+  assert.equal(svg.includes('data-io-contact="1"'),i!==2);
+  assert.equal(svg.includes('data-io-armature="1"'),i!==2);
+  assert.equal(v.rows[2][1],i===3?'Kayıt var':'Bilinmiyor');
+ }
+});
+test('six lessons and 23 case choices; invalid arguments rejected',()=>{
+ assert.equal(M.ids.length,6);assert.equal(M.ids.reduce((n,id)=>n+M.options(id).length,0),23);
+ for(const args of [['SEC-4-07',3],['SEC-4-08',-1],['SEC-4-10',4],['SEC-4-11','1'],['SEC-3-04',0]])assert.throws(()=>M.observe(...args),RangeError);
+});

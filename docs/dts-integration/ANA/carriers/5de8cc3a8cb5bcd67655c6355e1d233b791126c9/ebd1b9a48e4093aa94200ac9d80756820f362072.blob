@@ -1,0 +1,31 @@
+'use strict';
+function verify(W,A){
+ let n=0;const check=(ok,msg)=>{if(!ok)throw Error(msg);n++;};
+ const star=[['L1','U1'],['L2','V1'],['L3','W1'],['U2','V2'],['V2','W2']];
+ const reverse=[['L2','U1'],['L1','V1'],['L3','W1'],['U2','V2'],['V2','W2']];
+ const delta=[['L1','U1'],['L2','V1'],['L3','W1'],['U1','W2'],['V1','U2'],['W1','V2']];
+ const p=[['L','P1'],['N','P2']];
+ const cases=[star,reverse,delta,[...p,['A','X1'],['X2','Y1'],['Y2','B']],[...p,['A','X1'],['X2','Y2'],['Y1','B']],[...p,['A','X1'],['A','Y1'],['B','X2'],['B','Y2']]];
+ for(const [i,t] of A.tasks.entries()){
+  const m=new W.Workbench(t.kind);for(const [a,b] of cases[i])m.connect(a,b);if(t.kind==='motor')m.configure({supply:t.supply,plate:t.plate});
+  check(A.capture(m,t.id,...t.probes).reason==='power','no live proof off');
+  check(m.start(),'actual topology start');const sig=A.signature(m);
+  check(A.capture(m,t.id,...t.probes.slice().reverse()).reason==='probes','wrong orientation');
+  const r=A.capture(m,t.id,...t.probes);check(r.ok&&Math.abs(r.rms-t.expected)<1e-8,'actual proof');
+  check(A.grade(m,t.id,t.expected,r).passed,'correct prediction');
+  check(!A.grade(m,t.id,t.expected+100,r).passed,'wrong prediction');
+  check(!A.grade(m,t.id,NaN,r).passed,'invalid prediction');
+  check(!A.grade(m,t.id,t.expected,null).passed,'missing evidence');
+  check(!A.grade(m,t.id,t.expected,{...r,rms:r.rms+1}).passed,'altered proof');
+  check(A.signature(m)===sig,'read only');
+  m.stop();check(!A.grade(m,t.id,t.expected,r).passed,'off invalidates');
+  m.disconnect(m.wires[0].id);check(!A.grade(m,t.id,t.expected,r).passed,'wiring invalidates');
+  m.connect(...cases[i][0]);check(!A.grade(m,t.id,t.expected,r).passed,'new wire id invalidates');
+ }
+ const m=new W.Workbench('motor');for(const [a,b] of star)m.connect(a,b);m.start();
+ check(A.capture(m,'reverse','U1','U2').reason==='topology','wrong direction');
+ check(A.capture(m,'delta','U1','U2').reason==='topology','wrong topology');
+ check(A.capture(m,'aiding','A','B').reason==='kind','wrong bench');
+ return n;
+}
+if(typeof module!=='undefined'&&module.exports){const p='../dist/tutorial-labs-';console.log('LAB guided task assertions: '+verify(require(p+'wiring-model.js'),require(p+'wiring-tasks-model.js')));}
