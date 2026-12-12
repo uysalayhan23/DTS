@@ -1,0 +1,164 @@
+{
+  "schema": "dts-lane-handoff-v1",
+  "lane": "SEN",
+  "id": "0809bf220a2dda13c4161fc4f8f39d1277bf3b7d",
+  "status": "ADAY",
+  "base": {
+    "commit": "45d6bac432980edd5245f5f9e22eb463e001e3aa",
+    "tree": "92fcea55f8a2664ccfc5a17fad9d31dfba374ea2"
+  },
+  "candidate": {
+    "commit": "0809bf220a2dda13c4161fc4f8f39d1277bf3b7d",
+    "tree": "97cfd9d2436526142ab1cc4cf13a4579ef750fce",
+    "parent": "45d6bac432980edd5245f5f9e22eb463e001e3aa"
+  },
+  "previousCandidate": "45d6bac432980edd5245f5f9e22eb463e001e3aa",
+  "previousHistory": "docs/dts-integration/SEN/history/45d6bac432980edd5245f5f9e22eb463e001e3aa.json",
+  "receivedPreviousIn": "024c192db46a1c841a83c81450e479c45880ad34",
+  "scope": "V47 Native62 comparison: 206 SEN-named historical blobs: 193 same, 11 differing, 2 standalone launch files absent; five exact source restorations, one chronological/bound merge, five newer variants retained; standalone launch files preserved at historic anchor only.",
+  "delta": {
+    "path": "docs/dts-integration/SEN/carriers/0809bf220a2dda13c4161fc4f8f39d1277bf3b7d/manifest.json",
+    "blob": "1a06d06247b6780ae4143b4e18f74f0b2e28a782",
+    "count": 6,
+    "entries": [
+      {
+        "path": "dist/sensor-lab-sen14r15.js",
+        "before": {
+          "sha": "246b2eb16d690906c369db812a0a3bcda34a9d53",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "after": {
+          "sha": "5f7d6c35ba96b584715a6d89e6e7a4a747cd2307",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "anchor": "docs/dts-integration/SEN/carriers/0809bf220a2dda13c4161fc4f8f39d1277bf3b7d/5f7d6c35ba96b584715a6d89e6e7a4a747cd2307.blob",
+        "origin": "exact Native62 original"
+      },
+      {
+        "path": "dist/sensor-lab-sen14r19-model.js",
+        "before": {
+          "sha": "7ae1b5219b975e6ab66d0bf211815c13f8db6eaf",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "after": {
+          "sha": "9f8021be2a4e138d8aeb71b93cd9f7d29c568c5e",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "anchor": "docs/dts-integration/SEN/carriers/0809bf220a2dda13c4161fc4f8f39d1277bf3b7d/9f8021be2a4e138d8aeb71b93cd9f7d29c568c5e.blob",
+        "origin": "exact Native62 original"
+      },
+      {
+        "path": "dist/sensor-lab-sen14r19.js",
+        "before": {
+          "sha": "f5b1fcb318f117cac9970cd2182ed034a0af5ef7",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "after": {
+          "sha": "ed51c94473367ad0286d7cf36f432703b2a1b453",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "anchor": "docs/dts-integration/SEN/carriers/0809bf220a2dda13c4161fc4f8f39d1277bf3b7d/ed51c94473367ad0286d7cf36f432703b2a1b453.blob",
+        "origin": "exact Native62 original"
+      },
+      {
+        "path": "dist/sensor-lab-sen14r20-model.js",
+        "before": {
+          "sha": "2e2da2465813b4d883a9402ff95f30681711b95e",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "after": {
+          "sha": "821d0a20fe8ac24659aefd21e9dc6e453b7a9a40",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "anchor": "docs/dts-integration/SEN/carriers/0809bf220a2dda13c4161fc4f8f39d1277bf3b7d/821d0a20fe8ac24659aefd21e9dc6e453b7a9a40.blob",
+        "origin": "exact Native62 original"
+      },
+      {
+        "path": "dist/sensor-lab-sen14r21-model.js",
+        "before": {
+          "sha": "4b506277a3d1fdc7604b7a763af57ccb07608449",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "after": {
+          "sha": "618db0889499c07c9fb37a6fe7cb27a91220d14f",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "anchor": "docs/dts-integration/SEN/carriers/0809bf220a2dda13c4161fc4f8f39d1277bf3b7d/618db0889499c07c9fb37a6fe7cb27a91220d14f.blob",
+        "origin": "historical chronological event ordering merged with current R21 bound validity"
+      },
+      {
+        "path": "dist/sensor-lab-sen14r23.js",
+        "before": {
+          "sha": "2118cde32b572ca54d69d1a5c3bab126491e1392",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "after": {
+          "sha": "ce0044c2e803b31faf954eb29fef44373ae1040c",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "anchor": "docs/dts-integration/SEN/carriers/0809bf220a2dda13c4161fc4f8f39d1277bf3b7d/ce0044c2e803b31faf954eb29fef44373ae1040c.blob",
+        "origin": "exact Native62 original"
+      }
+    ]
+  },
+  "features": [
+    "R15/R19/R23 safe playback cancel/reset/restart",
+    "R19 physical arrival and deadline rather than display grid",
+    "R20 ambiguous timestamp rejection and physical decision watermark",
+    "R21 chronological interleave while retaining asymmetry bound validity and current UI"
+  ],
+  "navigation": {
+    "entry": "dist/sensor-lab-hub-sen12c.html",
+    "return": "dist/index.html",
+    "dashboard": "unchanged; ANA owns"
+  },
+  "storage": "unchanged",
+  "offline": "existing local files; no new dependency",
+  "package": "six existing runtime paths; package/native gates open",
+  "evidence": {
+    "tree": "recursive 5317 entries both; 6 changed blobs, no deleted paths",
+    "targeted": "12/12 JS isolate on readback candidate, 9 R21 bound scenarios + 2 R19 off-grid + R20 collision; not Node/Windows",
+    "historicalTree": "b401414b034498fc1ff986d6b22621ed050e07ca",
+    "historicalAnchor": "docs/dts-recovery/candidates/sen-final-acceptance/candidate",
+    "preservedVariants": [
+      "dist/sensor-lab-hub-sen12c.html",
+      "dist/sensor-lab-sen14.html",
+      "dist/sensor-lab-sen14r2.html",
+      "dist/sensor-lab-sen14r3.html",
+      "dist/sensor-lab-sen14r21.js"
+    ],
+    "standaloneLaunch": [
+      "SEN-BASLAT.bat",
+      "SEN-BASLAT.html"
+    ]
+  },
+  "preservation": {
+    "manifest": "docs/dts-integration/SEN/carriers/0809bf220a2dda13c4161fc4f8f39d1277bf3b7d/manifest.json",
+    "manifestBlob": "1a06d06247b6780ae4143b4e18f74f0b2e28a782",
+    "archive": "DTS-SEN-V46-Gecmis-Kazanimlar-Kurtarma.zip",
+    "sha256": "9adc53f03e1993a5e9f1865d1a0db24f595bf796b7dd11b0b886ffc04c3d7e21",
+    "archiveReadback": "NOT_VERIFIED",
+    "sourceManifest": "docs/sen-recovery/candidates/r68-r16/manifest.json",
+    "sourceManifestBlob": "4449627aedcd25db80687b264ee0ae2b1b5d48bc"
+  },
+  "openGates": [
+    "Original Studio/V44/V46 exact archive and cross-chat readback",
+    "V1–V44 feature mapping against original 23 labs and remaining historical physical records",
+    "Native Node full tests; Windows Edge; full regression/check/gate/package/CRC",
+    "Q1–Q4 real 3D; approved R7 immutable",
+    "ANA ingestion and runtime publication"
+  ],
+  "next": "Recover exact original Studio/V44/V46 archive and reconcile remaining V1–V44 feature-level sources. Do not replay 55 received paths or six V47 delta paths after ANA receipt."
+}

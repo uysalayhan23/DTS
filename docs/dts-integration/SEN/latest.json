@@ -4,36 +4,37 @@
   "owner": "Sensör mühendisliği, deneyler, modeller, CGI",
   "status": "ADAY",
   "candidate": {
-    "commit": "45d6bac432980edd5245f5f9e22eb463e001e3aa",
-    "tree": "92fcea55f8a2664ccfc5a17fad9d31dfba374ea2",
-    "parent": "547cf9e239bba7911edae9afb4601f70dac98916"
+    "commit": "0809bf220a2dda13c4161fc4f8f39d1277bf3b7d",
+    "tree": "97cfd9d2436526142ab1cc4cf13a4579ef750fce",
+    "parent": "45d6bac432980edd5245f5f9e22eb463e001e3aa"
   },
   "base": {
-    "commit": "547cf9e239bba7911edae9afb4601f70dac98916",
-    "tree": "37e25acf523454b41f114d1cd0c5277c7d72b886"
+    "commit": "45d6bac432980edd5245f5f9e22eb463e001e3aa",
+    "tree": "92fcea55f8a2664ccfc5a17fad9d31dfba374ea2"
   },
-  "previousCandidate": "547cf9e239bba7911edae9afb4601f70dac98916",
-  "previousHistory": "docs/dts-integration/SEN/history/547cf9e239bba7911edae9afb4601f70dac98916.json",
-  "history": "docs/dts-integration/SEN/history/45d6bac432980edd5245f5f9e22eb463e001e3aa.json",
-  "historyBlob": "392421475e26a9a2e87c25c6ed46f573fcc57833",
-  "deltaCount": 52,
-  "deltaBlob": "c6b74c5b1b7d1ea28ef15d257af680363a8e5654",
-  "receivedPreviousIn": "5de8cc3a8cb5bcd67655c6355e1d233b791126c9",
-  "scope": "52 exact historical paths restored; previous R21 already received; archive V46 local and original Studio still missing",
+  "previousCandidate": "45d6bac432980edd5245f5f9e22eb463e001e3aa",
+  "previousHistory": "docs/dts-integration/SEN/history/45d6bac432980edd5245f5f9e22eb463e001e3aa.json",
+  "history": "docs/dts-integration/SEN/history/0809bf220a2dda13c4161fc4f8f39d1277bf3b7d.json",
+  "historyBlob": "5eb8c6bf6052c5d988881cbbcf34d6c9cf4269cc",
+  "deltaCount": 6,
+  "deltaBlob": "1a06d06247b6780ae4143b4e18f74f0b2e28a782",
+  "receivedPreviousIn": "024c192db46a1c841a83c81450e479c45880ad34",
+  "scope": "V47 Native62 comparison: 206 SEN-named historical blobs: 193 same, 11 differing, 2 standalone launch files absent; five exact source restorations, one chronological/bound merge, five newer variants retained; standalone launch files preserved at historic anchor only.",
   "preservation": {
-    "sourceManifest": "docs/sen-recovery/candidates/r68-r16/manifest.json",
-    "sourceManifestBlob": "4449627aedcd25db80687b264ee0ae2b1b5d48bc",
+    "manifest": "docs/dts-integration/SEN/carriers/0809bf220a2dda13c4161fc4f8f39d1277bf3b7d/manifest.json",
+    "manifestBlob": "1a06d06247b6780ae4143b4e18f74f0b2e28a782",
     "archive": "DTS-SEN-V46-Gecmis-Kazanimlar-Kurtarma.zip",
     "sha256": "9adc53f03e1993a5e9f1865d1a0db24f595bf796b7dd11b0b886ffc04c3d7e21",
-    "readback": "Local PASS, cross-chat NOT_VERIFIED; exact 52 Git blobs anchored"
+    "archiveReadback": "NOT_VERIFIED",
+    "sourceManifest": "docs/sen-recovery/candidates/r68-r16/manifest.json",
+    "sourceManifestBlob": "4449627aedcd25db80687b264ee0ae2b1b5d48bc"
   },
-  "next": "Recover original full Studio/Native62 source chain and durable V46 archive, then reconcile actual feature deltas to current production without replaying 52 restored historical paths or ANA-received R21.",
   "openGates": [
-    "Original full Studio/Native62 exact archive and historical 154 remaining physical source records reconciliation",
-    "V44/V46 archive durable cross-chat carrier and readback",
-    "V1–V44 independent sources vs original production actual feature-level port mapping",
-    "Historical 50 tests native replay/dependencies, full combined regression/check/gate/package/CRC/Windows Edge",
-    "Q1–Q4 including real 3D, approved R7 static reference not live 3D",
+    "Original Studio/V44/V46 exact archive and cross-chat readback",
+    "V1–V44 feature mapping against original 23 labs and remaining historical physical records",
+    "Native Node full tests; Windows Edge; full regression/check/gate/package/CRC",
+    "Q1–Q4 real 3D; approved R7 immutable",
     "ANA ingestion and runtime publication"
-  ]
+  ],
+  "next": "Recover exact original Studio/V44/V46 archive and reconcile remaining V1–V44 feature-level sources. Do not replay 55 received paths or six V47 delta paths after ANA receipt."
 }
