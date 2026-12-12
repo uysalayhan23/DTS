@@ -9,9 +9,9 @@ import sys
 import tempfile
 from pathlib import Path
 
-DIST_TREE = 'b2ca5794cf2210b9b3dd037e416a9fa2bcb49576'
-DASHBOARD = '3ec979f2c127f62dbaf93fa507fb01cbbf0cb808'
-MERGED = 'b539f87ba4cb9d556ec9cd0d1537603d854be75c'
+DIST_TREE = '0ee68f6ed9131cd7cad61cf598a1737bde4dd039'
+DASHBOARD = '38f0ba728e8b9d8cf32902f44dd7dbfe068108d3'
+MERGED = '185947c7cd585b55516cce1352a1a0692db54fdf'
 K4_SHA = '263f0a94637903ebac4327b89d7ab06a1eeeec5574ac19537b0a198882c50707'
 K4_BLOB = '3263baceaf6af3d275935c862e7bf8a15a44622d'
 ANCHOR = b'      </div>\n      <button id="teachCenter36Open"'
