@@ -1,0 +1,76 @@
+{
+  "schema": "dts-sec-historical-source-preservation-v1",
+  "status": "PARTIAL_EXACT_RECOVERY",
+  "scope": "Separate late R27 444-path historical candidate, not the early R27 53-file QA slice or current 60-path SEC product candidate",
+  "historicalCheckpoint": {
+    "target": 444,
+    "reportedRemote": 443,
+    "currentlyVerified": 2,
+    "priorDeltaArchiveSha256": "536d1f1f3056bde03064b264b4e6a4d1030bba5127e85d764b6434eb3925fb06",
+    "note": "Historical counts and archive hash from earlier chat; not current full verification."
+  },
+  "currentCandidate": {
+    "commit": "1b9657cd17f5947cf6b76ef7bca087c369203c86",
+    "tree": "52504d280b7efb04ad8fa016ae17370bf4d67153",
+    "parent": "9099c09752688b0ec4a2bfc2687b5721aff14570"
+  },
+  "entries": [
+    {
+      "path": "dist/index.html",
+      "sha": "29b238800afc1b030138f4a22e1c6c84427e1a8f",
+      "owner": "ANA",
+      "finding": "Historical SEC card targets ../SEC-BASLAT.html; current ANA card targets security-academy.html. Do not replace current dashboard.",
+      "anchor": "docs/dts-integration/SEC/carriers/late-r27-20261212/29b238800afc1b030138f4a22e1c6c84427e1a8f.blob",
+      "live": {
+        "sha": "185947c7cd585b55516cce1352a1a0692db54fdf",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "scripts/package.py",
+      "sha": "f20884d5f21c2c7d034ecf6922feb5629365924b",
+      "owner": "ANA",
+      "finding": "Historical allowlist adds four root SEC HTML files and eight Belgeler/SEC documents. Reconcile only after exact source recovery.",
+      "anchor": "docs/dts-integration/SEC/carriers/late-r27-20261212/f20884d5f21c2c7d034ecf6922feb5629365924b.blob",
+      "live": {
+        "sha": "cecc644f6dddf5184735574e4a29b412829111d9",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "mode": "100644",
+      "type": "blob"
+    }
+  ],
+  "missing": {
+    "path": "dist/assets/sec-workshop/mesh-v1/voice-speaker.js",
+    "bytes": 4359548,
+    "sha": "0fa7b81701d3caf2f47c58a7d0158e307872119b",
+    "status": "Prior live blob 404; exact bytes unavailable"
+  },
+  "recoveryInputs": [
+    "SEC_R27_AKTARIM_443_444.json",
+    "SEC-R27-Git-Tasiyici-Indeks.txt",
+    "SEC-R27-Git-Tasiyici-01.txt through 08.txt",
+    "DEVIR_SEC_R27_GITHUB_TASIYICI.md",
+    "SEC_R27_GITHUB_AKTARIM_DURUMU_02.json"
+  ],
+  "knownHistoricalAllowlist": [
+    "SEC-ARACLAR.html",
+    "SEC-BASLAT.html",
+    "SEC-EGITIM.html",
+    "SEC-TASARIM.html",
+    "Belgeler/SEC_3B_INCELEME_KILAVUZU.md",
+    "Belgeler/SEC_CANLI_TESHIS_KILAVUZU.md",
+    "Belgeler/SEC_DASHBOARD_KILAVUZU.md",
+    "Belgeler/SEC_GORSEL_KABUL_DURUMU.json",
+    "Belgeler/SEC_GORSEL_STANDARDI_V1_0.md",
+    "Belgeler/SEC_KONSEPT_KURALLARI.md",
+    "Belgeler/SEC_SERBEST_TASARIM_KILAVUZU.md",
+    "Belgeler/SEC_YANGIN_GECIS_SERBEST_KILAVUZU.md"
+  ],
+  "limits": "No 444-path manifest available; only two known exact historical source identities recovered. No new product candidate, no dashboard/package change, no latest/history mutation. Source retention is not product acceptance.",
+  "next": "Recover exact index or complete delta archive and reconcile distinct 440 new SEC, 2 changed SEC, 2 shared historical paths. ANA owns shared adaptations."
+}
