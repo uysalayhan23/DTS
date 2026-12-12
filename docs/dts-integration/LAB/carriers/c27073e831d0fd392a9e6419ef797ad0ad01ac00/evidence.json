@@ -1,0 +1,54 @@
+{
+  "source": {
+    "name": "DTS-LAB-Ilk-Dersler-R12.html",
+    "libraryFile": "file_00000000f1b881f4ae0f0ec34f7b43c5",
+    "sha256": "f06711af903df1c555b0c2c9e51bb83ed51c5bb251877ab77e5f88dc112bc5ba",
+    "bytes": 1247819,
+    "blob": "f5740a7d8c915f2cac28d8ed2bdc986f3142d905"
+  },
+  "static": {
+    "parentScripts": "14/14 exact",
+    "embeddedScripts": "55/55 exact",
+    "embeddedCSS": "20/20 exact",
+    "uniqueNodeSyntax": "42/42 PASS",
+    "embeddedPages": 5,
+    "reference": "original R12 preview ZIP byte comparison"
+  },
+  "model": {
+    "fresh": "21/21 PASS",
+    "scope": "dynamic before/after and magnetics physical model relations; mg-causal UI adapter NOT_RUN",
+    "method": "Node require original tutorial-labs-edu15r12.js, dynamic-motor-model.js and magnetics-model.js; evaluate before/after 11 dynamic and 10 magnetic cases; compare physical expectations",
+    "ids": [
+      "dm-start",
+      "dm-time",
+      "dm-inertia",
+      "dm-load",
+      "dm-slip",
+      "dm-net",
+      "dm-stall",
+      "dm-stop",
+      "dm-power",
+      "dm-vf",
+      "dm-point",
+      "mg-core",
+      "mg-direction",
+      "mg-voltage",
+      "mg-flux",
+      "mg-bh",
+      "mg-frequency",
+      "mg-saturation",
+      "mg-linear",
+      "mg-harmonics",
+      "mg-energy"
+    ]
+  },
+  "browser": "BLOCKED net::ERR_BLOCKED_BY_ADMINISTRATOR at file://; no bypass",
+  "windowsEdge": "NOT_RUN",
+  "historical": {
+    "R13R14R15": "handoff records only",
+    "R17": "independent verification log only; 2126-source tree 8d5aca316f903181b5c3fcedf2675e3087219fb1 and separate repair tree a42198984136188d71df2583eb9ce970acc580aa not acquired",
+    "R53R54": "original archives not acquired",
+    "R19R20": "not acquired"
+  },
+  "previousRecovery": "89 historical exact source variants in R11-R12 recovery ZIP SHA256 532d25e3ab08e7cf0362cd51b4ac1546aabc4402c21d619b1e06fe525194fde8; permanent Library upload blocked. Partial individual anchors here."
+}

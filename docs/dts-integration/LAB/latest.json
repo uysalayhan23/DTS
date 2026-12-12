@@ -2,19 +2,39 @@
   "schema": "dts-lane-pointer-v1",
   "lane": "LAB",
   "owner": "Motorlar ve transformatörler: deney, model, CGI ve pedagojik kaynaklar",
-  "status": "BUTUNLESIK_ADAY",
+  "status": "ADAY",
   "candidate": {
-    "commit": "291e896b2a1094133a7afeebc36ca0dc64d19ef9",
-    "tree": "2455737259deb11770fe5a5eb422cbaddb2bed88"
+    "commit": "c27073e831d0fd392a9e6419ef797ad0ad01ac00",
+    "tree": "8f6ac04ad6ece85dbf6778a61dbd8854b9ba7369",
+    "parent": "291e896b2a1094133a7afeebc36ca0dc64d19ef9"
   },
-  "history": "docs/dts-integration/LAB/history/291e896b2a1094133a7afeebc36ca0dc64d19ef9.json",
-  "next": "No repeat of 62-file overlay; publish only new real cumulative delta if needed.",
-  "handoff": {
-    "commit": "8eece4611b882691446f138a4a051c3eae48777a",
-    "tree": "920bd3bc96c67a19c0e2a66b5bd3eebc78688aca",
-    "manifest": "qa/k4-cycles-release/integration/ana-handoff/lab-final-delta.json",
-    "blob": "445a9699c8eb614ae9243dc08b3a2251db862274"
+  "history": "docs/dts-integration/LAB/history/c27073e831d0fd392a9e6419ef797ad0ad01ac00.json",
+  "historyBlob": "ac8ec003b38a06c5da1bdde0be8c8a016d1b5ea5",
+  "previousCandidate": "291e896b2a1094133a7afeebc36ca0dc64d19ef9",
+  "previousReceivedIn": "052871bc12c380224d847e7bebc4dd75ba11af44",
+  "previousHandoff": "8eece4611b882691446f138a4a051c3eae48777a",
+  "previousDeltaCount": 62,
+  "incrementalDeltaCount": 1,
+  "deltaCount": 1,
+  "delta": {
+    "path": "docs/dts-integration/LAB/carriers/c27073e831d0fd392a9e6419ef797ad0ad01ac00/delta.json",
+    "blob": "b274b7c126556bdbf2eb946145e28ef26de77740",
+    "format": "path/before/after mode/type/sha",
+    "count": 1
   },
-  "receivedIn": "4196f728f669437364c3917d68ac56489a2e31b1",
-  "deltaCount": 62
+  "preservation": {
+    "archive": "DTS-LAB-Ilk-Dersler-R12.html",
+    "sha256": "f06711af903df1c555b0c2c9e51bb83ed51c5bb251877ab77e5f88dc112bc5ba",
+    "locator": "docs/dts-integration/LAB/carriers/c27073e831d0fd392a9e6419ef797ad0ad01ac00/manifest.json",
+    "manifestBlob": "db748c349254131b5cb68aafdce6cead12e89d88",
+    "readback": "Candidate full source re-read; metadata tree readback required",
+    "individualOriginalVariants": 24
+  },
+  "receivedIn": null,
+  "next": "ANA receive exactly one historical course source addition from LAB candidate; LAB recover remaining original variants and later source if new locator available; otherwise compare R12 existing instruction behaviors against K4 without overwriting newer models.",
+  "openGates": [
+    "R13–R54 original source recovery; R12 original test and full manifest; R19 and R20 reconstructed chain",
+    "K4 historical course semantic overlap and integration review; ANA dashboard link and main return; package allowlist",
+    "Native browser/file:// blocked; Windows/Edge; actual combined full regression/check/gate/package/CRC; CGI Q1–Q4 and final product acceptance"
+  ]
 }
