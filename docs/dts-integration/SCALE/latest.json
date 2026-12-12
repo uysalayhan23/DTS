@@ -4,30 +4,28 @@
   "owner": "Fiziksel ölçüler, terminal geometrisi, kütüphane ve çalışma uzayı oranları",
   "status": "ADAY",
   "candidate": {
-    "commit": "56b5469c5f409d04408ce14e61676fb08a9a5ef6",
-    "tree": "60f8585b51d00ac3383095a59936ba1242f73b2b",
-    "parent": "3ece3bcf3c1a2ec32c0041132789461095ffa56c"
+    "commit": "6dff5a7bb6af5baacaf3e82427d87dd541c9b1f3",
+    "tree": "ca6a5b581dff2145a61eff0404b561aef93b25fe",
+    "parent": "56b5469c5f409d04408ce14e61676fb08a9a5ef6"
   },
   "base": {
     "commit": "b2c7d6534a0427d99fafa1db155d1d89fbbb820f",
     "tree": "076cd1de72c66111366f3b4627f65e412ffe80f4"
   },
-  "history": "docs/dts-integration/SCALE/history/56b5469c5f409d04408ce14e61676fb08a9a5ef6.json",
-  "historyBlob": "07e951a817f9abdeff81e816047c44afc3fa35df",
-  "previousCandidate": "3ece3bcf3c1a2ec32c0041132789461095ffa56c",
-  "previousHistory": "docs/dts-integration/SCALE/history/3ece3bcf3c1a2ec32c0041132789461095ffa56c.json",
-  "deltaCount": 6,
+  "history": "docs/dts-integration/SCALE/history/6dff5a7bb6af5baacaf3e82427d87dd541c9b1f3.json",
+  "historyBlob": "9e4c7ec253722d47d1725f3a1241e28e61effddd",
+  "previousCandidate": "56b5469c5f409d04408ce14e61676fb08a9a5ef6",
+  "previousHistory": "docs/dts-integration/SCALE/history/56b5469c5f409d04408ce14e61676fb08a9a5ef6.json",
+  "deltaCount": 9,
   "delta": {
-    "path": "docs/dts-integration/SCALE/carriers/56b5469c5f409d04408ce14e61676fb08a9a5ef6/manifest.json",
-    "blob": "35937ade9345d1907a7a5e760134ad78edf6ef3a"
+    "path": "docs/dts-integration/SCALE/carriers/6dff5a7bb6af5baacaf3e82427d87dd541c9b1f3/manifest.json",
+    "blob": "7bdc50f11b4a9f6d3b86e6d70f601f7df7075b72"
   },
   "preservation": {
-    "manifest": "docs/dts-integration/SCALE/carriers/56b5469c5f409d04408ce14e61676fb08a9a5ef6/manifest.json",
-    "previousManifest": "docs/dts-integration/SCALE/carriers/3ece3bcf3c1a2ec32c0041132789461095ffa56c/manifest.json",
-    "scope": "Six cumulative source paths; 3 old B22 source anchors, 1 new exact merged symbols carrier, 2 exact QA anchors; previous B22 evidence retained",
-    "archive": null,
-    "readback": "Candidate full tree 5143 blobs, 5140 unchanged from B22; exact six cumulative changes; no deletions"
+    "manifest": "docs/dts-integration/SCALE/carriers/6dff5a7bb6af5baacaf3e82427d87dd541c9b1f3/manifest.json",
+    "previousManifest": "docs/dts-integration/SCALE/carriers/56b5469c5f409d04408ce14e61676fb08a9a5ef6/manifest.json",
+    "scope": "Nine cumulative paths, five new exact carriers and four previous anchors; original compressed delta remains in main."
   },
-  "scope": "B16-B22 plus recovered historic 3RV evidence and ET4420 hit fix; not full R12/B15",
-  "next": "ANA receive exact six-path B23 overlay; recover remaining historical QA final-runtime-delta and B15 original 95 patches/21 blocks; verify exact independent PID/PLC/motor/ACDC source/entry. Do not copy whole historic QA tree or ANA/SEC sources."
+  "scope": "B16-B23 plus historical WAZ5 CAD records and evidence UI (B24); not full R12/B15",
+  "next": "ANA receive cumulative 9-path B24 delta with asset packaging and index revision adaptation; recover exact historical STEP/DXF and deterministic STEP ZIP repair, then B15 original patches/blocks and independent PID/PLC/motor/ACDC entries."
 }
