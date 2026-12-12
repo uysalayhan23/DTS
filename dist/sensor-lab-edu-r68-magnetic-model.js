@@ -1,0 +1,7 @@
+(function(root){'use strict';
+const defaults=Object.freeze({frequency:50,current:20,distance:.1,length:1,spacing:.01,pitch:.1,angle:0,gradient:0,sourceR:100,inputR:100000,twisted:true});
+const sinc=x=>Math.abs(x)<1e-4?1-x*x/6+x**4/120:Math.sin(x)/x;
+const moment=x=>Math.abs(x)<1e-3?x/3-x**3/30+x**5/840:(Math.sin(x)-x*Math.cos(x))/(x*x);
+function solve(p={}){const c={...defaults,...p};for(const [k,l,h] of [['frequency',1,100000],['current',0,100],['distance',.02,2],['length',.1,5],['spacing',.001,.02],['pitch',.02,.5],['angle',0,360],['gradient',-1,1],['sourceR',0,10000],['inputR',1000,10000000]])if(!Number.isFinite(c[k])||c[k]<l||c[k]>h)throw RangeError(k);if(typeof c.twisted!=='boolean')throw TypeError('twisted');const a=c.angle*Math.PI/180,z=c.twisted?Math.PI*c.length/c.pitch:0,theta=a+z,area=c.length*c.spacing,weighted=area*((1+c.gradient/2)*Math.cos(theta)*sinc(z)-c.gradient/2*Math.sin(theta)*moment(z)),B=2e-7*c.current/c.distance,flux=B*weighted,emf=2*Math.PI*c.frequency*flux,loaded=emf*c.inputR/(c.inputR+c.sourceR),straight=area*(1+c.gradient/2)*Math.cos(a),local=x=>c.spacing*(1+c.gradient*x/c.length)*Math.cos(a+(c.twisted?2*Math.PI*x/c.pitch:0));return {area,weighted,B,flux,emf,loaded,rms:Math.abs(loaded),straight,turns:c.twisted?c.length/c.pitch:0,local,instant:t=>-Math.SQRT2*loaded*Math.cos(t)};}
+const api={defaults,solve};if(typeof module==='object'&&module.exports)module.exports=api;else root.SENMagnetic=api;
+})(globalThis);

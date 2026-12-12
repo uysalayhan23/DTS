@@ -1,0 +1,18 @@
+/* SEN14-R7. Ideal educational 4-wire complementary output + two independent inputs. */
+(function(root,factory){if(typeof module==='object'&&module.exports)module.exports=factory(require('./sensor-lab-sen14r5-model.js'));else root.SEN14R7=factory(root.SEN14R5)})(globalThis,function(R5){'use strict';
+const DT=.1, END=120, START=20, FAULT=40;
+const terminals=['P','M','BN','BU','BK','WH','I1','C1','I2','C2'];
+function bounded(x,a,b){if(!Number.isFinite(x)||x<a||x>b)throw RangeError('parameter');return x;}
+function simulate(p={}){const {pol='PNP',supply=24,r1=4700,r2=4700,cable=100,pulse=65,tau1=2,tau2=2,filter1=4,filter2=4,scan=20,phase=10,fault='bounce',faultChannel=1,period=6}=p;
+if(!['PNP','NPN'].includes(pol)||!['none','bounce','open','resistive'].includes(fault)||![1,2].includes(faultChannel))throw RangeError('mode');
+[[supply,12,30],[r1,1000,8200],[r2,1000,8200],[cable,0,800],[pulse,1,95],[tau1,.1,15],[tau2,.1,15],[filter1,0,20],[filter2,0,20],[scan,1,40],[phase,0,scan-.1],[period,2,20]].forEach(a=>bounded(...a));
+if(!Number.isInteger(scan)||[pulse,phase,period,filter1,filter2].some(x=>Math.abs(x*10-Math.round(x*10))>1e-7))throw RangeError('time grid');
+const rs=[r1,r2],taus=[tau1,tau2],fs=[filter1,filter2],hi=rs.map(r=>Math.max(2.5,13800/r)),lo=rs.map(r=>3800/r);const rail=pol==='PNP'?0:supply;
+const cache=new Map();function electric(target,ch,kind){if(kind==='open')return {i:0,u:0,drop:null,signalV:null,inputV:null,kind};const R=cable+(kind==='resistive'?1000:0),key=[target,ch,R].join(':');if(cache.has(key))return cache.get(key);const a=R5.solve({n:4,pol,supply,target,resistance:rs[ch]+R}).inputs[ch];if(a.current===null)throw Error('invalid preset');const i=a.current,u=i>0?1.2+i*rs[ch]/1000:0,drop=i*R/1000,sign=pol==='PNP'?1:-1;const e={i,u,drop,signalV:rail+sign*(u+drop),inputV:rail+sign*u,kind};cache.set(key,e);return e;}
+const state=rs.map((_,ch)=>{let q=electric(false,ch,'none').i,b=q>=hi[ch]?1:0;return {q,b,f:b,pending:null,since:0,image:null,prev:q};});const rows=[],samples=[];
+for(let k=0;k<=1200;k++){const t=k/10,target=k>=200&&k<200+Math.round(pulse*10);const sampled=k>=Math.round(phase*10)&&(k-Math.round(phase*10))%(scan*10)===0;const channels=state.map((s,ch)=>{let kind='none';if(ch+1===faultChannel&&k>=400){kind=fault==='bounce'?((k-400)%Math.round(period*10)<Math.round(period*5)?'open':'none'):fault;}const e=electric(target,ch,kind);if(k)s.q=s.prev+(s.q-s.prev)*Math.exp(-DT/taus[ch]);s.prev=e.i;if(s.q>=hi[ch])s.b=1;else if(s.q<=lo[ch])s.b=0;
+if(s.b===s.f)s.pending=null;else{if(s.pending!==s.b){s.pending=s.b;s.since=k;}if(k-s.since>=Math.round(fs[ch]*10)){s.f=s.b;s.pending=null;}}
+if(sampled)s.image=s.f;return {...e,q:s.q,di:s.b,filtered:s.f,image:s.image,command:ch===0?target:!target};});const nodes={P:supply,M:0,BN:supply,BU:0,BK:channels[0].signalV,WH:channels[1].signalV,I1:channels[0].inputV,C1:rail,I2:channels[1].inputV,C2:rail};rows.push({t,target,channels,nodes,sampled});if(sampled)samples.push({t,bits:channels.map(c=>c.image)});}
+const stats=rs.map((_,ch)=>{const c=rows.map(r=>r.channels[ch]);const edges=(key)=>c.slice(1).filter((v,i)=>v[key]!==c[i][key]).length;return {diEdges:edges('di'),filterEdges:edges('filtered'),imageEdges:edges('image'),firstDI:rows.find((r,i)=>i>0&&r.channels[ch].di!==rows[i-1].channels[ch].di)?.t??null};});return {rows,samples,stats,hi,lo};}
+function voltage(row,red,black){if(!terminals.includes(red)||!terminals.includes(black))throw RangeError('probe');if(red===black)return 0;const a=row.nodes[red],b=row.nodes[black];return a==null||b==null?null:a-b;}
+return Object.freeze({simulate,voltage,terminals,DT,END,START,FAULT});});

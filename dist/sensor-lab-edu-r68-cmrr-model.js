@@ -1,0 +1,7 @@
+(function(root){'use strict';
+const defaults=Object.freeze({signal:0.2,ground:2,noise:1,cmrr:60,shield:0,imbalance:0.01,isolated:false,range:5});
+function config(p){const c={...defaults,...p};for(const [k,min,max] of [['signal',-2,2],['ground',-12,12],['noise',0,5],['cmrr',20,120],['shield',0,60],['imbalance',0,0.1],['range',1,15]])if(!Number.isFinite(c[k])||c[k]<min||c[k]>max)throw new RangeError(k);if(typeof c.isolated!=='boolean')throw new TypeError('isolated');return c;}
+function sample(p,phase=0){const c=config(p);if(!Number.isFinite(phase))throw new RangeError('phase');const ac=c.noise*Math.pow(10,-c.shield/20)*Math.sin(phase),dc=c.isolated?0:c.ground,cm=dc+ac,converted=ac*c.imbalance,diff=c.signal+converted,plus=cm+diff/2,minus=cm-diff/2,leak=cm*Math.pow(10,-c.cmrr/20),valid=Math.abs(plus)<=c.range&&Math.abs(minus)<=c.range;return {ac,dc,cm,converted,diff,plus,minus,leak,valid,reading:valid?diff+leak:null,error:valid?converted+leak:null};}
+function sweep(p,n=120){if(!Number.isInteger(n)||n<4||n>4096)throw new RangeError('n');const rows=Array.from({length:n},(_,i)=>sample(p,2*Math.PI*i/n)),valid=rows.every(r=>r.valid);return {rows,valid,rms:valid?Math.sqrt(rows.reduce((s,r)=>s+r.error*r.error,0)/n):null,peak:valid?Math.max(...rows.map(r=>Math.abs(r.error))):null};}
+const api={defaults,config,sample,sweep};if(typeof module==='object'&&module.exports)module.exports=api;else root.SENCmrr=api;
+})(globalThis);

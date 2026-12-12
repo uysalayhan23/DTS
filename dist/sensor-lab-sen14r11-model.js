@@ -1,0 +1,14 @@
+(function(root){'use strict';const base=typeof module==='object'&&module.exports?require('./sensor-lab-sen04-models.js'):root.SEN04;
+const R=t=>base.resistance(t),T=r=>base.temperature(r);
+// NIST Monograph 175 table 7.3.1, coefficients in microvolts; restrict to -100..500 C.
+const neg=[0,39.450128025,0.023622373598,-3.2858906784e-4,-4.9904828777e-6,-6.7509059173e-8,-5.7410327428e-10,-3.1088872894e-12,-1.0451609365e-14,-1.9889266878e-17,-1.6322697486e-20];
+const pos=[-17.600413686,38.921204975,.018558770032,-9.9457592874e-5,3.1840945719e-7,-5.6072844889e-10,5.6075059059e-13,-3.2020720003e-16,9.7151147152e-20,-1.2104721275e-23];
+function emf(t){if(!Number.isFinite(t)||t< -100||t>500)return null;if(t===0)return 0;return ( (t<0?neg:pos).reduceRight((v,c)=>v*t+c,0)+(t>0?118.5976*Math.exp(-.0001183432*(t-126.9686)**2):0))/1000;}
+function inv(e){if(!Number.isFinite(e)||e<emf(-100)-1e-10||e>emf(500)+1e-10)return null;let l=-100,h=500;for(let j=0;j<45;j++){let m=(l+h)/2;if(emf(m)<e)l=m;else h=m;}return(l+h)/2;}
+function electrical(r,p){const {mode='kelvin',a=2,b=2,c=2,exc=1,bridge=1,open=false}=p;if(open)return {valid:false,reason:'Açık devre',i:0,power:0,signal:null,estimate:null,read:null,returnI:0};let i,s,est,ret,need;
+ if(mode==='bridge2'||mode==='bridge3'){const upper=100+(mode==='bridge3'?a:0),lower=r+b+(mode==='bridge2'?a:0),left=bridge*lower/(upper+lower);i=bridge/(upper+lower)*1000;s=(left-bridge/2)*1000;est=100*left/(bridge-left);ret=i;need=bridge;}
+ else {i=exc;ret=mode==='current3'?2*i:i;need=(i*(r+a)+ret*b)/1000;if(mode==='current3')need=Math.max(need,(i*c+ret*b)/1000);if(need>5)return {valid:false,reason:'5 V uyum sınırı',i:null,power:null,signal:null,estimate:null,read:null,returnI:null,need};est=r+(mode==='current2'?a+b:mode==='current3'?a-c:0);s=i*est;}
+ const read=T(est);return {valid:read!==null,reason:read===null?'Sıcaklık aralığı dışı':'Geçerli',i,returnI:ret,power:i*i*r/1000,signal:s,estimate:est,read,need};}
+function rtd(p){const {ambient=100,theta=.5,tau=3}=p,dt=.05;let temp=ambient;return Array.from({length:401},(_,k)=>{const e=electrical(R(temp),p),row={t:k*dt,ambient,temp,r:R(temp),...e,error:e.read===null?null:e.read-ambient};if(e.power!==null)temp+=(ambient+theta*e.power-temp)*(1-Math.exp(-dt/tau));return row;});}
+function tc(p){const {hot=200,cold=65,tau=3,bias=0,cjc=true,reverse=false,open=false}=p;return Array.from({length:401},(_,k)=>{const t=k*.05,actual=t<2?25:cold,sensed=25+(cold-25)*(1-Math.exp(-Math.max(0,t-2)/tau))+bias;const raw=open?null:(reverse?-1:1)*(emf(hot)-emf(actual)),comp=cjc?emf(sensed):0;const corrected=raw===null||comp===null?null:raw+comp;const read=inv(corrected);return {t,hot,actual,sensed,raw,comp,corrected,read,error:read===null?null:read-hot,valid:read!==null};});}
+const api={R,T,emf,inv,electrical,rtd,tc};if(typeof module==='object'&&module.exports)module.exports=api;else root.SEN14R11=api;})(globalThis);

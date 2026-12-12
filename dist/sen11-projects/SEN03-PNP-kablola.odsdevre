@@ -1,0 +1,70 @@
+{
+  "version": 7,
+  "symbolNorm": "IEC",
+  "workspaceMode": "control",
+  "name": "SEN-03 PNP sensör röle deneyi · Kabloları kur",
+  "components": [
+    {
+      "id": "g1",
+      "typeId": "arduino-bench-supply",
+      "x": 120,
+      "y": 100,
+      "rotation": 0,
+      "ref": "G1",
+      "state": false,
+      "dcVoltage": 24
+    },
+    {
+      "id": "s1",
+      "typeId": "proximity",
+      "x": 420,
+      "y": 100,
+      "rotation": 0,
+      "ref": "B1",
+      "state": false,
+      "outputType": "PNP",
+      "sensing": {
+        "target": "metal",
+        "range": 4,
+        "distance": 8,
+        "offset": 0,
+        "face": "right",
+        "auto": false
+      }
+    },
+    {
+      "id": "k1",
+      "typeId": "coil-relay",
+      "x": 720,
+      "y": 100,
+      "rotation": 0,
+      "ref": "K1",
+      "state": false
+    },
+    {
+      "id": "ka1",
+      "typeId": "contact-no",
+      "x": 720,
+      "y": 340,
+      "rotation": 0,
+      "ref": "K1",
+      "state": false
+    },
+    {
+      "id": "h1",
+      "typeId": "lamp-green",
+      "x": 1000,
+      "y": 340,
+      "rotation": 0,
+      "ref": "H1",
+      "state": false
+    }
+  ],
+  "wires": [],
+  "junctions": [],
+  "colorRoles": {
+    "#e53935": "+24V",
+    "#111827": "0V",
+    "#808080": "CONTROL"
+  }
+}

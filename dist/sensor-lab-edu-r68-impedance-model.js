@@ -1,0 +1,13 @@
+(function(root){'use strict';
+const defaults=Object.freeze({signal:.2,ground:2,noise:1,frequency:1000,rsP:1000,rsN:1000,riP:1000000,riN:1000000,cp:10,cn:10,cmrr:80,knee:100,range:5});
+const limits={signal:[-2,2],ground:[-12,12],noise:[0,5],frequency:[0,100000],rsP:[0,100000],rsN:[0,100000],riP:[10000,10000000],riN:[10000,10000000],cp:[0,1000],cn:[0,1000],cmrr:[40,120],knee:[10,10000],range:[1,15]};
+const add=(a,b)=>[a[0]+b[0],a[1]+b[1]],sub=(a,b)=>[a[0]-b[0],a[1]-b[1]],scale=(a,s)=>[a[0]*s,a[1]*s],mul=(a,b)=>[a[0]*b[0]-a[1]*b[1],a[0]*b[1]+a[1]*b[0]],mag=a=>Math.hypot(...a),inv=(a,b)=>[a/(a*a+b*b),-b/(a*a+b*b)];
+function config(p={}){const c={...defaults,...p};for(const [k,[lo,hi]] of Object.entries(limits))if(!Number.isFinite(c[k])||c[k]<lo||c[k]>hi)throw RangeError(k);return c;}
+function arm(rs,ri,cap,f){return inv(1+rs/ri,2*Math.PI*f*rs*cap*1e-9);}
+// Input-referred intrinsic common-mode leakage: a bounded 40 dB shelf, not a device datasheet.
+function intrinsic(c,f){return scale(mul([1,f/c.knee],inv(1,f/(100*c.knee))),10**(-c.cmrr/20));}
+function response(p={},f){const c=config(p);f=f??c.frequency;if(!Number.isFinite(f)||f<0||f>100000)throw RangeError('frequency');const hp=arm(c.rsP,c.riP,c.cp,f),hn=arm(c.rsN,c.riN,c.cn,f),avg=scale(add(hp,hn),.5),conversion=sub(hp,hn),leak=mul(avg,intrinsic(c,f)),total=add(conversion,leak),differential=add(avg,scale(mul(conversion,intrinsic(c,f)),.25));return {hp,hn,avg,conversion,leak,total,differential,cmrr:mag(total)===0?Infinity:20*Math.log10(mag(differential)/mag(total)),intrinsicDb:-20*Math.log10(mag(intrinsic(c,f)))};}
+function evaluate(p={}){const c=config(p),dc=response(c,0),ac=response(c),vp=dc.hp[0]*(c.ground+c.signal/2),vn=dc.hn[0]*(c.ground-c.signal/2),bias=vp-vn+intrinsic(c,0)[0]*(vp+vn)/2-c.signal,peak=c.frequency===0?0:c.noise*mag(ac.total),valid=Math.abs(vp)+(c.frequency===0?0:c.noise*mag(ac.hp))<=c.range&&Math.abs(vn)+(c.frequency===0?0:c.noise*mag(ac.hn))<=c.range;return {c,dc,ac,vp,vn,bias,peak,valid,rms:valid?Math.hypot(bias,peak/Math.SQRT2):null};}
+function sample(e,phase){if(!Number.isFinite(phase))throw RangeError('phase');const at=a=>e.c.frequency===0?0:e.c.noise*(a[0]*Math.cos(phase)-a[1]*Math.sin(phase)),vp=e.vp+at(e.ac.hp),vn=e.vn+at(e.ac.hn),error=e.bias+at(e.ac.total),valid=Math.abs(vp)<=e.c.range&&Math.abs(vn)<=e.c.range;return {vp,vn,conversion:at(e.ac.conversion),leak:at(e.ac.leak),error:valid?error:null,reading:valid?e.c.signal+error:null,valid};}
+const api={defaults,limits,config,arm,response,evaluate,sample};if(typeof module==='object'&&module.exports)module.exports=api;else root.SENImpedance=api;
+})(globalThis);

@@ -1,0 +1,3 @@
+(function(root){'use strict';const P=typeof module==='object'&&module.exports?require('./sensor-lab-sen05-project.js'):root.SEN05Project;
+// Live checked original blob fad216d543822f281c17d8ffe38a030053bfec8e. Derivatives for the native editor, not a solver implementation.
+const variants={ready:[],signal:['wire14'],reference:['wire15'],measure:['wire16']};function make(kind){if(!Object.hasOwn(variants,kind))throw Error('Bilinmeyen alıştırma');const p=P.make(false);p.name='SEN10 V20 teşhis '+kind;p.wires=p.wires.filter(w=>!variants[kind].includes(w.id));return p;}const api={make,variants};if(typeof module==='object'&&module.exports)module.exports=api;else root.SEN10Native=api;})(globalThis);
