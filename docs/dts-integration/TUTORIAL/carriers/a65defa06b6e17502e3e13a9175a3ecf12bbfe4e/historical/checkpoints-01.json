@@ -1,0 +1,2488 @@
+{
+  "schema": "dts-tutorial-historical-checkpoints-v1",
+  "lane": "TUTORIAL",
+  "candidate": "a65defa06b6e17502e3e13a9175a3ecf12bbfe4e",
+  "base": {
+    "commit": "a55433366b3e44b45eed7364fede6d4cffffe807",
+    "tree": "b01ff2c48534d6a5d36feb66d0e6fa082742e654"
+  },
+  "snapshots": [
+    {
+      "commit": "3df68075f2af5a9c637bb9d4006e006a30181cc3",
+      "tree": "887d044d429003fea11c97a6c52fcb11902a98a9",
+      "parent": [
+        "a55433366b3e44b45eed7364fede6d4cffffe807"
+      ],
+      "entries": [
+        {
+          "path": "dist/conductors.js",
+          "before": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "c0c6df5b9fe401b504f6c70bfd081c9463e78792"
+          },
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "3ccaf4d4761bb126c033f0deab4ef8e53e230b38"
+          },
+          "anchor": "docs/dts-integration/TUTORIAL/carriers/a65defa06b6e17502e3e13a9175a3ecf12bbfe4e/historical/100644-3ccaf4d4761bb126c033f0deab4ef8e53e230b38.blob"
+        },
+        {
+          "path": "dist/instruments.js",
+          "before": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "d8a8a60fdbf42c322d16dea5f6b7260d501540a9"
+          },
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "3f782a31c6288d3e06cfdd0162d994226337b422"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/3f782a31c6288d3e06cfdd0162d994226337b422.blob"
+        },
+        {
+          "path": "dist/tutorial-next-batch-i.js",
+          "before": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "df426ea3726fcef73a47a4e07e90a7fcab06ed7d"
+          },
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "84317b8ed5389e44c8f6b826c95ab459556486f6"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/84317b8ed5389e44c8f6b826c95ab459556486f6.blob"
+        },
+        {
+          "path": "dist/tutorial-practice-guide-batch-n.js",
+          "before": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "e3dbf22d63607423e876b15c0414a48648a59f80"
+          },
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "8265fbe3c3f2f2775f07f5a7ab00a5e02aa54885"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/8265fbe3c3f2f2775f07f5a7ab00a5e02aa54885.blob"
+        },
+        {
+          "path": "tests/tutorial-et4420-outline-native.test.cjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "40756367d82dc58ce9204f614ebdbf4bb285ff53"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/40756367d82dc58ce9204f614ebdbf4bb285ff53.blob"
+        },
+        {
+          "path": "tests/tutorial-next-batch-i-v11920.test.cjs",
+          "before": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "4d74b4d4e671b1211199a655757df299eea90dd2"
+          },
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "b253b3b2a949bc424f9647b3d7bec3be04cd2b6c"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/b253b3b2a949bc424f9647b3d7bec3be04cd2b6c.blob"
+        },
+        {
+          "path": "tests/tutorial-sen-hmt-rtd-native.test.cjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "bdc825f4381633dd0b0223d9e5e495a107e5ff39"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/bdc825f4381633dd0b0223d9e5e495a107e5ff39.blob"
+        },
+        {
+          "path": "tests/tutorial-tx11-bridge-fault.test.cjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "5fea01369cc37e2df1becc07dfa345840f9a73a5"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/5fea01369cc37e2df1becc07dfa345840f9a73a5.blob"
+        },
+        {
+          "path": "tests/tutorial-waz5-connected-input.test.cjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "669319a2183ccc3245350c1025fe6c72b9770cb7"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/669319a2183ccc3245350c1025fe6c72b9770cb7.blob"
+        }
+      ],
+      "deletions": [],
+      "fullFileCount": 4593
+    },
+    {
+      "commit": "1e05ba2a2003c0d9ccbc77ab7cb5e2221c3f8fb7",
+      "tree": "15b7acc8eb921bfed3663899e51d61f3fd8ddfda",
+      "parent": [
+        "3abc3ffe832c233ef051d37db3a7734dbe52928b"
+      ],
+      "entries": [
+        {
+          "path": "dist/arduino-runtime.js",
+          "before": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "4e41de0baac9c28eb288793c49870f77864673e4"
+          },
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "c8fd25673d91d427ce9735d2a6c78b9132e70707"
+          },
+          "anchor": "docs/dts-integration/TUTORIAL/carriers/a65defa06b6e17502e3e13a9175a3ecf12bbfe4e/historical/100644-c8fd25673d91d427ce9735d2a6c78b9132e70707.blob"
+        },
+        {
+          "path": "dist/conductors.js",
+          "before": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "c0c6df5b9fe401b504f6c70bfd081c9463e78792"
+          },
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "f6929c86835d82f3a090eba783ddd03b66c9569c"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/f6929c86835d82f3a090eba783ddd03b66c9569c.blob"
+        },
+        {
+          "path": "dist/current-model.js",
+          "before": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "401666179b716294fc98be85f4e4c64a28f496bd"
+          },
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "87f3e79406a600b4891e1d56efd5a0ae34857072"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/87f3e79406a600b4891e1d56efd5a0ae34857072.blob"
+        },
+        {
+          "path": "dist/instruments.js",
+          "before": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "d8a8a60fdbf42c322d16dea5f6b7260d501540a9"
+          },
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "3f782a31c6288d3e06cfdd0162d994226337b422"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/3f782a31c6288d3e06cfdd0162d994226337b422.blob"
+        },
+        {
+          "path": "dist/sensors.js",
+          "before": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "138ba61d8bb2d184a969b1ae5a9060d03ed6dd81"
+          },
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "89dbee12a709447377c9b0d46c5c6e48428e871f"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/89dbee12a709447377c9b0d46c5c6e48428e871f.blob"
+        },
+        {
+          "path": "dist/simulation.js",
+          "before": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "5c8bb3b047b2bee6e5e185d73987003dbf8835a3"
+          },
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "23e934a8e34d7ed726d1980e1c0e0c66c8045e7a"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/23e934a8e34d7ed726d1980e1c0e0c66c8045e7a.blob"
+        },
+        {
+          "path": "dist/tutorial-next-batch-i.js",
+          "before": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "df426ea3726fcef73a47a4e07e90a7fcab06ed7d"
+          },
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "84317b8ed5389e44c8f6b826c95ab459556486f6"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/84317b8ed5389e44c8f6b826c95ab459556486f6.blob"
+        },
+        {
+          "path": "dist/tutorial-pedagogy.js",
+          "before": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "e18b758941b2f02344b2a5623f8a66214b0f4922"
+          },
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "7b27bf4e899848f3e23f1908c0b86e524c6f11ba"
+          },
+          "anchor": "docs/dts-integration/TUTORIAL/carriers/a65defa06b6e17502e3e13a9175a3ecf12bbfe4e/historical/100644-7b27bf4e899848f3e23f1908c0b86e524c6f11ba.blob"
+        },
+        {
+          "path": "dist/tutorial-practice-guide-batch-n.js",
+          "before": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "e3dbf22d63607423e876b15c0414a48648a59f80"
+          },
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "8265fbe3c3f2f2775f07f5a7ab00a5e02aa54885"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/8265fbe3c3f2f2775f07f5a7ab00a5e02aa54885.blob"
+        },
+        {
+          "path": "tests/tutorial-bpw34-native-measurement.test.cjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "0a6c60aa83f4585a7533524121209b07c34a6265"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/0a6c60aa83f4585a7533524121209b07c34a6265.blob"
+        },
+        {
+          "path": "tests/tutorial-et4420-outline-native.test.cjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "40756367d82dc58ce9204f614ebdbf4bb285ff53"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/40756367d82dc58ce9204f614ebdbf4bb285ff53.blob"
+        },
+        {
+          "path": "tests/tutorial-fiber-pir.test.cjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "79692148c0fa8ce640d3ad01f18b97bb299a48a4"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/79692148c0fa8ce640d3ad01f18b97bb299a48a4.blob"
+        },
+        {
+          "path": "tests/tutorial-hall-construction-guide.test.cjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "782ea0e2783c892a7ecda664f38b9112834c218b"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/782ea0e2783c892a7ecda664f38b9112834c218b.blob"
+        },
+        {
+          "path": "tests/tutorial-hall-target-net-guide.test.cjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "007572fc3b6b74ef77869176f7d60fc3f10347ab"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/007572fc3b6b74ef77869176f7d60fc3f10347ab.blob"
+        },
+        {
+          "path": "tests/tutorial-ldr-independent-net-guide.test.cjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "1ed84dd30191b3ac87d11e707adb552ef6606462"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/1ed84dd30191b3ac87d11e707adb552ef6606462.blob"
+        },
+        {
+          "path": "tests/tutorial-lm35-outline-rail-guide.test.cjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "260720f027721ca6e517e7cce1a136952d066551"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/260720f027721ca6e517e7cce1a136952d066551.blob"
+        },
+        {
+          "path": "tests/tutorial-next-batch-i-v11920.test.cjs",
+          "before": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "4d74b4d4e671b1211199a655757df299eea90dd2"
+          },
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "b253b3b2a949bc424f9647b3d7bec3be04cd2b6c"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/b253b3b2a949bc424f9647b3d7bec3be04cd2b6c.blob"
+        },
+        {
+          "path": "tests/tutorial-optical-mode-lessons.test.cjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "22a521466a4d3ce2508d68356d8acdb7fdc87383"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/22a521466a4d3ce2508d68356d8acdb7fdc87383.blob"
+        },
+        {
+          "path": "tests/tutorial-opto-isolation-guide.test.cjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "6edea4115c7427395781100e938fb63f3103d9a1"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/6edea4115c7427395781100e938fb63f3103d9a1.blob"
+        },
+        {
+          "path": "tests/tutorial-proximity-dual-output.test.cjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "79f3a19875ce28483db469e2e2b0805e0cce68c7"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/79f3a19875ce28483db469e2e2b0805e0cce68c7.blob"
+        },
+        {
+          "path": "tests/tutorial-proximity-reference-conversion.test.cjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "054bf8986cec4dd0b894072d234eaa174735243f"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/054bf8986cec4dd0b894072d234eaa174735243f.blob"
+        },
+        {
+          "path": "tests/tutorial-proximity-single-output.test.cjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "087a6fb072357bbd3c169bf6a7324e029703c5cb"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/087a6fb072357bbd3c169bf6a7324e029703c5cb.blob"
+        },
+        {
+          "path": "tests/tutorial-reed-5v-fault-guide.test.cjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "9f9a16a4ca6fb7ac3a98331ec975e17a048deffa"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/9f9a16a4ca6fb7ac3a98331ec975e17a048deffa.blob"
+        },
+        {
+          "path": "tests/tutorial-sen-hmt-rtd-native.test.cjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "bdc825f4381633dd0b0223d9e5e495a107e5ff39"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/bdc825f4381633dd0b0223d9e5e495a107e5ff39.blob"
+        },
+        {
+          "path": "tests/tutorial-temperature-outline-guards.test.cjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "aa4c0c711eab767f933894f05b483a04703a1aae"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/aa4c0c711eab767f933894f05b483a04703a1aae.blob"
+        },
+        {
+          "path": "tests/tutorial-tx11-bridge-fault.test.cjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "5fea01369cc37e2df1becc07dfa345840f9a73a5"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/5fea01369cc37e2df1becc07dfa345840f9a73a5.blob"
+        },
+        {
+          "path": "tests/tutorial-waz5-connected-input.test.cjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "669319a2183ccc3245350c1025fe6c72b9770cb7"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/669319a2183ccc3245350c1025fe6c72b9770cb7.blob"
+        }
+      ],
+      "deletions": [],
+      "fullFileCount": 4606
+    },
+    {
+      "commit": "9cc123073ceac0fcab6419859e3225bf591574d3",
+      "tree": "d1fc3864d27c96ff7c1b6c7f0f787cdeaa6070a5",
+      "parent": [
+        "41653c6479f096e1865054fc12d574c187ff69f0"
+      ],
+      "entries": [
+        {
+          "path": "dist/app.js",
+          "before": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "ab5de52067b28f1050a228709d9af0c5e20a694a"
+          },
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "77a96c2c6adbb10dd293b6485b20e970b70125a3"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/77a96c2c6adbb10dd293b6485b20e970b70125a3.blob"
+        },
+        {
+          "path": "dist/arduino-library.js",
+          "before": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "cda60d36b207d2b96f5fa2d190cc2545e239f7e6"
+          },
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "d78bba0a52931579b25ede828866cd850ef8c423"
+          },
+          "anchor": "docs/dts-integration/TUTORIAL/carriers/a65defa06b6e17502e3e13a9175a3ecf12bbfe4e/historical/100644-d78bba0a52931579b25ede828866cd850ef8c423.blob"
+        },
+        {
+          "path": "dist/arduino-runtime.js",
+          "before": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "4e41de0baac9c28eb288793c49870f77864673e4"
+          },
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "db6080613e6418dca9ae5c2ab2bc9d8cd714e004"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/db6080613e6418dca9ae5c2ab2bc9d8cd714e004.blob"
+        },
+        {
+          "path": "dist/conductors.js",
+          "before": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "c0c6df5b9fe401b504f6c70bfd081c9463e78792"
+          },
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "f6929c86835d82f3a090eba783ddd03b66c9569c"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/f6929c86835d82f3a090eba783ddd03b66c9569c.blob"
+        },
+        {
+          "path": "dist/current-model.js",
+          "before": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "401666179b716294fc98be85f4e4c64a28f496bd"
+          },
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "87f3e79406a600b4891e1d56efd5a0ae34857072"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/87f3e79406a600b4891e1d56efd5a0ae34857072.blob"
+        },
+        {
+          "path": "dist/instruments.js",
+          "before": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "d8a8a60fdbf42c322d16dea5f6b7260d501540a9"
+          },
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "3f782a31c6288d3e06cfdd0162d994226337b422"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/3f782a31c6288d3e06cfdd0162d994226337b422.blob"
+        },
+        {
+          "path": "dist/sensors.js",
+          "before": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "138ba61d8bb2d184a969b1ae5a9060d03ed6dd81"
+          },
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "89dbee12a709447377c9b0d46c5c6e48428e871f"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/89dbee12a709447377c9b0d46c5c6e48428e871f.blob"
+        },
+        {
+          "path": "dist/simulation.js",
+          "before": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "5c8bb3b047b2bee6e5e185d73987003dbf8835a3"
+          },
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "23e934a8e34d7ed726d1980e1c0e0c66c8045e7a"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/23e934a8e34d7ed726d1980e1c0e0c66c8045e7a.blob"
+        },
+        {
+          "path": "dist/tutorial-next-batch-i.js",
+          "before": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "df426ea3726fcef73a47a4e07e90a7fcab06ed7d"
+          },
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "84317b8ed5389e44c8f6b826c95ab459556486f6"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/84317b8ed5389e44c8f6b826c95ab459556486f6.blob"
+        },
+        {
+          "path": "dist/tutorial-pedagogy.js",
+          "before": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "e18b758941b2f02344b2a5623f8a66214b0f4922"
+          },
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "356bd7e745aa0779178948e499eadc88925abbcf"
+          },
+          "anchor": "docs/dts-integration/TUTORIAL/carriers/a65defa06b6e17502e3e13a9175a3ecf12bbfe4e/historical/100644-356bd7e745aa0779178948e499eadc88925abbcf.blob"
+        },
+        {
+          "path": "dist/tutorial-practice-guide-batch-n.js",
+          "before": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "e3dbf22d63607423e876b15c0414a48648a59f80"
+          },
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "8265fbe3c3f2f2775f07f5a7ab00a5e02aa54885"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/8265fbe3c3f2f2775f07f5a7ab00a5e02aa54885.blob"
+        },
+        {
+          "path": "tests/tutorial-assessment141.test.cjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "a6524a088b10d70b56390bf03d2e0ece7d150d24"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/a6524a088b10d70b56390bf03d2e0ece7d150d24.blob"
+        },
+        {
+          "path": "tests/tutorial-assessment142.test.cjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "01d61d3b88c38ae879480586f961a38be0b0a5e2"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/01d61d3b88c38ae879480586f961a38be0b0a5e2.blob"
+        },
+        {
+          "path": "tests/tutorial-bpw34-native-measurement.test.cjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "0a6c60aa83f4585a7533524121209b07c34a6265"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/0a6c60aa83f4585a7533524121209b07c34a6265.blob"
+        },
+        {
+          "path": "tests/tutorial-co139.test.cjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "110465a9c1a8252f2025d64a4f0c497e5a119a76"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/110465a9c1a8252f2025d64a4f0c497e5a119a76.blob"
+        },
+        {
+          "path": "tests/tutorial-et4420-outline-native.test.cjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "40756367d82dc58ce9204f614ebdbf4bb285ff53"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/40756367d82dc58ce9204f614ebdbf4bb285ff53.blob"
+        },
+        {
+          "path": "tests/tutorial-fiber-pir.test.cjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "79692148c0fa8ce640d3ad01f18b97bb299a48a4"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/79692148c0fa8ce640d3ad01f18b97bb299a48a4.blob"
+        },
+        {
+          "path": "tests/tutorial-flame.test.cjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "c57920a00d8977d86e48d878a39740225d5939d1"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/c57920a00d8977d86e48d878a39740225d5939d1.blob"
+        },
+        {
+          "path": "tests/tutorial-gas138.test.cjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "b217a3490d101daa3211c473c92be38b36b02694"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/b217a3490d101daa3211c473c92be38b36b02694.blob"
+        },
+        {
+          "path": "tests/tutorial-hall-construction-guide.test.cjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "782ea0e2783c892a7ecda664f38b9112834c218b"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/782ea0e2783c892a7ecda664f38b9112834c218b.blob"
+        },
+        {
+          "path": "tests/tutorial-hall-target-net-guide.test.cjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "007572fc3b6b74ef77869176f7d60fc3f10347ab"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/007572fc3b6b74ef77869176f7d60fc3f10347ab.blob"
+        },
+        {
+          "path": "tests/tutorial-ldr-independent-net-guide.test.cjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "1ed84dd30191b3ac87d11e707adb552ef6606462"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/1ed84dd30191b3ac87d11e707adb552ef6606462.blob"
+        },
+        {
+          "path": "tests/tutorial-ldr137.test.cjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "b23a3774db706f289520ca4acbcb5019187b3292"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/b23a3774db706f289520ca4acbcb5019187b3292.blob"
+        },
+        {
+          "path": "tests/tutorial-lm35-outline-rail-guide.test.cjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "260720f027721ca6e517e7cce1a136952d066551"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/260720f027721ca6e517e7cce1a136952d066551.blob"
+        },
+        {
+          "path": "tests/tutorial-next-batch-i-v11920.test.cjs",
+          "before": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "4d74b4d4e671b1211199a655757df299eea90dd2"
+          },
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "b253b3b2a949bc424f9647b3d7bec3be04cd2b6c"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/b253b3b2a949bc424f9647b3d7bec3be04cd2b6c.blob"
+        },
+        {
+          "path": "tests/tutorial-optical-mode-lessons.test.cjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "22a521466a4d3ce2508d68356d8acdb7fdc87383"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/22a521466a4d3ce2508d68356d8acdb7fdc87383.blob"
+        },
+        {
+          "path": "tests/tutorial-opto-isolation-guide.test.cjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "6edea4115c7427395781100e938fb63f3103d9a1"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/6edea4115c7427395781100e938fb63f3103d9a1.blob"
+        },
+        {
+          "path": "tests/tutorial-pressure140.test.cjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "d62cc8e976c34a3c20d285becba3c18d7331e4c4"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/d62cc8e976c34a3c20d285becba3c18d7331e4c4.blob"
+        },
+        {
+          "path": "tests/tutorial-proximity-dual-output.test.cjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "79f3a19875ce28483db469e2e2b0805e0cce68c7"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/79f3a19875ce28483db469e2e2b0805e0cce68c7.blob"
+        },
+        {
+          "path": "tests/tutorial-proximity-reference-conversion.test.cjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "054bf8986cec4dd0b894072d234eaa174735243f"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/054bf8986cec4dd0b894072d234eaa174735243f.blob"
+        },
+        {
+          "path": "tests/tutorial-proximity-single-output.test.cjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "087a6fb072357bbd3c169bf6a7324e029703c5cb"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/087a6fb072357bbd3c169bf6a7324e029703c5cb.blob"
+        },
+        {
+          "path": "tests/tutorial-reed-5v-fault-guide.test.cjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "9f9a16a4ca6fb7ac3a98331ec975e17a048deffa"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/9f9a16a4ca6fb7ac3a98331ec975e17a048deffa.blob"
+        },
+        {
+          "path": "tests/tutorial-sen-hmt-rtd-native.test.cjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "bdc825f4381633dd0b0223d9e5e495a107e5ff39"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/bdc825f4381633dd0b0223d9e5e495a107e5ff39.blob"
+        },
+        {
+          "path": "tests/tutorial-sensor-concept-batch01.test.cjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "26fa88b81e36fb07455577ced92a9d92ee4aea8e"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/26fa88b81e36fb07455577ced92a9d92ee4aea8e.blob"
+        },
+        {
+          "path": "tests/tutorial-sensor-concept-batch02.test.cjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "74063070ea1a2815024bc80fe19621de34640eb3"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/74063070ea1a2815024bc80fe19621de34640eb3.blob"
+        },
+        {
+          "path": "tests/tutorial-slot-optical.test.cjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "f5116d706b17e38dd30278d85f86b450c2a73eb2"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/f5116d706b17e38dd30278d85f86b450c2a73eb2.blob"
+        },
+        {
+          "path": "tests/tutorial-temperature-outline-guards.test.cjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "aa4c0c711eab767f933894f05b483a04703a1aae"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/aa4c0c711eab767f933894f05b483a04703a1aae.blob"
+        },
+        {
+          "path": "tests/tutorial-tx11-bridge-fault.test.cjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "5fea01369cc37e2df1becc07dfa345840f9a73a5"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/5fea01369cc37e2df1becc07dfa345840f9a73a5.blob"
+        },
+        {
+          "path": "tests/tutorial-waz5-connected-input.test.cjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "669319a2183ccc3245350c1025fe6c72b9770cb7"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/669319a2183ccc3245350c1025fe6c72b9770cb7.blob"
+        }
+      ],
+      "deletions": [],
+      "fullFileCount": 4616
+    },
+    {
+      "commit": "4583397ae9e910f138b4a28e82db0a741dad6ee8",
+      "tree": "0d6fd4839b7ade920c7a233ecc8a5ffd9354e141",
+      "parent": [
+        "ab1c5ed49a3384c354053339a74884f376dbe511"
+      ],
+      "entries": [
+        {
+          "path": "dist/app.js",
+          "before": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "ab5de52067b28f1050a228709d9af0c5e20a694a"
+          },
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "77a96c2c6adbb10dd293b6485b20e970b70125a3"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/77a96c2c6adbb10dd293b6485b20e970b70125a3.blob"
+        },
+        {
+          "path": "dist/arduino-library.js",
+          "before": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "cda60d36b207d2b96f5fa2d190cc2545e239f7e6"
+          },
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "d78bba0a52931579b25ede828866cd850ef8c423"
+          },
+          "anchor": "docs/dts-integration/TUTORIAL/carriers/a65defa06b6e17502e3e13a9175a3ecf12bbfe4e/historical/100644-d78bba0a52931579b25ede828866cd850ef8c423.blob"
+        },
+        {
+          "path": "dist/arduino-runtime.js",
+          "before": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "4e41de0baac9c28eb288793c49870f77864673e4"
+          },
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "db6080613e6418dca9ae5c2ab2bc9d8cd714e004"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/db6080613e6418dca9ae5c2ab2bc9d8cd714e004.blob"
+        },
+        {
+          "path": "dist/conductors.js",
+          "before": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "c0c6df5b9fe401b504f6c70bfd081c9463e78792"
+          },
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "f6929c86835d82f3a090eba783ddd03b66c9569c"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/f6929c86835d82f3a090eba783ddd03b66c9569c.blob"
+        },
+        {
+          "path": "dist/current-model.js",
+          "before": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "401666179b716294fc98be85f4e4c64a28f496bd"
+          },
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "87f3e79406a600b4891e1d56efd5a0ae34857072"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/87f3e79406a600b4891e1d56efd5a0ae34857072.blob"
+        },
+        {
+          "path": "dist/instruments.js",
+          "before": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "d8a8a60fdbf42c322d16dea5f6b7260d501540a9"
+          },
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "3f782a31c6288d3e06cfdd0162d994226337b422"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/3f782a31c6288d3e06cfdd0162d994226337b422.blob"
+        },
+        {
+          "path": "dist/sensors.js",
+          "before": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "138ba61d8bb2d184a969b1ae5a9060d03ed6dd81"
+          },
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "89dbee12a709447377c9b0d46c5c6e48428e871f"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/89dbee12a709447377c9b0d46c5c6e48428e871f.blob"
+        },
+        {
+          "path": "dist/simulation.js",
+          "before": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "5c8bb3b047b2bee6e5e185d73987003dbf8835a3"
+          },
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "23e934a8e34d7ed726d1980e1c0e0c66c8045e7a"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/23e934a8e34d7ed726d1980e1c0e0c66c8045e7a.blob"
+        },
+        {
+          "path": "dist/tutorial-next-batch-i.js",
+          "before": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "df426ea3726fcef73a47a4e07e90a7fcab06ed7d"
+          },
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "84317b8ed5389e44c8f6b826c95ab459556486f6"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/84317b8ed5389e44c8f6b826c95ab459556486f6.blob"
+        },
+        {
+          "path": "dist/tutorial-pedagogy.js",
+          "before": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "e18b758941b2f02344b2a5623f8a66214b0f4922"
+          },
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "19fad99835dc8875da18e950d3bd3065e930346f"
+          },
+          "anchor": "docs/dts-integration/TUTORIAL/carriers/a65defa06b6e17502e3e13a9175a3ecf12bbfe4e/historical/100644-19fad99835dc8875da18e950d3bd3065e930346f.blob"
+        },
+        {
+          "path": "dist/tutorial-practice-guide-batch-n.js",
+          "before": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "e3dbf22d63607423e876b15c0414a48648a59f80"
+          },
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "8265fbe3c3f2f2775f07f5a7ab00a5e02aa54885"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/8265fbe3c3f2f2775f07f5a7ab00a5e02aa54885.blob"
+        },
+        {
+          "path": "tests/tutorial-assessment141.test.cjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "a6524a088b10d70b56390bf03d2e0ece7d150d24"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/a6524a088b10d70b56390bf03d2e0ece7d150d24.blob"
+        },
+        {
+          "path": "tests/tutorial-assessment142.test.cjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "01d61d3b88c38ae879480586f961a38be0b0a5e2"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/01d61d3b88c38ae879480586f961a38be0b0a5e2.blob"
+        },
+        {
+          "path": "tests/tutorial-bpw34-native-measurement.test.cjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "0a6c60aa83f4585a7533524121209b07c34a6265"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/0a6c60aa83f4585a7533524121209b07c34a6265.blob"
+        },
+        {
+          "path": "tests/tutorial-co139.test.cjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "110465a9c1a8252f2025d64a4f0c497e5a119a76"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/110465a9c1a8252f2025d64a4f0c497e5a119a76.blob"
+        },
+        {
+          "path": "tests/tutorial-electronics-concept-batch01.test.cjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "2a3c756d8a8f4f59558b1c54c58ac3bd68d2370b"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/2a3c756d8a8f4f59558b1c54c58ac3bd68d2370b.blob"
+        },
+        {
+          "path": "tests/tutorial-et4420-outline-native.test.cjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "40756367d82dc58ce9204f614ebdbf4bb285ff53"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/40756367d82dc58ce9204f614ebdbf4bb285ff53.blob"
+        },
+        {
+          "path": "tests/tutorial-fiber-pir.test.cjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "79692148c0fa8ce640d3ad01f18b97bb299a48a4"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/79692148c0fa8ce640d3ad01f18b97bb299a48a4.blob"
+        },
+        {
+          "path": "tests/tutorial-flame.test.cjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "c57920a00d8977d86e48d878a39740225d5939d1"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/c57920a00d8977d86e48d878a39740225d5939d1.blob"
+        },
+        {
+          "path": "tests/tutorial-foundations-concept-batch01.test.cjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "1e6d7b5bd94491c902b8f2a27fe3e943579cee02"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/1e6d7b5bd94491c902b8f2a27fe3e943579cee02.blob"
+        },
+        {
+          "path": "tests/tutorial-gas138.test.cjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "b217a3490d101daa3211c473c92be38b36b02694"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/b217a3490d101daa3211c473c92be38b36b02694.blob"
+        },
+        {
+          "path": "tests/tutorial-hall-construction-guide.test.cjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "782ea0e2783c892a7ecda664f38b9112834c218b"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/782ea0e2783c892a7ecda664f38b9112834c218b.blob"
+        },
+        {
+          "path": "tests/tutorial-hall-target-net-guide.test.cjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "007572fc3b6b74ef77869176f7d60fc3f10347ab"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/007572fc3b6b74ef77869176f7d60fc3f10347ab.blob"
+        },
+        {
+          "path": "tests/tutorial-installation-concept-batch01.test.cjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "1bd20fc7c745b1bd0290df8e946f2b2efd0d0a6e"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/1bd20fc7c745b1bd0290df8e946f2b2efd0d0a6e.blob"
+        },
+        {
+          "path": "tests/tutorial-ldr-independent-net-guide.test.cjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "1ed84dd30191b3ac87d11e707adb552ef6606462"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/1ed84dd30191b3ac87d11e707adb552ef6606462.blob"
+        },
+        {
+          "path": "tests/tutorial-ldr137.test.cjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "b23a3774db706f289520ca4acbcb5019187b3292"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/b23a3774db706f289520ca4acbcb5019187b3292.blob"
+        },
+        {
+          "path": "tests/tutorial-lm35-outline-rail-guide.test.cjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "260720f027721ca6e517e7cce1a136952d066551"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/260720f027721ca6e517e7cce1a136952d066551.blob"
+        },
+        {
+          "path": "tests/tutorial-next-batch-i-v11920.test.cjs",
+          "before": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "4d74b4d4e671b1211199a655757df299eea90dd2"
+          },
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "b253b3b2a949bc424f9647b3d7bec3be04cd2b6c"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/b253b3b2a949bc424f9647b3d7bec3be04cd2b6c.blob"
+        },
+        {
+          "path": "tests/tutorial-optical-mode-lessons.test.cjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "22a521466a4d3ce2508d68356d8acdb7fdc87383"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/22a521466a4d3ce2508d68356d8acdb7fdc87383.blob"
+        },
+        {
+          "path": "tests/tutorial-opto-isolation-guide.test.cjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "6edea4115c7427395781100e938fb63f3103d9a1"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/6edea4115c7427395781100e938fb63f3103d9a1.blob"
+        },
+        {
+          "path": "tests/tutorial-pressure140.test.cjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "d62cc8e976c34a3c20d285becba3c18d7331e4c4"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/d62cc8e976c34a3c20d285becba3c18d7331e4c4.blob"
+        },
+        {
+          "path": "tests/tutorial-proximity-dual-output.test.cjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "79f3a19875ce28483db469e2e2b0805e0cce68c7"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/79f3a19875ce28483db469e2e2b0805e0cce68c7.blob"
+        },
+        {
+          "path": "tests/tutorial-proximity-reference-conversion.test.cjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "054bf8986cec4dd0b894072d234eaa174735243f"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/054bf8986cec4dd0b894072d234eaa174735243f.blob"
+        },
+        {
+          "path": "tests/tutorial-proximity-single-output.test.cjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "087a6fb072357bbd3c169bf6a7324e029703c5cb"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/087a6fb072357bbd3c169bf6a7324e029703c5cb.blob"
+        },
+        {
+          "path": "tests/tutorial-reed-5v-fault-guide.test.cjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "9f9a16a4ca6fb7ac3a98331ec975e17a048deffa"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/9f9a16a4ca6fb7ac3a98331ec975e17a048deffa.blob"
+        },
+        {
+          "path": "tests/tutorial-sen-hmt-rtd-native.test.cjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "bdc825f4381633dd0b0223d9e5e495a107e5ff39"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/bdc825f4381633dd0b0223d9e5e495a107e5ff39.blob"
+        },
+        {
+          "path": "tests/tutorial-sensor-concept-batch01.test.cjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "26fa88b81e36fb07455577ced92a9d92ee4aea8e"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/26fa88b81e36fb07455577ced92a9d92ee4aea8e.blob"
+        },
+        {
+          "path": "tests/tutorial-sensor-concept-batch02.test.cjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "74063070ea1a2815024bc80fe19621de34640eb3"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/74063070ea1a2815024bc80fe19621de34640eb3.blob"
+        },
+        {
+          "path": "tests/tutorial-slot-optical.test.cjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "f5116d706b17e38dd30278d85f86b450c2a73eb2"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/f5116d706b17e38dd30278d85f86b450c2a73eb2.blob"
+        },
+        {
+          "path": "tests/tutorial-temperature-outline-guards.test.cjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "aa4c0c711eab767f933894f05b483a04703a1aae"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/aa4c0c711eab767f933894f05b483a04703a1aae.blob"
+        },
+        {
+          "path": "tests/tutorial-tx11-bridge-fault.test.cjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "5fea01369cc37e2df1becc07dfa345840f9a73a5"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/5fea01369cc37e2df1becc07dfa345840f9a73a5.blob"
+        },
+        {
+          "path": "tests/tutorial-waz5-connected-input.test.cjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "669319a2183ccc3245350c1025fe6c72b9770cb7"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/669319a2183ccc3245350c1025fe6c72b9770cb7.blob"
+        },
+        {
+          "path": "tests/tutorial-workshop-concept-batch01.test.cjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "18f5eaf5b228f6b1c6598a3a8d87f08f7880f8a7"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/18f5eaf5b228f6b1c6598a3a8d87f08f7880f8a7.blob"
+        }
+      ],
+      "deletions": [],
+      "fullFileCount": 4620
+    },
+    {
+      "commit": "83af762b4e8f8798b5f0be3ef04b1b35fabff11e",
+      "tree": "cd343a075b70f0e6c2561d3222b4da17043258cc",
+      "parent": [
+        "2eb9163c60b82b4d2923d0f14cdc19d022fcbbe5"
+      ],
+      "entries": [
+        {
+          "path": "dist/app.js",
+          "before": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "ab5de52067b28f1050a228709d9af0c5e20a694a"
+          },
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "77a96c2c6adbb10dd293b6485b20e970b70125a3"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/77a96c2c6adbb10dd293b6485b20e970b70125a3.blob"
+        },
+        {
+          "path": "dist/arduino-library.js",
+          "before": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "cda60d36b207d2b96f5fa2d190cc2545e239f7e6"
+          },
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "d78bba0a52931579b25ede828866cd850ef8c423"
+          },
+          "anchor": "docs/dts-integration/TUTORIAL/carriers/a65defa06b6e17502e3e13a9175a3ecf12bbfe4e/historical/100644-d78bba0a52931579b25ede828866cd850ef8c423.blob"
+        },
+        {
+          "path": "dist/arduino-runtime.js",
+          "before": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "4e41de0baac9c28eb288793c49870f77864673e4"
+          },
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "db6080613e6418dca9ae5c2ab2bc9d8cd714e004"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/db6080613e6418dca9ae5c2ab2bc9d8cd714e004.blob"
+        },
+        {
+          "path": "dist/conductors.js",
+          "before": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "c0c6df5b9fe401b504f6c70bfd081c9463e78792"
+          },
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "f6929c86835d82f3a090eba783ddd03b66c9569c"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/f6929c86835d82f3a090eba783ddd03b66c9569c.blob"
+        },
+        {
+          "path": "dist/current-model.js",
+          "before": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "401666179b716294fc98be85f4e4c64a28f496bd"
+          },
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "87f3e79406a600b4891e1d56efd5a0ae34857072"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/87f3e79406a600b4891e1d56efd5a0ae34857072.blob"
+        },
+        {
+          "path": "dist/instruments.js",
+          "before": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "d8a8a60fdbf42c322d16dea5f6b7260d501540a9"
+          },
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "3f782a31c6288d3e06cfdd0162d994226337b422"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/3f782a31c6288d3e06cfdd0162d994226337b422.blob"
+        },
+        {
+          "path": "dist/sensors.js",
+          "before": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "138ba61d8bb2d184a969b1ae5a9060d03ed6dd81"
+          },
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "89dbee12a709447377c9b0d46c5c6e48428e871f"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/89dbee12a709447377c9b0d46c5c6e48428e871f.blob"
+        },
+        {
+          "path": "dist/simulation.js",
+          "before": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "5c8bb3b047b2bee6e5e185d73987003dbf8835a3"
+          },
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "23e934a8e34d7ed726d1980e1c0e0c66c8045e7a"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/23e934a8e34d7ed726d1980e1c0e0c66c8045e7a.blob"
+        },
+        {
+          "path": "dist/tutorial-next-batch-i.js",
+          "before": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "df426ea3726fcef73a47a4e07e90a7fcab06ed7d"
+          },
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "84317b8ed5389e44c8f6b826c95ab459556486f6"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/84317b8ed5389e44c8f6b826c95ab459556486f6.blob"
+        },
+        {
+          "path": "dist/tutorial-pedagogy.js",
+          "before": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "e18b758941b2f02344b2a5623f8a66214b0f4922"
+          },
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "ae7bc55ff4fc2fdc8a2648ef8f230889c2f04b50"
+          },
+          "anchor": "docs/dts-integration/TUTORIAL/carriers/a65defa06b6e17502e3e13a9175a3ecf12bbfe4e/historical/100644-ae7bc55ff4fc2fdc8a2648ef8f230889c2f04b50.blob"
+        },
+        {
+          "path": "dist/tutorial-practice-guide-batch-n.js",
+          "before": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "e3dbf22d63607423e876b15c0414a48648a59f80"
+          },
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "8265fbe3c3f2f2775f07f5a7ab00a5e02aa54885"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/8265fbe3c3f2f2775f07f5a7ab00a5e02aa54885.blob"
+        },
+        {
+          "path": "tests/tutorial-assessment141.test.cjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "a6524a088b10d70b56390bf03d2e0ece7d150d24"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/a6524a088b10d70b56390bf03d2e0ece7d150d24.blob"
+        },
+        {
+          "path": "tests/tutorial-assessment142.test.cjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "01d61d3b88c38ae879480586f961a38be0b0a5e2"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/01d61d3b88c38ae879480586f961a38be0b0a5e2.blob"
+        },
+        {
+          "path": "tests/tutorial-bpw34-native-measurement.test.cjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "0a6c60aa83f4585a7533524121209b07c34a6265"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/0a6c60aa83f4585a7533524121209b07c34a6265.blob"
+        },
+        {
+          "path": "tests/tutorial-co139.test.cjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "110465a9c1a8252f2025d64a4f0c497e5a119a76"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/110465a9c1a8252f2025d64a4f0c497e5a119a76.blob"
+        },
+        {
+          "path": "tests/tutorial-control-digital-concept-batch01.test.cjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "50a9c7194ed9e63be9dfb72791fd83085fa2eef1"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/50a9c7194ed9e63be9dfb72791fd83085fa2eef1.blob"
+        },
+        {
+          "path": "tests/tutorial-electronics-concept-batch01.test.cjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "2a3c756d8a8f4f59558b1c54c58ac3bd68d2370b"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/2a3c756d8a8f4f59558b1c54c58ac3bd68d2370b.blob"
+        },
+        {
+          "path": "tests/tutorial-et4420-outline-native.test.cjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "40756367d82dc58ce9204f614ebdbf4bb285ff53"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/40756367d82dc58ce9204f614ebdbf4bb285ff53.blob"
+        },
+        {
+          "path": "tests/tutorial-fiber-pir.test.cjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "79692148c0fa8ce640d3ad01f18b97bb299a48a4"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/79692148c0fa8ce640d3ad01f18b97bb299a48a4.blob"
+        },
+        {
+          "path": "tests/tutorial-flame.test.cjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "c57920a00d8977d86e48d878a39740225d5939d1"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/c57920a00d8977d86e48d878a39740225d5939d1.blob"
+        },
+        {
+          "path": "tests/tutorial-foundations-concept-batch01.test.cjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "1e6d7b5bd94491c902b8f2a27fe3e943579cee02"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/1e6d7b5bd94491c902b8f2a27fe3e943579cee02.blob"
+        },
+        {
+          "path": "tests/tutorial-gas138.test.cjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "b217a3490d101daa3211c473c92be38b36b02694"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/b217a3490d101daa3211c473c92be38b36b02694.blob"
+        },
+        {
+          "path": "tests/tutorial-hall-construction-guide.test.cjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "782ea0e2783c892a7ecda664f38b9112834c218b"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/782ea0e2783c892a7ecda664f38b9112834c218b.blob"
+        },
+        {
+          "path": "tests/tutorial-hall-target-net-guide.test.cjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "007572fc3b6b74ef77869176f7d60fc3f10347ab"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/007572fc3b6b74ef77869176f7d60fc3f10347ab.blob"
+        },
+        {
+          "path": "tests/tutorial-installation-concept-batch01.test.cjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "1bd20fc7c745b1bd0290df8e946f2b2efd0d0a6e"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/1bd20fc7c745b1bd0290df8e946f2b2efd0d0a6e.blob"
+        },
+        {
+          "path": "tests/tutorial-ldr-independent-net-guide.test.cjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "1ed84dd30191b3ac87d11e707adb552ef6606462"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/1ed84dd30191b3ac87d11e707adb552ef6606462.blob"
+        },
+        {
+          "path": "tests/tutorial-ldr137.test.cjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "b23a3774db706f289520ca4acbcb5019187b3292"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/b23a3774db706f289520ca4acbcb5019187b3292.blob"
+        },
+        {
+          "path": "tests/tutorial-lm35-outline-rail-guide.test.cjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "260720f027721ca6e517e7cce1a136952d066551"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/260720f027721ca6e517e7cce1a136952d066551.blob"
+        },
+        {
+          "path": "tests/tutorial-next-batch-i-v11920.test.cjs",
+          "before": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "4d74b4d4e671b1211199a655757df299eea90dd2"
+          },
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "b253b3b2a949bc424f9647b3d7bec3be04cd2b6c"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/b253b3b2a949bc424f9647b3d7bec3be04cd2b6c.blob"
+        },
+        {
+          "path": "tests/tutorial-optical-mode-lessons.test.cjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "22a521466a4d3ce2508d68356d8acdb7fdc87383"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/22a521466a4d3ce2508d68356d8acdb7fdc87383.blob"
+        },
+        {
+          "path": "tests/tutorial-opto-isolation-guide.test.cjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "6edea4115c7427395781100e938fb63f3103d9a1"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/6edea4115c7427395781100e938fb63f3103d9a1.blob"
+        },
+        {
+          "path": "tests/tutorial-plc-panel-concept-batch01.test.cjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "c257697ce6be49e69c38f725d8a9c5ec1c7665ae"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/c257697ce6be49e69c38f725d8a9c5ec1c7665ae.blob"
+        },
+        {
+          "path": "tests/tutorial-pressure140.test.cjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "d62cc8e976c34a3c20d285becba3c18d7331e4c4"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/d62cc8e976c34a3c20d285becba3c18d7331e4c4.blob"
+        },
+        {
+          "path": "tests/tutorial-proximity-dual-output.test.cjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "79f3a19875ce28483db469e2e2b0805e0cce68c7"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/79f3a19875ce28483db469e2e2b0805e0cce68c7.blob"
+        },
+        {
+          "path": "tests/tutorial-proximity-reference-conversion.test.cjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "054bf8986cec4dd0b894072d234eaa174735243f"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/054bf8986cec4dd0b894072d234eaa174735243f.blob"
+        },
+        {
+          "path": "tests/tutorial-proximity-single-output.test.cjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "087a6fb072357bbd3c169bf6a7324e029703c5cb"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/087a6fb072357bbd3c169bf6a7324e029703c5cb.blob"
+        },
+        {
+          "path": "tests/tutorial-reed-5v-fault-guide.test.cjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "9f9a16a4ca6fb7ac3a98331ec975e17a048deffa"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/9f9a16a4ca6fb7ac3a98331ec975e17a048deffa.blob"
+        },
+        {
+          "path": "tests/tutorial-sen-hmt-rtd-native.test.cjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "bdc825f4381633dd0b0223d9e5e495a107e5ff39"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/bdc825f4381633dd0b0223d9e5e495a107e5ff39.blob"
+        },
+        {
+          "path": "tests/tutorial-sensor-concept-batch01.test.cjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "26fa88b81e36fb07455577ced92a9d92ee4aea8e"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/26fa88b81e36fb07455577ced92a9d92ee4aea8e.blob"
+        },
+        {
+          "path": "tests/tutorial-sensor-concept-batch02.test.cjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "74063070ea1a2815024bc80fe19621de34640eb3"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/74063070ea1a2815024bc80fe19621de34640eb3.blob"
+        },
+        {
+          "path": "tests/tutorial-slot-optical.test.cjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "f5116d706b17e38dd30278d85f86b450c2a73eb2"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/f5116d706b17e38dd30278d85f86b450c2a73eb2.blob"
+        },
+        {
+          "path": "tests/tutorial-temperature-outline-guards.test.cjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "aa4c0c711eab767f933894f05b483a04703a1aae"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/aa4c0c711eab767f933894f05b483a04703a1aae.blob"
+        },
+        {
+          "path": "tests/tutorial-tx11-bridge-fault.test.cjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "5fea01369cc37e2df1becc07dfa345840f9a73a5"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/5fea01369cc37e2df1becc07dfa345840f9a73a5.blob"
+        },
+        {
+          "path": "tests/tutorial-waz5-connected-input.test.cjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "669319a2183ccc3245350c1025fe6c72b9770cb7"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/669319a2183ccc3245350c1025fe6c72b9770cb7.blob"
+        },
+        {
+          "path": "tests/tutorial-workshop-concept-batch01.test.cjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "18f5eaf5b228f6b1c6598a3a8d87f08f7880f8a7"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/18f5eaf5b228f6b1c6598a3a8d87f08f7880f8a7.blob"
+        }
+      ],
+      "deletions": [],
+      "fullFileCount": 4622
+    },
+    {
+      "commit": "67a7d7c99b635936ffe9927a65510384bb69cad6",
+      "tree": "1c410d67c9d5ecdf6d4a325ac16fd3e5d874f63b",
+      "parent": [
+        "4edf165a0de5e5daa073ca58f8d55ba88f82c73d"
+      ],
+      "entries": [
+        {
+          "path": "dist/app.js",
+          "before": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "ab5de52067b28f1050a228709d9af0c5e20a694a"
+          },
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "77a96c2c6adbb10dd293b6485b20e970b70125a3"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/77a96c2c6adbb10dd293b6485b20e970b70125a3.blob"
+        },
+        {
+          "path": "dist/arduino-library.js",
+          "before": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "cda60d36b207d2b96f5fa2d190cc2545e239f7e6"
+          },
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "d78bba0a52931579b25ede828866cd850ef8c423"
+          },
+          "anchor": "docs/dts-integration/TUTORIAL/carriers/a65defa06b6e17502e3e13a9175a3ecf12bbfe4e/historical/100644-d78bba0a52931579b25ede828866cd850ef8c423.blob"
+        },
+        {
+          "path": "dist/arduino-runtime.js",
+          "before": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "4e41de0baac9c28eb288793c49870f77864673e4"
+          },
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "db6080613e6418dca9ae5c2ab2bc9d8cd714e004"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/db6080613e6418dca9ae5c2ab2bc9d8cd714e004.blob"
+        },
+        {
+          "path": "dist/conductors.js",
+          "before": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "c0c6df5b9fe401b504f6c70bfd081c9463e78792"
+          },
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "f6929c86835d82f3a090eba783ddd03b66c9569c"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/f6929c86835d82f3a090eba783ddd03b66c9569c.blob"
+        },
+        {
+          "path": "dist/current-model.js",
+          "before": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "401666179b716294fc98be85f4e4c64a28f496bd"
+          },
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "87f3e79406a600b4891e1d56efd5a0ae34857072"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/87f3e79406a600b4891e1d56efd5a0ae34857072.blob"
+        },
+        {
+          "path": "dist/instruments.js",
+          "before": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "d8a8a60fdbf42c322d16dea5f6b7260d501540a9"
+          },
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "3f782a31c6288d3e06cfdd0162d994226337b422"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/3f782a31c6288d3e06cfdd0162d994226337b422.blob"
+        },
+        {
+          "path": "dist/sensors.js",
+          "before": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "138ba61d8bb2d184a969b1ae5a9060d03ed6dd81"
+          },
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "89dbee12a709447377c9b0d46c5c6e48428e871f"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/89dbee12a709447377c9b0d46c5c6e48428e871f.blob"
+        },
+        {
+          "path": "dist/simulation.js",
+          "before": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "5c8bb3b047b2bee6e5e185d73987003dbf8835a3"
+          },
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "23e934a8e34d7ed726d1980e1c0e0c66c8045e7a"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/23e934a8e34d7ed726d1980e1c0e0c66c8045e7a.blob"
+        },
+        {
+          "path": "dist/tutorial-next-batch-i.js",
+          "before": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "df426ea3726fcef73a47a4e07e90a7fcab06ed7d"
+          },
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "84317b8ed5389e44c8f6b826c95ab459556486f6"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/84317b8ed5389e44c8f6b826c95ab459556486f6.blob"
+        },
+        {
+          "path": "dist/tutorial-pedagogy.js",
+          "before": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "e18b758941b2f02344b2a5623f8a66214b0f4922"
+          },
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "728ed4bc1df3c8af018ae56d83028a44319387f6"
+          },
+          "anchor": "docs/dts-integration/TUTORIAL/carriers/a65defa06b6e17502e3e13a9175a3ecf12bbfe4e/historical/100644-728ed4bc1df3c8af018ae56d83028a44319387f6.blob"
+        },
+        {
+          "path": "dist/tutorial-practice-guide-batch-n.js",
+          "before": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "e3dbf22d63607423e876b15c0414a48648a59f80"
+          },
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "8265fbe3c3f2f2775f07f5a7ab00a5e02aa54885"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/8265fbe3c3f2f2775f07f5a7ab00a5e02aa54885.blob"
+        },
+        {
+          "path": "tests/tutorial-assessment141.test.cjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "a6524a088b10d70b56390bf03d2e0ece7d150d24"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/a6524a088b10d70b56390bf03d2e0ece7d150d24.blob"
+        },
+        {
+          "path": "tests/tutorial-assessment142.test.cjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "01d61d3b88c38ae879480586f961a38be0b0a5e2"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/01d61d3b88c38ae879480586f961a38be0b0a5e2.blob"
+        },
+        {
+          "path": "tests/tutorial-bpw34-native-measurement.test.cjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "0a6c60aa83f4585a7533524121209b07c34a6265"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/0a6c60aa83f4585a7533524121209b07c34a6265.blob"
+        },
+        {
+          "path": "tests/tutorial-co139.test.cjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "110465a9c1a8252f2025d64a4f0c497e5a119a76"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/110465a9c1a8252f2025d64a4f0c497e5a119a76.blob"
+        },
+        {
+          "path": "tests/tutorial-control-digital-concept-batch01.test.cjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "50a9c7194ed9e63be9dfb72791fd83085fa2eef1"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/50a9c7194ed9e63be9dfb72791fd83085fa2eef1.blob"
+        },
+        {
+          "path": "tests/tutorial-electronics-concept-batch01.test.cjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "2a3c756d8a8f4f59558b1c54c58ac3bd68d2370b"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/2a3c756d8a8f4f59558b1c54c58ac3bd68d2370b.blob"
+        },
+        {
+          "path": "tests/tutorial-electronics-logic-filter-concept-batch02.test.cjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "86f45931bebc40775be6b149809bea2b864e6602"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/86f45931bebc40775be6b149809bea2b864e6602.blob"
+        },
+        {
+          "path": "tests/tutorial-et4420-outline-native.test.cjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "40756367d82dc58ce9204f614ebdbf4bb285ff53"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/40756367d82dc58ce9204f614ebdbf4bb285ff53.blob"
+        },
+        {
+          "path": "tests/tutorial-fiber-pir.test.cjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "79692148c0fa8ce640d3ad01f18b97bb299a48a4"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/79692148c0fa8ce640d3ad01f18b97bb299a48a4.blob"
+        },
+        {
+          "path": "tests/tutorial-flame.test.cjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "c57920a00d8977d86e48d878a39740225d5939d1"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/c57920a00d8977d86e48d878a39740225d5939d1.blob"
+        },
+        {
+          "path": "tests/tutorial-foundations-concept-batch01.test.cjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "1e6d7b5bd94491c902b8f2a27fe3e943579cee02"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/1e6d7b5bd94491c902b8f2a27fe3e943579cee02.blob"
+        },
+        {
+          "path": "tests/tutorial-gas138.test.cjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "b217a3490d101daa3211c473c92be38b36b02694"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/b217a3490d101daa3211c473c92be38b36b02694.blob"
+        },
+        {
+          "path": "tests/tutorial-hall-construction-guide.test.cjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "782ea0e2783c892a7ecda664f38b9112834c218b"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/782ea0e2783c892a7ecda664f38b9112834c218b.blob"
+        },
+        {
+          "path": "tests/tutorial-hall-target-net-guide.test.cjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "007572fc3b6b74ef77869176f7d60fc3f10347ab"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/007572fc3b6b74ef77869176f7d60fc3f10347ab.blob"
+        },
+        {
+          "path": "tests/tutorial-installation-concept-batch01.test.cjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "1bd20fc7c745b1bd0290df8e946f2b2efd0d0a6e"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/1bd20fc7c745b1bd0290df8e946f2b2efd0d0a6e.blob"
+        },
+        {
+          "path": "tests/tutorial-ldr-independent-net-guide.test.cjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "1ed84dd30191b3ac87d11e707adb552ef6606462"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/1ed84dd30191b3ac87d11e707adb552ef6606462.blob"
+        },
+        {
+          "path": "tests/tutorial-ldr137.test.cjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "b23a3774db706f289520ca4acbcb5019187b3292"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/b23a3774db706f289520ca4acbcb5019187b3292.blob"
+        },
+        {
+          "path": "tests/tutorial-lm35-outline-rail-guide.test.cjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "260720f027721ca6e517e7cce1a136952d066551"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/260720f027721ca6e517e7cce1a136952d066551.blob"
+        },
+        {
+          "path": "tests/tutorial-mixed-engineering-concept-batch03.test.cjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "24c25794af34a62ef16c045cee432a5dd6e75225"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/24c25794af34a62ef16c045cee432a5dd6e75225.blob"
+        },
+        {
+          "path": "tests/tutorial-next-batch-i-v11920.test.cjs",
+          "before": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "4d74b4d4e671b1211199a655757df299eea90dd2"
+          },
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "b253b3b2a949bc424f9647b3d7bec3be04cd2b6c"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/b253b3b2a949bc424f9647b3d7bec3be04cd2b6c.blob"
+        },
+        {
+          "path": "tests/tutorial-optical-mode-lessons.test.cjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "22a521466a4d3ce2508d68356d8acdb7fdc87383"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/22a521466a4d3ce2508d68356d8acdb7fdc87383.blob"
+        },
+        {
+          "path": "tests/tutorial-opto-isolation-guide.test.cjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "6edea4115c7427395781100e938fb63f3103d9a1"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/6edea4115c7427395781100e938fb63f3103d9a1.blob"
+        },
+        {
+          "path": "tests/tutorial-plc-panel-concept-batch01.test.cjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "c257697ce6be49e69c38f725d8a9c5ec1c7665ae"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/c257697ce6be49e69c38f725d8a9c5ec1c7665ae.blob"
+        },
+        {
+          "path": "tests/tutorial-pressure140.test.cjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "d62cc8e976c34a3c20d285becba3c18d7331e4c4"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/d62cc8e976c34a3c20d285becba3c18d7331e4c4.blob"
+        },
+        {
+          "path": "tests/tutorial-proximity-dual-output.test.cjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "79f3a19875ce28483db469e2e2b0805e0cce68c7"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/79f3a19875ce28483db469e2e2b0805e0cce68c7.blob"
+        },
+        {
+          "path": "tests/tutorial-proximity-reference-conversion.test.cjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "054bf8986cec4dd0b894072d234eaa174735243f"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/054bf8986cec4dd0b894072d234eaa174735243f.blob"
+        },
+        {
+          "path": "tests/tutorial-proximity-single-output.test.cjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "087a6fb072357bbd3c169bf6a7324e029703c5cb"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/087a6fb072357bbd3c169bf6a7324e029703c5cb.blob"
+        },
+        {
+          "path": "tests/tutorial-reed-5v-fault-guide.test.cjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "9f9a16a4ca6fb7ac3a98331ec975e17a048deffa"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/9f9a16a4ca6fb7ac3a98331ec975e17a048deffa.blob"
+        },
+        {
+          "path": "tests/tutorial-sen-hmt-rtd-native.test.cjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "bdc825f4381633dd0b0223d9e5e495a107e5ff39"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/bdc825f4381633dd0b0223d9e5e495a107e5ff39.blob"
+        },
+        {
+          "path": "tests/tutorial-sensor-concept-batch01.test.cjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "26fa88b81e36fb07455577ced92a9d92ee4aea8e"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/26fa88b81e36fb07455577ced92a9d92ee4aea8e.blob"
+        },
+        {
+          "path": "tests/tutorial-sensor-concept-batch02.test.cjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "74063070ea1a2815024bc80fe19621de34640eb3"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/74063070ea1a2815024bc80fe19621de34640eb3.blob"
+        },
+        {
+          "path": "tests/tutorial-slot-optical.test.cjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "f5116d706b17e38dd30278d85f86b450c2a73eb2"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/f5116d706b17e38dd30278d85f86b450c2a73eb2.blob"
+        },
+        {
+          "path": "tests/tutorial-temperature-outline-guards.test.cjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "aa4c0c711eab767f933894f05b483a04703a1aae"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/aa4c0c711eab767f933894f05b483a04703a1aae.blob"
+        },
+        {
+          "path": "tests/tutorial-tx11-bridge-fault.test.cjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "5fea01369cc37e2df1becc07dfa345840f9a73a5"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/5fea01369cc37e2df1becc07dfa345840f9a73a5.blob"
+        },
+        {
+          "path": "tests/tutorial-waz5-connected-input.test.cjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "669319a2183ccc3245350c1025fe6c72b9770cb7"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/669319a2183ccc3245350c1025fe6c72b9770cb7.blob"
+        },
+        {
+          "path": "tests/tutorial-workshop-concept-batch01.test.cjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "18f5eaf5b228f6b1c6598a3a8d87f08f7880f8a7"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/18f5eaf5b228f6b1c6598a3a8d87f08f7880f8a7.blob"
+        },
+        {
+          "path": "tests/tutorial-workshop-installation-concept-batch02.test.cjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "sha": "e644150cdecf4ce8335fd302d234eb8d5a32e041"
+          },
+          "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/e644150cdecf4ce8335fd302d234eb8d5a32e041.blob"
+        }
+      ],
+      "deletions": [],
+      "fullFileCount": 4625
+    }
+  ],
+  "oldANA": {
+    "commit": "2cd969a830b1f74124e51992e5200624b62ecb3d",
+    "tree": "e79aae07f252ab9bb62734f9ba36d01837278b95",
+    "scope": "four differing shared paths only; no other ANA sources",
+    "entries": [
+      {
+        "path": "dist/app.js",
+        "sha": "12dda834b4a5aa2ea8d01b20c9ba29d33b2e7cfb",
+        "mode": "100644",
+        "type": "blob",
+        "anchor": "docs/dts-integration/TUTORIAL/carriers/a65defa06b6e17502e3e13a9175a3ecf12bbfe4e/12dda834b4a5aa2ea8d01b20c9ba29d33b2e7cfb.blob"
+      },
+      {
+        "path": "dist/arduino-library.js",
+        "sha": "12586273cdcecb9006fffbbeecb807bd0354210b",
+        "mode": "100644",
+        "type": "blob",
+        "anchor": "docs/dts-integration/TUTORIAL/carriers/a65defa06b6e17502e3e13a9175a3ecf12bbfe4e/12586273cdcecb9006fffbbeecb807bd0354210b.blob"
+      },
+      {
+        "path": "dist/arduino-runtime.js",
+        "sha": "89b7eb41529c4a2f2f2d4aefc5c8e651b9cb0cba",
+        "mode": "100644",
+        "type": "blob",
+        "anchor": "docs/dts-integration/TUTORIAL/carriers/a65defa06b6e17502e3e13a9175a3ecf12bbfe4e/historical/100644-89b7eb41529c4a2f2f2d4aefc5c8e651b9cb0cba.blob"
+      },
+      {
+        "path": "dist/tutorial-pedagogy.js",
+        "sha": "7b27bf4e899848f3e23f1908c0b86e524c6f11ba",
+        "mode": "100644",
+        "type": "blob",
+        "anchor": "docs/dts-integration/TUTORIAL/carriers/a65defa06b6e17502e3e13a9175a3ecf12bbfe4e/historical/100644-7b27bf4e899848f3e23f1908c0b86e524c6f11ba.blob"
+      }
+    ]
+  },
+  "review": {
+    "oldANA": "30 of 34 related blobs identical; 4 different inspected. App retains flasher with LDR/BMP guards; library retains flame visual and corrected CD4511 pinout; runtime retains old MCP/LM35/reed/PIR behavior paths and adds slot/flame/LDR/gas/CO/pressure logic; all nonblank old pedagogy lines present. Source inspection only, not proof of every behavior.",
+    "tests": {
+      "method": "V8 actual source, partial fixture/catalog loaders, not Node original suite",
+      "thermalNet": "5/5 scenario replay; 2 definitions missing from reduced catalog so full acceptance remains open",
+      "ir": "10/10 scenarios; all fixture component definitions available; source overlay n applied, full opening gate not run",
+      "native": "NOT_RUN; direct GitHub DNS unavailable in container"
+    },
+    "limits": [
+      "6 checkpoint deltas, not all 46 historical commit trees. Other superseded variants and original pre-base archives remain open.",
+      "No new runtime or lesson candidate. No count increase."
+    ]
+  },
+  "newUniqueBlobCount": 9
+}

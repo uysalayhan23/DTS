@@ -15,13 +15,15 @@
   "actualSourceComparisonChangedCount": 936,
   "previousCandidate": "3f3ecb99ec325cf3882b6f59591740b6d1be0840",
   "receivedIn": null,
-  "next": "Audit four differing shared historical ANA paths for missing behavior; native replay five recovered tests; continue LM35/TMP36 only after recovery reconciliation.",
+  "next": "Preserve remaining unique intermediate variants from 46-commit ancestry; perform exact native original five-test replay; reconcile older pre-base SC archives before new lesson batches.",
   "incrementalDeltaCount": 10,
   "previousReceivedIn": "5de8cc3a8cb5bcd67655c6355e1d233b791126c9",
   "preservation": {
     "manifest": "docs/dts-integration/TUTORIAL/carriers/a65defa06b6e17502e3e13a9175a3ecf12bbfe4e/manifest.json",
     "manifestBlob": "12e7ec8e445dfc10c7791962bed891e0ca43e820",
     "scope": "64 exact final delta blobs (54 existing ANA anchors + 10 new), 5 original SEC runtime variants; readback required",
-    "previousIntake": "5de8cc3a8cb5bcd67655c6355e1d233b791126c9"
+    "previousIntake": "5de8cc3a8cb5bcd67655c6355e1d233b791126c9",
+    "historicalCheckpointManifest": "docs/dts-integration/TUTORIAL/carriers/a65defa06b6e17502e3e13a9175a3ecf12bbfe4e/historical/checkpoints-01.json",
+    "historicalCheckpointManifestBlob": "5088d005e5a1df987bddd42db71049a09e3dedeb"
   }
 }
