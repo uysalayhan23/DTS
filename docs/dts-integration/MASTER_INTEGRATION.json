@@ -43,9 +43,9 @@
     }
   ],
   "candidate": {
-    "commit": "052871bc12c380224d847e7bebc4dd75ba11af44",
-    "tree": "06aa5058fdff7763bfe6367f82b4b9489f4e4ce5",
-    "parent": "0c7d466a24abe87b49e0c6888c7744404ce871bd",
+    "commit": "34fc5189afdfccd88e608a8a12b12b9d2c0c28dc",
+    "tree": "b7fc1dce1b09eeb1518c70b17d87606eef8171d5",
+    "parent": "a4b7ff0d9740089b8c23ce72bc9d5df202281276",
     "status": "BUTUNLESIK_ADAY",
     "included": [
       "ANA R60 8-path overlay",
@@ -53,11 +53,15 @@
       "SEC academy 57-path overlay",
       "TUTORIAL 59-path overlay for shared ownership review",
       "SEN R21 3-path overlay",
-      "SCALE B23 exact six-path overlay"
+      "SCALE B23 exact six-path overlay",
+      "SEN 52 historical tests/docs",
+      "SEC R27 3 resistor runtime paths",
+      "SCALE B24 5 incremental paths",
+      "TUTORIAL 10 incremental paths (5 shared runtime, 5 tests)"
     ],
     "notPublished": true
   },
-  "next": "Read six live lane records; compare SEN 52 historical paths and TUTORIAL incremental 10 against current source, reconcile shared ownership; recover original SEN V30–V44/V46 Studio, SEC R27, LAB EDU15 and remaining SCALE B15; final combined acceptance remains open.",
+  "next": "Recover original SEN Studio/Native62 and V30–V44/V46, SEC late R27 444-source manifest and voice speaker, LAB EDU15, SCALE B15 and CAD binaries; reconcile SCALE B24 index revision and asset allowlist, SEC/TUTORIAL shared variants and native test dependencies. Do not repeat 258-path overlay. All final gates open.",
   "preservation": {
     "manifest": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/manifest.json",
     "manifestBlob": "d0915979c471d95ef024dc52e68fe559a8bf1f06",
@@ -67,6 +71,28 @@
     "scaleManifest": "docs/dts-integration/SCALE/carriers/56b5469c5f409d04408ce14e61676fb08a9a5ef6/manifest.json",
     "scaleManifestBlob": "35937ade9345d1907a7a5e760134ad78edf6ef3a",
     "scaleDeltaCount": 6,
-    "scope": "195 exact source deltas retained by existing original anchors; no duplicate carriers; unreferenced candidate retention not guaranteed"
+    "scope": "258 distinct current source paths; 265 historical overlay operations, 7 superseded path versions remain anchored. 70/70 incoming exact original source/anchor identity verified; no duplicate carriers; dangling combined commit retention not guaranteed.",
+    "incrementalAnchors": [
+      {
+        "path": "docs/dts-integration/SEN/history/45d6bac432980edd5245f5f9e22eb463e001e3aa.json",
+        "blob": "392421475e26a9a2e87c25c6ed46f573fcc57833",
+        "count": 52
+      },
+      {
+        "path": "docs/dts-integration/SEC/history/1b9657cd17f5947cf6b76ef7bca087c369203c86.json",
+        "blob": "10a307ec369a9072ddc7cd7f1561a496eb7d2beb",
+        "count": 3
+      },
+      {
+        "path": "docs/dts-integration/SCALE/carriers/6dff5a7bb6af5baacaf3e82427d87dd541c9b1f3/manifest.json",
+        "blob": "7bdc50f11b4a9f6d3b86e6d70f601f7df7075b72",
+        "count": 5
+      },
+      {
+        "path": "docs/dts-integration/TUTORIAL/carriers/a65defa06b6e17502e3e13a9175a3ecf12bbfe4e/manifest.json",
+        "blob": "12e7ec8e445dfc10c7791962bed891e0ca43e820",
+        "count": 10
+      }
+    ]
   }
 }

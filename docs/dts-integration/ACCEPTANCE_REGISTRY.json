@@ -1,7 +1,7 @@
 {
   "schema": "dts-acceptance-v1",
   "owner": "ANA",
-  "candidate": "052871bc12c380224d847e7bebc4dd75ba11af44",
+  "candidate": "34fc5189afdfccd88e608a8a12b12b9d2c0c28dc",
   "historical": {
     "R60": "isolated Windows 10/10; see qa/ana-r60-remote/R60-FINAL-ACCEPTANCE.md",
     "LAB": "13755 historical targeted"
@@ -9,10 +9,11 @@
   "reportedTargeted": {
     "R60": "23/23 JS syntax and mocked functions; preceding candidate",
     "LAB": "13485/13485 exact source assertions in JS isolate; not Node or browser",
-    "SEC": "25/25 JS syntax; 34/34 academy static references, 29/29 declared dependencies present; not runtime acceptance",
-    "TUTORIAL": "936 changed unique lesson records per expert source comparison; exact 59-path overlay verified; shared runtime ownership and fresh tests open",
-    "SEN": "R21 exact 3-path delta verified; V44 archive retention and production port open",
-    "SCALE": "6/6 exact source and main anchor identity; three-way safe; full recursive candidate tree comparison zero mismatches; not native runtime acceptance"
+    "SEC": "3 incremental original resistor runtime paths exact",
+    "TUTORIAL": "10 incremental paths exact; shared diffs inspected; native five tests NOT_RUN",
+    "SEN": "52 historical paths exact, native tests NOT_RUN",
+    "SCALE": "B24 five incremental paths exact; CAD raw/packaging and index adaptation open",
+    "combinedIncremental": "10/10 JavaScript parse via V8 new Function on candidate readback; complete recursive tree zero mismatches; not Node/Windows"
   },
   "gates": {
     "fullRegression": "NOT_RUN",
@@ -23,5 +24,5 @@
     "windowsEdge": "NOT_RUN",
     "publication": "NOT_DONE"
   },
-  "notes": "Previous isolated evidence retained; 195 source path overlay plus live metadata; all final combined gates NOT_RUN, no runtime publication."
+  "notes": "258 distinct source paths, 265 overlay operations; no combined runtime acceptance or publication."
 }

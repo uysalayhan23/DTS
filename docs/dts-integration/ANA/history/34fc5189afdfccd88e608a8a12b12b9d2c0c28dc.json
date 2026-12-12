@@ -1,0 +1,894 @@
+{
+  "schema": "dts-ana-intake-v1",
+  "lane": "ANA",
+  "candidate": {
+    "commit": "34fc5189afdfccd88e608a8a12b12b9d2c0c28dc",
+    "tree": "b7fc1dce1b09eeb1518c70b17d87606eef8171d5",
+    "parent": "a4b7ff0d9740089b8c23ce72bc9d5df202281276",
+    "status": "BUTUNLESIK_ADAY",
+    "included": [
+      "ANA R60 8-path overlay",
+      "LAB K4 62-path overlay",
+      "SEC academy 57-path overlay",
+      "TUTORIAL 59-path overlay for shared ownership review",
+      "SEN R21 3-path overlay",
+      "SCALE B23 exact six-path overlay",
+      "SEN 52 historical tests/docs",
+      "SEC R27 3 resistor runtime paths",
+      "SCALE B24 5 incremental paths",
+      "TUTORIAL 10 incremental paths (5 shared runtime, 5 tests)"
+    ],
+    "notPublished": true
+  },
+  "base": {
+    "commit": "a4b7ff0d9740089b8c23ce72bc9d5df202281276",
+    "tree": "8296fdfd54384fb9ab39229984769cb6668274a9"
+  },
+  "previousCandidate": "052871bc12c380224d847e7bebc4dd75ba11af44",
+  "entries": [
+    {
+      "lane": "SEN",
+      "path": "docs/SEN14_R1.md",
+      "before": null,
+      "after": {
+        "sha": "e086440d9a0fcb53aa62a98f5984a45f1ed0146e",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anchor": "docs/sen-recovery/candidates/r68-r4/sources/docs/SEN14_R1.md.txt"
+    },
+    {
+      "lane": "SEN",
+      "path": "tests/runtime-package-sen13r6-inventory.json",
+      "before": null,
+      "after": {
+        "sha": "387ff8a25a620fa68bf784bbd4a5fbf9096ae174",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anchor": "docs/sen-recovery/candidates/r68-r4/sources/tests/runtime-package-sen13r6-inventory.json.txt"
+    },
+    {
+      "lane": "SEN",
+      "path": "tests/sensor-lab-edu-r24.test.cjs",
+      "before": null,
+      "after": {
+        "sha": "506504cb0bb585d22f2bad3afd4259a6a9ca0500",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anchor": "docs/sen-recovery/candidates/r68-r4/sources/tests/sensor-lab-edu-r24.test.cjs.txt"
+    },
+    {
+      "lane": "SEN",
+      "path": "tests/sensor-lab-edu-r25.test.cjs",
+      "before": null,
+      "after": {
+        "sha": "efe8b2bad79605ba2ddc0af30871cb33169f8b7b",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anchor": "docs/sen-recovery/candidates/r68-r4/sources/tests/sensor-lab-edu-r25.test.cjs.txt"
+    },
+    {
+      "lane": "SEN",
+      "path": "tests/sensor-lab-edu-r26.test.cjs",
+      "before": null,
+      "after": {
+        "sha": "6fb33ff24c82d19f29d8115ab20e98c4cc93b811",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anchor": "docs/sen-recovery/candidates/r68-r4/sources/tests/sensor-lab-edu-r26.test.cjs.txt"
+    },
+    {
+      "lane": "SEN",
+      "path": "tests/sensor-lab-edu-r27.test.cjs",
+      "before": null,
+      "after": {
+        "sha": "4eb77c3adc255023bf1b83995b95ad3913b763a0",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anchor": "docs/sen-recovery/candidates/r68-r4/sources/tests/sensor-lab-edu-r27.test.cjs.txt"
+    },
+    {
+      "lane": "SEN",
+      "path": "tests/sensor-lab-edu-r28.test.cjs",
+      "before": null,
+      "after": {
+        "sha": "c36541a125b38e26de094a6e776034fb676af47b",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anchor": "docs/sen-recovery/candidates/r68-r4/sources/tests/sensor-lab-edu-r28.test.cjs.txt"
+    },
+    {
+      "lane": "SEN",
+      "path": "tests/sensor-lab-edu-r29.test.cjs",
+      "before": null,
+      "after": {
+        "sha": "3a21184c076c6c182a55ba7a0b576d26b324040d",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anchor": "docs/sen-recovery/candidates/r68-r4/sources/tests/sensor-lab-edu-r29.test.cjs.txt"
+    },
+    {
+      "lane": "SEN",
+      "path": "tests/sensor-lab-edu-r30.test.cjs",
+      "before": null,
+      "after": {
+        "sha": "0be527e330153a679653955d139534494f6d4a27",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anchor": "docs/sen-recovery/candidates/r68-r4/sources/tests/sensor-lab-edu-r30.test.cjs.txt"
+    },
+    {
+      "lane": "SEN",
+      "path": "tests/sensor-lab-edu-r31.test.cjs",
+      "before": null,
+      "after": {
+        "sha": "dbb9a3b7c5e380acd77f5304f12d3f324a9a64bb",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anchor": "docs/sen-recovery/candidates/r68-r4/sources/tests/sensor-lab-edu-r31.test.cjs.txt"
+    },
+    {
+      "lane": "SEN",
+      "path": "tests/sensor-lab-edu-r32.test.cjs",
+      "before": null,
+      "after": {
+        "sha": "eff75100b32fa4e1107937d0531a56b9b54dd113",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anchor": "docs/sen-recovery/candidates/r68-r4/sources/tests/sensor-lab-edu-r32.test.cjs.txt"
+    },
+    {
+      "lane": "SEN",
+      "path": "tests/sensor-lab-edu-r33.test.cjs",
+      "before": null,
+      "after": {
+        "sha": "747f9cfc506b473e75347f6e95422cb688af97b4",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anchor": "docs/sen-recovery/candidates/r68-r4/sources/tests/sensor-lab-edu-r33.test.cjs.txt"
+    },
+    {
+      "lane": "SEN",
+      "path": "tests/sensor-lab-edu-r34.test.cjs",
+      "before": null,
+      "after": {
+        "sha": "ae3ef7cefe99eb40c73dac0b4b46f16a6ffb6a18",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anchor": "docs/sen-recovery/candidates/r68-r4/sources/tests/sensor-lab-edu-r34.test.cjs.txt"
+    },
+    {
+      "lane": "SEN",
+      "path": "tests/sensor-lab-edu-r35.test.cjs",
+      "before": null,
+      "after": {
+        "sha": "aa02ded2ae861acd6efa9df48372785104cf85a3",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anchor": "docs/sen-recovery/candidates/r68-r4/sources/tests/sensor-lab-edu-r35.test.cjs.txt"
+    },
+    {
+      "lane": "SEN",
+      "path": "tests/sensor-lab-edu-r44.test.cjs",
+      "before": null,
+      "after": {
+        "sha": "9a9f0c9241a139186622d45631976e8db9252cad",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anchor": "docs/sen-recovery/candidates/r68-r4/sources/tests/sensor-lab-edu-r44.test.cjs.txt"
+    },
+    {
+      "lane": "SEN",
+      "path": "tests/sensor-lab-edu-r57.test.cjs",
+      "before": null,
+      "after": {
+        "sha": "a9630cfc306fbf14a48e584f727ff84dc12d594c",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anchor": "docs/sen-recovery/candidates/r68-r4/sources/tests/sensor-lab-edu-r57.test.cjs.txt"
+    },
+    {
+      "lane": "SEN",
+      "path": "tests/sensor-lab-edu-r68-adc.test.cjs",
+      "before": null,
+      "after": {
+        "sha": "a31bb74c13aa7f8b349b5a8fc2ac0a62a01cd80a",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anchor": "docs/sen-recovery/candidates/r68-r9/sources/tests/sensor-lab-edu-r68-adc.test.cjs.txt"
+    },
+    {
+      "lane": "SEN",
+      "path": "tests/sensor-lab-edu-r68-capture.test.cjs",
+      "before": null,
+      "after": {
+        "sha": "e554d676372aa885f0cf4eed9b9ecd27c57a8cb8",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anchor": "docs/sen-recovery/candidates/r68-r6/sources/tests/sensor-lab-edu-r68-capture.test.cjs.txt"
+    },
+    {
+      "lane": "SEN",
+      "path": "tests/sensor-lab-edu-r68-hysteresis.test.cjs",
+      "before": null,
+      "after": {
+        "sha": "c5b99c437c37721817869cfb2deefab534341f76",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anchor": "docs/sen-recovery/candidates/r68-r7/sources/tests/sensor-lab-edu-r68-hysteresis.test.cjs.txt"
+    },
+    {
+      "lane": "SEN",
+      "path": "tests/sensor-lab-edu-r68-jitter.test.cjs",
+      "before": null,
+      "after": {
+        "sha": "2c3b2b8a1b25674b0e23f020eaeb98aa86f6151e",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anchor": "docs/sen-recovery/candidates/r68-r5/sources/tests/sensor-lab-edu-r68-jitter.test.cjs.txt"
+    },
+    {
+      "lane": "SEN",
+      "path": "tests/sensor-lab-edu-r68-loop.test.cjs",
+      "before": null,
+      "after": {
+        "sha": "81833e00ea149a7013dbbcbb14814c9e56496465",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anchor": "docs/sen-recovery/candidates/r68-r8/sources/tests/sensor-lab-edu-r68-loop.test.cjs.txt"
+    },
+    {
+      "lane": "SEN",
+      "path": "tests/sensor-lab-edu-r68-noise.test.cjs",
+      "before": null,
+      "after": {
+        "sha": "3f7fa308ade2ac8d0983c68490494778e035a92b",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anchor": "docs/sen-recovery/candidates/r68-r11/sources/tests/sensor-lab-edu-r68-noise.test.cjs.txt"
+    },
+    {
+      "lane": "SEN",
+      "path": "tests/sensor-lab-edu-r68-phase.test.cjs",
+      "before": null,
+      "after": {
+        "sha": "1b83ba23c885e6a64d1088517b37eff8c97bec1b",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anchor": "docs/sen-recovery/candidates/r68-r4/sources/tests/sensor-lab-edu-r68-phase.test.cjs.txt"
+    },
+    {
+      "lane": "SEN",
+      "path": "tests/sensor-lab-edu-r68-rc.test.cjs",
+      "before": null,
+      "after": {
+        "sha": "970f8462bc9d3294e748d1173c014765a16bded1",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anchor": "docs/sen-recovery/candidates/r68-r10/sources/tests/sensor-lab-edu-r68-rc.test.cjs.txt"
+    },
+    {
+      "lane": "SEN",
+      "path": "tests/sensor-lab-r68-r12-cmrr.test.cjs",
+      "before": null,
+      "after": {
+        "sha": "825f8ec028bda633fcd1a49d93c4297d080d8a24",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anchor": "docs/sen-recovery/candidates/r68-r12/sources/tests/sensor-lab-r68-r12-cmrr.test.cjs.txt"
+    },
+    {
+      "lane": "SEN",
+      "path": "tests/sensor-lab-r68-r13-impedance.test.cjs",
+      "before": null,
+      "after": {
+        "sha": "34efabcbe824b431aaa3bf35b08beb7b6224e653",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anchor": "docs/sen-recovery/candidates/r68-r13/sources/tests/sensor-lab-r68-r13-impedance.test.cjs.txt"
+    },
+    {
+      "lane": "SEN",
+      "path": "tests/sensor-lab-r68-r14-shield.test.cjs",
+      "before": null,
+      "after": {
+        "sha": "81a1d7aae9ecaf75d3382b313b01ba82df5727c4",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anchor": "docs/sen-recovery/candidates/r68-r14/sources/tests/sensor-lab-r68-r14-shield.test.cjs.txt"
+    },
+    {
+      "lane": "SEN",
+      "path": "tests/sensor-lab-r68-r15-magnetic.test.cjs",
+      "before": null,
+      "after": {
+        "sha": "9f4ccbe612b453b618b1de0880e36af920f18e82",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anchor": "docs/sen-recovery/candidates/r68-r15/sources/tests/sensor-lab-r68-r15-magnetic.test.cjs.txt"
+    },
+    {
+      "lane": "SEN",
+      "path": "tests/sensor-lab-r68-r16-integration.test.cjs",
+      "before": null,
+      "after": {
+        "sha": "8d4afacf1bc5483d3910abc915b70c8fd66e1106",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anchor": "docs/sen-recovery/candidates/r68-r16/sources/tests/sensor-lab-r68-r16-integration.test.cjs.txt"
+    },
+    {
+      "lane": "SEN",
+      "path": "tests/sensor-lab-sen14-dynamics.test.cjs",
+      "before": null,
+      "after": {
+        "sha": "49c008c43b8a4cb8388183a5513e07a65db93c6b",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anchor": "docs/sen-recovery/candidates/r68-r4/sources/tests/sensor-lab-sen14-dynamics.test.cjs.txt"
+    },
+    {
+      "lane": "SEN",
+      "path": "tests/sensor-lab-sen14r10.test.cjs",
+      "before": null,
+      "after": {
+        "sha": "b2aa279d0f7665544e969a61e786777cde63a531",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anchor": "docs/sen-recovery/candidates/r68-r4/sources/tests/sensor-lab-sen14r10.test.cjs.txt"
+    },
+    {
+      "lane": "SEN",
+      "path": "tests/sensor-lab-sen14r11.test.cjs",
+      "before": null,
+      "after": {
+        "sha": "559b3fa7ef6d93b7cbc529f0b2a4b00fbc4c61ca",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anchor": "docs/sen-recovery/candidates/r68-r4/sources/tests/sensor-lab-sen14r11.test.cjs.txt"
+    },
+    {
+      "lane": "SEN",
+      "path": "tests/sensor-lab-sen14r12.test.cjs",
+      "before": null,
+      "after": {
+        "sha": "6593ca997fce61cd4e81400d31469e333d0a2f7e",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anchor": "docs/sen-recovery/candidates/r68-r4/sources/tests/sensor-lab-sen14r12.test.cjs.txt"
+    },
+    {
+      "lane": "SEN",
+      "path": "tests/sensor-lab-sen14r13.test.cjs",
+      "before": null,
+      "after": {
+        "sha": "65e7827db861bfbee61624adf803f3cc678d22d7",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anchor": "docs/sen-recovery/candidates/r68-r4/sources/tests/sensor-lab-sen14r13.test.cjs.txt"
+    },
+    {
+      "lane": "SEN",
+      "path": "tests/sensor-lab-sen14r14.test.cjs",
+      "before": null,
+      "after": {
+        "sha": "7c81e00f683451e255abb1a5c904696bce20a6d5",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anchor": "docs/sen-recovery/candidates/r68-r4/sources/tests/sensor-lab-sen14r14.test.cjs.txt"
+    },
+    {
+      "lane": "SEN",
+      "path": "tests/sensor-lab-sen14r15.test.cjs",
+      "before": null,
+      "after": {
+        "sha": "fb77dd709224bb1449770f98b39651580d8a7a35",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anchor": "docs/sen-recovery/candidates/r68-r4/sources/tests/sensor-lab-sen14r15.test.cjs.txt"
+    },
+    {
+      "lane": "SEN",
+      "path": "tests/sensor-lab-sen14r16.test.cjs",
+      "before": null,
+      "after": {
+        "sha": "a6551929400eb7a7bed8cb465fd798f8dd14d9fd",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anchor": "docs/sen-recovery/candidates/r68-r4/sources/tests/sensor-lab-sen14r16.test.cjs.txt"
+    },
+    {
+      "lane": "SEN",
+      "path": "tests/sensor-lab-sen14r17.test.cjs",
+      "before": null,
+      "after": {
+        "sha": "221f58ccb4810b0861ad2a42ffe4d5ca2e2e978e",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anchor": "docs/sen-recovery/candidates/r68-r4/sources/tests/sensor-lab-sen14r17.test.cjs.txt"
+    },
+    {
+      "lane": "SEN",
+      "path": "tests/sensor-lab-sen14r18.test.cjs",
+      "before": null,
+      "after": {
+        "sha": "384bf5f3755be5e4ae981696005bafaf6a1be125",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anchor": "docs/sen-recovery/candidates/r68-r4/sources/tests/sensor-lab-sen14r18.test.cjs.txt"
+    },
+    {
+      "lane": "SEN",
+      "path": "tests/sensor-lab-sen14r19.test.cjs",
+      "before": null,
+      "after": {
+        "sha": "ca2edc749b9712d3ccc30039c31cef263f9ef6b3",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anchor": "docs/sen-recovery/candidates/r68-r4/sources/tests/sensor-lab-sen14r19.test.cjs.txt"
+    },
+    {
+      "lane": "SEN",
+      "path": "tests/sensor-lab-sen14r2-fields.test.cjs",
+      "before": null,
+      "after": {
+        "sha": "996a82d9bffc44964daf7643e079f92445c0d7c4",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anchor": "docs/sen-recovery/candidates/r68-r4/sources/tests/sensor-lab-sen14r2-fields.test.cjs.txt"
+    },
+    {
+      "lane": "SEN",
+      "path": "tests/sensor-lab-sen14r20.test.cjs",
+      "before": null,
+      "after": {
+        "sha": "b9f5b1b66dc11f99e9e1c6f4eb7dc77a0d829fea",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anchor": "docs/sen-recovery/candidates/r68-r4/sources/tests/sensor-lab-sen14r20.test.cjs.txt"
+    },
+    {
+      "lane": "SEN",
+      "path": "tests/sensor-lab-sen14r21.test.cjs",
+      "before": null,
+      "after": {
+        "sha": "188c69691aa744e301578ba89bff2b8d4286ddf2",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anchor": "docs/sen-recovery/candidates/r68-r4/sources/tests/sensor-lab-sen14r21.test.cjs.txt"
+    },
+    {
+      "lane": "SEN",
+      "path": "tests/sensor-lab-sen14r22.test.cjs",
+      "before": null,
+      "after": {
+        "sha": "c2f522e90a8d66376849b314e26b9c11438e1699",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anchor": "docs/sen-recovery/candidates/r68-r4/sources/tests/sensor-lab-sen14r22.test.cjs.txt"
+    },
+    {
+      "lane": "SEN",
+      "path": "tests/sensor-lab-sen14r23.test.cjs",
+      "before": null,
+      "after": {
+        "sha": "82d210a4b06b7077f8f3690b4686b14192fe4976",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anchor": "docs/sen-recovery/candidates/r68-r4/sources/tests/sensor-lab-sen14r23.test.cjs.txt"
+    },
+    {
+      "lane": "SEN",
+      "path": "tests/sensor-lab-sen14r3.test.cjs",
+      "before": null,
+      "after": {
+        "sha": "b5cc9207d9f9e76420739f3ba8ee4f49eb294e91",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anchor": "docs/sen-recovery/candidates/r68-r4/sources/tests/sensor-lab-sen14r3.test.cjs.txt"
+    },
+    {
+      "lane": "SEN",
+      "path": "tests/sensor-lab-sen14r4.test.cjs",
+      "before": null,
+      "after": {
+        "sha": "4a9b863623c03af27e53fee24b1a64a4095d88c8",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anchor": "docs/sen-recovery/candidates/r68-r4/sources/tests/sensor-lab-sen14r4.test.cjs.txt"
+    },
+    {
+      "lane": "SEN",
+      "path": "tests/sensor-lab-sen14r5.test.cjs",
+      "before": null,
+      "after": {
+        "sha": "1b98cce51e9a0301652ff99caf5385bea778726d",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anchor": "docs/sen-recovery/candidates/r68-r4/sources/tests/sensor-lab-sen14r5.test.cjs.txt"
+    },
+    {
+      "lane": "SEN",
+      "path": "tests/sensor-lab-sen14r6-time.test.cjs",
+      "before": null,
+      "after": {
+        "sha": "3adefe83c72ac58ce98b8fb6f808a6471db1cc32",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anchor": "docs/sen-recovery/candidates/r68-r4/sources/tests/sensor-lab-sen14r6-time.test.cjs.txt"
+    },
+    {
+      "lane": "SEN",
+      "path": "tests/sensor-lab-sen14r7-dual.test.cjs",
+      "before": null,
+      "after": {
+        "sha": "f6d94aac5279e6450fb01e475029fefaca250c43",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anchor": "docs/sen-recovery/candidates/r68-r4/sources/tests/sensor-lab-sen14r7-dual.test.cjs.txt"
+    },
+    {
+      "lane": "SEN",
+      "path": "tests/sensor-lab-sen14r8-loading.test.cjs",
+      "before": null,
+      "after": {
+        "sha": "48844b33dec4ffdd2936aae8dcdb4945431a81d3",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anchor": "docs/sen-recovery/candidates/r68-r4/sources/tests/sensor-lab-sen14r8-loading.test.cjs.txt"
+    },
+    {
+      "lane": "SEN",
+      "path": "tests/sensor-lab-sen14r9.test.cjs",
+      "before": null,
+      "after": {
+        "sha": "f6fe2d6dbab2fa888084052b5db6fad6c86aba17",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anchor": "docs/sen-recovery/candidates/r68-r4/sources/tests/sensor-lab-sen14r9.test.cjs.txt"
+    },
+    {
+      "lane": "SEC",
+      "path": "dist/security-intrusion.html",
+      "before": {
+        "sha": "94b9c78418d8cdf75e3ec5160b07cc881190bcb9",
+        "type": "blob",
+        "mode": "100644"
+      },
+      "after": {
+        "sha": "3a1454eb656f41df3533f383b625789bc4684a96",
+        "type": "blob",
+        "mode": "100644"
+      },
+      "anchor": "qa/sec-remote/candidate/dist/security-intrusion.html"
+    },
+    {
+      "lane": "SEC",
+      "path": "dist/security-intrusion.js",
+      "before": {
+        "sha": "bdf51fcdc5630b4170fa0b68fcaac5b4222dc218",
+        "type": "blob",
+        "mode": "100644"
+      },
+      "after": {
+        "sha": "f0dcf04e09ebd18fe5276545cab677ef7442d0c3",
+        "type": "blob",
+        "mode": "100644"
+      },
+      "anchor": "qa/sec-remote/candidate/dist/security-intrusion.js"
+    },
+    {
+      "lane": "SEC",
+      "path": "dist/security-resistor-inspection.js",
+      "before": null,
+      "after": {
+        "sha": "587e1435ee1b9f362f826c686e6c08f2099199cf",
+        "type": "blob",
+        "mode": "100644"
+      },
+      "anchor": "qa/sec-remote/candidate/dist/security-resistor-inspection.js"
+    },
+    {
+      "lane": "SCALE",
+      "path": "dist/digital-twin.js",
+      "before": {
+        "sha": "92ac8ef61dc2576277c3fbc5d22121fd926b4e0a",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "b97d96045e23884c66e873476afab4f342b964a8",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anchor": "docs/dts-integration/SCALE/carriers/6dff5a7bb6af5baacaf3e82427d87dd541c9b1f3/b97d96045e23884c66e873476afab4f342b964a8.blob"
+    },
+    {
+      "lane": "SCALE",
+      "path": "dist/instrument-ui.js",
+      "before": {
+        "sha": "70d1bc861a32f135854286ce39fd58811421e938",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "5156c0ae53fc700be56114a1c5f6cc552e30c9b9",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anchor": "docs/dts-integration/SCALE/carriers/6dff5a7bb6af5baacaf3e82427d87dd541c9b1f3/5156c0ae53fc700be56114a1c5f6cc552e30c9b9.blob"
+    },
+    {
+      "lane": "SCALE",
+      "path": "dist/physical-metadata.js",
+      "before": {
+        "sha": "a9ea6a55a53dd2148e65d8657ed55c157cc11eba",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "04143a1312d54b4803dd8b27756093f3e0931f59",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anchor": "docs/dts-integration/SCALE/carriers/6dff5a7bb6af5baacaf3e82427d87dd541c9b1f3/04143a1312d54b4803dd8b27756093f3e0931f59.blob"
+    },
+    {
+      "lane": "SCALE",
+      "path": "dist/assets/cad/8540300000/cad-acquisition.json",
+      "before": null,
+      "after": {
+        "sha": "40c87bbb76d6f147286aaadf05b9fd1b2f4846cf",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anchor": "docs/dts-integration/SCALE/carriers/6dff5a7bb6af5baacaf3e82427d87dd541c9b1f3/40c87bbb76d6f147286aaadf05b9fd1b2f4846cf.blob"
+    },
+    {
+      "lane": "SCALE",
+      "path": "dist/assets/cad/8540300000/cad-geometry-evidence.json",
+      "before": null,
+      "after": {
+        "sha": "1092623455e20408645e0abee493c2321b821c9c",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anchor": "docs/dts-integration/SCALE/carriers/6dff5a7bb6af5baacaf3e82427d87dd541c9b1f3/1092623455e20408645e0abee493c2321b821c9c.blob"
+    },
+    {
+      "lane": "TUTORIAL",
+      "path": "dist/app.js",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "77a96c2c6adbb10dd293b6485b20e970b70125a3"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "961b4b97a06f51938a07d5101649be1c537233a8"
+      },
+      "anchor": "docs/dts-integration/TUTORIAL/carriers/a65defa06b6e17502e3e13a9175a3ecf12bbfe4e/961b4b97a06f51938a07d5101649be1c537233a8.blob"
+    },
+    {
+      "lane": "TUTORIAL",
+      "path": "dist/arduino-library.js",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "bc6f3576048fa981a61d767da75302de76775d9a"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "946241822f515a112e77790925bbc23c3789b4b2"
+      },
+      "anchor": "docs/dts-integration/TUTORIAL/carriers/a65defa06b6e17502e3e13a9175a3ecf12bbfe4e/946241822f515a112e77790925bbc23c3789b4b2.blob"
+    },
+    {
+      "lane": "TUTORIAL",
+      "path": "dist/arduino-runtime.js",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "db6080613e6418dca9ae5c2ab2bc9d8cd714e004"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "b95d6b7f250680f7148a4b4b52cc80f7489c130e"
+      },
+      "anchor": "docs/dts-integration/TUTORIAL/carriers/a65defa06b6e17502e3e13a9175a3ecf12bbfe4e/b95d6b7f250680f7148a4b4b52cc80f7489c130e.blob"
+    },
+    {
+      "lane": "TUTORIAL",
+      "path": "dist/conductors.js",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "f6929c86835d82f3a090eba783ddd03b66c9569c"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "aac42a6de6fcdc17f96ce5f31207495db8761726"
+      },
+      "anchor": "docs/dts-integration/TUTORIAL/carriers/a65defa06b6e17502e3e13a9175a3ecf12bbfe4e/aac42a6de6fcdc17f96ce5f31207495db8761726.blob"
+    },
+    {
+      "lane": "TUTORIAL",
+      "path": "dist/simulation.js",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "23e934a8e34d7ed726d1980e1c0e0c66c8045e7a"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "5d44e9d705791903987af849b035a3a669c87f0d"
+      },
+      "anchor": "docs/dts-integration/TUTORIAL/carriers/a65defa06b6e17502e3e13a9175a3ecf12bbfe4e/5d44e9d705791903987af849b035a3a669c87f0d.blob"
+    },
+    {
+      "lane": "TUTORIAL",
+      "path": "tests/tutorial-ir-transmitter-wire-validation.test.cjs",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "2ae96296ffa8e90a130c81d3c700ed6a5c36a80f"
+      },
+      "anchor": "docs/dts-integration/TUTORIAL/carriers/a65defa06b6e17502e3e13a9175a3ecf12bbfe4e/2ae96296ffa8e90a130c81d3c700ed6a5c36a80f.blob"
+    },
+    {
+      "lane": "TUTORIAL",
+      "path": "tests/tutorial-optical-live-readout.test.cjs",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "43d09ec80a7e7dae55ce01ce181ce14add4375eb"
+      },
+      "anchor": "docs/dts-integration/TUTORIAL/carriers/a65defa06b6e17502e3e13a9175a3ecf12bbfe4e/43d09ec80a7e7dae55ce01ce181ce14add4375eb.blob"
+    },
+    {
+      "lane": "TUTORIAL",
+      "path": "tests/tutorial-opto-resistive-isolation-readout.test.cjs",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d3f40b2312a44a2e1a53c66e4b53ace59c2967d3"
+      },
+      "anchor": "docs/dts-integration/TUTORIAL/carriers/a65defa06b6e17502e3e13a9175a3ecf12bbfe4e/d3f40b2312a44a2e1a53c66e4b53ace59c2967d3.blob"
+    },
+    {
+      "lane": "TUTORIAL",
+      "path": "tests/tutorial-thermal-live-readout.test.cjs",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "ce351cac8729abe37f21567d6ad01af15c8a2650"
+      },
+      "anchor": "docs/dts-integration/TUTORIAL/carriers/a65defa06b6e17502e3e13a9175a3ecf12bbfe4e/ce351cac8729abe37f21567d6ad01af15c8a2650.blob"
+    },
+    {
+      "lane": "TUTORIAL",
+      "path": "tests/tutorial-thermal-net-isolation.test.cjs",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "772c4646e17db7a35473f3a7d338059315b6e400"
+      },
+      "anchor": "docs/dts-integration/TUTORIAL/carriers/a65defa06b6e17502e3e13a9175a3ecf12bbfe4e/772c4646e17db7a35473f3a7d338059315b6e400.blob"
+    }
+  ],
+  "preservation": {
+    "manifest": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/manifest.json",
+    "manifestBlob": "d0915979c471d95ef024dc52e68fe559a8bf1f06",
+    "deltaCount": 189,
+    "existingMainAnchors": 8,
+    "newCarrierBlobs": 181,
+    "scaleManifest": "docs/dts-integration/SCALE/carriers/56b5469c5f409d04408ce14e61676fb08a9a5ef6/manifest.json",
+    "scaleManifestBlob": "35937ade9345d1907a7a5e760134ad78edf6ef3a",
+    "scaleDeltaCount": 6,
+    "scope": "258 distinct current source paths; 265 historical overlay operations, 7 superseded path versions remain anchored. 70/70 incoming exact original source/anchor identity verified; no duplicate carriers; dangling combined commit retention not guaranteed.",
+    "incrementalAnchors": [
+      {
+        "path": "docs/dts-integration/SEN/history/45d6bac432980edd5245f5f9e22eb463e001e3aa.json",
+        "blob": "392421475e26a9a2e87c25c6ed46f573fcc57833",
+        "count": 52
+      },
+      {
+        "path": "docs/dts-integration/SEC/history/1b9657cd17f5947cf6b76ef7bca087c369203c86.json",
+        "blob": "10a307ec369a9072ddc7cd7f1561a496eb7d2beb",
+        "count": 3
+      },
+      {
+        "path": "docs/dts-integration/SCALE/carriers/6dff5a7bb6af5baacaf3e82427d87dd541c9b1f3/manifest.json",
+        "blob": "7bdc50f11b4a9f6d3b86e6d70f601f7df7075b72",
+        "count": 5
+      },
+      {
+        "path": "docs/dts-integration/TUTORIAL/carriers/a65defa06b6e17502e3e13a9175a3ecf12bbfe4e/manifest.json",
+        "blob": "12e7ec8e445dfc10c7791962bed891e0ca43e820",
+        "count": 10
+      }
+    ]
+  },
+  "readback": {
+    "incoming": 70,
+    "uniqueCurrentDelta": 258,
+    "overlayOperations": 265,
+    "metadataDelta": 15,
+    "files": 5391,
+    "treeMismatches": 0,
+    "deletes": 0,
+    "conflicts": 0,
+    "jsSyntax": "10/10 V8 parse"
+  },
+  "gates": {
+    "fullRegression": "NOT_RUN",
+    "check": "NOT_RUN",
+    "lessonGate": "NOT_RUN",
+    "package": "NOT_RUN",
+    "crc": "NOT_RUN",
+    "windowsEdge": "NOT_RUN",
+    "publication": "NOT_DONE"
+  },
+  "next": "Recover original SEN Studio/Native62 and V30–V44/V46, SEC late R27 444-source manifest and voice speaker, LAB EDU15, SCALE B15 and CAD binaries; reconcile SCALE B24 index revision and asset allowlist, SEC/TUTORIAL shared variants and native test dependencies. Do not repeat 258-path overlay. All final gates open."
+}
