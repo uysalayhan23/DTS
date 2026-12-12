@@ -4,36 +4,44 @@
   "owner": "Ana dashboard, alt menü bütünleşmesi, navigasyon, ortak depolama, paketleme ve yayın",
   "status": "BUTUNLESIK_ADAY",
   "candidate": {
-    "commit": "5de8cc3a8cb5bcd67655c6355e1d233b791126c9",
-    "tree": "195224c47097918e2add48e2fe08f900fac0cb7f",
-    "parent": "6a314ae2de5ea7e7ad03fea99bbef985c93cd80a",
+    "commit": "052871bc12c380224d847e7bebc4dd75ba11af44",
+    "tree": "06aa5058fdff7763bfe6367f82b4b9489f4e4ce5",
+    "parent": "0c7d466a24abe87b49e0c6888c7744404ce871bd",
     "status": "BUTUNLESIK_ADAY",
     "included": [
       "ANA R60 8-path overlay",
       "LAB K4 62-path overlay",
       "SEC academy 57-path overlay",
       "TUTORIAL 59-path overlay for shared ownership review",
-      "SEN R21 3-path overlay"
+      "SEN R21 3-path overlay",
+      "SCALE B23 exact six-path overlay"
     ],
     "notPublished": true
   },
-  "history": "docs/dts-integration/ANA/history/5de8cc3a8cb5bcd67655c6355e1d233b791126c9.json",
-  "next": "Read all central latest records; reconcile SCALE and shared TUTORIAL/SEN runtime, SEC R27 separate carrier, SEN V30–V44 exact archive and LAB EDU15; retain 189-path candidate; complete final combined acceptance.",
-  "deltaCount": 189,
+  "history": "docs/dts-integration/ANA/history/052871bc12c380224d847e7bebc4dd75ba11af44.json",
+  "next": "Read six live lane records; compare SEN 52 historical paths and TUTORIAL incremental 10 against current source, reconcile shared ownership; recover original SEN V30–V44/V46 Studio, SEC R27, LAB EDU15 and remaining SCALE B15; final combined acceptance remains open.",
+  "deltaCount": 195,
   "base": {
-    "commit": "6a314ae2de5ea7e7ad03fea99bbef985c93cd80a",
-    "tree": "28875027b0b3254aed8963d66dcde746168a5384"
+    "commit": "0c7d466a24abe87b49e0c6888c7744404ce871bd",
+    "tree": "17db9e40dcc226423a052295408a8a682173a64e"
   },
   "preservation": {
     "manifest": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/manifest.json",
+    "manifestBlob": "d0915979c471d95ef024dc52e68fe559a8bf1f06",
+    "deltaCount": 189,
     "existingMainAnchors": 8,
     "newCarrierBlobs": 181,
-    "scope": "Exact original blob carriers, outside runtime; reconstruct overlay on base; original dangling commit retention not guaranteed"
+    "scaleManifest": "docs/dts-integration/SCALE/carriers/56b5469c5f409d04408ce14e61676fb08a9a5ef6/manifest.json",
+    "scaleManifestBlob": "35937ade9345d1907a7a5e760134ad78edf6ef3a",
+    "scaleDeltaCount": 6,
+    "scope": "195 exact source deltas retained by existing original anchors; no duplicate carriers; unreferenced candidate retention not guaranteed"
   },
   "received": {
     "LAB": "8eece4611b882691446f138a4a051c3eae48777a",
     "SEC": "9099c09752688b0ec4a2bfc2687b5721aff14570",
     "TUTORIAL": "3f3ecb99ec325cf3882b6f59591740b6d1be0840",
-    "SEN": "547cf9e239bba7911edae9afb4601f70dac98916"
-  }
+    "SEN": "547cf9e239bba7911edae9afb4601f70dac98916",
+    "SCALE": "56b5469c5f409d04408ce14e61676fb08a9a5ef6"
+  },
+  "previousCandidate": "5de8cc3a8cb5bcd67655c6355e1d233b791126c9"
 }
