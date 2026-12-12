@@ -15,7 +15,13 @@
   "actualSourceComparisonChangedCount": 936,
   "previousCandidate": "3f3ecb99ec325cf3882b6f59591740b6d1be0840",
   "receivedIn": null,
-  "next": "Finish native RED/GREEN replay of five recovered SEC historical tests and reconcile shared runtime ownership with ANA/SEN; then separate LM35 identity from TMP36 while preserving accepted LM35 and legacy normalized behavior; continue controlled new lesson batches.",
+  "next": "Audit four differing shared historical ANA paths for missing behavior; native replay five recovered tests; continue LM35/TMP36 only after recovery reconciliation.",
   "incrementalDeltaCount": 10,
-  "previousReceivedIn": "5de8cc3a8cb5bcd67655c6355e1d233b791126c9"
+  "previousReceivedIn": "5de8cc3a8cb5bcd67655c6355e1d233b791126c9",
+  "preservation": {
+    "manifest": "docs/dts-integration/TUTORIAL/carriers/a65defa06b6e17502e3e13a9175a3ecf12bbfe4e/manifest.json",
+    "manifestBlob": "12e7ec8e445dfc10c7791962bed891e0ca43e820",
+    "scope": "64 exact final delta blobs (54 existing ANA anchors + 10 new), 5 original SEC runtime variants; readback required",
+    "previousIntake": "5de8cc3a8cb5bcd67655c6355e1d233b791126c9"
+  }
 }
