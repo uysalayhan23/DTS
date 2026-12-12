@@ -13,7 +13,7 @@
       "id": "LAB-K4",
       "lane": "LAB",
       "state": "BUTUNLESIK_ADAY",
-      "candidate": "024c192db46a1c841a83c81450e479c45880ad34",
+      "candidate": "e5961445a821e6b9e990bf54e34c10465630aaa0",
       "route": "dist/lab-k4/index.html",
       "return": "dist/index.html",
       "source": "291e896b2a1094133a7afeebc36ca0dc64d19ef9",
@@ -41,7 +41,7 @@
       "route": "dist/sensor-lab-hub-sen12c.html",
       "latestUnpublished": "See SEN/latest.json",
       "source": "45d6bac432980edd5245f5f9e22eb463e001e3aa",
-      "receivedIn": "024c192db46a1c841a83c81450e479c45880ad34",
+      "receivedIn": "e5961445a821e6b9e990bf54e34c10465630aaa0",
       "deltaCount": 55,
       "scope": "3 R21 plus 52 historic paths (50 tests); original Studio and V44/V46 open",
       "native62Recovery": {
@@ -54,6 +54,15 @@
         "different": 11,
         "missing": 0,
         "limit": "Native62 historical Git tree located, not exact Studio archive; semantic comparison 11 differences remains."
+      },
+      "native62Reconciliation": {
+        "sourceTree": "b401414b034498fc1ff986d6b22621ed050e07ca",
+        "reviewedPaths": 11,
+        "exactRestored": 5,
+        "merged": 1,
+        "retainedCurrent": 5,
+        "scope": "R19 exact timing, R20 duplicate stamp and causal watermark, R21 chronological event order + bound assumption guard; R15/R19/R23 playback restored; four education/navigation HTML and R21 bound warning UI retained. Native behavior acceptance open.",
+        "candidate": "e5961445a821e6b9e990bf54e34c10465630aaa0"
       }
     },
     {
@@ -63,7 +72,7 @@
       "route": "dist/security-academy.html",
       "latestUnpublished": "See SEC/latest.json",
       "academyCandidate": "1b9657cd17f5947cf6b76ef7bca087c369203c86",
-      "receivedIn": "024c192db46a1c841a83c81450e479c45880ad34",
+      "receivedIn": "e5961445a821e6b9e990bf54e34c10465630aaa0",
       "academyDeltaCount": 57,
       "runtimeR27": "3 resistor runtime paths received; late 444-source reconciliation open",
       "runtimeDeltaCount": 3,
@@ -80,7 +89,7 @@
       "lane": "SCALE",
       "state": "BUTUNLESIK_ADAY",
       "source": "47d9fef137b07a8febee2038a9f19cff733bbd63",
-      "receivedIn": "024c192db46a1c841a83c81450e479c45880ad34",
+      "receivedIn": "e5961445a821e6b9e990bf54e34c10465630aaa0",
       "deltaCount": 9,
       "scope": "B25 9 cumulative text paths; raw CAD exact local report, missing Git binaries; B15 open"
     },
@@ -111,7 +120,7 @@
       "curriculum": 1686,
       "latestUnpublished": "See TUTORIAL/latest.json",
       "source": "a65defa06b6e17502e3e13a9175a3ecf12bbfe4e",
-      "receivedIn": "024c192db46a1c841a83c81450e479c45880ad34",
+      "receivedIn": "e5961445a821e6b9e990bf54e34c10465630aaa0",
       "deltaCount": 64,
       "reportedUniqueDeveloped": 936,
       "reportedAccessibleLessons": 1656,

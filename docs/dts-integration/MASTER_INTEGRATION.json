@@ -43,9 +43,9 @@
     }
   ],
   "candidate": {
-    "commit": "024c192db46a1c841a83c81450e479c45880ad34",
-    "tree": "776ff1ea8f0522c3fe80987b8d6604f127ac03da",
-    "parent": "5f37ef96595ab1b853d86b240bd1cd57e5a478d5",
+    "commit": "e5961445a821e6b9e990bf54e34c10465630aaa0",
+    "tree": "3d2e9ab0ea96d8592707ffa35681a656672c86a3",
+    "parent": "9d334755319c9cac06945a8435c35e3794762d06",
     "status": "BUTUNLESIK_ADAY",
     "included": [
       "ANA R60 8-path overlay",
@@ -59,11 +59,12 @@
       "SCALE B24 5 incremental paths",
       "TUTORIAL 10 incremental paths (5 shared runtime, 5 tests)",
       "SCALE B25 3 superseding source paths",
-      "ANA 12 script revision alignment, unchanged dashboard"
+      "ANA 12 script revision alignment, unchanged dashboard",
+      "Native62 five exact source restorations and R21 chronological + current bound-guard merge"
     ],
     "notPublished": true
   },
-  "next": "Compare eleven Native62 SEN variants semantically, recover original Studio/V44/V46; integrate original LAB R12 preview only with newest EDU15 reconciliation and safe navigation; recover SEC late R27 and SCALE B15, binary CAD carrier. Verify runtime package and native gates. Keep dashboard unchanged and do not repeat 259-path overlay.",
+  "next": "Recover later LAB EDU15 sources, original SEN Studio/V44/V46, SEC late R27, SCALE CAD binary transport/B15/independent workshops; native replay of restored R19–R23 and playback, verify 4 retained education/navigation pages and R21 UI; retain 264-path combined overlay. All final gates open.",
   "preservation": {
     "manifest": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/manifest.json",
     "manifestBlob": "d0915979c471d95ef024dc52e68fe559a8bf1f06",
@@ -73,7 +74,7 @@
     "scaleManifest": "docs/dts-integration/SCALE/carriers/56b5469c5f409d04408ce14e61676fb08a9a5ef6/manifest.json",
     "scaleManifestBlob": "35937ade9345d1907a7a5e760134ad78edf6ef3a",
     "scaleDeltaCount": 6,
-    "scope": "259 distinct source paths, 269 historical overlay operations; latest index exact anchor and three B25 variants retained. Original combined commit not durable by ref alone.",
+    "scope": "264 distinct source paths, 275 historical overlay operations; 5 historical exact anchors, one new merged R21 carrier. Original R21 and newer bound-guard source anchors retained.",
     "incrementalAnchors": [
       {
         "path": "docs/dts-integration/SEN/history/45d6bac432980edd5245f5f9e22eb463e001e3aa.json",
@@ -104,6 +105,13 @@
     "anaIndexAnchor": {
       "path": "docs/dts-integration/ANA/carriers/024c192db46a1c841a83c81450e479c45880ad34/eab05b3f12ee45d57fc803507fc9385edf956af0.blob",
       "sha": "eab05b3f12ee45d57fc803507fc9385edf956af0"
+    },
+    "native62Intake": {
+      "history": "docs/dts-integration/ANA/history/e5961445a821e6b9e990bf54e34c10465630aaa0.json",
+      "exactOriginalPaths": 5,
+      "mergedPath": "docs/dts-integration/ANA/carriers/e5961445a821e6b9e990bf54e34c10465630aaa0/618db0889499c07c9fb37a6fe7cb27a91220d14f.blob",
+      "mergedBlob": "618db0889499c07c9fb37a6fe7cb27a91220d14f",
+      "sourceTree": "b401414b034498fc1ff986d6b22621ed050e07ca"
     }
   }
 }
