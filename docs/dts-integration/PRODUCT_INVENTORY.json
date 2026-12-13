@@ -46,7 +46,12 @@
       "variants": {
         "anchored": 89,
         "remainingUnanchored": 0,
-        "scope": "R11/R12 preservation only; behavioral reconciliation and R13–R54 open"
+        "comparisonBefore": {
+          "same": 19,
+          "different": 38,
+          "absent": 32
+        },
+        "scope": "R11/R12 only; all 89 carrier identities verified; two diagnostic HTML/JS pairs semantically adapted, remaining behavior and R13–R54 open"
       },
       "storage": "Legacy R12 source contains dts-lab-notebook-v1 localStorage; no migration or new storage by ANA; file:// iframe and notebook native compatibility unverified"
     },
@@ -56,8 +61,8 @@
       "state": "BUTUNLESIK_ADAY",
       "route": "dist/sensor-lab-hub-sen12c.html",
       "latestUnpublished": "See SEN/latest.json",
-      "source": "b4603bc9b362914c8d298adf665387a84a3e53aa",
-      "receivedIn": "d03c89e28093073ff281754c383358045dc4e72d",
+      "source": "23fbb140e0166f58ef9510144b758f28e69b6faf",
+      "receivedIn": "4160cac6c6c099eead03c14e49976ab8a487ecef",
       "deltaCount": 55,
       "scope": "3 R21 plus 52 historic paths (50 tests); original Studio and V44/V46 open",
       "native62Recovery": {
@@ -84,6 +89,10 @@
       "v49": {
         "paths": 4,
         "scope": "R18 calibration and reference loss; native open"
+      },
+      "v50": {
+        "paths": 4,
+        "scope": "R19 optional three-channel causal matching; V49 retained; native open"
       }
     },
     {
@@ -109,10 +118,10 @@
       "id": "SCALE-COMMON",
       "lane": "SCALE",
       "state": "BUTUNLESIK_ADAY",
-      "source": "13948d36976443aea2f613acd3840a8d0bdf81dc",
-      "receivedIn": "d03c89e28093073ff281754c383358045dc4e72d",
+      "source": "4d259c9c7999f411fa008dc0e8b6b684bab42bd5",
+      "receivedIn": "4160cac6c6c099eead03c14e49976ab8a487ecef",
       "deltaCount": 10,
-      "scope": "B28 merged 11 models/160 pins; transverse coordinates and binding unverified; binary CAD open"
+      "scope": "B29 reference-only datum API, 11 models/160 reference markers; terminal centres and wire anchors null, no physical coordinate credit, CAD binary open"
     },
     {
       "id": "SCALE-PID",
@@ -152,7 +161,7 @@
       "lane": "LAB",
       "state": "BAGLANTI_VAR_KABUL_ACIK",
       "source": "9fbcb7cb710a3014a5864d7e620c27945a5ad82d",
-      "receivedIn": "d03c89e28093073ff281754c383358045dc4e72d",
+      "receivedIn": "4160cac6c6c099eead03c14e49976ab8a487ecef",
       "scope": "Three original models/tests and 16 additional paths; navigation adaptations only; native open",
       "entries": [
         {
@@ -170,7 +179,11 @@
           "target": "dist/tutorial-labs-visual17-preclose.html",
           "return": "dist/lab-k4/menu.html"
         }
-      ]
+      ],
+      "diagnosticReconciliation": {
+        "paths": 4,
+        "scope": "Motor and transformer diagnostic education panels and live evidence hooks; newer evidence comparison and wave scale retained"
+      }
     }
   ]
 }

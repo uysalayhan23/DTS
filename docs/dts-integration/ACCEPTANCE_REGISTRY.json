@@ -1,7 +1,7 @@
 {
   "schema": "dts-acceptance-v1",
   "owner": "ANA",
-  "candidate": "d03c89e28093073ff281754c383358045dc4e72d",
+  "candidate": "4160cac6c6c099eead03c14e49976ab8a487ecef",
   "historical": {
     "R60": "isolated Windows 10/10; see qa/ana-r60-remote/R60-FINAL-ACCEPTANCE.md",
     "LAB": "13755 historical targeted"
@@ -18,7 +18,8 @@
     "SENNative62": "10/10 targeted model checks with 12 actual readback model modules loaded in V8 CommonJS adapter; exact fractional time, causal arrivals, duplicate timestamp, future collision, valid/invalid asymmetry, context-change. UI native and full regression NOT_RUN.",
     "LABEDU15": "Exact original R12 source in candidate; 180 static local reference occurrences across 3 edited navigation pages, no missing targets. LAB lane 42 syntax/21 model checks historical only. Native iframe/file:// and legacy notebook compatibility NOT_RUN.",
     "B27Visual17": "7/7 syntax via V8; 6 original LAB model/test paths and SCALE merged source exact; six dependencies match LAB evidence; 9 previous SCALE paths unchanged; native and UI NOT_RUN",
-    "Visual17V49B28": "11/11 V8 syntax readback; 222 static references 0 missing; native NOT_RUN"
+    "Visual17V49B28": "11/11 V8 syntax readback; 222 static references 0 missing; native NOT_RUN",
+    "LabDiagnosticsV50B29": "6/6 V8 syntax readback; 206 static local references 0 missing; 89/89 historical LAB carrier identity readback, 19 identical/38 differing/32 absent before adaptation; source-level guards only, native NOT_RUN"
   },
   "gates": {
     "fullRegression": "NOT_RUN",
@@ -29,5 +30,5 @@
     "windowsEdge": "NOT_RUN",
     "publication": "NOT_DONE"
   },
-  "notes": "23 changes, 17 additions, 6 replacements, 5477 files, 293 distinct source paths, 310 overlay operations; 11/11 V8 syntax; 222 static local references 0 missing; native NOT_RUN"
+  "notes": "10 changes, 1 addition, 9 replacements; 5478 files, 295 distinct source paths, 320 overlay operations; 6/6 V8 syntax readback; 206 static local references 0 missing; native NOT_RUN"
 }

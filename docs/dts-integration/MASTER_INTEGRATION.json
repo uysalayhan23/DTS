@@ -43,9 +43,9 @@
     }
   ],
   "candidate": {
-    "commit": "d03c89e28093073ff281754c383358045dc4e72d",
-    "tree": "3315a1f6dbafa223a23a1fa54e684094a5fe5c44",
-    "parent": "0f134476250d402fee115eabcb5665cb087e7d6f",
+    "commit": "4160cac6c6c099eead03c14e49976ab8a487ecef",
+    "tree": "682b5875e19f83f8976ecc8a116f0f165fe016b4",
+    "parent": "d03c89e28093073ff281754c383358045dc4e72d",
     "status": "BUTUNLESIK_ADAY",
     "included": [
       "ANA R60 8-path overlay",
@@ -66,11 +66,14 @@
       "LAB VISUAL17 3 original models and 3 original tests; no UI activation",
       "LAB VISUAL17 16 paths (13 exact, 3 navigation-adapted), three LAB menu links",
       "SEN V49 calibration/reference loss, 4 exact paths",
-      "SCALE B28 merged reference API 11 models/160 pins; index revision"
+      "SCALE B28 merged reference API 11 models/160 pins; index revision",
+      "LAB historical EDU01/EDU11 motor and transformer diagnostics explanations; live evidence hooks restored; preserved newer K4 evidence comparison and wave scaling",
+      "SEN V50 R19 optional three-channel causal matching four exact paths; V49 four paths not repeated",
+      "SCALE B29 reference-only datum API 11 models/160 markers; Arduino revision aligned"
     ],
     "notPublished": true
   },
-  "next": "Reconcile 89 original LAB R11/R12 variants and recover R13–R54; SEN Studio/V44/V46 and R19 multichannel; SEC late R27; SCALE B15/CAD binaries and standalone workshops. Combined native/regression/check/gate/package/CRC/Windows open.",
+  "next": "Continue LAB original pedagogical behavior reconciliation (advanced/vector/dynamic/magnetics and EDU09/12/14), R13–R54 recovery; SEN Studio/V44/V46 and 23 labs/236 education sources; SEC late R27; SCALE B15/CAD binaries and standalone workshops, explicit reference-view adapter only. Native combined tests, regression/check/gate/package/CRC/Windows open.",
   "preservation": {
     "manifest": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/manifest.json",
     "manifestBlob": "d0915979c471d95ef024dc52e68fe559a8bf1f06",
@@ -80,7 +83,7 @@
     "scaleManifest": "docs/dts-integration/SCALE/carriers/56b5469c5f409d04408ce14e61676fb08a9a5ef6/manifest.json",
     "scaleManifestBlob": "35937ade9345d1907a7a5e760134ad78edf6ef3a",
     "scaleDeltaCount": 6,
-    "scope": "23 changes, 17 additions, 6 replacements, 5477 files, 293 distinct source paths, 310 overlay operations; 11/11 V8 syntax; 222 static local references 0 missing; native NOT_RUN",
+    "scope": "10 changes, 1 addition, 9 replacements; 5478 files, 295 distinct source paths, 320 overlay operations; 6/6 V8 syntax readback; 206 static local references 0 missing; native NOT_RUN",
     "incrementalAnchors": [
       {
         "path": "docs/dts-integration/SEN/history/45d6bac432980edd5245f5f9e22eb463e001e3aa.json",
@@ -196,6 +199,62 @@
         }
       ],
       "scope": "23 changes, 17 additions, 6 replacements, 5477 files, 293 distinct source paths, 310 overlay operations; 11/11 V8 syntax; 222 static local references 0 missing; native NOT_RUN"
+    },
+    "labDiagnosticsV50B29Intake": {
+      "lab": {
+        "candidate": "9fbcb7cb710a3014a5864d7e620c27945a5ad82d",
+        "manifest": "docs/dts-integration/LAB/carriers/9fbcb7cb710a3014a5864d7e620c27945a5ad82d/manifest.json",
+        "manifestBlob": "40ccf71d6063eced8f93a45a1eaada6305994d23",
+        "variants": 89,
+        "allAnchorsExact": true,
+        "comparisonBefore": {
+          "same": 19,
+          "different": 38,
+          "absent": 32
+        },
+        "scope": "Counts per historical variant, including multiple variants of same path. Two diagnostic HTML/JS pairs semantically restored; original EDU01 and EDU11 blocks, live evidence callbacks; transformer text updated to current shared physical scale. EDU14 host and other missing variants not yet restored. Preserve K4 source and existing evidence/scale controls."
+      },
+      "sen": {
+        "candidate": "23fbb140e0166f58ef9510144b758f28e69b6faf",
+        "history": "docs/dts-integration/SEN/history/23fbb140e0166f58ef9510144b758f28e69b6faf.json",
+        "historyBlob": "b31be789d4e51430026c5a746cb3494d489ca77e",
+        "paths": 4,
+        "predecessorExact": 4
+      },
+      "scale": {
+        "candidate": "4d259c9c7999f411fa008dc0e8b6b684bab42bd5",
+        "manifest": "docs/dts-integration/SCALE/carriers/4d259c9c7999f411fa008dc0e8b6b684bab42bd5/manifest.json",
+        "manifestBlob": "3581b30925e8432b565745b4205c5976426c6b2a",
+        "paths": 1,
+        "models": 11,
+        "markers": 160,
+        "terminalCenterScene": null,
+        "wireAnchorScene": null,
+        "coordinateCredit": 0
+      },
+      "anchors": [
+        {
+          "path": "docs/dts-integration/ANA/carriers/4160cac6c6c099eead03c14e49976ab8a487ecef/39f147ed2cf69bf54a179b89c67b2cc5aa41dcf0.blob",
+          "sha": "39f147ed2cf69bf54a179b89c67b2cc5aa41dcf0"
+        },
+        {
+          "path": "docs/dts-integration/ANA/carriers/4160cac6c6c099eead03c14e49976ab8a487ecef/bf3f14ab8a0d2ed966e147580af6593dbe90c2b8.blob",
+          "sha": "bf3f14ab8a0d2ed966e147580af6593dbe90c2b8"
+        },
+        {
+          "path": "docs/dts-integration/ANA/carriers/4160cac6c6c099eead03c14e49976ab8a487ecef/7f6d4b7e272a4dde9e7710e8050fd91799788cfc.blob",
+          "sha": "7f6d4b7e272a4dde9e7710e8050fd91799788cfc"
+        },
+        {
+          "path": "docs/dts-integration/ANA/carriers/4160cac6c6c099eead03c14e49976ab8a487ecef/eed03dd0ae569f14f14758e374b0182e59e78ea2.blob",
+          "sha": "eed03dd0ae569f14f14758e374b0182e59e78ea2"
+        },
+        {
+          "path": "docs/dts-integration/ANA/carriers/4160cac6c6c099eead03c14e49976ab8a487ecef/708713babbff98bb96cc6e6136f68e40e4c148ca.blob",
+          "sha": "708713babbff98bb96cc6e6136f68e40e4c148ca"
+        }
+      ],
+      "scope": "10 changes, 1 addition, 9 replacements; 5478 files, 295 distinct source paths, 320 overlay operations; 6/6 V8 syntax readback; 206 static local references 0 missing; native NOT_RUN"
     }
   }
 }
