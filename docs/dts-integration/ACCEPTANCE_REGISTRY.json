@@ -1,7 +1,7 @@
 {
   "schema": "dts-acceptance-v1",
   "owner": "ANA",
-  "candidate": "3e5b15f494c984b7e018aed182e20a4d1ce7b990",
+  "candidate": "ac4458559bf33f0de7c0fe2f630d3563b7d6fcaa",
   "historical": {
     "R60": "isolated Windows 10/10; see qa/ana-r60-remote/R60-FINAL-ACCEPTANCE.md",
     "LAB": "13755 historical targeted"
@@ -134,6 +134,29 @@
         "SCALE": "711ca309b223188bc77284d9dd873b669d6dfcbf",
         "TUTORIAL": "a65defa06b6e17502e3e13a9175a3ecf12bbfe4e"
       }
+    },
+    "ANAEDU15Navigation": {
+      "files": 5494,
+      "deltaCount": 332,
+      "overlayOperations": 405,
+      "changes": 3,
+      "added": 1,
+      "replaced": 2,
+      "deleted": 0,
+      "treeMismatch": 0,
+      "syntax": "15/15 V8 parse (14 course scripts, 1 test); test file not run in Node",
+      "references": "9/9 wrapper local references, zero missing",
+      "fixture": "24/24 V8 synthetic DOM and structural checks; all five original embedded workshop HTML payloads byte-identical; open/back/focus/sandbox tested",
+      "lab": "ANA navigation only: optional direct access to five original R12 guided workshops without completing or awarding novice course progress; five current free experiment links in existing education wrapper; no new main/LAB card, no solver/storage changes. Original unmodified R12 preserved at docs/dts-integration/LAB/carriers/c27073e831d0fd392a9e6419ef797ad0ad01ac00/original/R12/DTS-LAB-Ilk-Dersler-R12.html",
+      "archiveSearch": "Library title search found only R11/R12 HTML; later R13–R54 source not recovered; candidate recursive tree no later EDU15 source found.",
+      "native": "NOT_RUN",
+      "sourceCandidates": {
+        "LAB": "2fb1d34d2d27963abe2ba6fa4d9382d3aba7af73",
+        "SEC": "3135c9bae902df756e2646332940bab6d7540f74",
+        "SEN": "98b85caf35c5d4e9b8a36729d8e3d55912ab850b",
+        "SCALE": "711ca309b223188bc77284d9dd873b669d6dfcbf",
+        "TUTORIAL": "a65defa06b6e17502e3e13a9175a3ecf12bbfe4e"
+      }
     }
   },
   "gates": {
@@ -145,5 +168,5 @@
     "windowsEdge": "NOT_RUN",
     "publication": "NOT_DONE"
   },
-  "notes": "5493 files; 331 distinct paths; 402 operations; 15 changes; native NOT_RUN; 14/14 V8 syntax, 238/238 static local refs, 11/11 fixture checks; native NOT_RUN"
+  "notes": "5494 files; 332 distinct paths; 405 operations; 3 changes; native NOT_RUN; 15/15 V8 syntax, 9/9 static local links, 24/24 synthetic DOM/structural checks; native NOT_RUN"
 }
