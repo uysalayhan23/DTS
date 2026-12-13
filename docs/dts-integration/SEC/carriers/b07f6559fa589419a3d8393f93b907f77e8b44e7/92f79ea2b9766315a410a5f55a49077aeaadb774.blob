@@ -1,0 +1,25 @@
+const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
+const root=path.join(__dirname,'..');
+const a=require('../dist/security-academy.js');
+test('seven ordered tracks and unique lessons with complete exercises',()=>{assert.equal(a.tracks.length,7);const all=a.tracks.flatMap(t=>t.lessons);assert.ok(all.length>=35);assert.equal(new Set(all.map(l=>l.id)).size,all.length);for(const l of all){assert.ok(l.description&&l.devices.length>=2&&l.question&&l.answer&&l.exercise);assert.ok(l.choices.includes(l.answer));}});
+test('logic wiring is order independent, rejects wrong and duplicate links',()=>{const edges=[['a','b'],['b','c']];assert.equal(a.checkLinks(edges,[['b','a'],['c','b']]),true);assert.equal(a.checkLinks(edges,[['a','b'],['b','a']]),false);assert.equal(a.checkLinks(edges,[['a','b'],['a','c']]),false);assert.equal(a.checkLinks(edges,[]),false);});
+test('alarm latch, silence, persistent input and fault are distinct',()=>{let s=a.initial();s=a.step(s,'alarm');assert.equal(s.alarm,true);s=a.step(s,'silence');assert.equal(s.sound,false);assert.equal(s.alarm,true);s=a.step(s,'fault');assert.equal(s.fault,true);s=a.step(s,'reset');assert.equal(s.alarm,true);s=a.step(s,'clear');s=a.step(s,'reset');assert.equal(s.alarm,false);assert.equal(s.fault,true);s=a.step(s,'repair');assert.equal(s.fault,false);});
+test('door access requires authorization and fire release is independent',()=>{let s=a.initial();s=a.step(s,'denied');assert.equal(s.release,false);s=a.step(s,'granted');assert.equal(s.release,true);s=a.step(s,'close');assert.equal(s.release,false);s=a.step(s,'alarm');assert.equal(s.release,true);s=a.step(s,'close');assert.equal(s.release,true);});
+test('dashboard entry links to offline academy and preserves original modes',()=>{const h=fs.readFileSync(path.join(root,'dist/index.html'),'utf8');assert.equal((h.match(/href="security-academy.html"/g)||[]).length,1);for(const mode of ['control','building','panel','arduino'])assert.ok(h.includes('data-new-mode="'+mode+'"'));const p=fs.readFileSync(path.join(root,'dist/security-academy.html'),'utf8');assert.ok(p.includes('security-academy.js'));assert.ok(p.includes('href="index.html"'));assert.ok(!/https?:\/\/[^"\s]+\.(js|css)/.test(p));});
+
+test('active lesson and active unit clicks preserve ongoing work; navigation resets only on a real change',()=>{
+ const vm=require('node:vm'),source=fs.readFileSync(path.join(root,'dist/security-academy.js'),'utf8');
+ const make=(tag)=>({tag,children:[],attrs:{},textContent:'',disabled:false,style:{setProperty(){}},classList:{toggle(){}},replaceChildren(...v){this.children=v},setAttribute(k,v){this.attrs[k]=v},addEventListener(k,f){this[k]=f}});
+ const nodes=new Map(),doc={readyState:'complete',createElement:make,getElementById(id){if(!nodes.has(id))nodes.set(id,make('div'));return nodes.get(id);}};
+ vm.runInNewContext(source,{window:{document:doc}});
+ const n=id=>doc.getElementById(id),click=(id,i)=>n(id).children[i].click();
+ click('lessons',1);click('blocks',0);click('blocks',1);click('choices',0);click('events',0);
+ const snapshot=()=>['title','wires','feedback','state'].map(id=>n(id).textContent);
+ const saved=snapshot(),lessonButtons=n('lessons').children,trackButtons=n('tracks').children;
+ assert.ok(saved[1].includes('↔'));assert.ok(saved[2].length);assert.match(saved[3],/Alarm: AKTİF/);
+ click('lessons',1);assert.deepEqual(snapshot(),saved);assert.equal(n('lessons').children,lessonButtons);
+ click('tracks',0);assert.deepEqual(snapshot(),saved);assert.equal(n('tracks').children,trackButtons);
+ click('lessons',2);assert.notEqual(n('title').textContent,saved[0]);assert.equal(n('wires').textContent,'Henüz bağlantı yok');assert.equal(n('feedback').textContent,'');assert.match(n('state').textContent,/Alarm: normal/);
+ click('tracks',6);click('lessons',4);assert.equal(n('next').disabled,true);click('events',0);const last=snapshot();n('next').click();assert.deepEqual(snapshot(),last);
+ click('tracks',0);click('lessons',4);n('next').click();assert.equal(n('tracks').children[1].attrs['aria-pressed'],'true');assert.equal(n('lessons').children[0].attrs['aria-pressed'],'true');
+});
