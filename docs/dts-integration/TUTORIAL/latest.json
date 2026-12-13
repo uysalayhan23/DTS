@@ -15,7 +15,7 @@
   "actualSourceComparisonChangedCount": 936,
   "previousCandidate": "3f3ecb99ec325cf3882b6f59591740b6d1be0840",
   "receivedIn": null,
-  "next": "Inspect ancestry commits 21-46, preserve remaining original variants, then reconcile pre-base SC archives; exact original five native tests NOT_RUN.",
+  "next": "Reconcile original pre-base SC archives and execute exact original five native tests; no new lesson batches before historical reconciliation.",
   "incrementalDeltaCount": 10,
   "previousReceivedIn": "5de8cc3a8cb5bcd67655c6355e1d233b791126c9",
   "preservation": {
@@ -27,8 +27,15 @@
     "historicalCheckpointManifestBlob": "5088d005e5a1df987bddd42db71049a09e3dedeb",
     "historicalCheckpointManifest02": "docs/dts-integration/TUTORIAL/carriers/a65defa06b6e17502e3e13a9175a3ecf12bbfe4e/historical/checkpoints-02.json",
     "historicalCheckpointManifest02Blob": "72f5fbdd18e74089cdc3321e162822a842bd7de1",
-    "historicalUniqueAnchors": 57,
+    "historicalUniqueAnchors": 81,
     "historicalCheckpointManifest03": "docs/dts-integration/TUTORIAL/carriers/a65defa06b6e17502e3e13a9175a3ecf12bbfe4e/historical/checkpoints-03.json",
-    "historicalCheckpointManifest03Blob": "fb23d7aa838eec251b3688fd202b53711d2b767c"
+    "historicalCheckpointManifest03Blob": "fb23d7aa838eec251b3688fd202b53711d2b767c",
+    "historicalCheckpointManifest04": "docs/dts-integration/TUTORIAL/carriers/a65defa06b6e17502e3e13a9175a3ecf12bbfe4e/historical/checkpoints-04.json",
+    "historicalCheckpointManifest04Blob": "99b7201e38ce63f5cb5134b58190fd6e4178f351",
+    "historicalCheckpointManifest05": "docs/dts-integration/TUTORIAL/carriers/a65defa06b6e17502e3e13a9175a3ecf12bbfe4e/historical/checkpoints-05.json",
+    "historicalCheckpointManifest05Blob": "fc4eb6050dc8e2cd15dee9afb7193092e8738fc9",
+    "historicalCheckpointManifest06": "docs/dts-integration/TUTORIAL/carriers/a65defa06b6e17502e3e13a9175a3ecf12bbfe4e/historical/checkpoints-06.json",
+    "historicalCheckpointManifest06Blob": "5f9da41698365363c9664e4c76d39b400a26deb7",
+    "ancestryChangedBlobScan": "46/46 commit changes inspected; all identified missing after blobs anchored; no full per-commit tree replay"
   }
 }
