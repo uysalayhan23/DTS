@@ -4,28 +4,28 @@
   "owner": "Fiziksel ölçüler, terminal geometrisi, kütüphane ve çalışma uzayı oranları",
   "status": "ADAY",
   "candidate": {
-    "commit": "4b94b043035cee54ee3e1281b35f6a75e0a7185a",
-    "tree": "b94e5585dc7767d1ca4892ed82e96e5604f3bf2e",
-    "parent": "2f35051360e7d25f3885cab3892f907b26248332"
+    "commit": "278653fe02123601b9ec92ecf8c01b9cf16aa042",
+    "tree": "0aed874e1255d14faf5fb32ceaa441671b9ab723",
+    "parent": "4b94b043035cee54ee3e1281b35f6a75e0a7185a"
   },
   "base": {
     "commit": "b2c7d6534a0427d99fafa1db155d1d89fbbb820f",
     "tree": "076cd1de72c66111366f3b4627f65e412ffe80f4"
   },
-  "history": "docs/dts-integration/SCALE/history/4b94b043035cee54ee3e1281b35f6a75e0a7185a.json",
-  "historyBlob": "fafd7a73bbe6cd607813a9e7f74eee18905847a4",
-  "previousCandidate": "2f35051360e7d25f3885cab3892f907b26248332",
-  "previousHistory": "docs/dts-integration/SCALE/history/2f35051360e7d25f3885cab3892f907b26248332.json",
+  "history": "docs/dts-integration/SCALE/history/278653fe02123601b9ec92ecf8c01b9cf16aa042.json",
+  "historyBlob": "f53f4dcaa547dae204c1a1f1b0f2fcdff9a7cab4",
+  "previousCandidate": "4b94b043035cee54ee3e1281b35f6a75e0a7185a",
+  "previousHistory": "docs/dts-integration/SCALE/history/4b94b043035cee54ee3e1281b35f6a75e0a7185a.json",
   "deltaCount": 10,
   "delta": {
-    "path": "docs/dts-integration/SCALE/carriers/4b94b043035cee54ee3e1281b35f6a75e0a7185a/manifest.json",
-    "blob": "ac7917318d2fdd9a9f78fd8bb2aa9aa1043495d4"
+    "path": "docs/dts-integration/SCALE/carriers/278653fe02123601b9ec92ecf8c01b9cf16aa042/manifest.json",
+    "blob": "cab4a81b7f260801ac8bc6324fab288110b5ab81"
   },
   "preservation": {
-    "manifest": "docs/dts-integration/SCALE/carriers/4b94b043035cee54ee3e1281b35f6a75e0a7185a/manifest.json",
-    "previousManifest": "docs/dts-integration/SCALE/carriers/2f35051360e7d25f3885cab3892f907b26248332/manifest.json",
-    "scope": "10 cumulative exact source carriers; B61 single incremental source, all earlier immutable history and manifest retained."
+    "manifest": "docs/dts-integration/SCALE/carriers/278653fe02123601b9ec92ecf8c01b9cf16aa042/manifest.json",
+    "previousManifest": "docs/dts-integration/SCALE/carriers/4b94b043035cee54ee3e1281b35f6a75e0a7185a/manifest.json",
+    "scope": "10 cumulative exact source carriers; B62 single incremental source; earlier immutable records retained."
   },
-  "scope": "B61 Schneider XB5AD33 nominal catalogue reference 30 × 42 × 70 mm, drawing height 41.5 mm unresolved. Official 2018-03-13 PDF pp.1,3,4 visually reviewed; current official product identity cross-checked. Actual device 3-position 2 NO; push-maintained educational 0/1 single NO visual proxy only; no electrical equivalence, terminal coordinates, executable drilling or fit. 173 registered definitions, legacy unchanged.",
-  "next": "B62: verify ANA B60–B61 cumulative intake against actual source; choose next source-confirmed model, preserve 173 registered definitions and all prior restrictions/discrepancies; B15/WAZ5 recovery, native/full acceptance open. FINAL LOCKED Library compact pointer."
+  "scope": "B62 Visaton FRS 8 article 2003 (4 ohm) static drawing reference 78 × 78 × 40 mm; height inferred from square symmetry, only horizontal 78 mm explicitly dimensioned. Manufacturer 2023 datasheet p.1, drawing 17.11.2016 shared with article 2004, screenshot visually reviewed and exact article identity confirmed on official product page. Cutout 73 mm and slot calls documentary only. Not maximum envelope, terminal projection, diaphragm movement, optional grille, fit or electrical equivalence verified. 174 registered definitions; legacy unchanged.",
+  "next": "B63: verify ANA B60–B62 cumulative intake against actual source; next source-confirmed exact model, preserve 174 registered definitions and previous restrictions; B15/WAZ5 recovery, native/full gates remain open. FINAL LOCKED compact Library pointer."
 }
