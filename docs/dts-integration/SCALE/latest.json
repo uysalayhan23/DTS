@@ -4,28 +4,28 @@
   "owner": "Fiziksel ölçüler, terminal geometrisi, kütüphane ve çalışma uzayı oranları",
   "status": "ADAY",
   "candidate": {
-    "commit": "2f35051360e7d25f3885cab3892f907b26248332",
-    "tree": "3b7973dbc8804babc9a29bc0c9b4d1987d69730b",
-    "parent": "83f95ce9bafdb64e0861b5b66d1627497c20c163"
+    "commit": "4b94b043035cee54ee3e1281b35f6a75e0a7185a",
+    "tree": "b94e5585dc7767d1ca4892ed82e96e5604f3bf2e",
+    "parent": "2f35051360e7d25f3885cab3892f907b26248332"
   },
   "base": {
     "commit": "b2c7d6534a0427d99fafa1db155d1d89fbbb820f",
     "tree": "076cd1de72c66111366f3b4627f65e412ffe80f4"
   },
-  "history": "docs/dts-integration/SCALE/history/2f35051360e7d25f3885cab3892f907b26248332.json",
-  "historyBlob": "c50f759238ad3d292ff823f85b5a419dcc7af300",
-  "previousCandidate": "83f95ce9bafdb64e0861b5b66d1627497c20c163",
-  "previousHistory": "docs/dts-integration/SCALE/history/83f95ce9bafdb64e0861b5b66d1627497c20c163.json",
+  "history": "docs/dts-integration/SCALE/history/4b94b043035cee54ee3e1281b35f6a75e0a7185a.json",
+  "historyBlob": "fafd7a73bbe6cd607813a9e7f74eee18905847a4",
+  "previousCandidate": "2f35051360e7d25f3885cab3892f907b26248332",
+  "previousHistory": "docs/dts-integration/SCALE/history/2f35051360e7d25f3885cab3892f907b26248332.json",
   "deltaCount": 10,
   "delta": {
-    "path": "docs/dts-integration/SCALE/carriers/2f35051360e7d25f3885cab3892f907b26248332/manifest.json",
-    "blob": "ac9aa0f4bc012c40b6e8d8ae97fd64254d7cd930"
+    "path": "docs/dts-integration/SCALE/carriers/4b94b043035cee54ee3e1281b35f6a75e0a7185a/manifest.json",
+    "blob": "ac7917318d2fdd9a9f78fd8bb2aa9aa1043495d4"
   },
   "preservation": {
-    "manifest": "docs/dts-integration/SCALE/carriers/2f35051360e7d25f3885cab3892f907b26248332/manifest.json",
-    "previousManifest": "docs/dts-integration/SCALE/carriers/83f95ce9bafdb64e0861b5b66d1627497c20c163/manifest.json",
-    "scope": "10 cumulative exact source carriers; B60 one incremental source, B59 and earlier immutable records retained."
+    "manifest": "docs/dts-integration/SCALE/carriers/4b94b043035cee54ee3e1281b35f6a75e0a7185a/manifest.json",
+    "previousManifest": "docs/dts-integration/SCALE/carriers/2f35051360e7d25f3885cab3892f907b26248332/manifest.json",
+    "scope": "10 cumulative exact source carriers; B61 single incremental source, all earlier immutable history and manifest retained."
   },
-  "scope": "B60 Siemens 3NP1133-1CA10 exact article nominal catalogue reference 105.8 × 202 × 86.5 mm; drawing depth 86.3 mm unresolved, no tolerance or maximum extent inferred. Manufacturer-authored distributor PDF pp.3–4 visually inspected, official PDF unavailable. Three-pole NH00/NH000, mounting plate, no handle travel/terminal coordinates/fit. 172 registered definitions; educational layout and prior gains unchanged.",
-  "next": "B61: verify ANA B60 intake against B59 exact source; choose next source-confirmed exact model, retain 172 registered definitions and all prior restrictions/discrepancies; B15/WAZ5 recovery, native and full acceptance open. Use FINAL LOCKED verified Library current file and compact pointer."
+  "scope": "B61 Schneider XB5AD33 nominal catalogue reference 30 × 42 × 70 mm, drawing height 41.5 mm unresolved. Official 2018-03-13 PDF pp.1,3,4 visually reviewed; current official product identity cross-checked. Actual device 3-position 2 NO; push-maintained educational 0/1 single NO visual proxy only; no electrical equivalence, terminal coordinates, executable drilling or fit. 173 registered definitions, legacy unchanged.",
+  "next": "B62: verify ANA B60–B61 cumulative intake against actual source; choose next source-confirmed model, preserve 173 registered definitions and all prior restrictions/discrepancies; B15/WAZ5 recovery, native/full acceptance open. FINAL LOCKED Library compact pointer."
 }
