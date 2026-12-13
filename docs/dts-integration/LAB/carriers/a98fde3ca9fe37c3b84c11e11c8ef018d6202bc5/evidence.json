@@ -1,0 +1,58 @@
+{
+  "schema": "dts-lab-targeted-evidence-v1",
+  "candidate": {
+    "commit": "a98fde3ca9fe37c3b84c11e11c8ef018d6202bc5",
+    "tree": "97ce2bfcca988ee2306bfca10faa3abba6443ce0",
+    "parent": "e055e4a9d0ab9c9d7553fac7c8c2dd6b932e873c"
+  },
+  "base": {
+    "commit": "e055e4a9d0ab9c9d7553fac7c8c2dd6b932e873c",
+    "tree": "1a8a474d251ee13d7d7608375bd6da3176741fbd"
+  },
+  "method": "Actual five embedded workshop payloads with inline UI/model scripts, original offline DOM fixture 9b52c97b2844e62a00306297aabf80225f063383 and V8 timer doubles; no real browser claim.",
+  "baseline": {
+    "passed": 0,
+    "failed": 2,
+    "observedTabindexLeaksAfterRetry": {
+      "wiring": 10,
+      "threephase": 19
+    }
+  },
+  "patched": {
+    "passed": 7,
+    "failed": 0,
+    "existingLessonCounts": {
+      "wiring": 9,
+      "threephase": 8,
+      "vector": 5,
+      "dynamic": 11,
+      "magnetics": 11
+    },
+    "newAssertions": 12,
+    "existingAssertions": 592
+  },
+  "anaProposedKeyboardEdit": {
+    "commit": "9515ae76075bb61a10216c56583edaaf132ae995",
+    "tree": "ca87f127b78b58b5f7e6352b16c2cc3127e146d4",
+    "courseBlob": "c0b8652e038631b2f14ce2d4fb17f70b8ffcbb97",
+    "passed": 2,
+    "failed": 0,
+    "scope": "keyboard edit alone; cumulative six-edit ANA candidate not run this turn",
+    "notIntegrated": true
+  },
+  "sourceReadback": [
+    {
+      "path": "dist/lab-k4/education/edu15-r12.html",
+      "sha": "6a6359b5e493f6213e822d5600cc01448a68df3f",
+      "sha256": "a5dcf9e7de8281a3ba2209e22062fd5cdc7800e80b54ec6e1df48adfe2a2837a",
+      "bytes": 1249725
+    },
+    {
+      "path": "tests/tutorial-labs-edu15-r12-workshop-internal.test.cjs",
+      "sha": "4d12c89f6435f6c23d75788a00c436d39b275038",
+      "sha256": "2d922f602e390977abd64db966a5be88f1c3003162a585de8431069629b1f61f",
+      "bytes": 6059
+    }
+  ],
+  "native": "NOT_RUN"
+}

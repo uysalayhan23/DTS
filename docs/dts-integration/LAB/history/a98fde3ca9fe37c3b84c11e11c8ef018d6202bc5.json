@@ -1,0 +1,69 @@
+{
+  "schema": "dts-lane-handoff-v1",
+  "lane": "LAB",
+  "id": "a98fde3ca9fe37c3b84c11e11c8ef018d6202bc5",
+  "status": "ADAY",
+  "base": {
+    "commit": "e055e4a9d0ab9c9d7553fac7c8c2dd6b932e873c",
+    "tree": "1a8a474d251ee13d7d7608375bd6da3176741fbd"
+  },
+  "candidate": {
+    "commit": "a98fde3ca9fe37c3b84c11e11c8ef018d6202bc5",
+    "tree": "97ce2bfcca988ee2306bfca10faa3abba6443ce0",
+    "parent": "e055e4a9d0ab9c9d7553fac7c8c2dd6b932e873c"
+  },
+  "previousCandidate": "e055e4a9d0ab9c9d7553fac7c8c2dd6b932e873c",
+  "delta": {
+    "path": "docs/dts-integration/LAB/carriers/a98fde3ca9fe37c3b84c11e11c8ef018d6202bc5/delta.json",
+    "blob": "4ea7bbbdc143752fc7f6a4cc300f6a65c6cad01d",
+    "count": 2,
+    "pendingCount": 4
+  },
+  "preservation": {
+    "archive": "DTS-LAB-Gecmis-Kazanimlar-R11-R12-Kurtarma.zip",
+    "sha256": "532d25e3ab08e7cf0362cd51b4ac1546aabc4402c21d619b1e06fe525194fde8",
+    "locator": "docs/dts-integration/LAB/carriers/a98fde3ca9fe37c3b84c11e11c8ef018d6202bc5/manifest.json",
+    "manifestBlob": "f8193c7e1780b05c03e83120896e74b01a53868e",
+    "individualOriginalVariants": 89,
+    "previousManifest": "docs/dts-integration/LAB/carriers/e055e4a9d0ab9c9d7553fac7c8c2dd6b932e873c/manifest.json",
+    "readback": "verify remote after expected-HEAD update"
+  },
+  "features": [
+    {
+      "id": "LAB-EDU15-BORROWED-CONTROL-RESTORE",
+      "scope": "Restore original disabled and tabindex state when returning borrowed visual controls; no keyboard exclusion leak on wiring/threephase retry or next. All five embedded shared guide copies corrected."
+    }
+  ],
+  "dashboard": {
+    "requests": [
+      "Apply all six ordered reversible replacements and three exact tests; preserve ANA direct shortcuts."
+    ],
+    "entry": [],
+    "return": "unchanged",
+    "dependencies": [
+      "R12 embedded guides and original offline DOM fixture"
+    ],
+    "storageSchema": "No changes",
+    "offline": "Native file:// NOT_RUN",
+    "packagePaths": [
+      "dist/lab-k4/education/edu15-r12.html"
+    ]
+  },
+  "tests": [
+    {
+      "ref": "docs/dts-integration/LAB/carriers/a98fde3ca9fe37c3b84c11e11c8ef018d6202bc5/evidence.json",
+      "blob": "b198d8d0f99734dfe4c8b02bfbd00a32a8a0dfc8",
+      "result": "Baseline 0/2, LAB 7/7 including 44 lessons, new ANA keyboard-only 2/2; V8 synthetic only"
+    }
+  ],
+  "openGates": [
+    "ANA six ordered reversible source replacements and three exact test intakes; ANA direct shortcut feedback belongs to ANA",
+    "Native Node, browser DOM, file://, iframe, focus, storage, CGI Q1–Q4, full regression/check/gate/package/CRC NOT_RUN",
+    "EDU11 central remaining hook/page evidence open",
+    "R13–R54 and RECOVERY R19/R20 only on new original access evidence"
+  ],
+  "blockers": [
+    "ANA intake/native acceptance open"
+  ],
+  "next": "Verify ANA intake of four final paths; continue independent missing LAB behavior and historical recovery. No unchanged passing test loops."
+}

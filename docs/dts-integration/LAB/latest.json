@@ -4,39 +4,39 @@
   "owner": "Motorlar ve transformatörler: deney, model, CGI ve pedagojik kaynaklar",
   "status": "ADAY",
   "candidate": {
-    "commit": "e055e4a9d0ab9c9d7553fac7c8c2dd6b932e873c",
-    "tree": "1a8a474d251ee13d7d7608375bd6da3176741fbd",
-    "parent": "9a26b38e01fbac34e864ebf612107f17fd8d1fbb"
+    "commit": "a98fde3ca9fe37c3b84c11e11c8ef018d6202bc5",
+    "tree": "97ce2bfcca988ee2306bfca10faa3abba6443ce0",
+    "parent": "e055e4a9d0ab9c9d7553fac7c8c2dd6b932e873c"
   },
-  "history": "docs/dts-integration/LAB/history/e055e4a9d0ab9c9d7553fac7c8c2dd6b932e873c.json",
-  "historyBlob": "6f79ef15477a74d68d60b13ca6a8505b5e9e323c",
-  "previousCandidate": "9a26b38e01fbac34e864ebf612107f17fd8d1fbb",
+  "history": "docs/dts-integration/LAB/history/a98fde3ca9fe37c3b84c11e11c8ef018d6202bc5.json",
+  "historyBlob": "0ace243ecc00801196f8156fd577c0114e5131f0",
+  "previousCandidate": "e055e4a9d0ab9c9d7553fac7c8c2dd6b932e873c",
   "previousReceivedIn": "9515ae76075bb61a10216c56583edaaf132ae995",
   "previousK4DeltaCount": 62,
   "incrementalDeltaCount": 2,
   "deltaCount": 2,
   "delta": {
-    "path": "docs/dts-integration/LAB/carriers/e055e4a9d0ab9c9d7553fac7c8c2dd6b932e873c/delta.json",
-    "blob": "62ca919bbd7f02fd7ac90e9aff1cf59fcb5bb3d5",
+    "path": "docs/dts-integration/LAB/carriers/a98fde3ca9fe37c3b84c11e11c8ef018d6202bc5/delta.json",
+    "blob": "4ea7bbbdc143752fc7f6a4cc300f6a65c6cad01d",
     "count": 2,
-    "pendingCount": 3
+    "pendingCount": 4
   },
   "preservation": {
     "archive": "DTS-LAB-Gecmis-Kazanimlar-R11-R12-Kurtarma.zip",
     "sha256": "532d25e3ab08e7cf0362cd51b4ac1546aabc4402c21d619b1e06fe525194fde8",
-    "locator": "docs/dts-integration/LAB/carriers/e055e4a9d0ab9c9d7553fac7c8c2dd6b932e873c/manifest.json",
-    "manifestBlob": "182fe82e51e5a42692f1485f81a2ec667ccd5ae8",
+    "locator": "docs/dts-integration/LAB/carriers/a98fde3ca9fe37c3b84c11e11c8ef018d6202bc5/manifest.json",
+    "manifestBlob": "f8193c7e1780b05c03e83120896e74b01a53868e",
     "individualOriginalVariants": 89,
-    "previousManifest": "docs/dts-integration/LAB/carriers/9a26b38e01fbac34e864ebf612107f17fd8d1fbb/manifest.json",
+    "previousManifest": "docs/dts-integration/LAB/carriers/e055e4a9d0ab9c9d7553fac7c8c2dd6b932e873c/manifest.json",
     "readback": "verify remote after expected-HEAD update"
   },
   "receivedIn": null,
-  "next": "Verify ANA intake of three final paths. Continue independent missing LAB behavior and historical recovery; no repeated passing tests without changed dependencies.",
+  "next": "Verify ANA intake of four final paths; continue independent missing LAB behavior and historical recovery. No unchanged passing test loops.",
   "openGates": [
-    "ANA three ordered reversible source merges and two exact test intakes; ANA direct shortcut feedback belongs to ANA",
+    "ANA six ordered reversible source replacements and three exact test intakes; ANA direct shortcut feedback belongs to ANA",
     "Native Node, browser DOM, file://, iframe, focus, storage, CGI Q1–Q4, full regression/check/gate/package/CRC NOT_RUN",
     "EDU11 central remaining hook/page evidence open",
     "R13–R54 and RECOVERY R19/R20 only on new original access evidence"
   ],
-  "pendingCount": 3
+  "pendingCount": 4
 }
