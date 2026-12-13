@@ -1,0 +1,27 @@
+{
+  "schema": "dts-lab-targeted-evidence-v1",
+  "candidate": {
+    "commit": "e8ecd7b6ac428eb2a943f57e8b2cbaae725c35a1",
+    "tree": "f24017dba81cbc41211a92103a3e6b432ab98dbe",
+    "parent": "4d376299aa1d4dfbeaf4aa6cb36cebb75a5d67ad"
+  },
+  "base": {
+    "commit": "4d376299aa1d4dfbeaf4aa6cb36cebb75a5d67ad",
+    "tree": "327739fda0e14e4846a834ff40370887adde8f72"
+  },
+  "method": "Actual model and synthetic DOM actual UI",
+  "baseline": {
+    "failed": 1,
+    "reason": "four fault fixtures absent"
+  },
+  "patched": {
+    "modelAssertionsPassed": 102,
+    "domAssertionsPassed": 7,
+    "checks": "Missing phase load/block/repair/grade; powered load refused; transformer isolation load blocked; all four model repairs measured and graded."
+  },
+  "sourceReadback": {
+    "passed": 4,
+    "total": 4
+  },
+  "native": "NOT_RUN"
+}
