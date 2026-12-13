@@ -1,0 +1,74 @@
+{
+  "schema": "dts-lab-incremental-delta-v1",
+  "base": {
+    "commit": "2cefb0160c1b5d549d3d3ee2a246fe765639254d",
+    "tree": "ed8ba3f1a0ce712079e02a5cfb16c7f6aca79c92"
+  },
+  "candidate": {
+    "commit": "e37db345fd75805ed560587cd09c66a5987cbe0c",
+    "tree": "1bdd85bef4cdbbb9ff1ae31e4c3f899f09286ea9",
+    "parent": "2cefb0160c1b5d549d3d3ee2a246fe765639254d"
+  },
+  "scope": [
+    {
+      "path": "tests/tutorial-labs-edu15-r12-portable-ui.test.cjs",
+      "before": null,
+      "after": {
+        "sha": "c0d88c40f050607fbf7d10bac0af5c5589e856db",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anaBefore": null,
+      "anaStatus": "apply"
+    }
+  ],
+  "priorPending": [
+    {
+      "path": "tests/tutorial-labs-edu15-r12-r7-r8.test.cjs",
+      "before": null,
+      "after": {
+        "sha": "19c7b81ab2244ed2129e8bb07cc49ba924a3950f",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anaBefore": null,
+      "anaStatus": "apply"
+    }
+  ],
+  "cumulativePending": [
+    {
+      "path": "tests/tutorial-labs-edu15-r12-r7-r8.test.cjs",
+      "before": null,
+      "after": {
+        "sha": "19c7b81ab2244ed2129e8bb07cc49ba924a3950f",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anaBefore": null,
+      "anaStatus": "apply"
+    },
+    {
+      "path": "tests/tutorial-labs-edu15-r12-portable-ui.test.cjs",
+      "before": null,
+      "after": {
+        "sha": "c0d88c40f050607fbf7d10bac0af5c5589e856db",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anaBefore": null,
+      "anaStatus": "apply"
+    }
+  ],
+  "anaChecked": {
+    "commit": "b64113077970214ac4bfa9dfee53cf796187c14e",
+    "tree": "91adf15b0867923eb5429d23b1e8e96edb767953",
+    "receivedLAB": "f41d579566627b4b6a87caac1aa73e6ba10b180b"
+  },
+  "pendingCount": 2,
+  "conflicts": [],
+  "semanticSatisfied": [],
+  "receivedPrior": {
+    "exact": 2,
+    "merged": 0
+  }
+}
