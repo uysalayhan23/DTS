@@ -4,18 +4,18 @@
   "owner": "1686 dersin kaynak temelli toplu geliştirilmesi",
   "status": "ADAY",
   "candidate": {
-    "commit": "fbc0ff7c2f579694ae3f2fc29dcb940aa271f6dc",
-    "tree": "b3156f971f0cf314271922f473d824a81ed72a37",
-    "parent": "a28ea1711c5cf269bf796ea4307f81d964a8f63a"
+    "commit": "ec15b5c36966ea8e06a7d258866a098ba1cf6684",
+    "tree": "ff97f6cb0a31cc8d6d591b71a141272291e83ae1",
+    "parent": "fbc0ff7c2f579694ae3f2fc29dcb940aa271f6dc"
   },
-  "history": "docs/dts-integration/TUTORIAL/history/fbc0ff7c2f579694ae3f2fc29dcb940aa271f6dc.json",
-  "historyBlob": "e638cba47bae350a61b297206a2b93675d0495be",
-  "deltaCount": 68,
+  "history": "docs/dts-integration/TUTORIAL/history/ec15b5c36966ea8e06a7d258866a098ba1cf6684.json",
+  "historyBlob": "3b0206bd9dc4337fec20d6cb761ee7bb95f54604",
+  "deltaCount": 69,
   "reportedUniqueDeveloped": 936,
   "actualSourceComparisonChangedCount": 936,
-  "previousCandidate": "a28ea1711c5cf269bf796ea4307f81d964a8f63a",
+  "previousCandidate": "fbc0ff7c2f579694ae3f2fc29dcb940aa271f6dc",
   "receivedIn": null,
-  "next": "BATCH04: inspect actual layer X sensor-analog-apps-src-17 quiz conflict, preserve authored graph and explanation with narrow guards; positive/negative and 27/61 continuation. New unique lesson count unchanged; 20–50 independent undeveloped lessons not reached in BATCH03. Do not repeat previous intake; ANA BATCH02 pair still pending based on observed ANA pointer, plus BATCH03 one path. Native HP31 separate blocked gate. V1.1 LOCKED.",
+  "next": "BATCH05: inspect actual Y-layer opamp-apps-src-07 authored quiz conflict; preserve exact existing graph and guide, test positive and negative, continue from 28/61. New unique count unchanged; 20–50 undeveloped lessons still pending. Inspect all related conflicts within same layer before patching. ANA intake from actual latest only; no duplicate overlays; HP31 native separate blocked. V1.1 LOCKED.",
   "incrementalDeltaCount": 1,
   "previousReceivedIn": "b64113077970214ac4bfa9dfee53cf796187c14e",
   "preservation": {
@@ -246,6 +246,40 @@
         "path": "dist/tutorial-sensor-source-batch-w.js",
         "sha256": "7214b6b05cec125b9e84f8871db8be54fb62b6c24bcb13061db1b893b79b3736",
         "bytes": 7003
+      }
+    ]
+  },
+  "batch04": {
+    "candidate": "ec15b5c36966ea8e06a7d258866a098ba1cf6684",
+    "sourceCarrierRoot": "docs/dts-integration/TUTORIAL/carriers/ec15b5c36966ea8e06a7d258866a098ba1cf6684/",
+    "tests": [
+      {
+        "id": "SENSOR-X-AUTHORED-COMPAT",
+        "result": "PASS",
+        "environment": "V8 actual ordered source execution; 61 path/SHA references matched candidate tree",
+        "positive": "Four complete authored lessons sensor-analog-apps-src-17..20 and all project objects unchanged",
+        "negative": "5/5: altered quiz answer, concept device, material type, Hall endpoint and sensing distance rejected"
+      },
+      {
+        "id": "FULL-ORDERED-LAYER-PROBE",
+        "result": "PARTIAL_FAIL",
+        "environment": "V8 direct source execution; not browser or Node",
+        "executed": 28,
+        "total": 61,
+        "failedPath": "dist/tutorial-opamp-source-batch-y.js",
+        "error": "Existing specific quiz must be preserved opamp-apps-src-07",
+        "native": "NOT_RUN"
+      }
+    ],
+    "priorHistory": "docs/dts-integration/TUTORIAL/history/fbc0ff7c2f579694ae3f2fc29dcb940aa271f6dc.json",
+    "priorHistoryBlob": "e638cba47bae350a61b297206a2b93675d0495be",
+    "fullLoader": "FAIL_28_OF_61",
+    "native": "NOT_RUN",
+    "sourceSHA256": [
+      {
+        "path": "dist/tutorial-sensor-followup-batch-x.js",
+        "sha256": "a9898781a67841f77891a4d39f88a9d132cbf43795d84927d4b5cfa26af80fbe",
+        "bytes": 17149
       }
     ]
   }
