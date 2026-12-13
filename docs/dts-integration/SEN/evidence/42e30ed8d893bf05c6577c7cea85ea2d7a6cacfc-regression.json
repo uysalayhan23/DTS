@@ -1,0 +1,41 @@
+{
+  "schema": "dts-sen-evidence-v1",
+  "candidate": {
+    "commit": "42e30ed8d893bf05c6577c7cea85ea2d7a6cacfc",
+    "tree": "cf74507d0b5895c15ac86d8461911d03fe70aff4",
+    "parent": "d34b674ae2a13119b5355a977319b229f40efe32"
+  },
+  "scope": "V80 affected R21/R22 regression supplement",
+  "environment": "JS isolate with Node assertion/module and mock DOM adapters; native browser/Windows/Node acceptance NOT_RUN",
+  "results": [
+    {
+      "path": "tests/sensor-lab-sen14r21-bound-integrity.test.cjs",
+      "assertions": 1431
+    },
+    {
+      "path": "tests/sensor-lab-sen14r21-r22-collision-causality.test.cjs",
+      "assertions": 774,
+      "tests": 4
+    },
+    {
+      "path": "tests/sensor-lab-sen14r21-r22-collision-display.test.cjs",
+      "assertions": 12,
+      "tests": 2
+    },
+    {
+      "path": "tests/sensor-lab-sen14r21-r22-collision-live-ui.test.cjs",
+      "assertions": 18,
+      "tests": 2
+    },
+    {
+      "path": "tests/sensor-lab-sen14r21.test.cjs",
+      "assertions": 8717,
+      "tests": 18
+    }
+  ],
+  "totalAssertions": 10952,
+  "registeredTests": 26,
+  "targetedPreviously": 4056,
+  "status": "PASS",
+  "note": "First three suites completed before call limit; remaining two completed in separate isolate. No runtime changes."
+}
