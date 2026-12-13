@@ -1,0 +1,72 @@
+{
+  "schema": "dts-lab-targeted-evidence-v1",
+  "candidate": {
+    "commit": "f6abc941041effc124240a2f600bebb9e9730f34",
+    "tree": "bfbde52a17dc7baff96637d79c82ad2feeb87a85",
+    "parent": "4e087f45fbfe45e697eb647fcc6d51cf1212b791"
+  },
+  "base": {
+    "commit": "4e087f45fbfe45e697eb647fcc6d51cf1212b791",
+    "tree": "5fa7a90d82b2e803409b5e2a8889dfdac3a7f830"
+  },
+  "method": "Actual source openWorkshop function executed in V8 with minimal synthetic document, no native/browser claim. One exact guard replacement; inverse equals entire LAB base. Same replacement tested independently on actual ANA course, preserving all other bytes.",
+  "baseline": {
+    "passed": 6,
+    "failed": 5,
+    "failures": [
+      "null JSON throws",
+      "blank string opens blank iframe",
+      "whitespace opens blank iframe",
+      "hidden host accepts duplicate",
+      "detached host throws"
+    ]
+  },
+  "lab": {
+    "passed": 11,
+    "failed": 0
+  },
+  "anaProposedMerge": {
+    "commit": "fbc6b7a9a0920266c3b53b824e26095bfc878b2f",
+    "tree": "d19d292cd2fc850077a8a47e9e5b5479f40b332e",
+    "passed": 11,
+    "failed": 0,
+    "notIntegrated": true
+  },
+  "cases": [
+    "missing payload",
+    "malformed JSON",
+    "null JSON",
+    "array",
+    "missing workshop",
+    "blank workshop",
+    "whitespace workshop",
+    "unknown kind",
+    "already hidden",
+    "detached host",
+    "valid open/return"
+  ],
+  "realEmbeddedPayloads": {
+    "passed": 5,
+    "ids": [
+      "wiring",
+      "threephase",
+      "vector",
+      "dynamic",
+      "magnetics"
+    ],
+    "assertions": "exact srcdoc, allow-scripts sandbox attribute, host hidden on open and restored on close"
+  },
+  "sourceReadback": {
+    "sha": "63842dc3d2088bfde6ce6632454476458c119704",
+    "sha256": "85b570e9368498854476110a0fedd4e70a62033bec603bfb713a5ed8fab3ca79",
+    "bytes": 1247926,
+    "inverseExact": true
+  },
+  "priorEDU11": {
+    "model": 15,
+    "hook": 1,
+    "page": 4,
+    "scope": "split V8/synthetic DOM historical; ANA central currently records 15 model only; no native claim"
+  },
+  "native": "NOT_RUN"
+}
