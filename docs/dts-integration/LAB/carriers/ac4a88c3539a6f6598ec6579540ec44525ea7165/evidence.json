@@ -1,0 +1,45 @@
+{
+  "schema": "dts-lab-scoped-evidence-v1",
+  "candidate": {
+    "commit": "ac4a88c3539a6f6598ec6579540ec44525ea7165",
+    "tree": "cf8f1e5ab1be980b341c71373a024ab86f8d83ab",
+    "parent": "e37db345fd75805ed560587cd09c66a5987cbe0c"
+  },
+  "files": 5030,
+  "added": 1,
+  "replaced": 0,
+  "deleted": 0,
+  "treeMismatch": 0,
+  "source": {
+    "path": "tests/tutorial-labs-edu15-r12-r9-r11.test.cjs",
+    "sha": "e7310feb9ba5ce8978f98476a2c71dc6348647af",
+    "sha256": "81a957907a380fa8456368a6159425fa941e5e692f55c4fed1cf27412385391b",
+    "bytes": 8474
+  },
+  "tests": {
+    "result": "11/11 scoped V8 CommonJS/assert adapters using actual embedded R12 code",
+    "R9": "1 inventory callback",
+    "R10": "1 inventory callback, 21 additions and 15 retained",
+    "R11": "8 model/inventory callbacks covering 22 lessons, safety locks, phasors, meter and wire identities",
+    "embeddedParity": "1 callback verifies five identical guide copies and four model source identities",
+    "native": "NOT_RUN",
+    "DOM": "NOT_RUN",
+    "limits": "No live main guide actions, workshop browser navigation or native storage claim"
+  },
+  "originals": {
+    "R9": "2e0f3d83d3155b3d61771f1e86d091591bcac817",
+    "R10": "7d43a41bd7a581421aea851b7f79e3b3164e99b7",
+    "R11": "d15001f15944cb8827a8765c0683439f05daf6e0"
+  },
+  "received": {
+    "priorR7R8Exact": true,
+    "portablePending": true,
+    "newPending": 2
+  },
+  "open": [
+    "Original R9/R10 guided live DOM interactions and R11 workshop DOM entry/exit, node relocation and storage acceptance remain NOT_RUN; no claim of original full-suite PASS",
+    "Historical standalone navigation contracts require current ANA mapping",
+    "Original EDU11 fixture reconciliation; native full regression/check/gate/package/CRC/Windows Edge file:// and CGI Q1–Q4 NOT_RUN",
+    "R13–R54 and RECOVERY R19/R20 only on new original access evidence"
+  ]
+}

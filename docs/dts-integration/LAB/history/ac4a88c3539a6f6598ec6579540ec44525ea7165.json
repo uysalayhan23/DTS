@@ -1,0 +1,65 @@
+{
+  "schema": "dts-lane-handoff-v1",
+  "lane": "LAB",
+  "id": "ac4a88c3539a6f6598ec6579540ec44525ea7165",
+  "status": "ADAY",
+  "base": {
+    "commit": "e37db345fd75805ed560587cd09c66a5987cbe0c",
+    "tree": "1bdd85bef4cdbbb9ff1ae31e4c3f899f09286ea9"
+  },
+  "candidate": {
+    "commit": "ac4a88c3539a6f6598ec6579540ec44525ea7165",
+    "tree": "cf8f1e5ab1be980b341c71373a024ab86f8d83ab",
+    "parent": "e37db345fd75805ed560587cd09c66a5987cbe0c"
+  },
+  "previousCandidate": "e37db345fd75805ed560587cd09c66a5987cbe0c",
+  "delta": {
+    "path": "docs/dts-integration/LAB/carriers/ac4a88c3539a6f6598ec6579540ec44525ea7165/delta.json",
+    "blob": "d9438dda395e03d5ae41b794a32d134db3b2310d",
+    "count": 1,
+    "pendingCount": 2
+  },
+  "preservation": {
+    "archive": "DTS-LAB-Gecmis-Kazanimlar-R11-R12-Kurtarma.zip",
+    "sha256": "532d25e3ab08e7cf0362cd51b4ac1546aabc4402c21d619b1e06fe525194fde8",
+    "locator": "docs/dts-integration/LAB/carriers/ac4a88c3539a6f6598ec6579540ec44525ea7165/manifest.json",
+    "manifestBlob": "ef60dd478acfca38468ad526018650bc48afbcc8",
+    "individualOriginalVariants": 89,
+    "previousManifest": "docs/dts-integration/LAB/carriers/e37db345fd75805ed560587cd09c66a5987cbe0c/manifest.json",
+    "readback": "verify remote after expected-HEAD update"
+  },
+  "features": [
+    {
+      "id": "LAB-EDU15-R12-R9-R11-MODELS",
+      "scope": "11 scoped embedded-model/inventory callbacks, R9/R10 36 lessons, R11 22, four exact model sources and five identical guide copies; no runtime changes."
+    }
+  ],
+  "dashboard": {
+    "requests": [
+      "Two pending test paths only; preserve current ANA navigation."
+    ],
+    "entry": [],
+    "return": "ANA owns navigation",
+    "dependencies": [],
+    "storageSchema": "No changes",
+    "offline": "Native file:// NOT_RUN",
+    "packagePaths": []
+  },
+  "tests": [
+    {
+      "ref": "docs/dts-integration/LAB/carriers/ac4a88c3539a6f6598ec6579540ec44525ea7165/evidence.json",
+      "blob": "8393d47a5c7d23a71e158a6fcad6e15a24b5d817",
+      "result": "11/11 scoped V8 model and inventory; native/DOM NOT_RUN."
+    }
+  ],
+  "openGates": [
+    "Original R9/R10 guided live DOM interactions and R11 workshop DOM entry/exit, relocation and storage acceptance NOT_RUN",
+    "Historical standalone navigation contracts require current ANA mapping",
+    "Original EDU11 fixture reconciliation; full native Node/check/gate/package/CRC/Windows Edge file:// CGI Q1–Q4 NOT_RUN",
+    "R13–R54 and RECOVERY R19/R20 only on new original access evidence"
+  ],
+  "blockers": [
+    "Original live guided interaction and navigation acceptance remain open"
+  ],
+  "next": "Adapt remaining original R9/R10 guided interaction tests to actual R12 embedded main model and R11 workshop entry/exit without duplicating runtime; verify pending ANA intake and preserve navigation. V1.1 LOCKED."
+}
