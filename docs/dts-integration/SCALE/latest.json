@@ -4,28 +4,28 @@
   "owner": "Fiziksel ölçüler, terminal geometrisi, kütüphane ve çalışma uzayı oranları",
   "status": "ADAY",
   "candidate": {
-    "commit": "5e5e7cb959fa60a8ee71d9fdbb1192a4f3995109",
-    "tree": "c25dd6704133ddd2736d6068c6cb33e691bf4a48",
-    "parent": "be69fff74f069fb9e500e2d53c128d78e292a598"
+    "commit": "1d5157aa0f331bf0e48273e47711f15fd09a736b",
+    "tree": "a0a2f7b2996083800c73721f517ff28c102173a1",
+    "parent": "5e5e7cb959fa60a8ee71d9fdbb1192a4f3995109"
   },
   "base": {
     "commit": "b2c7d6534a0427d99fafa1db155d1d89fbbb820f",
     "tree": "076cd1de72c66111366f3b4627f65e412ffe80f4"
   },
-  "history": "docs/dts-integration/SCALE/history/5e5e7cb959fa60a8ee71d9fdbb1192a4f3995109.json",
-  "historyBlob": "cdf9b1ec2f795c92719ce505865c696dede4d72e",
-  "previousCandidate": "be69fff74f069fb9e500e2d53c128d78e292a598",
-  "previousHistory": "docs/dts-integration/SCALE/history/be69fff74f069fb9e500e2d53c128d78e292a598.json",
+  "history": "docs/dts-integration/SCALE/history/1d5157aa0f331bf0e48273e47711f15fd09a736b.json",
+  "historyBlob": "1efe7ea52884d1913a8e6b0c06235902e31f69ec",
+  "previousCandidate": "5e5e7cb959fa60a8ee71d9fdbb1192a4f3995109",
+  "previousHistory": "docs/dts-integration/SCALE/history/5e5e7cb959fa60a8ee71d9fdbb1192a4f3995109.json",
   "deltaCount": 10,
   "delta": {
-    "path": "docs/dts-integration/SCALE/carriers/5e5e7cb959fa60a8ee71d9fdbb1192a4f3995109/manifest.json",
-    "blob": "1463ed92f3e94b952d781af9d58812c0a2bbd978"
+    "path": "docs/dts-integration/SCALE/carriers/1d5157aa0f331bf0e48273e47711f15fd09a736b/manifest.json",
+    "blob": "810459bc3540cc95efcf398a4c0e49c74f2d5c94"
   },
   "preservation": {
-    "manifest": "docs/dts-integration/SCALE/carriers/5e5e7cb959fa60a8ee71d9fdbb1192a4f3995109/manifest.json",
-    "previousManifest": "docs/dts-integration/SCALE/carriers/be69fff74f069fb9e500e2d53c128d78e292a598/manifest.json",
-    "scope": "10 cumulative exact source carriers; B82 single incremental source; prior immutable records retained."
+    "manifest": "docs/dts-integration/SCALE/carriers/1d5157aa0f331bf0e48273e47711f15fd09a736b/manifest.json",
+    "previousManifest": "docs/dts-integration/SCALE/carriers/5e5e7cb959fa60a8ee71d9fdbb1192a4f3995109/manifest.json",
+    "scope": "10 cumulative exact source carriers; B83 single incremental source; prior immutable records retained."
   },
-  "scope": "B82 exposes two previously recorded Autonics PR12-4DN B47 drawing-page 7 documentary metrics: nut circumscribed diameter 21 mm and cable length 2000 mm. TR/EN, distinct reference bases; neither implies body diameter, wrench size, installed reach, cable routing or exact fit. Existing nut-inclusive 21×21×46 reference and educational geometry unchanged; no new manufacturer review.",
-  "next": "B83: verify ANA B62–B82 cumulative source intake; continue source-confirmed model or evidenced defect; B15/WAZ5 recovery and native/full gates remain open."
+  "scope": "B83 exposes Baumer IFRM 12P1702/L article 10214390 cable length 2000 mm (mechanical table page 1; not drawn cable segment) and Siemens 3NP1133-1CA10 cover level 45 mm (model table page 1 and drawing page 4). Both archived values independently rechecked by opening and visually reviewing manufacturer-authored PDFs on 2026-12-13. TR/EN, distinct bases, no fit, clearance, coordinates or electrical equivalence. Existing nominal geometry and discrepancy preserved.",
+  "next": "B84: verify ANA B62–B83 cumulative source intake; continue source-confirmed model or evidenced defect; B15/WAZ5 recovery and native/full gates remain open."
 }
