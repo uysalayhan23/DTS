@@ -1,0 +1,612 @@
+{
+  "schema": "dts-lane-handoff-v1",
+  "lane": "SCALE",
+  "status": "ADAY",
+  "base": {
+    "commit": "b2c7d6534a0427d99fafa1db155d1d89fbbb820f",
+    "tree": "076cd1de72c66111366f3b4627f65e412ffe80f4"
+  },
+  "scope": "B16-B34 preserved; B35 verified Phoenix Contact UK 5 N and UT 4-PE catalogue widths, heights, end covers and mounted depths; opt-in nominal rail envelopes for 13 representative existing definitions, 76 rail/cover cases, no wiring or fit certification.",
+  "features": [
+    {
+      "id": "SCALE-B16-UK5N",
+      "count": 12
+    },
+    {
+      "id": "SCALE-B17-UT4PE",
+      "count": 1
+    },
+    {
+      "id": "SCALE-B18-QC6",
+      "count": 2
+    },
+    {
+      "id": "SCALE-B19-WSI6",
+      "count": 12
+    },
+    {
+      "id": "SCALE-B20-FUSES",
+      "count": 2
+    },
+    {
+      "id": "SCALE-B21-PDB",
+      "count": 1
+    },
+    {
+      "id": "SCALE-B22-UK5N-HIT",
+      "count": 12,
+      "function": "12.4 pitch; hit radius 5.5; nominal gap 1.4 scene, non-target radii unchanged"
+    },
+    {
+      "id": "SCALE-HIST-3RV-SUPPLEMENTARY",
+      "count": 1,
+      "scope": "Exact historic metadata and digital twin propagation; no physical binding, no coordinate credit"
+    },
+    {
+      "id": "SCALE-HIST-ET4420-HIT",
+      "count": 1,
+      "scope": "Exact legacy radius intent merged with B22 UK5N/WSI branches; pitch 12 radius 5.5, nominal gap 1; visible ports/cable anchors unchanged"
+    },
+    {
+      "id": "SCALE-HIST-WAZ5-CAD-EVIDENCE",
+      "count": 1,
+      "scope": "Exact historical acquisition/geometry JSON and source evidence, 25 solids, 6 DXF views, 12 unnumbered openings and 12 electrical identities. Catalog dimensions locked, coordinate credit zero."
+    },
+    {
+      "id": "SCALE-HIST-WAZ5-STEP-ZIP",
+      "count": 1,
+      "scope": "Exact original raw CAD artifact, two raw files and deterministic stored STEP ZIP recovered by SHA256; metadata restored, links disabled until package verification"
+    },
+    {
+      "id": "SCALE-TI-PDIP-REFERENCE-V1",
+      "count": 4,
+      "scope": "Nominal catalog body width/length, along-row pitch and noninteractive orthographic reference markup. Not a PCB footprint; no verified transverse pin coordinates or physical binding, no legacy layout migration or runtime activation."
+    },
+    {
+      "id": "SCALE-B28-DIP-REFERENCE",
+      "count": 7,
+      "scope": "B27 four TI plus B28 seven manufacturer drawing-based DIP reference models; Maxim body reference uses explicit range midpoints, not manufacturer nominal; Microchip inch conversion; Toshiba manufacturer PDF on third-party mirror. Along-row reference only, transverse dimensional evidence is not executable terminal coordinates. No physical binding or coordinate credit."
+    },
+    {
+      "id": "SCALE-B29-DATUM-POSE-V1",
+      "count": 11,
+      "scope": "11 body and along-row references plus drawing-feature outer-span envelopes; symmetric reference markers, not pin centres. Historical Maxim 21-0043/D and Toshiba 2002-09-25 archived drawing; current revision and physical fit not certified. B28 source URLs corrected after direct drawing-page inspection."
+    },
+    {
+      "id": "SCALE-B30-MATERIAL-VIEW-V1",
+      "count": 11,
+      "scope": "B29 reference geometry preserved; B30 explicit opt-in transient overlay and independent education SVG zoom; not a verified physical pin centre or wire anchor"
+    },
+    {
+      "id": "SCALE-B31-TI-TERMINAL-EVIDENCE",
+      "count": 5,
+      "scope": "B16-B30 cumulative plus B31 independent review of two TI drawing pages and five orderable package identities; 72 along-row nominal positions, no verified transverse electrical anchor; six other models pending"
+    },
+    {
+      "id": "SCALE-B32-OTHER-DIP-EVIDENCE",
+      "count": 6,
+      "scope": "B16-B31 cumulative plus B32 six additional package drawing reviews (88 nominal pin references); 11 models/160 references covered by inspected package-family or archived drawings, zero verified wire anchors."
+    },
+    {
+      "id": "SCALE-B33-BOARD-GRID",
+      "count": 11,
+      "scope": "B16-B32 cumulative plus B33 optional generic nominal PCB grid separate from actual lead centres, 11 models/160 proposed holes; independently observed four outline PDF pages covering nine model family mappings/128 references; no manufacturer land-pattern or fit acceptance."
+    },
+    {
+      "id": "SCALE-B34-WAZ5-DXF-REFERENCE",
+      "count": 6,
+      "scope": "B16-B33 preserved; B34 exact historical WAZ5 artifact recovered locally; six DXF header extents and 26 circle entities extracted, 12 unnumbered concentric opening groups exposed in view-local noninteractive API. Binary Git transfer remains blocked."
+    },
+    {
+      "id": "SCALE-B35-RAIL-ENVELOPES",
+      "count": 13,
+      "scope": "B16-B34 preserved; B35 verified Phoenix Contact UK 5 N and UT 4-PE catalogue widths, heights, end covers and mounted depths; opt-in nominal rail envelopes for 13 representative existing definitions, 76 rail/cover cases, no wiring or fit certification."
+    }
+  ],
+  "dashboard": {
+    "requests": [
+      "Optional rail envelope front/side dimension inspection only; no legacy placement or wire changes; no end stop, clearance, cover orientation or fit certification. Keep WAZ5 raw CAD links disabled pending package transfer."
+    ],
+    "entry": "dist/index.html -> existing material libraries",
+    "return": "existing dashboard navigation",
+    "category": "existing library; no new card",
+    "dependencies": [
+      "dist/workspace-space.js",
+      "dist/library.js",
+      "dist/materials-v115.js",
+      "dist/materials-v111.js",
+      "dist/symbols.js",
+      "dist/assemblies.js",
+      "dist/styles.css",
+      "dist/assets/products/wsi-top-v111.png",
+      "dist/physical-metadata.js",
+      "dist/digital-twin.js",
+      "dist/instrument-ui.js"
+    ],
+    "storageSchema": "unchanged; no migration",
+    "offline": "local JS/SVG/asset; native file:// NOT_RUN",
+    "packagePaths": [
+      "dist/arduino-library.js",
+      "dist/digital-twin.js",
+      "dist/instrument-ui.js",
+      "dist/library.js",
+      "dist/materials-v111.js",
+      "dist/materials-v115.js",
+      "dist/physical-metadata.js",
+      "dist/symbols.js",
+      "dist/assets/cad/8540300000/cad-acquisition.json",
+      "dist/assets/cad/8540300000/cad-geometry-evidence.json"
+    ]
+  },
+  "openGates": [
+    "B15 source retrieval and three-way replay",
+    "native browser/pointer",
+    "Windows/Edge and file://",
+    "CAD/CGI Q1-Q4",
+    "RUN",
+    "full regression/check/gate/package/CRC on integrated candidate",
+    "ANA acceptance/publication",
+    "Native WAZ5 evidence UI and offline download acceptance",
+    "WAZ5 binary Git/package transfer; browser offline download acceptance",
+    "Actual lead centre and wiring geometry at named plane, measured fit; outer feature preview only, current drawing revision verification where needed",
+    "ANA material inspector integration, offline/native browser and legacy project actual save/load acceptance; B30 pure adapter is available",
+    "Independent manufacturer drawing verification and real terminal-centre evidence; B30 does not certify inherited physical dimensions.",
+    "Current revision and exact applicable orderable package confirmation where missing; actual lead-centre and PCB footprint geometry for all 11; archived drawing review is not physical fit.",
+    "B33 generic design grid not a manufacturer land pattern; matched PDIP footprint, drill/annulus, formed lead centre and physical fit open; no wire anchors.",
+    "B34 raw binary Git transfer blocked, exact local recovery confirmed; view-only DXF headers and circles, no full CAD rendering or electrical numbering."
+  ],
+  "blockers": [
+    {
+      "id": "B15",
+      "reason": "Original 919955-byte archive inaccessible; historical 95 original patches, 21 blocks, 2496 DIP and 64 Arduino not regenerated or superseded.",
+      "sha256": "32cc9b5eb01a89d7b2047e2153d515dc1b2bf107a01eaad2ac31db23aa48063e",
+      "reopen": "Retrieve exact archive or equivalent original verified patch set."
+    },
+    {
+      "id": "LIBRARY_QUOTA",
+      "reason": "Original B21 archive Library upload rejected by storage limit; source and exact insert groups carried in docs; original nested ZIP local only.",
+      "reopen": "Library capacity available."
+    },
+    {
+      "id": "INDEPENDENT_WORKSHOPS",
+      "reason": "PID/PLC/motor/ACDC original independent source and entry not verified; historical qa/scale-remote/candidate/dist/index.html blob ecb4693546dd59428001910d342bb39d4576f9ac exists but is not proof of those routes.",
+      "reopen": "Obtain exact original sources and entry/return mapping."
+    },
+    {
+      "id": "CAD_BINARY_TRANSFER",
+      "reason": "Raw files locally recovered; 3 Git blob GETs 404 and Library quota rejected upload",
+      "reopen": "ANA obtains existing historical artifact and packages exact recovered bytes; verify persistent anchors"
+    }
+  ],
+  "workspace": {
+    "widthMm": 3200,
+    "heightMm": 2100,
+    "sceneUnitsPerMm": 2,
+    "userLocksPreserved": true
+  },
+  "ANAComparison": {
+    "candidate": "09eb0552ffce5521a223b2411e7745ccb2f73b52",
+    "previousReceived": "e035d329d69c6d7a7da4db7400bacd8b847cb4cb",
+    "physicalMetadataBaseMatches": true,
+    "observedPhysicalMetadata": "557ccaf19072d23e1135f68d2a4d0a880e18e222",
+    "physicalMetadataBlob": "1def4bcd5a1fd826535878db997f4d4a454220b2",
+    "arduinoMerge": "42d5d95c283992b319e4e6e7dcea882e5ef1c802"
+  },
+  "next": "Extend catalogue envelope evidence to existing WSI 6 fuse terminal family and Hager KN06N/KN06E or next identifiable independent material family; verify exact article data before coding, preserve generic terminal identities and no unverified binding. ANA optional inspector integration open. Do not repeat blocked WAZ5 binary or B15 searches.",
+  "id": "2598ee094ee9974cdf56d5d2eebc3df8a51d1bc8",
+  "candidate": {
+    "commit": "2598ee094ee9974cdf56d5d2eebc3df8a51d1bc8",
+    "tree": "8c5709dcf4272fd18631c63ffe835eeec946b35a",
+    "parent": "183dbbd07031e64f69114eed40386f115735fa60"
+  },
+  "previousCandidate": "183dbbd07031e64f69114eed40386f115735fa60",
+  "delta": {
+    "path": "docs/dts-integration/SCALE/carriers/2598ee094ee9974cdf56d5d2eebc3df8a51d1bc8/manifest.json",
+    "blob": "fd5acf4d8a9d7195cc101c51d22fbda9537a1862",
+    "format": "path/before/after mode/type/sha",
+    "count": 10
+  },
+  "incrementalDeltaCount": 1,
+  "preservation": {
+    "manifest": "docs/dts-integration/SCALE/carriers/2598ee094ee9974cdf56d5d2eebc3df8a51d1bc8/manifest.json",
+    "previousManifest": "docs/dts-integration/SCALE/carriers/183dbbd07031e64f69114eed40386f115735fa60/manifest.json",
+    "scope": "10 cumulative exact carriers plus retained B33 Arduino ANA variant; B34 DXF geometry and B35 rail envelopes cumulative."
+  },
+  "tests": [
+    {
+      "environment": "V8 JS isolate, real B34 physical-metadata.js and ANA workspace-space.js; library-derived fixtures",
+      "checks": 967,
+      "status": "PASS",
+      "scope": "All prior exports unchanged; 13 definitions, 76 rail/cover cases, nominal width/depth and scale, opt-in, invalid rail/size/identity rejection, no mutation or anchors; exact candidate readback. Native full library not run."
+    }
+  ],
+  "historicalEvidence": "B34 94 checks and earlier tests historical; exact raw CAD Git transfer remains blocked.",
+  "historicalQA": {
+    "path": "qa/scale-remote/candidate",
+    "tree": "f6056a4f186b40e4aa269900271087cfb040f672",
+    "fileCount": 765,
+    "matchedANA": 713,
+    "ANAEqualsB22BaseButDiffersQA": 18,
+    "ANAOtherDifference": 34,
+    "missingPaths": 0,
+    "scope": "QA archival tree is older, not B15 or current combined source; differences are not all SCALE-owned."
+  },
+  "originalEvidence": {
+    "deltaPath": "qa/scale-remote/final-runtime-delta.b64",
+    "deltaBlob": "1bc63eea55cdea013be83730badffa3b06fe822e",
+    "inflatedSha256": "54876a870ff86edcc1c0bc250ce1829eba85a912b3d773da83e786ac0a0e8d02",
+    "originalOutputSha256Matches": 6,
+    "originalInputSha256Matches": 4,
+    "rawBinaryFiles": "NOT_ACQUIRED",
+    "rawStepSha256": "ccc071c3ada21ec698ae07715ebc143c942b6e449da32d806423a6035f98bd20",
+    "rawDxfSha256": "319047c3c69af2df3f033534db2fbafc195cdab5966319fb9f0ac067b8f03c03",
+    "notes": "Original six outputs reconstructed and checked. Only exact evidence JSON and scoped source insertions ported. Dashboard revision/index held for ANA; no broken raw download links; historical STEP ZIP repair still open."
+  },
+  "recoveredCAD": {
+    "status": "EXACT_BYTES_RECOVERED_LOCAL_NOT_GIT",
+    "artifactId": 16489017908,
+    "runId": 48719227282,
+    "artifactSha256": "aa982bc04e0a8379511499c94264d45f129c2300abd58a12020fa44c4ed302f2",
+    "artifactUrl": "https://github.com/uysalayhan23/DevreTasarimStudyo/actions/runs/48719227282/artifacts/16489017908",
+    "sourceFiles": [
+      {
+        "path": "dist/assets/cad/8540300000/8540300000_DXF.zip",
+        "bytes": 70081,
+        "sha256": "319047c3c69af2df3f033534db2fbafc195cdab5966319fb9f0ac067b8f03c03",
+        "expectedGitBlob": "32e9d014134835c8896c8c489212f4062070bc31"
+      },
+      {
+        "path": "dist/assets/cad/8540300000/8540300000.stp",
+        "bytes": 3701014,
+        "sha256": "ccc071c3ada21ec698ae07715ebc143c942b6e449da32d806423a6035f98bd20",
+        "expectedGitBlob": "401a902170b17e5c3c0e8195b6cfb3c67df29bbb"
+      },
+      {
+        "path": "dist/assets/cad/8540300000/8540300000_STEP.zip",
+        "bytes": 3701140,
+        "sha256": "8cdf6d635d1997588a8c6bac27eeb4b555fd35d3262c551b652a3bb2581e5469",
+        "expectedGitBlob": "fd262f2343374879a3f362584c9400270c91fd1f"
+      }
+    ],
+    "recoveryZip": {
+      "name": "DTS-SCALE-R12-B25-CAD-Kurtarma.zip",
+      "sha256": "1bfb00329166bb1eb47b89fd987f237d2103a054f47759e397f2405bc6fe5370",
+      "library": "BLOCKED_QUOTA",
+      "location": "conversation generated download; not a persistent Library anchor"
+    },
+    "replay": "Read existing artifact only; extract cad/8540300000.stp and cad/8540300000_DXF.zip, verify exact sizes and hashes, reconstruct stored ZIP using qa/scale-remote/prepare.py repair_step_download recipe. No new Actions.",
+    "binaryGitStatus": "All 3 expected blob GETs returned 404; binary transport to Git not performed. Do not mark as Git-present or activate links."
+  },
+  "reference": {
+    "status": "NEW_RECONSTRUCTION_NOT_ORIGINAL_B15",
+    "models": [
+      "NE555P",
+      "MAX485CPA",
+      "CD4511BE",
+      "SN74HC595N",
+      "CD4017BE",
+      "MCP23017-E/SP",
+      "MAX7219CNG",
+      "MAX232N",
+      "TLP521-1",
+      "TLP521-2",
+      "TLP521-4"
+    ],
+    "pins": 160,
+    "scope": "B16-B32 cumulative plus B33 optional generic nominal PCB grid separate from actual lead centres, 11 models/160 proposed holes; independently observed four outline PDF pages covering nine model family mappings/128 references; no manufacturer land-pattern or fit acceptance.",
+    "api": [
+      "packageReference(d,space)",
+      "packageReferenceMarkup(d,space)",
+      "packageDatumReference(d,space)",
+      "packageDatumPose(d,space,pose)",
+      "packageDatumMarkup(d,space)",
+      "physicalMaterialView(d,space,options)",
+      "physicalMaterialHitTest(view,x,y)",
+      "packageTerminalEvidence(d,space)",
+      "packageBoardPatternReference(d,space,options)",
+      "packageBoardPatternMarkup(d,space,options)",
+      "packageDrawingReviewB33(d,space)"
+    ],
+    "sourceUrls": [
+      "https://www.ti.com/lit/pdf/MPDI001B",
+      "https://www.ti.com/lit/ds/symlink/max232.pdf#page=26",
+      "https://www.analog.com/media/en/technical-documentation/data-sheets/dg304a-dg307a.pdf#page=7",
+      "https://www.analog.com/media/en/technical-documentation/data-sheets/max1487-max491.pdf#page=16",
+      "https://www.analog.com/media/en/technical-documentation/data-sheets/MAX7219-MAX7221.pdf#page=14",
+      "https://ww1.microchip.com/downloads/jp/DeviceDoc/20001952C_JP.pdf#page=33",
+      "https://www.farnell.com/datasheets/57439.pdf#page=1",
+      "https://www.ti.com/product/SN74HC595/part-details/SN74HC595N",
+      "https://www.ti.com/product/CD4017B/part-details/CD4017BE",
+      "https://www.ti.com/product/CD4511B/part-details/CD4511BE"
+    ],
+    "anaMerge": {
+      "base": "f2a0bfd13ee76fa638a1010679970b70effcffbb",
+      "compatibleExactBases": [
+        "f2a0bfd13ee76fa638a1010679970b70effcffbb",
+        "42de7a53b3abd37ae1ce708f69c144f73d1a9827",
+        "ad30ca1f7b13b542180891381e29a305020fd8ff",
+        "feba9a2dcf7720c158db83533ae294e8fe291114",
+        "cd6f08f9df31f709b97cc0448678b8769537de80",
+        "ebeaef6c269a67fae6fbff01820376ce5831bfb5",
+        "946241822f515a112e77790925bbc23c3789b4b2"
+      ],
+      "blob": "42d5d95c283992b319e4e6e7dcea882e5ef1c802",
+      "anchor": "docs/dts-integration/SCALE/carriers/e035d329d69c6d7a7da4db7400bacd8b847cb4cb/42d5d95c283992b319e4e6e7dcea882e5ef1c802.blob",
+      "observedANA": "feba9a2dcf7720c158db83533ae294e8fe291114",
+      "applicable": true,
+      "rule": "Exact compatible base only; otherwise three-way additive API replay; no runtime publication."
+    },
+    "datum": {
+      "models": 11,
+      "markers": 160,
+      "referenceOnly": true,
+      "terminalCenterScene": null,
+      "wireAnchorScene": null,
+      "coordinateCredit": 0,
+      "physicalBindingAllowed": false,
+      "sourceInspection": "Drawing page images inspected; TI 4040082/E and 4040049/E, Maxim 21-0043/D historical family drawing, Microchip C04-070B, Toshiba 11-5B2/11-10C4/11-20A3. TI N16 product package verified. Named span interpreted as feature outer extent, never pin centres."
+    },
+    "evidenceCaveat": "B33 directly retrieved and visually inspected TI P8 PDF page 1, TI MAX232 N16 PDF page 26, Microchip DS20001952D page 33, Toshiba archived PDF page 1. These establish outline evidence for nine family mappings, not independent orderable/current revision confirmation for every model. Maxim two models not independently rechecked in B33; prior recorded assertions retained as history, not newly verified. No matched manufacturer PDIP land pattern was obtained; TI JG0008A ceramic example and Microchip QFN/SOIC land patterns are not transferable. KiCad catalogue is a generic design reference, not manufacturer recommendation; raw footprint files not fully obtained. No drill, pad, actual lead centre or wire anchor certified.",
+    "materialView": {
+      "schema": "scale-material-view-v1",
+      "mode": "datum-preview-v1",
+      "default": "legacy",
+      "exampleOptions": {
+        "mode": "datum-preview-v1",
+        "pose": {
+          "x": 3200,
+          "y": 2100,
+          "rotation": 90
+        },
+        "educationZoom": 8
+      },
+      "workspace": {
+        "widthMm": 3200,
+        "heightMm": 2100,
+        "widthScene": 6400,
+        "heightScene": 4200,
+        "sceneUnitsPerMm": 2
+      },
+      "integration": "ANA owns insertion into existing inspector. sceneMarkup optional noninteractive separate overlay; inspectionMarkup separate SVG; no replaceLegacy, persist, electrical anchors or hit targets; fallback legacy on unsupported or invalid input. Education zoom 1..16 changes inspection size only.",
+      "models": 11,
+      "referenceMarkers": 160,
+      "physicalBindingAllowed": false,
+      "coordinateCredit": 0,
+      "native": "NOT_RUN",
+      "runtimeActivated": false
+    },
+    "terminalEvidence": {
+      "reviewDate": "2026-12-13",
+      "verifiedModels": [
+        "NE555P",
+        "SN74HC595N",
+        "CD4017BE",
+        "CD4511BE",
+        "MAX232N",
+        "MAX485CPA",
+        "MAX7219CNG",
+        "MCP23017-E/SP",
+        "TLP521-1",
+        "TLP521-2",
+        "TLP521-4"
+      ],
+      "pendingModels": [],
+      "drawings": [
+        {
+          "url": "https://www.ti.com/lit/pdf/MPDI001B",
+          "page": 1,
+          "id": "4040082/E",
+          "bodyLengthRangeMm": [
+            9.02,
+            10.16
+          ]
+        },
+        {
+          "url": "https://www.ti.com/lit/ds/symlink/max232.pdf",
+          "page": 26,
+          "id": "4040049/E",
+          "bodyLengthRangeMm": [
+            18.92,
+            19.69
+          ]
+        }
+      ],
+      "bodyWidthRangeMm": [
+        6.1,
+        6.6
+      ],
+      "pitchMm": 2.54,
+      "gaugePlaneOuterSpanRangeMm": [
+        7.62,
+        8.26
+      ],
+      "gaugePlaneOffsetMm": 0.38,
+      "leadThicknessNominalMm": 0.25,
+      "maxTipOuterSpanMm": 10.92,
+      "nominalAlongRowPositions": 160,
+      "verifiedWireAnchors": 0,
+      "physicalBindingAllowed": false,
+      "additionalDrawings": [
+        {
+          "url": "https://www.analog.com/media/en/technical-documentation/data-sheets/dg304a-dg307a.pdf",
+          "page": 7,
+          "id": "21-0043/D",
+          "historical": true
+        },
+        {
+          "url": "https://www.analog.com/media/en/technical-documentation/data-sheets/max1487-max491.pdf",
+          "page": 16,
+          "id": "P8-1 package table"
+        },
+        {
+          "url": "https://www.analog.com/media/en/technical-documentation/data-sheets/MAX7219-MAX7221.pdf",
+          "page": 14,
+          "id": "N24+1 package table"
+        },
+        {
+          "url": "https://ww1.microchip.com/downloads/jp/DeviceDoc/20001952C_JP.pdf",
+          "page": 33,
+          "id": "C04-070B",
+          "historical": true
+        },
+        {
+          "url": "https://www.farnell.com/datasheets/57439.pdf",
+          "page": 1,
+          "id": "11-5B2 / 11-10C4 / 11-20A3",
+          "historical": true
+        }
+      ],
+      "correction": "TI gauge-plane 0.38 dimension relative to drawing lead shoulder datum, not height from seating plane. Maxim eA/eB retained as named drawing dimensions, not electrical anchors."
+    },
+    "boardPattern": {
+      "schema": "scale-board-pattern-reference-v1",
+      "optIn": "generic-dip-300mil-v1",
+      "source": "https://kicad.github.io/footprints/Package_DIP.html",
+      "sourceScope": "Published catalogue includes 4/8/16/24/28 pin DIP 7.62 mm row spacing. Along-row 2.54 mm taken from existing nominal reference model. Calculated grid, not copied raw CAD data.",
+      "models": 11,
+      "nominalHoleCentres": 160,
+      "rowSpacingMm": 7.62,
+      "pitchMm": 2.54,
+      "origin": "board-hole-array-centre",
+      "plane": "nominal PCB top plane",
+      "holeDiameterMm": null,
+      "padDimensionsMm": null,
+      "manufacturerRecommended": false,
+      "exactPartFitVerified": false,
+      "physicalBindingAllowed": false,
+      "coordinateCredit": 0
+    },
+    "directReviewB33": {
+      "models": 9,
+      "pins": 128,
+      "pages": [
+        {
+          "url": "https://www.ti.com/lit/pdf/MPDI001B",
+          "page": 1,
+          "id": "4040082/E"
+        },
+        {
+          "url": "https://www.ti.com/lit/ds/symlink/max232.pdf",
+          "page": 26,
+          "id": "4040049/E"
+        },
+        {
+          "url": "https://ww1.microchip.com/downloads/aemDocuments/documents/APID/ProductDocuments/DataSheets/MCP23017-Data-Sheet-DS20001952.pdf",
+          "page": 33,
+          "id": "C04-070B"
+        },
+        {
+          "url": "https://www.farnell.com/datasheets/57439.pdf",
+          "page": 1,
+          "id": "11-5B2 / 11-10C4 / 11-20A3"
+        }
+      ],
+      "notRechecked": [
+        "MAX485CPA",
+        "MAX7219CNG"
+      ]
+    },
+    "waz5View": {
+      "article": "8540300000",
+      "api": [
+        "waz5CadViewReference(component,space,view)",
+        "waz5CadViewMarkup(component,space,view)"
+      ],
+      "source": "verified original DXF ZIP from existing artifact 16489017908",
+      "method": "ezdxf parsed modelspace after universal-newline normalization; header EXTMIN/EXTMAX and CIRCLE groups, not full outline or new STEP analysis",
+      "views": 6,
+      "modelspaceEntities": 1293,
+      "circleEntities": 26,
+      "unnumberedOpeningGroups": 12,
+      "scale": 2,
+      "physicalBindingAllowed": false,
+      "coordinateCredit": 0,
+      "ANAObservedBase": "557ccaf19072d23e1135f68d2a4d0a880e18e222",
+      "compatibleExactBase": "557ccaf19072d23e1135f68d2a4d0a880e18e222",
+      "applicable": true
+    },
+    "railTerminalEnvelopeB35": {
+      "api": [
+        "railTerminalEnvelopeReference",
+        "railTerminalEnvelopeMarkup"
+      ],
+      "mode": "catalog-rail-envelope-v1",
+      "sourceReviewed": "2026-12-13",
+      "sourceType": "manufacturer HTML product dimension table",
+      "models": [
+        {
+          "article": "3004362",
+          "model": "UK 5 N",
+          "source": "https://www.phoenixcontact.com/en-gb/products/feed-through-terminal-block-uk-5-n-3004362",
+          "widthMm": 6.2,
+          "heightMm": 42.5,
+          "bodyDepthMm": null,
+          "coverMm": 1.8,
+          "mountedDepthMm": {
+            "NS35/7.5": 47,
+            "NS35/15": 54.5,
+            "NS32": 52
+          },
+          "definitions": 12
+        },
+        {
+          "article": "3044128",
+          "model": "UT 4-PE",
+          "source": "https://www.phoenixcontact.com/en-us/products/ground-terminal-block-ut-4-pe-3044128",
+          "widthMm": 6.2,
+          "heightMm": 47.7,
+          "bodyDepthMm": 46.9,
+          "coverMm": 2.2,
+          "mountedDepthMm": {
+            "NS35/7.5": 47.5,
+            "NS35/15": 55
+          },
+          "definitions": 1
+        }
+      ],
+      "cases": 76,
+      "definitions": 13,
+      "scale": 2,
+      "coverSide": "illustrative, not verified",
+      "physicalBindingAllowed": false,
+      "coordinateCredit": 0,
+      "compatibleExactBases": [
+        "89994ca35140afc0ac03f3420cc0488ead8822e1",
+        "557ccaf19072d23e1135f68d2a4d0a880e18e222"
+      ],
+      "observedANA": "557ccaf19072d23e1135f68d2a4d0a880e18e222",
+      "applicable": true,
+      "scope": "Generic references, no electrical identity promotion. Nominal width sum excludes end stops and wiring space. Test fixtures derived from existing library guards; full runtime not run."
+    }
+  },
+  "cadRecoveryB34": {
+    "status": "EXACT_LOCAL_RECOVERY_GIT_TRANSFER_BLOCKED",
+    "artifactId": 16489017908,
+    "artifactSha256": "aa982bc04e0a8379511499c94264d45f129c2300abd58a12020fa44c4ed302f2",
+    "packageName": "DTS-SCALE-R12-B34-WAZ5-CAD.zip",
+    "packageSha256": "9234dc30a044b760c8100a1395e6385a9aa4cf7505fbad07eba0e12c9dce1a7c",
+    "files": [
+      {
+        "name": "8540300000.stp",
+        "bytes": 3701014,
+        "sha256": "ccc071c3ada21ec698ae07715ebc143c942b6e449da32d806423a6035f98bd20",
+        "gitBlob": "401a902170b17e5c3c0e8195b6cfb3c67df29bbb"
+      },
+      {
+        "name": "8540300000_DXF.zip",
+        "bytes": 70081,
+        "sha256": "319047c3c69af2df3f033534db2fbafc195cdab5966319fb9f0ac067b8f03c03",
+        "gitBlob": "32e9d014134835c8896c8c489212f4062070bc31"
+      },
+      {
+        "name": "8540300000_STEP.zip",
+        "bytes": 3701140,
+        "sha256": "8cdf6d635d1997588a8c6bac27eeb4b555fd35d3262c551b652a3bb2581e5469",
+        "gitBlob": "fd262f2343374879a3f362584c9400270c91fd1f"
+      }
+    ],
+    "checks": "All three local size/SHA256/Git blob hashes exact, both ZIP CRC valid; original deterministic stored STEP ZIP restored by qa/scale-remote/prepare.py recipe.",
+    "blocker": "All three remote blob GETs 404; available GitHub create_blob accepts inline text/base64 only, no container/file-reference input. No binary bytes committed, no links enabled. Existing artifact read only; no Actions run.",
+    "packagePersistence": "Conversation download, not claimed as permanent Library storage."
+  }
+}

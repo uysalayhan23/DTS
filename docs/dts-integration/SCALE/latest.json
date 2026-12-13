@@ -4,28 +4,28 @@
   "owner": "Fiziksel ölçüler, terminal geometrisi, kütüphane ve çalışma uzayı oranları",
   "status": "ADAY",
   "candidate": {
-    "commit": "183dbbd07031e64f69114eed40386f115735fa60",
-    "tree": "383575f2c2c9d4f950b66cf3dbd7ea86224b19d0",
-    "parent": "e035d329d69c6d7a7da4db7400bacd8b847cb4cb"
+    "commit": "2598ee094ee9974cdf56d5d2eebc3df8a51d1bc8",
+    "tree": "8c5709dcf4272fd18631c63ffe835eeec946b35a",
+    "parent": "183dbbd07031e64f69114eed40386f115735fa60"
   },
   "base": {
     "commit": "b2c7d6534a0427d99fafa1db155d1d89fbbb820f",
     "tree": "076cd1de72c66111366f3b4627f65e412ffe80f4"
   },
-  "history": "docs/dts-integration/SCALE/history/183dbbd07031e64f69114eed40386f115735fa60.json",
-  "historyBlob": "28a11cb4a7c6ee4f08610dda8a902acd963af889",
-  "previousCandidate": "e035d329d69c6d7a7da4db7400bacd8b847cb4cb",
-  "previousHistory": "docs/dts-integration/SCALE/history/e035d329d69c6d7a7da4db7400bacd8b847cb4cb.json",
+  "history": "docs/dts-integration/SCALE/history/2598ee094ee9974cdf56d5d2eebc3df8a51d1bc8.json",
+  "historyBlob": "36b27441852914398cc2bdb63b1aa7698ce9bd15",
+  "previousCandidate": "183dbbd07031e64f69114eed40386f115735fa60",
+  "previousHistory": "docs/dts-integration/SCALE/history/183dbbd07031e64f69114eed40386f115735fa60.json",
   "deltaCount": 10,
   "delta": {
-    "path": "docs/dts-integration/SCALE/carriers/183dbbd07031e64f69114eed40386f115735fa60/manifest.json",
-    "blob": "b5eec07aac004d131b966cc8acc22c4242491870"
+    "path": "docs/dts-integration/SCALE/carriers/2598ee094ee9974cdf56d5d2eebc3df8a51d1bc8/manifest.json",
+    "blob": "fd5acf4d8a9d7195cc101c51d22fbda9537a1862"
   },
   "preservation": {
-    "manifest": "docs/dts-integration/SCALE/carriers/183dbbd07031e64f69114eed40386f115735fa60/manifest.json",
-    "previousManifest": "docs/dts-integration/SCALE/carriers/e035d329d69c6d7a7da4db7400bacd8b847cb4cb/manifest.json",
-    "scope": "10 cumulative exact source carriers, B33 Arduino ANA variant retained, B34 exact DXF-derived physical metadata source. Raw CAD recovered locally, not Git."
+    "manifest": "docs/dts-integration/SCALE/carriers/2598ee094ee9974cdf56d5d2eebc3df8a51d1bc8/manifest.json",
+    "previousManifest": "docs/dts-integration/SCALE/carriers/183dbbd07031e64f69114eed40386f115735fa60/manifest.json",
+    "scope": "10 cumulative exact carriers plus retained B33 Arduino ANA variant; B34 DXF geometry and B35 rail envelopes cumulative."
   },
-  "scope": "B16-B33 preserved; B34 exact historical WAZ5 artifact recovered locally; six DXF header extents and 26 circle entities extracted, 12 unnumbered concentric opening groups exposed in view-local noninteractive API. Binary Git transfer remains blocked.",
-  "next": "Use B34 CAD reference API in ANA inspector if appropriate; no terminal mapping. Develop independent physical material models from repository/catalog evidence rather than repeat failed binary bridge. Reopen exact WAZ5 binary Git transfer only when a connector supports file-to-blob transfer; use preserved artifact 16489017908 and exact hashes. Preserve B15 open recovery, no blind search."
+  "scope": "B16-B34 preserved; B35 verified Phoenix Contact UK 5 N and UT 4-PE catalogue widths, heights, end covers and mounted depths; opt-in nominal rail envelopes for 13 representative existing definitions, 76 rail/cover cases, no wiring or fit certification.",
+  "next": "Extend catalogue envelope evidence to existing WSI 6 fuse terminal family and Hager KN06N/KN06E or next identifiable independent material family; verify exact article data before coding, preserve generic terminal identities and no unverified binding. ANA optional inspector integration open. Do not repeat blocked WAZ5 binary or B15 searches."
 }
