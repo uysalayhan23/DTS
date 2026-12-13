@@ -15,7 +15,7 @@
   "actualSourceComparisonChangedCount": 936,
   "previousCandidate": "3f3ecb99ec325cf3882b6f59591740b6d1be0840",
   "receivedIn": null,
-  "next": "Use exact 116-path snapshot to acquire local bytes, verify Git blob identity for every path; execute original five tests under Node 22+ only when dependency/runtime closure is complete. Continue historical archive search without repeating failed title/DNS loops.",
+  "next": "Recover only 16 missing original local files, using exact archived delta replay or byte transfer and verify full 116-path snapshot; inspect dynamic closure then execute five original native tests. No duplicate scan or new product features. Keep independent SC331 OPEN/REVIEW.",
   "incrementalDeltaCount": 10,
   "previousReceivedIn": "5de8cc3a8cb5bcd67655c6355e1d233b791126c9",
   "preservation": {
@@ -54,7 +54,23 @@
       "identicalSC146": 64,
       "changedOrNew": 52,
       "newAnchor": 1,
-      "native": "NOT_RUN"
+      "native": "NOT_RUN",
+      "localRecovery": {
+        "manifest": "docs/dts-integration/TUTORIAL/carriers/a65defa06b6e17502e3e13a9175a3ecf12bbfe4e/native-dependencies/local-recovery-27.json",
+        "manifestBlob": "2e31f36a3a391ffe7e8f2951061797abe6345920",
+        "verified": 100,
+        "missing": 16,
+        "package": {
+          "name": "DTS-TUTORIAL-HP27-Partial-Native-Snapshot.zip",
+          "conversationFileId": "file_00000000f2848210bc1e87276e94d8b2",
+          "bytes": 747445,
+          "sha256": "d2d7beea0cf19a2ca3fb5c11db93adfa5a0f2e127b7621570563e3dc90e21a13",
+          "crc": "PASS",
+          "extractedGitBlobCheck": "100/100 PASS",
+          "reportSha256": "b2e7e5dab3fc305eeabf2693b82af198854b6d2f7779283b0e7a40aeb5ed4796",
+          "libraryUpload": "NOT_ATTEMPTED_KNOWN_CAPACITY_BLOCKER"
+        }
+      }
     }
   }
 }
