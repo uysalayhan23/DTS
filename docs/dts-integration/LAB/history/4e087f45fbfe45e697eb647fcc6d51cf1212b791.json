@@ -1,0 +1,68 @@
+{
+  "schema": "dts-lane-handoff-v1",
+  "lane": "LAB",
+  "id": "4e087f45fbfe45e697eb647fcc6d51cf1212b791",
+  "status": "ADAY",
+  "base": {
+    "commit": "93c691c27dce529573fd026033a28a5b3775cb66",
+    "tree": "1230124c55f715bdfd515a75458f660db8c8c112"
+  },
+  "candidate": {
+    "commit": "4e087f45fbfe45e697eb647fcc6d51cf1212b791",
+    "tree": "5fa7a90d82b2e803409b5e2a8889dfdac3a7f830",
+    "parent": "93c691c27dce529573fd026033a28a5b3775cb66"
+  },
+  "previousCandidate": "93c691c27dce529573fd026033a28a5b3775cb66",
+  "delta": {
+    "path": "docs/dts-integration/LAB/carriers/4e087f45fbfe45e697eb647fcc6d51cf1212b791/delta.json",
+    "blob": "c5ef73d7e97358c37a9d5aa172a98d6cfa01a5de",
+    "count": 1,
+    "pendingCount": 1
+  },
+  "preservation": {
+    "archive": "DTS-LAB-Gecmis-Kazanimlar-R11-R12-Kurtarma.zip",
+    "sha256": "532d25e3ab08e7cf0362cd51b4ac1546aabc4402c21d619b1e06fe525194fde8",
+    "locator": "docs/dts-integration/LAB/carriers/4e087f45fbfe45e697eb647fcc6d51cf1212b791/manifest.json",
+    "manifestBlob": "4fffdacf10b19e0429c23a9cfed0a05cfc69701e",
+    "individualOriginalVariants": 89,
+    "previousManifest": "docs/dts-integration/LAB/carriers/93c691c27dce529573fd026033a28a5b3775cb66/manifest.json",
+    "readback": "verify remote after expected-HEAD update"
+  },
+  "features": [
+    {
+      "id": "LAB-EDU11-FIXTURE-RECONCILIATION",
+      "scope": "EDU11 20/20 scoped V8 callbacks in split batches: 15 model, 1 static hook test (5/5 hooks), 4 page callbacks with corrected ownerDocument. Original assertions unchanged, +216 characters fixture only. Native NOT_RUN. No runtime changes."
+    }
+  ],
+  "dashboard": {
+    "requests": [
+      "One corrected test path; two prior tests exact in ANA; navigation source matches existing ownership"
+    ],
+    "entry": [],
+    "return": "ANA owns navigation",
+    "dependencies": [
+      "Original EDU11 blob b2f3c6daaa7cb9fc621ba1a1cac7b239ab763a10",
+      "Existing current-pages fixture 847b2838b4b8b9ef64d7392a6cc3dc643b544afb"
+    ],
+    "storageSchema": "No changes",
+    "offline": "Native file:// NOT_RUN",
+    "packagePaths": []
+  },
+  "tests": [
+    {
+      "ref": "docs/dts-integration/LAB/carriers/4e087f45fbfe45e697eb647fcc6d51cf1212b791/evidence.json",
+      "blob": "1f29235babbe582b55f3e65b7b02515e006138ef",
+      "result": "EDU11 20/20 scoped V8 callbacks in split batches: 15 model, 1 static hook test (5/5 hooks), 4 page callbacks with corrected ownerDocument. Original assertions unchanged, +216 characters fixture only. Native NOT_RUN."
+    }
+  ],
+  "openGates": [
+    "EDU11 corrected active fixture native Node and ANA execution NOT_RUN",
+    "Native browser iframe sandbox, actual persistent storage and focus/layout/timers NOT_RUN; five embedded internal flows synthetic only",
+    "Full native regression/check/gate/package/CRC/Windows Edge file:// and CGI Q1–Q4 NOT_RUN",
+    "R13–R54 and RECOVERY R19/R20 only on new original access evidence"
+  ],
+  "blockers": [
+    "Native acceptance and ANA corrected active fixture receipt remain open"
+  ],
+  "next": "Verify ANA receipt of corrected EDU11 active test. Audit remaining historical test-family coverage against current candidate, prioritize genuine uncovered behavior, not repeat passed synthetic flows or seek inaccessible originals without new evidence."
+}
