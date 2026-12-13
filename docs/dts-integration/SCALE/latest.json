@@ -4,28 +4,28 @@
   "owner": "Fiziksel ölçüler, terminal geometrisi, kütüphane ve çalışma uzayı oranları",
   "status": "ADAY",
   "candidate": {
-    "commit": "c69e599bf0c07533792e64f13818479f5eb955ec",
-    "tree": "f6d43ea676fc079fe87fd7c2f046b8ab391bebaf",
-    "parent": "8d8a95f3c812372669ebddc05f04b0c8c2e4316b"
+    "commit": "7f5f8b02d4362bfcf286e8c5ac6f556873778422",
+    "tree": "21e7e7eed0914fd272610dda5f4908ac8cf63c14",
+    "parent": "c69e599bf0c07533792e64f13818479f5eb955ec"
   },
   "base": {
     "commit": "b2c7d6534a0427d99fafa1db155d1d89fbbb820f",
     "tree": "076cd1de72c66111366f3b4627f65e412ffe80f4"
   },
-  "history": "docs/dts-integration/SCALE/history/c69e599bf0c07533792e64f13818479f5eb955ec.json",
-  "historyBlob": "cd05c1c8219081a5bad573a6c71444e51334da04",
-  "previousCandidate": "8d8a95f3c812372669ebddc05f04b0c8c2e4316b",
-  "previousHistory": "docs/dts-integration/SCALE/history/8d8a95f3c812372669ebddc05f04b0c8c2e4316b.json",
+  "history": "docs/dts-integration/SCALE/history/7f5f8b02d4362bfcf286e8c5ac6f556873778422.json",
+  "historyBlob": "002dc15368e4bd957c58fb298c77b93e1ec93438",
+  "previousCandidate": "c69e599bf0c07533792e64f13818479f5eb955ec",
+  "previousHistory": "docs/dts-integration/SCALE/history/c69e599bf0c07533792e64f13818479f5eb955ec.json",
   "deltaCount": 10,
   "delta": {
-    "path": "docs/dts-integration/SCALE/carriers/c69e599bf0c07533792e64f13818479f5eb955ec/manifest.json",
-    "blob": "b297eaa85f6bbc63758f45a2cc001a8dde865509"
+    "path": "docs/dts-integration/SCALE/carriers/7f5f8b02d4362bfcf286e8c5ac6f556873778422/manifest.json",
+    "blob": "9fc45b3f713e1cfe1da26ef934dc12e5881d3dbe"
   },
   "preservation": {
-    "manifest": "docs/dts-integration/SCALE/carriers/c69e599bf0c07533792e64f13818479f5eb955ec/manifest.json",
-    "previousManifest": "docs/dts-integration/SCALE/carriers/8d8a95f3c812372669ebddc05f04b0c8c2e4316b/manifest.json",
-    "scope": "10 cumulative exact source carriers and retained ANA Arduino merge; B55 39 PLC CPU envelopes."
+    "manifest": "docs/dts-integration/SCALE/carriers/7f5f8b02d4362bfcf286e8c5ac6f556873778422/manifest.json",
+    "previousManifest": "docs/dts-integration/SCALE/carriers/c69e599bf0c07533792e64f13818479f5eb955ec/manifest.json",
+    "scope": "10 cumulative exact source carriers and retained ANA Arduino merge; B56 66 CP1E CPU drawing envelopes."
   },
-  "scope": "B55 39 orderable Omron CP2E CPU definitions: N 25, S 9, E 5. P145-E1-2-7 pp.5,6,10,41,42 visually reviewed; 86/130/150/195×110×80 mm overall bracket-inclusive reference; body 90 mm, cables excluded. Exact model, supply/output/I/O identity; documentary hole callouts only. 65 registered definitions, no legacy layout or electrical/mounting binding.",
-  "next": "B56: verify actual ANA B55 blob intake; select next uncovered exact model family, preserve 65 registered previews, prior discrepancy and legacy locks, B15/WAZ5 recovery and native gates. FINAL LOCKED single complete transfer."
+  "scope": "B56 66 exact Omron CP1E CPU catalogue models (43 normal, 23 S/S1 renewal, 57 marked no longer orderable in this edition). P061-E1-17-6 pp.6–10,14,49–51 screenshots inspected. Width 66/86/130/150/195 mm, NA20 130 mm; height 90 body/110 including brackets; normal 85 mm depth, renewal drawing 78.6 mm/table 79 mm explicitly distinguished, no inferred tolerance. Separate drawing bases, strict identities, reference only. 131 registered definitions.",
+  "next": "B57: verify ANA actual B55/B56 intake, select next uncovered exact model family; retain 131 registered definitions, prior discrepancy and legacy locks, B15/WAZ5 recovery and native gates. FINAL LOCKED single complete transfer."
 }
