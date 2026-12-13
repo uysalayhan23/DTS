@@ -1,0 +1,74 @@
+{
+  "schema": "dts-lab-incremental-delta-v1",
+  "base": {
+    "commit": "ac4a88c3539a6f6598ec6579540ec44525ea7165",
+    "tree": "cf8f1e5ab1be980b341c71373a024ab86f8d83ab"
+  },
+  "candidate": {
+    "commit": "2f778f6b1465288b199d3259ed0623bfa3fdfd12",
+    "tree": "a5962b2131ba7d40173e51f825922d7fd44f4487",
+    "parent": "ac4a88c3539a6f6598ec6579540ec44525ea7165"
+  },
+  "scope": [
+    {
+      "path": "tests/tutorial-labs-edu15-r12-workshop-launch.test.cjs",
+      "before": null,
+      "after": {
+        "sha": "600cb6672a72fb885675d203219e3737352fd328",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anaBefore": null,
+      "anaStatus": "apply"
+    }
+  ],
+  "priorPending": [
+    {
+      "path": "tests/tutorial-labs-edu15-r12-portable-ui.test.cjs",
+      "before": null,
+      "after": {
+        "sha": "c0d88c40f050607fbf7d10bac0af5c5589e856db",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anaBefore": null,
+      "anaStatus": "apply"
+    },
+    {
+      "path": "tests/tutorial-labs-edu15-r12-r9-r11.test.cjs",
+      "before": null,
+      "after": {
+        "sha": "e7310feb9ba5ce8978f98476a2c71dc6348647af",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anaBefore": null,
+      "anaStatus": "apply"
+    }
+  ],
+  "cumulativePending": [
+    {
+      "path": "tests/tutorial-labs-edu15-r12-workshop-launch.test.cjs",
+      "before": null,
+      "after": {
+        "sha": "600cb6672a72fb885675d203219e3737352fd328",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anaBefore": null,
+      "anaStatus": "apply"
+    }
+  ],
+  "anaChecked": {
+    "commit": "63153f7b9e7300acc3a08a3cfc607082d5dbb7d6",
+    "tree": "508664f3f3c99d66734308924753302b02124acb",
+    "receivedLAB": "ac4a88c3539a6f6598ec6579540ec44525ea7165"
+  },
+  "pendingCount": 1,
+  "conflicts": [],
+  "semanticSatisfied": [],
+  "receivedPrior": {
+    "exact": 2,
+    "merged": 0
+  }
+}
