@@ -4,9 +4,9 @@
   "owner": "Ana dashboard, alt menü bütünleşmesi, navigasyon, ortak depolama, paketleme ve yayın",
   "status": "BUTUNLESIK_ADAY",
   "candidate": {
-    "commit": "b64113077970214ac4bfa9dfee53cf796187c14e",
-    "tree": "91adf15b0867923eb5429d23b1e8e96edb767953",
-    "parent": "24aea66e1cea449c72402d57280cc3c373eb34ec",
+    "commit": "afa1c38596291a382e52a1f91d124229ea984f73",
+    "tree": "efc78789a0d1560fe1ab1431c92310e5b751ccfe",
+    "parent": "b64113077970214ac4bfa9dfee53cf796187c14e",
     "status": "BUTUNLESIK_ADAY",
     "included": [
       "ANA R60 8-path overlay",
@@ -41,13 +41,14 @@
       "LAB 12, SEN V54 3, SEC V8 10, SCALE B37/B38 1; 21 exact + 5 reversible LAB/ANA merges",
       "LAB six exact original EDU01–07 tests; two exact diagnostic blocks already present; SEN V55 four exact causal UI/lesson/test paths",
       "LAB EDU11 exact original test; existing four diagnostic sources preserved; SEN V56 four exact experiment/UI/test paths; SCALE B39 exact read-only metrics API",
-      "LAB 2 original/current fixture tests; SEN V57 4 paths; SCALE B40 1 path; TUTORIAL 2 teaching sources; ANA index revision alignment"
+      "LAB 2 original/current fixture tests; SEN V57 4 paths; SCALE B40 1 path; TUTORIAL 2 teaching sources; ANA index revision alignment",
+      "LAB R7/R8 original test, SCALE B41 exact, ANA six-mode opt-in report/isolated annotation and library API correction"
     ],
     "notPublished": true
   },
-  "history": "docs/dts-integration/ANA/history/b64113077970214ac4bfa9dfee53cf796187c14e.json",
-  "next": "Activate B38–B40 read-only dispatcher/report in existing ANA inspector with targeted positive/negative actual-source tests, safe legacy fallback and no physical credit. Check new lane queues and preserve all previous gains. LAB original EDU11 fixture incompatibility and EDU15 R7–R11 reconciliation; SEN 23+23 mapping, residual alarm parity; SEC fire/intrusion/access source acceptance and late R27; TUTORIAL 61-layer loader and source count comparison, HP31 blocked transfer; SCALE B15/raw CAD, independent PID/PLC/Motor/ACDC. Full regression/check/gate/package/CRC/native Windows/Edge open.",
-  "deltaCount": 350,
+  "history": "docs/dts-integration/ANA/history/afa1c38596291a382e52a1f91d124229ea984f73.json",
+  "next": "Intake pending SEN V58+ and TUTORIAL BATCH02+ and any fresh lanes; verify existing inspector actual DOM events, six routes, fallback, point selectors, no persistence or anchor mutation; correct only proven defects. Activate B38–B40 read-only dispatcher/report in existing ANA inspector with targeted positive/negative actual-source tests, safe legacy fallback and no physical credit. Check new lane queues and preserve all previous gains. LAB original EDU11 fixture incompatibility and EDU15 R7–R11 reconciliation; SEN 23+23 mapping, residual alarm parity; SEC fire/intrusion/access source acceptance and late R27; TUTORIAL 61-layer loader and source count comparison, HP31 blocked transfer; SCALE B15/raw CAD, independent PID/PLC/Motor/ACDC. Full regression/check/gate/package/CRC/native Windows/Edge open.",
+  "deltaCount": 351,
   "base": {
     "commit": "9aef4d18cc50658548844fa9416f73ebcba7d9e1",
     "tree": "0c6eedd0e6071b2d24c53dcb88a58fb8b3614db5"
@@ -61,7 +62,7 @@
     "scaleManifest": "docs/dts-integration/SCALE/carriers/56b5469c5f409d04408ce14e61676fb08a9a5ef6/manifest.json",
     "scaleManifestBlob": "35937ade9345d1907a7a5e760134ad78edf6ef3a",
     "scaleDeltaCount": 6,
-    "scope": "5509 files; 350 distinct paths; 464 operations; 10 changes; native NOT_RUN",
+    "scope": "5510 files; 351 distinct paths; 468 operations; native NOT_RUN",
     "incrementalAnchors": [
       {
         "path": "docs/dts-integration/SEN/history/45d6bac432980edd5245f5f9e22eb463e001e3aa.json",
@@ -237,6 +238,55 @@
     "latestIntake": {
       "anchors": [
         {
+          "path": "dist/app.js",
+          "anchor": "docs/dts-integration/ANA/carriers/afa1c38596291a382e52a1f91d124229ea984f73/74f3c343ba155656b815bc0f1ddff78fe9ba116a.blob",
+          "sha": "74f3c343ba155656b815bc0f1ddff78fe9ba116a"
+        },
+        {
+          "path": "dist/index.html",
+          "anchor": "docs/dts-integration/ANA/carriers/afa1c38596291a382e52a1f91d124229ea984f73/fdff50aa181a32a1ea1d921152b7f1b40296ee6c.blob",
+          "sha": "fdff50aa181a32a1ea1d921152b7f1b40296ee6c"
+        },
+        {
+          "path": "dist/physical-metadata.js",
+          "anchor": "docs/dts-integration/ANA/carriers/afa1c38596291a382e52a1f91d124229ea984f73/9ccfbac74d499b17c65f54073b59ea8556a377cb.blob",
+          "sha": "9ccfbac74d499b17c65f54073b59ea8556a377cb"
+        },
+        {
+          "path": "tests/tutorial-labs-edu15-r12-r7-r8.test.cjs",
+          "anchor": "docs/dts-integration/ANA/carriers/afa1c38596291a382e52a1f91d124229ea984f73/19c7b81ab2244ed2129e8bb07cc49ba924a3950f.blob",
+          "sha": "19c7b81ab2244ed2129e8bb07cc49ba924a3950f"
+        }
+      ],
+      "evidence": {
+        "files": 5510,
+        "deltaCount": 351,
+        "overlayOperations": 468,
+        "changes": 4,
+        "added": 1,
+        "replaced": 3,
+        "deleted": 0,
+        "exact": 2,
+        "treeMismatch": 0,
+        "syntax": "3/3 V8 parse",
+        "scale": "43/43 V8 actual source checks across six routes; positive report, numeric mm/scene, invalid workspace/points, zoom invariance and clone rejection; not native DOM or browser",
+        "laneIntake": {
+          "LAB": "R7/R8 new original test preserved; not executed",
+          "SCALE": "B41 exact; ANA opt-in report and isolated point-pair annotation, legacy fallback retained; correct DTSArduinoLibrary used rather than runtime"
+        },
+        "native": "NOT_RUN",
+        "sourceCandidates": {
+          "LAB": "2cefb0160c1b5d549d3d3ee2a246fe765639254d",
+          "SEN": "5d9433b38205b9d07b504a1e4d8ecdc6ebc831e1",
+          "SEC": "1c0ee9d6625a94dab3f63c7d1bad02c30f4abb5c",
+          "SCALE": "ff0c2f2894bb65c19541c415f32bf7d34851d836",
+          "TUTORIAL": "5ea7a33674550a7e6683f959b75e0a573cf4c9ca"
+        }
+      }
+    },
+    "previousIntake": {
+      "anchors": [
+        {
           "path": "tests/tutorial-labs-edu11-current-pages.test.cjs",
           "anchor": "docs/dts-integration/ANA/carriers/b64113077970214ac4bfa9dfee53cf796187c14e/847b2838b4b8b9ef64d7392a6cc3dc643b544afb.blob",
           "sha": "847b2838b4b8b9ef64d7392a6cc3dc643b544afb"
@@ -315,84 +365,15 @@
           "TUTORIAL": "5ea7a33674550a7e6683f959b75e0a573cf4c9ca"
         }
       }
-    },
-    "previousIntake": {
-      "anchors": [
-        {
-          "path": "tests/tutorial-labs-edu11.test.cjs",
-          "anchor": "docs/dts-integration/ANA/carriers/24aea66e1cea449c72402d57280cc3c373eb34ec/b2f3c6daaa7cb9fc621ba1a1cac7b239ab763a10.blob",
-          "sha": "b2f3c6daaa7cb9fc621ba1a1cac7b239ab763a10"
-        },
-        {
-          "path": "dist/sensor-lab-sen14r22.js",
-          "anchor": "docs/dts-integration/ANA/carriers/24aea66e1cea449c72402d57280cc3c373eb34ec/f6fe2dcf77963b35418dff40b98917f7fd590454.blob",
-          "sha": "f6fe2dcf77963b35418dff40b98917f7fd590454"
-        },
-        {
-          "path": "dist/sensor-lab-sen14r22.html",
-          "anchor": "docs/dts-integration/ANA/carriers/24aea66e1cea449c72402d57280cc3c373eb34ec/eca7ba8e083213b69add6741936c67fff1c83b6e.blob",
-          "sha": "eca7ba8e083213b69add6741936c67fff1c83b6e"
-        },
-        {
-          "path": "dist/sensor-lab-edu-content-r30.js",
-          "anchor": "docs/dts-integration/ANA/carriers/24aea66e1cea449c72402d57280cc3c373eb34ec/7aadd68ade7600e300e760132b43e64f12b62795.blob",
-          "sha": "7aadd68ade7600e300e760132b43e64f12b62795"
-        },
-        {
-          "path": "tests/sensor-lab-sen14r21-r22-collision-live-ui.test.cjs",
-          "anchor": "docs/dts-integration/ANA/carriers/24aea66e1cea449c72402d57280cc3c373eb34ec/5c0d08aeb0f4917eb1015e023cf7bea5d8cf4548.blob",
-          "sha": "5c0d08aeb0f4917eb1015e023cf7bea5d8cf4548"
-        },
-        {
-          "path": "dist/physical-metadata.js",
-          "anchor": "docs/dts-integration/ANA/carriers/24aea66e1cea449c72402d57280cc3c373eb34ec/fc6c88ae8c561bf3a1eefdbc15d1b2731a27b29c.blob",
-          "sha": "fc6c88ae8c561bf3a1eefdbc15d1b2731a27b29c"
-        }
-      ],
-      "evidence": {
-        "files": 5506,
-        "deltaCount": 346,
-        "overlayOperations": 454,
-        "changes": 6,
-        "added": 2,
-        "replaced": 4,
-        "deleted": 0,
-        "exact": 6,
-        "treeMismatch": 0,
-        "syntax": "5/5 V8 JS/CJS syntax; not native Node",
-        "references": "25/25 direct SEN R22 HTML references present",
-        "priorReceipts": "LAB 6/6 previous tests, SEN 2/2 prior nonsuperseded V55 paths exact",
-        "diagnostics": "2/2 complete EDU11 aside blocks byte-equivalent in ANA (1354 and 1341 characters), matching evidence IDs/loaders; two JS exact; keep current navigation, scaling and diagnostic HTML",
-        "scale": "10/10 actual readback B39 API V8 negative/guard checks; opt-in, workspace, definition, persistence, anchors, credit, frozen, measure/compare unavailable; no positive physical or UI acceptance",
-        "laneIntake": {
-          "LAB": "one original EDU11 test source; four runtime paths already exact/semantically covered; integrated tests NOT_RUN",
-          "SEN": "V56 four exact changes, R22 collision preset/R30 experiment and mock-DOM regression; lane historical 18/18, integrated execution NOT_RUN",
-          "SCALE": "B39 reference measurement/comparison API; six routes, lane historical 80 preview cases; ANA inspector not yet adapted"
-        },
-        "secHistorical": {
-          "ref": "docs/dts-integration/SEC/acceptance/1c0ee9d6625a94dab3f63c7d1bad02c30f4abb5c-integrated-source-v1.json",
-          "blob": "c6a9b70be7b4b425d39bd43f4a8d9c86ba1d2da2",
-          "scope": "older integrated candidate a808121a4ebccea60d7f6399e1d14b539f8e3c6b: 60/60 exact, 29/29 callbacks, 1018 assertions, 49 lessons, 155 scenarios, 422 outcomes; not new native acceptance; SEC-4-05 registration overlap review"
-        },
-        "tutorial": "HP31 specialist reports 113/116 historical local exact recovery; three missing; HP27 inaccessible; no new candidate",
-        "native": "NOT_RUN",
-        "sourceCandidates": {
-          "LAB": "520888afeaad97d1e2920af693218056472e9d88",
-          "SEN": "d088115dad82605717483faef328c419cef73ee6",
-          "SEC": "1c0ee9d6625a94dab3f63c7d1bad02c30f4abb5c",
-          "SCALE": "91e0542cb358ba807f55527c1329b10189c289a9",
-          "TUTORIAL": "a65defa06b6e17502e3e13a9175a3ecf12bbfe4e"
-        }
-      }
     }
   },
   "received": {
-    "LAB": "f41d579566627b4b6a87caac1aa73e6ba10b180b",
+    "LAB": "2cefb0160c1b5d549d3d3ee2a246fe765639254d",
     "SEN": "5d9433b38205b9d07b504a1e4d8ecdc6ebc831e1",
     "SEC": "1c0ee9d6625a94dab3f63c7d1bad02c30f4abb5c",
-    "SCALE": "c716a46ab6654000d98ab8c91965ebdf7bb00be4",
+    "SCALE": "ff0c2f2894bb65c19541c415f32bf7d34851d836",
     "TUTORIAL": "5ea7a33674550a7e6683f959b75e0a573cf4c9ca"
   },
-  "previousCandidate": "24aea66e1cea449c72402d57280cc3c373eb34ec",
-  "overlayOperations": 464
+  "previousCandidate": "b64113077970214ac4bfa9dfee53cf796187c14e",
+  "overlayOperations": 468
 }

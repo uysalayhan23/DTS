@@ -1,7 +1,7 @@
 {
   "schema": "dts-acceptance-v1",
   "owner": "ANA",
-  "candidate": "b64113077970214ac4bfa9dfee53cf796187c14e",
+  "candidate": "afa1c38596291a382e52a1f91d124229ea984f73",
   "historical": {
     "R60": "isolated Windows 10/10; see qa/ana-r60-remote/R60-FINAL-ACCEPTANCE.md",
     "LAB": "13755 historical targeted"
@@ -301,6 +301,31 @@
         "SEN": "5d9433b38205b9d07b504a1e4d8ecdc6ebc831e1",
         "SEC": "1c0ee9d6625a94dab3f63c7d1bad02c30f4abb5c",
         "SCALE": "c716a46ab6654000d98ab8c91965ebdf7bb00be4",
+        "TUTORIAL": "5ea7a33674550a7e6683f959b75e0a573cf4c9ca"
+      }
+    },
+    "ana468": {
+      "files": 5510,
+      "deltaCount": 351,
+      "overlayOperations": 468,
+      "changes": 4,
+      "added": 1,
+      "replaced": 3,
+      "deleted": 0,
+      "exact": 2,
+      "treeMismatch": 0,
+      "syntax": "3/3 V8 parse",
+      "scale": "43/43 V8 actual source checks across six routes; positive report, numeric mm/scene, invalid workspace/points, zoom invariance and clone rejection; not native DOM or browser",
+      "laneIntake": {
+        "LAB": "R7/R8 new original test preserved; not executed",
+        "SCALE": "B41 exact; ANA opt-in report and isolated point-pair annotation, legacy fallback retained; correct DTSArduinoLibrary used rather than runtime"
+      },
+      "native": "NOT_RUN",
+      "sourceCandidates": {
+        "LAB": "2cefb0160c1b5d549d3d3ee2a246fe765639254d",
+        "SEN": "5d9433b38205b9d07b504a1e4d8ecdc6ebc831e1",
+        "SEC": "1c0ee9d6625a94dab3f63c7d1bad02c30f4abb5c",
+        "SCALE": "ff0c2f2894bb65c19541c415f32bf7d34851d836",
         "TUTORIAL": "5ea7a33674550a7e6683f959b75e0a573cf4c9ca"
       }
     }
