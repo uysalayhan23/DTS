@@ -1,7 +1,7 @@
 {
   "schema": "dts-acceptance-v1",
   "owner": "ANA",
-  "candidate": "844d063088c13003b7eba65f62a6bd50ae3f1bcc",
+  "candidate": "5ec342414b4a02e012b49401a6342b520ec541b5",
   "historical": {
     "R60": "isolated Windows 10/10; see qa/ana-r60-remote/R60-FINAL-ACCEPTANCE.md",
     "LAB": "13755 historical targeted"
@@ -817,6 +817,46 @@
         "independentPDF": "NOT_RUN",
         "native": "NOT_RUN"
       }
+    },
+    "ana595": {
+      "LAB": {
+        "suites": 6,
+        "passedSuites": 6,
+        "registeredCases": 47,
+        "passedCases": 47,
+        "standaloneAssertions": 301,
+        "assertions": 1692,
+        "passedAssertions": 1692,
+        "details": {
+          "launch": {
+            "cases": 15,
+            "assertions": 174,
+            "provenance": "previous verified checkpoint"
+          },
+          "r7r8": {
+            "cases": 17,
+            "assertions": 561,
+            "provenance": "previous verified checkpoint"
+          },
+          "internal": {
+            "cases": 7,
+            "assertions": 606
+          },
+          "staleControls": {
+            "cases": 3,
+            "assertions": 22
+          },
+          "scopeLifecycle": {
+            "cases": 5,
+            "assertions": 28
+          },
+          "wiringTasks": {
+            "assertions": 301
+          }
+        },
+        "environment": "V8 original candidate test scripts, CommonJS/fs/path/test/assert adapters, URLSearchParams minimal query adapter, supplied synthetic DOM; not native Node or browser; original source unchanged",
+        "native": "NOT_RUN"
+      }
     }
   },
   "gates": {
@@ -828,5 +868,5 @@
     "windowsEdge": "NOT_RUN",
     "publication": "NOT_DONE"
   },
-  "notes": "5523 files; 377 distinct paths; 550 operations; SCALE 1561/1561 targeted V8 checks, 173 definitions. Full/native gates NOT_RUN.\n571 candidate: 5535 files; 390 distinct paths; 571 operations; SEN 12/12 targeted suites, 530392 assertions PASS; full/native gates NOT_RUN.\n582 candidate: 5535 files; 394 distinct paths; 582 operations; SEC 74/74 targeted cases, 10468 assertions; full/native gates NOT_RUN.\n584 candidate: 5535 files; 394 distinct paths; 584 operations; SCALE 1598/1598 targeted V8 checks, 176 definitions; full/native gates NOT_RUN."
+  "notes": "5523 files; 377 distinct paths; 550 operations; SCALE 1561/1561 targeted V8 checks, 173 definitions. Full/native gates NOT_RUN.\n571 candidate: 5535 files; 390 distinct paths; 571 operations; SEN 12/12 targeted suites, 530392 assertions PASS; full/native gates NOT_RUN.\n582 candidate: 5535 files; 394 distinct paths; 582 operations; SEC 74/74 targeted cases, 10468 assertions; full/native gates NOT_RUN.\n584 candidate: 5535 files; 394 distinct paths; 584 operations; SCALE 1598/1598 targeted V8 checks, 176 definitions; full/native gates NOT_RUN.\n595 candidate: 5537 files; 396 distinct paths; 595 operations; LAB 6/6 targeted V8 suites, 1692/1692 assertions; full/native gates NOT_RUN."
 }

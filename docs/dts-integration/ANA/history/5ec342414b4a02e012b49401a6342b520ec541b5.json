@@ -1,0 +1,382 @@
+{
+  "schema": "dts-ana-history-v1",
+  "candidate": {
+    "commit": "5ec342414b4a02e012b49401a6342b520ec541b5",
+    "tree": "351ea27f509d82c184e6d18598621c6b636140c7",
+    "parent": "844d063088c13003b7eba65f62a6bd50ae3f1bcc"
+  },
+  "previousCandidate": "844d063088c13003b7eba65f62a6bd50ae3f1bcc",
+  "base": {
+    "commit": "9aef4d18cc50658548844fa9416f73ebcba7d9e1",
+    "tree": "0c6eedd0e6071b2d24c53dcb88a58fb8b3614db5"
+  },
+  "received": {
+    "LAB": "8152bfd94e02c47f11cd017d1ce0524d3255946e",
+    "SEN": "bac22b1cb2e7d31458e53f134ee0a11ac3eaa55f",
+    "SEC": "ba5b7d9c7426fe8414aa52c3a5c206523310bf07",
+    "SCALE": "4a89ef176cbfe8f9aabcc38d92467168ead2b6fa",
+    "TUTORIAL": "21b2a420cb84cdc2c0499409169602def4b48fec"
+  },
+  "deltaCount": 396,
+  "overlayOperations": 595,
+  "changes": [
+    {
+      "lane": "LAB",
+      "path": "dist/lab-k4/education/edu15-r12.html",
+      "before": {
+        "sha": "e752344f261b7776c86b4501f24ae1d7bdaea2d6",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "f25b42be7cbdb9e00d1f3fd4636c2b65fe03f438",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "source": {
+        "sha": "f8ccfab9ab8575b30039f714c81170f897d0c413",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "sourceCarrier": "docs/dts-integration/LAB/carriers/6f16a3d680af35e86e0755344cc0219efd501e69/f8ccfab9ab8575b30039f714c81170f897d0c413.blob",
+      "merge": true
+    },
+    {
+      "lane": "LAB",
+      "path": "tests/tutorial-labs-edu15-r12-workshop-launch.test.cjs",
+      "before": {
+        "sha": "89a869a30639b6f67a4a207ae3923d1153a5e075",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "cf16896f977b117f7ee0d4808a5101ac92aa2937",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "source": {
+        "sha": "cf16896f977b117f7ee0d4808a5101ac92aa2937",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "sourceCarrier": "docs/dts-integration/LAB/carriers/6f16a3d680af35e86e0755344cc0219efd501e69/cf16896f977b117f7ee0d4808a5101ac92aa2937.blob",
+      "merge": false
+    },
+    {
+      "lane": "LAB",
+      "path": "tests/tutorial-labs-edu15-r12-r7-r8.test.cjs",
+      "before": {
+        "sha": "19c7b81ab2244ed2129e8bb07cc49ba924a3950f",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "344ea0d698e68dc7d339e66b6f964609ed57968b",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "source": {
+        "sha": "344ea0d698e68dc7d339e66b6f964609ed57968b",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "sourceCarrier": "docs/dts-integration/LAB/carriers/e055e4a9d0ab9c9d7553fac7c8c2dd6b932e873c/344ea0d698e68dc7d339e66b6f964609ed57968b.blob",
+      "merge": false
+    },
+    {
+      "lane": "LAB",
+      "path": "tests/tutorial-labs-edu15-r12-workshop-internal.test.cjs",
+      "before": {
+        "sha": "6e722fd19ca5459506e34eef806d37d121d85897",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "4d12c89f6435f6c23d75788a00c436d39b275038",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "source": {
+        "sha": "4d12c89f6435f6c23d75788a00c436d39b275038",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "sourceCarrier": "docs/dts-integration/LAB/carriers/a98fde3ca9fe37c3b84c11e11c8ef018d6202bc5/4d12c89f6435f6c23d75788a00c436d39b275038.blob",
+      "merge": false
+    },
+    {
+      "lane": "LAB",
+      "path": "dist/tutorial-labs-wiring.js",
+      "before": {
+        "sha": "bcf5de4318e927b848842112f94fa42d308d6536",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "283cd622a2548fa906f442307c6275b4ff58e8ba",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "source": {
+        "sha": "283cd622a2548fa906f442307c6275b4ff58e8ba",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "sourceCarrier": "docs/dts-integration/LAB/carriers/e8ecd7b6ac428eb2a943f57e8b2cbaae725c35a1/283cd622a2548fa906f442307c6275b4ff58e8ba.blob",
+      "merge": false
+    },
+    {
+      "lane": "LAB",
+      "path": "tests/tutorial-labs-wiring-stale-controls.test.cjs",
+      "before": null,
+      "after": {
+        "sha": "77e27d16bfb40af1cd474809330e45725fd8efcb",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "source": {
+        "sha": "77e27d16bfb40af1cd474809330e45725fd8efcb",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "sourceCarrier": "docs/dts-integration/LAB/carriers/4d376299aa1d4dfbeaf4aa6cb36cebb75a5d67ad/77e27d16bfb40af1cd474809330e45725fd8efcb.blob",
+      "merge": false
+    },
+    {
+      "lane": "LAB",
+      "path": "dist/tutorial-labs-scope.js",
+      "before": {
+        "sha": "ed2646cbf54e9592b1f9966b9d3c39bf3aecad2b",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "83770aed9c37f67a57e93ad6bc6f48d15b6e6e33",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "source": {
+        "sha": "83770aed9c37f67a57e93ad6bc6f48d15b6e6e33",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "sourceCarrier": "docs/dts-integration/LAB/carriers/659cdc8fcc3d0b077912be00be2e4b5682226d6c/83770aed9c37f67a57e93ad6bc6f48d15b6e6e33.blob",
+      "merge": false
+    },
+    {
+      "lane": "LAB",
+      "path": "tests/tutorial-labs-wiring-scope-lifecycle.test.cjs",
+      "before": null,
+      "after": {
+        "sha": "77dd46d90ff67c1b5871e7ffb5db84a9eec21f73",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "source": {
+        "sha": "77dd46d90ff67c1b5871e7ffb5db84a9eec21f73",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "sourceCarrier": "docs/dts-integration/LAB/carriers/56ba0d3622b40e327a7e01afc0cdd0fa2402d887/77dd46d90ff67c1b5871e7ffb5db84a9eec21f73.blob",
+      "merge": false
+    },
+    {
+      "lane": "LAB",
+      "path": "dist/tutorial-labs-wiring-tasks-model.js",
+      "before": {
+        "sha": "ac2d65347d013faa4c95c66aca942f50195218fd",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "64b6977075439f3e7649257948c6d5e074b51a2d",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "source": {
+        "sha": "64b6977075439f3e7649257948c6d5e074b51a2d",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "sourceCarrier": "docs/dts-integration/LAB/carriers/8152bfd94e02c47f11cd017d1ce0524d3255946e/64b6977075439f3e7649257948c6d5e074b51a2d.blob",
+      "merge": false
+    },
+    {
+      "lane": "LAB",
+      "path": "dist/tutorial-labs-wiring-tasks.js",
+      "before": {
+        "sha": "9c50d1e5f228cfee6eec5be4940b117d5155dfec",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "dd2986d25e9d98b9cf2249a3eb61d392b64f10ca",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "source": {
+        "sha": "dd2986d25e9d98b9cf2249a3eb61d392b64f10ca",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "sourceCarrier": "docs/dts-integration/LAB/carriers/8152bfd94e02c47f11cd017d1ce0524d3255946e/dd2986d25e9d98b9cf2249a3eb61d392b64f10ca.blob",
+      "merge": false
+    },
+    {
+      "lane": "LAB",
+      "path": "tests/tutorial-labs-wiring-tasks.test.cjs",
+      "before": {
+        "sha": "ebd1b9a48e4093aa94200ac9d80756820f362072",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "c29c451e26b7adf29b9fa2dfff8d78b22fa3f2c1",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "source": {
+        "sha": "c29c451e26b7adf29b9fa2dfff8d78b22fa3f2c1",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "sourceCarrier": "docs/dts-integration/LAB/carriers/8152bfd94e02c47f11cd017d1ce0524d3255946e/c29c451e26b7adf29b9fa2dfff8d78b22fa3f2c1.blob",
+      "merge": false
+    }
+  ],
+  "evidence": {
+    "files": 5537,
+    "deltaCount": 396,
+    "overlayOperations": 595,
+    "changes": 11,
+    "added": 2,
+    "replaced": 9,
+    "deleted": 0,
+    "exact": 10,
+    "merged": 1,
+    "treeMismatch": 0,
+    "treeVerification": "Complete recursive path/mode/type/blob comparison 11/11; all 11 specialist carrier identities checked against live main; distinct original base comparison 396",
+    "targeted": {
+      "LAB": {
+        "suites": 6,
+        "passedSuites": 6,
+        "registeredCases": 47,
+        "passedCases": 47,
+        "standaloneAssertions": 301,
+        "assertions": 1692,
+        "passedAssertions": 1692,
+        "details": {
+          "launch": {
+            "cases": 15,
+            "assertions": 174,
+            "provenance": "previous verified checkpoint"
+          },
+          "r7r8": {
+            "cases": 17,
+            "assertions": 561,
+            "provenance": "previous verified checkpoint"
+          },
+          "internal": {
+            "cases": 7,
+            "assertions": 606
+          },
+          "staleControls": {
+            "cases": 3,
+            "assertions": 22
+          },
+          "scopeLifecycle": {
+            "cases": 5,
+            "assertions": 28
+          },
+          "wiringTasks": {
+            "assertions": 301
+          }
+        },
+        "environment": "V8 original candidate test scripts, CommonJS/fs/path/test/assert adapters, URLSearchParams minimal query adapter, supplied synthetic DOM; not native Node or browser; original source unchanged",
+        "native": "NOT_RUN"
+      }
+    },
+    "laneIntake": {
+      "LAB": "11 paths: 10 exact specialist sources and 1 reversible ANA HTML merge preserving returnFocus and five direct workshops. 6/6 original targeted suites, 47/47 registered cases and 301 standalone assertions, total 1692/1692 V8 adapter assertions. Native NOT_RUN. Actual storage/clipboard/native download not accepted.",
+      "SEN": "21 exact R18/R19/R20/R23 sources, 12 added/9 replaced; 12 original suites, 530392 assertions executed in V8 with recursive module loading and assertion/fs/path/console adapters and synthetic DOM as supplied by tests; no source edits. Native actual DOM not run.",
+      "SEC": "11 exact replacements (6 runtime, 5 original tests) academy foundation, inspector, teaching, guided experiments; 74/74 cases, 10468 assertions. V8 original test source with local adapters for node:test/assert/fs/path/vm (Function context, not actual Node VM) and synthetic DOM. Native and full gates NOT_RUN.",
+      "SCALE": "B62–B84 cumulative exact physical metadata, ANA cache revision alignment; 176 definitions, 1585+13=1598 targeted actual-source V8 assertions. Wenglor U1KT003 housing 12×32×16 mm, documentary cable 200 mm, front diameter 11.4, hole diameter 3.2, pitch 26.8 mm; specialist B84 PDF review provenance retained, no independent PDF or native acceptance. Eight other cumulative SCALE paths already present; historical ANA Arduino adaptation retained (42d5d95c283992b319e4e6e7dcea882e5ef1c802 vs specialist b2fd610018bb1ac37467687f5d0b72755b8bd392), no new specialist Arduino delta since B61. No coordinate, machining, fit or electrical credit.",
+      "TUTORIAL": "Unchanged; 35/61 historical, ordered loader/AE open; AG unactivated."
+    },
+    "native": "NOT_RUN",
+    "sourceCandidates": {
+      "LAB": "8152bfd94e02c47f11cd017d1ce0524d3255946e",
+      "SEN": "bac22b1cb2e7d31458e53f134ee0a11ac3eaa55f",
+      "SEC": "ba5b7d9c7426fe8414aa52c3a5c206523310bf07",
+      "SCALE": "4a89ef176cbfe8f9aabcc38d92467168ead2b6fa",
+      "TUTORIAL": "21b2a420cb84cdc2c0499409169602def4b48fec"
+    }
+  },
+  "openGates": {
+    "fullRegression": "NOT_RUN",
+    "check": "NOT_RUN",
+    "lessonGate": "NOT_RUN",
+    "package": "NOT_RUN",
+    "crc": "NOT_RUN",
+    "windowsEdge": "NOT_RUN",
+    "publication": "NOT_DONE"
+  },
+  "next": "Take pending TUTORIAL and newer LAB/SEN/SEC/SCALE verified deltas. Finish EDU11 hooks/pages, SEN native parity, SEC actual DOM/CGI, SCALE app inspector/basis, TUTORIAL ordered loader/AE, recovery and full/native/package/CRC/CGI gates. No runtime publication.",
+  "anchors": [
+    {
+      "path": "dist/lab-k4/education/edu15-r12.html",
+      "sha": "f25b42be7cbdb9e00d1f3fd4636c2b65fe03f438",
+      "anchor": "docs/dts-integration/ANA/carriers/5ec342414b4a02e012b49401a6342b520ec541b5/f25b42be7cbdb9e00d1f3fd4636c2b65fe03f438.blob"
+    },
+    {
+      "path": "tests/tutorial-labs-edu15-r12-workshop-launch.test.cjs",
+      "sha": "cf16896f977b117f7ee0d4808a5101ac92aa2937",
+      "anchor": "docs/dts-integration/ANA/carriers/5ec342414b4a02e012b49401a6342b520ec541b5/cf16896f977b117f7ee0d4808a5101ac92aa2937.blob"
+    },
+    {
+      "path": "tests/tutorial-labs-edu15-r12-r7-r8.test.cjs",
+      "sha": "344ea0d698e68dc7d339e66b6f964609ed57968b",
+      "anchor": "docs/dts-integration/ANA/carriers/5ec342414b4a02e012b49401a6342b520ec541b5/344ea0d698e68dc7d339e66b6f964609ed57968b.blob"
+    },
+    {
+      "path": "tests/tutorial-labs-edu15-r12-workshop-internal.test.cjs",
+      "sha": "4d12c89f6435f6c23d75788a00c436d39b275038",
+      "anchor": "docs/dts-integration/ANA/carriers/5ec342414b4a02e012b49401a6342b520ec541b5/4d12c89f6435f6c23d75788a00c436d39b275038.blob"
+    },
+    {
+      "path": "dist/tutorial-labs-wiring.js",
+      "sha": "283cd622a2548fa906f442307c6275b4ff58e8ba",
+      "anchor": "docs/dts-integration/ANA/carriers/5ec342414b4a02e012b49401a6342b520ec541b5/283cd622a2548fa906f442307c6275b4ff58e8ba.blob"
+    },
+    {
+      "path": "tests/tutorial-labs-wiring-stale-controls.test.cjs",
+      "sha": "77e27d16bfb40af1cd474809330e45725fd8efcb",
+      "anchor": "docs/dts-integration/ANA/carriers/5ec342414b4a02e012b49401a6342b520ec541b5/77e27d16bfb40af1cd474809330e45725fd8efcb.blob"
+    },
+    {
+      "path": "dist/tutorial-labs-scope.js",
+      "sha": "83770aed9c37f67a57e93ad6bc6f48d15b6e6e33",
+      "anchor": "docs/dts-integration/ANA/carriers/5ec342414b4a02e012b49401a6342b520ec541b5/83770aed9c37f67a57e93ad6bc6f48d15b6e6e33.blob"
+    },
+    {
+      "path": "tests/tutorial-labs-wiring-scope-lifecycle.test.cjs",
+      "sha": "77dd46d90ff67c1b5871e7ffb5db84a9eec21f73",
+      "anchor": "docs/dts-integration/ANA/carriers/5ec342414b4a02e012b49401a6342b520ec541b5/77dd46d90ff67c1b5871e7ffb5db84a9eec21f73.blob"
+    },
+    {
+      "path": "dist/tutorial-labs-wiring-tasks-model.js",
+      "sha": "64b6977075439f3e7649257948c6d5e074b51a2d",
+      "anchor": "docs/dts-integration/ANA/carriers/5ec342414b4a02e012b49401a6342b520ec541b5/64b6977075439f3e7649257948c6d5e074b51a2d.blob"
+    },
+    {
+      "path": "dist/tutorial-labs-wiring-tasks.js",
+      "sha": "dd2986d25e9d98b9cf2249a3eb61d392b64f10ca",
+      "anchor": "docs/dts-integration/ANA/carriers/5ec342414b4a02e012b49401a6342b520ec541b5/dd2986d25e9d98b9cf2249a3eb61d392b64f10ca.blob"
+    },
+    {
+      "path": "tests/tutorial-labs-wiring-tasks.test.cjs",
+      "sha": "c29c451e26b7adf29b9fa2dfff8d78b22fa3f2c1",
+      "anchor": "docs/dts-integration/ANA/carriers/5ec342414b4a02e012b49401a6342b520ec541b5/c29c451e26b7adf29b9fa2dfff8d78b22fa3f2c1.blob"
+    }
+  ]
+}
