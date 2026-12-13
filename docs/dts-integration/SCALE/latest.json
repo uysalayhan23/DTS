@@ -4,28 +4,28 @@
   "owner": "Fiziksel ölçüler, terminal geometrisi, kütüphane ve çalışma uzayı oranları",
   "status": "ADAY",
   "candidate": {
-    "commit": "deae12c693ad71de016028095cc56eaba1bb34a4",
-    "tree": "be11549b56dcefeb22dfa0a2d499bfd6d85bcff9",
-    "parent": "3d00563d56ec8e8265125576aa188bd2638b7c59"
+    "commit": "650397d5a8fd78e89e459bff41205f43438d9249",
+    "tree": "c87259d6951408e29f10def6914109545578da43",
+    "parent": "deae12c693ad71de016028095cc56eaba1bb34a4"
   },
   "base": {
     "commit": "b2c7d6534a0427d99fafa1db155d1d89fbbb820f",
     "tree": "076cd1de72c66111366f3b4627f65e412ffe80f4"
   },
-  "history": "docs/dts-integration/SCALE/history/deae12c693ad71de016028095cc56eaba1bb34a4.json",
-  "historyBlob": "86e6c74b67806f8a3cce3786bb21e718106a3343",
-  "previousCandidate": "3d00563d56ec8e8265125576aa188bd2638b7c59",
-  "previousHistory": "docs/dts-integration/SCALE/history/3d00563d56ec8e8265125576aa188bd2638b7c59.json",
+  "history": "docs/dts-integration/SCALE/history/650397d5a8fd78e89e459bff41205f43438d9249.json",
+  "historyBlob": "b9d2756af62ed21ac23fb0b543a60fb875cfd15b",
+  "previousCandidate": "deae12c693ad71de016028095cc56eaba1bb34a4",
+  "previousHistory": "docs/dts-integration/SCALE/history/deae12c693ad71de016028095cc56eaba1bb34a4.json",
   "deltaCount": 10,
   "delta": {
-    "path": "docs/dts-integration/SCALE/carriers/deae12c693ad71de016028095cc56eaba1bb34a4/manifest.json",
-    "blob": "59153c35ac095c60084e2b85b7a93ef7f65ef0a3"
+    "path": "docs/dts-integration/SCALE/carriers/650397d5a8fd78e89e459bff41205f43438d9249/manifest.json",
+    "blob": "a1c50b09d06122329933351fd32c9217e38415f4"
   },
   "preservation": {
-    "manifest": "docs/dts-integration/SCALE/carriers/deae12c693ad71de016028095cc56eaba1bb34a4/manifest.json",
-    "previousManifest": "docs/dts-integration/SCALE/carriers/3d00563d56ec8e8265125576aa188bd2638b7c59/manifest.json",
-    "scope": "10 cumulative exact carriers plus retained B33 Arduino ANA variant; B44 source and manufacturer evidence."
+    "manifest": "docs/dts-integration/SCALE/carriers/650397d5a8fd78e89e459bff41205f43438d9249/manifest.json",
+    "previousManifest": "docs/dts-integration/SCALE/carriers/deae12c693ad71de016028095cc56eaba1bb34a4/manifest.json",
+    "scope": "10 cumulative source carriers and retained ANA Arduino merge; exact B45 source and evidence."
   },
-  "scope": "B44 independently checked ABB ACS800-04-0075-3 R5 nominal dimensions; 265 × 602 × 275.5 mm reference envelope with option-dependent depth and no terminal/mounting coordinates. Existing 13 mapped definitions and all electrical/legacy geometry preserved.",
-  "next": "B45: use real uncovered inventory and exact manufacturer article identity; prioritize a further physical material model (e.g. KOB ASTAR SB2 only if capacity/model dimensional variant is resolved), or accessible original recovery. Do not infer dimensions from generic photographs. Preserve B15/CAD gates."
+  "scope": "B45 exact Wenglor U1KT003 switching sensor nominal housing 12 × 32 × 16 mm, manufacturer table and model drawing extraction, no visual PDF screenshot verification; 15 real mapped definitions, analog teaching proxy excluded. No cable/connector envelope, physical anchors, electrical or legacy geometry changes.",
+  "next": "B46: verify ANA receipt of B45 actual source; choose another independently verifiable exact model from real uncovered inventory (do not assign SB2 without capacity variant); preserve B15/WAZ5 binary recovery and native gates."
 }
