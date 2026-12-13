@@ -4,26 +4,26 @@
   "owner": "Sensör mühendisliği, deneyler, modeller, CGI",
   "status": "ADAY",
   "candidate": {
-    "commit": "28af3b8a59e731c8e308734aaf154d014c282600",
-    "tree": "6d68ba0a21c01d924dd1288147dc343e8dc0c32c",
-    "parent": "f833014ffd941ee27e530d73ee286bc428d43658"
+    "commit": "dd4f89b4170bacf329fbffe5bebaad9a2d0193f1",
+    "tree": "acf53aac1a4b98fda4ccc42f3a91faa1fe015a66",
+    "parent": "28af3b8a59e731c8e308734aaf154d014c282600"
   },
   "base": {
-    "commit": "f833014ffd941ee27e530d73ee286bc428d43658",
-    "tree": "7be1efa73af733b0b72888af35eacd52570f2cf2"
+    "commit": "28af3b8a59e731c8e308734aaf154d014c282600",
+    "tree": "6d68ba0a21c01d924dd1288147dc343e8dc0c32c"
   },
-  "previousCandidate": "f833014ffd941ee27e530d73ee286bc428d43658",
-  "previousHistory": "docs/dts-integration/SEN/history/f833014ffd941ee27e530d73ee286bc428d43658.json",
-  "history": "docs/dts-integration/SEN/history/28af3b8a59e731c8e308734aaf154d014c282600.json",
-  "historyBlob": "23cf95a3ebdcbe7b012861a4819d4fb74a3e4df3",
-  "deltaCount": 23,
-  "deltaBlob": "08f357b26c8ee8d644b04cb5787de50c8b37a74f",
-  "cumulativePendingCount": 23,
+  "previousCandidate": "28af3b8a59e731c8e308734aaf154d014c282600",
+  "previousHistory": "docs/dts-integration/SEN/history/28af3b8a59e731c8e308734aaf154d014c282600.json",
+  "history": "docs/dts-integration/SEN/history/dd4f89b4170bacf329fbffe5bebaad9a2d0193f1.json",
+  "historyBlob": "97a7e014a6f9a140745c1339a4f035a92b9f4927",
+  "deltaCount": 24,
+  "deltaBlob": "d3e5d4af45e6b9c89da102fc38f076adcf72d948",
+  "cumulativePendingCount": 24,
   "receivedPreviousIn": null,
-  "scope": "V90 R19 historical causal unmatched reference comparison",
+  "scope": "V91 R19 historical causal reference buffer retention",
   "preservation": {
-    "manifest": "docs/dts-integration/SEN/carriers/28af3b8a59e731c8e308734aaf154d014c282600/manifest.json",
-    "manifestBlob": "08f357b26c8ee8d644b04cb5787de50c8b37a74f",
+    "manifest": "docs/dts-integration/SEN/carriers/dd4f89b4170bacf329fbffe5bebaad9a2d0193f1/manifest.json",
+    "manifestBlob": "d3e5d4af45e6b9c89da102fc38f076adcf72d948",
     "historicalCarrier": "docs/dts-integration/SEN/carriers/v48-original-html-recovery/manifest.json",
     "historicalCarrierBlob": "baed38b0a517acb1afc6141d3b612d599c551544",
     "v46Archive": "DTS-SEN-V46-Gecmis-Kazanimlar-Kurtarma.zip",
@@ -31,17 +31,17 @@
     "v46Readback": "NOT_VERIFIED",
     "sourceManifest": "docs/sen-recovery/candidates/r68-r16/manifest.json",
     "sourceManifestBlob": "4449627aedcd25db80687b264ee0ae2b1b5d48bc",
-    "previousManifest": "docs/dts-integration/SEN/carriers/f833014ffd941ee27e530d73ee286bc428d43658/manifest.json",
-    "previousManifestBlob": "18cd3c39de2a1964779b6ba66d86d6cec534f69b"
+    "previousManifest": "docs/dts-integration/SEN/carriers/28af3b8a59e731c8e308734aaf154d014c282600/manifest.json",
+    "previousManifestBlob": "08f357b26c8ee8d644b04cb5787de50c8b37a74f"
   },
   "openGates": [
     "Original independent V44/V46 and full Studio archive bytes/inventory unavailable after targeted prior searches",
     "Original 23 labs/23 workshops mapping incomplete; 240 catalog records resolved; 154 physical records remain open",
     "Native Node, actual Windows/Edge, Q1–Q4, full regression/check/gate/package/CRC",
-    "ANA V90 23 pending paths and final publication",
-    "V90 affected regression not completed; V89 prior R19 14/14 existing suites passed in V8 adapters; V90 targeted 11854 assertions and 10 default parity checks passed."
+    "ANA V91 24 pending paths and final publication",
+    "V91 affected regression not completed; V90 prior 15/15 existing suites passed in V8 adapters; V91 targeted 192201 assertions and 10 default parity checks passed."
   ],
-  "next": "Complete V90 affected R19 regression, verify ANA receipt, recover historical engineering and independent inventory; native/full acceptance remains open.",
+  "next": "Complete V91 affected R19 regression, verify ANA receipt, continue historical engineering and independent inventory recovery; native/full acceptance remains open.",
   "incrementalDeltaCount": 4,
   "policy": {
     "path": "docs/dts-integration/SEN/CONTEXT_OPTIMIZATION_V1_1.md",
