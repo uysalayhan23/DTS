@@ -1,0 +1,594 @@
+{
+  "schema": "dts-sec-historical-carrier-v1",
+  "lane": "SEC",
+  "scope": "SEC-05F-J original SEC changed paths, verified against original commit trees, no runtime overwrite.",
+  "base": {
+    "commit": "434600116779d931ae1d3daadf0442deb481732c",
+    "tree": "8d0884714660b9abd31268557fb13b28a1e38def"
+  },
+  "candidate": {
+    "commit": "1b9657cd17f5947cf6b76ef7bca087c369203c86",
+    "tree": "52504d280b7efb04ad8fa016ae17370bf4d67153",
+    "parent": "9099c09752688b0ec4a2bfc2687b5721aff14570"
+  },
+  "sources": [
+    {
+      "id": "SEC-05F",
+      "commit": "97ffd14c7d87e92b9df12f49e7ab1629c8284cf9",
+      "tree": "8b4a2a48b2555e43b7a31dd7c4f1961bd435a639",
+      "parent": "dc75619aaf243f84922f2801fd3922cfddeb49fe",
+      "paths": 10
+    },
+    {
+      "id": "SEC-05G",
+      "commit": "008b3a4f24b9bb64c981b343a92fae74e80ce927",
+      "tree": "e6bfd10b0f2d8ec3e8609d758ac38c5867352b4e",
+      "parent": "4564587ecb006ffcd65889447fa958cc1a649669",
+      "paths": 10
+    },
+    {
+      "id": "SEC-05H",
+      "commit": "382ae41bbd2b3e130289aaeb91dd88544bf10c2c",
+      "tree": "22d48a7dceb037c5c3cb0d0d15a85f6a3dc285b5",
+      "parent": "15e41178775749ddf18091ba7e6f4e1b9221ff7c",
+      "paths": 10
+    },
+    {
+      "id": "SEC-05I",
+      "commit": "557459b2cb6ce65a8e29ee41cb7e9949cfa7a4a8",
+      "tree": "f08e1c26366b1c0e55ecde38dfd7a56ded8feeea",
+      "parent": "73fdacccc8dd27499b2b4a5db5a77d8d35d74700",
+      "paths": 9
+    },
+    {
+      "id": "SEC-05J",
+      "commit": "c2bc95f5d20138fb649e29255c63455b948f35f1",
+      "tree": "df438fcd67758cc7f7e81f4a09f019020c4f0552",
+      "parent": "6c073b6e3335c9afe4f0749053665bee1d51a177",
+      "paths": 9
+    }
+  ],
+  "stats": {
+    "sourceCommits": 5,
+    "distinctPaths": 15,
+    "pathBlobVersions": 48,
+    "candidateExact": 7,
+    "candidateDifferent": 41,
+    "mainExact": 7,
+    "existingCarrier": 0,
+    "newCarrierBlobs": 41,
+    "missingCandidatePaths": 0
+  },
+  "versions": [
+    {
+      "path": "dist/security-studio-model.js",
+      "sha": "9390dfba1dec8bc168dbab56c6860b0d1696c33c",
+      "mode": "100644",
+      "type": "blob",
+      "origin": "SEC-05F",
+      "candidateBlob": "1bf267264cafe86d114a75d038723b58bf64df4e",
+      "mainBlob": "1bf267264cafe86d114a75d038723b58bf64df4e",
+      "anchor": "docs/dts-integration/SEC/carriers/sec05f-j-history/9390dfba1dec8bc168dbab56c6860b0d1696c33c.blob",
+      "status": "NEW_CARRIER"
+    },
+    {
+      "path": "dist/security-studio.html",
+      "sha": "ffb8c2ae2ce748ed4463d46844468e360d57ea0d",
+      "mode": "100644",
+      "type": "blob",
+      "origin": "SEC-05F",
+      "candidateBlob": "9fc27196b6bbffdff7d898eab2ee6a3d9829c2e4",
+      "mainBlob": "9fc27196b6bbffdff7d898eab2ee6a3d9829c2e4",
+      "anchor": "docs/dts-integration/SEC/carriers/sec05f-j-history/ffb8c2ae2ce748ed4463d46844468e360d57ea0d.blob",
+      "status": "NEW_CARRIER"
+    },
+    {
+      "path": "dist/security-studio.js",
+      "sha": "db33069c33cc4df941d3a379f6a98681e16900d0",
+      "mode": "100644",
+      "type": "blob",
+      "origin": "SEC-05F",
+      "candidateBlob": "ac185355ab55dac2dddca653941c0e9165d5400e",
+      "mainBlob": "ac185355ab55dac2dddca653941c0e9165d5400e",
+      "anchor": "docs/dts-integration/SEC/carriers/sec05f-j-history/db33069c33cc4df941d3a379f6a98681e16900d0.blob",
+      "status": "NEW_CARRIER"
+    },
+    {
+      "path": "docs/SEC_EKIPMAN_VE_TERMINAL_KATALOGU.md",
+      "sha": "41c071f974a6aba5cd6964f25a4ca32d13123e01",
+      "mode": "100644",
+      "type": "blob",
+      "origin": "SEC-05F",
+      "candidateBlob": "25dde9f1036b500b1931c5df51c453ac3957c4e6",
+      "mainBlob": "25dde9f1036b500b1931c5df51c453ac3957c4e6",
+      "anchor": "docs/dts-integration/SEC/carriers/sec05f-j-history/41c071f974a6aba5cd6964f25a4ca32d13123e01.blob",
+      "status": "NEW_CARRIER"
+    },
+    {
+      "path": "docs/SEC_NEXT_TASK.md",
+      "sha": "b20749d0e3043a75cfc613d5b3a9094cc1d87fc3",
+      "mode": "100644",
+      "type": "blob",
+      "origin": "SEC-05F",
+      "candidateBlob": "51a2ee43c7d14f50b4ae814ef633e23e9729371c",
+      "mainBlob": "51a2ee43c7d14f50b4ae814ef633e23e9729371c",
+      "anchor": "docs/dts-integration/SEC/carriers/sec05f-j-history/b20749d0e3043a75cfc613d5b3a9094cc1d87fc3.blob",
+      "status": "NEW_CARRIER"
+    },
+    {
+      "path": "docs/SEC_TEKNIK_KAYNAKLAR.md",
+      "sha": "1f4efb58e7321bcdebdc3956daacee7124d9f866",
+      "mode": "100644",
+      "type": "blob",
+      "origin": "SEC-05F",
+      "candidateBlob": "aabdf135f39647f52ecc721c9c403fe54953e198",
+      "mainBlob": "aabdf135f39647f52ecc721c9c403fe54953e198",
+      "anchor": "docs/dts-integration/SEC/carriers/sec05f-j-history/1f4efb58e7321bcdebdc3956daacee7124d9f866.blob",
+      "status": "NEW_CARRIER"
+    },
+    {
+      "path": "docs/SEC_TEST_KANITLARI.jsonl",
+      "sha": "8eb39226192609c67f5ac1c8b8554127ef9b468d",
+      "mode": "100644",
+      "type": "blob",
+      "origin": "SEC-05F",
+      "candidateBlob": "f86a16cb40de8e2758c297957cecc81ef71b5ad4",
+      "mainBlob": "f86a16cb40de8e2758c297957cecc81ef71b5ad4",
+      "anchor": "docs/dts-integration/SEC/carriers/sec05f-j-history/8eb39226192609c67f5ac1c8b8554127ef9b468d.blob",
+      "status": "NEW_CARRIER"
+    },
+    {
+      "path": "docs/SEC_YENI_SOHBET_DEVIR.md",
+      "sha": "69792fea6521b61f048d4ce3a7a350643e47bc0e",
+      "mode": "100644",
+      "type": "blob",
+      "origin": "SEC-05F",
+      "candidateBlob": "cc413ff5985ece1d735f9ff55ee280dd56dea49b",
+      "mainBlob": "cc413ff5985ece1d735f9ff55ee280dd56dea49b",
+      "anchor": "docs/dts-integration/SEC/carriers/sec05f-j-history/69792fea6521b61f048d4ce3a7a350643e47bc0e.blob",
+      "status": "NEW_CARRIER"
+    },
+    {
+      "path": "tests/security-studio-isolator.test.cjs",
+      "sha": "48534e5cc23650f1cb4128103528810f5aa01c4f",
+      "mode": "100644",
+      "type": "blob",
+      "origin": "SEC-05F",
+      "candidateBlob": "48534e5cc23650f1cb4128103528810f5aa01c4f",
+      "mainBlob": "48534e5cc23650f1cb4128103528810f5aa01c4f",
+      "anchor": "tests/security-studio-isolator.test.cjs",
+      "status": "MAIN_EXACT"
+    },
+    {
+      "path": "tests/security-studio-loop-notification.test.cjs",
+      "sha": "3f8439b62d27a3b4432eecff02529c3a5590b555",
+      "mode": "100644",
+      "type": "blob",
+      "origin": "SEC-05F",
+      "candidateBlob": "3f8439b62d27a3b4432eecff02529c3a5590b555",
+      "mainBlob": "3f8439b62d27a3b4432eecff02529c3a5590b555",
+      "anchor": "tests/security-studio-loop-notification.test.cjs",
+      "status": "MAIN_EXACT"
+    },
+    {
+      "path": "dist/security-studio-model.js",
+      "sha": "0f1d1c68f14427ac336927254d65a9fb3383cfbf",
+      "mode": "100644",
+      "type": "blob",
+      "origin": "SEC-05G",
+      "candidateBlob": "1bf267264cafe86d114a75d038723b58bf64df4e",
+      "mainBlob": "1bf267264cafe86d114a75d038723b58bf64df4e",
+      "anchor": "docs/dts-integration/SEC/carriers/sec05f-j-history/0f1d1c68f14427ac336927254d65a9fb3383cfbf.blob",
+      "status": "NEW_CARRIER"
+    },
+    {
+      "path": "dist/security-studio.css",
+      "sha": "7c3571bac37a439fbb61ff7917886908dba8ffe3",
+      "mode": "100644",
+      "type": "blob",
+      "origin": "SEC-05G",
+      "candidateBlob": "89950f04f014e6d74b10fb3ce37417f12feb4e81",
+      "mainBlob": "89950f04f014e6d74b10fb3ce37417f12feb4e81",
+      "anchor": "docs/dts-integration/SEC/carriers/sec05f-j-history/7c3571bac37a439fbb61ff7917886908dba8ffe3.blob",
+      "status": "NEW_CARRIER"
+    },
+    {
+      "path": "dist/security-studio.html",
+      "sha": "0de19b0b7a1b5475a1960bda5bca1e119ce58ba8",
+      "mode": "100644",
+      "type": "blob",
+      "origin": "SEC-05G",
+      "candidateBlob": "9fc27196b6bbffdff7d898eab2ee6a3d9829c2e4",
+      "mainBlob": "9fc27196b6bbffdff7d898eab2ee6a3d9829c2e4",
+      "anchor": "docs/dts-integration/SEC/carriers/sec05f-j-history/0de19b0b7a1b5475a1960bda5bca1e119ce58ba8.blob",
+      "status": "NEW_CARRIER"
+    },
+    {
+      "path": "dist/security-studio.js",
+      "sha": "a5feaa28cc4e56d76b0825c1138e7032f5264c32",
+      "mode": "100644",
+      "type": "blob",
+      "origin": "SEC-05G",
+      "candidateBlob": "ac185355ab55dac2dddca653941c0e9165d5400e",
+      "mainBlob": "ac185355ab55dac2dddca653941c0e9165d5400e",
+      "anchor": "docs/dts-integration/SEC/carriers/sec05f-j-history/a5feaa28cc4e56d76b0825c1138e7032f5264c32.blob",
+      "status": "NEW_CARRIER"
+    },
+    {
+      "path": "docs/SEC_EKIPMAN_VE_TERMINAL_KATALOGU.md",
+      "sha": "2a280fc46a6f5c929c28fa2f87ec96a1996f562e",
+      "mode": "100644",
+      "type": "blob",
+      "origin": "SEC-05G",
+      "candidateBlob": "25dde9f1036b500b1931c5df51c453ac3957c4e6",
+      "mainBlob": "25dde9f1036b500b1931c5df51c453ac3957c4e6",
+      "anchor": "docs/dts-integration/SEC/carriers/sec05f-j-history/2a280fc46a6f5c929c28fa2f87ec96a1996f562e.blob",
+      "status": "NEW_CARRIER"
+    },
+    {
+      "path": "docs/SEC_NEXT_TASK.md",
+      "sha": "555f11d44fdbc7eea88c3c1cf20ebda03e6955c8",
+      "mode": "100644",
+      "type": "blob",
+      "origin": "SEC-05G",
+      "candidateBlob": "51a2ee43c7d14f50b4ae814ef633e23e9729371c",
+      "mainBlob": "51a2ee43c7d14f50b4ae814ef633e23e9729371c",
+      "anchor": "docs/dts-integration/SEC/carriers/sec05f-j-history/555f11d44fdbc7eea88c3c1cf20ebda03e6955c8.blob",
+      "status": "NEW_CARRIER"
+    },
+    {
+      "path": "docs/SEC_TEKNIK_KAYNAKLAR.md",
+      "sha": "8fd4d3eb249367f6e61cec370ff80872442bae14",
+      "mode": "100644",
+      "type": "blob",
+      "origin": "SEC-05G",
+      "candidateBlob": "aabdf135f39647f52ecc721c9c403fe54953e198",
+      "mainBlob": "aabdf135f39647f52ecc721c9c403fe54953e198",
+      "anchor": "docs/dts-integration/SEC/carriers/sec05f-j-history/8fd4d3eb249367f6e61cec370ff80872442bae14.blob",
+      "status": "NEW_CARRIER"
+    },
+    {
+      "path": "docs/SEC_TEST_KANITLARI.jsonl",
+      "sha": "8d5d561b51e7935d411fe0664473a8e607550113",
+      "mode": "100644",
+      "type": "blob",
+      "origin": "SEC-05G",
+      "candidateBlob": "f86a16cb40de8e2758c297957cecc81ef71b5ad4",
+      "mainBlob": "f86a16cb40de8e2758c297957cecc81ef71b5ad4",
+      "anchor": "docs/dts-integration/SEC/carriers/sec05f-j-history/8d5d561b51e7935d411fe0664473a8e607550113.blob",
+      "status": "NEW_CARRIER"
+    },
+    {
+      "path": "docs/SEC_YENI_SOHBET_DEVIR.md",
+      "sha": "4b0f79111de0d4774fc137802d18ff042fc5e7af",
+      "mode": "100644",
+      "type": "blob",
+      "origin": "SEC-05G",
+      "candidateBlob": "cc413ff5985ece1d735f9ff55ee280dd56dea49b",
+      "mainBlob": "cc413ff5985ece1d735f9ff55ee280dd56dea49b",
+      "anchor": "docs/dts-integration/SEC/carriers/sec05f-j-history/4b0f79111de0d4774fc137802d18ff042fc5e7af.blob",
+      "status": "NEW_CARRIER"
+    },
+    {
+      "path": "tests/security-studio-event-query.test.cjs",
+      "sha": "8deb39750e7a3cb4d2c0e6274dbcc33e97de28a8",
+      "mode": "100644",
+      "type": "blob",
+      "origin": "SEC-05G",
+      "candidateBlob": "8deb39750e7a3cb4d2c0e6274dbcc33e97de28a8",
+      "mainBlob": "8deb39750e7a3cb4d2c0e6274dbcc33e97de28a8",
+      "anchor": "tests/security-studio-event-query.test.cjs",
+      "status": "MAIN_EXACT"
+    },
+    {
+      "path": "dist/security-studio-model.js",
+      "sha": "fd9ca600bd2920c769362bca8b52e1af2e0bb47a",
+      "mode": "100644",
+      "type": "blob",
+      "origin": "SEC-05H",
+      "candidateBlob": "1bf267264cafe86d114a75d038723b58bf64df4e",
+      "mainBlob": "1bf267264cafe86d114a75d038723b58bf64df4e",
+      "anchor": "docs/dts-integration/SEC/carriers/sec05f-j-history/fd9ca600bd2920c769362bca8b52e1af2e0bb47a.blob",
+      "status": "NEW_CARRIER"
+    },
+    {
+      "path": "dist/security-studio.css",
+      "sha": "f77ceecf0706798793a9df66f174c0f6086a9f83",
+      "mode": "100644",
+      "type": "blob",
+      "origin": "SEC-05H",
+      "candidateBlob": "89950f04f014e6d74b10fb3ce37417f12feb4e81",
+      "mainBlob": "89950f04f014e6d74b10fb3ce37417f12feb4e81",
+      "anchor": "docs/dts-integration/SEC/carriers/sec05f-j-history/f77ceecf0706798793a9df66f174c0f6086a9f83.blob",
+      "status": "NEW_CARRIER"
+    },
+    {
+      "path": "dist/security-studio.html",
+      "sha": "34f0f5bf11832fd699f84ebbd1a98f659cddfa64",
+      "mode": "100644",
+      "type": "blob",
+      "origin": "SEC-05H",
+      "candidateBlob": "9fc27196b6bbffdff7d898eab2ee6a3d9829c2e4",
+      "mainBlob": "9fc27196b6bbffdff7d898eab2ee6a3d9829c2e4",
+      "anchor": "docs/dts-integration/SEC/carriers/sec05f-j-history/34f0f5bf11832fd699f84ebbd1a98f659cddfa64.blob",
+      "status": "NEW_CARRIER"
+    },
+    {
+      "path": "dist/security-studio.js",
+      "sha": "dd7132e871ac70b961c1c19c7ddd2a95dcc4fcb4",
+      "mode": "100644",
+      "type": "blob",
+      "origin": "SEC-05H",
+      "candidateBlob": "ac185355ab55dac2dddca653941c0e9165d5400e",
+      "mainBlob": "ac185355ab55dac2dddca653941c0e9165d5400e",
+      "anchor": "docs/dts-integration/SEC/carriers/sec05f-j-history/dd7132e871ac70b961c1c19c7ddd2a95dcc4fcb4.blob",
+      "status": "NEW_CARRIER"
+    },
+    {
+      "path": "docs/SEC_EKIPMAN_VE_TERMINAL_KATALOGU.md",
+      "sha": "446f55d437e5688b74e06a59d614c286c28b028d",
+      "mode": "100644",
+      "type": "blob",
+      "origin": "SEC-05H",
+      "candidateBlob": "25dde9f1036b500b1931c5df51c453ac3957c4e6",
+      "mainBlob": "25dde9f1036b500b1931c5df51c453ac3957c4e6",
+      "anchor": "docs/dts-integration/SEC/carriers/sec05f-j-history/446f55d437e5688b74e06a59d614c286c28b028d.blob",
+      "status": "NEW_CARRIER"
+    },
+    {
+      "path": "docs/SEC_NEXT_TASK.md",
+      "sha": "8369011c9be97777fe1a2a909bb35d47bb833cf6",
+      "mode": "100644",
+      "type": "blob",
+      "origin": "SEC-05H",
+      "candidateBlob": "51a2ee43c7d14f50b4ae814ef633e23e9729371c",
+      "mainBlob": "51a2ee43c7d14f50b4ae814ef633e23e9729371c",
+      "anchor": "docs/dts-integration/SEC/carriers/sec05f-j-history/8369011c9be97777fe1a2a909bb35d47bb833cf6.blob",
+      "status": "NEW_CARRIER"
+    },
+    {
+      "path": "docs/SEC_TEKNIK_KAYNAKLAR.md",
+      "sha": "a6744e73b529f98960c68deec79de278b83692f6",
+      "mode": "100644",
+      "type": "blob",
+      "origin": "SEC-05H",
+      "candidateBlob": "aabdf135f39647f52ecc721c9c403fe54953e198",
+      "mainBlob": "aabdf135f39647f52ecc721c9c403fe54953e198",
+      "anchor": "docs/dts-integration/SEC/carriers/sec05f-j-history/a6744e73b529f98960c68deec79de278b83692f6.blob",
+      "status": "NEW_CARRIER"
+    },
+    {
+      "path": "docs/SEC_TEST_KANITLARI.jsonl",
+      "sha": "2a7b5d7c83ac92a778f5f9d4bdcd2bfeacd5d871",
+      "mode": "100644",
+      "type": "blob",
+      "origin": "SEC-05H",
+      "candidateBlob": "f86a16cb40de8e2758c297957cecc81ef71b5ad4",
+      "mainBlob": "f86a16cb40de8e2758c297957cecc81ef71b5ad4",
+      "anchor": "docs/dts-integration/SEC/carriers/sec05f-j-history/2a7b5d7c83ac92a778f5f9d4bdcd2bfeacd5d871.blob",
+      "status": "NEW_CARRIER"
+    },
+    {
+      "path": "docs/SEC_YENI_SOHBET_DEVIR.md",
+      "sha": "db7d2431394dd65ef4b867a922b8c0cdce41ec72",
+      "mode": "100644",
+      "type": "blob",
+      "origin": "SEC-05H",
+      "candidateBlob": "cc413ff5985ece1d735f9ff55ee280dd56dea49b",
+      "mainBlob": "cc413ff5985ece1d735f9ff55ee280dd56dea49b",
+      "anchor": "docs/dts-integration/SEC/carriers/sec05f-j-history/db7d2431394dd65ef4b867a922b8c0cdce41ec72.blob",
+      "status": "NEW_CARRIER"
+    },
+    {
+      "path": "tests/security-studio-io-modules.test.cjs",
+      "sha": "a6f92f0794048258a68d5d0c27405ba436f2623a",
+      "mode": "100644",
+      "type": "blob",
+      "origin": "SEC-05H",
+      "candidateBlob": "a6f92f0794048258a68d5d0c27405ba436f2623a",
+      "mainBlob": "a6f92f0794048258a68d5d0c27405ba436f2623a",
+      "anchor": "tests/security-studio-io-modules.test.cjs",
+      "status": "MAIN_EXACT"
+    },
+    {
+      "path": "dist/security-studio-model.js",
+      "sha": "190678f65f2a983832858f6acfba53e00269e243",
+      "mode": "100644",
+      "type": "blob",
+      "origin": "SEC-05I",
+      "candidateBlob": "1bf267264cafe86d114a75d038723b58bf64df4e",
+      "mainBlob": "1bf267264cafe86d114a75d038723b58bf64df4e",
+      "anchor": "docs/dts-integration/SEC/carriers/sec05f-j-history/190678f65f2a983832858f6acfba53e00269e243.blob",
+      "status": "NEW_CARRIER"
+    },
+    {
+      "path": "dist/security-studio.html",
+      "sha": "c94866b6e9828041a251b474ea531763b0ab28d0",
+      "mode": "100644",
+      "type": "blob",
+      "origin": "SEC-05I",
+      "candidateBlob": "9fc27196b6bbffdff7d898eab2ee6a3d9829c2e4",
+      "mainBlob": "9fc27196b6bbffdff7d898eab2ee6a3d9829c2e4",
+      "anchor": "docs/dts-integration/SEC/carriers/sec05f-j-history/c94866b6e9828041a251b474ea531763b0ab28d0.blob",
+      "status": "NEW_CARRIER"
+    },
+    {
+      "path": "dist/security-studio.js",
+      "sha": "a81ca3f063840bf9acd35a84d904ab4ba553c856",
+      "mode": "100644",
+      "type": "blob",
+      "origin": "SEC-05I",
+      "candidateBlob": "ac185355ab55dac2dddca653941c0e9165d5400e",
+      "mainBlob": "ac185355ab55dac2dddca653941c0e9165d5400e",
+      "anchor": "docs/dts-integration/SEC/carriers/sec05f-j-history/a81ca3f063840bf9acd35a84d904ab4ba553c856.blob",
+      "status": "NEW_CARRIER"
+    },
+    {
+      "path": "docs/SEC_EKIPMAN_VE_TERMINAL_KATALOGU.md",
+      "sha": "0b47a21d0095795f8aa536c072a103d6065e0eca",
+      "mode": "100644",
+      "type": "blob",
+      "origin": "SEC-05I",
+      "candidateBlob": "25dde9f1036b500b1931c5df51c453ac3957c4e6",
+      "mainBlob": "25dde9f1036b500b1931c5df51c453ac3957c4e6",
+      "anchor": "docs/dts-integration/SEC/carriers/sec05f-j-history/0b47a21d0095795f8aa536c072a103d6065e0eca.blob",
+      "status": "NEW_CARRIER"
+    },
+    {
+      "path": "docs/SEC_NEXT_TASK.md",
+      "sha": "01fc99410509adc0cfcc36d2afa1feeb616d5ce9",
+      "mode": "100644",
+      "type": "blob",
+      "origin": "SEC-05I",
+      "candidateBlob": "51a2ee43c7d14f50b4ae814ef633e23e9729371c",
+      "mainBlob": "51a2ee43c7d14f50b4ae814ef633e23e9729371c",
+      "anchor": "docs/dts-integration/SEC/carriers/sec05f-j-history/01fc99410509adc0cfcc36d2afa1feeb616d5ce9.blob",
+      "status": "NEW_CARRIER"
+    },
+    {
+      "path": "docs/SEC_TEKNIK_KAYNAKLAR.md",
+      "sha": "d5659ee9bd81791b03ebb2f1a846b64ba99a79d0",
+      "mode": "100644",
+      "type": "blob",
+      "origin": "SEC-05I",
+      "candidateBlob": "aabdf135f39647f52ecc721c9c403fe54953e198",
+      "mainBlob": "aabdf135f39647f52ecc721c9c403fe54953e198",
+      "anchor": "docs/dts-integration/SEC/carriers/sec05f-j-history/d5659ee9bd81791b03ebb2f1a846b64ba99a79d0.blob",
+      "status": "NEW_CARRIER"
+    },
+    {
+      "path": "docs/SEC_TEST_KANITLARI.jsonl",
+      "sha": "fac7ed74ece703123ff4d60f4d0c9920f9133400",
+      "mode": "100644",
+      "type": "blob",
+      "origin": "SEC-05I",
+      "candidateBlob": "f86a16cb40de8e2758c297957cecc81ef71b5ad4",
+      "mainBlob": "f86a16cb40de8e2758c297957cecc81ef71b5ad4",
+      "anchor": "docs/dts-integration/SEC/carriers/sec05f-j-history/fac7ed74ece703123ff4d60f4d0c9920f9133400.blob",
+      "status": "NEW_CARRIER"
+    },
+    {
+      "path": "docs/SEC_YENI_SOHBET_DEVIR.md",
+      "sha": "43367a32504b3c8e0372f790a3fedded9bc6d964",
+      "mode": "100644",
+      "type": "blob",
+      "origin": "SEC-05I",
+      "candidateBlob": "cc413ff5985ece1d735f9ff55ee280dd56dea49b",
+      "mainBlob": "cc413ff5985ece1d735f9ff55ee280dd56dea49b",
+      "anchor": "docs/dts-integration/SEC/carriers/sec05f-j-history/43367a32504b3c8e0372f790a3fedded9bc6d964.blob",
+      "status": "NEW_CARRIER"
+    },
+    {
+      "path": "tests/security-studio-supervision.test.cjs",
+      "sha": "2d2fb8ac91b9eb7fc274b9f9fdd11658f2d7c404",
+      "mode": "100644",
+      "type": "blob",
+      "origin": "SEC-05I",
+      "candidateBlob": "2d2fb8ac91b9eb7fc274b9f9fdd11658f2d7c404",
+      "mainBlob": "2d2fb8ac91b9eb7fc274b9f9fdd11658f2d7c404",
+      "anchor": "tests/security-studio-supervision.test.cjs",
+      "status": "MAIN_EXACT"
+    },
+    {
+      "path": "dist/security-studio-model.js",
+      "sha": "1bf267264cafe86d114a75d038723b58bf64df4e",
+      "mode": "100644",
+      "type": "blob",
+      "origin": "SEC-05J",
+      "candidateBlob": "1bf267264cafe86d114a75d038723b58bf64df4e",
+      "mainBlob": "1bf267264cafe86d114a75d038723b58bf64df4e",
+      "anchor": "dist/security-studio-model.js",
+      "status": "MAIN_EXACT"
+    },
+    {
+      "path": "dist/security-studio.html",
+      "sha": "4b1e20339b4314d4b2b2ec6fb2c5eb30c1110dc6",
+      "mode": "100644",
+      "type": "blob",
+      "origin": "SEC-05J",
+      "candidateBlob": "9fc27196b6bbffdff7d898eab2ee6a3d9829c2e4",
+      "mainBlob": "9fc27196b6bbffdff7d898eab2ee6a3d9829c2e4",
+      "anchor": "docs/dts-integration/SEC/carriers/sec05f-j-history/4b1e20339b4314d4b2b2ec6fb2c5eb30c1110dc6.blob",
+      "status": "NEW_CARRIER"
+    },
+    {
+      "path": "dist/security-studio.js",
+      "sha": "f35591eac72f0529c192ac5c008b8f74b36d54e8",
+      "mode": "100644",
+      "type": "blob",
+      "origin": "SEC-05J",
+      "candidateBlob": "ac185355ab55dac2dddca653941c0e9165d5400e",
+      "mainBlob": "ac185355ab55dac2dddca653941c0e9165d5400e",
+      "anchor": "docs/dts-integration/SEC/carriers/sec05f-j-history/f35591eac72f0529c192ac5c008b8f74b36d54e8.blob",
+      "status": "NEW_CARRIER"
+    },
+    {
+      "path": "docs/SEC_EKIPMAN_VE_TERMINAL_KATALOGU.md",
+      "sha": "79368f3778a4386c6df002a52e6e58440709d66e",
+      "mode": "100644",
+      "type": "blob",
+      "origin": "SEC-05J",
+      "candidateBlob": "25dde9f1036b500b1931c5df51c453ac3957c4e6",
+      "mainBlob": "25dde9f1036b500b1931c5df51c453ac3957c4e6",
+      "anchor": "docs/dts-integration/SEC/carriers/sec05f-j-history/79368f3778a4386c6df002a52e6e58440709d66e.blob",
+      "status": "NEW_CARRIER"
+    },
+    {
+      "path": "docs/SEC_NEXT_TASK.md",
+      "sha": "6cb256ef2087a082b441a8da7bbb37798a2dd737",
+      "mode": "100644",
+      "type": "blob",
+      "origin": "SEC-05J",
+      "candidateBlob": "51a2ee43c7d14f50b4ae814ef633e23e9729371c",
+      "mainBlob": "51a2ee43c7d14f50b4ae814ef633e23e9729371c",
+      "anchor": "docs/dts-integration/SEC/carriers/sec05f-j-history/6cb256ef2087a082b441a8da7bbb37798a2dd737.blob",
+      "status": "NEW_CARRIER"
+    },
+    {
+      "path": "docs/SEC_TEKNIK_KAYNAKLAR.md",
+      "sha": "13cacec180c9f737ac5b7a2b9d63cc0f3f796457",
+      "mode": "100644",
+      "type": "blob",
+      "origin": "SEC-05J",
+      "candidateBlob": "aabdf135f39647f52ecc721c9c403fe54953e198",
+      "mainBlob": "aabdf135f39647f52ecc721c9c403fe54953e198",
+      "anchor": "docs/dts-integration/SEC/carriers/sec05f-j-history/13cacec180c9f737ac5b7a2b9d63cc0f3f796457.blob",
+      "status": "NEW_CARRIER"
+    },
+    {
+      "path": "docs/SEC_TEST_KANITLARI.jsonl",
+      "sha": "5f83fd94a88af480ae7251bede1399ad6ecaf7ff",
+      "mode": "100644",
+      "type": "blob",
+      "origin": "SEC-05J",
+      "candidateBlob": "f86a16cb40de8e2758c297957cecc81ef71b5ad4",
+      "mainBlob": "f86a16cb40de8e2758c297957cecc81ef71b5ad4",
+      "anchor": "docs/dts-integration/SEC/carriers/sec05f-j-history/5f83fd94a88af480ae7251bede1399ad6ecaf7ff.blob",
+      "status": "NEW_CARRIER"
+    },
+    {
+      "path": "docs/SEC_YENI_SOHBET_DEVIR.md",
+      "sha": "95c6f00e52a41fdb8e36196b2a6b4d2711ce3883",
+      "mode": "100644",
+      "type": "blob",
+      "origin": "SEC-05J",
+      "candidateBlob": "cc413ff5985ece1d735f9ff55ee280dd56dea49b",
+      "mainBlob": "cc413ff5985ece1d735f9ff55ee280dd56dea49b",
+      "anchor": "docs/dts-integration/SEC/carriers/sec05f-j-history/95c6f00e52a41fdb8e36196b2a6b4d2711ce3883.blob",
+      "status": "NEW_CARRIER"
+    },
+    {
+      "path": "tests/security-studio-deol.test.cjs",
+      "sha": "0f484aab40937a9ddab4baa3ebb372a68607fd3c",
+      "mode": "100644",
+      "type": "blob",
+      "origin": "SEC-05J",
+      "candidateBlob": "0f484aab40937a9ddab4baa3ebb372a68607fd3c",
+      "mainBlob": "0f484aab40937a9ddab4baa3ebb372a68607fd3c",
+      "anchor": "tests/security-studio-deol.test.cjs",
+      "status": "MAIN_EXACT"
+    }
+  ],
+  "open": "Semantic reconciliation and native/visual acceptance NOT_RUN.",
+  "next": "SEC-06A-E original source group."
+}
