@@ -1,0 +1,48 @@
+{
+  "schema": "dts-lab-evidence-v1",
+  "candidate": {
+    "commit": "79acb52d7228c75c169d64ce03de454340f23b91",
+    "tree": "a8a2391cc6a87d57662aa7708f6c07e54205b77d",
+    "parent": "acccdce9da76e863571417c2d71968bf9b95660d"
+  },
+  "files": {
+    "before": 5007,
+    "after": 5012,
+    "changed": 22,
+    "added": 5,
+    "deleted": 0
+  },
+  "scope": "3 original presentation modules, 7 original EDU09 and 3 EDU08 HTML blocks, six original EDU12 render integrations, original EDU09/EDU12 tests; no model changes",
+  "tests": [
+    {
+      "name": "EDU09 exact historical test",
+      "blob": "a9a00ad657b5390241d5eb8f4016e0490ff2c007",
+      "pass": 16,
+      "fail": 0,
+      "engine": "V8 custom assertions, Git-source fs shim, not Node native"
+    },
+    {
+      "name": "EDU12 historical test",
+      "blob": "578443635cdf6851695b5179fa776dd7162786a6",
+      "pass": 17,
+      "fail": 0,
+      "remaining": "18th static check separately 6 hooks / 3 loaders passed",
+      "engine": "V8 custom assertion shim, not Node native; model blobs unchanged in final candidate"
+    },
+    {
+      "name": "EDU08 magnetic live and clear",
+      "pass": 5,
+      "fail": 0,
+      "engine": "V8 targeted checks"
+    }
+  ],
+  "limitations": [
+    "EDU08 main transformer hooks remain missing; original full EDU08 test not executed",
+    "No native Node or browser/file:// run",
+    "ANA diagnostic page conflict: preserve EDU01/EDU11 and add EDU14 host/script only; never replace ANA wholesale"
+  ],
+  "anaConflicts": [
+    "dist/tutorial-labs-diagnostics.html",
+    "dist/tutorial-labs-transformer-diagnostics.html"
+  ]
+}
