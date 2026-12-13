@@ -1,0 +1,112 @@
+{
+  "schema": "dts-ana-history-v1",
+  "candidate": {
+    "commit": "2ec68bbeadaa3e08081f497ca52a6ca56aa9fc38",
+    "tree": "7d4c5565569cb5f09e0a348debff334722731c09",
+    "parent": "57569c3d1da94ddcc3d6a8011c7dc2f4b8afe58d"
+  },
+  "previousCandidate": "57569c3d1da94ddcc3d6a8011c7dc2f4b8afe58d",
+  "base": {
+    "commit": "9aef4d18cc50658548844fa9416f73ebcba7d9e1",
+    "tree": "0c6eedd0e6071b2d24c53dcb88a58fb8b3614db5"
+  },
+  "received": {
+    "LAB": "9a26b38e01fbac34e864ebf612107f17fd8d1fbb",
+    "SEN": "b05fa1c8340f2130b42bb16bc55e84a36936623c",
+    "SEC": "3e8c606141f7b195f4b8231908be4f67f75a1c9d",
+    "SCALE": "4b94b043035cee54ee3e1281b35f6a75e0a7185a",
+    "TUTORIAL": "21b2a420cb84cdc2c0499409169602def4b48fec"
+  },
+  "deltaCount": 377,
+  "overlayOperations": 550,
+  "changes": [
+    {
+      "lane": "ANA",
+      "path": "dist/index.html",
+      "before": {
+        "sha": "de04f180cc4d38300cbe216aa12d29c0f0c7d28b",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "6c6f91d52c390cfde49a72272c9f0741ebd324cb",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "lane": "SCALE",
+      "path": "dist/physical-metadata.js",
+      "before": {
+        "sha": "0b578cd7403cbde2822ca7cd285ae36da9316a7d",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "0cd0f0a48d59f17d5f341dafe5735eff67411a7a",
+        "mode": "100644",
+        "type": "blob"
+      }
+    }
+  ],
+  "evidence": {
+    "files": 5523,
+    "deltaCount": 377,
+    "overlayOperations": 550,
+    "changes": 2,
+    "added": 0,
+    "replaced": 2,
+    "deleted": 0,
+    "exact": 1,
+    "treeMismatch": 0,
+    "treeVerification": "Only dist root changed; two expected path/mode/type/blob replacements, no other differences",
+    "targeted": {
+      "SCALE": {
+        "checks": 1561,
+        "pass": 1561,
+        "mappedDefinitions": 173,
+        "newDefinitions": 2,
+        "environment": "V8 actual candidate workspace/library/Arduino/metadata; TR/EN inspector state; safety and nominal dimensions",
+        "independentPDF": "NOT_RUN",
+        "native": "NOT_RUN"
+      }
+    },
+    "laneIntake": {
+      "LAB": "R12 workshop payload guard and accessible failure message; two anchored single replacements retaining ANA navigation; exact specialist test; 14/14 cases, 165/165 assertions in V8 synthetic DOM, native NOT_RUN.",
+      "SEN": "V65 four exact R18 readout files; 3202/3202 V8 minimal Node adapter assertions; 1539 held samples; missing R17 dependency resolved with actual recursive model chain; actual DOM/native not run.",
+      "SEC": "Unchanged; affected full suites remain open.",
+      "SCALE": "B60–61 exact cumulative physical metadata from B59 base; 173 registered definitions; 1561/1561 actual-source V8 checks. Siemens 3NP1133-1CA10 105.8×202×86.5 mm catalogue, drawing 86.3 depth unresolved; Schneider XB5AD33 30×42×70 mm catalogue, drawing 41.5 height unresolved; educational proxy only, no electrical equivalence, drilling, fit or coordinate credit. Prior model definitions unchanged. Independent PDF and DOM/native NOT_RUN.",
+      "TUTORIAL": "Unchanged; 35/61 historical, ordered loader/AE open; AG unactivated."
+    },
+    "native": "NOT_RUN",
+    "sourceCandidates": {
+      "LAB": "9a26b38e01fbac34e864ebf612107f17fd8d1fbb",
+      "SEN": "b05fa1c8340f2130b42bb16bc55e84a36936623c",
+      "SEC": "3e8c606141f7b195f4b8231908be4f67f75a1c9d",
+      "SCALE": "4b94b043035cee54ee3e1281b35f6a75e0a7185a",
+      "TUTORIAL": "21b2a420cb84cdc2c0499409169602def4b48fec"
+    }
+  },
+  "openGates": {
+    "fullRegression": "NOT_RUN",
+    "check": "NOT_RUN",
+    "lessonGate": "NOT_RUN",
+    "package": "NOT_RUN",
+    "crc": "NOT_RUN",
+    "windowsEdge": "NOT_RUN",
+    "publication": "NOT_DONE"
+  },
+  "next": "Take pending SEN, SEC, TUTORIAL, newer LAB and SCALE from verified latest, preserve cumulative exact sources and reconcile conflicts. Complete EDU11 hooks/pages, SEN actual UI, SEC affected suites, SCALE app inspector/basis, TUTORIAL ordered loader/AE, recovery, full/native/package/CRC/CGI gates. No runtime publication.",
+  "anchors": [
+    {
+      "path": "dist/index.html",
+      "sha": "6c6f91d52c390cfde49a72272c9f0741ebd324cb",
+      "anchor": "docs/dts-integration/ANA/carriers/2ec68bbeadaa3e08081f497ca52a6ca56aa9fc38/6c6f91d52c390cfde49a72272c9f0741ebd324cb.blob"
+    },
+    {
+      "path": "dist/physical-metadata.js",
+      "sha": "0cd0f0a48d59f17d5f341dafe5735eff67411a7a",
+      "anchor": "docs/dts-integration/ANA/carriers/2ec68bbeadaa3e08081f497ca52a6ca56aa9fc38/0cd0f0a48d59f17d5f341dafe5735eff67411a7a.blob"
+    }
+  ]
+}
