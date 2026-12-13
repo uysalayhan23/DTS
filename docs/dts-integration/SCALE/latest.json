@@ -4,28 +4,28 @@
   "owner": "Fiziksel ölçüler, terminal geometrisi, kütüphane ve çalışma uzayı oranları",
   "status": "ADAY",
   "candidate": {
-    "commit": "278653fe02123601b9ec92ecf8c01b9cf16aa042",
-    "tree": "0aed874e1255d14faf5fb32ceaa441671b9ab723",
-    "parent": "4b94b043035cee54ee3e1281b35f6a75e0a7185a"
+    "commit": "fa2c57e9462a7b3d2e4be61e3dbc67cad94294b2",
+    "tree": "75ef7fda5410b2e3dd12d96373d9b66a4a210a0a",
+    "parent": "278653fe02123601b9ec92ecf8c01b9cf16aa042"
   },
   "base": {
     "commit": "b2c7d6534a0427d99fafa1db155d1d89fbbb820f",
     "tree": "076cd1de72c66111366f3b4627f65e412ffe80f4"
   },
-  "history": "docs/dts-integration/SCALE/history/278653fe02123601b9ec92ecf8c01b9cf16aa042.json",
-  "historyBlob": "f53f4dcaa547dae204c1a1f1b0f2fcdff9a7cab4",
-  "previousCandidate": "4b94b043035cee54ee3e1281b35f6a75e0a7185a",
-  "previousHistory": "docs/dts-integration/SCALE/history/4b94b043035cee54ee3e1281b35f6a75e0a7185a.json",
+  "history": "docs/dts-integration/SCALE/history/fa2c57e9462a7b3d2e4be61e3dbc67cad94294b2.json",
+  "historyBlob": "215270b138ee75e23dc9d66c91f7b1a72d8606be",
+  "previousCandidate": "278653fe02123601b9ec92ecf8c01b9cf16aa042",
+  "previousHistory": "docs/dts-integration/SCALE/history/278653fe02123601b9ec92ecf8c01b9cf16aa042.json",
   "deltaCount": 10,
   "delta": {
-    "path": "docs/dts-integration/SCALE/carriers/278653fe02123601b9ec92ecf8c01b9cf16aa042/manifest.json",
-    "blob": "cab4a81b7f260801ac8bc6324fab288110b5ab81"
+    "path": "docs/dts-integration/SCALE/carriers/fa2c57e9462a7b3d2e4be61e3dbc67cad94294b2/manifest.json",
+    "blob": "f5fce0ac381542a3a96c68f37eb174ee94c4ffe9"
   },
   "preservation": {
-    "manifest": "docs/dts-integration/SCALE/carriers/278653fe02123601b9ec92ecf8c01b9cf16aa042/manifest.json",
-    "previousManifest": "docs/dts-integration/SCALE/carriers/4b94b043035cee54ee3e1281b35f6a75e0a7185a/manifest.json",
-    "scope": "10 cumulative exact source carriers; B62 single incremental source; earlier immutable records retained."
+    "manifest": "docs/dts-integration/SCALE/carriers/fa2c57e9462a7b3d2e4be61e3dbc67cad94294b2/manifest.json",
+    "previousManifest": "docs/dts-integration/SCALE/carriers/278653fe02123601b9ec92ecf8c01b9cf16aa042/manifest.json",
+    "scope": "10 cumulative exact source carriers; B63 single incremental source; earlier immutable records retained."
   },
-  "scope": "B62 Visaton FRS 8 article 2003 (4 ohm) static drawing reference 78 × 78 × 40 mm; height inferred from square symmetry, only horizontal 78 mm explicitly dimensioned. Manufacturer 2023 datasheet p.1, drawing 17.11.2016 shared with article 2004, screenshot visually reviewed and exact article identity confirmed on official product page. Cutout 73 mm and slot calls documentary only. Not maximum envelope, terminal projection, diaphragm movement, optional grille, fit or electrical equivalence verified. 174 registered definitions; legacy unchanged.",
-  "next": "B63: verify ANA B60–B62 cumulative intake against actual source; next source-confirmed exact model, preserve 174 registered definitions and previous restrictions; B15/WAZ5 recovery, native/full gates remain open. FINAL LOCKED compact Library pointer."
+  "scope": "B63 Rittal SK 3241.100 registered reference depth corrected: 255 × 255 mm front, T1 25 mm projection + T2 max 107 mm installation depth = derived 132 mm reference; not certified maximum overall. Current exact manufacturer PDF pp.2–3 and manufacturer family manual mirror pp.14,16 visually inspected. Legacy panel installation depth 107 mm and geometry unchanged. 224 × 224 cutout, 234 mm pitch/4.5 mm holes documentary only. May 2024 cover revision noted. Corrected unrelated-to-threads TR/EN labels in B60 Siemens, B61 Schneider and B62 Visaton reports; all other state and dimensions preserved. 174 registered definitions; no electrical mapping, drilling coordinates or fit.",
+  "next": "B64: verify ANA B62–B63 cumulative intake against actual source; next source-confirmed exact model or evidenced defect, retain 174 registered definitions and all restrictions; B15/WAZ5 recovery, native/full gates. FINAL LOCKED compact Library pointer."
 }
