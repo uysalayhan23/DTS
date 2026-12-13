@@ -1,0 +1,23 @@
+{
+  "schema": "dts-lab-targeted-evidence-v1",
+  "candidate": {
+    "commit": "e1931106b0030c894d6ade01c96cf0f054e591bb",
+    "tree": "1893f7a677d40a94bf4e522385ca3f0bd10b19cf",
+    "parent": "8152bfd94e02c47f11cd017d1ce0524d3255946e"
+  },
+  "base": {
+    "commit": "8152bfd94e02c47f11cd017d1ce0524d3255946e",
+    "tree": "cf7a7a74624b3ef73230d6365840131f7143ff60"
+  },
+  "method": "Actual electrical and task models; actual UI with synthetic DOM",
+  "patched": {
+    "modelAssertionsPassed": 309,
+    "domAssertionsPassed": 6,
+    "checks": "exact JSON, UTF8 length, immutable unsaved descriptor, bounded count, issued report identity, filter and clear invalidation, no write or picker"
+  },
+  "sourceReadback": {
+    "passed": 3,
+    "total": 3
+  },
+  "native": "NOT_RUN"
+}
