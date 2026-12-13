@@ -54,6 +54,12 @@
         "added": 1,
         "semanticRuntime": 4,
         "native": "NOT_RUN"
+      },
+      "edu11CurrentFixture": {
+        "candidate": "b64113077970214ac4bfa9dfee53cf796187c14e",
+        "source": "f41d579566627b4b6a87caac1aa73e6ba10b180b",
+        "tests": 2,
+        "native": "NOT_RUN"
       }
     },
     {
@@ -176,6 +182,12 @@
         "source": "d088115dad82605717483faef328c419cef73ee6",
         "paths": 4,
         "native": "NOT_RUN"
+      },
+      "v57Intake": {
+        "candidate": "b64113077970214ac4bfa9dfee53cf796187c14e",
+        "source": "5d9433b38205b9d07b504a1e4d8ecdc6ebc831e1",
+        "paths": 4,
+        "native": "NOT_RUN"
       }
     },
     {
@@ -259,6 +271,13 @@
         "paths": 1,
         "inspector": "PENDING",
         "native": "NOT_RUN"
+      },
+      "b40Intake": {
+        "candidate": "b64113077970214ac4bfa9dfee53cf796187c14e",
+        "source": "c716a46ab6654000d98ab8c91965ebdf7bb00be4",
+        "paths": 1,
+        "inspector": "PENDING",
+        "native": "NOT_RUN"
       }
     },
     {
@@ -268,6 +287,13 @@
       "b39Intake": {
         "candidate": "24aea66e1cea449c72402d57280cc3c373eb34ec",
         "source": "91e0542cb358ba807f55527c1329b10189c289a9",
+        "paths": 1,
+        "inspector": "PENDING",
+        "native": "NOT_RUN"
+      },
+      "b40Intake": {
+        "candidate": "b64113077970214ac4bfa9dfee53cf796187c14e",
+        "source": "c716a46ab6654000d98ab8c91965ebdf7bb00be4",
         "paths": 1,
         "inspector": "PENDING",
         "native": "NOT_RUN"
@@ -283,6 +309,13 @@
         "paths": 1,
         "inspector": "PENDING",
         "native": "NOT_RUN"
+      },
+      "b40Intake": {
+        "candidate": "b64113077970214ac4bfa9dfee53cf796187c14e",
+        "source": "c716a46ab6654000d98ab8c91965ebdf7bb00be4",
+        "paths": 1,
+        "inspector": "PENDING",
+        "native": "NOT_RUN"
       }
     },
     {
@@ -295,6 +328,13 @@
         "paths": 1,
         "inspector": "PENDING",
         "native": "NOT_RUN"
+      },
+      "b40Intake": {
+        "candidate": "b64113077970214ac4bfa9dfee53cf796187c14e",
+        "source": "c716a46ab6654000d98ab8c91965ebdf7bb00be4",
+        "paths": 1,
+        "inspector": "PENDING",
+        "native": "NOT_RUN"
       }
     },
     {
@@ -304,6 +344,13 @@
       "b39Intake": {
         "candidate": "24aea66e1cea449c72402d57280cc3c373eb34ec",
         "source": "91e0542cb358ba807f55527c1329b10189c289a9",
+        "paths": 1,
+        "inspector": "PENDING",
+        "native": "NOT_RUN"
+      },
+      "b40Intake": {
+        "candidate": "b64113077970214ac4bfa9dfee53cf796187c14e",
+        "source": "c716a46ab6654000d98ab8c91965ebdf7bb00be4",
         "paths": 1,
         "inspector": "PENDING",
         "native": "NOT_RUN"
@@ -320,7 +367,13 @@
       "deltaCount": 64,
       "reportedUniqueDeveloped": 936,
       "reportedAccessibleLessons": 1656,
-      "sharedRuntimeOwnership": "Scoped incremental delta inspected; native and remaining historical variants REVIEW"
+      "sharedRuntimeOwnership": "Scoped incremental delta inspected; native and remaining historical variants REVIEW",
+      "newSourceIntake": {
+        "candidate": "b64113077970214ac4bfa9dfee53cf796187c14e",
+        "source": "5ea7a33674550a7e6683f959b75e0a573cf4c9ca",
+        "paths": 2,
+        "native": "NOT_RUN"
+      }
     },
     {
       "id": "LAB-VISUAL17",
@@ -382,10 +435,35 @@
         "added": 1,
         "semanticRuntime": 4,
         "native": "NOT_RUN"
+      },
+      "edu11CurrentFixture": {
+        "candidate": "b64113077970214ac4bfa9dfee53cf796187c14e",
+        "source": "f41d579566627b4b6a87caac1aa73e6ba10b180b",
+        "tests": 2,
+        "native": "NOT_RUN"
       }
     }
   ],
   "latestLaneIntake": {
+    "candidate": "b64113077970214ac4bfa9dfee53cf796187c14e",
+    "received": {
+      "LAB": "f41d579566627b4b6a87caac1aa73e6ba10b180b",
+      "SEN": "5d9433b38205b9d07b504a1e4d8ecdc6ebc831e1",
+      "SEC": "1c0ee9d6625a94dab3f63c7d1bad02c30f4abb5c",
+      "SCALE": "c716a46ab6654000d98ab8c91965ebdf7bb00be4",
+      "TUTORIAL": "5ea7a33674550a7e6683f959b75e0a573cf4c9ca"
+    },
+    "scope": {
+      "LAB": "2 test sources, original EDU11 fixture incompatibility remains; current fixture and original EDU15 phase test preserved, not executed here",
+      "SEN": "V57 selected-channel observation journal, 4 exact paths; lane reported 59/59 assertions, not repeated in ANA",
+      "SCALE": "B40 bilingual reference report and point-pair annotations, 124 lane report cases historical only; API not activated in ANA UI",
+      "TUTORIAL": "2 exact source paths, 18 affected lesson IDs per specialist; 19/61 layers previously executed, full loader NOT_RUN; count 936 historical unchanged"
+    },
+    "exact": 9,
+    "merged": 1,
+    "native": "NOT_RUN"
+  },
+  "previousLaneIntake": {
     "candidate": "24aea66e1cea449c72402d57280cc3c373eb34ec",
     "received": {
       "LAB": "520888afeaad97d1e2920af693218056472e9d88",
@@ -400,23 +478,6 @@
       "SCALE": "B39 reference measurement/comparison API; six routes, lane historical 80 preview cases; ANA inspector not yet adapted"
     },
     "exact": 6,
-    "merged": 0,
-    "native": "NOT_RUN"
-  },
-  "previousLaneIntake": {
-    "candidate": "405383463273032e7c3114580be06583f1f064aa",
-    "received": {
-      "LAB": "ecb1372afbb648effa9dd1df612cbd6eb2d4eb7f",
-      "SEN": "3b7ecaeb4543c57479b2510d4b5c426c23a896af",
-      "SEC": "1c0ee9d6625a94dab3f63c7d1bad02c30f4abb5c",
-      "SCALE": "a1823a5b2cd4810acf6e98a0b51b7a7a2c062ac7",
-      "TUTORIAL": "a65defa06b6e17502e3e13a9175a3ecf12bbfe4e"
-    },
-    "scope": {
-      "LAB": "6 exact original test source files; seven EDU01–07 suite sources now present including EDU04; specialist 90/90 historical V8, integrated test execution NOT_RUN",
-      "SEN": "V55 4 exact paths, R21/R22 display distinguishes arrival acceptance from later exclusion, existing R30 teaching, no model change; specialist 12/12 historical V8 synthetic fixture, integrated behavior NOT_RUN"
-    },
-    "exact": 10,
     "merged": 0,
     "native": "NOT_RUN"
   }

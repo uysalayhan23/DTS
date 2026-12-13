@@ -1,7 +1,7 @@
 {
   "schema": "dts-acceptance-v1",
   "owner": "ANA",
-  "candidate": "24aea66e1cea449c72402d57280cc3c373eb34ec",
+  "candidate": "b64113077970214ac4bfa9dfee53cf796187c14e",
   "historical": {
     "R60": "isolated Windows 10/10; see qa/ana-r60-remote/R60-FINAL-ACCEPTANCE.md",
     "LAB": "13755 historical targeted"
@@ -275,6 +275,34 @@
         "SCALE": "91e0542cb358ba807f55527c1329b10189c289a9",
         "TUTORIAL": "a65defa06b6e17502e3e13a9175a3ecf12bbfe4e"
       }
+    },
+    "LABSENV57SCALEB40TUTORIAL": {
+      "files": 5509,
+      "deltaCount": 350,
+      "overlayOperations": 464,
+      "changes": 10,
+      "added": 3,
+      "replaced": 7,
+      "deleted": 0,
+      "exact": 9,
+      "treeMismatch": 0,
+      "syntax": "8/8 V8 JS/CJS syntax; not native Node",
+      "references": "22/22 SEN R19 direct HTML references exist",
+      "indexRevision": "single reversible physical-metadata revision change to exact blob prefix 477f54f698b2; no other index modification",
+      "laneIntake": {
+        "LAB": "2 test sources, original EDU11 fixture incompatibility remains; current fixture and original EDU15 phase test preserved, not executed here",
+        "SEN": "V57 selected-channel observation journal, 4 exact paths; lane reported 59/59 assertions, not repeated in ANA",
+        "SCALE": "B40 bilingual reference report and point-pair annotations, 124 lane report cases historical only; API not activated in ANA UI",
+        "TUTORIAL": "2 exact source paths, 18 affected lesson IDs per specialist; 19/61 layers previously executed, full loader NOT_RUN; count 936 historical unchanged"
+      },
+      "native": "NOT_RUN",
+      "sourceCandidates": {
+        "LAB": "f41d579566627b4b6a87caac1aa73e6ba10b180b",
+        "SEN": "5d9433b38205b9d07b504a1e4d8ecdc6ebc831e1",
+        "SEC": "1c0ee9d6625a94dab3f63c7d1bad02c30f4abb5c",
+        "SCALE": "c716a46ab6654000d98ab8c91965ebdf7bb00be4",
+        "TUTORIAL": "5ea7a33674550a7e6683f959b75e0a573cf4c9ca"
+      }
     }
   },
   "gates": {
@@ -286,5 +314,5 @@
     "windowsEdge": "NOT_RUN",
     "publication": "NOT_DONE"
   },
-  "notes": "5506 files; 346 distinct paths; 454 operations; 6 exact changes; 5/5 syntax; 25/25 SEN direct refs; 10/10 B39 guard checks; native NOT_RUN."
+  "notes": "5509 files; 350 distinct paths; 464 operations; 10 changes; 8/8 syntax, 22/22 R19 refs; native NOT_RUN."
 }
