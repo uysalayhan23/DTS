@@ -1,0 +1,29 @@
+{
+  "schema": "dts-lab-targeted-evidence-v1",
+  "candidate": {
+    "commit": "4d376299aa1d4dfbeaf4aa6cb36cebb75a5d67ad",
+    "tree": "327739fda0e14e4846a834ff40370887adde8f72",
+    "parent": "659cdc8fcc3d0b077912be00be2e4b5682226d6c"
+  },
+  "base": {
+    "commit": "659cdc8fcc3d0b077912be00be2e4b5682226d6c",
+    "tree": "d65d53f1ad4bb0f49f84c5200fbc5d96fdae31f4"
+  },
+  "method": "Actual wiring UI and model with synthetic DOM in V8",
+  "baseline": {
+    "passed": 2,
+    "failed": 1
+  },
+  "patched": {
+    "passed": 3,
+    "failed": 0,
+    "checks": "Source short, valid star, delta overvoltage, galvanic isolation, opposed parallel, opposed series zero voltage; energy eligibility unchanged."
+  },
+  "sourceReadback": {
+    "passed": 2,
+    "total": 2,
+    "reverseExact": true,
+    "testAppendOnly": true
+  },
+  "native": "NOT_RUN"
+}
