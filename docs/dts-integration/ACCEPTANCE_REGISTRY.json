@@ -1,7 +1,7 @@
 {
   "schema": "dts-acceptance-v1",
   "owner": "ANA",
-  "candidate": "bf75b5f28b6e8f1e19ce6a038b47e2a0b36bbbc7",
+  "candidate": "a808121a4ebccea60d7f6399e1d14b539f8e3c6b",
   "historical": {
     "R60": "isolated Windows 10/10; see qa/ana-r60-remote/R60-FINAL-ACCEPTANCE.md",
     "LAB": "13755 historical targeted"
@@ -180,6 +180,34 @@
         "SCALE": "711ca309b223188bc77284d9dd873b669d6dfcbf",
         "TUTORIAL": "a65defa06b6e17502e3e13a9175a3ecf12bbfe4e"
       }
+    },
+    "ANALABSENSECSCALEB38": {
+      "files": 5497,
+      "deltaCount": 336,
+      "overlayOperations": 438,
+      "changes": 26,
+      "added": 2,
+      "replaced": 24,
+      "deleted": 0,
+      "exact": 21,
+      "merged": 5,
+      "syntax": "16/16 V8 parse, no Node run",
+      "references": "212/212 static local references across ten LAB HTML pages",
+      "navigation": "5/5 existing ANA education return links preserved; reversible three-way merge retains LAB originals",
+      "laneIntake": {
+        "LAB": "12 paths; 15 restored static lesson blocks and EDU04 dynamic hook per specialist record; five HTML merges preserve ANA navigation",
+        "SEN": "3 paths V54 R21/R22 collision causality",
+        "SEC": "10 paths V8 specialist reports 49/49 source detail, integrated acceptance open",
+        "SCALE": "1 path B37/B38; read-only dispatcher six routes, 58 preview cases per specialist record; not activated in ANA UI"
+      },
+      "native": "NOT_RUN",
+      "sourceCandidates": {
+        "LAB": "4ae177165f2d9c141e5a7e824f1a8435627bb024",
+        "SEN": "1b4eb3fb41f4331a436ed5dab189800868926d2b",
+        "SEC": "1c0ee9d6625a94dab3f63c7d1bad02c30f4abb5c",
+        "SCALE": "a1823a5b2cd4810acf6e98a0b51b7a7a2c062ac7",
+        "TUTORIAL": "a65defa06b6e17502e3e13a9175a3ecf12bbfe4e"
+      }
     }
   },
   "gates": {
@@ -191,5 +219,5 @@
     "windowsEdge": "NOT_RUN",
     "publication": "NOT_DONE"
   },
-  "notes": "5495 files; 333 distinct paths; 412 operations; 7 changes; native NOT_RUN; 26/26 structural, 124/124 local refs, native NOT_RUN"
+  "notes": "5497 files; 336 distinct paths; 438 operations; 26 changes; native NOT_RUN; 16/16 syntax, 212/212 static refs; native NOT_RUN."
 }

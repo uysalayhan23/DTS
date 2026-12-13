@@ -1,0 +1,8 @@
+'use strict';
+const {test}=require('node:test'),assert=require('node:assert/strict');
+const R=require('../dist/security-academy-ray-3d.js'),A=require('../dist/security-academy-fire-3d.js'),C=require('../dist/security-academy-contact-3d.js');
+test('finite cylinders have valid side and cap intersections',()=>{const o={type:'cylinder',c:[0,0,0],r:2,halfZ:1,mat:'white'};assert.equal(R.hit(o,[5,0,0],[-1,0,0]).t,3);assert.equal(R.hit(o,[0,0,5],[0,0,-1]).t,4);assert.equal(R.hit(o,[5,0,3],[-1,0,0]),null);assert.equal(R.hit(o,[0,0,0],[1,0,0]).t,2);});
+test('four lesson views change pixels without inferring device output',()=>{assert.equal(A.ids.length,4);for(const id of A.ids){const a=R.renderScene(A.geometry(id,0),96,64),b=R.renderScene(A.geometry(id,1),96,64),c=R.renderScene(A.geometry(id,0),96,64,1);assert.ok(a.some((v,i)=>v!==b[i]));assert.ok(a.some((v,i)=>v!==c[i]));assert.equal(A.state(id,0).observation,null);assert.equal(A.state(id,1).observation,null);}});
+test('existing contact scene is pixel-identical',()=>{const a=C.render(0,96,64),b=R.renderScene(C.geometry(0),96,64);assert.ok(a.every((v,i)=>v===b[i]));});
+
+test('V8 board supports and retaining geometry retain distinct educational observations',()=>{for(const id of A.ids)for(const p of [0,1]){const g=A.geometry(id,p);assert.equal(new Set(g.map(o=>o.name)).size,g.length);assert.equal(g.filter(o=>o.name.includes('board mounting support')||o.name.startsWith('PCB support')).length,4);assert.equal(A.state(id,p).observation,null);for(const o of g.filter(o=>o.innerR>0)){assert.equal(R.hit(o,[o.c[0],o.c[1],o.c[2]+30],[0,0,-1]),null);assert.ok(R.hit(o,[o.c[0]+(o.r+o.innerR)/2,o.c[1],o.c[2]+30],[0,0,-1]));}}});
