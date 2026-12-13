@@ -43,9 +43,9 @@
     }
   ],
   "candidate": {
-    "commit": "9515ae76075bb61a10216c56583edaaf132ae995",
-    "tree": "ca87f127b78b58b5f7e6352b16c2cc3127e146d4",
-    "parent": "fbc6b7a9a0920266c3b53b824e26095bfc878b2f",
+    "commit": "57569c3d1da94ddcc3d6a8011c7dc2f4b8afe58d",
+    "tree": "1f22c5b8a25529cc44e4de24b6865f2ee5cccc64",
+    "parent": "9515ae76075bb61a10216c56583edaaf132ae995",
     "status": "BUTUNLESIK_ADAY",
     "included": [
       "ANA R60 8-path overlay",
@@ -91,11 +91,12 @@
       "SCALE B50-B52 cumulative exact metadata; ANA index revision",
       "SCALE B53 exact metadata; ANA index revision; EDU11 model tests verified",
       "SEN V64 two exact files; SCALE B54 exact metadata; ANA index revision",
-      "SEN V65 4 exact paths; SCALE B55 1 exact metadata; ANA index revision"
+      "SEN V65 4 exact paths; SCALE B55 1 exact metadata; ANA index revision",
+      "LAB R12 launch safety and accessible failure; SCALE B59 physical metadata; ANA index revision"
     ],
     "notPublished": true
   },
-  "next": "Take pending LAB, SEN and SCALE newer latest candidates after three-way source and carrier verification. Complete prior open EDU11 hooks/pages, SEN actual UI, SEC affected suites, SCALE app inspector/basis, TUTORIAL ordered loader/AE, recovery and full/native/package gates. No runtime publication. FINAL LOCKED single transfer.",
+  "next": "Verify current specialist latest and three-way intake of pending SEN, SEC, TUTORIAL and newer LAB/SCALE. Complete open EDU11 hooks/pages, SEN actual UI, SEC affected suites, SCALE actual app inspector and basis, TUTORIAL ordered loader/AE, recovery and full/native/package/CRC/CGI gates. Runtime not published.",
   "preservation": {
     "manifest": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/manifest.json",
     "manifestBlob": "d0915979c471d95ef024dc52e68fe559a8bf1f06",
@@ -279,6 +280,49 @@
       "scope": "10 changes, 1 addition, 9 replacements; 5478 files, 295 distinct source paths, 320 overlay operations; 6/6 V8 syntax readback; 206 static local references 0 missing; native NOT_RUN"
     },
     "latestIntake": {
+      "candidate": "57569c3d1da94ddcc3d6a8011c7dc2f4b8afe58d",
+      "history": "docs/dts-integration/ANA/history/57569c3d1da94ddcc3d6a8011c7dc2f4b8afe58d.json",
+      "received": {
+        "LAB": "9a26b38e01fbac34e864ebf612107f17fd8d1fbb",
+        "SEN": "b05fa1c8340f2130b42bb16bc55e84a36936623c",
+        "SEC": "3e8c606141f7b195f4b8231908be4f67f75a1c9d",
+        "SCALE": "83f95ce9bafdb64e0861b5b66d1627497c20c163",
+        "TUTORIAL": "21b2a420cb84cdc2c0499409169602def4b48fec"
+      },
+      "scope": {
+        "LAB": "R12 workshop payload guard and accessible failure message; two anchored single replacements retaining ANA navigation; exact specialist test; 14/14 cases, 165/165 assertions in V8 synthetic DOM, native NOT_RUN.",
+        "SEN": "V65 four exact R18 readout files; 3202/3202 V8 minimal Node adapter assertions; 1539 held samples; missing R17 dependency resolved with actual recursive model chain; actual DOM/native not run.",
+        "SEC": "Unchanged; affected full suites remain open.",
+        "SCALE": "B56–59 cumulative physical metadata, exact B55 base and B59 carrier; 171 registered definitions, 1540/1540 actual-source V8 checks, TR/EN state, scale and fail-closed guards. No PDF reinspection, native, fit or coordinate credit.",
+        "TUTORIAL": "Unchanged; 35/61 historical, ordered loader/AE open; AG unactivated."
+      },
+      "exact": 2,
+      "merged": 2,
+      "native": "NOT_RUN",
+      "anchors": [
+        {
+          "path": "dist/index.html",
+          "sha": "de04f180cc4d38300cbe216aa12d29c0f0c7d28b",
+          "anchor": "docs/dts-integration/ANA/carriers/57569c3d1da94ddcc3d6a8011c7dc2f4b8afe58d/de04f180cc4d38300cbe216aa12d29c0f0c7d28b.blob"
+        },
+        {
+          "path": "dist/lab-k4/education/edu15-r12.html",
+          "sha": "e752344f261b7776c86b4501f24ae1d7bdaea2d6",
+          "anchor": "docs/dts-integration/ANA/carriers/57569c3d1da94ddcc3d6a8011c7dc2f4b8afe58d/e752344f261b7776c86b4501f24ae1d7bdaea2d6.blob"
+        },
+        {
+          "path": "dist/physical-metadata.js",
+          "sha": "0b578cd7403cbde2822ca7cd285ae36da9316a7d",
+          "anchor": "docs/dts-integration/ANA/carriers/57569c3d1da94ddcc3d6a8011c7dc2f4b8afe58d/0b578cd7403cbde2822ca7cd285ae36da9316a7d.blob"
+        },
+        {
+          "path": "tests/tutorial-labs-edu15-r12-workshop-launch.test.cjs",
+          "sha": "89a869a30639b6f67a4a207ae3923d1153a5e075",
+          "anchor": "docs/dts-integration/ANA/carriers/57569c3d1da94ddcc3d6a8011c7dc2f4b8afe58d/89a869a30639b6f67a4a207ae3923d1153a5e075.blob"
+        }
+      ]
+    },
+    "previousIntake": {
       "candidate": "9515ae76075bb61a10216c56583edaaf132ae995",
       "history": "docs/dts-integration/ANA/history/9515ae76075bb61a10216c56583edaaf132ae995.json",
       "received": {
@@ -328,49 +372,6 @@
           "path": "tests/sensor-lab-sen14r18-channel-readout.test.cjs",
           "sha": "ca309c279aebda0180ffbfce8db261c778af0258",
           "anchor": "docs/dts-integration/ANA/carriers/9515ae76075bb61a10216c56583edaaf132ae995/ca309c279aebda0180ffbfce8db261c778af0258.blob"
-        }
-      ]
-    },
-    "previousIntake": {
-      "candidate": "fbc6b7a9a0920266c3b53b824e26095bfc878b2f",
-      "history": "docs/dts-integration/ANA/history/fbc6b7a9a0920266c3b53b824e26095bfc878b2f.json",
-      "received": {
-        "LAB": "4e087f45fbfe45e697eb647fcc6d51cf1212b791",
-        "SEN": "deafe8ee89be00ac16dba8c2a1d7eb50ae382632",
-        "SEC": "3e8c606141f7b195f4b8231908be4f67f75a1c9d",
-        "SCALE": "8d8a95f3c812372669ebddc05f04b0c8c2e4316b",
-        "TUTORIAL": "21b2a420cb84cdc2c0499409169602def4b48fec"
-      },
-      "scope": {
-        "LAB": "Unchanged; 534 EDU11 model 15/15 historical; remaining hooks/pages native open.",
-        "SEN": "V64 exact R19 delayed residual alarm event log + exact regression test; 12/12 actual-source assertions, minimal V8 Node adapter. No full DOM/native.",
-        "SEC": "Unchanged; affected full suites remain open.",
-        "SCALE": "B54 exact FKV-03 23×95×60 and FS-R 44×75×84.5 nominal envelope; 26 mapped definitions, 35/35 actual-source checks; no fit/anchors/coordinate credit. FKV-03 locked legacy 23×60 educational layout untouched (46×120 scene). Source specialist drawing review inherited, independent PDF/native NOT_RUN. B51/B53 discrepancies preserved.",
-        "TUTORIAL": "Unchanged; 35/61 historical, ordered loader/AE open; AG unactivated."
-      },
-      "exact": 3,
-      "merged": 1,
-      "native": "NOT_RUN",
-      "anchors": [
-        {
-          "path": "dist/index.html",
-          "sha": "f6997c5a9cef3c37f8e2f2acb6ab540041d2e58d",
-          "anchor": "docs/dts-integration/ANA/carriers/fbc6b7a9a0920266c3b53b824e26095bfc878b2f/f6997c5a9cef3c37f8e2f2acb6ab540041d2e58d.blob"
-        },
-        {
-          "path": "dist/physical-metadata.js",
-          "sha": "b88db8bba0bb9da81516a0b2c4f796fa6e05ecca",
-          "anchor": "docs/dts-integration/ANA/carriers/fbc6b7a9a0920266c3b53b824e26095bfc878b2f/b88db8bba0bb9da81516a0b2c4f796fa6e05ecca.blob"
-        },
-        {
-          "path": "dist/sensor-lab-sen14r19.js",
-          "sha": "3ace41ea0556852e01f9a84e2ff189072753a048",
-          "anchor": "docs/dts-integration/ANA/carriers/fbc6b7a9a0920266c3b53b824e26095bfc878b2f/3ace41ea0556852e01f9a84e2ff189072753a048.blob"
-        },
-        {
-          "path": "tests/sensor-lab-sen14r19-alarm-log.test.cjs",
-          "sha": "feab0563c91cbdf6906f2c6389bd95b11244b567",
-          "anchor": "docs/dts-integration/ANA/carriers/fbc6b7a9a0920266c3b53b824e26095bfc878b2f/feab0563c91cbdf6906f2c6389bd95b11244b567.blob"
         }
       ]
     }

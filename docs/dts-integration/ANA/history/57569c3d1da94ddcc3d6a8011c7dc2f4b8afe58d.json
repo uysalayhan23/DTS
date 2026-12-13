@@ -1,0 +1,157 @@
+{
+  "schema": "dts-ana-history-v1",
+  "candidate": {
+    "commit": "57569c3d1da94ddcc3d6a8011c7dc2f4b8afe58d",
+    "tree": "1f22c5b8a25529cc44e4de24b6865f2ee5cccc64",
+    "parent": "9515ae76075bb61a10216c56583edaaf132ae995"
+  },
+  "previousCandidate": "9515ae76075bb61a10216c56583edaaf132ae995",
+  "base": {
+    "commit": "9aef4d18cc50658548844fa9416f73ebcba7d9e1",
+    "tree": "0c6eedd0e6071b2d24c53dcb88a58fb8b3614db5"
+  },
+  "received": {
+    "LAB": "9a26b38e01fbac34e864ebf612107f17fd8d1fbb",
+    "SEN": "b05fa1c8340f2130b42bb16bc55e84a36936623c",
+    "SEC": "3e8c606141f7b195f4b8231908be4f67f75a1c9d",
+    "SCALE": "83f95ce9bafdb64e0861b5b66d1627497c20c163",
+    "TUTORIAL": "21b2a420cb84cdc2c0499409169602def4b48fec"
+  },
+  "deltaCount": 377,
+  "overlayOperations": 548,
+  "changes": [
+    {
+      "lane": "ANA",
+      "path": "dist/index.html",
+      "before": {
+        "sha": "4a8aa278fdf07a8905932bfb70bbe4ccf03226ec",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "de04f180cc4d38300cbe216aa12d29c0f0c7d28b",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "lane": "LAB",
+      "path": "dist/lab-k4/education/edu15-r12.html",
+      "before": {
+        "sha": "c0b8652e038631b2f14ce2d4fb17f70b8ffcbb97",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "e752344f261b7776c86b4501f24ae1d7bdaea2d6",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "lane": "SCALE",
+      "path": "dist/physical-metadata.js",
+      "before": {
+        "sha": "ab8ddef8cebce6099754326edeed161c3a6fd98c",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "0b578cd7403cbde2822ca7cd285ae36da9316a7d",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "lane": "LAB",
+      "path": "tests/tutorial-labs-edu15-r12-workshop-launch.test.cjs",
+      "before": {
+        "sha": "600cb6672a72fb885675d203219e3737352fd328",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "89a869a30639b6f67a4a207ae3923d1153a5e075",
+        "mode": "100644",
+        "type": "blob"
+      }
+    }
+  ],
+  "evidence": {
+    "files": 5523,
+    "deltaCount": 377,
+    "overlayOperations": 548,
+    "changes": 4,
+    "added": 0,
+    "replaced": 4,
+    "deleted": 0,
+    "exact": 2,
+    "treeMismatch": 0,
+    "treeVerification": "Recursive tree diff exactly four expected path/mode/type/blob replacements; no other differences",
+    "targeted": {
+      "LAB": {
+        "cases": 14,
+        "passedCases": 14,
+        "assertions": 165,
+        "pass": 165,
+        "environment": "V8 exact specialist test; synthetic DOM; actual merged HTML",
+        "native": "NOT_RUN"
+      },
+      "SCALE": {
+        "checks": 1540,
+        "pass": 1540,
+        "mappedDefinitions": 171,
+        "environment": "V8 actual candidate workspace/library/Arduino/metadata; TR/EN inspector state",
+        "independentPDF": "NOT_RUN",
+        "native": "NOT_RUN"
+      }
+    },
+    "laneIntake": {
+      "LAB": "R12 workshop payload guard and accessible failure message; two anchored single replacements retaining ANA navigation; exact specialist test; 14/14 cases, 165/165 assertions in V8 synthetic DOM, native NOT_RUN.",
+      "SEN": "V65 four exact R18 readout files; 3202/3202 V8 minimal Node adapter assertions; 1539 held samples; missing R17 dependency resolved with actual recursive model chain; actual DOM/native not run.",
+      "SEC": "Unchanged; affected full suites remain open.",
+      "SCALE": "B56–59 cumulative physical metadata, exact B55 base and B59 carrier; 171 registered definitions, 1540/1540 actual-source V8 checks, TR/EN state, scale and fail-closed guards. No PDF reinspection, native, fit or coordinate credit.",
+      "TUTORIAL": "Unchanged; 35/61 historical, ordered loader/AE open; AG unactivated."
+    },
+    "native": "NOT_RUN",
+    "sourceCandidates": {
+      "LAB": "9a26b38e01fbac34e864ebf612107f17fd8d1fbb",
+      "SEN": "b05fa1c8340f2130b42bb16bc55e84a36936623c",
+      "SEC": "3e8c606141f7b195f4b8231908be4f67f75a1c9d",
+      "SCALE": "83f95ce9bafdb64e0861b5b66d1627497c20c163",
+      "TUTORIAL": "21b2a420cb84cdc2c0499409169602def4b48fec"
+    }
+  },
+  "openGates": {
+    "fullRegression": "NOT_RUN",
+    "check": "NOT_RUN",
+    "lessonGate": "NOT_RUN",
+    "package": "NOT_RUN",
+    "crc": "NOT_RUN",
+    "windowsEdge": "NOT_RUN",
+    "publication": "NOT_DONE"
+  },
+  "next": "Verify current specialist latest and three-way intake of pending SEN, SEC, TUTORIAL and newer LAB/SCALE. Complete open EDU11 hooks/pages, SEN actual UI, SEC affected suites, SCALE actual app inspector and basis, TUTORIAL ordered loader/AE, recovery and full/native/package/CRC/CGI gates. Runtime not published.",
+  "anchors": [
+    {
+      "path": "dist/index.html",
+      "sha": "de04f180cc4d38300cbe216aa12d29c0f0c7d28b",
+      "anchor": "docs/dts-integration/ANA/carriers/57569c3d1da94ddcc3d6a8011c7dc2f4b8afe58d/de04f180cc4d38300cbe216aa12d29c0f0c7d28b.blob"
+    },
+    {
+      "path": "dist/lab-k4/education/edu15-r12.html",
+      "sha": "e752344f261b7776c86b4501f24ae1d7bdaea2d6",
+      "anchor": "docs/dts-integration/ANA/carriers/57569c3d1da94ddcc3d6a8011c7dc2f4b8afe58d/e752344f261b7776c86b4501f24ae1d7bdaea2d6.blob"
+    },
+    {
+      "path": "dist/physical-metadata.js",
+      "sha": "0b578cd7403cbde2822ca7cd285ae36da9316a7d",
+      "anchor": "docs/dts-integration/ANA/carriers/57569c3d1da94ddcc3d6a8011c7dc2f4b8afe58d/0b578cd7403cbde2822ca7cd285ae36da9316a7d.blob"
+    },
+    {
+      "path": "tests/tutorial-labs-edu15-r12-workshop-launch.test.cjs",
+      "sha": "89a869a30639b6f67a4a207ae3923d1153a5e075",
+      "anchor": "docs/dts-integration/ANA/carriers/57569c3d1da94ddcc3d6a8011c7dc2f4b8afe58d/89a869a30639b6f67a4a207ae3923d1153a5e075.blob"
+    }
+  ]
+}
