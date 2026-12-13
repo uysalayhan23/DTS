@@ -4,26 +4,26 @@
   "owner": "Sensör mühendisliği, deneyler, modeller, CGI",
   "status": "ADAY",
   "candidate": {
-    "commit": "9cb0dea0d099021afbc47a45c7d2e39dafdbb961",
-    "tree": "deb9a79a8d0c16fdc1322b1497c5336f8db9fd94",
-    "parent": "4d4b0a5c7adad34d4760a85f6408dc44de0f9550"
+    "commit": "3c3035874e2686cf73d7a7e892807c12d91ab77d",
+    "tree": "32074fb717108257a6f522edef7fa4a15e4f3fdf",
+    "parent": "9cb0dea0d099021afbc47a45c7d2e39dafdbb961"
   },
   "base": {
-    "commit": "4d4b0a5c7adad34d4760a85f6408dc44de0f9550",
-    "tree": "5bb0e79d5cbb188bacd48de531645483a1e95d06"
+    "commit": "9cb0dea0d099021afbc47a45c7d2e39dafdbb961",
+    "tree": "deb9a79a8d0c16fdc1322b1497c5336f8db9fd94"
   },
-  "previousCandidate": "4d4b0a5c7adad34d4760a85f6408dc44de0f9550",
-  "previousHistory": "docs/dts-integration/SEN/history/4d4b0a5c7adad34d4760a85f6408dc44de0f9550.json",
-  "history": "docs/dts-integration/SEN/history/9cb0dea0d099021afbc47a45c7d2e39dafdbb961.json",
-  "historyBlob": "d29a92df190614ea0967f3726618e8b80b479dce",
+  "previousCandidate": "9cb0dea0d099021afbc47a45c7d2e39dafdbb961",
+  "previousHistory": "docs/dts-integration/SEN/history/9cb0dea0d099021afbc47a45c7d2e39dafdbb961.json",
+  "history": "docs/dts-integration/SEN/history/3c3035874e2686cf73d7a7e892807c12d91ab77d.json",
+  "historyBlob": "ba3db705043553ac57eec2c7ed2e3bcd4c8e8fec",
   "deltaCount": 10,
-  "deltaBlob": "2b5ae6f2f1b0433bb8ccc27e05e380625e01bff6",
+  "deltaBlob": "b797e27333aa6ade7685f38da4770cfcdda7fd2a",
   "cumulativePendingCount": 10,
   "receivedPreviousIn": null,
-  "scope": "V69 R19 selected uncertainty variance contributions",
+  "scope": "V70 R19 per-channel finalized decision and latched training alarm status",
   "preservation": {
-    "manifest": "docs/dts-integration/SEN/carriers/9cb0dea0d099021afbc47a45c7d2e39dafdbb961/manifest.json",
-    "manifestBlob": "2b5ae6f2f1b0433bb8ccc27e05e380625e01bff6",
+    "manifest": "docs/dts-integration/SEN/carriers/3c3035874e2686cf73d7a7e892807c12d91ab77d/manifest.json",
+    "manifestBlob": "b797e27333aa6ade7685f38da4770cfcdda7fd2a",
     "historicalCarrier": "docs/dts-integration/SEN/carriers/v48-original-html-recovery/manifest.json",
     "historicalCarrierBlob": "baed38b0a517acb1afc6141d3b612d599c551544",
     "v46Archive": "DTS-SEN-V46-Gecmis-Kazanimlar-Kurtarma.zip",
@@ -31,14 +31,15 @@
     "v46Readback": "NOT_VERIFIED",
     "sourceManifest": "docs/sen-recovery/candidates/r68-r16/manifest.json",
     "sourceManifestBlob": "4449627aedcd25db80687b264ee0ae2b1b5d48bc",
-    "previousManifest": "docs/dts-integration/SEN/carriers/4d4b0a5c7adad34d4760a85f6408dc44de0f9550/manifest.json",
-    "previousManifestBlob": "3fe070dcab7352f479512ff2597199e094818114"
+    "previousManifest": "docs/dts-integration/SEN/carriers/9cb0dea0d099021afbc47a45c7d2e39dafdbb961/manifest.json",
+    "previousManifestBlob": "2b5ae6f2f1b0433bb8ccc27e05e380625e01bff6"
   },
   "openGates": [
     "Original independent V44/V46 and full Studio archive bytes/inventory unavailable after targeted prior searches",
     "Original 23 labs/23 workshops mapping incomplete; 240 catalog records resolved; 154 physical records remain open",
     "Native Node, actual Windows/Edge, Q1–Q4, full regression/check/gate/package/CRC",
-    "ANA V69 10 pending paths and final publication"
+    "V70 actual model scenario regression and UI integration",
+    "ANA V70 10 pending paths and final publication"
   ],
   "next": "Verify ANA receipt; reconcile remaining R18 historical quality/readout distinctions and R19 delayed residual event journal parity, preserve 23+23 inventory gap and all prior gains.",
   "incrementalDeltaCount": 4,
