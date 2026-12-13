@@ -1,0 +1,69 @@
+{
+  "schema": "dts-lane-handoff-v1",
+  "lane": "LAB",
+  "id": "9a26b38e01fbac34e864ebf612107f17fd8d1fbb",
+  "status": "ADAY",
+  "base": {
+    "commit": "af3f7d8ae7888efbc6249680dacdd3a7ebd5c9d1",
+    "tree": "07e38e17453ca7bac1f915e9cc6d58df91070140"
+  },
+  "candidate": {
+    "commit": "9a26b38e01fbac34e864ebf612107f17fd8d1fbb",
+    "tree": "c37c3b8850a4b2b14d483736e46e1addd5a7519c",
+    "parent": "af3f7d8ae7888efbc6249680dacdd3a7ebd5c9d1"
+  },
+  "previousCandidate": "af3f7d8ae7888efbc6249680dacdd3a7ebd5c9d1",
+  "delta": {
+    "path": "docs/dts-integration/LAB/carriers/9a26b38e01fbac34e864ebf612107f17fd8d1fbb/delta.json",
+    "blob": "5692cc813f8cc34c788806b69a59ad358117c03b",
+    "count": 2,
+    "pendingCount": 2
+  },
+  "preservation": {
+    "archive": "DTS-LAB-Gecmis-Kazanimlar-R11-R12-Kurtarma.zip",
+    "sha256": "532d25e3ab08e7cf0362cd51b4ac1546aabc4402c21d619b1e06fe525194fde8",
+    "locator": "docs/dts-integration/LAB/carriers/9a26b38e01fbac34e864ebf612107f17fd8d1fbb/manifest.json",
+    "manifestBlob": "7d694ddc0f40b318b851fb252e3cce6cd72c59a8",
+    "individualOriginalVariants": 89,
+    "previousManifest": "docs/dts-integration/LAB/carriers/af3f7d8ae7888efbc6249680dacdd3a7ebd5c9d1/manifest.json",
+    "readback": "verify remote after expected-HEAD update"
+  },
+  "features": [
+    {
+      "id": "LAB-EDU15-WORKSHOP-FAILURE-FEEDBACK",
+      "scope": "Guide explicitly explains rejected launch, preserves lesson, allows retry, clears status on valid launch."
+    }
+  ],
+  "dashboard": {
+    "requests": [
+      "ANA apply both ordered reversible replacements and exact test; ANA owns direct shortcut UI feedback."
+    ],
+    "entry": [],
+    "return": "unchanged",
+    "dependencies": [
+      "R12 workshop guard and course guide"
+    ],
+    "storageSchema": "No changes",
+    "offline": "Native file:// NOT_RUN",
+    "packagePaths": [
+      "dist/lab-k4/education/edu15-r12.html"
+    ]
+  },
+  "tests": [
+    {
+      "ref": "docs/dts-integration/LAB/carriers/9a26b38e01fbac34e864ebf612107f17fd8d1fbb/evidence.json",
+      "blob": "c663ffa711e58d7309a5f2b1ee6c7f0427f66c63",
+      "result": "LAB 14/14, proposed ANA 14/14; new case baseline FAIL; V8 synthetic only"
+    }
+  ],
+  "openGates": [
+    "ANA two ordered reversible source merges and exact test intake; ANA direct shortcut feedback belongs to ANA",
+    "Native Node, browser DOM, file://, iframe, focus, storage, CGI Q1–Q4, full regression/check/gate/package/CRC NOT_RUN",
+    "EDU11 central remaining hook/page evidence open",
+    "R13–R54 and RECOVERY R19/R20 only on new original access evidence"
+  ],
+  "blockers": [
+    "ANA intake/native acceptance open"
+  ],
+  "next": "Verify ANA intake of both final paths. Preserve direct shortcut ownership and returnFocus. Continue historical recovery and real LAB behavior; no repeat of unchanged passing tests."
+}
