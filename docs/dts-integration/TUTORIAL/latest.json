@@ -4,18 +4,18 @@
   "owner": "1686 dersin kaynak temelli toplu geliştirilmesi",
   "status": "ADAY",
   "candidate": {
-    "commit": "e42445b86c1925cee05ca51db281f9c7a2a9b12f",
-    "tree": "48a70ebbfd15d17e194c4988c892c05c5c82cd1f",
-    "parent": "47e322d1c50defb516f9df8058b43e39906a66cc"
+    "commit": "3c48b15667815a1172932f2a4a7b1a4393d13ec6",
+    "tree": "5456346cbb68d5293aa12eb5be681e7a636f61da",
+    "parent": "e42445b86c1925cee05ca51db281f9c7a2a9b12f"
   },
-  "history": "docs/dts-integration/TUTORIAL/history/e42445b86c1925cee05ca51db281f9c7a2a9b12f.json",
-  "historyBlob": "ab1d4dc4c3b3fa221bb3c6d68b7c10d235cca8cc",
+  "history": "docs/dts-integration/TUTORIAL/history/3c48b15667815a1172932f2a4a7b1a4393d13ec6.json",
+  "historyBlob": "942777dc4e8e06bf1610ac74b1491cd0d70ae554",
   "deltaCount": 79,
   "reportedUniqueDeveloped": 936,
   "actualSourceComparisonChangedCount": 936,
-  "previousCandidate": "47e322d1c50defb516f9df8058b43e39906a66cc",
+  "previousCandidate": "e42445b86c1925cee05ca51db281f9c7a2a9b12f",
   "receivedIn": null,
-  "next": "Complete full BATCH16 ordered replay with exact source bundles; verify eight APPLIED IDs and existing 992 preserved; resolve mismatch without overriding authored records; ANA reconcile intake.",
+  "next": "BATCH17: select 20–50 remaining eligible IDs from full ordered registry, verify original textbook pages and preserve existing wired lessons. Use exact source bundles and full V8 comparison. ANA reconcile intake; LOCKED.",
   "incrementalDeltaCount": 1,
   "previousReceivedIn": "b64113077970214ac4bfa9dfee53cf796187c14e",
   "preservation": {
@@ -464,6 +464,20 @@
     "previousHistoryBlob": "d13ff45ac89bf4625072b3c4cb31a7b1e40c6c59",
     "targetedV8": "4 source layers, 8 changed, 1648 unchanged, 4/4 negatives",
     "orderedV8": "NOT_RUN",
+    "native": "NOT_RUN",
+    "sourcePageVerified": false
+  },
+  "batch16Repair": {
+    "supplementalCandidateCount": 4,
+    "cumulativeSupplementalCandidateCount": 60,
+    "combinedCandidateCount": 996,
+    "sourceBasedAcceptedIncrement": 0,
+    "carrier": "docs/dts-integration/TUTORIAL/carriers/3c48b15667815a1172932f2a4a7b1a4393d13ec6/5af94c9e0b84cbd57fa057f8e5f30e9e05b9762e.blob",
+    "sourceBlob": "5af94c9e0b84cbd57fa057f8e5f30e9e05b9762e",
+    "previousHistory": "docs/dts-integration/TUTORIAL/history/e42445b86c1925cee05ca51db281f9c7a2a9b12f.json",
+    "previousHistoryBlob": "ab1d4dc4c3b3fa221bb3c6d68b7c10d235cca8cc",
+    "orderedV8": "61/61 PASS",
+    "negativeGuards": "4/4 PASS",
     "native": "NOT_RUN",
     "sourcePageVerified": false
   }
