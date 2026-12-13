@@ -1,0 +1,35 @@
+{
+  "schema": "dts-lab-candidate-carrier-v1",
+  "candidate": {
+    "commit": "6f16a3d680af35e86e0755344cc0219efd501e69",
+    "tree": "2bd10579bd400cb3bdf9852f29301013bb7d3327",
+    "parent": "a98fde3ca9fe37c3b84c11e11c8ef018d6202bc5"
+  },
+  "previousManifest": "docs/dts-integration/LAB/carriers/a98fde3ca9fe37c3b84c11e11c8ef018d6202bc5/manifest.json",
+  "previousManifestBlob": "f8193c7e1780b05c03e83120896e74b01a53868e",
+  "originalVariantsPreserved": 89,
+  "entries": [
+    {
+      "path": "dist/lab-k4/education/edu15-r12.html",
+      "sha": "f8ccfab9ab8575b30039f714c81170f897d0c413",
+      "mode": "100644",
+      "type": "blob",
+      "carrier": "docs/dts-integration/LAB/carriers/6f16a3d680af35e86e0755344cc0219efd501e69/f8ccfab9ab8575b30039f714c81170f897d0c413.blob",
+      "originalBlob": "6a6359b5e493f6213e822d5600cc01448a68df3f",
+      "sourceKind": "reversible idempotent close callback"
+    },
+    {
+      "path": "tests/tutorial-labs-edu15-r12-workshop-launch.test.cjs",
+      "sha": "cf16896f977b117f7ee0d4808a5101ac92aa2937",
+      "mode": "100644",
+      "type": "blob",
+      "carrier": "docs/dts-integration/LAB/carriers/6f16a3d680af35e86e0755344cc0219efd501e69/cf16896f977b117f7ee0d4808a5101ac92aa2937.blob",
+      "originalBlob": "89a869a30639b6f67a4a207ae3923d1153a5e075",
+      "sourceKind": "append-only regression"
+    }
+  ],
+  "archive": {
+    "name": "DTS-LAB-Gecmis-Kazanimlar-R11-R12-Kurtarma.zip",
+    "sha256": "532d25e3ab08e7cf0362cd51b4ac1546aabc4402c21d619b1e06fe525194fde8"
+  }
+}

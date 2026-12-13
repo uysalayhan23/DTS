@@ -1,0 +1,37 @@
+{
+  "schema": "dts-lab-targeted-evidence-v1",
+  "candidate": {
+    "commit": "6f16a3d680af35e86e0755344cc0219efd501e69",
+    "tree": "2bd10579bd400cb3bdf9852f29301013bb7d3327",
+    "parent": "a98fde3ca9fe37c3b84c11e11c8ef018d6202bc5"
+  },
+  "base": {
+    "commit": "a98fde3ca9fe37c3b84c11e11c8ef018d6202bc5",
+    "tree": "97ce2bfcca988ee2306bfca10faa3abba6443ce0"
+  },
+  "method": "Actual inline modules, existing synthetic DOM fixture, V8 adapter. Stale close regression.",
+  "baseline": {
+    "passed": 14,
+    "failed": 1
+  },
+  "patched": {
+    "passed": 15,
+    "failed": 0
+  },
+  "anaProposed": {
+    "commit": "2ec68bbeadaa3e08081f497ca52a6ca56aa9fc38",
+    "passed": 15,
+    "failed": 0,
+    "baselinePassed": 14,
+    "baselineFailed": 1,
+    "returnFocusPreserved": true,
+    "notIntegrated": true
+  },
+  "sourceReadback": {
+    "passed": 2,
+    "total": 2,
+    "reverseExact": true,
+    "appendOnly": true
+  },
+  "native": "NOT_RUN"
+}

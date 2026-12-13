@@ -1,0 +1,41 @@
+{
+  "schema": "dts-lane-pointer-v1",
+  "lane": "LAB",
+  "owner": "Motorlar ve transformatörler: deney, model, CGI ve pedagojik kaynaklar",
+  "status": "ADAY",
+  "candidate": {
+    "commit": "6f16a3d680af35e86e0755344cc0219efd501e69",
+    "tree": "2bd10579bd400cb3bdf9852f29301013bb7d3327",
+    "parent": "a98fde3ca9fe37c3b84c11e11c8ef018d6202bc5"
+  },
+  "history": "docs/dts-integration/LAB/history/6f16a3d680af35e86e0755344cc0219efd501e69.json",
+  "previousCandidate": "a98fde3ca9fe37c3b84c11e11c8ef018d6202bc5",
+  "previousReceivedIn": "9515ae76075bb61a10216c56583edaaf132ae995",
+  "previousK4DeltaCount": 62,
+  "incrementalDeltaCount": 2,
+  "deltaCount": 2,
+  "delta": {
+    "path": "docs/dts-integration/LAB/carriers/6f16a3d680af35e86e0755344cc0219efd501e69/delta.json",
+    "blob": "8bc5e3dc1da8119d47b10054a14ee6ded5deb766",
+    "count": 2,
+    "pendingCount": 4
+  },
+  "preservation": {
+    "archive": "DTS-LAB-Gecmis-Kazanimlar-R11-R12-Kurtarma.zip",
+    "sha256": "532d25e3ab08e7cf0362cd51b4ac1546aabc4402c21d619b1e06fe525194fde8",
+    "locator": "docs/dts-integration/LAB/carriers/6f16a3d680af35e86e0755344cc0219efd501e69/manifest.json",
+    "manifestBlob": "99d4222f7c7d891f5fbc105a8a3098424d484736",
+    "individualOriginalVariants": 89,
+    "previousManifest": "docs/dts-integration/LAB/carriers/a98fde3ca9fe37c3b84c11e11c8ef018d6202bc5/manifest.json",
+    "readback": "verify remote after expected-HEAD update"
+  },
+  "receivedIn": null,
+  "next": "Verify ANA intake; continue independent expert terminal and isolation development; historical recovery.",
+  "openGates": [
+    "ANA seven ordered recipes (first two present on checked ANA) and three final test intakes; direct shortcut feedback belongs to ANA",
+    "Native Node, browser DOM, file://, iframe, focus, storage, CGI Q1–Q4, full regression/check/gate/package/CRC NOT_RUN",
+    "EDU11 central remaining hook/page evidence open",
+    "R13–R54 and RECOVERY R19/R20 only on new original access evidence"
+  ],
+  "pendingCount": 4
+}
