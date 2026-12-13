@@ -4,28 +4,28 @@
   "owner": "Fiziksel ölçüler, terminal geometrisi, kütüphane ve çalışma uzayı oranları",
   "status": "ADAY",
   "candidate": {
-    "commit": "fa2c57e9462a7b3d2e4be61e3dbc67cad94294b2",
-    "tree": "75ef7fda5410b2e3dd12d96373d9b66a4a210a0a",
-    "parent": "278653fe02123601b9ec92ecf8c01b9cf16aa042"
+    "commit": "cea98e3d9446071235a5e9d7c439004a79a759aa",
+    "tree": "c6d85572a790a7b4c643ac0b4e285847c5985a61",
+    "parent": "fa2c57e9462a7b3d2e4be61e3dbc67cad94294b2"
   },
   "base": {
     "commit": "b2c7d6534a0427d99fafa1db155d1d89fbbb820f",
     "tree": "076cd1de72c66111366f3b4627f65e412ffe80f4"
   },
-  "history": "docs/dts-integration/SCALE/history/fa2c57e9462a7b3d2e4be61e3dbc67cad94294b2.json",
-  "historyBlob": "215270b138ee75e23dc9d66c91f7b1a72d8606be",
-  "previousCandidate": "278653fe02123601b9ec92ecf8c01b9cf16aa042",
-  "previousHistory": "docs/dts-integration/SCALE/history/278653fe02123601b9ec92ecf8c01b9cf16aa042.json",
+  "history": "docs/dts-integration/SCALE/history/cea98e3d9446071235a5e9d7c439004a79a759aa.json",
+  "historyBlob": "ab4a179270cc1549d938eca55e3b78db37f77d97",
+  "previousCandidate": "fa2c57e9462a7b3d2e4be61e3dbc67cad94294b2",
+  "previousHistory": "docs/dts-integration/SCALE/history/fa2c57e9462a7b3d2e4be61e3dbc67cad94294b2.json",
   "deltaCount": 10,
   "delta": {
-    "path": "docs/dts-integration/SCALE/carriers/fa2c57e9462a7b3d2e4be61e3dbc67cad94294b2/manifest.json",
-    "blob": "f5fce0ac381542a3a96c68f37eb174ee94c4ffe9"
+    "path": "docs/dts-integration/SCALE/carriers/cea98e3d9446071235a5e9d7c439004a79a759aa/manifest.json",
+    "blob": "79b4a6e896fd912a2f7c3c62ffed8ffed4ee3f19"
   },
   "preservation": {
-    "manifest": "docs/dts-integration/SCALE/carriers/fa2c57e9462a7b3d2e4be61e3dbc67cad94294b2/manifest.json",
-    "previousManifest": "docs/dts-integration/SCALE/carriers/278653fe02123601b9ec92ecf8c01b9cf16aa042/manifest.json",
-    "scope": "10 cumulative exact source carriers; B63 single incremental source; earlier immutable records retained."
+    "manifest": "docs/dts-integration/SCALE/carriers/cea98e3d9446071235a5e9d7c439004a79a759aa/manifest.json",
+    "previousManifest": "docs/dts-integration/SCALE/carriers/fa2c57e9462a7b3d2e4be61e3dbc67cad94294b2/manifest.json",
+    "scope": "10 cumulative exact source carriers; B64 single incremental source; prior immutable records retained."
   },
-  "scope": "B63 Rittal SK 3241.100 registered reference depth corrected: 255 × 255 mm front, T1 25 mm projection + T2 max 107 mm installation depth = derived 132 mm reference; not certified maximum overall. Current exact manufacturer PDF pp.2–3 and manufacturer family manual mirror pp.14,16 visually inspected. Legacy panel installation depth 107 mm and geometry unchanged. 224 × 224 cutout, 234 mm pitch/4.5 mm holes documentary only. May 2024 cover revision noted. Corrected unrelated-to-threads TR/EN labels in B60 Siemens, B61 Schneider and B62 Visaton reports; all other state and dimensions preserved. 174 registered definitions; no electrical mapping, drilling coordinates or fit.",
-  "next": "B64: verify ANA B62–B63 cumulative intake against actual source; next source-confirmed exact model or evidenced defect, retain 174 registered definitions and all restrictions; B15/WAZ5 recovery, native/full gates. FINAL LOCKED compact Library pointer."
+  "scope": "B64 Rittal SK 3241.100: T1 25 mm front projection and T2 maximum 107 mm rear installation depth were documented in B63 but absent as separately measurable structured metrics. Expose both as bilingual reference-only metrics and nonspatial report annotations, with separate comparison bases from each other and the existing derived 132 mm total. B63 evidence, existing three nominal metrics, SVG, source links, warnings, legacy 107 mm panel geometry, 174 registered definitions, other routes and electrical/mounting restrictions preserved. No new source review or fit credit.",
+  "next": "B65: verify ANA cumulative B62–B64 intake actual source; continue source-confirmed model or evidenced product defect, preserve B15/WAZ5 recovery and native/full gates, FINAL LOCKED short Library pointer."
 }
