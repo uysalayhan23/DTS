@@ -1,0 +1,18 @@
+'use strict';
+const test=require('node:test'),assert=require('node:assert/strict');
+const R18=require('../original-model-chain/sensor-lab-sen14r18-model.js'),R19=require('../original-model-chain/sensor-lab-sen14r19-model.js');
+const r=R18.simulate({events:[{t:10,ch:1,type:'calibrate'},{t:23,ch:1,type:'exclude'},{t:24,ch:1,type:'accept'},{t:65,ch:1,type:'accept'}]});
+const at=(x,t)=>x.rows.find(y=>Math.abs(y.t-t)<1e-8); const c=t=>at(r,t).ch[1];
+test('R18 historical model produces 1601 rows, 3 channels and monotone 0–80 s grid',()=>{assert.equal(r.rows.length,1601);assert.ok(r.rows.every((x,i)=>x.ch.length===3&&Math.abs(x.t-i*.05)<1e-8));});
+test('R18 per-channel calibration records two-point result',()=>{assert.ok(r.log.some(x=>x.ch===1&&x.event==='Kalibrasyon kaydedildi'));assert.ok(c(10).cal);});
+test('R18 delayed residual alarm does not auto-exclude',()=>{assert.equal(c(20).alarm,false);assert.equal(c(22.1).alarm,true);assert.equal(c(22.1).excluded,false);});
+test('R18 explicit exclusion and premature return rejected',()=>{assert.equal(c(23).excluded,true);assert.equal(c(24).excluded,true);assert.ok(r.log.some(x=>x.t===24&&x.event==='Yeniden kabul reddedildi'));});
+test('R18 explicit stable return clears exclusion and alarm',()=>{assert.equal(c(65).excluded,false);assert.equal(c(65).alarm,false);assert.ok(r.log.some(x=>x.t===65&&x.event==='Operatör yeniden kabul etti'));});
+test('R18 reference loss suppresses matched residual',()=>{const x=R18.simulate({referenceLoss:true});const row=at(x,35).ch[1];assert.equal(row.referenceOK,false);assert.equal(row.matched,null);});
+const a=R19.simulate({duplicate:true,lossEvery:3});
+test('R19 duplicate and packet loss recorded',()=>{assert.ok(a.log.some(x=>x.event==='Tekrar paket'));assert.ok(a.lost.length>0);});
+test('R19 out-of-order arrival tracked',()=>{assert.ok(a.log.some(x=>x.event==='Sırası değişen paket'));});
+test('R19 matched decisions use only same-channel packets arrived before decision',()=>{const ok=a.observations.filter(o=>o.match.ok);assert.ok(ok.length>0);for(const o of ok)for(const p of [o.match.left,o.match.right]){assert.equal(p.ch,o.ch);assert.ok(p.arrival<=o.decision+1e-8);assert.ok(p.stamp<=o.decision+1e-8);}});
+test('R19 future reference cannot produce an interpolated observation',()=>{const p={...R19.defaults};const m=R19.match(.5,.75,[{stamp:0,arrival:.1,value:10},{stamp:1,arrival:1.1,value:11}],p);assert.equal(m.ok,false);assert.equal(m.value,null);});
+test('R19 valid interpolation and explicit uncertainty components',()=>{const p={...R19.defaults};const m=R19.match(.5,1.2,[{stamp:0,arrival:.1,value:10},{stamp:1,arrival:1.1,value:12}],p);assert.equal(m.ok,true);assert.equal(m.value,11);assert.ok(m.u>0);assert.deepEqual(Object.keys(m.components).sort(),['clock','interpolation','reference']);});
+test('R19 rejects non-grid acquisition period',()=>{assert.throws(()=>R19.simulate({refPeriod:.123}),RangeError);});

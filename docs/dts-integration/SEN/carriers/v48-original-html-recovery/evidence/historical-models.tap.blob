@@ -1,0 +1,82 @@
+TAP version 13
+# Subtest: R18 historical model produces 1601 rows, 3 channels and monotone 0–80 s grid
+ok 1 - R18 historical model produces 1601 rows, 3 channels and monotone 0–80 s grid
+  ---
+  duration_ms: 2.188954
+  type: 'test'
+  ...
+# Subtest: R18 per-channel calibration records two-point result
+ok 2 - R18 per-channel calibration records two-point result
+  ---
+  duration_ms: 0.277471
+  type: 'test'
+  ...
+# Subtest: R18 delayed residual alarm does not auto-exclude
+ok 3 - R18 delayed residual alarm does not auto-exclude
+  ---
+  duration_ms: 0.411421
+  type: 'test'
+  ...
+# Subtest: R18 explicit exclusion and premature return rejected
+ok 4 - R18 explicit exclusion and premature return rejected
+  ---
+  duration_ms: 0.161648
+  type: 'test'
+  ...
+# Subtest: R18 explicit stable return clears exclusion and alarm
+ok 5 - R18 explicit stable return clears exclusion and alarm
+  ---
+  duration_ms: 0.315698
+  type: 'test'
+  ...
+# Subtest: R18 reference loss suppresses matched residual
+ok 6 - R18 reference loss suppresses matched residual
+  ---
+  duration_ms: 60.966125
+  type: 'test'
+  ...
+# Subtest: R19 duplicate and packet loss recorded
+ok 7 - R19 duplicate and packet loss recorded
+  ---
+  duration_ms: 0.344511
+  type: 'test'
+  ...
+# Subtest: R19 out-of-order arrival tracked
+ok 8 - R19 out-of-order arrival tracked
+  ---
+  duration_ms: 0.13337
+  type: 'test'
+  ...
+# Subtest: R19 matched decisions use only same-channel packets arrived before decision
+ok 9 - R19 matched decisions use only same-channel packets arrived before decision
+  ---
+  duration_ms: 2.542392
+  type: 'test'
+  ...
+# Subtest: R19 future reference cannot produce an interpolated observation
+ok 10 - R19 future reference cannot produce an interpolated observation
+  ---
+  duration_ms: 0.589831
+  type: 'test'
+  ...
+# Subtest: R19 valid interpolation and explicit uncertainty components
+ok 11 - R19 valid interpolation and explicit uncertainty components
+  ---
+  duration_ms: 1.114349
+  type: 'test'
+  ...
+# Subtest: R19 rejects non-grid acquisition period
+ok 12 - R19 rejects non-grid acquisition period
+  ---
+  duration_ms: 0.467531
+  type: 'test'
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 555.1841
