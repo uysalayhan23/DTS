@@ -4,18 +4,18 @@
   "owner": "1686 dersin kaynak temelli toplu geliştirilmesi",
   "status": "ADAY",
   "candidate": {
-    "commit": "fa7cffe734c399d1ff27548969297aebbdbea9e7",
-    "tree": "ab9c73f635ecddae494c66e0dbb703d5b105640b",
-    "parent": "862b050037c3ca55e3ca2a59e9e5d5ad355c2b2d"
+    "commit": "ac3ee882c6378af455d8b61cb5251e6a7976dfaf",
+    "tree": "17ee7d4a59ee78b5f00c3f63efba6bdd6185def0",
+    "parent": "fa7cffe734c399d1ff27548969297aebbdbea9e7"
   },
-  "history": "docs/dts-integration/TUTORIAL/history/fa7cffe734c399d1ff27548969297aebbdbea9e7.json",
-  "historyBlob": "b7cb3d6f14cc7aae69b1a9e77e60d96002b717e3",
+  "history": "docs/dts-integration/TUTORIAL/history/ac3ee882c6378af455d8b61cb5251e6a7976dfaf.json",
+  "historyBlob": "72ea99fef0627a32b4150674cdec636610d8930c",
   "deltaCount": 80,
   "reportedUniqueDeveloped": 936,
   "actualSourceComparisonChangedCount": 936,
-  "previousCandidate": "862b050037c3ca55e3ca2a59e9e5d5ad355c2b2d",
+  "previousCandidate": "fa7cffe734c399d1ff27548969297aebbdbea9e7",
   "receivedIn": null,
-  "next": "BATCH29: inspect remaining op-amp 055/056 and adjacent sequential-logic outline records against original source pages; correct stale narratives and source/model differences, preserve native acceptance gates.",
+  "next": "BATCH30: inspect original sequential-logic outline sources and actual lesson graphs; correct source-specific guidance and source/model discrepancies without double counting; preserve native and independent acceptance gates.",
   "incrementalDeltaCount": 1,
   "previousReceivedIn": "b64113077970214ac4bfa9dfee53cf796187c14e",
   "preservation": {
@@ -806,5 +806,51 @@
       "archiveSha256": "3dbad103ec6bf2c570d14094d69c7849bdb2eb886c576e893bb8102fc384cc55"
     },
     "next": "BATCH29: inspect remaining op-amp 055/056 and adjacent sequential-logic outline records against original source pages; correct stale narratives and source/model differences, preserve native acceptance gates."
+  },
+  "batch29": {
+    "ids": [
+      "opamp-apps-outline-056"
+    ],
+    "improvedPreviouslyCountedIds": [
+      "opamp-apps-outline-055"
+    ],
+    "changedIds": [
+      "opamp-apps-outline-055",
+      "opamp-apps-outline-056"
+    ],
+    "supplementalCandidateCount": 1,
+    "cumulativeSupplementalCandidateCount": 197,
+    "combinedCandidateCount": 1133,
+    "remaining": 523,
+    "sourceBasedAcceptedIncrement": 0,
+    "carrier": "docs/dts-integration/TUTORIAL/carriers/ac3ee882c6378af455d8b61cb5251e6a7976dfaf/acf500c2b2fa7a00372c665d73934d917e4cf23e.blob",
+    "sourceBlob": "acf500c2b2fa7a00372c665d73934d917e4cf23e",
+    "previousHistory": "docs/dts-integration/TUTORIAL/history/fa7cffe734c399d1ff27548969297aebbdbea9e7.json",
+    "previousHistoryBlob": "b7cb3d6f14cc7aae69b1a9e77e60d96002b717e3",
+    "orderedV8": "61/61 PASS B28 exact tree layer identities; B29 final-layer delta executed on actual registry, exact blob readback",
+    "negativeGuards": "2/2 PASS",
+    "referenceArithmetic": "3/3 PASS ideal Vref-centered inverting gain only",
+    "idempotence": "PASS",
+    "registryArray": 1655,
+    "registryById": 1656,
+    "priorRegistryUnchangedExcept2": 1654,
+    "protectedFieldsUnchangedFor2": [
+      "project",
+      "steps",
+      "quiz",
+      "pedagogyReview",
+      "practiceGuide",
+      "materials"
+    ],
+    "sourceTextChecked": 2,
+    "ownTextbookFiguresInspected": 2,
+    "sourceReference": "Elektronik Atölyesi 10 (EET2024EA1007), pp. 138–140; visible figures 3.2–3.4 on p.140",
+    "sourceTopologyEquivalenceVerified": false,
+    "native": "NOT_RUN",
+    "findings": [
+      "055 already counted in 936 historical changed IDs; improved without new count",
+      "056 textbook LM741 pinout vs actual LM358P model; explicit pin differences, Vref=12V, ideal gain −4.7, limits and spare-channel caveat"
+    ],
+    "next": "BATCH30: inspect original sequential-logic outline sources and actual lesson graphs; correct source-specific guidance and source/model discrepancies without double counting; preserve native and independent acceptance gates."
   }
 }
