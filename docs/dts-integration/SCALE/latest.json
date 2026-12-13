@@ -4,28 +4,28 @@
   "owner": "Fiziksel ölçüler, terminal geometrisi, kütüphane ve çalışma uzayı oranları",
   "status": "ADAY",
   "candidate": {
-    "commit": "867a3caf9a8a06fcb6cb982bbc2ed062139ca1f1",
-    "tree": "149faad85a07341686438685723521e5c618e2e9",
-    "parent": "258c5f9b291e2d3cf8c15f9ef5cc83d033b2ba1c"
+    "commit": "ec7e46eb79c0710fbdcf03002387495b65dc291b",
+    "tree": "391a15958c934aa648a4d612e564737fffcc012f",
+    "parent": "867a3caf9a8a06fcb6cb982bbc2ed062139ca1f1"
   },
   "base": {
     "commit": "b2c7d6534a0427d99fafa1db155d1d89fbbb820f",
     "tree": "076cd1de72c66111366f3b4627f65e412ffe80f4"
   },
-  "history": "docs/dts-integration/SCALE/history/867a3caf9a8a06fcb6cb982bbc2ed062139ca1f1.json",
-  "historyBlob": "71ccdedc14237b9d891cd8d0f8d6ec1a0dfc6814",
-  "previousCandidate": "258c5f9b291e2d3cf8c15f9ef5cc83d033b2ba1c",
-  "previousHistory": "docs/dts-integration/SCALE/history/258c5f9b291e2d3cf8c15f9ef5cc83d033b2ba1c.json",
+  "history": "docs/dts-integration/SCALE/history/ec7e46eb79c0710fbdcf03002387495b65dc291b.json",
+  "historyBlob": "82cea96cb4aa3c9f548c92563268aa0aaead3c88",
+  "previousCandidate": "867a3caf9a8a06fcb6cb982bbc2ed062139ca1f1",
+  "previousHistory": "docs/dts-integration/SCALE/history/867a3caf9a8a06fcb6cb982bbc2ed062139ca1f1.json",
   "deltaCount": 10,
   "delta": {
-    "path": "docs/dts-integration/SCALE/carriers/867a3caf9a8a06fcb6cb982bbc2ed062139ca1f1/manifest.json",
-    "blob": "b401199a2cc92422c7900919c35c219d6eb596c0"
+    "path": "docs/dts-integration/SCALE/carriers/ec7e46eb79c0710fbdcf03002387495b65dc291b/manifest.json",
+    "blob": "f84708b50227ebc49373b338343e3dfd050e1e7e"
   },
   "preservation": {
-    "manifest": "docs/dts-integration/SCALE/carriers/867a3caf9a8a06fcb6cb982bbc2ed062139ca1f1/manifest.json",
-    "previousManifest": "docs/dts-integration/SCALE/carriers/258c5f9b291e2d3cf8c15f9ef5cc83d033b2ba1c/manifest.json",
-    "scope": "10 cumulative exact source carriers; B70 single incremental source; prior immutable records retained."
+    "manifest": "docs/dts-integration/SCALE/carriers/ec7e46eb79c0710fbdcf03002387495b65dc291b/manifest.json",
+    "previousManifest": "docs/dts-integration/SCALE/carriers/867a3caf9a8a06fcb6cb982bbc2ed062139ca1f1/manifest.json",
+    "scope": "10 cumulative exact source carriers; B71 single incremental source; prior immutable records retained."
   },
-  "scope": "B70 fixes loss of B69 metric documentary provenance when dimension annotations are projected into detached materialInspectionAnnotationView.labels. Conditional additive documentarySources retains exact immutable citation objects for 144 metrics / 146 sources across 115 definitions in TR/EN; all other labels, reports, SVG, discovery, legacy data and physical restrictions unchanged. 176 registered definitions; no new manufacturer review or physical acceptance.",
-  "next": "B71: verify ANA B62–B70 actual cumulative source intake; continue source-confirmed model or evidenced defect; B15/WAZ5 recovery and native/full gates remain open."
+  "scope": "B71 repairs Finder 80.01 archived drawing provenance: report now includes missing IX-2021 p.9 supplementary drawing and manufacturer family identity links. Two depth callouts 4.3 and 56.5 mm are independently measurable, with distinct bases and exact recorded page provenance across two educational coil proxies (4 metric instances, TR/EN). Prior B66 evidence reused, no new manufacturer review. 60.8 mm total, locked 18×70 mm education geometry, other states and physical/electrical limits unchanged.",
+  "next": "B72: verify ANA B62–B71 actual cumulative source intake; continue source-confirmed model or evidenced defect; B15/WAZ5 recovery and native/full gates remain open."
 }
