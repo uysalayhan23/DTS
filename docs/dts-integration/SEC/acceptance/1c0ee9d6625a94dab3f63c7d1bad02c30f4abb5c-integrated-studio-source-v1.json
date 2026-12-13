@@ -1,0 +1,93 @@
+{
+  "schema": "dts-sec-integrated-studio-source-v1",
+  "candidate": "1c0ee9d6625a94dab3f63c7d1bad02c30f4abb5c",
+  "anaCandidate": "405383463273032e7c3114580be06583f1f064aa",
+  "anaTree": "0383989aaa1c916195aa07020082c2f3f6db41e2",
+  "observedMain": "722b87bf4cb0e81d4de29eaa58365e217a3a6da3",
+  "sourceIntake": {
+    "exact": 60,
+    "total": 60
+  },
+  "environment": "Code Mode V8 isolate executing actual candidate JS and test callbacks with adapted node:test/assert, in-memory fs/path, plain-object/array clone substitute where required. Not native Node or Windows/Edge.",
+  "harnessLimitations": "Initial attempts had missing transitive CommonJS dependencies (workspace-space, conductors, probe-leads, sensors) and absent structuredClone. Recursive loading and limited plain-data clone adapter resolved harness failures. No runtime source changed. Assertion adapter uses sorted JSON deep comparison, not complete Node assert semantics.",
+  "suites": [
+    {
+      "path": "tests/security-studio.test.cjs",
+      "blob": "5b3c5b0e80097d63a94827315e3f2c959b0d4316",
+      "callbacks": 23,
+      "passed": 23,
+      "assertions": 63
+    },
+    {
+      "path": "tests/security-fire-diagnostics.test.cjs",
+      "blob": "de8a346452036fd38b50c9f72157b4cef6c52f98",
+      "callbacks": 14,
+      "passed": 14,
+      "assertions": 68
+    },
+    {
+      "path": "tests/security-fire-education.test.cjs",
+      "blob": "28b96f973429e4c04d1ab03612732a798bcd2c05",
+      "callbacks": 12,
+      "passed": 12,
+      "assertions": 45
+    },
+    {
+      "path": "tests/security-intrusion-studio.test.cjs",
+      "blob": "b6bc1faa75be25de22cd262cc5e3968c9f0ddcca",
+      "callbacks": 19,
+      "passed": 19,
+      "assertions": 101
+    },
+    {
+      "path": "tests/security-intrusion-measurements.test.cjs",
+      "blob": "c9debf9b555a547880dba9dc3b87b8d0182405ea",
+      "callbacks": 18,
+      "passed": 18,
+      "assertions": 46
+    },
+    {
+      "path": "tests/security-access.test.cjs",
+      "blob": "d9a2314bb8e1d83956b91301842497150c6fad83",
+      "callbacks": 21,
+      "passed": 21,
+      "assertions": 79
+    },
+    {
+      "path": "tests/security-access-education.test.cjs",
+      "blob": "d6f053e528315f390e6fc1c92dc52102a3b8fab6",
+      "callbacks": 15,
+      "passed": 15,
+      "assertions": 43
+    },
+    {
+      "path": "tests/security-studio-guided.test.cjs",
+      "blob": "1c955fe7849e454438b7a0ba658dff4dece579b7",
+      "callbacks": 13,
+      "passed": 13,
+      "assertions": 131
+    },
+    {
+      "path": "tests/security-guided-experiment.test.cjs",
+      "blob": "793352932b86e43ea22394e26ce2bd4c79c9f03d",
+      "callbacks": 7,
+      "passed": 7,
+      "assertions": 273
+    }
+  ],
+  "totals": {
+    "suites": 9,
+    "callbacks": 142,
+    "passed": 142,
+    "assertions": 849
+  },
+  "scope": "Model and educational scenarios for fire, intrusion, access and guided exercises. Not full regression or physical installation validation.",
+  "openGates": [
+    "Remaining source regression suites",
+    "Native Windows/Edge, file://",
+    "CGI Q1–Q4",
+    "package/CRC and final release (ANA)",
+    "late R27 444-source original recovery BLOCKED"
+  ],
+  "next": "Target remaining source suites for addressable modules, input/output, supervision, power and advanced training labs; prioritize proven product defects, no repeated passed scope unless source changes."
+}
