@@ -445,6 +445,27 @@
     }
   ],
   "latestLaneIntake": {
+    "candidate": "b03eae20b2a163f99fb48822ef7eda4279ce590d",
+    "history": "docs/dts-integration/ANA/history/b03eae20b2a163f99fb48822ef7eda4279ce590d.json",
+    "received": {
+      "LAB": "4e087f45fbfe45e697eb647fcc6d51cf1212b791",
+      "SEN": "da376ccef1c2780c40e84322cdb5119b62e70387",
+      "SEC": "3e8c606141f7b195f4b8231908be4f67f75a1c9d",
+      "SCALE": "bfefd35ee9f66be7e375e6ea90fc3e18c7106603",
+      "TUTORIAL": "21b2a420cb84cdc2c0499409169602def4b48fec"
+    },
+    "scope": {
+      "LAB": "Unchanged; EDU11 execution and standalone native open.",
+      "SEN": "V63 unchanged; historical 525 evidence.",
+      "SEC": "Unchanged; 530 targeted previous lesson evidence retained; full suites open.",
+      "SCALE": "B50–B52 cumulative exact; 23 real mapped definitions, 40 targeted checks pass; Omron, Telemecanique, Baumer and P+F new nominal envelopes; XS112 50/49 discrepancy remains unresolved, no fit or physical binding. Independent manufacturer PDF and native NOT_RUN.",
+      "TUTORIAL": "Unchanged; 35/61 historical, ordered loader and AE open; AG unactivated."
+    },
+    "exact": 1,
+    "merged": 1,
+    "native": "NOT_RUN"
+  },
+  "previousLaneIntake": {
     "candidate": "54fef891cd0e844ac7c156a7cca1a83764f61185",
     "history": "docs/dts-integration/ANA/history/54fef891cd0e844ac7c156a7cca1a83764f61185.json",
     "received": {
@@ -462,27 +483,6 @@
       "TUTORIAL": "AD exact Colpitts concept; syntax only; specialist historical 35/61, AE next, AG review unactivated, unique 936 unchanged."
     },
     "exact": 4,
-    "merged": 1,
-    "native": "NOT_RUN"
-  },
-  "previousLaneIntake": {
-    "candidate": "ce7bb7c706a157aca0b9f0d2b0ce92181af2aa23",
-    "history": "docs/dts-integration/ANA/history/ce7bb7c706a157aca0b9f0d2b0ce92181af2aa23.json",
-    "received": {
-      "LAB": "4e087f45fbfe45e697eb647fcc6d51cf1212b791",
-      "SEN": "da376ccef1c2780c40e84322cdb5119b62e70387",
-      "SEC": "b07f6559fa589419a3d8393f93b907f77e8b44e7",
-      "SCALE": "7511b8ec90824ce37fc922f5ae0e66c18cef9fc4",
-      "TUTORIAL": "31e0ef1b298ae84085bdd1afc1a464eca7f7b494"
-    },
-    "scope": {
-      "LAB": "EDU11 corrected active test exact; runtime test execution NOT_RUN; prior original retained by earlier anchor.",
-      "SEN": "V63 four exact incremental sources; normalized residual and volume budget 4/4, 217 assertions actual-source V8 synthetic/model; no native.",
-      "SEC": "Two exact academy source/test paths; syntax only, affected navigation/teaching suites NOT_RUN.",
-      "SCALE": "B46–B47 cumulative exact physical metadata; syntax only; B45 preserved in 514 chain; new model inspection and independent source checks NOT_RUN.",
-      "TUTORIAL": "BATCH09–10 AC/AG exact; syntax only; specialist 34/61 historical, AD next; AG review-unactivated variants not approved for activation, unique 936 unchanged."
-    },
-    "exact": 10,
     "merged": 1,
     "native": "NOT_RUN"
   }

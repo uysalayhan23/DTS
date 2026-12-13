@@ -1,0 +1,111 @@
+{
+  "schema": "dts-ana-history-v1",
+  "candidate": {
+    "commit": "b03eae20b2a163f99fb48822ef7eda4279ce590d",
+    "tree": "6d166e2f1c64ed3dd13f12aa6ec1e0c04dd4d3b5",
+    "parent": "54fef891cd0e844ac7c156a7cca1a83764f61185"
+  },
+  "previousCandidate": "54fef891cd0e844ac7c156a7cca1a83764f61185",
+  "base": {
+    "commit": "9aef4d18cc50658548844fa9416f73ebcba7d9e1",
+    "tree": "0c6eedd0e6071b2d24c53dcb88a58fb8b3614db5"
+  },
+  "received": {
+    "LAB": "4e087f45fbfe45e697eb647fcc6d51cf1212b791",
+    "SEN": "da376ccef1c2780c40e84322cdb5119b62e70387",
+    "SEC": "3e8c606141f7b195f4b8231908be4f67f75a1c9d",
+    "SCALE": "bfefd35ee9f66be7e375e6ea90fc3e18c7106603",
+    "TUTORIAL": "21b2a420cb84cdc2c0499409169602def4b48fec"
+  },
+  "deltaCount": 375,
+  "overlayOperations": 532,
+  "changes": [
+    {
+      "lane": "ANA",
+      "path": "dist/index.html",
+      "before": {
+        "sha": "9831a18fbf71a70480501bed9c9af788ec7f061d",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "a12ae1adf3da9826cb3496a7e67aece0a6dfa9f0",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "lane": "SCALE",
+      "path": "dist/physical-metadata.js",
+      "before": {
+        "sha": "407c69559cbf543adbd47f33302cabc82b2e1dc7",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "285245bd4a944179de8557921595cd7b704b06d9",
+        "mode": "100644",
+        "type": "blob"
+      }
+    }
+  ],
+  "evidence": {
+    "files": 5521,
+    "deltaCount": 375,
+    "overlayOperations": 532,
+    "changes": 2,
+    "added": 0,
+    "replaced": 2,
+    "deleted": 0,
+    "exact": 1,
+    "treeMismatch": 0,
+    "treeVerification": "Only dist changed; exactly index and physical metadata changed; all other direct child and root hashes preserved.",
+    "targeted": {
+      "SCALE": {
+        "checks": 40,
+        "pass": 40,
+        "mappedDefinitions": 23,
+        "environment": "V8 actual workspace/library/Arduino/physical metadata sources; reference state, dimensions, negative brand/model/space guards",
+        "independentPDF": "NOT_RUN",
+        "native": "NOT_RUN"
+      }
+    },
+    "laneIntake": {
+      "LAB": "Unchanged; EDU11 execution and standalone native open.",
+      "SEN": "V63 unchanged; historical 525 evidence.",
+      "SEC": "Unchanged; 530 targeted previous lesson evidence retained; full suites open.",
+      "SCALE": "B50–B52 cumulative exact; 23 real mapped definitions, 40 targeted checks pass; Omron, Telemecanique, Baumer and P+F new nominal envelopes; XS112 50/49 discrepancy remains unresolved, no fit or physical binding. Independent manufacturer PDF and native NOT_RUN.",
+      "TUTORIAL": "Unchanged; 35/61 historical, ordered loader and AE open; AG unactivated."
+    },
+    "native": "NOT_RUN",
+    "sourceCandidates": {
+      "LAB": "4e087f45fbfe45e697eb647fcc6d51cf1212b791",
+      "SEN": "da376ccef1c2780c40e84322cdb5119b62e70387",
+      "SEC": "3e8c606141f7b195f4b8231908be4f67f75a1c9d",
+      "SCALE": "bfefd35ee9f66be7e375e6ea90fc3e18c7106603",
+      "TUTORIAL": "21b2a420cb84cdc2c0499409169602def4b48fec"
+    }
+  },
+  "openGates": {
+    "fullRegression": "NOT_RUN",
+    "check": "NOT_RUN",
+    "lessonGate": "NOT_RUN",
+    "package": "NOT_RUN",
+    "crc": "NOT_RUN",
+    "windowsEdge": "NOT_RUN",
+    "publication": "NOT_DONE"
+  },
+  "next": "Verify live identities; receive new expert changes only. Execute EDU11 split model/page tests, SEC affected suites, SCALE B50–B52 actual inspector and basis comparisons, TUTORIAL ordered loader and AE mismatch. Keep XS112 discrepancy, AG unactivated, all recovery gates and native/full regression/check/gate/package/CRC/CGI open. No runtime publication. FINAL LOCKED single complete transfer with verified archival access.",
+  "anchors": [
+    {
+      "path": "dist/index.html",
+      "sha": "a12ae1adf3da9826cb3496a7e67aece0a6dfa9f0",
+      "anchor": "docs/dts-integration/ANA/carriers/b03eae20b2a163f99fb48822ef7eda4279ce590d/a12ae1adf3da9826cb3496a7e67aece0a6dfa9f0.blob"
+    },
+    {
+      "path": "dist/physical-metadata.js",
+      "sha": "285245bd4a944179de8557921595cd7b704b06d9",
+      "anchor": "docs/dts-integration/ANA/carriers/b03eae20b2a163f99fb48822ef7eda4279ce590d/285245bd4a944179de8557921595cd7b704b06d9.blob"
+    }
+  ]
+}

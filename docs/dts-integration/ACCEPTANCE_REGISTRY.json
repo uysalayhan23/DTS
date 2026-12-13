@@ -1,7 +1,7 @@
 {
   "schema": "dts-acceptance-v1",
   "owner": "ANA",
-  "candidate": "54fef891cd0e844ac7c156a7cca1a83764f61185",
+  "candidate": "b03eae20b2a163f99fb48822ef7eda4279ce590d",
   "historical": {
     "R60": "isolated Windows 10/10; see qa/ana-r60-remote/R60-FINAL-ACCEPTANCE.md",
     "LAB": "13755 historical targeted"
@@ -578,6 +578,43 @@
         "SCALE": "4b6f1af73f67b980ee9a2e2864c676fd18a1e98d",
         "TUTORIAL": "21b2a420cb84cdc2c0499409169602def4b48fec"
       }
+    },
+    "ana532": {
+      "files": 5521,
+      "deltaCount": 375,
+      "overlayOperations": 532,
+      "changes": 2,
+      "added": 0,
+      "replaced": 2,
+      "deleted": 0,
+      "exact": 1,
+      "treeMismatch": 0,
+      "treeVerification": "Only dist changed; exactly index and physical metadata changed; all other direct child and root hashes preserved.",
+      "targeted": {
+        "SCALE": {
+          "checks": 40,
+          "pass": 40,
+          "mappedDefinitions": 23,
+          "environment": "V8 actual workspace/library/Arduino/physical metadata sources; reference state, dimensions, negative brand/model/space guards",
+          "independentPDF": "NOT_RUN",
+          "native": "NOT_RUN"
+        }
+      },
+      "laneIntake": {
+        "LAB": "Unchanged; EDU11 execution and standalone native open.",
+        "SEN": "V63 unchanged; historical 525 evidence.",
+        "SEC": "Unchanged; 530 targeted previous lesson evidence retained; full suites open.",
+        "SCALE": "B50–B52 cumulative exact; 23 real mapped definitions, 40 targeted checks pass; Omron, Telemecanique, Baumer and P+F new nominal envelopes; XS112 50/49 discrepancy remains unresolved, no fit or physical binding. Independent manufacturer PDF and native NOT_RUN.",
+        "TUTORIAL": "Unchanged; 35/61 historical, ordered loader and AE open; AG unactivated."
+      },
+      "native": "NOT_RUN",
+      "sourceCandidates": {
+        "LAB": "4e087f45fbfe45e697eb647fcc6d51cf1212b791",
+        "SEN": "da376ccef1c2780c40e84322cdb5119b62e70387",
+        "SEC": "3e8c606141f7b195f4b8231908be4f67f75a1c9d",
+        "SCALE": "bfefd35ee9f66be7e375e6ea90fc3e18c7106603",
+        "TUTORIAL": "21b2a420cb84cdc2c0499409169602def4b48fec"
+      }
     }
   },
   "gates": {
@@ -589,5 +626,5 @@
     "windowsEdge": "NOT_RUN",
     "publication": "NOT_DONE"
   },
-  "notes": "5521 files; 375 distinct paths; 530 operations; 5 changes; 3/3 parse; 19/19 reference definitions, SEC previous lesson 1/1 (9 assertions); native/full gates NOT_RUN."
+  "notes": "5521 files; 375 distinct paths; 532 operations; SCALE 40/40 actual-source checks, 23 definitions; full/native gates NOT_RUN."
 }
