@@ -15,7 +15,7 @@
   "actualSourceComparisonChangedCount": 936,
   "previousCandidate": "3f3ecb99ec325cf3882b6f59591740b6d1be0840",
   "receivedIn": null,
-  "next": "Recover remaining 15 original source paths; obtain HP27 100-source ZIP again or rebuild from its exact archive and patch references only if needed for unified local test execution. Do not regenerate already verified sources. Combine HP28 exact delta; verify all 116 simultaneously and dynamic closure before five original SEC native tests.",
+  "next": "Recover only remaining six exact originals, using R60 archive and original blob differences where compact; do not rescan completed sources. Obtain HP27 package via exact file access or reconstruct only for unified local execution. Combine HP29 10-source ZIP; verify simultaneous 116/116 and dynamic dependency closure, then execute five unchanged native tests. Resume source-based bulk lesson development immediately after this bounded gate; if access remains blocked, explicitly preserve NOT_RUN and identify the unresolved transfer blocker rather than repeating scans.",
   "incrementalDeltaCount": 10,
   "previousReceivedIn": "5de8cc3a8cb5bcd67655c6355e1d233b791126c9",
   "preservation": {
@@ -85,6 +85,24 @@
           "bytes": 7145,
           "sha256": "4515625323dd6dbe4d48b6b9a5ecf3c650572c4e18b4826e763d9d856681793e",
           "crc": "PASS",
+          "libraryUpload": "NOT_ATTEMPTED_KNOWN_CAPACITY_BLOCKER"
+        },
+        "native": "NOT_RUN"
+      },
+      "localRecovery29": {
+        "manifest": "docs/dts-integration/TUTORIAL/carriers/a65defa06b6e17502e3e13a9175a3ecf12bbfe4e/native-dependencies/local-recovery-29.json",
+        "manifestBlob": "724387064f91b88897e004de383132da6aeb0ded",
+        "newVerified": 9,
+        "cumulativeHistoricalVerified": 110,
+        "missing": 6,
+        "package": {
+          "name": "DTS-TUTORIAL-HP29-Exact-Recovery-10.zip",
+          "conversationFileId": "file_00000000a79481f48acb592201e74893",
+          "bytes": 304280,
+          "sha256": "02d6bad5ac8280083a0fc933e17049d2e955a737be9b0ecb65a9b61ff2da318e",
+          "crc": "PASS",
+          "extractedGitBlobCheck": "10/10 PASS",
+          "reportSha256": "b417d8b1bf073a3eb72457b3580e8040ef4bddbd88f28cbfc80433fed6756fa9",
           "libraryUpload": "NOT_ATTEMPTED_KNOWN_CAPACITY_BLOCKER"
         },
         "native": "NOT_RUN"

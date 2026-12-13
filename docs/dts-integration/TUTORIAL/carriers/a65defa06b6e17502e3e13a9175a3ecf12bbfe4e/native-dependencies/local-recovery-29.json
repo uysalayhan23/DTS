@@ -1,0 +1,149 @@
+{
+  "schema": "dts-tutorial-local-native-recovery-v1",
+  "round": "HISTORICAL-PRESERVATION-29",
+  "candidate": "a65defa06b6e17502e3e13a9175a3ecf12bbfe4e",
+  "snapshotTree": "0d4a6a4e7f7058fad039a8ed38ded499e6c309c5",
+  "previousManifest": "docs/dts-integration/TUTORIAL/carriers/a65defa06b6e17502e3e13a9175a3ecf12bbfe4e/native-dependencies/local-recovery-28.json",
+  "previousManifestBlob": "1433b916b2a604c5aa598ee91539f7747de2031a",
+  "preflight": {
+    "commit": "7013db820f5091da050e0c43ae672df06eda345f",
+    "tree": "3b5c7a73a441b79be1d50543439d222f3f69fff2",
+    "parent": "758a4f0f2254a24ffa9f03d65d4fba4588aba41f"
+  },
+  "previousVerified": 101,
+  "newVerified": 9,
+  "cumulativeHistoricalVerified": 110,
+  "missing": 6,
+  "verifiedNew": [
+    {
+      "path": "dist/conductors.js",
+      "sha": "aac42a6de6fcdc17f96ce5f31207495db8761726",
+      "size": 37977,
+      "sha256": "6657a2a6af8d2ed0a2cb0065a9b25671124e44cb9d3702253d0d4bfc87d488ae",
+      "method": "original blob comparison and exact local archive delta replay"
+    },
+    {
+      "path": "dist/energy37r5-control.js",
+      "sha": "89d25216a1bc95f2319d9511d8ae3f220516638d",
+      "size": 19302,
+      "sha256": "f8070f1bb384481c974f2fcbb929f9d391b6cc1c68b7bb8f180eeb242e58c991",
+      "method": "original blob comparison and exact local archive delta replay"
+    },
+    {
+      "path": "dist/energy37r6-measure.js",
+      "sha": "cd558b5668517943f4ebbf4732982a50aafa7dc8",
+      "size": 20859,
+      "sha256": "08bd26eb150c2f67569bdde04f0481883fb13aaf6dd871483a52704024466f47",
+      "method": "original blob comparison and exact local archive delta replay"
+    },
+    {
+      "path": "dist/energy37r7-adc.js",
+      "sha": "0cacc5b6624c42242b90e561f1276cc790c0452e",
+      "size": 25265,
+      "sha256": "eedf30ea5f3cb835c34b822ef9cebef87c75cbf335886275b60bcd76ecb15c3e",
+      "method": "original blob comparison and exact local archive delta replay"
+    },
+    {
+      "path": "dist/energy37r8-clock.js",
+      "sha": "0b6f8c4480ce0312e23e845a10015092c5ba06e0",
+      "size": 32055,
+      "sha256": "4d193cb5034cb747f97735a7862463c01a52ab76af5345fdd2910d33e3023c81",
+      "method": "original blob comparison and exact local archive delta replay"
+    },
+    {
+      "path": "dist/energy37r9-scan.js",
+      "sha": "85135fbd7c064bc0b4aeaca9e621de834e2af71d",
+      "size": 20324,
+      "sha256": "1c0ae3b4dc96b12e4ea78bbc634bfb689ccd749e762c90f97ecb498aadd37a8c",
+      "method": "original blob comparison and exact local archive delta replay"
+    },
+    {
+      "path": "dist/index.html",
+      "sha": "19f5350eb89a4121c3d407dfb9dda3cf4ba47912",
+      "size": 80733,
+      "sha256": "ea772e8e62dfc26f5ec5464c261c3b9f62902e97481665264d9acbe27f821c70",
+      "method": "direct original archived bytes"
+    },
+    {
+      "path": "dist/tutorial-next-batch-i.js",
+      "sha": "84317b8ed5389e44c8f6b826c95ab459556486f6",
+      "size": 33877,
+      "sha256": "7f7ed462aea4fd6ba301d76ceeede81c23744b8b55889ffe9a8f56020de59491",
+      "method": "original blob comparison and exact local archive delta replay"
+    },
+    {
+      "path": "dist/tutorial-practice-guide-batch-n.js",
+      "sha": "8265fbe3c3f2f2775f07f5a7ab00a5e02aa54885",
+      "size": 803728,
+      "sha256": "62219ecc324a5be3c5d5fa16f1c3151bb616f80777dd58d12c69b0fa1d54cf77",
+      "method": "original blob comparison and exact local archive delta replay"
+    }
+  ],
+  "missingPaths": [
+    {
+      "path": "dist/app.js",
+      "sha": "961b4b97a06f51938a07d5101649be1c537233a8",
+      "size": 252010
+    },
+    {
+      "path": "dist/arduino-library.js",
+      "sha": "946241822f515a112e77790925bbc23c3789b4b2",
+      "size": 131788
+    },
+    {
+      "path": "dist/arduino-runtime.js",
+      "sha": "b95d6b7f250680f7148a4b4b52cc80f7489c130e",
+      "size": 117464
+    },
+    {
+      "path": "dist/sensors.js",
+      "sha": "89dbee12a709447377c9b0d46c5c6e48428e871f",
+      "size": 22131
+    },
+    {
+      "path": "dist/simulation.js",
+      "sha": "5d44e9d705791903987af849b035a3a669c87f0d",
+      "size": 144902
+    },
+    {
+      "path": "dist/tutorial-pedagogy.js",
+      "sha": "d4865e5dbb951e04e4effcd93bbf0c75d717d7bd",
+      "size": 1888093
+    }
+  ],
+  "remoteSnapshotTreeComparison": "116/116 path/mode/blob/size PASS; not local execution",
+  "sourceArtifacts": [
+    {
+      "id": 16534413389,
+      "head": "1825426b51acecc1d06232fc3b330728a542374c",
+      "method": "existing archived product transfer read only; no new Actions or rerun"
+    },
+    {
+      "id": 16552330999,
+      "method": "existing archived product read only, no new matches"
+    }
+  ],
+  "archiveR3FileId": "file_0000000098ec82108f3ae25301db6e49",
+  "previousHP28Package": {
+    "verifiedActualFileId": "file_00000000b4f481f48afd772cb00f17ca",
+    "sha256": "4515625323dd6dbe4d48b6b9a5ecf3c650572c4e18b4826e763d9d856681793e",
+    "includedInNewPackage": true,
+    "note": "HP28 manifest file ID differs; use actual exported file reference above."
+  },
+  "package": {
+    "name": "DTS-TUTORIAL-HP29-Exact-Recovery-10.zip",
+    "conversationFileId": "file_00000000a79481f48acb592201e74893",
+    "bytes": 304280,
+    "sha256": "02d6bad5ac8280083a0fc933e17049d2e955a737be9b0ecb65a9b61ff2da318e",
+    "crc": "PASS",
+    "extractedGitBlobCheck": "10/10 PASS",
+    "reportSha256": "b417d8b1bf073a3eb72457b3580e8040ef4bddbd88f28cbfc80433fed6756fa9",
+    "libraryUpload": "NOT_ATTEMPTED_KNOWN_CAPACITY_BLOCKER"
+  },
+  "previousHP27PackageAccess": "100/100 historical proof retained; unified local access pending",
+  "native": "NOT_RUN",
+  "node": "v22.16.0",
+  "historicalNative": "46/46 prior historical only",
+  "SC331": "OPEN/REVIEW",
+  "next": "Recover only remaining six exact originals, using R60 archive and original blob differences where compact; do not rescan completed sources. Obtain HP27 package via exact file access or reconstruct only for unified local execution. Combine HP29 10-source ZIP; verify simultaneous 116/116 and dynamic dependency closure, then execute five unchanged native tests. Resume source-based bulk lesson development immediately after this bounded gate; if access remains blocked, explicitly preserve NOT_RUN and identify the unresolved transfer blocker rather than repeating scans."
+}
