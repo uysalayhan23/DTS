@@ -15,7 +15,7 @@
   "actualSourceComparisonChangedCount": 936,
   "previousCandidate": "3f3ecb99ec325cf3882b6f59591740b6d1be0840",
   "receivedIn": null,
-  "next": "Recover only remaining six exact originals, using R60 archive and original blob differences where compact; do not rescan completed sources. Obtain HP27 package via exact file access or reconstruct only for unified local execution. Combine HP29 10-source ZIP; verify simultaneous 116/116 and dynamic dependency closure, then execute five unchanged native tests. Resume source-based bulk lesson development immediately after this bounded gate; if access remains blocked, explicitly preserve NOT_RUN and identify the unresolved transfer blocker rather than repeating scans.",
+  "next": "Recover only four remaining exact originals via original Git blob deltas (do not rescan already examined archives); use exact SHA checks, combine HP30 12-source ZIP with HP27 exact files only when unified native execution becomes possible. If transfer remains blocked, keep native NOT_RUN and explicitly separate that gate from independent source-based bulk lesson development, per acceptance protocol; do not repeatedly spend turns on unchanged access failures. Never claim acceptance or publish runtime without all required evidence.",
   "incrementalDeltaCount": 10,
   "previousReceivedIn": "5de8cc3a8cb5bcd67655c6355e1d233b791126c9",
   "preservation": {
@@ -103,6 +103,23 @@
           "crc": "PASS",
           "extractedGitBlobCheck": "10/10 PASS",
           "reportSha256": "b417d8b1bf073a3eb72457b3580e8040ef4bddbd88f28cbfc80433fed6756fa9",
+          "libraryUpload": "NOT_ATTEMPTED_KNOWN_CAPACITY_BLOCKER"
+        },
+        "native": "NOT_RUN"
+      },
+      "localRecovery30": {
+        "manifest": "docs/dts-integration/TUTORIAL/carriers/a65defa06b6e17502e3e13a9175a3ecf12bbfe4e/native-dependencies/local-recovery-30.json",
+        "manifestBlob": "d037e2490b02f8f7abe4ed299724998329515155",
+        "newVerified": 2,
+        "cumulativeHistoricalVerified": 112,
+        "missing": 4,
+        "package": {
+          "name": "DTS-TUTORIAL-HP30-Exact-Recovery-12.zip",
+          "conversationFileId": "file_0000000047c48210b36024acfb2f3ed7",
+          "bytes": 380857,
+          "sha256": "d2e668c91b7b92228ab5a7ace5236cc4c8e6e36ffd138d84cd635a92aa5f74e8",
+          "crc": "PASS",
+          "extractedGitBlobCheck": "12/12 PASS",
           "libraryUpload": "NOT_ATTEMPTED_KNOWN_CAPACITY_BLOCKER"
         },
         "native": "NOT_RUN"
