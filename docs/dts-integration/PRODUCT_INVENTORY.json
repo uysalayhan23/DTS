@@ -445,6 +445,44 @@
     }
   ],
   "latestLaneIntake": {
+    "candidate": "64bd3787bdc0e7b3644fc77607311b012c0b92a1",
+    "history": "docs/dts-integration/ANA/history/64bd3787bdc0e7b3644fc77607311b012c0b92a1.json",
+    "received": {
+      "LAB": "e1931106b0030c894d6ade01c96cf0f054e591bb",
+      "SEN": "bac22b1cb2e7d31458e53f134ee0a11ac3eaa55f",
+      "SEC": "ba5b7d9c7426fe8414aa52c3a5c206523310bf07",
+      "SCALE": "4a89ef176cbfe8f9aabcc38d92467168ead2b6fa",
+      "TUTORIAL": "21b2a420cb84cdc2c0499409169602def4b48fec"
+    },
+    "scope": {
+      "LAB": "3 exact incremental source replacements: immutable unsaved JSON export handoff, new-file-only policy, issued-record provenance, bounded count/filter. 309/309 original assertions, UI parse only; actual native file save and storage NOT_RUN.",
+      "SEN": "21 exact R18/R19/R20/R23 sources, 12 added/9 replaced; 12 original suites, 530392 assertions executed in V8 with recursive module loading and assertion/fs/path/console adapters and synthetic DOM as supplied by tests; no source edits. Native actual DOM not run.",
+      "SEC": "11 exact replacements (6 runtime, 5 original tests) academy foundation, inspector, teaching, guided experiments; 74/74 cases, 10468 assertions. V8 original test source with local adapters for node:test/assert/fs/path/vm (Function context, not actual Node VM) and synthetic DOM. Native and full gates NOT_RUN.",
+      "SCALE": "B62–B84 cumulative exact physical metadata, ANA cache revision alignment; 176 definitions, 1585+13=1598 targeted actual-source V8 assertions. Wenglor U1KT003 housing 12×32×16 mm, documentary cable 200 mm, front diameter 11.4, hole diameter 3.2, pitch 26.8 mm; specialist B84 PDF review provenance retained, no independent PDF or native acceptance. Eight other cumulative SCALE paths already present; historical ANA Arduino adaptation retained (42d5d95c283992b319e4e6e7dcea882e5ef1c802 vs specialist b2fd610018bb1ac37467687f5d0b72755b8bd392), no new specialist Arduino delta since B61. No coordinate, machining, fit or electrical credit.",
+      "TUTORIAL": "Unchanged; 35/61 historical, ordered loader/AE open; AG unactivated."
+    },
+    "exact": 3,
+    "merged": 0,
+    "native": "NOT_RUN",
+    "anchors": [
+      {
+        "path": "dist/tutorial-labs-wiring-tasks-model.js",
+        "sha": "ffbf55fd4d66c4f656d993ba2969dafb66a0e5d1",
+        "anchor": "docs/dts-integration/ANA/carriers/64bd3787bdc0e7b3644fc77607311b012c0b92a1/ffbf55fd4d66c4f656d993ba2969dafb66a0e5d1.blob"
+      },
+      {
+        "path": "dist/tutorial-labs-wiring-tasks.js",
+        "sha": "050d814ce21ef3f5f953ab40154ba6c2f6209db4",
+        "anchor": "docs/dts-integration/ANA/carriers/64bd3787bdc0e7b3644fc77607311b012c0b92a1/050d814ce21ef3f5f953ab40154ba6c2f6209db4.blob"
+      },
+      {
+        "path": "tests/tutorial-labs-wiring-tasks.test.cjs",
+        "sha": "e8db14028b1ab21b2826c6e4b205ae3ea9e58d75",
+        "anchor": "docs/dts-integration/ANA/carriers/64bd3787bdc0e7b3644fc77607311b012c0b92a1/e8db14028b1ab21b2826c6e4b205ae3ea9e58d75.blob"
+      }
+    ]
+  },
+  "previousLaneIntake": {
     "candidate": "5ec342414b4a02e012b49401a6342b520ec541b5",
     "history": "docs/dts-integration/ANA/history/5ec342414b4a02e012b49401a6342b520ec541b5.json",
     "received": {
@@ -519,39 +557,6 @@
         "path": "tests/tutorial-labs-wiring-tasks.test.cjs",
         "sha": "c29c451e26b7adf29b9fa2dfff8d78b22fa3f2c1",
         "anchor": "docs/dts-integration/ANA/carriers/5ec342414b4a02e012b49401a6342b520ec541b5/c29c451e26b7adf29b9fa2dfff8d78b22fa3f2c1.blob"
-      }
-    ]
-  },
-  "previousLaneIntake": {
-    "candidate": "844d063088c13003b7eba65f62a6bd50ae3f1bcc",
-    "history": "docs/dts-integration/ANA/history/844d063088c13003b7eba65f62a6bd50ae3f1bcc.json",
-    "received": {
-      "LAB": "9a26b38e01fbac34e864ebf612107f17fd8d1fbb",
-      "SEN": "bac22b1cb2e7d31458e53f134ee0a11ac3eaa55f",
-      "SEC": "ba5b7d9c7426fe8414aa52c3a5c206523310bf07",
-      "SCALE": "4a89ef176cbfe8f9aabcc38d92467168ead2b6fa",
-      "TUTORIAL": "21b2a420cb84cdc2c0499409169602def4b48fec"
-    },
-    "scope": {
-      "LAB": "R12 workshop payload guard and accessible failure message; two anchored single replacements retaining ANA navigation; exact specialist test; 14/14 cases, 165/165 assertions in V8 synthetic DOM, native NOT_RUN.",
-      "SEN": "21 exact R18/R19/R20/R23 sources, 12 added/9 replaced; 12 original suites, 530392 assertions executed in V8 with recursive module loading and assertion/fs/path/console adapters and synthetic DOM as supplied by tests; no source edits. Native actual DOM not run.",
-      "SEC": "11 exact replacements (6 runtime, 5 original tests) academy foundation, inspector, teaching, guided experiments; 74/74 cases, 10468 assertions. V8 original test source with local adapters for node:test/assert/fs/path/vm (Function context, not actual Node VM) and synthetic DOM. Native and full gates NOT_RUN.",
-      "SCALE": "B62–B84 cumulative exact physical metadata, ANA cache revision alignment; 176 definitions, 1585+13=1598 targeted actual-source V8 assertions. Wenglor U1KT003 housing 12×32×16 mm, documentary cable 200 mm, front diameter 11.4, hole diameter 3.2, pitch 26.8 mm; specialist B84 PDF review provenance retained, no independent PDF or native acceptance. Eight other cumulative SCALE paths already present; historical ANA Arduino adaptation retained (42d5d95c283992b319e4e6e7dcea882e5ef1c802 vs specialist b2fd610018bb1ac37467687f5d0b72755b8bd392), no new specialist Arduino delta since B61. No coordinate, machining, fit or electrical credit.",
-      "TUTORIAL": "Unchanged; 35/61 historical, ordered loader/AE open; AG unactivated."
-    },
-    "exact": 1,
-    "merged": 1,
-    "native": "NOT_RUN",
-    "anchors": [
-      {
-        "path": "dist/index.html",
-        "sha": "e274e4351dbfee26100482d2f3f0ae16b3a4a096",
-        "anchor": "docs/dts-integration/ANA/carriers/844d063088c13003b7eba65f62a6bd50ae3f1bcc/e274e4351dbfee26100482d2f3f0ae16b3a4a096.blob"
-      },
-      {
-        "path": "dist/physical-metadata.js",
-        "sha": "77831f70bb05b751bfbfe858879934d57ef0fe63",
-        "anchor": "docs/dts-integration/ANA/carriers/844d063088c13003b7eba65f62a6bd50ae3f1bcc/77831f70bb05b751bfbfe858879934d57ef0fe63.blob"
       }
     ]
   }
