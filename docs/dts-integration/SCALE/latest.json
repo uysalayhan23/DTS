@@ -4,28 +4,28 @@
   "owner": "Fiziksel ölçüler, terminal geometrisi, kütüphane ve çalışma uzayı oranları",
   "status": "ADAY",
   "candidate": {
-    "commit": "a1823a5b2cd4810acf6e98a0b51b7a7a2c062ac7",
-    "tree": "fe884dd26f4a5d758aa19c47b5505bf3db9fa3b6",
-    "parent": "1b4a0ae3f1fdc2161ca7f306a7534ac5f0289b23"
+    "commit": "91e0542cb358ba807f55527c1329b10189c289a9",
+    "tree": "5c2a51fc4ae7f02a07efbd851fbc8e27c199f717",
+    "parent": "a1823a5b2cd4810acf6e98a0b51b7a7a2c062ac7"
   },
   "base": {
     "commit": "b2c7d6534a0427d99fafa1db155d1d89fbbb820f",
     "tree": "076cd1de72c66111366f3b4627f65e412ffe80f4"
   },
-  "history": "docs/dts-integration/SCALE/history/a1823a5b2cd4810acf6e98a0b51b7a7a2c062ac7.json",
-  "historyBlob": "ae92f4bfccf8b448a584e89fa92cd0f30f8e6c59",
-  "previousCandidate": "1b4a0ae3f1fdc2161ca7f306a7534ac5f0289b23",
-  "previousHistory": "docs/dts-integration/SCALE/history/1b4a0ae3f1fdc2161ca7f306a7534ac5f0289b23.json",
+  "history": "docs/dts-integration/SCALE/history/91e0542cb358ba807f55527c1329b10189c289a9.json",
+  "historyBlob": "55d663831d2d625ae31b0f0c683fcbda4435842c",
+  "previousCandidate": "a1823a5b2cd4810acf6e98a0b51b7a7a2c062ac7",
+  "previousHistory": "docs/dts-integration/SCALE/history/a1823a5b2cd4810acf6e98a0b51b7a7a2c062ac7.json",
   "deltaCount": 10,
   "delta": {
-    "path": "docs/dts-integration/SCALE/carriers/a1823a5b2cd4810acf6e98a0b51b7a7a2c062ac7/manifest.json",
-    "blob": "41d0fc19fdcc32af3c28647bd6b7c38637c74509"
+    "path": "docs/dts-integration/SCALE/carriers/91e0542cb358ba807f55527c1329b10189c289a9/manifest.json",
+    "blob": "28fb4ef41b8c09b2a9ec9db844a123234a99f08d"
   },
   "preservation": {
-    "manifest": "docs/dts-integration/SCALE/carriers/a1823a5b2cd4810acf6e98a0b51b7a7a2c062ac7/manifest.json",
-    "previousManifest": "docs/dts-integration/SCALE/carriers/1b4a0ae3f1fdc2161ca7f306a7534ac5f0289b23/manifest.json",
-    "scope": "10 cumulative exact carriers plus retained B33 Arduino ANA variant; cumulative B34-B38 physical metadata."
+    "manifest": "docs/dts-integration/SCALE/carriers/91e0542cb358ba807f55527c1329b10189c289a9/manifest.json",
+    "previousManifest": "docs/dts-integration/SCALE/carriers/a1823a5b2cd4810acf6e98a0b51b7a7a2c062ac7/manifest.json",
+    "scope": "10 cumulative exact carriers plus retained B33 Arduino ANA variant; cumulative B34-B39 physical metadata."
   },
-  "scope": "B16-B37 preserved; B38 unified read-only opt-in material inspection dispatcher, six routes, 58 preview cases, explicit evidence kind and safe legacy fallback; no UI activation or electrical anchors.",
-  "next": "Develop a deterministic inspector comparison/measurement layer for front/side reference envelopes and DIP nominal grid, separating measured/reference evidence and display zoom; provide ANA integration contract without modifying shared UI. Prioritize real functionality; no repeated blocked CAD or B15 searches."
+  "scope": "B16-B38 preserved; B39 reference measurement and comparison API for six inspector routes, 80 exercised preview cases including both real Arduino source variants, strict axis/basis/frame/evidence comparisons, read-only millimetre metrics and reference-point distances; no measured physical specimen, fit or electrical binding.",
+  "next": "Develop a compact source-aware measurement report and dimensional annotation model for existing B39 inspector results, with explicit evidence/limitations, mm/scene separation and independent zoom; deliver ANA integration contract and targeted real-source acceptance. No repeated blocked CAD or B15 searches."
 }
