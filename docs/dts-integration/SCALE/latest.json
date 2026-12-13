@@ -4,28 +4,28 @@
   "owner": "Fiziksel ölçüler, terminal geometrisi, kütüphane ve çalışma uzayı oranları",
   "status": "ADAY",
   "candidate": {
-    "commit": "4b6f1af73f67b980ee9a2e2864c676fd18a1e98d",
-    "tree": "bf5181b72a1bcb3a49e2c6f26fd3ef1dbebe704a",
-    "parent": "f73d6d4a4000106da4be0b8e8e58e72630ca3dfa"
+    "commit": "67ed944550ea66181e03c5b6931654bd02ce7dfe",
+    "tree": "21cf3ac90e052905c87423f8647fc7764324d295",
+    "parent": "4b6f1af73f67b980ee9a2e2864c676fd18a1e98d"
   },
   "base": {
     "commit": "b2c7d6534a0427d99fafa1db155d1d89fbbb820f",
     "tree": "076cd1de72c66111366f3b4627f65e412ffe80f4"
   },
-  "history": "docs/dts-integration/SCALE/history/4b6f1af73f67b980ee9a2e2864c676fd18a1e98d.json",
-  "historyBlob": "83f0ff63528f1f6874d4595881aeb3e5b20ce831",
-  "previousCandidate": "f73d6d4a4000106da4be0b8e8e58e72630ca3dfa",
-  "previousHistory": "docs/dts-integration/SCALE/history/f73d6d4a4000106da4be0b8e8e58e72630ca3dfa.json",
+  "history": "docs/dts-integration/SCALE/history/67ed944550ea66181e03c5b6931654bd02ce7dfe.json",
+  "historyBlob": "c66b8647fb8006950c292f82e87f8d7f78b3bc88",
+  "previousCandidate": "4b6f1af73f67b980ee9a2e2864c676fd18a1e98d",
+  "previousHistory": "docs/dts-integration/SCALE/history/4b6f1af73f67b980ee9a2e2864c676fd18a1e98d.json",
   "deltaCount": 10,
   "delta": {
-    "path": "docs/dts-integration/SCALE/carriers/4b6f1af73f67b980ee9a2e2864c676fd18a1e98d/manifest.json",
-    "blob": "c3ad8054b441d19a6ba85a56134fd342b9e4c476"
+    "path": "docs/dts-integration/SCALE/carriers/67ed944550ea66181e03c5b6931654bd02ce7dfe/manifest.json",
+    "blob": "ef0f4a6888fc371a11bd62e1eb8f78d949e7ece2"
   },
   "preservation": {
-    "manifest": "docs/dts-integration/SCALE/carriers/4b6f1af73f67b980ee9a2e2864c676fd18a1e98d/manifest.json",
-    "previousManifest": "docs/dts-integration/SCALE/carriers/f73d6d4a4000106da4be0b8e8e58e72630ca3dfa/manifest.json",
-    "scope": "10 cumulative exact source carriers and retained ANA Arduino merge; exact B49 source and evidence."
+    "manifest": "docs/dts-integration/SCALE/carriers/67ed944550ea66181e03c5b6931654bd02ce7dfe/manifest.json",
+    "previousManifest": "docs/dts-integration/SCALE/carriers/4b6f1af73f67b980ee9a2e2864c676fd18a1e98d/manifest.json",
+    "scope": "10 cumulative exact source carriers and retained ANA Arduino merge; exact B50 source and evidence."
   },
-  "scope": "B49 ifm IFS204 exact model nominal 12 × 12 × 45 mm threaded body reference, excluding nuts and mating connector/cable; manufacturer IFS204-02 EN-GB 26.06.2025 PDF p.1 screenshot inspected, p.2 mechanical table read. Distinct metric basis, 19 mapped definitions, no physical binding.",
-  "next": "B50: check actual ANA intake of B45–B49; select uncovered exact manufacturer model (Omron E2B-M12KS04-M1-B1 is a candidate, verify actual drawing and scope). Preserve B15/WAZ5 recovery and all native gates."
+  "scope": "B50 Omron E2B-M12KS04-M1-B1 nominal 12 × 12 × 51 mm threaded body excluding nuts/washer and mating connector/cable; official D116-E1 p.15 screenshot inspected and exact product specification confirms 51/31 mm; 20 mapped definitions; same-basis numerical comparison with IFS204 verified, incompatible nut-inclusive comparison rejected.",
+  "next": "B51: check actual ANA intake B48–B50; select exact uncovered model e.g. XS112B3PAM12 with manufacturer drawing and guard; preserve B15/WAZ5/native gates. V1.2 two-layer transfer."
 }
