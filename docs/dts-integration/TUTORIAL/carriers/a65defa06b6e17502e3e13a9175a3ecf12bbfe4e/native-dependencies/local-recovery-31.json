@@ -1,0 +1,95 @@
+{
+  "schema": "dts-tutorial-local-native-recovery-v1",
+  "round": "HISTORICAL-PRESERVATION-31",
+  "candidate": "a65defa06b6e17502e3e13a9175a3ecf12bbfe4e",
+  "snapshotTree": "0d4a6a4e7f7058fad039a8ed38ded499e6c309c5",
+  "previousManifest": "docs/dts-integration/TUTORIAL/carriers/a65defa06b6e17502e3e13a9175a3ecf12bbfe4e/native-dependencies/local-recovery-30.json",
+  "previousManifestBlob": "d037e2490b02f8f7abe4ed299724998329515155",
+  "preflight": {
+    "commit": "0219035e39922e01e22629e21a1618250305fb86",
+    "tree": "f6da94f3c0bc96e9a473dda091ad7f94c065dbf6",
+    "parent": "e35e61bcaacc9ca75eed346f810626c12cf3ab3f"
+  },
+  "previousVerified": 112,
+  "newVerified": 1,
+  "cumulativeHistoricalVerified": 113,
+  "missing": 3,
+  "verifiedNew": [
+    {
+      "path": "dist/sensors.js",
+      "sha": "89dbee12a709447377c9b0d46c5c6e48428e871f",
+      "size": 22131,
+      "sha256": "5d77e5c6501e37aff3ab65803bd11954770518c67439b57f7b642700974490c1",
+      "method": "Lossless byte-level dictionary delta of exact connector blob against original archived R60 sensors.js, 8000 bytes blob 138ba61d8bb2d184a969b1ae5a9060d03ed6dd81. Local Git blob SHA1 and size independently verified. Node 22 syntax PASS."
+    }
+  ],
+  "missingPaths": [
+    {
+      "path": "dist/app.js",
+      "sha": "961b4b97a06f51938a07d5101649be1c537233a8",
+      "size": 252010
+    },
+    {
+      "path": "dist/arduino-runtime.js",
+      "sha": "b95d6b7f250680f7148a4b4b52cc80f7489c130e",
+      "size": 117464
+    },
+    {
+      "path": "dist/tutorial-pedagogy.js",
+      "sha": "d4865e5dbb951e04e4effcd93bbf0c75d717d7bd",
+      "size": 1888093
+    }
+  ],
+  "remoteContentVerification": {
+    "status": "4/4 PASS",
+    "method": "Recomputed Git blob SHA1 from connector-returned UTF-8 bytes, not merely response SHA metadata; SHA1 implementation checked against abc standard vector.",
+    "paths": [
+      {
+        "path": "dist/app.js",
+        "sha": "961b4b97a06f51938a07d5101649be1c537233a8",
+        "size": 252010
+      },
+      {
+        "path": "dist/arduino-runtime.js",
+        "sha": "b95d6b7f250680f7148a4b4b52cc80f7489c130e",
+        "size": 117464
+      },
+      {
+        "path": "dist/sensors.js",
+        "sha": "89dbee12a709447377c9b0d46c5c6e48428e871f",
+        "size": 22131
+      },
+      {
+        "path": "dist/tutorial-pedagogy.js",
+        "sha": "d4865e5dbb951e04e4effcd93bbf0c75d717d7bd",
+        "size": 1888093
+      }
+    ],
+    "scope": "All four originals requested in HP31. Local byte transport remains missing for three."
+  },
+  "package": {
+    "name": "DTS-TUTORIAL-HP31-Exact-Recovery-13.zip",
+    "conversationFileId": "file_00000000df6c81f4bafd79eb94dd95e7",
+    "bytes": 389865,
+    "sha256": "dbb330cdb531dfe172c0495a8c06c43cb39e8d20aeae0dc4f2a2eaa475205135",
+    "crc": "PASS",
+    "extractedGitBlobCheck": "13/13 PASS",
+    "reportSha256": "064c75f2916acaba998eaff7e11d4e2fdea5bd2e9be756c47942166879d890f6",
+    "libraryUpload": "NOT_ATTEMPTED_KNOWN_CAPACITY_BLOCKER"
+  },
+  "previousHP30ActualFileId": "file_00000000358081f49ef86808f881e332",
+  "HP27PackageAccess": "Prior 100/100 proof retained; previous attempts NOT_VISIBLE; no repeated materialization attempt in HP31.",
+  "node": "v22.16.0",
+  "independentModuleTest": {
+    "scope": "Recovered unmodified original sensors.js only; 9 direct detect() positive/negative scenarios, not original five integration tests",
+    "status": "9/9 PASS",
+    "source": "evidence/sensors-check.cjs",
+    "log": "evidence/sensors-check.log",
+    "inPackage": true
+  },
+  "native": "NOT_RUN",
+  "historicalNative": "46/46 prior historical only",
+  "SC331": "OPEN/REVIEW",
+  "sourceDevelopment": "No new lessons in HP31; 936 developed /1656 accessible unchanged.",
+  "next": "End repetitive recovery-only rounds. Continue independent source-based bulk TUTORIAL lesson development on the exact candidate, following ACCEPTANCE_PROTOCOL.md BLOCKED/REVIEW rules. Select a genuinely unmodified coherent lesson group from the actual curriculum and source outlines/available books, preserve all earlier enhancements and existing lesson topology, create a real scoped candidate/delta and targeted evidence; no count increases without source comparison. Maintain HP31 native transfer gate separately: 3 exact remote blobs still not local, HP27 package not locally accessible, current original five integration tests NOT_RUN. Reopen that gate only with a concrete new byte-transfer opportunity, not another archive rescan or identical retry. Never claim COMPLETE or publish runtime while required acceptance is open."
+}
