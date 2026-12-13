@@ -76,6 +76,21 @@
           "target": "dist/lab-k4/education/index.html",
           "source": "dist/lab-k4/education/edu15-r12.html",
           "return": "dist/lab-k4/menu.html"
+        },
+        {
+          "id": "LAB-VISUAL17-MEASUREMENT",
+          "target": "dist/tutorial-labs-visual17-measurement.html",
+          "return": "dist/lab-k4/menu.html"
+        },
+        {
+          "id": "LAB-VISUAL17-IDENTIFICATION",
+          "target": "dist/tutorial-labs-visual17-identification.html",
+          "return": "dist/lab-k4/menu.html"
+        },
+        {
+          "id": "LAB-VISUAL17-PRECLOSE",
+          "target": "dist/tutorial-labs-visual17-preclose.html",
+          "return": "dist/lab-k4/menu.html"
         }
       ],
       "state": "BAGLANTI_VAR_KABUL_ACIK"
@@ -105,8 +120,8 @@
   },
   "candidateSource": {
     "path": "dist/index.html",
-    "blob": "b065147d422ad0db498fb625f273af42945c25d9",
-    "commit": "0f134476250d402fee115eabcb5665cb087e7d6f",
-    "scope": "Arduino revision token only; prior navigation retained"
+    "blob": "9f77b2b3388a9dee78cc29354e9c2b42ad44fd8c",
+    "commit": "d03c89e28093073ff281754c383358045dc4e72d",
+    "scope": "Arduino revision only; three LAB submenu entries"
   }
 }

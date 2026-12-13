@@ -44,10 +44,9 @@
       "sourceBlob": "f5740a7d8c915f2cac28d8ed2bdc986f3142d905",
       "scope": "R12 historical 115 guided steps (lane evidence); R13–R54 open; not current full EDU15",
       "variants": {
-        "anchored": 28,
-        "absent": 13,
-        "different": 11,
-        "remainingUnanchored": 61
+        "anchored": 89,
+        "remainingUnanchored": 0,
+        "scope": "R11/R12 preservation only; behavioral reconciliation and R13–R54 open"
       },
       "storage": "Legacy R12 source contains dts-lab-notebook-v1 localStorage; no migration or new storage by ANA; file:// iframe and notebook native compatibility unverified"
     },
@@ -57,8 +56,8 @@
       "state": "BUTUNLESIK_ADAY",
       "route": "dist/sensor-lab-hub-sen12c.html",
       "latestUnpublished": "See SEN/latest.json",
-      "source": "0809bf220a2dda13c4161fc4f8f39d1277bf3b7d",
-      "receivedIn": "4ebbbd0b872af2f27bc9eb8a23d5e338141bcd3d",
+      "source": "b4603bc9b362914c8d298adf665387a84a3e53aa",
+      "receivedIn": "d03c89e28093073ff281754c383358045dc4e72d",
       "deltaCount": 55,
       "scope": "3 R21 plus 52 historic paths (50 tests); original Studio and V44/V46 open",
       "native62Recovery": {
@@ -81,7 +80,11 @@
         "scope": "R19 exact timing, R20 duplicate stamp and causal watermark, R21 chronological event order + bound assumption guard; R15/R19/R23 playback restored; four education/navigation HTML and R21 bound warning UI retained. Native behavior acceptance open.",
         "candidate": "e5961445a821e6b9e990bf54e34c10465630aaa0"
       },
-      "v47Intake": "6/6 exact identical to previous ANA candidate; no duplicate overlay"
+      "v47Intake": "6/6 exact identical to previous ANA candidate; no duplicate overlay",
+      "v49": {
+        "paths": 4,
+        "scope": "R18 calibration and reference loss; native open"
+      }
     },
     {
       "id": "SEC",
@@ -106,10 +109,10 @@
       "id": "SCALE-COMMON",
       "lane": "SCALE",
       "state": "BUTUNLESIK_ADAY",
-      "source": "58b628c3be5a9b28330d0bdf58dc4976ff1beb35",
-      "receivedIn": "0f134476250d402fee115eabcb5665cb087e7d6f",
+      "source": "13948d36976443aea2f613acd3840a8d0bdf81dc",
+      "receivedIn": "d03c89e28093073ff281754c383358045dc4e72d",
       "deltaCount": 10,
-      "scope": "B27 merged package reference API for four TI PDIP nominal models; no physical pin binding, raw CAD Git transfer open"
+      "scope": "B28 merged 11 models/160 pins; transverse coordinates and binding unverified; binary CAD open"
     },
     {
       "id": "SCALE-PID",
@@ -147,10 +150,27 @@
     {
       "id": "LAB-VISUAL17",
       "lane": "LAB",
-      "state": "BUTUNLESIK_ADAY",
-      "source": "fe79cab2c21efafbc2ae7dc26156d9757e765619",
-      "receivedIn": "0f134476250d402fee115eabcb5665cb087e7d6f",
-      "scope": "3 exact models and 3 tests; original UI/guide integration and native acceptance open"
+      "state": "BAGLANTI_VAR_KABUL_ACIK",
+      "source": "9fbcb7cb710a3014a5864d7e620c27945a5ad82d",
+      "receivedIn": "d03c89e28093073ff281754c383358045dc4e72d",
+      "scope": "Three original models/tests and 16 additional paths; navigation adaptations only; native open",
+      "entries": [
+        {
+          "id": "LAB-VISUAL17-MEASUREMENT",
+          "target": "dist/tutorial-labs-visual17-measurement.html",
+          "return": "dist/lab-k4/menu.html"
+        },
+        {
+          "id": "LAB-VISUAL17-IDENTIFICATION",
+          "target": "dist/tutorial-labs-visual17-identification.html",
+          "return": "dist/lab-k4/menu.html"
+        },
+        {
+          "id": "LAB-VISUAL17-PRECLOSE",
+          "target": "dist/tutorial-labs-visual17-preclose.html",
+          "return": "dist/lab-k4/menu.html"
+        }
+      ]
     }
   ]
 }
