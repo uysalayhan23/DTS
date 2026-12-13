@@ -1,0 +1,29 @@
+{
+  "schema": "dts-lab-targeted-evidence-v1",
+  "candidate": {
+    "commit": "659cdc8fcc3d0b077912be00be2e4b5682226d6c",
+    "tree": "d65d53f1ad4bb0f49f84c5200fbc5d96fdae31f4",
+    "parent": "b80a94492f1ed7bf3b751c16e797abe0ba22aee0"
+  },
+  "base": {
+    "commit": "b80a94492f1ed7bf3b751c16e797abe0ba22aee0",
+    "tree": "6e21573edada867dbfa04f72a18f2827c3f67ee1"
+  },
+  "method": "Actual scope and wiring UI and electrical models with synthetic DOM in V8",
+  "baseline": {
+    "passed": 3,
+    "failed": 1
+  },
+  "patched": {
+    "passed": 4,
+    "failed": 0,
+    "checks": "Prediction before power, reject re-lock under energy, actual 230.94 V, phase error zero, time error rounds to zero, changed probe rejection, clear."
+  },
+  "sourceReadback": {
+    "passed": 3,
+    "total": 3,
+    "testAppendOnly": true
+  },
+  "halfCycle": "Dedicated case not run",
+  "native": "NOT_RUN"
+}
