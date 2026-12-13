@@ -1,0 +1,4826 @@
+{
+  "schema": "dts-sec-historical-inventory-v1",
+  "candidate": {
+    "commit": "1b9657cd17f5947cf6b76ef7bca087c369203c86",
+    "tree": "52504d280b7efb04ad8fa016ae17370bf4d67153",
+    "parent": "9099c09752688b0ec4a2bfc2687b5721aff14570"
+  },
+  "inputs": [
+    {
+      "path": "docs/dts-integration/SEC/carriers/teach01-25-history/manifest.json",
+      "blob": "5bbf5386081989eee66b5add0fa1f683a6db46ee",
+      "rows": 121
+    },
+    {
+      "path": "docs/dts-integration/SEC/carriers/sec03e-04abc-history/manifest.json",
+      "blob": "c229ee9961c9922593ac6863f20c960c494e9f5a",
+      "rows": 41
+    },
+    {
+      "path": "docs/dts-integration/SEC/carriers/sec05a-e-history/manifest.json",
+      "blob": "e2949985e634038c3cb63ddf0db1210b80319f83",
+      "rows": 45
+    },
+    {
+      "path": "docs/dts-integration/SEC/carriers/sec05f-j-history/manifest.json",
+      "blob": "b8d6ff1b544d367eef79ed5dc21181e49d6cf17d",
+      "rows": 48
+    },
+    {
+      "path": "docs/dts-integration/SEC/carriers/sec06a-e-history/manifest.json",
+      "blob": "2f693020eade9af1989e8b1e3e2435a7079e5b2b",
+      "rows": 51
+    },
+    {
+      "path": "docs/dts-integration/SEC/carriers/sec06f-i-history/manifest.json",
+      "blob": "143c6d59d50d1ee860978ad8615f78490e56eb6d",
+      "rows": 41
+    }
+  ],
+  "stats": {
+    "inputRows": 347,
+    "uniqueVersions": 307,
+    "paths": 98,
+    "duplicates": 40,
+    "exactPaths": 95,
+    "evolvedPaths": 3,
+    "absentPaths": 0,
+    "testPaths": 42,
+    "unlocated": 0
+  },
+  "paths": [
+    {
+      "path": "dist/security-academy-teaching.css",
+      "current": {
+        "sha": "53c67db259dcaa424f611eedcde6bfb285420662",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "status": "HISTORICAL_EXACT",
+      "versions": 2
+    },
+    {
+      "path": "dist/security-academy-teaching.js",
+      "current": {
+        "sha": "0a60864b0e1ba899ab3d72a5e039047a2b6a4455",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "status": "HISTORICAL_EXACT",
+      "versions": 1
+    },
+    {
+      "path": "dist/security-academy.html",
+      "current": {
+        "sha": "a7be195825cbb93ded7392cf3917839a698355de",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "status": "EVOLVED",
+      "versions": 5
+    },
+    {
+      "path": "dist/security-academy.js",
+      "current": {
+        "sha": "b302f5d6fffa93abb979ed25c623685f5d1cecb8",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "status": "HISTORICAL_EXACT",
+      "versions": 3
+    },
+    {
+      "path": "dist/security-access-education.js",
+      "current": {
+        "sha": "d55c620d050952555260ef1da35b72db262807ce",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "status": "HISTORICAL_EXACT",
+      "versions": 1
+    },
+    {
+      "path": "dist/security-access-live-art.js",
+      "current": {
+        "sha": "6cc88791ba79f5ec5defce2eec91b6e224232fe0",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "status": "HISTORICAL_EXACT",
+      "versions": 1
+    },
+    {
+      "path": "dist/security-access-model.js",
+      "current": {
+        "sha": "ff95784d6e21622373a0eb9df6c2de2e67005f9b",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "status": "HISTORICAL_EXACT",
+      "versions": 1
+    },
+    {
+      "path": "dist/security-access.css",
+      "current": {
+        "sha": "2b3103ebaca513b2b0bb6397f267659c04a6666b",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "status": "HISTORICAL_EXACT",
+      "versions": 3
+    },
+    {
+      "path": "dist/security-access.html",
+      "current": {
+        "sha": "6a6216e32fd201b08eb7cd13185bb613f4671ed7",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "status": "HISTORICAL_EXACT",
+      "versions": 8
+    },
+    {
+      "path": "dist/security-access.js",
+      "current": {
+        "sha": "2a59d3d572b418bcf12a8789b90d6617cb2d24f0",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "status": "HISTORICAL_EXACT",
+      "versions": 3
+    },
+    {
+      "path": "dist/security-animation-teaching.css",
+      "current": {
+        "sha": "f8f2ae48d90d197af161045227b996016b1ba32b",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "status": "HISTORICAL_EXACT",
+      "versions": 1
+    },
+    {
+      "path": "dist/security-animation-teaching.js",
+      "current": {
+        "sha": "217b0e2d30b69dde57791d0f2c1e38d00d9b4bb3",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "status": "HISTORICAL_EXACT",
+      "versions": 1
+    },
+    {
+      "path": "dist/security-comparison-lab.js",
+      "current": {
+        "sha": "d0cfcc4b2cc0e720e066e5e4614b32bccc50536d",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "status": "HISTORICAL_EXACT",
+      "versions": 1
+    },
+    {
+      "path": "dist/security-comparison-ui.js",
+      "current": {
+        "sha": "bd85fef704f3ff6a02c93faad2131a09810d2c69",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "status": "HISTORICAL_EXACT",
+      "versions": 1
+    },
+    {
+      "path": "dist/security-comparison.css",
+      "current": {
+        "sha": "2571faf44702ac7bff1cad23456e57862a4f4de4",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "status": "HISTORICAL_EXACT",
+      "versions": 1
+    },
+    {
+      "path": "dist/security-diagnosis-lab.js",
+      "current": {
+        "sha": "bcaa257d0b70cc96b459ccc6aae0998a94e4cda3",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "status": "HISTORICAL_EXACT",
+      "versions": 1
+    },
+    {
+      "path": "dist/security-diagnosis-ui.js",
+      "current": {
+        "sha": "ece0a47f29482f0b3f069db4794e4a5b3f125016",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "status": "HISTORICAL_EXACT",
+      "versions": 1
+    },
+    {
+      "path": "dist/security-diagnosis.css",
+      "current": {
+        "sha": "15c89a7868a67a14b932d79cb1e026a3778455cf",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "status": "HISTORICAL_EXACT",
+      "versions": 1
+    },
+    {
+      "path": "dist/security-fire-education.js",
+      "current": {
+        "sha": "c47a7ff2906af408f72c0bd8fb1f695dae60ac82",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "status": "HISTORICAL_EXACT",
+      "versions": 2
+    },
+    {
+      "path": "dist/security-fire-live-art.js",
+      "current": {
+        "sha": "f251a64f1b86c376fcf62d9115e312bededd2cf6",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "status": "HISTORICAL_EXACT",
+      "versions": 1
+    },
+    {
+      "path": "dist/security-guided-experiment.js",
+      "current": {
+        "sha": "7b9bae4f1019716601b130e13ff2667e1754fbe8",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "status": "HISTORICAL_EXACT",
+      "versions": 1
+    },
+    {
+      "path": "dist/security-independent-lab.js",
+      "current": {
+        "sha": "363533b48e72666427bd0ffad12b163d887f3d20",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "status": "HISTORICAL_EXACT",
+      "versions": 1
+    },
+    {
+      "path": "dist/security-independent-ui.js",
+      "current": {
+        "sha": "f53ff24dd6cf2659c6de96e531fe5eb9724f2fe5",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "status": "HISTORICAL_EXACT",
+      "versions": 1
+    },
+    {
+      "path": "dist/security-independent.css",
+      "current": {
+        "sha": "549c78b27b1f89399cf82e2fbe4bc08863c80404",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "status": "HISTORICAL_EXACT",
+      "versions": 1
+    },
+    {
+      "path": "dist/security-intrusion-atlas.js",
+      "current": {
+        "sha": "19a2e3ab25dca07e38aab15f41aaf899c82fd3ff",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "status": "HISTORICAL_EXACT",
+      "versions": 1
+    },
+    {
+      "path": "dist/security-intrusion-layout.js",
+      "current": {
+        "sha": "b071470840b98e93402e457e0001d784335b978d",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "status": "HISTORICAL_EXACT",
+      "versions": 1
+    },
+    {
+      "path": "dist/security-intrusion-live-art.js",
+      "current": {
+        "sha": "39a26bc31f47ea63f47f9e19501e6d8acc4f45e2",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "status": "HISTORICAL_EXACT",
+      "versions": 1
+    },
+    {
+      "path": "dist/security-intrusion-measurements.js",
+      "current": {
+        "sha": "d905e426f7d436df6fd8e7b8cc1027c2ebbd0202",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "status": "HISTORICAL_EXACT",
+      "versions": 1
+    },
+    {
+      "path": "dist/security-intrusion-model.js",
+      "current": {
+        "sha": "b2963cbc6c0b86c9e922e84b8af11dca558e2e10",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "status": "HISTORICAL_EXACT",
+      "versions": 3
+    },
+    {
+      "path": "dist/security-intrusion.css",
+      "current": {
+        "sha": "8b7b8a88ef48da25b75c6f5967b213586a724269",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "status": "HISTORICAL_EXACT",
+      "versions": 6
+    },
+    {
+      "path": "dist/security-intrusion.html",
+      "current": {
+        "sha": "3a1454eb656f41df3533f383b625789bc4684a96",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "status": "EVOLVED",
+      "versions": 11
+    },
+    {
+      "path": "dist/security-intrusion.js",
+      "current": {
+        "sha": "f0dcf04e09ebd18fe5276545cab677ef7442d0c3",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "status": "EVOLVED",
+      "versions": 6
+    },
+    {
+      "path": "dist/security-module-teaching.css",
+      "current": {
+        "sha": "7f60344a9ef52fb9012e115f3db853dede3e8e1b",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "status": "HISTORICAL_EXACT",
+      "versions": 1
+    },
+    {
+      "path": "dist/security-module-teaching.js",
+      "current": {
+        "sha": "70408270d5a137aed0e54b261ade0331acd4ef03",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "status": "HISTORICAL_EXACT",
+      "versions": 1
+    },
+    {
+      "path": "dist/security-observation-lab.js",
+      "current": {
+        "sha": "78f826b0db32ec3b8c2a5384be74978350e64d8f",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "status": "HISTORICAL_EXACT",
+      "versions": 1
+    },
+    {
+      "path": "dist/security-observation-ui.js",
+      "current": {
+        "sha": "2ab0e41fdd41cdd50bbe26abc1eafc7b86889f6e",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "status": "HISTORICAL_EXACT",
+      "versions": 1
+    },
+    {
+      "path": "dist/security-observation.css",
+      "current": {
+        "sha": "6b51cfc2d32773007902f4ae11ba4bb5244fd305",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "status": "HISTORICAL_EXACT",
+      "versions": 1
+    },
+    {
+      "path": "dist/security-studio-guided-ui.js",
+      "current": {
+        "sha": "fefccc3ea3f5ef948bce20359bf95ad1507e91a9",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "status": "HISTORICAL_EXACT",
+      "versions": 1
+    },
+    {
+      "path": "dist/security-studio-guided.css",
+      "current": {
+        "sha": "a90a6090e97a48cdba7589bc725769020a58eec8",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "status": "HISTORICAL_EXACT",
+      "versions": 1
+    },
+    {
+      "path": "dist/security-studio-guided.js",
+      "current": {
+        "sha": "b69ddbdc3744ff806b20291133f262fe956fe05c",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "status": "HISTORICAL_EXACT",
+      "versions": 1
+    },
+    {
+      "path": "dist/security-studio-model.js",
+      "current": {
+        "sha": "1bf267264cafe86d114a75d038723b58bf64df4e",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "status": "HISTORICAL_EXACT",
+      "versions": 13
+    },
+    {
+      "path": "dist/security-studio.css",
+      "current": {
+        "sha": "89950f04f014e6d74b10fb3ce37417f12feb4e81",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "status": "HISTORICAL_EXACT",
+      "versions": 8
+    },
+    {
+      "path": "dist/security-studio.html",
+      "current": {
+        "sha": "9fc27196b6bbffdff7d898eab2ee6a3d9829c2e4",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "status": "HISTORICAL_EXACT",
+      "versions": 18
+    },
+    {
+      "path": "dist/security-studio.js",
+      "current": {
+        "sha": "ac185355ab55dac2dddca653941c0e9165d5400e",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "status": "HISTORICAL_EXACT",
+      "versions": 17
+    },
+    {
+      "path": "dist/security-terminal-model.js",
+      "current": {
+        "sha": "099ff0b9a0de1c147c73b86ad0099cc1d511cd35",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "status": "HISTORICAL_EXACT",
+      "versions": 1
+    },
+    {
+      "path": "dist/security-transfer-lab.js",
+      "current": {
+        "sha": "258aa9b4203b7d166792f2d268f45826793f0785",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "status": "HISTORICAL_EXACT",
+      "versions": 1
+    },
+    {
+      "path": "dist/security-transfer-ui.js",
+      "current": {
+        "sha": "362fe8653d225bac2d08ea81a2b1bf11b1fb9a50",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "status": "HISTORICAL_EXACT",
+      "versions": 1
+    },
+    {
+      "path": "dist/security-transfer.css",
+      "current": {
+        "sha": "5ad2b0408a4e99d7ce00064f19f4c177bd216b16",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "status": "HISTORICAL_EXACT",
+      "versions": 1
+    },
+    {
+      "path": "docs/SEC_EGITIM_ANLATIM_STANDARTI.md",
+      "current": {
+        "sha": "aa7da138e7188643b03377685bdbf71aeb68f504",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "status": "HISTORICAL_EXACT",
+      "versions": 6
+    },
+    {
+      "path": "docs/SEC_EKIPMAN_VE_TERMINAL_KATALOGU.md",
+      "current": {
+        "sha": "25dde9f1036b500b1931c5df51c453ac3957c4e6",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "status": "HISTORICAL_EXACT",
+      "versions": 23
+    },
+    {
+      "path": "docs/SEC_GELISTIRME_YOL_HARITASI.md",
+      "current": {
+        "sha": "ddfb6231394b299212f406f39d2a9a6b83b2e100",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "status": "HISTORICAL_EXACT",
+      "versions": 1
+    },
+    {
+      "path": "docs/SEC_NEXT_TASK.md",
+      "current": {
+        "sha": "51a2ee43c7d14f50b4ae814ef633e23e9729371c",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "status": "HISTORICAL_EXACT",
+      "versions": 24
+    },
+    {
+      "path": "docs/SEC_ORTAK_MAIN_KOORDINASYON.md",
+      "current": {
+        "sha": "63ba2576c0f9285adde8d6e5853b4f28834f0950",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "status": "HISTORICAL_EXACT",
+      "versions": 1
+    },
+    {
+      "path": "docs/SEC_TEKNIK_KAYNAKLAR.md",
+      "current": {
+        "sha": "aabdf135f39647f52ecc721c9c403fe54953e198",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "status": "HISTORICAL_EXACT",
+      "versions": 22
+    },
+    {
+      "path": "docs/SEC_TEST_KANITLARI.jsonl",
+      "current": {
+        "sha": "f86a16cb40de8e2758c297957cecc81ef71b5ad4",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "status": "HISTORICAL_EXACT",
+      "versions": 23
+    },
+    {
+      "path": "docs/SEC_YENI_SOHBET_DEVIR.md",
+      "current": {
+        "sha": "cc413ff5985ece1d735f9ff55ee280dd56dea49b",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "status": "HISTORICAL_EXACT",
+      "versions": 24
+    },
+    {
+      "path": "tests/security-academy-teaching.test.cjs",
+      "current": {
+        "sha": "3b0bff4e71549caf33cdc8c31396c21933c0394d",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "status": "HISTORICAL_EXACT",
+      "versions": 1
+    },
+    {
+      "path": "tests/security-academy.test.cjs",
+      "current": {
+        "sha": "78d42bfebaf0c913b878e4b5ffeb851174725336",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "status": "HISTORICAL_EXACT",
+      "versions": 1
+    },
+    {
+      "path": "tests/security-access-education.test.cjs",
+      "current": {
+        "sha": "d6f053e528315f390e6fc1c92dc52102a3b8fab6",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "status": "HISTORICAL_EXACT",
+      "versions": 1
+    },
+    {
+      "path": "tests/security-access-live-art.test.cjs",
+      "current": {
+        "sha": "abf874c7a650ea0db14b06b4190e2f82fc14cd65",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "status": "HISTORICAL_EXACT",
+      "versions": 1
+    },
+    {
+      "path": "tests/security-access.test.cjs",
+      "current": {
+        "sha": "d9a2314bb8e1d83956b91301842497150c6fad83",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "status": "HISTORICAL_EXACT",
+      "versions": 1
+    },
+    {
+      "path": "tests/security-animation-teaching.test.cjs",
+      "current": {
+        "sha": "3a8aa549217af74166aa996d7f5d7867bde324bf",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "status": "HISTORICAL_EXACT",
+      "versions": 1
+    },
+    {
+      "path": "tests/security-comparison-lab.test.cjs",
+      "current": {
+        "sha": "0beab51131b31e9f27fee541cc64b060de918cba",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "status": "HISTORICAL_EXACT",
+      "versions": 1
+    },
+    {
+      "path": "tests/security-diagnosis-lab.test.cjs",
+      "current": {
+        "sha": "51e71d4535c8bdabfc92af8bbf3ac2a062da3e37",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "status": "HISTORICAL_EXACT",
+      "versions": 1
+    },
+    {
+      "path": "tests/security-fire-diagnostics.test.cjs",
+      "current": {
+        "sha": "de8a346452036fd38b50c9f72157b4cef6c52f98",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "status": "HISTORICAL_EXACT",
+      "versions": 1
+    },
+    {
+      "path": "tests/security-fire-education.test.cjs",
+      "current": {
+        "sha": "28b96f973429e4c04d1ab03612732a798bcd2c05",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "status": "HISTORICAL_EXACT",
+      "versions": 1
+    },
+    {
+      "path": "tests/security-fire-live-art.test.cjs",
+      "current": {
+        "sha": "a3990fd318f93a4489c4fcc6bb108524062188a6",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "status": "HISTORICAL_EXACT",
+      "versions": 1
+    },
+    {
+      "path": "tests/security-guided-experiment.test.cjs",
+      "current": {
+        "sha": "793352932b86e43ea22394e26ce2bd4c79c9f03d",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "status": "HISTORICAL_EXACT",
+      "versions": 1
+    },
+    {
+      "path": "tests/security-independent-lab.test.cjs",
+      "current": {
+        "sha": "18dcad26dbc60bccb8292b4c45ce3dc2723632cf",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "status": "HISTORICAL_EXACT",
+      "versions": 1
+    },
+    {
+      "path": "tests/security-intrusion-atlas.test.cjs",
+      "current": {
+        "sha": "6eda4510f113a8e3e8e47d28d88205ff7c5d7450",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "status": "HISTORICAL_EXACT",
+      "versions": 1
+    },
+    {
+      "path": "tests/security-intrusion-live-art.test.cjs",
+      "current": {
+        "sha": "3d2cffee6bffdd89ca8c52ff152e8e876dfce976",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "status": "HISTORICAL_EXACT",
+      "versions": 1
+    },
+    {
+      "path": "tests/security-intrusion-measurements.test.cjs",
+      "current": {
+        "sha": "c9debf9b555a547880dba9dc3b87b8d0182405ea",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "status": "HISTORICAL_EXACT",
+      "versions": 1
+    },
+    {
+      "path": "tests/security-intrusion-power.test.cjs",
+      "current": {
+        "sha": "6493157eb2ec88c3274ccb8e465b4779f873f807",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "status": "HISTORICAL_EXACT",
+      "versions": 1
+    },
+    {
+      "path": "tests/security-intrusion-routing.test.cjs",
+      "current": {
+        "sha": "ab507bce2e24bd3509046f2e915ea2f0125b5cb4",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "status": "HISTORICAL_EXACT",
+      "versions": 1
+    },
+    {
+      "path": "tests/security-intrusion-studio.test.cjs",
+      "current": {
+        "sha": "b6bc1faa75be25de22cd262cc5e3968c9f0ddcca",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "status": "HISTORICAL_EXACT",
+      "versions": 1
+    },
+    {
+      "path": "tests/security-intrusion-zones.test.cjs",
+      "current": {
+        "sha": "fcd64d063950cb6673b3a6a44ddd2b77e961cca4",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "status": "HISTORICAL_EXACT",
+      "versions": 1
+    },
+    {
+      "path": "tests/security-module-teaching.test.cjs",
+      "current": {
+        "sha": "5da67d6cb6eb3ed39ad72bc0b7502fff6b1348bb",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "status": "HISTORICAL_EXACT",
+      "versions": 1
+    },
+    {
+      "path": "tests/security-observation-lab.test.cjs",
+      "current": {
+        "sha": "afc2e929b16b8e238e08ee4bf05b5c550fd90b4d",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "status": "HISTORICAL_EXACT",
+      "versions": 1
+    },
+    {
+      "path": "tests/security-sec02.test.cjs",
+      "current": {
+        "sha": "4974d1a4704ecff5e85e0fac68943a312b678405",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "status": "HISTORICAL_EXACT",
+      "versions": 1
+    },
+    {
+      "path": "tests/security-studio-addressable.test.cjs",
+      "current": {
+        "sha": "0b16ee7cd6e928d07b97905414805476c8ef0b77",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "status": "HISTORICAL_EXACT",
+      "versions": 1
+    },
+    {
+      "path": "tests/security-studio-artwork.test.cjs",
+      "current": {
+        "sha": "6965de5cb030a1b8aca79d608c738ce6da0eedea",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "status": "HISTORICAL_EXACT",
+      "versions": 1
+    },
+    {
+      "path": "tests/security-studio-cable-edge.test.cjs",
+      "current": {
+        "sha": "61b8d0f67cd3aec2639a8229ee2754e34ba302cc",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "status": "HISTORICAL_EXACT",
+      "versions": 1
+    },
+    {
+      "path": "tests/security-studio-deol.test.cjs",
+      "current": {
+        "sha": "0f484aab40937a9ddab4baa3ebb372a68607fd3c",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "status": "HISTORICAL_EXACT",
+      "versions": 1
+    },
+    {
+      "path": "tests/security-studio-diode-remote.test.cjs",
+      "current": {
+        "sha": "476a97db6d7457a41c4de553d584aa0fe689e5cf",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "status": "HISTORICAL_EXACT",
+      "versions": 1
+    },
+    {
+      "path": "tests/security-studio-event-query.test.cjs",
+      "current": {
+        "sha": "8deb39750e7a3cb4d2c0e6274dbcc33e97de28a8",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "status": "HISTORICAL_EXACT",
+      "versions": 1
+    },
+    {
+      "path": "tests/security-studio-guided.test.cjs",
+      "current": {
+        "sha": "1c955fe7849e454438b7a0ba658dff4dece579b7",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "status": "HISTORICAL_EXACT",
+      "versions": 1
+    },
+    {
+      "path": "tests/security-studio-io-modules.test.cjs",
+      "current": {
+        "sha": "a6f92f0794048258a68d5d0c27405ba436f2623a",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "status": "HISTORICAL_EXACT",
+      "versions": 1
+    },
+    {
+      "path": "tests/security-studio-isolator.test.cjs",
+      "current": {
+        "sha": "48534e5cc23650f1cb4128103528810f5aa01c4f",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "status": "HISTORICAL_EXACT",
+      "versions": 1
+    },
+    {
+      "path": "tests/security-studio-loop-notification.test.cjs",
+      "current": {
+        "sha": "3f8439b62d27a3b4432eecff02529c3a5590b555",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "status": "HISTORICAL_EXACT",
+      "versions": 1
+    },
+    {
+      "path": "tests/security-studio-mounting-geometry.test.cjs",
+      "current": {
+        "sha": "8ba5bda24717c07fc3c36fd039dda1ba096ac121",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "status": "HISTORICAL_EXACT",
+      "versions": 1
+    },
+    {
+      "path": "tests/security-studio-multizone.test.cjs",
+      "current": {
+        "sha": "64877bab616e9d0076e9d78789fd716ea6714d3f",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "status": "HISTORICAL_EXACT",
+      "versions": 1
+    },
+    {
+      "path": "tests/security-studio-product-reference.test.cjs",
+      "current": {
+        "sha": "dabc03c1c162e1b050a43fbba59059f0c09f5256",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "status": "HISTORICAL_EXACT",
+      "versions": 1
+    },
+    {
+      "path": "tests/security-studio-route.test.cjs",
+      "current": {
+        "sha": "02b2c70b205029d2888377955bb07a50aac1188e",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "status": "HISTORICAL_EXACT",
+      "versions": 1
+    },
+    {
+      "path": "tests/security-studio-supervision.test.cjs",
+      "current": {
+        "sha": "2d2fb8ac91b9eb7fc274b9f9fdd11658f2d7c404",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "status": "HISTORICAL_EXACT",
+      "versions": 1
+    },
+    {
+      "path": "tests/security-studio-terminal-profile.test.cjs",
+      "current": {
+        "sha": "b1114ebb26568e4aba259f9a2a2f78d6eb911435",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "status": "HISTORICAL_EXACT",
+      "versions": 1
+    },
+    {
+      "path": "tests/security-studio-zone-scale.test.cjs",
+      "current": {
+        "sha": "4354e2ea077ac77e38b2d8c62e4a73f3cc0174a0",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "status": "HISTORICAL_EXACT",
+      "versions": 1
+    },
+    {
+      "path": "tests/security-studio.test.cjs",
+      "current": {
+        "sha": "5b3c5b0e80097d63a94827315e3f2c959b0d4316",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "status": "HISTORICAL_EXACT",
+      "versions": 1
+    },
+    {
+      "path": "tests/security-transfer-lab.test.cjs",
+      "current": {
+        "sha": "f39250589d15655906717ef778413ab98eaf569e",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "status": "HISTORICAL_EXACT",
+      "versions": 1
+    }
+  ],
+  "versions": [
+    {
+      "path": "dist/security-academy-teaching.css",
+      "sha": "53c67db259dcaa424f611eedcde6bfb285420662",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "teach01-25-history"
+      ],
+      "anchors": [
+        "qa/sec-remote/candidate/dist/security-academy-teaching.css"
+      ]
+    },
+    {
+      "path": "dist/security-academy-teaching.js",
+      "sha": "0a60864b0e1ba899ab3d72a5e039047a2b6a4455",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "teach01-25-history"
+      ],
+      "anchors": [
+        "qa/sec-remote/candidate/dist/security-academy-teaching.js"
+      ]
+    },
+    {
+      "path": "dist/security-academy.html",
+      "sha": "e558e41aed49538806be3bf5f731932006e914e4",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "teach01-25-history"
+      ],
+      "anchors": [
+        "qa/sec-remote/candidate/dist/security-academy.html"
+      ]
+    },
+    {
+      "path": "dist/security-academy.js",
+      "sha": "b302f5d6fffa93abb979ed25c623685f5d1cecb8",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "teach01-25-history"
+      ],
+      "anchors": [
+        "qa/sec-remote/candidate/dist/security-academy.js"
+      ]
+    },
+    {
+      "path": "dist/security-access-education.js",
+      "sha": "d55c620d050952555260ef1da35b72db262807ce",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "teach01-25-history",
+        "sec06f-i-history"
+      ],
+      "anchors": [
+        "qa/sec-remote/candidate/dist/security-access-education.js",
+        "dist/security-access-education.js"
+      ]
+    },
+    {
+      "path": "dist/security-access-live-art.js",
+      "sha": "6cc88791ba79f5ec5defce2eec91b6e224232fe0",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "teach01-25-history"
+      ],
+      "anchors": [
+        "qa/sec-remote/candidate/dist/security-access-live-art.js"
+      ]
+    },
+    {
+      "path": "dist/security-access-model.js",
+      "sha": "ff95784d6e21622373a0eb9df6c2de2e67005f9b",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "teach01-25-history",
+        "sec06f-i-history"
+      ],
+      "anchors": [
+        "qa/sec-remote/candidate/dist/security-access-model.js",
+        "dist/security-access-model.js"
+      ]
+    },
+    {
+      "path": "dist/security-access.css",
+      "sha": "2b3103ebaca513b2b0bb6397f267659c04a6666b",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "teach01-25-history"
+      ],
+      "anchors": [
+        "qa/sec-remote/candidate/dist/security-access.css"
+      ]
+    },
+    {
+      "path": "dist/security-access.html",
+      "sha": "6a6216e32fd201b08eb7cd13185bb613f4671ed7",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "teach01-25-history"
+      ],
+      "anchors": [
+        "qa/sec-remote/candidate/dist/security-access.html"
+      ]
+    },
+    {
+      "path": "dist/security-access.js",
+      "sha": "2a59d3d572b418bcf12a8789b90d6617cb2d24f0",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "teach01-25-history"
+      ],
+      "anchors": [
+        "qa/sec-remote/candidate/dist/security-access.js"
+      ]
+    },
+    {
+      "path": "dist/security-animation-teaching.css",
+      "sha": "f8f2ae48d90d197af161045227b996016b1ba32b",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "teach01-25-history"
+      ],
+      "anchors": [
+        "qa/sec-remote/candidate/dist/security-animation-teaching.css"
+      ]
+    },
+    {
+      "path": "dist/security-animation-teaching.js",
+      "sha": "217b0e2d30b69dde57791d0f2c1e38d00d9b4bb3",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "teach01-25-history"
+      ],
+      "anchors": [
+        "qa/sec-remote/candidate/dist/security-animation-teaching.js"
+      ]
+    },
+    {
+      "path": "dist/security-comparison-lab.js",
+      "sha": "d0cfcc4b2cc0e720e066e5e4614b32bccc50536d",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "teach01-25-history"
+      ],
+      "anchors": [
+        "qa/sec-remote/candidate/dist/security-comparison-lab.js"
+      ]
+    },
+    {
+      "path": "dist/security-comparison-ui.js",
+      "sha": "bd85fef704f3ff6a02c93faad2131a09810d2c69",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "teach01-25-history"
+      ],
+      "anchors": [
+        "qa/sec-remote/candidate/dist/security-comparison-ui.js"
+      ]
+    },
+    {
+      "path": "dist/security-comparison.css",
+      "sha": "2571faf44702ac7bff1cad23456e57862a4f4de4",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "teach01-25-history"
+      ],
+      "anchors": [
+        "qa/sec-remote/candidate/dist/security-comparison.css"
+      ]
+    },
+    {
+      "path": "dist/security-diagnosis-lab.js",
+      "sha": "bcaa257d0b70cc96b459ccc6aae0998a94e4cda3",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "teach01-25-history"
+      ],
+      "anchors": [
+        "qa/sec-remote/candidate/dist/security-diagnosis-lab.js"
+      ]
+    },
+    {
+      "path": "dist/security-diagnosis-ui.js",
+      "sha": "ece0a47f29482f0b3f069db4794e4a5b3f125016",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "teach01-25-history"
+      ],
+      "anchors": [
+        "qa/sec-remote/candidate/dist/security-diagnosis-ui.js"
+      ]
+    },
+    {
+      "path": "dist/security-diagnosis.css",
+      "sha": "15c89a7868a67a14b932d79cb1e026a3778455cf",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "teach01-25-history"
+      ],
+      "anchors": [
+        "qa/sec-remote/candidate/dist/security-diagnosis.css"
+      ]
+    },
+    {
+      "path": "dist/security-fire-education.js",
+      "sha": "c47a7ff2906af408f72c0bd8fb1f695dae60ac82",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "teach01-25-history",
+        "sec06f-i-history"
+      ],
+      "anchors": [
+        "qa/sec-remote/candidate/dist/security-fire-education.js",
+        "dist/security-fire-education.js"
+      ]
+    },
+    {
+      "path": "dist/security-fire-live-art.js",
+      "sha": "f251a64f1b86c376fcf62d9115e312bededd2cf6",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "teach01-25-history"
+      ],
+      "anchors": [
+        "qa/sec-remote/candidate/dist/security-fire-live-art.js"
+      ]
+    },
+    {
+      "path": "dist/security-guided-experiment.js",
+      "sha": "7b9bae4f1019716601b130e13ff2667e1754fbe8",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "teach01-25-history"
+      ],
+      "anchors": [
+        "qa/sec-remote/candidate/dist/security-guided-experiment.js"
+      ]
+    },
+    {
+      "path": "dist/security-independent-lab.js",
+      "sha": "363533b48e72666427bd0ffad12b163d887f3d20",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "teach01-25-history"
+      ],
+      "anchors": [
+        "qa/sec-remote/candidate/dist/security-independent-lab.js"
+      ]
+    },
+    {
+      "path": "dist/security-independent-ui.js",
+      "sha": "f53ff24dd6cf2659c6de96e531fe5eb9724f2fe5",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "teach01-25-history"
+      ],
+      "anchors": [
+        "qa/sec-remote/candidate/dist/security-independent-ui.js"
+      ]
+    },
+    {
+      "path": "dist/security-independent.css",
+      "sha": "549c78b27b1f89399cf82e2fbe4bc08863c80404",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "teach01-25-history"
+      ],
+      "anchors": [
+        "qa/sec-remote/candidate/dist/security-independent.css"
+      ]
+    },
+    {
+      "path": "dist/security-intrusion-atlas.js",
+      "sha": "19a2e3ab25dca07e38aab15f41aaf899c82fd3ff",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "teach01-25-history",
+        "sec06a-e-history"
+      ],
+      "anchors": [
+        "qa/sec-remote/candidate/dist/security-intrusion-atlas.js",
+        "dist/security-intrusion-atlas.js"
+      ]
+    },
+    {
+      "path": "dist/security-intrusion-layout.js",
+      "sha": "b071470840b98e93402e457e0001d784335b978d",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "teach01-25-history",
+        "sec06a-e-history"
+      ],
+      "anchors": [
+        "qa/sec-remote/candidate/dist/security-intrusion-layout.js",
+        "dist/security-intrusion-layout.js"
+      ]
+    },
+    {
+      "path": "dist/security-intrusion-live-art.js",
+      "sha": "39a26bc31f47ea63f47f9e19501e6d8acc4f45e2",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "teach01-25-history"
+      ],
+      "anchors": [
+        "qa/sec-remote/candidate/dist/security-intrusion-live-art.js"
+      ]
+    },
+    {
+      "path": "dist/security-intrusion-measurements.js",
+      "sha": "d905e426f7d436df6fd8e7b8cc1027c2ebbd0202",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "teach01-25-history"
+      ],
+      "anchors": [
+        "qa/sec-remote/candidate/dist/security-intrusion-measurements.js"
+      ]
+    },
+    {
+      "path": "dist/security-intrusion-model.js",
+      "sha": "b2963cbc6c0b86c9e922e84b8af11dca558e2e10",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "teach01-25-history",
+        "sec06a-e-history"
+      ],
+      "anchors": [
+        "qa/sec-remote/candidate/dist/security-intrusion-model.js",
+        "dist/security-intrusion-model.js"
+      ]
+    },
+    {
+      "path": "dist/security-intrusion.css",
+      "sha": "8b7b8a88ef48da25b75c6f5967b213586a724269",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "teach01-25-history"
+      ],
+      "anchors": [
+        "qa/sec-remote/candidate/dist/security-intrusion.css"
+      ]
+    },
+    {
+      "path": "dist/security-intrusion.html",
+      "sha": "94b9c78418d8cdf75e3ec5160b07cc881190bcb9",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "teach01-25-history"
+      ],
+      "anchors": [
+        "dist/security-intrusion.html"
+      ]
+    },
+    {
+      "path": "dist/security-intrusion.js",
+      "sha": "bdf51fcdc5630b4170fa0b68fcaac5b4222dc218",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "teach01-25-history"
+      ],
+      "anchors": [
+        "dist/security-intrusion.js"
+      ]
+    },
+    {
+      "path": "dist/security-module-teaching.css",
+      "sha": "7f60344a9ef52fb9012e115f3db853dede3e8e1b",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "teach01-25-history"
+      ],
+      "anchors": [
+        "qa/sec-remote/candidate/dist/security-module-teaching.css"
+      ]
+    },
+    {
+      "path": "dist/security-module-teaching.js",
+      "sha": "70408270d5a137aed0e54b261ade0331acd4ef03",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "teach01-25-history"
+      ],
+      "anchors": [
+        "qa/sec-remote/candidate/dist/security-module-teaching.js"
+      ]
+    },
+    {
+      "path": "dist/security-observation-lab.js",
+      "sha": "78f826b0db32ec3b8c2a5384be74978350e64d8f",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "teach01-25-history"
+      ],
+      "anchors": [
+        "qa/sec-remote/candidate/dist/security-observation-lab.js"
+      ]
+    },
+    {
+      "path": "dist/security-observation-ui.js",
+      "sha": "2ab0e41fdd41cdd50bbe26abc1eafc7b86889f6e",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "teach01-25-history"
+      ],
+      "anchors": [
+        "qa/sec-remote/candidate/dist/security-observation-ui.js"
+      ]
+    },
+    {
+      "path": "dist/security-observation.css",
+      "sha": "6b51cfc2d32773007902f4ae11ba4bb5244fd305",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "teach01-25-history"
+      ],
+      "anchors": [
+        "qa/sec-remote/candidate/dist/security-observation.css"
+      ]
+    },
+    {
+      "path": "dist/security-studio-guided-ui.js",
+      "sha": "fefccc3ea3f5ef948bce20359bf95ad1507e91a9",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "teach01-25-history"
+      ],
+      "anchors": [
+        "qa/sec-remote/candidate/dist/security-studio-guided-ui.js"
+      ]
+    },
+    {
+      "path": "dist/security-studio-guided.css",
+      "sha": "a90a6090e97a48cdba7589bc725769020a58eec8",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "teach01-25-history"
+      ],
+      "anchors": [
+        "qa/sec-remote/candidate/dist/security-studio-guided.css"
+      ]
+    },
+    {
+      "path": "dist/security-studio-guided.js",
+      "sha": "b69ddbdc3744ff806b20291133f262fe956fe05c",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "teach01-25-history"
+      ],
+      "anchors": [
+        "qa/sec-remote/candidate/dist/security-studio-guided.js"
+      ]
+    },
+    {
+      "path": "dist/security-studio-model.js",
+      "sha": "1bf267264cafe86d114a75d038723b58bf64df4e",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "teach01-25-history",
+        "sec05f-j-history"
+      ],
+      "anchors": [
+        "qa/sec-remote/candidate/dist/security-studio-model.js",
+        "dist/security-studio-model.js"
+      ]
+    },
+    {
+      "path": "dist/security-studio.css",
+      "sha": "89950f04f014e6d74b10fb3ce37417f12feb4e81",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "teach01-25-history"
+      ],
+      "anchors": [
+        "qa/sec-remote/candidate/dist/security-studio.css"
+      ]
+    },
+    {
+      "path": "dist/security-studio.html",
+      "sha": "9fc27196b6bbffdff7d898eab2ee6a3d9829c2e4",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "teach01-25-history"
+      ],
+      "anchors": [
+        "qa/sec-remote/candidate/dist/security-studio.html"
+      ]
+    },
+    {
+      "path": "dist/security-studio.js",
+      "sha": "ac185355ab55dac2dddca653941c0e9165d5400e",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "teach01-25-history"
+      ],
+      "anchors": [
+        "qa/sec-remote/candidate/dist/security-studio.js"
+      ]
+    },
+    {
+      "path": "dist/security-terminal-model.js",
+      "sha": "099ff0b9a0de1c147c73b86ad0099cc1d511cd35",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "teach01-25-history",
+        "sec03e-04abc-history"
+      ],
+      "anchors": [
+        "qa/sec-remote/candidate/dist/security-terminal-model.js",
+        "dist/security-terminal-model.js"
+      ]
+    },
+    {
+      "path": "dist/security-transfer-lab.js",
+      "sha": "258aa9b4203b7d166792f2d268f45826793f0785",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "teach01-25-history"
+      ],
+      "anchors": [
+        "qa/sec-remote/candidate/dist/security-transfer-lab.js"
+      ]
+    },
+    {
+      "path": "dist/security-transfer-ui.js",
+      "sha": "362fe8653d225bac2d08ea81a2b1bf11b1fb9a50",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "teach01-25-history"
+      ],
+      "anchors": [
+        "qa/sec-remote/candidate/dist/security-transfer-ui.js"
+      ]
+    },
+    {
+      "path": "dist/security-transfer.css",
+      "sha": "5ad2b0408a4e99d7ce00064f19f4c177bd216b16",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "teach01-25-history"
+      ],
+      "anchors": [
+        "qa/sec-remote/candidate/dist/security-transfer.css"
+      ]
+    },
+    {
+      "path": "docs/SEC_EGITIM_ANLATIM_STANDARTI.md",
+      "sha": "aa7da138e7188643b03377685bdbf71aeb68f504",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "teach01-25-history"
+      ],
+      "anchors": [
+        "docs/SEC_EGITIM_ANLATIM_STANDARTI.md"
+      ]
+    },
+    {
+      "path": "docs/SEC_EKIPMAN_VE_TERMINAL_KATALOGU.md",
+      "sha": "25dde9f1036b500b1931c5df51c453ac3957c4e6",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "teach01-25-history",
+        "sec06f-i-history"
+      ],
+      "anchors": [
+        "docs/SEC_EKIPMAN_VE_TERMINAL_KATALOGU.md"
+      ]
+    },
+    {
+      "path": "docs/SEC_GELISTIRME_YOL_HARITASI.md",
+      "sha": "ddfb6231394b299212f406f39d2a9a6b83b2e100",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "teach01-25-history",
+        "sec03e-04abc-history"
+      ],
+      "anchors": [
+        "docs/SEC_GELISTIRME_YOL_HARITASI.md"
+      ]
+    },
+    {
+      "path": "docs/SEC_NEXT_TASK.md",
+      "sha": "51a2ee43c7d14f50b4ae814ef633e23e9729371c",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "teach01-25-history"
+      ],
+      "anchors": [
+        "docs/SEC_NEXT_TASK.md"
+      ]
+    },
+    {
+      "path": "docs/SEC_ORTAK_MAIN_KOORDINASYON.md",
+      "sha": "63ba2576c0f9285adde8d6e5853b4f28834f0950",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "teach01-25-history",
+        "sec03e-04abc-history"
+      ],
+      "anchors": [
+        "docs/SEC_ORTAK_MAIN_KOORDINASYON.md"
+      ]
+    },
+    {
+      "path": "docs/SEC_TEKNIK_KAYNAKLAR.md",
+      "sha": "aabdf135f39647f52ecc721c9c403fe54953e198",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "teach01-25-history",
+        "sec06f-i-history"
+      ],
+      "anchors": [
+        "docs/SEC_TEKNIK_KAYNAKLAR.md"
+      ]
+    },
+    {
+      "path": "docs/SEC_TEST_KANITLARI.jsonl",
+      "sha": "f86a16cb40de8e2758c297957cecc81ef71b5ad4",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "teach01-25-history",
+        "sec06f-i-history"
+      ],
+      "anchors": [
+        "docs/SEC_TEST_KANITLARI.jsonl"
+      ]
+    },
+    {
+      "path": "docs/SEC_YENI_SOHBET_DEVIR.md",
+      "sha": "cc413ff5985ece1d735f9ff55ee280dd56dea49b",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "teach01-25-history"
+      ],
+      "anchors": [
+        "docs/SEC_YENI_SOHBET_DEVIR.md"
+      ]
+    },
+    {
+      "path": "tests/security-academy-teaching.test.cjs",
+      "sha": "3b0bff4e71549caf33cdc8c31396c21933c0394d",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "teach01-25-history"
+      ],
+      "anchors": [
+        "tests/security-academy-teaching.test.cjs"
+      ]
+    },
+    {
+      "path": "tests/security-academy.test.cjs",
+      "sha": "78d42bfebaf0c913b878e4b5ffeb851174725336",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "teach01-25-history"
+      ],
+      "anchors": [
+        "tests/security-academy.test.cjs"
+      ]
+    },
+    {
+      "path": "tests/security-access-education.test.cjs",
+      "sha": "d6f053e528315f390e6fc1c92dc52102a3b8fab6",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "teach01-25-history",
+        "sec06f-i-history"
+      ],
+      "anchors": [
+        "tests/security-access-education.test.cjs"
+      ]
+    },
+    {
+      "path": "tests/security-access-live-art.test.cjs",
+      "sha": "abf874c7a650ea0db14b06b4190e2f82fc14cd65",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "teach01-25-history"
+      ],
+      "anchors": [
+        "tests/security-access-live-art.test.cjs"
+      ]
+    },
+    {
+      "path": "tests/security-access.test.cjs",
+      "sha": "d9a2314bb8e1d83956b91301842497150c6fad83",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "teach01-25-history",
+        "sec06f-i-history"
+      ],
+      "anchors": [
+        "tests/security-access.test.cjs"
+      ]
+    },
+    {
+      "path": "tests/security-animation-teaching.test.cjs",
+      "sha": "3a8aa549217af74166aa996d7f5d7867bde324bf",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "teach01-25-history"
+      ],
+      "anchors": [
+        "tests/security-animation-teaching.test.cjs"
+      ]
+    },
+    {
+      "path": "tests/security-comparison-lab.test.cjs",
+      "sha": "0beab51131b31e9f27fee541cc64b060de918cba",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "teach01-25-history"
+      ],
+      "anchors": [
+        "tests/security-comparison-lab.test.cjs"
+      ]
+    },
+    {
+      "path": "tests/security-diagnosis-lab.test.cjs",
+      "sha": "51e71d4535c8bdabfc92af8bbf3ac2a062da3e37",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "teach01-25-history"
+      ],
+      "anchors": [
+        "tests/security-diagnosis-lab.test.cjs"
+      ]
+    },
+    {
+      "path": "tests/security-fire-diagnostics.test.cjs",
+      "sha": "de8a346452036fd38b50c9f72157b4cef6c52f98",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "teach01-25-history",
+        "sec06f-i-history"
+      ],
+      "anchors": [
+        "tests/security-fire-diagnostics.test.cjs"
+      ]
+    },
+    {
+      "path": "tests/security-fire-education.test.cjs",
+      "sha": "28b96f973429e4c04d1ab03612732a798bcd2c05",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "teach01-25-history",
+        "sec06f-i-history"
+      ],
+      "anchors": [
+        "tests/security-fire-education.test.cjs"
+      ]
+    },
+    {
+      "path": "tests/security-fire-live-art.test.cjs",
+      "sha": "a3990fd318f93a4489c4fcc6bb108524062188a6",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "teach01-25-history"
+      ],
+      "anchors": [
+        "tests/security-fire-live-art.test.cjs"
+      ]
+    },
+    {
+      "path": "tests/security-guided-experiment.test.cjs",
+      "sha": "793352932b86e43ea22394e26ce2bd4c79c9f03d",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "teach01-25-history"
+      ],
+      "anchors": [
+        "tests/security-guided-experiment.test.cjs"
+      ]
+    },
+    {
+      "path": "tests/security-independent-lab.test.cjs",
+      "sha": "18dcad26dbc60bccb8292b4c45ce3dc2723632cf",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "teach01-25-history"
+      ],
+      "anchors": [
+        "tests/security-independent-lab.test.cjs"
+      ]
+    },
+    {
+      "path": "tests/security-intrusion-atlas.test.cjs",
+      "sha": "6eda4510f113a8e3e8e47d28d88205ff7c5d7450",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "teach01-25-history",
+        "sec06a-e-history"
+      ],
+      "anchors": [
+        "tests/security-intrusion-atlas.test.cjs"
+      ]
+    },
+    {
+      "path": "tests/security-intrusion-live-art.test.cjs",
+      "sha": "3d2cffee6bffdd89ca8c52ff152e8e876dfce976",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "teach01-25-history"
+      ],
+      "anchors": [
+        "tests/security-intrusion-live-art.test.cjs"
+      ]
+    },
+    {
+      "path": "tests/security-intrusion-measurements.test.cjs",
+      "sha": "c9debf9b555a547880dba9dc3b87b8d0182405ea",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "teach01-25-history"
+      ],
+      "anchors": [
+        "tests/security-intrusion-measurements.test.cjs"
+      ]
+    },
+    {
+      "path": "tests/security-intrusion-power.test.cjs",
+      "sha": "6493157eb2ec88c3274ccb8e465b4779f873f807",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "teach01-25-history",
+        "sec06a-e-history"
+      ],
+      "anchors": [
+        "tests/security-intrusion-power.test.cjs"
+      ]
+    },
+    {
+      "path": "tests/security-intrusion-routing.test.cjs",
+      "sha": "ab507bce2e24bd3509046f2e915ea2f0125b5cb4",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "teach01-25-history",
+        "sec06a-e-history"
+      ],
+      "anchors": [
+        "tests/security-intrusion-routing.test.cjs"
+      ]
+    },
+    {
+      "path": "tests/security-intrusion-studio.test.cjs",
+      "sha": "b6bc1faa75be25de22cd262cc5e3968c9f0ddcca",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "teach01-25-history",
+        "sec06a-e-history"
+      ],
+      "anchors": [
+        "tests/security-intrusion-studio.test.cjs"
+      ]
+    },
+    {
+      "path": "tests/security-intrusion-zones.test.cjs",
+      "sha": "fcd64d063950cb6673b3a6a44ddd2b77e961cca4",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "teach01-25-history",
+        "sec06a-e-history"
+      ],
+      "anchors": [
+        "tests/security-intrusion-zones.test.cjs"
+      ]
+    },
+    {
+      "path": "tests/security-module-teaching.test.cjs",
+      "sha": "5da67d6cb6eb3ed39ad72bc0b7502fff6b1348bb",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "teach01-25-history"
+      ],
+      "anchors": [
+        "tests/security-module-teaching.test.cjs"
+      ]
+    },
+    {
+      "path": "tests/security-observation-lab.test.cjs",
+      "sha": "afc2e929b16b8e238e08ee4bf05b5c550fd90b4d",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "teach01-25-history"
+      ],
+      "anchors": [
+        "tests/security-observation-lab.test.cjs"
+      ]
+    },
+    {
+      "path": "tests/security-sec02.test.cjs",
+      "sha": "4974d1a4704ecff5e85e0fac68943a312b678405",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "teach01-25-history",
+        "sec03e-04abc-history"
+      ],
+      "anchors": [
+        "tests/security-sec02.test.cjs"
+      ]
+    },
+    {
+      "path": "tests/security-studio-addressable.test.cjs",
+      "sha": "0b16ee7cd6e928d07b97905414805476c8ef0b77",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "teach01-25-history",
+        "sec05a-e-history"
+      ],
+      "anchors": [
+        "tests/security-studio-addressable.test.cjs"
+      ]
+    },
+    {
+      "path": "tests/security-studio-artwork.test.cjs",
+      "sha": "6965de5cb030a1b8aca79d608c738ce6da0eedea",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "teach01-25-history",
+        "sec03e-04abc-history"
+      ],
+      "anchors": [
+        "tests/security-studio-artwork.test.cjs"
+      ]
+    },
+    {
+      "path": "tests/security-studio-cable-edge.test.cjs",
+      "sha": "61b8d0f67cd3aec2639a8229ee2754e34ba302cc",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "teach01-25-history",
+        "sec03e-04abc-history"
+      ],
+      "anchors": [
+        "tests/security-studio-cable-edge.test.cjs"
+      ]
+    },
+    {
+      "path": "tests/security-studio-deol.test.cjs",
+      "sha": "0f484aab40937a9ddab4baa3ebb372a68607fd3c",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "teach01-25-history",
+        "sec05f-j-history"
+      ],
+      "anchors": [
+        "tests/security-studio-deol.test.cjs"
+      ]
+    },
+    {
+      "path": "tests/security-studio-diode-remote.test.cjs",
+      "sha": "476a97db6d7457a41c4de553d584aa0fe689e5cf",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "teach01-25-history",
+        "sec05a-e-history"
+      ],
+      "anchors": [
+        "tests/security-studio-diode-remote.test.cjs"
+      ]
+    },
+    {
+      "path": "tests/security-studio-event-query.test.cjs",
+      "sha": "8deb39750e7a3cb4d2c0e6274dbcc33e97de28a8",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "teach01-25-history",
+        "sec05f-j-history"
+      ],
+      "anchors": [
+        "tests/security-studio-event-query.test.cjs"
+      ]
+    },
+    {
+      "path": "tests/security-studio-guided.test.cjs",
+      "sha": "1c955fe7849e454438b7a0ba658dff4dece579b7",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "teach01-25-history"
+      ],
+      "anchors": [
+        "tests/security-studio-guided.test.cjs"
+      ]
+    },
+    {
+      "path": "tests/security-studio-io-modules.test.cjs",
+      "sha": "a6f92f0794048258a68d5d0c27405ba436f2623a",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "teach01-25-history",
+        "sec05f-j-history"
+      ],
+      "anchors": [
+        "tests/security-studio-io-modules.test.cjs"
+      ]
+    },
+    {
+      "path": "tests/security-studio-isolator.test.cjs",
+      "sha": "48534e5cc23650f1cb4128103528810f5aa01c4f",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "teach01-25-history",
+        "sec05f-j-history"
+      ],
+      "anchors": [
+        "tests/security-studio-isolator.test.cjs"
+      ]
+    },
+    {
+      "path": "tests/security-studio-loop-notification.test.cjs",
+      "sha": "3f8439b62d27a3b4432eecff02529c3a5590b555",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "teach01-25-history",
+        "sec05f-j-history"
+      ],
+      "anchors": [
+        "tests/security-studio-loop-notification.test.cjs"
+      ]
+    },
+    {
+      "path": "tests/security-studio-mounting-geometry.test.cjs",
+      "sha": "8ba5bda24717c07fc3c36fd039dda1ba096ac121",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "teach01-25-history",
+        "sec05a-e-history"
+      ],
+      "anchors": [
+        "tests/security-studio-mounting-geometry.test.cjs"
+      ]
+    },
+    {
+      "path": "tests/security-studio-multizone.test.cjs",
+      "sha": "64877bab616e9d0076e9d78789fd716ea6714d3f",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "teach01-25-history",
+        "sec05a-e-history"
+      ],
+      "anchors": [
+        "tests/security-studio-multizone.test.cjs"
+      ]
+    },
+    {
+      "path": "tests/security-studio-product-reference.test.cjs",
+      "sha": "dabc03c1c162e1b050a43fbba59059f0c09f5256",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "teach01-25-history",
+        "sec03e-04abc-history"
+      ],
+      "anchors": [
+        "tests/security-studio-product-reference.test.cjs"
+      ]
+    },
+    {
+      "path": "tests/security-studio-route.test.cjs",
+      "sha": "02b2c70b205029d2888377955bb07a50aac1188e",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "teach01-25-history",
+        "sec05a-e-history"
+      ],
+      "anchors": [
+        "tests/security-studio-route.test.cjs"
+      ]
+    },
+    {
+      "path": "tests/security-studio-supervision.test.cjs",
+      "sha": "2d2fb8ac91b9eb7fc274b9f9fdd11658f2d7c404",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "teach01-25-history",
+        "sec05f-j-history"
+      ],
+      "anchors": [
+        "tests/security-studio-supervision.test.cjs"
+      ]
+    },
+    {
+      "path": "tests/security-studio-terminal-profile.test.cjs",
+      "sha": "b1114ebb26568e4aba259f9a2a2f78d6eb911435",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "teach01-25-history",
+        "sec05a-e-history"
+      ],
+      "anchors": [
+        "tests/security-studio-terminal-profile.test.cjs"
+      ]
+    },
+    {
+      "path": "tests/security-studio-zone-scale.test.cjs",
+      "sha": "4354e2ea077ac77e38b2d8c62e4a73f3cc0174a0",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "teach01-25-history",
+        "sec05a-e-history"
+      ],
+      "anchors": [
+        "tests/security-studio-zone-scale.test.cjs"
+      ]
+    },
+    {
+      "path": "tests/security-studio.test.cjs",
+      "sha": "5b3c5b0e80097d63a94827315e3f2c959b0d4316",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "teach01-25-history",
+        "sec03e-04abc-history"
+      ],
+      "anchors": [
+        "tests/security-studio.test.cjs"
+      ]
+    },
+    {
+      "path": "tests/security-transfer-lab.test.cjs",
+      "sha": "f39250589d15655906717ef778413ab98eaf569e",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "teach01-25-history"
+      ],
+      "anchors": [
+        "tests/security-transfer-lab.test.cjs"
+      ]
+    },
+    {
+      "path": "dist/security-access.html",
+      "sha": "147118a21ab8c6d4988bc5a9a2e8da1f8d1d2359",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "teach01-25-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/teach01-25-history/147118a21ab8c6d4988bc5a9a2e8da1f8d1d2359.blob"
+      ]
+    },
+    {
+      "path": "dist/security-intrusion.html",
+      "sha": "ca38ae5f8773a5d77133ead54767bef272962831",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "teach01-25-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/teach01-25-history/ca38ae5f8773a5d77133ead54767bef272962831.blob"
+      ]
+    },
+    {
+      "path": "dist/security-studio.html",
+      "sha": "45b7ff106d366f0a993a3c76dd73e3720c839cc7",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "teach01-25-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/teach01-25-history/45b7ff106d366f0a993a3c76dd73e3720c839cc7.blob"
+      ]
+    },
+    {
+      "path": "docs/SEC_EGITIM_ANLATIM_STANDARTI.md",
+      "sha": "4108cb7cbd3d8250269f699632ed602c3a49a344",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "teach01-25-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/teach01-25-history/4108cb7cbd3d8250269f699632ed602c3a49a344.blob"
+      ]
+    },
+    {
+      "path": "dist/security-access.html",
+      "sha": "d4332422c27fbf5729310f8aa7765603db18e4b5",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "teach01-25-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/teach01-25-history/d4332422c27fbf5729310f8aa7765603db18e4b5.blob"
+      ]
+    },
+    {
+      "path": "dist/security-intrusion.html",
+      "sha": "8481a9b2f17b6207a161e7fc31fcb50bca166b2a",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "teach01-25-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/teach01-25-history/8481a9b2f17b6207a161e7fc31fcb50bca166b2a.blob"
+      ]
+    },
+    {
+      "path": "dist/security-studio.html",
+      "sha": "01ea49d15ce556acd9f999cce9267263a4ab1659",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "teach01-25-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/teach01-25-history/01ea49d15ce556acd9f999cce9267263a4ab1659.blob"
+      ]
+    },
+    {
+      "path": "docs/SEC_EGITIM_ANLATIM_STANDARTI.md",
+      "sha": "b9a68e81698b23265fbc1597d92f3a6cac76a93f",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "teach01-25-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/teach01-25-history/b9a68e81698b23265fbc1597d92f3a6cac76a93f.blob"
+      ]
+    },
+    {
+      "path": "dist/security-access.html",
+      "sha": "724d96533f2215cad1c894bece5dadb6344c104c",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "teach01-25-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/teach01-25-history/724d96533f2215cad1c894bece5dadb6344c104c.blob"
+      ]
+    },
+    {
+      "path": "dist/security-intrusion.html",
+      "sha": "14400872cf6cd7bb13f4336d8b904dcbf5962a6b",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "teach01-25-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/teach01-25-history/14400872cf6cd7bb13f4336d8b904dcbf5962a6b.blob"
+      ]
+    },
+    {
+      "path": "dist/security-studio.html",
+      "sha": "01627ea49757b679111aad5464915c135b1e2e25",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "teach01-25-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/teach01-25-history/01627ea49757b679111aad5464915c135b1e2e25.blob"
+      ]
+    },
+    {
+      "path": "docs/SEC_EGITIM_ANLATIM_STANDARTI.md",
+      "sha": "32428de976a9a769bf3be3dc8183ab247a5f8bd1",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "teach01-25-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/teach01-25-history/32428de976a9a769bf3be3dc8183ab247a5f8bd1.blob"
+      ]
+    },
+    {
+      "path": "dist/security-access.html",
+      "sha": "657783d26c5ddce61d00483ea8b2cf24a9bf3f87",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "teach01-25-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/teach01-25-history/657783d26c5ddce61d00483ea8b2cf24a9bf3f87.blob"
+      ]
+    },
+    {
+      "path": "dist/security-intrusion.html",
+      "sha": "0fa076d6a201c64fe400197fda6ccbb49e1639b9",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "teach01-25-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/teach01-25-history/0fa076d6a201c64fe400197fda6ccbb49e1639b9.blob"
+      ]
+    },
+    {
+      "path": "dist/security-studio.html",
+      "sha": "fcbe6bc7eb8ef93fb0f2f69b3fdd64bf5a445acd",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "teach01-25-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/teach01-25-history/fcbe6bc7eb8ef93fb0f2f69b3fdd64bf5a445acd.blob"
+      ]
+    },
+    {
+      "path": "docs/SEC_EGITIM_ANLATIM_STANDARTI.md",
+      "sha": "f2c705ff4cd9335cf0f4cb0787c1f678899ba97f",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "teach01-25-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/teach01-25-history/f2c705ff4cd9335cf0f4cb0787c1f678899ba97f.blob"
+      ]
+    },
+    {
+      "path": "dist/security-academy-teaching.css",
+      "sha": "9838c93d5e21d0d829c38b68965759035cdaa1dc",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "teach01-25-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/teach01-25-history/9838c93d5e21d0d829c38b68965759035cdaa1dc.blob"
+      ]
+    },
+    {
+      "path": "dist/security-academy.html",
+      "sha": "c61b39a816ac1f79cabdef78287074f3a3997f39",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "teach01-25-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/teach01-25-history/c61b39a816ac1f79cabdef78287074f3a3997f39.blob"
+      ]
+    },
+    {
+      "path": "dist/security-academy.js",
+      "sha": "daef6de71d16a6d3e72b36a9bb13f2970ad41836",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "teach01-25-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/teach01-25-history/daef6de71d16a6d3e72b36a9bb13f2970ad41836.blob"
+      ]
+    },
+    {
+      "path": "dist/security-access.html",
+      "sha": "a2f493fe9baf5f08ee29a93d7b6140378307aa4e",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "teach01-25-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/teach01-25-history/a2f493fe9baf5f08ee29a93d7b6140378307aa4e.blob"
+      ]
+    },
+    {
+      "path": "dist/security-intrusion.html",
+      "sha": "025ea24019a788bf4295da9619f4eeafd4cf25b5",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "teach01-25-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/teach01-25-history/025ea24019a788bf4295da9619f4eeafd4cf25b5.blob"
+      ]
+    },
+    {
+      "path": "dist/security-studio.html",
+      "sha": "6f7cf0a61c9548da386376e60af521976a989978",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "teach01-25-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/teach01-25-history/6f7cf0a61c9548da386376e60af521976a989978.blob"
+      ]
+    },
+    {
+      "path": "docs/SEC_EGITIM_ANLATIM_STANDARTI.md",
+      "sha": "f422da0359dbb13232059da378f7d1464ab2de42",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "teach01-25-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/teach01-25-history/f422da0359dbb13232059da378f7d1464ab2de42.blob"
+      ]
+    },
+    {
+      "path": "dist/security-academy.html",
+      "sha": "542db4beda0a8e2282c375db1cfa9aebc1cc8fe0",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec03e-04abc-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec03e-04abc-history/542db4beda0a8e2282c375db1cfa9aebc1cc8fe0.blob"
+      ]
+    },
+    {
+      "path": "dist/security-academy.js",
+      "sha": "8fc8cb581bf2faf263d36fad6a1045d139fc92ae",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec03e-04abc-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec03e-04abc-history/8fc8cb581bf2faf263d36fad6a1045d139fc92ae.blob"
+      ]
+    },
+    {
+      "path": "dist/security-studio-model.js",
+      "sha": "755af7a9e861eabd3268fefe3de316eba379b80a",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec03e-04abc-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec03e-04abc-history/755af7a9e861eabd3268fefe3de316eba379b80a.blob"
+      ]
+    },
+    {
+      "path": "dist/security-studio.css",
+      "sha": "4b4e5e90dc8d518b279de5a0683896c11332bce3",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec03e-04abc-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec03e-04abc-history/4b4e5e90dc8d518b279de5a0683896c11332bce3.blob"
+      ]
+    },
+    {
+      "path": "dist/security-studio.html",
+      "sha": "2e4e9764fce70be845f9b75f9ce8c16d9a413424",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec03e-04abc-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec03e-04abc-history/2e4e9764fce70be845f9b75f9ce8c16d9a413424.blob"
+      ]
+    },
+    {
+      "path": "dist/security-studio.js",
+      "sha": "6f8a41f2df6f6ca63d55ae4e4149d8b7f94a512f",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec03e-04abc-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec03e-04abc-history/6f8a41f2df6f6ca63d55ae4e4149d8b7f94a512f.blob"
+      ]
+    },
+    {
+      "path": "docs/SEC_EKIPMAN_VE_TERMINAL_KATALOGU.md",
+      "sha": "15de7ea8195828fab23dc56961a268daf09545dd",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec03e-04abc-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec03e-04abc-history/15de7ea8195828fab23dc56961a268daf09545dd.blob"
+      ]
+    },
+    {
+      "path": "docs/SEC_NEXT_TASK.md",
+      "sha": "18b5994c771fe2bf9a01163222d32a9099bc1b05",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec03e-04abc-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec03e-04abc-history/18b5994c771fe2bf9a01163222d32a9099bc1b05.blob"
+      ]
+    },
+    {
+      "path": "docs/SEC_TEKNIK_KAYNAKLAR.md",
+      "sha": "dc9f224598e7cd08af8f413991d973523fcae472",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec03e-04abc-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec03e-04abc-history/dc9f224598e7cd08af8f413991d973523fcae472.blob"
+      ]
+    },
+    {
+      "path": "docs/SEC_TEST_KANITLARI.jsonl",
+      "sha": "acff55922815fd7ca99ccfbdefefc92357f4d660",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec03e-04abc-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec03e-04abc-history/acff55922815fd7ca99ccfbdefefc92357f4d660.blob"
+      ]
+    },
+    {
+      "path": "docs/SEC_YENI_SOHBET_DEVIR.md",
+      "sha": "183e562abb1916b4e5f1bdcfb70b4609c7946e9b",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec03e-04abc-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec03e-04abc-history/183e562abb1916b4e5f1bdcfb70b4609c7946e9b.blob"
+      ]
+    },
+    {
+      "path": "dist/security-studio.js",
+      "sha": "4dddaddd11662f95bef7b3fe100ac783c4b9a9a2",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec03e-04abc-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec03e-04abc-history/4dddaddd11662f95bef7b3fe100ac783c4b9a9a2.blob"
+      ]
+    },
+    {
+      "path": "docs/SEC_EKIPMAN_VE_TERMINAL_KATALOGU.md",
+      "sha": "c1beb839c721c92b1651cbdf121d1028c8873900",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec03e-04abc-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec03e-04abc-history/c1beb839c721c92b1651cbdf121d1028c8873900.blob"
+      ]
+    },
+    {
+      "path": "docs/SEC_NEXT_TASK.md",
+      "sha": "6205d0338e2ea68099159733a4fb6cbee8f900a5",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec03e-04abc-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec03e-04abc-history/6205d0338e2ea68099159733a4fb6cbee8f900a5.blob"
+      ]
+    },
+    {
+      "path": "docs/SEC_TEKNIK_KAYNAKLAR.md",
+      "sha": "2d303dcb6cf9b6ee4957f3945385c84a0f3a9200",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec03e-04abc-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec03e-04abc-history/2d303dcb6cf9b6ee4957f3945385c84a0f3a9200.blob"
+      ]
+    },
+    {
+      "path": "docs/SEC_TEST_KANITLARI.jsonl",
+      "sha": "60023d00af42a912c8c8325476ca25ae3ab11326",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec03e-04abc-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec03e-04abc-history/60023d00af42a912c8c8325476ca25ae3ab11326.blob"
+      ]
+    },
+    {
+      "path": "docs/SEC_YENI_SOHBET_DEVIR.md",
+      "sha": "ccfa707f26f47bb7ed15ffabade8fd0a166f6aa6",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec03e-04abc-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec03e-04abc-history/ccfa707f26f47bb7ed15ffabade8fd0a166f6aa6.blob"
+      ]
+    },
+    {
+      "path": "dist/security-studio-model.js",
+      "sha": "a474fe0c0828a23b77a87c273fc118f262ad95c4",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec03e-04abc-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec03e-04abc-history/a474fe0c0828a23b77a87c273fc118f262ad95c4.blob"
+      ]
+    },
+    {
+      "path": "dist/security-studio.js",
+      "sha": "5fed7cd2fff102de5b092b8438b116f312e599dc",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec03e-04abc-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec03e-04abc-history/5fed7cd2fff102de5b092b8438b116f312e599dc.blob"
+      ]
+    },
+    {
+      "path": "docs/SEC_EKIPMAN_VE_TERMINAL_KATALOGU.md",
+      "sha": "91d335d6904f9d6d8b1e32f2701a4a4ec3fc33b8",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec03e-04abc-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec03e-04abc-history/91d335d6904f9d6d8b1e32f2701a4a4ec3fc33b8.blob"
+      ]
+    },
+    {
+      "path": "docs/SEC_NEXT_TASK.md",
+      "sha": "83260d48e55b967c3f64a79640a67924e165a551",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec03e-04abc-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec03e-04abc-history/83260d48e55b967c3f64a79640a67924e165a551.blob"
+      ]
+    },
+    {
+      "path": "docs/SEC_TEKNIK_KAYNAKLAR.md",
+      "sha": "20f79e0abf2b1250f526fde7a91099ee71875659",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec03e-04abc-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec03e-04abc-history/20f79e0abf2b1250f526fde7a91099ee71875659.blob"
+      ]
+    },
+    {
+      "path": "docs/SEC_TEST_KANITLARI.jsonl",
+      "sha": "6a7ff78b32b33e4706301727ba4ee94dc6fa3d21",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec03e-04abc-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec03e-04abc-history/6a7ff78b32b33e4706301727ba4ee94dc6fa3d21.blob"
+      ]
+    },
+    {
+      "path": "docs/SEC_YENI_SOHBET_DEVIR.md",
+      "sha": "b57f506144a1145df07496b0e68e491ecc458c13",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec03e-04abc-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec03e-04abc-history/b57f506144a1145df07496b0e68e491ecc458c13.blob"
+      ]
+    },
+    {
+      "path": "dist/security-studio-model.js",
+      "sha": "a72cbb72555a0512c94df075177730d1519a2ce4",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec03e-04abc-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec03e-04abc-history/a72cbb72555a0512c94df075177730d1519a2ce4.blob"
+      ]
+    },
+    {
+      "path": "dist/security-studio.css",
+      "sha": "82210fd0fcbfa2325fec36ee6d1a6461a33396ef",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec03e-04abc-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec03e-04abc-history/82210fd0fcbfa2325fec36ee6d1a6461a33396ef.blob"
+      ]
+    },
+    {
+      "path": "dist/security-studio.html",
+      "sha": "27bcad760b5c7bbde4f31500ce295830e6158420",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec03e-04abc-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec03e-04abc-history/27bcad760b5c7bbde4f31500ce295830e6158420.blob"
+      ]
+    },
+    {
+      "path": "dist/security-studio.js",
+      "sha": "06f3eedd71b2745d9ee5b93c735db799f7bf6600",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec03e-04abc-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec03e-04abc-history/06f3eedd71b2745d9ee5b93c735db799f7bf6600.blob"
+      ]
+    },
+    {
+      "path": "docs/SEC_EKIPMAN_VE_TERMINAL_KATALOGU.md",
+      "sha": "cd1873275c5ccb5d6f7062ee60d70054fe99d125",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec03e-04abc-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec03e-04abc-history/cd1873275c5ccb5d6f7062ee60d70054fe99d125.blob"
+      ]
+    },
+    {
+      "path": "docs/SEC_NEXT_TASK.md",
+      "sha": "cfd64eae8dcdffa3072485cf1ef5788e2896b230",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec03e-04abc-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec03e-04abc-history/cfd64eae8dcdffa3072485cf1ef5788e2896b230.blob"
+      ]
+    },
+    {
+      "path": "docs/SEC_TEKNIK_KAYNAKLAR.md",
+      "sha": "a77fd928180b55662cfc7bf7e5a7b77c6bd6bd4f",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec03e-04abc-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec03e-04abc-history/a77fd928180b55662cfc7bf7e5a7b77c6bd6bd4f.blob"
+      ]
+    },
+    {
+      "path": "docs/SEC_TEST_KANITLARI.jsonl",
+      "sha": "207bbd8676639b54b5d038cb0375a8e482414036",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec03e-04abc-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec03e-04abc-history/207bbd8676639b54b5d038cb0375a8e482414036.blob"
+      ]
+    },
+    {
+      "path": "docs/SEC_YENI_SOHBET_DEVIR.md",
+      "sha": "f97653452ffbba8176ced7d6f880b61ba9203d9a",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec03e-04abc-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec03e-04abc-history/f97653452ffbba8176ced7d6f880b61ba9203d9a.blob"
+      ]
+    },
+    {
+      "path": "dist/security-studio-model.js",
+      "sha": "a6ec9fc53978fb9f6ce5797dae16ba333f7638cc",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec05a-e-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec05a-e-history/a6ec9fc53978fb9f6ce5797dae16ba333f7638cc.blob"
+      ]
+    },
+    {
+      "path": "dist/security-studio.css",
+      "sha": "41467836634480aefd7e844ef0f844aee2b9951a",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec05a-e-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec05a-e-history/41467836634480aefd7e844ef0f844aee2b9951a.blob"
+      ]
+    },
+    {
+      "path": "dist/security-studio.html",
+      "sha": "2eb5fdc56ccb3fe548b8e1b6cf3928cf62b5b77f",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec05a-e-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec05a-e-history/2eb5fdc56ccb3fe548b8e1b6cf3928cf62b5b77f.blob"
+      ]
+    },
+    {
+      "path": "dist/security-studio.js",
+      "sha": "2904171ced2670f0b9c76354259d4db48ff1379b",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec05a-e-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec05a-e-history/2904171ced2670f0b9c76354259d4db48ff1379b.blob"
+      ]
+    },
+    {
+      "path": "docs/SEC_EKIPMAN_VE_TERMINAL_KATALOGU.md",
+      "sha": "68e66aaf0b4c1630f086b42401de22a72471d006",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec05a-e-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec05a-e-history/68e66aaf0b4c1630f086b42401de22a72471d006.blob"
+      ]
+    },
+    {
+      "path": "docs/SEC_NEXT_TASK.md",
+      "sha": "39763b8a73cb8803198aff26d741a546b629bdad",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec05a-e-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec05a-e-history/39763b8a73cb8803198aff26d741a546b629bdad.blob"
+      ]
+    },
+    {
+      "path": "docs/SEC_TEKNIK_KAYNAKLAR.md",
+      "sha": "a273d2be1a8c44503cb64b9552e02bf68cef3bae",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec05a-e-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec05a-e-history/a273d2be1a8c44503cb64b9552e02bf68cef3bae.blob"
+      ]
+    },
+    {
+      "path": "docs/SEC_TEST_KANITLARI.jsonl",
+      "sha": "97ac9f4fff4701b88fd6d90fe9ef778613fdbbc3",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec05a-e-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec05a-e-history/97ac9f4fff4701b88fd6d90fe9ef778613fdbbc3.blob"
+      ]
+    },
+    {
+      "path": "docs/SEC_YENI_SOHBET_DEVIR.md",
+      "sha": "82916e79f8af49d7a043ee547198d927dfdd5715",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec05a-e-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec05a-e-history/82916e79f8af49d7a043ee547198d927dfdd5715.blob"
+      ]
+    },
+    {
+      "path": "dist/security-studio-model.js",
+      "sha": "f82cc55474f1a104ef72c6a4f2fd0ae395fe6e6d",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec05a-e-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec05a-e-history/f82cc55474f1a104ef72c6a4f2fd0ae395fe6e6d.blob"
+      ]
+    },
+    {
+      "path": "dist/security-studio.html",
+      "sha": "6b792058bd1c5cd2fc9409f328bf75e7bcca65ac",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec05a-e-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec05a-e-history/6b792058bd1c5cd2fc9409f328bf75e7bcca65ac.blob"
+      ]
+    },
+    {
+      "path": "dist/security-studio.js",
+      "sha": "6ff4d4c098aa0ce6e4a71aae5eaaf8e8eeb090ea",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec05a-e-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec05a-e-history/6ff4d4c098aa0ce6e4a71aae5eaaf8e8eeb090ea.blob"
+      ]
+    },
+    {
+      "path": "docs/SEC_EKIPMAN_VE_TERMINAL_KATALOGU.md",
+      "sha": "71b30eab10937f337306b8431106a2b46bb74076",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec05a-e-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec05a-e-history/71b30eab10937f337306b8431106a2b46bb74076.blob"
+      ]
+    },
+    {
+      "path": "docs/SEC_NEXT_TASK.md",
+      "sha": "bf3085bea78ade95f67f2d1d5bf5a0bbfe4b2843",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec05a-e-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec05a-e-history/bf3085bea78ade95f67f2d1d5bf5a0bbfe4b2843.blob"
+      ]
+    },
+    {
+      "path": "docs/SEC_TEKNIK_KAYNAKLAR.md",
+      "sha": "602416a2c9b6d3b7cf832581a2ec27e11cd2b745",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec05a-e-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec05a-e-history/602416a2c9b6d3b7cf832581a2ec27e11cd2b745.blob"
+      ]
+    },
+    {
+      "path": "docs/SEC_TEST_KANITLARI.jsonl",
+      "sha": "14c95a1ab09c28beb6b8b671cbf5d67c019469a7",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec05a-e-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec05a-e-history/14c95a1ab09c28beb6b8b671cbf5d67c019469a7.blob"
+      ]
+    },
+    {
+      "path": "docs/SEC_YENI_SOHBET_DEVIR.md",
+      "sha": "e6782f85f97987693b0aee062e9987b3b50a6e29",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec05a-e-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec05a-e-history/e6782f85f97987693b0aee062e9987b3b50a6e29.blob"
+      ]
+    },
+    {
+      "path": "dist/security-studio-model.js",
+      "sha": "399804abc352bf346065f24c5990321018b4f700",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec05a-e-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec05a-e-history/399804abc352bf346065f24c5990321018b4f700.blob"
+      ]
+    },
+    {
+      "path": "dist/security-studio.js",
+      "sha": "fe3afed54592f82fa0969a7689a0d9823afe8f4d",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec05a-e-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec05a-e-history/fe3afed54592f82fa0969a7689a0d9823afe8f4d.blob"
+      ]
+    },
+    {
+      "path": "docs/SEC_EKIPMAN_VE_TERMINAL_KATALOGU.md",
+      "sha": "f3f78dd5d1ce60552c4da37a2e0981c8b9afc860",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec05a-e-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec05a-e-history/f3f78dd5d1ce60552c4da37a2e0981c8b9afc860.blob"
+      ]
+    },
+    {
+      "path": "docs/SEC_NEXT_TASK.md",
+      "sha": "7a765d606ce7d075e4cf5ad9bd9b126a538387c7",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec05a-e-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec05a-e-history/7a765d606ce7d075e4cf5ad9bd9b126a538387c7.blob"
+      ]
+    },
+    {
+      "path": "docs/SEC_TEST_KANITLARI.jsonl",
+      "sha": "f2a102b48b26895bde97af185c2e8da152830bb6",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec05a-e-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec05a-e-history/f2a102b48b26895bde97af185c2e8da152830bb6.blob"
+      ]
+    },
+    {
+      "path": "docs/SEC_YENI_SOHBET_DEVIR.md",
+      "sha": "655f171007be77e7dff84886e4a3832e6ff14c04",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec05a-e-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec05a-e-history/655f171007be77e7dff84886e4a3832e6ff14c04.blob"
+      ]
+    },
+    {
+      "path": "dist/security-studio-model.js",
+      "sha": "af9526770aa4715cf7e1905b07ed98ce3ef69cb2",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec05a-e-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec05a-e-history/af9526770aa4715cf7e1905b07ed98ce3ef69cb2.blob"
+      ]
+    },
+    {
+      "path": "dist/security-studio.js",
+      "sha": "a991c297b8a067a351a33e77331f073f606e5a42",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec05a-e-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec05a-e-history/a991c297b8a067a351a33e77331f073f606e5a42.blob"
+      ]
+    },
+    {
+      "path": "docs/SEC_EKIPMAN_VE_TERMINAL_KATALOGU.md",
+      "sha": "200cb6365465d76d8187eba5dc24dd1c7e687956",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec05a-e-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec05a-e-history/200cb6365465d76d8187eba5dc24dd1c7e687956.blob"
+      ]
+    },
+    {
+      "path": "docs/SEC_NEXT_TASK.md",
+      "sha": "104889b88b193b682157a797c68f3af6afa960de",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec05a-e-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec05a-e-history/104889b88b193b682157a797c68f3af6afa960de.blob"
+      ]
+    },
+    {
+      "path": "docs/SEC_TEKNIK_KAYNAKLAR.md",
+      "sha": "888c3a380bc00452e18780df9409b6a92a490790",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec05a-e-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec05a-e-history/888c3a380bc00452e18780df9409b6a92a490790.blob"
+      ]
+    },
+    {
+      "path": "docs/SEC_TEST_KANITLARI.jsonl",
+      "sha": "a6c5721186cc73a982336d462ff0e23f7b2f2d32",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec05a-e-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec05a-e-history/a6c5721186cc73a982336d462ff0e23f7b2f2d32.blob"
+      ]
+    },
+    {
+      "path": "docs/SEC_YENI_SOHBET_DEVIR.md",
+      "sha": "7cb61372cb41c645f28a56fd2b744fb26ae83c50",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec05a-e-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec05a-e-history/7cb61372cb41c645f28a56fd2b744fb26ae83c50.blob"
+      ]
+    },
+    {
+      "path": "dist/security-studio-model.js",
+      "sha": "b127c41e846f036f9bac19c3a9b0cc1bdf748a76",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec05a-e-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec05a-e-history/b127c41e846f036f9bac19c3a9b0cc1bdf748a76.blob"
+      ]
+    },
+    {
+      "path": "dist/security-studio.html",
+      "sha": "57c5b902968e2e3e15eb478ad2456b139c17fdca",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec05a-e-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec05a-e-history/57c5b902968e2e3e15eb478ad2456b139c17fdca.blob"
+      ]
+    },
+    {
+      "path": "dist/security-studio.js",
+      "sha": "e760be0fc34f7dd49697e7c8b737e73d84d88993",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec05a-e-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec05a-e-history/e760be0fc34f7dd49697e7c8b737e73d84d88993.blob"
+      ]
+    },
+    {
+      "path": "docs/SEC_EKIPMAN_VE_TERMINAL_KATALOGU.md",
+      "sha": "063fc84d1bee3da8529c73845608753b24159eb2",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec05a-e-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec05a-e-history/063fc84d1bee3da8529c73845608753b24159eb2.blob"
+      ]
+    },
+    {
+      "path": "docs/SEC_NEXT_TASK.md",
+      "sha": "694092e6ef9b5b21ecd38366b32ac5fe5b9da06f",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec05a-e-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec05a-e-history/694092e6ef9b5b21ecd38366b32ac5fe5b9da06f.blob"
+      ]
+    },
+    {
+      "path": "docs/SEC_TEKNIK_KAYNAKLAR.md",
+      "sha": "c93b0b4e63091cefaa522501c16a6df62ecd7ff8",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec05a-e-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec05a-e-history/c93b0b4e63091cefaa522501c16a6df62ecd7ff8.blob"
+      ]
+    },
+    {
+      "path": "docs/SEC_TEST_KANITLARI.jsonl",
+      "sha": "173860370beee2052cc767d88922a07399d187f8",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec05a-e-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec05a-e-history/173860370beee2052cc767d88922a07399d187f8.blob"
+      ]
+    },
+    {
+      "path": "docs/SEC_YENI_SOHBET_DEVIR.md",
+      "sha": "07113148c325568f397f2b5bb8da8d111764c5c4",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec05a-e-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec05a-e-history/07113148c325568f397f2b5bb8da8d111764c5c4.blob"
+      ]
+    },
+    {
+      "path": "dist/security-studio-model.js",
+      "sha": "9390dfba1dec8bc168dbab56c6860b0d1696c33c",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec05f-j-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec05f-j-history/9390dfba1dec8bc168dbab56c6860b0d1696c33c.blob"
+      ]
+    },
+    {
+      "path": "dist/security-studio.html",
+      "sha": "ffb8c2ae2ce748ed4463d46844468e360d57ea0d",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec05f-j-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec05f-j-history/ffb8c2ae2ce748ed4463d46844468e360d57ea0d.blob"
+      ]
+    },
+    {
+      "path": "dist/security-studio.js",
+      "sha": "db33069c33cc4df941d3a379f6a98681e16900d0",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec05f-j-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec05f-j-history/db33069c33cc4df941d3a379f6a98681e16900d0.blob"
+      ]
+    },
+    {
+      "path": "docs/SEC_EKIPMAN_VE_TERMINAL_KATALOGU.md",
+      "sha": "41c071f974a6aba5cd6964f25a4ca32d13123e01",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec05f-j-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec05f-j-history/41c071f974a6aba5cd6964f25a4ca32d13123e01.blob"
+      ]
+    },
+    {
+      "path": "docs/SEC_NEXT_TASK.md",
+      "sha": "b20749d0e3043a75cfc613d5b3a9094cc1d87fc3",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec05f-j-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec05f-j-history/b20749d0e3043a75cfc613d5b3a9094cc1d87fc3.blob"
+      ]
+    },
+    {
+      "path": "docs/SEC_TEKNIK_KAYNAKLAR.md",
+      "sha": "1f4efb58e7321bcdebdc3956daacee7124d9f866",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec05f-j-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec05f-j-history/1f4efb58e7321bcdebdc3956daacee7124d9f866.blob"
+      ]
+    },
+    {
+      "path": "docs/SEC_TEST_KANITLARI.jsonl",
+      "sha": "8eb39226192609c67f5ac1c8b8554127ef9b468d",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec05f-j-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec05f-j-history/8eb39226192609c67f5ac1c8b8554127ef9b468d.blob"
+      ]
+    },
+    {
+      "path": "docs/SEC_YENI_SOHBET_DEVIR.md",
+      "sha": "69792fea6521b61f048d4ce3a7a350643e47bc0e",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec05f-j-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec05f-j-history/69792fea6521b61f048d4ce3a7a350643e47bc0e.blob"
+      ]
+    },
+    {
+      "path": "dist/security-studio-model.js",
+      "sha": "0f1d1c68f14427ac336927254d65a9fb3383cfbf",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec05f-j-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec05f-j-history/0f1d1c68f14427ac336927254d65a9fb3383cfbf.blob"
+      ]
+    },
+    {
+      "path": "dist/security-studio.css",
+      "sha": "7c3571bac37a439fbb61ff7917886908dba8ffe3",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec05f-j-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec05f-j-history/7c3571bac37a439fbb61ff7917886908dba8ffe3.blob"
+      ]
+    },
+    {
+      "path": "dist/security-studio.html",
+      "sha": "0de19b0b7a1b5475a1960bda5bca1e119ce58ba8",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec05f-j-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec05f-j-history/0de19b0b7a1b5475a1960bda5bca1e119ce58ba8.blob"
+      ]
+    },
+    {
+      "path": "dist/security-studio.js",
+      "sha": "a5feaa28cc4e56d76b0825c1138e7032f5264c32",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec05f-j-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec05f-j-history/a5feaa28cc4e56d76b0825c1138e7032f5264c32.blob"
+      ]
+    },
+    {
+      "path": "docs/SEC_EKIPMAN_VE_TERMINAL_KATALOGU.md",
+      "sha": "2a280fc46a6f5c929c28fa2f87ec96a1996f562e",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec05f-j-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec05f-j-history/2a280fc46a6f5c929c28fa2f87ec96a1996f562e.blob"
+      ]
+    },
+    {
+      "path": "docs/SEC_NEXT_TASK.md",
+      "sha": "555f11d44fdbc7eea88c3c1cf20ebda03e6955c8",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec05f-j-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec05f-j-history/555f11d44fdbc7eea88c3c1cf20ebda03e6955c8.blob"
+      ]
+    },
+    {
+      "path": "docs/SEC_TEKNIK_KAYNAKLAR.md",
+      "sha": "8fd4d3eb249367f6e61cec370ff80872442bae14",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec05f-j-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec05f-j-history/8fd4d3eb249367f6e61cec370ff80872442bae14.blob"
+      ]
+    },
+    {
+      "path": "docs/SEC_TEST_KANITLARI.jsonl",
+      "sha": "8d5d561b51e7935d411fe0664473a8e607550113",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec05f-j-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec05f-j-history/8d5d561b51e7935d411fe0664473a8e607550113.blob"
+      ]
+    },
+    {
+      "path": "docs/SEC_YENI_SOHBET_DEVIR.md",
+      "sha": "4b0f79111de0d4774fc137802d18ff042fc5e7af",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec05f-j-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec05f-j-history/4b0f79111de0d4774fc137802d18ff042fc5e7af.blob"
+      ]
+    },
+    {
+      "path": "dist/security-studio-model.js",
+      "sha": "fd9ca600bd2920c769362bca8b52e1af2e0bb47a",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec05f-j-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec05f-j-history/fd9ca600bd2920c769362bca8b52e1af2e0bb47a.blob"
+      ]
+    },
+    {
+      "path": "dist/security-studio.css",
+      "sha": "f77ceecf0706798793a9df66f174c0f6086a9f83",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec05f-j-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec05f-j-history/f77ceecf0706798793a9df66f174c0f6086a9f83.blob"
+      ]
+    },
+    {
+      "path": "dist/security-studio.html",
+      "sha": "34f0f5bf11832fd699f84ebbd1a98f659cddfa64",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec05f-j-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec05f-j-history/34f0f5bf11832fd699f84ebbd1a98f659cddfa64.blob"
+      ]
+    },
+    {
+      "path": "dist/security-studio.js",
+      "sha": "dd7132e871ac70b961c1c19c7ddd2a95dcc4fcb4",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec05f-j-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec05f-j-history/dd7132e871ac70b961c1c19c7ddd2a95dcc4fcb4.blob"
+      ]
+    },
+    {
+      "path": "docs/SEC_EKIPMAN_VE_TERMINAL_KATALOGU.md",
+      "sha": "446f55d437e5688b74e06a59d614c286c28b028d",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec05f-j-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec05f-j-history/446f55d437e5688b74e06a59d614c286c28b028d.blob"
+      ]
+    },
+    {
+      "path": "docs/SEC_NEXT_TASK.md",
+      "sha": "8369011c9be97777fe1a2a909bb35d47bb833cf6",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec05f-j-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec05f-j-history/8369011c9be97777fe1a2a909bb35d47bb833cf6.blob"
+      ]
+    },
+    {
+      "path": "docs/SEC_TEKNIK_KAYNAKLAR.md",
+      "sha": "a6744e73b529f98960c68deec79de278b83692f6",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec05f-j-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec05f-j-history/a6744e73b529f98960c68deec79de278b83692f6.blob"
+      ]
+    },
+    {
+      "path": "docs/SEC_TEST_KANITLARI.jsonl",
+      "sha": "2a7b5d7c83ac92a778f5f9d4bdcd2bfeacd5d871",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec05f-j-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec05f-j-history/2a7b5d7c83ac92a778f5f9d4bdcd2bfeacd5d871.blob"
+      ]
+    },
+    {
+      "path": "docs/SEC_YENI_SOHBET_DEVIR.md",
+      "sha": "db7d2431394dd65ef4b867a922b8c0cdce41ec72",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec05f-j-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec05f-j-history/db7d2431394dd65ef4b867a922b8c0cdce41ec72.blob"
+      ]
+    },
+    {
+      "path": "dist/security-studio-model.js",
+      "sha": "190678f65f2a983832858f6acfba53e00269e243",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec05f-j-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec05f-j-history/190678f65f2a983832858f6acfba53e00269e243.blob"
+      ]
+    },
+    {
+      "path": "dist/security-studio.html",
+      "sha": "c94866b6e9828041a251b474ea531763b0ab28d0",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec05f-j-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec05f-j-history/c94866b6e9828041a251b474ea531763b0ab28d0.blob"
+      ]
+    },
+    {
+      "path": "dist/security-studio.js",
+      "sha": "a81ca3f063840bf9acd35a84d904ab4ba553c856",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec05f-j-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec05f-j-history/a81ca3f063840bf9acd35a84d904ab4ba553c856.blob"
+      ]
+    },
+    {
+      "path": "docs/SEC_EKIPMAN_VE_TERMINAL_KATALOGU.md",
+      "sha": "0b47a21d0095795f8aa536c072a103d6065e0eca",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec05f-j-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec05f-j-history/0b47a21d0095795f8aa536c072a103d6065e0eca.blob"
+      ]
+    },
+    {
+      "path": "docs/SEC_NEXT_TASK.md",
+      "sha": "01fc99410509adc0cfcc36d2afa1feeb616d5ce9",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec05f-j-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec05f-j-history/01fc99410509adc0cfcc36d2afa1feeb616d5ce9.blob"
+      ]
+    },
+    {
+      "path": "docs/SEC_TEKNIK_KAYNAKLAR.md",
+      "sha": "d5659ee9bd81791b03ebb2f1a846b64ba99a79d0",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec05f-j-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec05f-j-history/d5659ee9bd81791b03ebb2f1a846b64ba99a79d0.blob"
+      ]
+    },
+    {
+      "path": "docs/SEC_TEST_KANITLARI.jsonl",
+      "sha": "fac7ed74ece703123ff4d60f4d0c9920f9133400",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec05f-j-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec05f-j-history/fac7ed74ece703123ff4d60f4d0c9920f9133400.blob"
+      ]
+    },
+    {
+      "path": "docs/SEC_YENI_SOHBET_DEVIR.md",
+      "sha": "43367a32504b3c8e0372f790a3fedded9bc6d964",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec05f-j-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec05f-j-history/43367a32504b3c8e0372f790a3fedded9bc6d964.blob"
+      ]
+    },
+    {
+      "path": "dist/security-studio.html",
+      "sha": "4b1e20339b4314d4b2b2ec6fb2c5eb30c1110dc6",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec05f-j-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec05f-j-history/4b1e20339b4314d4b2b2ec6fb2c5eb30c1110dc6.blob"
+      ]
+    },
+    {
+      "path": "dist/security-studio.js",
+      "sha": "f35591eac72f0529c192ac5c008b8f74b36d54e8",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec05f-j-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec05f-j-history/f35591eac72f0529c192ac5c008b8f74b36d54e8.blob"
+      ]
+    },
+    {
+      "path": "docs/SEC_EKIPMAN_VE_TERMINAL_KATALOGU.md",
+      "sha": "79368f3778a4386c6df002a52e6e58440709d66e",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec05f-j-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec05f-j-history/79368f3778a4386c6df002a52e6e58440709d66e.blob"
+      ]
+    },
+    {
+      "path": "docs/SEC_NEXT_TASK.md",
+      "sha": "6cb256ef2087a082b441a8da7bbb37798a2dd737",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec05f-j-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec05f-j-history/6cb256ef2087a082b441a8da7bbb37798a2dd737.blob"
+      ]
+    },
+    {
+      "path": "docs/SEC_TEKNIK_KAYNAKLAR.md",
+      "sha": "13cacec180c9f737ac5b7a2b9d63cc0f3f796457",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec05f-j-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec05f-j-history/13cacec180c9f737ac5b7a2b9d63cc0f3f796457.blob"
+      ]
+    },
+    {
+      "path": "docs/SEC_TEST_KANITLARI.jsonl",
+      "sha": "5f83fd94a88af480ae7251bede1399ad6ecaf7ff",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec05f-j-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec05f-j-history/5f83fd94a88af480ae7251bede1399ad6ecaf7ff.blob"
+      ]
+    },
+    {
+      "path": "docs/SEC_YENI_SOHBET_DEVIR.md",
+      "sha": "95c6f00e52a41fdb8e36196b2a6b4d2711ce3883",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec05f-j-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec05f-j-history/95c6f00e52a41fdb8e36196b2a6b4d2711ce3883.blob"
+      ]
+    },
+    {
+      "path": "dist/security-academy.html",
+      "sha": "5fd0c0eea7ce035a54189d1e5ddfd337ccdf33dd",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec06a-e-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec06a-e-history/5fd0c0eea7ce035a54189d1e5ddfd337ccdf33dd.blob"
+      ]
+    },
+    {
+      "path": "dist/security-intrusion-model.js",
+      "sha": "03e87fdfb07c55503ae1ab078d0f3bc1191870ed",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec06a-e-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec06a-e-history/03e87fdfb07c55503ae1ab078d0f3bc1191870ed.blob"
+      ]
+    },
+    {
+      "path": "dist/security-intrusion.css",
+      "sha": "188d538ac663f009ca50ab3e532baec72ae0f217",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec06a-e-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec06a-e-history/188d538ac663f009ca50ab3e532baec72ae0f217.blob"
+      ]
+    },
+    {
+      "path": "dist/security-intrusion.html",
+      "sha": "b5db0b7bafb99f3ca6035659b57bd728be9d3164",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec06a-e-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec06a-e-history/b5db0b7bafb99f3ca6035659b57bd728be9d3164.blob"
+      ]
+    },
+    {
+      "path": "dist/security-intrusion.js",
+      "sha": "bdfb39b2868a7680fa621f01bb4a0132ddbdf39e",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec06a-e-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec06a-e-history/bdfb39b2868a7680fa621f01bb4a0132ddbdf39e.blob"
+      ]
+    },
+    {
+      "path": "docs/SEC_EKIPMAN_VE_TERMINAL_KATALOGU.md",
+      "sha": "c51495f15cc09ccf37504058d0c206e4648c2d91",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec06a-e-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec06a-e-history/c51495f15cc09ccf37504058d0c206e4648c2d91.blob"
+      ]
+    },
+    {
+      "path": "docs/SEC_NEXT_TASK.md",
+      "sha": "8088ac32198561c4561dd3d3429a2912e8fa7fc6",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec06a-e-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec06a-e-history/8088ac32198561c4561dd3d3429a2912e8fa7fc6.blob"
+      ]
+    },
+    {
+      "path": "docs/SEC_TEKNIK_KAYNAKLAR.md",
+      "sha": "fae54e21b6e5e019e55d2c4ce9cb134d9d513d0f",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec06a-e-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec06a-e-history/fae54e21b6e5e019e55d2c4ce9cb134d9d513d0f.blob"
+      ]
+    },
+    {
+      "path": "docs/SEC_TEST_KANITLARI.jsonl",
+      "sha": "b0b198aefe61ca5dc70241419bc2032069937092",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec06a-e-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec06a-e-history/b0b198aefe61ca5dc70241419bc2032069937092.blob"
+      ]
+    },
+    {
+      "path": "docs/SEC_YENI_SOHBET_DEVIR.md",
+      "sha": "0aa946a45466630be0b6c8f1fde7106a73ff3328",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec06a-e-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec06a-e-history/0aa946a45466630be0b6c8f1fde7106a73ff3328.blob"
+      ]
+    },
+    {
+      "path": "dist/security-intrusion-model.js",
+      "sha": "a82aa8bb4efe391b31f14ad98d4a8d350adf88c4",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec06a-e-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec06a-e-history/a82aa8bb4efe391b31f14ad98d4a8d350adf88c4.blob"
+      ]
+    },
+    {
+      "path": "dist/security-intrusion.css",
+      "sha": "1094c6308e6d6febad55e18645c445188f5526b4",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec06a-e-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec06a-e-history/1094c6308e6d6febad55e18645c445188f5526b4.blob"
+      ]
+    },
+    {
+      "path": "dist/security-intrusion.html",
+      "sha": "ec120ba9e0efed19a267293f07e3b5390834d04e",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec06a-e-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec06a-e-history/ec120ba9e0efed19a267293f07e3b5390834d04e.blob"
+      ]
+    },
+    {
+      "path": "dist/security-intrusion.js",
+      "sha": "c709b1344f5b91029d0ca72e1756304a4bb1df68",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec06a-e-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec06a-e-history/c709b1344f5b91029d0ca72e1756304a4bb1df68.blob"
+      ]
+    },
+    {
+      "path": "docs/SEC_EKIPMAN_VE_TERMINAL_KATALOGU.md",
+      "sha": "c89fc2fc2c8125ce654b53e1891d620fdc7d7d91",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec06a-e-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec06a-e-history/c89fc2fc2c8125ce654b53e1891d620fdc7d7d91.blob"
+      ]
+    },
+    {
+      "path": "docs/SEC_NEXT_TASK.md",
+      "sha": "85083f1c62f8c000ccbc1246249363324001f016",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec06a-e-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec06a-e-history/85083f1c62f8c000ccbc1246249363324001f016.blob"
+      ]
+    },
+    {
+      "path": "docs/SEC_TEKNIK_KAYNAKLAR.md",
+      "sha": "7c74f1ae9b395417367e02d6fac65702902bdefd",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec06a-e-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec06a-e-history/7c74f1ae9b395417367e02d6fac65702902bdefd.blob"
+      ]
+    },
+    {
+      "path": "docs/SEC_TEST_KANITLARI.jsonl",
+      "sha": "b5f669bf0ad7ca22f59b5c181692c7ced27e450c",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec06a-e-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec06a-e-history/b5f669bf0ad7ca22f59b5c181692c7ced27e450c.blob"
+      ]
+    },
+    {
+      "path": "docs/SEC_YENI_SOHBET_DEVIR.md",
+      "sha": "cb7757181c453fb023cb996721903350fb4d63c8",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec06a-e-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec06a-e-history/cb7757181c453fb023cb996721903350fb4d63c8.blob"
+      ]
+    },
+    {
+      "path": "dist/security-intrusion.css",
+      "sha": "03c3dff52fbdb02f16c2f021029042b8b05e4575",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec06a-e-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec06a-e-history/03c3dff52fbdb02f16c2f021029042b8b05e4575.blob"
+      ]
+    },
+    {
+      "path": "dist/security-intrusion.html",
+      "sha": "d00f5da23612497bc490f466f3fc2eab4f580191",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec06a-e-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec06a-e-history/d00f5da23612497bc490f466f3fc2eab4f580191.blob"
+      ]
+    },
+    {
+      "path": "dist/security-intrusion.js",
+      "sha": "2917caef74b1d0e716273173d8914f2e36e72a99",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec06a-e-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec06a-e-history/2917caef74b1d0e716273173d8914f2e36e72a99.blob"
+      ]
+    },
+    {
+      "path": "docs/SEC_EKIPMAN_VE_TERMINAL_KATALOGU.md",
+      "sha": "f738d53951c2b5bfc50e5b6eb9ca915d8125131e",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec06a-e-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec06a-e-history/f738d53951c2b5bfc50e5b6eb9ca915d8125131e.blob"
+      ]
+    },
+    {
+      "path": "docs/SEC_NEXT_TASK.md",
+      "sha": "0fb880aa95445bbb110d5b5ac05aba0f9c93f95c",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec06a-e-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec06a-e-history/0fb880aa95445bbb110d5b5ac05aba0f9c93f95c.blob"
+      ]
+    },
+    {
+      "path": "docs/SEC_TEKNIK_KAYNAKLAR.md",
+      "sha": "0b9635c7b9fce450a6e4b647c3d5e75f85ab075c",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec06a-e-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec06a-e-history/0b9635c7b9fce450a6e4b647c3d5e75f85ab075c.blob"
+      ]
+    },
+    {
+      "path": "docs/SEC_TEST_KANITLARI.jsonl",
+      "sha": "bbbc5bdb21792962389e1d93626fd25a87323bb2",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec06a-e-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec06a-e-history/bbbc5bdb21792962389e1d93626fd25a87323bb2.blob"
+      ]
+    },
+    {
+      "path": "docs/SEC_YENI_SOHBET_DEVIR.md",
+      "sha": "0e201dc3f50bb2ccd8c6fe9bfeec149bb3802067",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec06a-e-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec06a-e-history/0e201dc3f50bb2ccd8c6fe9bfeec149bb3802067.blob"
+      ]
+    },
+    {
+      "path": "dist/security-intrusion.css",
+      "sha": "aa6919f060f3d7f98269a700c7b177b16b5b1e64",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec06a-e-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec06a-e-history/aa6919f060f3d7f98269a700c7b177b16b5b1e64.blob"
+      ]
+    },
+    {
+      "path": "dist/security-intrusion.html",
+      "sha": "bbc6267e3aeb1cd9a4d0d2a204e85d8b8d7671bc",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec06a-e-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec06a-e-history/bbc6267e3aeb1cd9a4d0d2a204e85d8b8d7671bc.blob"
+      ]
+    },
+    {
+      "path": "dist/security-intrusion.js",
+      "sha": "b24382a1755ab9bdd7fbfe10e2928997022aea9d",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec06a-e-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec06a-e-history/b24382a1755ab9bdd7fbfe10e2928997022aea9d.blob"
+      ]
+    },
+    {
+      "path": "docs/SEC_EKIPMAN_VE_TERMINAL_KATALOGU.md",
+      "sha": "c9dae6faa38a1941147a986ebb241f04b94a7408",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec06a-e-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec06a-e-history/c9dae6faa38a1941147a986ebb241f04b94a7408.blob"
+      ]
+    },
+    {
+      "path": "docs/SEC_NEXT_TASK.md",
+      "sha": "21a5dafbf3f3bc48fc5b6c7934c2a1b1a369e411",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec06a-e-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec06a-e-history/21a5dafbf3f3bc48fc5b6c7934c2a1b1a369e411.blob"
+      ]
+    },
+    {
+      "path": "docs/SEC_TEKNIK_KAYNAKLAR.md",
+      "sha": "b0d99dec1e542ff09d028bc3af8db56cdd10e2fa",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec06a-e-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec06a-e-history/b0d99dec1e542ff09d028bc3af8db56cdd10e2fa.blob"
+      ]
+    },
+    {
+      "path": "docs/SEC_TEST_KANITLARI.jsonl",
+      "sha": "55649bb9342f30771e5593b48d49a15d06831170",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec06a-e-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec06a-e-history/55649bb9342f30771e5593b48d49a15d06831170.blob"
+      ]
+    },
+    {
+      "path": "docs/SEC_YENI_SOHBET_DEVIR.md",
+      "sha": "5e1dc378d97c3279429b90925772b973935f9c02",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec06a-e-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec06a-e-history/5e1dc378d97c3279429b90925772b973935f9c02.blob"
+      ]
+    },
+    {
+      "path": "dist/security-intrusion.css",
+      "sha": "cbe45bb2185b49ad02d733f36615ac8d6d249162",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec06a-e-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec06a-e-history/cbe45bb2185b49ad02d733f36615ac8d6d249162.blob"
+      ]
+    },
+    {
+      "path": "dist/security-intrusion.html",
+      "sha": "2257da70ae3e9d0f3e016ee4c1fe478de2bdc0f9",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec06a-e-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec06a-e-history/2257da70ae3e9d0f3e016ee4c1fe478de2bdc0f9.blob"
+      ]
+    },
+    {
+      "path": "dist/security-intrusion.js",
+      "sha": "9b8c00a99ee5a67e7c0fafc1756a1222b0c08cf3",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec06a-e-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec06a-e-history/9b8c00a99ee5a67e7c0fafc1756a1222b0c08cf3.blob"
+      ]
+    },
+    {
+      "path": "docs/SEC_EKIPMAN_VE_TERMINAL_KATALOGU.md",
+      "sha": "8775dc5c22575f454d2faf4afbb32fad66c27d3c",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec06a-e-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec06a-e-history/8775dc5c22575f454d2faf4afbb32fad66c27d3c.blob"
+      ]
+    },
+    {
+      "path": "docs/SEC_NEXT_TASK.md",
+      "sha": "5453fafd1afe865fb6b7329dabbe1adb57ef6cb0",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec06a-e-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec06a-e-history/5453fafd1afe865fb6b7329dabbe1adb57ef6cb0.blob"
+      ]
+    },
+    {
+      "path": "docs/SEC_TEKNIK_KAYNAKLAR.md",
+      "sha": "3df856a7abaa9055092b73fa0784fb84365708ef",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec06a-e-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec06a-e-history/3df856a7abaa9055092b73fa0784fb84365708ef.blob"
+      ]
+    },
+    {
+      "path": "docs/SEC_TEST_KANITLARI.jsonl",
+      "sha": "4cb6446f9f03104395185360fd9bc8c6f84347cd",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec06a-e-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec06a-e-history/4cb6446f9f03104395185360fd9bc8c6f84347cd.blob"
+      ]
+    },
+    {
+      "path": "docs/SEC_YENI_SOHBET_DEVIR.md",
+      "sha": "dc91b8f0c36377a1a34c3c5a5052bae43043ca4e",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec06a-e-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec06a-e-history/dc91b8f0c36377a1a34c3c5a5052bae43043ca4e.blob"
+      ]
+    },
+    {
+      "path": "dist/security-academy.html",
+      "sha": "f1a271c7b30c54d4b6990a6f52ed32f2f2a38849",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec06f-i-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec06f-i-history/f1a271c7b30c54d4b6990a6f52ed32f2f2a38849.blob"
+      ]
+    },
+    {
+      "path": "dist/security-access.css",
+      "sha": "e154ba87a2618c31d6876ae88eae520d0edf4987",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec06f-i-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec06f-i-history/e154ba87a2618c31d6876ae88eae520d0edf4987.blob"
+      ]
+    },
+    {
+      "path": "dist/security-access.html",
+      "sha": "086f901ae7d68a89fe2816cbc79a7121dcb8d79a",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec06f-i-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec06f-i-history/086f901ae7d68a89fe2816cbc79a7121dcb8d79a.blob"
+      ]
+    },
+    {
+      "path": "dist/security-access.js",
+      "sha": "82bb02983cc050d6c39f836d830125977670199a",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec06f-i-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec06f-i-history/82bb02983cc050d6c39f836d830125977670199a.blob"
+      ]
+    },
+    {
+      "path": "docs/SEC_EKIPMAN_VE_TERMINAL_KATALOGU.md",
+      "sha": "a392e1ab1d6615d7f3740511ece1f97b7b01361d",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec06f-i-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec06f-i-history/a392e1ab1d6615d7f3740511ece1f97b7b01361d.blob"
+      ]
+    },
+    {
+      "path": "docs/SEC_NEXT_TASK.md",
+      "sha": "327ac7a6729aa9a3d7be77dad5803888418b7dce",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec06f-i-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec06f-i-history/327ac7a6729aa9a3d7be77dad5803888418b7dce.blob"
+      ]
+    },
+    {
+      "path": "docs/SEC_TEKNIK_KAYNAKLAR.md",
+      "sha": "443229b0154c05ce778d1b4076251dc1dcb71511",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec06f-i-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec06f-i-history/443229b0154c05ce778d1b4076251dc1dcb71511.blob"
+      ]
+    },
+    {
+      "path": "docs/SEC_TEST_KANITLARI.jsonl",
+      "sha": "3043a66477ac8d45185ba784bfd22809900b4927",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec06f-i-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec06f-i-history/3043a66477ac8d45185ba784bfd22809900b4927.blob"
+      ]
+    },
+    {
+      "path": "docs/SEC_YENI_SOHBET_DEVIR.md",
+      "sha": "99cd1f5724788312e7124311f45993c1dfbebe25",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec06f-i-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec06f-i-history/99cd1f5724788312e7124311f45993c1dfbebe25.blob"
+      ]
+    },
+    {
+      "path": "dist/security-access.css",
+      "sha": "e59d5ce63af19225e52cbc24b332fb8237583ca3",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec06f-i-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec06f-i-history/e59d5ce63af19225e52cbc24b332fb8237583ca3.blob"
+      ]
+    },
+    {
+      "path": "dist/security-access.html",
+      "sha": "ec8c3cd1168f10c2ab8e9b614bb66d0f09301aa7",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec06f-i-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec06f-i-history/ec8c3cd1168f10c2ab8e9b614bb66d0f09301aa7.blob"
+      ]
+    },
+    {
+      "path": "dist/security-access.js",
+      "sha": "7ebd879de8357740ba8238e9ee08f4abe7d5f9a2",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec06f-i-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec06f-i-history/7ebd879de8357740ba8238e9ee08f4abe7d5f9a2.blob"
+      ]
+    },
+    {
+      "path": "docs/SEC_EKIPMAN_VE_TERMINAL_KATALOGU.md",
+      "sha": "b8baf2d25757943965e5d93e3592a918940de7dc",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec06f-i-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec06f-i-history/b8baf2d25757943965e5d93e3592a918940de7dc.blob"
+      ]
+    },
+    {
+      "path": "docs/SEC_NEXT_TASK.md",
+      "sha": "86968403c61f2233834656459eb121456a462945",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec06f-i-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec06f-i-history/86968403c61f2233834656459eb121456a462945.blob"
+      ]
+    },
+    {
+      "path": "docs/SEC_TEKNIK_KAYNAKLAR.md",
+      "sha": "92d3dc2c93f121b73b8942d131d7f9ef35a6aaeb",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec06f-i-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec06f-i-history/92d3dc2c93f121b73b8942d131d7f9ef35a6aaeb.blob"
+      ]
+    },
+    {
+      "path": "docs/SEC_TEST_KANITLARI.jsonl",
+      "sha": "030da78df646737b329ac81ea09cf666e5794a2f",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec06f-i-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec06f-i-history/030da78df646737b329ac81ea09cf666e5794a2f.blob"
+      ]
+    },
+    {
+      "path": "docs/SEC_YENI_SOHBET_DEVIR.md",
+      "sha": "173e5e6f3788db3b4bb4d99b6d0154bbd877927d",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec06f-i-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec06f-i-history/173e5e6f3788db3b4bb4d99b6d0154bbd877927d.blob"
+      ]
+    },
+    {
+      "path": "dist/security-fire-education.js",
+      "sha": "b58187ea5cfa14a77ae2cd1691affdbc85cd9557",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec06f-i-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec06f-i-history/b58187ea5cfa14a77ae2cd1691affdbc85cd9557.blob"
+      ]
+    },
+    {
+      "path": "dist/security-studio.css",
+      "sha": "e654476343f8a085d3234b30945faac2f66ad2e6",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec06f-i-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec06f-i-history/e654476343f8a085d3234b30945faac2f66ad2e6.blob"
+      ]
+    },
+    {
+      "path": "dist/security-studio.html",
+      "sha": "669011acc66f90dd3b6ba0635c0dfab2f20ebac7",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec06f-i-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec06f-i-history/669011acc66f90dd3b6ba0635c0dfab2f20ebac7.blob"
+      ]
+    },
+    {
+      "path": "dist/security-studio.js",
+      "sha": "3812902250ae8b6ab4c4b586cd8815c0a1540534",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec06f-i-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec06f-i-history/3812902250ae8b6ab4c4b586cd8815c0a1540534.blob"
+      ]
+    },
+    {
+      "path": "docs/SEC_EKIPMAN_VE_TERMINAL_KATALOGU.md",
+      "sha": "4f4d872c4af49596a9b877f65cf547e9099c6c16",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec06f-i-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec06f-i-history/4f4d872c4af49596a9b877f65cf547e9099c6c16.blob"
+      ]
+    },
+    {
+      "path": "docs/SEC_NEXT_TASK.md",
+      "sha": "30b510c64774b43e31032f0a464ef70475637957",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec06f-i-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec06f-i-history/30b510c64774b43e31032f0a464ef70475637957.blob"
+      ]
+    },
+    {
+      "path": "docs/SEC_TEKNIK_KAYNAKLAR.md",
+      "sha": "bca6f21f3800077dc958939e86aba0c2dd84b92d",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec06f-i-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec06f-i-history/bca6f21f3800077dc958939e86aba0c2dd84b92d.blob"
+      ]
+    },
+    {
+      "path": "docs/SEC_TEST_KANITLARI.jsonl",
+      "sha": "758a90b7633e23c4ef34a2956a09c19a2c71827a",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec06f-i-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec06f-i-history/758a90b7633e23c4ef34a2956a09c19a2c71827a.blob"
+      ]
+    },
+    {
+      "path": "docs/SEC_YENI_SOHBET_DEVIR.md",
+      "sha": "458ccd92b036a7e4ed74a302f73da577f76fbddd",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec06f-i-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec06f-i-history/458ccd92b036a7e4ed74a302f73da577f76fbddd.blob"
+      ]
+    },
+    {
+      "path": "dist/security-studio.css",
+      "sha": "841c2784f1a8e9bb9105387e53d34b10d9e55d30",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec06f-i-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec06f-i-history/841c2784f1a8e9bb9105387e53d34b10d9e55d30.blob"
+      ]
+    },
+    {
+      "path": "dist/security-studio.html",
+      "sha": "b60940f363054a644c72975451b7b133963bf9f2",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec06f-i-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec06f-i-history/b60940f363054a644c72975451b7b133963bf9f2.blob"
+      ]
+    },
+    {
+      "path": "dist/security-studio.js",
+      "sha": "de2c295f2e2d54557e0595ffdd43d230fb22b2a3",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec06f-i-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec06f-i-history/de2c295f2e2d54557e0595ffdd43d230fb22b2a3.blob"
+      ]
+    },
+    {
+      "path": "docs/SEC_NEXT_TASK.md",
+      "sha": "bce74bc2b5242ec545023b12433877efbb30324e",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec06f-i-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec06f-i-history/bce74bc2b5242ec545023b12433877efbb30324e.blob"
+      ]
+    },
+    {
+      "path": "docs/SEC_YENI_SOHBET_DEVIR.md",
+      "sha": "7a56e95e5bd86f019c9b8c1162ac8c203869c7a9",
+      "mode": "100644",
+      "type": "blob",
+      "groups": [
+        "sec06f-i-history"
+      ],
+      "anchors": [
+        "docs/dts-integration/SEC/carriers/sec06f-i-history/7a56e95e5bd86f019c9b8c1162ac8c203869c7a9.blob"
+      ]
+    }
+  ],
+  "structuralComparison": {
+    "reference": "32d13db8174c71a28dbd52788fb324a948873410",
+    "checks": [
+      {
+        "path": "dist/security-academy.html",
+        "ids": [
+          23,
+          78
+        ],
+        "hrefs": [
+          4,
+          5
+        ],
+        "scripts": [
+          2,
+          29
+        ],
+        "missing": 0
+      },
+      {
+        "path": "dist/security-intrusion.html",
+        "ids": [
+          55,
+          81
+        ],
+        "hrefs": [
+          3,
+          10
+        ],
+        "scripts": [
+          4,
+          20
+        ],
+        "optionValues": [
+          12,
+          12
+        ],
+        "missing": 0
+      },
+      {
+        "path": "dist/security-intrusion.js",
+        "functions": [
+          15,
+          18
+        ],
+        "handlers": [
+          18,
+          23
+        ],
+        "modelCalls": [
+          16,
+          16
+        ],
+        "missing": 0
+      }
+    ],
+    "limitations": "Structural set comparison against SEC-06I snapshot only, not executed tests or full behavioral equivalence. Earlier variants remain anchored. No proven omission identified in this pass; no runtime changes justified.",
+    "next": "Perform targeted semantic comparison of altered handlers, exercise completion, storage, rendering and historical tests; restore proven missing behavior only. Late R27 archive remains BLOCKED."
+  }
+}
