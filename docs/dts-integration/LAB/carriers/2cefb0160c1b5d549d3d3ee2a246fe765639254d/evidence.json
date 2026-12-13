@@ -1,0 +1,53 @@
+{
+  "schema": "dts-lab-scoped-evidence-v1",
+  "candidate": {
+    "commit": "2cefb0160c1b5d549d3d3ee2a246fe765639254d",
+    "tree": "ed8ba3f1a0ce712079e02a5cfb16c7f6aca79c92",
+    "parent": "f41d579566627b4b6a87caac1aa73e6ba10b180b"
+  },
+  "files": 5028,
+  "scope": "one test addition; no runtime changes",
+  "added": 1,
+  "replaced": 0,
+  "deleted": 0,
+  "treeMismatch": 0,
+  "source": {
+    "path": "tests/tutorial-labs-edu15-r12-r7-r8.test.cjs",
+    "sha": "19c7b81ab2244ed2129e8bb07cc49ba924a3950f",
+    "sha256": "ae13dff3ebf3c3f4fb1ccf6c9c2cb1684b244d2a144cb339197622d8ee68a345",
+    "bytes": 8901
+  },
+  "course": {
+    "path": "dist/lab-k4/education/edu15-r12.html",
+    "sha": "f5740a7d8c915f2cac28d8ed2bdc986f3142d905",
+    "inlineModules": 14,
+    "workshops": 5,
+    "lessons": 18,
+    "routes": 17
+  },
+  "tests": {
+    "R7": "9/12 original callbacks selected and passed",
+    "R8": "6/12 original callbacks selected and passed",
+    "static": "1/1 new canonical embedded structure callback",
+    "total": "16/16 V8 with CommonJS/fs/assert adapters, actual candidate source and actual embedded code",
+    "native": "NOT_RUN",
+    "DOM": "NOT_RUN",
+    "unselected": "9 original R7/R8 callbacks including native/DOM and historical route checks not counted"
+  },
+  "originals": {
+    "R7": "3f91034409abc75a37b433b623559a1c045fbb43",
+    "R8": "9fa7410db67462709c944de7bb9c781c80b9fb6b",
+    "carrier": "docs/dts-integration/LAB/carriers/9fbcb7cb710a3014a5864d7e620c27945a5ad82d/original/R11/tests/"
+  },
+  "received": {
+    "previousPending": 2,
+    "newPending": 1,
+    "allPending": 3
+  },
+  "open": [
+    "R7 3 remaining original callbacks and R8 6 remaining callbacks need native/DOM or current navigation mapping; no false PASS",
+    "R9/R10/R11 original callbacks require canonical adaptation",
+    "Original EDU11 active fixture needs native gate reconciliation; full Node/check/gate/package/CRC/Windows Edge file:// and CGI Q1–Q4 NOT_RUN",
+    "R13–R54 and RECOVERY R19/R20 only on new original access evidence"
+  ]
+}
