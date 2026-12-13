@@ -1,7 +1,7 @@
 {
   "schema": "dts-acceptance-v1",
   "owner": "ANA",
-  "candidate": "eff85bd582d7f18fe76cf9be4a87f5eb47bd1c6b",
+  "candidate": "844d063088c13003b7eba65f62a6bd50ae3f1bcc",
   "historical": {
     "R60": "isolated Windows 10/10; see qa/ana-r60-remote/R60-FINAL-ACCEPTANCE.md",
     "LAB": "13755 historical targeted"
@@ -805,6 +805,18 @@
         "environment": "V8 test adapters, Function context for vm, synthetic DOM; not native Node or browser",
         "native": "NOT_RUN"
       }
+    },
+    "ana584": {
+      "SCALE": {
+        "checks": 1598,
+        "pass": 1598,
+        "registeredDefinitions": 176,
+        "allModels": 1585,
+        "B84": 13,
+        "environment": "V8 actual workspace/library/Arduino/physical metadata source; TR/EN inspector and safety checks",
+        "independentPDF": "NOT_RUN",
+        "native": "NOT_RUN"
+      }
     }
   },
   "gates": {
@@ -816,5 +828,5 @@
     "windowsEdge": "NOT_RUN",
     "publication": "NOT_DONE"
   },
-  "notes": "5523 files; 377 distinct paths; 550 operations; SCALE 1561/1561 targeted V8 checks, 173 definitions. Full/native gates NOT_RUN.\n571 candidate: 5535 files; 390 distinct paths; 571 operations; SEN 12/12 targeted suites, 530392 assertions PASS; full/native gates NOT_RUN.\n582 candidate: 5535 files; 394 distinct paths; 582 operations; SEC 74/74 targeted cases, 10468 assertions; full/native gates NOT_RUN."
+  "notes": "5523 files; 377 distinct paths; 550 operations; SCALE 1561/1561 targeted V8 checks, 173 definitions. Full/native gates NOT_RUN.\n571 candidate: 5535 files; 390 distinct paths; 571 operations; SEN 12/12 targeted suites, 530392 assertions PASS; full/native gates NOT_RUN.\n582 candidate: 5535 files; 394 distinct paths; 582 operations; SEC 74/74 targeted cases, 10468 assertions; full/native gates NOT_RUN.\n584 candidate: 5535 files; 394 distinct paths; 584 operations; SCALE 1598/1598 targeted V8 checks, 176 definitions; full/native gates NOT_RUN."
 }
