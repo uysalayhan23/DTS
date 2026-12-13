@@ -43,9 +43,9 @@
     }
   ],
   "candidate": {
-    "commit": "2ec68bbeadaa3e08081f497ca52a6ca56aa9fc38",
-    "tree": "7d4c5565569cb5f09e0a348debff334722731c09",
-    "parent": "57569c3d1da94ddcc3d6a8011c7dc2f4b8afe58d",
+    "commit": "c7b8be2e46ded68b9892fa60df377124b469ace4",
+    "tree": "96052c26ca30c4a28e26811a7f527f79dc628314",
+    "parent": "2ec68bbeadaa3e08081f497ca52a6ca56aa9fc38",
     "status": "BUTUNLESIK_ADAY",
     "included": [
       "ANA R60 8-path overlay",
@@ -93,11 +93,12 @@
       "SEN V64 two exact files; SCALE B54 exact metadata; ANA index revision",
       "SEN V65 4 exact paths; SCALE B55 1 exact metadata; ANA index revision",
       "LAB R12 launch safety and accessible failure; SCALE B59 physical metadata; ANA index revision",
-      "SCALE B60–61 exact metadata and ANA index revision"
+      "SCALE B60–61 exact metadata and ANA index revision",
+      "SEN exact 21 R18 R19 R20 R23 sources, 12 original targeted suites"
     ],
     "notPublished": true
   },
-  "next": "Take pending SEN, SEC, TUTORIAL, newer LAB and SCALE from verified latest, preserve cumulative exact sources and reconcile conflicts. Complete EDU11 hooks/pages, SEN actual UI, SEC affected suites, SCALE app inspector/basis, TUTORIAL ordered loader/AE, recovery, full/native/package/CRC/CGI gates. No runtime publication.",
+  "next": "Intake pending SEN after receipt, SEC, LAB, SCALE and TUTORIAL verified source deltas, reconcile ownership. Finish EDU11 hooks/pages, SEN actual UI, SEC affected suites, SCALE app inspector/basis, TUTORIAL ordered loader/AE, recovery, full/native/package/CRC/CGI gates. No runtime publication.",
   "preservation": {
     "manifest": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/manifest.json",
     "manifestBlob": "d0915979c471d95ef024dc52e68fe559a8bf1f06",
@@ -281,6 +282,134 @@
       "scope": "10 changes, 1 addition, 9 replacements; 5478 files, 295 distinct source paths, 320 overlay operations; 6/6 V8 syntax readback; 206 static local references 0 missing; native NOT_RUN"
     },
     "latestIntake": {
+      "candidate": "c7b8be2e46ded68b9892fa60df377124b469ace4",
+      "history": "docs/dts-integration/ANA/history/c7b8be2e46ded68b9892fa60df377124b469ace4.json",
+      "received": {
+        "LAB": "9a26b38e01fbac34e864ebf612107f17fd8d1fbb",
+        "SEN": "bac22b1cb2e7d31458e53f134ee0a11ac3eaa55f",
+        "SEC": "3e8c606141f7b195f4b8231908be4f67f75a1c9d",
+        "SCALE": "4b94b043035cee54ee3e1281b35f6a75e0a7185a",
+        "TUTORIAL": "21b2a420cb84cdc2c0499409169602def4b48fec"
+      },
+      "scope": {
+        "LAB": "R12 workshop payload guard and accessible failure message; two anchored single replacements retaining ANA navigation; exact specialist test; 14/14 cases, 165/165 assertions in V8 synthetic DOM, native NOT_RUN.",
+        "SEN": "21 exact R18/R19/R20/R23 sources, 12 added/9 replaced; 12 original suites, 530392 assertions executed in V8 with recursive module loading and assertion/fs/path/console adapters and synthetic DOM as supplied by tests; no source edits. Native actual DOM not run.",
+        "SEC": "Unchanged; affected full suites remain open.",
+        "SCALE": "B60–61 exact cumulative physical metadata from B59 base; 173 registered definitions; 1561/1561 actual-source V8 checks. Siemens 3NP1133-1CA10 105.8×202×86.5 mm catalogue, drawing 86.3 depth unresolved; Schneider XB5AD33 30×42×70 mm catalogue, drawing 41.5 height unresolved; educational proxy only, no electrical equivalence, drilling, fit or coordinate credit. Prior model definitions unchanged. Independent PDF and DOM/native NOT_RUN.",
+        "TUTORIAL": "Unchanged; 35/61 historical, ordered loader/AE open; AG unactivated."
+      },
+      "exact": 21,
+      "merged": 0,
+      "native": "NOT_RUN",
+      "anchors": [
+        {
+          "path": "dist/sensor-lab-sen14r18.js",
+          "sha": "b5ae91ddb0b0b8844ee004c21c4e6ae51ad2941a",
+          "anchor": "docs/dts-integration/ANA/carriers/c7b8be2e46ded68b9892fa60df377124b469ace4/b5ae91ddb0b0b8844ee004c21c4e6ae51ad2941a.blob"
+        },
+        {
+          "path": "dist/sensor-lab-sen14r18.html",
+          "sha": "18be0e68732b38945c2f7da002ab3b802139dfbe",
+          "anchor": "docs/dts-integration/ANA/carriers/c7b8be2e46ded68b9892fa60df377124b469ace4/18be0e68732b38945c2f7da002ab3b802139dfbe.blob"
+        },
+        {
+          "path": "tests/sensor-lab-sen14r18-calibration-evidence.test.cjs",
+          "sha": "5f91922eda537040d9395d8fde5ff3e3509c43db",
+          "anchor": "docs/dts-integration/ANA/carriers/c7b8be2e46ded68b9892fa60df377124b469ace4/5f91922eda537040d9395d8fde5ff3e3509c43db.blob"
+        },
+        {
+          "path": "dist/sensor-lab-sen14r23.js",
+          "sha": "e5a1f826f124eea8fa51912a9a20a120f7230dcd",
+          "anchor": "docs/dts-integration/ANA/carriers/c7b8be2e46ded68b9892fa60df377124b469ace4/e5a1f826f124eea8fa51912a9a20a120f7230dcd.blob"
+        },
+        {
+          "path": "dist/sensor-lab-sen14r23.html",
+          "sha": "ac848858a960201830e7ba2a1e15179c7342eca7",
+          "anchor": "docs/dts-integration/ANA/carriers/c7b8be2e46ded68b9892fa60df377124b469ace4/ac848858a960201830e7ba2a1e15179c7342eca7.blob"
+        },
+        {
+          "path": "tests/sensor-lab-sen14r23-consensus-status.test.cjs",
+          "sha": "59e19be358f91f694c79b2f283a8ead9ce5127ea",
+          "anchor": "docs/dts-integration/ANA/carriers/c7b8be2e46ded68b9892fa60df377124b469ace4/59e19be358f91f694c79b2f283a8ead9ce5127ea.blob"
+        },
+        {
+          "path": "tests/sensor-lab-sen14r23-source-evidence.test.cjs",
+          "sha": "09f74bab01aa911b988aa073b0c1dd35245b7b60",
+          "anchor": "docs/dts-integration/ANA/carriers/c7b8be2e46ded68b9892fa60df377124b469ace4/09f74bab01aa911b988aa073b0c1dd35245b7b60.blob"
+        },
+        {
+          "path": "dist/sensor-lab-sen14r20.js",
+          "sha": "1f9d4d0d1c703520f3bacce1bfe62c7422e3b5ac",
+          "anchor": "docs/dts-integration/ANA/carriers/c7b8be2e46ded68b9892fa60df377124b469ace4/1f9d4d0d1c703520f3bacce1bfe62c7422e3b5ac.blob"
+        },
+        {
+          "path": "tests/sensor-lab-sen14r20-watermark-range.test.cjs",
+          "sha": "e521758806a548feac37c9a00373719bbdf9789a",
+          "anchor": "docs/dts-integration/ANA/carriers/c7b8be2e46ded68b9892fa60df377124b469ace4/e521758806a548feac37c9a00373719bbdf9789a.blob"
+        },
+        {
+          "path": "dist/sensor-lab-sen14r20.html",
+          "sha": "96622674cfadae1f834e1fe2df48df5e0b7fce12",
+          "anchor": "docs/dts-integration/ANA/carriers/c7b8be2e46ded68b9892fa60df377124b469ace4/96622674cfadae1f834e1fe2df48df5e0b7fce12.blob"
+        },
+        {
+          "path": "tests/sensor-lab-sen14r20-decision-budget.test.cjs",
+          "sha": "1aaed37af88c2b569b51ba1313426b7e5812db26",
+          "anchor": "docs/dts-integration/ANA/carriers/c7b8be2e46ded68b9892fa60df377124b469ace4/1aaed37af88c2b569b51ba1313426b7e5812db26.blob"
+        },
+        {
+          "path": "tests/sensor-lab-sen14r20-visible-range.test.cjs",
+          "sha": "ccbeb14c9a6efe2e6507e8040467f564e0ddcdb1",
+          "anchor": "docs/dts-integration/ANA/carriers/c7b8be2e46ded68b9892fa60df377124b469ace4/ccbeb14c9a6efe2e6507e8040467f564e0ddcdb1.blob"
+        },
+        {
+          "path": "dist/sensor-lab-sen14r19.js",
+          "sha": "617e9cd174de2c654314d3ac15b7941cefebd120",
+          "anchor": "docs/dts-integration/ANA/carriers/c7b8be2e46ded68b9892fa60df377124b469ace4/617e9cd174de2c654314d3ac15b7941cefebd120.blob"
+        },
+        {
+          "path": "dist/sensor-lab-sen14r19.html",
+          "sha": "45dd7796305d4ec677632ae952a1ee30e12c2f69",
+          "anchor": "docs/dts-integration/ANA/carriers/c7b8be2e46ded68b9892fa60df377124b469ace4/45dd7796305d4ec677632ae952a1ee30e12c2f69.blob"
+        },
+        {
+          "path": "tests/sensor-lab-sen14r19-open-preset.test.cjs",
+          "sha": "dfca051e1adabb55dbeeb515b4944a2796af1d6e",
+          "anchor": "docs/dts-integration/ANA/carriers/c7b8be2e46ded68b9892fa60df377124b469ace4/dfca051e1adabb55dbeeb515b4944a2796af1d6e.blob"
+        },
+        {
+          "path": "tests/sensor-lab-sen14r19-channel-status.test.cjs",
+          "sha": "1c088e5bb4bc999beac2ab494bb58cdeb9aa1696",
+          "anchor": "docs/dts-integration/ANA/carriers/c7b8be2e46ded68b9892fa60df377124b469ace4/1c088e5bb4bc999beac2ab494bb58cdeb9aa1696.blob"
+        },
+        {
+          "path": "tests/sensor-lab-sen14r19-observation-budget.test.cjs",
+          "sha": "6d929142cbde9faff6d39bb4ae32bd64a1905289",
+          "anchor": "docs/dts-integration/ANA/carriers/c7b8be2e46ded68b9892fa60df377124b469ace4/6d929142cbde9faff6d39bb4ae32bd64a1905289.blob"
+        },
+        {
+          "path": "tests/sensor-lab-sen14r19-selected-observation.test.cjs",
+          "sha": "81c564979670c084746ab14fa3cf326774bfbdef",
+          "anchor": "docs/dts-integration/ANA/carriers/c7b8be2e46ded68b9892fa60df377124b469ace4/81c564979670c084746ab14fa3cf326774bfbdef.blob"
+        },
+        {
+          "path": "tests/sensor-lab-sen14r19-decision-readout.test.cjs",
+          "sha": "7d3a4694c895057f7bd83676536156376f78de24",
+          "anchor": "docs/dts-integration/ANA/carriers/c7b8be2e46ded68b9892fa60df377124b469ace4/7d3a4694c895057f7bd83676536156376f78de24.blob"
+        },
+        {
+          "path": "dist/sensor-lab-sen14r18-model.js",
+          "sha": "b920f8a0ecf7cc138bd363e98d15b65ff7486101",
+          "anchor": "docs/dts-integration/ANA/carriers/c7b8be2e46ded68b9892fa60df377124b469ace4/b920f8a0ecf7cc138bd363e98d15b65ff7486101.blob"
+        },
+        {
+          "path": "tests/sensor-lab-sen14r18-quality-reasons.test.cjs",
+          "sha": "26e7fba96f5184a18ebe0004ccf64951e2f42621",
+          "anchor": "docs/dts-integration/ANA/carriers/c7b8be2e46ded68b9892fa60df377124b469ace4/26e7fba96f5184a18ebe0004ccf64951e2f42621.blob"
+        }
+      ]
+    },
+    "previousIntake": {
       "candidate": "2ec68bbeadaa3e08081f497ca52a6ca56aa9fc38",
       "history": "docs/dts-integration/ANA/history/2ec68bbeadaa3e08081f497ca52a6ca56aa9fc38.json",
       "received": {
@@ -310,49 +439,6 @@
           "path": "dist/physical-metadata.js",
           "sha": "0cd0f0a48d59f17d5f341dafe5735eff67411a7a",
           "anchor": "docs/dts-integration/ANA/carriers/2ec68bbeadaa3e08081f497ca52a6ca56aa9fc38/0cd0f0a48d59f17d5f341dafe5735eff67411a7a.blob"
-        }
-      ]
-    },
-    "previousIntake": {
-      "candidate": "57569c3d1da94ddcc3d6a8011c7dc2f4b8afe58d",
-      "history": "docs/dts-integration/ANA/history/57569c3d1da94ddcc3d6a8011c7dc2f4b8afe58d.json",
-      "received": {
-        "LAB": "9a26b38e01fbac34e864ebf612107f17fd8d1fbb",
-        "SEN": "b05fa1c8340f2130b42bb16bc55e84a36936623c",
-        "SEC": "3e8c606141f7b195f4b8231908be4f67f75a1c9d",
-        "SCALE": "83f95ce9bafdb64e0861b5b66d1627497c20c163",
-        "TUTORIAL": "21b2a420cb84cdc2c0499409169602def4b48fec"
-      },
-      "scope": {
-        "LAB": "R12 workshop payload guard and accessible failure message; two anchored single replacements retaining ANA navigation; exact specialist test; 14/14 cases, 165/165 assertions in V8 synthetic DOM, native NOT_RUN.",
-        "SEN": "V65 four exact R18 readout files; 3202/3202 V8 minimal Node adapter assertions; 1539 held samples; missing R17 dependency resolved with actual recursive model chain; actual DOM/native not run.",
-        "SEC": "Unchanged; affected full suites remain open.",
-        "SCALE": "B56–59 cumulative physical metadata, exact B55 base and B59 carrier; 171 registered definitions, 1540/1540 actual-source V8 checks, TR/EN state, scale and fail-closed guards. No PDF reinspection, native, fit or coordinate credit.",
-        "TUTORIAL": "Unchanged; 35/61 historical, ordered loader/AE open; AG unactivated."
-      },
-      "exact": 2,
-      "merged": 2,
-      "native": "NOT_RUN",
-      "anchors": [
-        {
-          "path": "dist/index.html",
-          "sha": "de04f180cc4d38300cbe216aa12d29c0f0c7d28b",
-          "anchor": "docs/dts-integration/ANA/carriers/57569c3d1da94ddcc3d6a8011c7dc2f4b8afe58d/de04f180cc4d38300cbe216aa12d29c0f0c7d28b.blob"
-        },
-        {
-          "path": "dist/lab-k4/education/edu15-r12.html",
-          "sha": "e752344f261b7776c86b4501f24ae1d7bdaea2d6",
-          "anchor": "docs/dts-integration/ANA/carriers/57569c3d1da94ddcc3d6a8011c7dc2f4b8afe58d/e752344f261b7776c86b4501f24ae1d7bdaea2d6.blob"
-        },
-        {
-          "path": "dist/physical-metadata.js",
-          "sha": "0b578cd7403cbde2822ca7cd285ae36da9316a7d",
-          "anchor": "docs/dts-integration/ANA/carriers/57569c3d1da94ddcc3d6a8011c7dc2f4b8afe58d/0b578cd7403cbde2822ca7cd285ae36da9316a7d.blob"
-        },
-        {
-          "path": "tests/tutorial-labs-edu15-r12-workshop-launch.test.cjs",
-          "sha": "89a869a30639b6f67a4a207ae3923d1153a5e075",
-          "anchor": "docs/dts-integration/ANA/carriers/57569c3d1da94ddcc3d6a8011c7dc2f4b8afe58d/89a869a30639b6f67a4a207ae3923d1153a5e075.blob"
         }
       ]
     }

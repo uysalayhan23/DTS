@@ -1,7 +1,7 @@
 {
   "schema": "dts-acceptance-v1",
   "owner": "ANA",
-  "candidate": "2ec68bbeadaa3e08081f497ca52a6ca56aa9fc38",
+  "candidate": "c7b8be2e46ded68b9892fa60df377124b469ace4",
   "historical": {
     "R60": "isolated Windows 10/10; see qa/ana-r60-remote/R60-FINAL-ACCEPTANCE.md",
     "LAB": "13755 historical targeted"
@@ -759,6 +759,20 @@
         "independentPDF": "NOT_RUN",
         "native": "NOT_RUN"
       }
+    },
+    "ana571": {
+      "SEN": {
+        "suites": 12,
+        "pass": 12,
+        "checks": 530392,
+        "passedChecks": 530392,
+        "R18": 182218,
+        "R19": 337966,
+        "R20": 1532,
+        "R23": 8676,
+        "environment": "V8 original test source, test adapters and synthetic DOM; no native Node or browser acceptance",
+        "native": "NOT_RUN"
+      }
     }
   },
   "gates": {
@@ -770,5 +784,5 @@
     "windowsEdge": "NOT_RUN",
     "publication": "NOT_DONE"
   },
-  "notes": "5523 files; 377 distinct paths; 550 operations; SCALE 1561/1561 targeted V8 checks, 173 definitions. Full/native gates NOT_RUN."
+  "notes": "5523 files; 377 distinct paths; 550 operations; SCALE 1561/1561 targeted V8 checks, 173 definitions. Full/native gates NOT_RUN.\n571 candidate: 5535 files; 390 distinct paths; 571 operations; SEN 12/12 targeted suites, 530392 assertions PASS; full/native gates NOT_RUN."
 }
