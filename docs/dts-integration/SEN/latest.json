@@ -4,26 +4,26 @@
   "owner": "Sensör mühendisliği, deneyler, modeller, CGI",
   "status": "ADAY",
   "candidate": {
-    "commit": "1b4eb3fb41f4331a436ed5dab189800868926d2b",
-    "tree": "88b2291e249e9e82ee490e72eec05cef4190b77e",
-    "parent": "98b85caf35c5d4e9b8a36729d8e3d55912ab850b"
+    "commit": "3b7ecaeb4543c57479b2510d4b5c426c23a896af",
+    "tree": "3dd02d24775ca3bfa700b9527aac22eb25231aa0",
+    "parent": "1b4eb3fb41f4331a436ed5dab189800868926d2b"
   },
   "base": {
-    "commit": "98b85caf35c5d4e9b8a36729d8e3d55912ab850b",
-    "tree": "98ae976539c1bd4495923445a990f827a00f1616"
+    "commit": "1b4eb3fb41f4331a436ed5dab189800868926d2b",
+    "tree": "88b2291e249e9e82ee490e72eec05cef4190b77e"
   },
-  "previousCandidate": "98b85caf35c5d4e9b8a36729d8e3d55912ab850b",
-  "previousHistory": "docs/dts-integration/SEN/history/98b85caf35c5d4e9b8a36729d8e3d55912ab850b.json",
-  "history": "docs/dts-integration/SEN/history/1b4eb3fb41f4331a436ed5dab189800868926d2b.json",
-  "historyBlob": "a5835d40bc69f7e2a3edcd2f1b63fe94d2fc76ab",
-  "deltaCount": 3,
-  "deltaBlob": "8633e576372292041ead4cd54f7a08b82161fdf5",
-  "cumulativePendingCount": 3,
+  "previousCandidate": "1b4eb3fb41f4331a436ed5dab189800868926d2b",
+  "previousHistory": "docs/dts-integration/SEN/history/1b4eb3fb41f4331a436ed5dab189800868926d2b.json",
+  "history": "docs/dts-integration/SEN/history/3b7ecaeb4543c57479b2510d4b5c426c23a896af.json",
+  "historyBlob": "c78d94be543a58387c8671bdd292cbde72ebbee5",
+  "deltaCount": 7,
+  "deltaBlob": "635a369f1a6caf90eeff71c21a45a256455cda77",
+  "cumulativePendingCount": 7,
   "receivedPreviousIn": "ac4458559bf33f0de7c0fe2f630d3563b7d6fcaa",
-  "scope": "V54 R21/R22 causal exclusion of all observations sharing a known ambiguous stamp; two model modifications and one test, no UI or dashboard change.",
+  "scope": "V55 R21/R22 causal arrival-versus-subsequent-exclusion display and existing R30 lesson updates; no model change",
   "preservation": {
-    "manifest": "docs/dts-integration/SEN/carriers/1b4eb3fb41f4331a436ed5dab189800868926d2b/manifest.json",
-    "manifestBlob": "8633e576372292041ead4cd54f7a08b82161fdf5",
+    "manifest": "docs/dts-integration/SEN/carriers/3b7ecaeb4543c57479b2510d4b5c426c23a896af/manifest.json",
+    "manifestBlob": "635a369f1a6caf90eeff71c21a45a256455cda77",
     "historicalCarrier": "docs/dts-integration/SEN/carriers/v48-original-html-recovery/manifest.json",
     "historicalCarrierBlob": "baed38b0a517acb1afc6141d3b612d599c551544",
     "v46Archive": "DTS-SEN-V46-Gecmis-Kazanimlar-Kurtarma.zip",
@@ -31,14 +31,15 @@
     "v46Readback": "NOT_VERIFIED",
     "sourceManifest": "docs/sen-recovery/candidates/r68-r16/manifest.json",
     "sourceManifestBlob": "4449627aedcd25db80687b264ee0ae2b1b5d48bc",
-    "previousManifest": "docs/dts-integration/SEN/carriers/98b85caf35c5d4e9b8a36729d8e3d55912ab850b/manifest.json",
-    "previousManifestBlob": "663e5bf3b37fbc5cc80418d66491577dcf29aced"
+    "previousManifest": "docs/dts-integration/SEN/carriers/1b4eb3fb41f4331a436ed5dab189800868926d2b/manifest.json",
+    "previousManifestBlob": "8633e576372292041ead4cd54f7a08b82161fdf5"
   },
   "openGates": [
     "Original independent V44/V46 and full Studio archive bytes/inventory unavailable after targeted prior searches",
     "Original 23 labs/23 workshops mapping incomplete; 240 catalog records resolved; 154 physical records remain open",
     "Native Node, actual Windows/Edge, Q1–Q4, full regression/check/gate/package/CRC",
-    "ANA V54 intake (3 paths) and final publication"
+    "ANA V54+V55 intake (7 paths) and final publication"
   ],
-  "next": "Reconcile remaining preserved historical SEN behavior and original R1–R20 inventory; prefer concrete missing behavior with source evidence, avoid repeating failed archive searches; check V54 receipt. Clarify arrival-time acceptance vs future collision exclusion in R21/R22 teaching/UI if needed."
+  "next": "Check ANA receipt; run source-based actual model/UI causal scenario if supported; then original 23 labs/23 workshops source and feature mapping; only pursue original archive recovery on new access evidence.",
+  "incrementalDeltaCount": 4
 }
