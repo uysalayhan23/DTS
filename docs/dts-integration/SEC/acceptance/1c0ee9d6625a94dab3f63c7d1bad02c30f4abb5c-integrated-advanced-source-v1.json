@@ -1,0 +1,156 @@
+{
+  "schema": "dts-sec-integrated-advanced-source-v1",
+  "candidate": "1c0ee9d6625a94dab3f63c7d1bad02c30f4abb5c",
+  "anaCandidate": "24aea66e1cea449c72402d57280cc3c373eb34ec",
+  "anaTree": "2916f967fd6c2235ab9249a444281f6ae5d2dcdc",
+  "observedMain": "d3ff766ad53e70d5071b7daf3550aaba9503e36c",
+  "sourceIntake": {
+    "exact": 60,
+    "total": 60
+  },
+  "environment": "Code Mode V8 isolate executing actual candidate JS and test callbacks, adapted node:test/assert/fs/path and limited plain-data clone; sorted JSON deep comparison is not full Node semantics. One SVG test uses original extracted art function and mock SVG builder with a Function context adapter; not native node:vm or native browser.",
+  "harnessLimitations": "Initial wide-panel SVG test lacked node:vm. Rerun only that original callback with context adapter: 32/32 checks PASS. No product source changed. No physical installation validation.",
+  "suites": [
+    {
+      "path": "tests/security-studio-addressable.test.cjs",
+      "blob": "0b16ee7cd6e928d07b97905414805476c8ef0b77",
+      "callbacks": 10,
+      "passed": 10,
+      "assertions": 42
+    },
+    {
+      "path": "tests/security-studio-deol.test.cjs",
+      "blob": "0f484aab40937a9ddab4baa3ebb372a68607fd3c",
+      "callbacks": 14,
+      "passed": 14,
+      "assertions": 81
+    },
+    {
+      "path": "tests/security-studio-io-modules.test.cjs",
+      "blob": "a6f92f0794048258a68d5d0c27405ba436f2623a",
+      "callbacks": 17,
+      "passed": 17,
+      "assertions": 107
+    },
+    {
+      "path": "tests/security-studio-supervision.test.cjs",
+      "blob": "2d2fb8ac91b9eb7fc274b9f9fdd11658f2d7c404",
+      "callbacks": 14,
+      "passed": 14,
+      "assertions": 75
+    },
+    {
+      "path": "tests/security-studio-isolator.test.cjs",
+      "blob": "48534e5cc23650f1cb4128103528810f5aa01c4f",
+      "callbacks": 7,
+      "passed": 7,
+      "assertions": 29
+    },
+    {
+      "path": "tests/security-studio-loop-notification.test.cjs",
+      "blob": "3f8439b62d27a3b4432eecff02529c3a5590b555",
+      "callbacks": 10,
+      "passed": 10,
+      "assertions": 53
+    },
+    {
+      "path": "tests/security-studio-multizone.test.cjs",
+      "blob": "64877bab616e9d0076e9d78789fd716ea6714d3f",
+      "callbacks": 6,
+      "passed": 6,
+      "assertions": 27
+    },
+    {
+      "path": "tests/security-studio-zone-scale.test.cjs",
+      "blob": "4354e2ea077ac77e38b2d8c62e4a73f3cc0174a0",
+      "callbacks": 8,
+      "passed": 8,
+      "assertions": 118
+    },
+    {
+      "path": "tests/security-studio-event-query.test.cjs",
+      "blob": "8deb39750e7a3cb4d2c0e6274dbcc33e97de28a8",
+      "callbacks": 9,
+      "passed": 9,
+      "assertions": 60
+    },
+    {
+      "path": "tests/security-studio-diode-remote.test.cjs",
+      "blob": "476a97db6d7457a41c4de553d584aa0fe689e5cf",
+      "callbacks": 6,
+      "passed": 6,
+      "assertions": 23
+    },
+    {
+      "path": "tests/security-intrusion-power.test.cjs",
+      "blob": "6493157eb2ec88c3274ccb8e465b4779f873f807",
+      "callbacks": 18,
+      "passed": 18,
+      "assertions": 83
+    },
+    {
+      "path": "tests/security-intrusion-zones.test.cjs",
+      "blob": "fcd64d063950cb6673b3a6a44ddd2b77e961cca4",
+      "callbacks": 15,
+      "passed": 15,
+      "assertions": 124
+    },
+    {
+      "path": "tests/security-comparison-lab.test.cjs",
+      "blob": "0beab51131b31e9f27fee541cc64b060de918cba",
+      "callbacks": 18,
+      "passed": 18,
+      "assertions": 258
+    },
+    {
+      "path": "tests/security-diagnosis-lab.test.cjs",
+      "blob": "51e71d4535c8bdabfc92af8bbf3ac2a062da3e37",
+      "callbacks": 19,
+      "passed": 19,
+      "assertions": 294
+    },
+    {
+      "path": "tests/security-independent-lab.test.cjs",
+      "blob": "18dcad26dbc60bccb8292b4c45ce3dc2723632cf",
+      "callbacks": 20,
+      "passed": 20,
+      "assertions": 84
+    },
+    {
+      "path": "tests/security-observation-lab.test.cjs",
+      "blob": "afc2e929b16b8e238e08ee4bf05b5c550fd90b4d",
+      "callbacks": 20,
+      "passed": 20,
+      "assertions": 245
+    },
+    {
+      "path": "tests/security-transfer-lab.test.cjs",
+      "blob": "f39250589d15655906717ef778413ab98eaf569e",
+      "callbacks": 20,
+      "passed": 20,
+      "assertions": 107
+    }
+  ],
+  "totals": {
+    "suites": 17,
+    "callbacks": 231,
+    "passed": 231,
+    "assertions": 1810
+  },
+  "priorAcceptance": [
+    "acceptance/1c0ee9d6625a94dab3f63c7d1bad02c30f4abb5c-integrated-source-v1.json",
+    "acceptance/1c0ee9d6625a94dab3f63c7d1bad02c30f4abb5c-integrated-studio-source-v1.json"
+  ],
+  "openGates": [
+    "Remaining source regression: atlas, artwork, live-art, animation/module teaching, route, cable edge, terminal profile, product reference and SEC02; compare live inventory for exact scope",
+    "Native Windows/Edge, file://",
+    "CGI Q1–Q4",
+    "package/CRC and final release (ANA)",
+    "late R27 444-source original recovery BLOCKED"
+  ],
+  "next": "Run remaining SEC runtime/visual source suites (not native visual acceptance), verify prior source identities and close only supported gates. Fix proven product defects; continue actual product work when justified.",
+  "handoffProtocol": {
+    "path": "docs/dts-integration/SEC/context-optimization-v1.1.txt",
+    "blob": "b5c6af85e698465dc11423a521e5ea231c8d791d"
+  }
+}
