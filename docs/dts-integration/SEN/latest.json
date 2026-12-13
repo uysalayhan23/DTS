@@ -4,27 +4,26 @@
   "owner": "Sensör mühendisliği, deneyler, modeller, CGI",
   "status": "ADAY",
   "candidate": {
-    "commit": "1c001a9f40cf4da0ccbe451df6c67e5e9d0dc6c9",
-    "tree": "fd21e6de16f1a2c4e73ca57612a80113ab80e0b7",
-    "parent": "e0c36b5d156269a53ee763873b72f3032a158b16"
+    "commit": "98b85caf35c5d4e9b8a36729d8e3d55912ab850b",
+    "tree": "98ae976539c1bd4495923445a990f827a00f1616",
+    "parent": "1c001a9f40cf4da0ccbe451df6c67e5e9d0dc6c9"
   },
   "base": {
-    "commit": "e0c36b5d156269a53ee763873b72f3032a158b16",
-    "tree": "eb27eda800cc98361ebaff13546cd41e6ab1219a"
+    "commit": "1c001a9f40cf4da0ccbe451df6c67e5e9d0dc6c9",
+    "tree": "fd21e6de16f1a2c4e73ca57612a80113ab80e0b7"
   },
-  "previousCandidate": "e0c36b5d156269a53ee763873b72f3032a158b16",
-  "previousHistory": "docs/dts-integration/SEN/history/e0c36b5d156269a53ee763873b72f3032a158b16.json",
-  "history": "docs/dts-integration/SEN/history/1c001a9f40cf4da0ccbe451df6c67e5e9d0dc6c9.json",
-  "historyBlob": "f7257af98d75804c1fbc5701598ccb9166115af3",
+  "previousCandidate": "1c001a9f40cf4da0ccbe451df6c67e5e9d0dc6c9",
+  "previousHistory": "docs/dts-integration/SEN/history/1c001a9f40cf4da0ccbe451df6c67e5e9d0dc6c9.json",
+  "history": "docs/dts-integration/SEN/history/98b85caf35c5d4e9b8a36729d8e3d55912ab850b.json",
+  "historyBlob": "894b94719dcd1271abe0ce8ca750feeac62de671",
   "deltaCount": 3,
-  "deltaBlob": "546a59c077cd0c54bbb61f99c5d427e942c2451e",
-  "pendingPredecessor": "e0c36b5d156269a53ee763873b72f3032a158b16",
-  "cumulativePendingCount": 6,
-  "receivedPreviousIn": "4160cac6c6c099eead03c14e49976ab8a487ecef (V49/V50 8/8; V51 0/3)",
-  "scope": "V52 R20 restored clock/watermark model evidence exposed in existing UI, playback lifecycle corrected; no solver change; two modified runtime files and one new test.",
+  "deltaBlob": "663e5bf3b37fbc5cc80418d66491577dcf29aced",
+  "cumulativePendingCount": 3,
+  "receivedPreviousIn": "602203e29935388fd836073a3c8373208332dfca",
+  "scope": "V53 causal R22 UI playback and R20 collision teaching; two modified runtime/education sources and one new test. No model or dashboard changes.",
   "preservation": {
-    "manifest": "docs/dts-integration/SEN/carriers/1c001a9f40cf4da0ccbe451df6c67e5e9d0dc6c9/manifest.json",
-    "manifestBlob": "546a59c077cd0c54bbb61f99c5d427e942c2451e",
+    "manifest": "docs/dts-integration/SEN/carriers/98b85caf35c5d4e9b8a36729d8e3d55912ab850b/manifest.json",
+    "manifestBlob": "663e5bf3b37fbc5cc80418d66491577dcf29aced",
     "historicalCarrier": "docs/dts-integration/SEN/carriers/v48-original-html-recovery/manifest.json",
     "historicalCarrierBlob": "baed38b0a517acb1afc6141d3b612d599c551544",
     "v46Archive": "DTS-SEN-V46-Gecmis-Kazanimlar-Kurtarma.zip",
@@ -32,14 +31,14 @@
     "v46Readback": "NOT_VERIFIED",
     "sourceManifest": "docs/sen-recovery/candidates/r68-r16/manifest.json",
     "sourceManifestBlob": "4449627aedcd25db80687b264ee0ae2b1b5d48bc",
-    "previousManifest": "docs/dts-integration/SEN/carriers/e0c36b5d156269a53ee763873b72f3032a158b16/manifest.json",
-    "previousManifestBlob": "1c3d3fa691fde4e6a2e932eec42f3afe5538b39e"
+    "previousManifest": "docs/dts-integration/SEN/carriers/1c001a9f40cf4da0ccbe451df6c67e5e9d0dc6c9/manifest.json",
+    "previousManifestBlob": "546a59c077cd0c54bbb61f99c5d427e942c2451e"
   },
   "openGates": [
-    "Original independent V44/V46 and full Studio archive access; prior conversation search recovered R1–R20 partial topic index but not complete original inventory or bytes",
-    "Original 23 labs/23 workshops mapping; 240 current catalog records source-resolved, not proof of original archive completeness",
-    "Native Node, Windows/Edge, actual Q1–Q4, full regression/check/gate/package/CRC",
-    "ANA V51/V52 intake (6 distinct paths pending at last comparison); final publication"
+    "Original independent V44/V46 and full Studio archive bytes/inventory unavailable after targeted Library and historical chat search; do not claim recovered",
+    "23 labs/23 workshops mapping incomplete; 240 catalog entries previously resolved; 154 original physical records remain open",
+    "Native Node, actual Windows/Edge, Q1–Q4, full regression/check/gate/package/CRC",
+    "ANA V53 intake (3 paths) and final publication"
   ],
-  "next": "Recover exact independent V44 R1–R20 inventory/archives and match original lab/workshop behaviors to current routes; prioritize missing source behavior, not duplicate workshops. Recheck ANA receipt of V51/V52."
+  "next": "Use exact historical inventories if newly accessible; otherwise continue missing behavior reconciliation against preserved original HTML and 281-path manifest, without repeating failed archive searches or opening independent workshops. Prioritize remaining original 23 labs/workshops mapping and complete native/browser acceptance when an authorized environment is available."
 }
