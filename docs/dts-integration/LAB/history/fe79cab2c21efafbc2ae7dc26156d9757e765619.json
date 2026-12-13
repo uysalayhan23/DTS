@@ -1,0 +1,78 @@
+{
+  "schema": "dts-lane-handoff-v1",
+  "lane": "LAB",
+  "id": "fe79cab2c21efafbc2ae7dc26156d9757e765619",
+  "status": "ADAY",
+  "base": {
+    "commit": "c27073e831d0fd392a9e6419ef797ad0ad01ac00",
+    "tree": "8f6ac04ad6ece85dbf6778a61dbd8854b9ba7369"
+  },
+  "candidate": {
+    "commit": "fe79cab2c21efafbc2ae7dc26156d9757e765619",
+    "tree": "996628e82940e58f263d7aaa27ba10dc54693e74",
+    "parent": "c27073e831d0fd392a9e6419ef797ad0ad01ac00"
+  },
+  "previousCandidate": "c27073e831d0fd392a9e6419ef797ad0ad01ac00",
+  "delta": {
+    "path": "docs/dts-integration/LAB/carriers/fe79cab2c21efafbc2ae7dc26156d9757e765619/delta.json",
+    "blob": "0c37ba6995085f33f0d118a2006816dd6d316560",
+    "format": "path/before/after mode/type/sha",
+    "count": 6
+  },
+  "preservation": {
+    "archive": "DTS-LAB-Gecmis-Kazanimlar-R11-R12-Kurtarma.zip",
+    "sha256": "532d25e3ab08e7cf0362cd51b4ac1546aabc4402c21d619b1e06fe525194fde8",
+    "locator": "docs/dts-integration/LAB/carriers/fe79cab2c21efafbc2ae7dc26156d9757e765619/manifest.json",
+    "manifestBlob": "42cc3fbbfedc7c6c85b4641ec8be56afa33cc7a5",
+    "readback": "exact source and prepared tree verified; live readback after atomic update required",
+    "individualOriginalVariants": 28
+  },
+  "features": [
+    {
+      "id": "LAB-VISUAL17-A",
+      "scope": "Exact original virtual measurement trace model for motor and transformer, UI pending"
+    },
+    {
+      "id": "LAB-VISUAL17-B",
+      "scope": "Exact original open-contact parallel transformer preclose model with fail-closed virtual controller; UI pending"
+    },
+    {
+      "id": "LAB-VISUAL17-C",
+      "scope": "Exact original evidence candidate-elimination model, no physical diagnostic permission; UI pending"
+    }
+  ],
+  "dashboard": {
+    "requests": [
+      "No new dashboard or link until original three UI surfaces and dependencies recovered; ANA may receive six model/test paths now, preserve R12 course submenu"
+    ],
+    "entry": null,
+    "return": null,
+    "dependencies": [
+      "existing LAB dynamic motor, advanced, diagnostics, threephase, meter and scope models"
+    ],
+    "storageSchema": "No new storage",
+    "offline": "CommonJS/browser UMD models; no new network dependency; visual UI pending",
+    "packagePaths": [
+      "dist/tutorial-labs-visual17-identification-model.js",
+      "dist/tutorial-labs-visual17-measurement-model.js",
+      "dist/tutorial-labs-visual17-preclose-model.js"
+    ]
+  },
+  "tests": [
+    {
+      "ref": "docs/dts-integration/LAB/carriers/fe79cab2c21efafbc2ae7dc26156d9757e765619/evidence.json",
+      "blob": "ac997b3d2aa795f076a3b58a31e6b27d4c77d194",
+      "result": "36/36 original R11 native Node; 36/36 exact new candidate JS isolate synchronous assertion replay; current candidate native Node and UI NOT_RUN"
+    }
+  ],
+  "openGates": [
+    "Original VISUAL17 A/B/C HTML, CSS and original guide scripts; complete UI and ANA existing category navigation",
+    "61 original variants and R12 original full manifest/test; R13–54 original archives; RECOVERY R19 and R20 reconstructed chain",
+    "Native Node candidate regression, full check/gate/package, CRC, Windows/Edge/file:// and Q1–Q4, final integrated acceptance"
+  ],
+  "blockers": [
+    "No direct container-to-GitHub raw archive transport; 61-record text transfer produced for next turn; not permanently anchored yet",
+    "Later archive aliases not visible; do not repeat identical failed access"
+  ],
+  "next": "Receive six exact VISUAL17 model/test paths only; LAB import remaining verified text transfer records, restore three original UI surfaces with dependency reconciliation, then recover later historical archives."
+}

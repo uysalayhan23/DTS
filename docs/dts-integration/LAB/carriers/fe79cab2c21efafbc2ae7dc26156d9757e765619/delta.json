@@ -1,0 +1,89 @@
+{
+  "schema": "dts-lab-incremental-delta-v1",
+  "base": {
+    "commit": "c27073e831d0fd392a9e6419ef797ad0ad01ac00",
+    "tree": "8f6ac04ad6ece85dbf6778a61dbd8854b9ba7369"
+  },
+  "candidate": {
+    "commit": "fe79cab2c21efafbc2ae7dc26156d9757e765619",
+    "tree": "996628e82940e58f263d7aaa27ba10dc54693e74",
+    "parent": "c27073e831d0fd392a9e6419ef797ad0ad01ac00"
+  },
+  "scope": [
+    {
+      "path": "dist/tutorial-labs-visual17-identification-model.js",
+      "before": null,
+      "after": {
+        "path": "dist/tutorial-labs-visual17-identification-model.js",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "3142f05e15e15dd9e8e499b2fa2fdde3c23b351f"
+      }
+    },
+    {
+      "path": "dist/tutorial-labs-visual17-measurement-model.js",
+      "before": null,
+      "after": {
+        "path": "dist/tutorial-labs-visual17-measurement-model.js",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "8139cbaaa1789f65ba8487a369769c4f421b4d27"
+      }
+    },
+    {
+      "path": "dist/tutorial-labs-visual17-preclose-model.js",
+      "before": null,
+      "after": {
+        "path": "dist/tutorial-labs-visual17-preclose-model.js",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "87743958c6a08e2552efaa0497cf5e3c251a8734"
+      }
+    },
+    {
+      "path": "tests/tutorial-labs-visual17-identification.test.cjs",
+      "before": null,
+      "after": {
+        "path": "tests/tutorial-labs-visual17-identification.test.cjs",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "465f37a794fedc80443c5f2c1ad0377dd34d48ac"
+      }
+    },
+    {
+      "path": "tests/tutorial-labs-visual17-measurement.test.cjs",
+      "before": null,
+      "after": {
+        "path": "tests/tutorial-labs-visual17-measurement.test.cjs",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "e114d5559ded4747231c4a2196e82eeff9923a9c"
+      }
+    },
+    {
+      "path": "tests/tutorial-labs-visual17-preclose.test.cjs",
+      "before": null,
+      "after": {
+        "path": "tests/tutorial-labs-visual17-preclose.test.cjs",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "bfbf5e81f28fda8e95cf535a39770972a6840606"
+      }
+    }
+  ],
+  "pendingAtAna": [
+    "dist/tutorial-labs-visual17-identification-model.js",
+    "dist/tutorial-labs-visual17-measurement-model.js",
+    "dist/tutorial-labs-visual17-preclose-model.js",
+    "tests/tutorial-labs-visual17-identification.test.cjs",
+    "tests/tutorial-labs-visual17-measurement.test.cjs",
+    "tests/tutorial-labs-visual17-preclose.test.cjs"
+  ],
+  "priorReceipt": {
+    "candidate": "4ebbbd0b872af2f27bc9eb8a23d5e338141bcd3d",
+    "tree": "d9c3fe35d080e04600d52901a4d8aeb0bfbd3d7c",
+    "receivedLab": "c27073e831d0fd392a9e6419ef797ad0ad01ac00",
+    "courseBlob": "f5740a7d8c915f2cac28d8ed2bdc986f3142d905"
+  },
+  "note": "6 incremental original paths; do not repeat previously received course or 62 K4 paths. Models are restored, original visual UI and pedagogical scripts still open."
+}
