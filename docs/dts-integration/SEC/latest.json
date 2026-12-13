@@ -4,23 +4,23 @@
   "owner": "Güvenlik sistemleri akademisi ve runtime",
   "status": "ADAY",
   "candidate": {
-    "commit": "ed67e74df49a4f68900d8750fbc0353c884b0d12",
-    "tree": "729c1717c6e529c1933517350236501ef11a74f3",
-    "parent": "49dd7cbc3e54d98ef533c0d4a83cf7e4d810f7d6"
+    "commit": "2859e76ca45776a970d446985cb10c610473e85e",
+    "tree": "1c845b2c4244dedf8b1fac39168b2dd000e0f7a4",
+    "parent": "ed67e74df49a4f68900d8750fbc0353c884b0d12"
   },
-  "history": "docs/dts-integration/SEC/history/ed67e74df49a4f68900d8750fbc0353c884b0d12.json",
-  "historyBlob": "16f82c620396b79dfd647e8898b739d5354853e7",
+  "history": "docs/dts-integration/SEC/history/2859e76ca45776a970d446985cb10c610473e85e.json",
+  "historyBlob": "c315de74a64617bd1ee729d050493e7d141e36f5",
   "deltaCount": 66,
   "base": {
     "commit": "762ba4eb1320c2cb7872257cf711b033be85d235",
     "tree": "8b752f592dccf10530cbe4873db30c9eff61c26d"
   },
   "receivedIn": null,
-  "next": "ANA compare latest cumulative SEC delta against live intake; affected tests and native/full gates remain open. Continue R27 recovery and SEC product development.",
+  "next": "ANA compare latest cumulative SEC delta; continue SEC engineering and R27 recovery. Full/native gates remain open.",
   "preservation": {
     "archive": null,
     "sha256": null,
-    "locator": "66 exact cumulative path-to-anchor records; 13 previously stale/missing map entries repaired against directory metadata at 3466ec90; 2 new blobs pinned.",
+    "locator": "66 cumulative path-to-anchor records, including two new exact source blobs; prior history preserved.",
     "manifest": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/manifest.json",
     "manifestBlob": "d0915979c471d95ef024dc52e68fe559a8bf1f06",
     "anchors": [
@@ -101,8 +101,8 @@
       },
       {
         "path": "dist/security-academy-optical-cutaway.js",
-        "sha": "46992095ed37c8191e6fb502f70f75c6662b5a89",
-        "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/46992095ed37c8191e6fb502f70f75c6662b5a89.blob"
+        "sha": "af6d02ec1c2bf665de2125eedc7dff1f8f64150c",
+        "anchor": "docs/dts-integration/SEC/carriers/2859e76ca45776a970d446985cb10c610473e85e/af6d02ec1c2bf665de2125eedc7dff1f8f64150c.blob"
       },
       {
         "path": "dist/security-academy-panel-exhibit.js",
@@ -266,8 +266,8 @@
       },
       {
         "path": "tests/security-academy-optical-cutaway.test.cjs",
-        "sha": "0e24d1581f59a4c2f34e62eb294491674234f477",
-        "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/0e24d1581f59a4c2f34e62eb294491674234f477.blob"
+        "sha": "74b767fd659c30076674cf7c5c2e47d761d64a44",
+        "anchor": "docs/dts-integration/SEC/carriers/2859e76ca45776a970d446985cb10c610473e85e/74b767fd659c30076674cf7c5c2e47d761d64a44.blob"
       },
       {
         "path": "tests/security-academy-panel-exhibit.test.cjs",
