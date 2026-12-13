@@ -1,7 +1,7 @@
 {
   "schema": "dts-acceptance-v1",
   "owner": "ANA",
-  "candidate": "64bd3787bdc0e7b3644fc77607311b012c0b92a1",
+  "candidate": "4f9cf0f4b867b26955fa4cbf3b287bf5aa870ae7",
   "historical": {
     "R60": "isolated Windows 10/10; see qa/ana-r60-remote/R60-FINAL-ACCEPTANCE.md",
     "LAB": "13755 historical targeted"
@@ -868,6 +868,18 @@
         "environment": "Original candidate CommonJS test and model in V8 adapter using unchanged ANA wiring, meter, terminal-trace dependencies; UI syntax only",
         "native": "NOT_RUN"
       }
+    },
+    "ana605": {
+      "TUTORIAL": {
+        "checks": 71,
+        "pass": 71,
+        "syntax": "6/6",
+        "loaderReferences": 60,
+        "environment": "V8 AF authored fixtures, actual B33 layer with four expected source-record fixtures and synthetic registry cardinality, loader revision/order and injected guard positive/negative tests; NOT full registry or native execution",
+        "fullOrderedLoader": "NOT_RUN",
+        "native": "NOT_RUN",
+        "specialistB33": "1147/1656 candidate count reported by specialist; not independent ANA acceptance"
+      }
     }
   },
   "gates": {
@@ -879,5 +891,5 @@
     "windowsEdge": "NOT_RUN",
     "publication": "NOT_DONE"
   },
-  "notes": "5523 files; 377 distinct paths; 550 operations; SCALE 1561/1561 targeted V8 checks, 173 definitions. Full/native gates NOT_RUN.\n571 candidate: 5535 files; 390 distinct paths; 571 operations; SEN 12/12 targeted suites, 530392 assertions PASS; full/native gates NOT_RUN.\n582 candidate: 5535 files; 394 distinct paths; 582 operations; SEC 74/74 targeted cases, 10468 assertions; full/native gates NOT_RUN.\n584 candidate: 5535 files; 394 distinct paths; 584 operations; SCALE 1598/1598 targeted V8 checks, 176 definitions; full/native gates NOT_RUN.\n595 candidate: 5537 files; 396 distinct paths; 595 operations; LAB 6/6 targeted V8 suites, 1692/1692 assertions; full/native gates NOT_RUN.\n598 candidate: 5537 files, 396 distinct paths, 598 operations; LAB 309/309 targeted V8 assertions, UI syntax only; native/full gates NOT_RUN."
+  "notes": "5523 files; 377 distinct paths; 550 operations; SCALE 1561/1561 targeted V8 checks, 173 definitions. Full/native gates NOT_RUN.\n571 candidate: 5535 files; 390 distinct paths; 571 operations; SEN 12/12 targeted suites, 530392 assertions PASS; full/native gates NOT_RUN.\n582 candidate: 5535 files; 394 distinct paths; 582 operations; SEC 74/74 targeted cases, 10468 assertions; full/native gates NOT_RUN.\n584 candidate: 5535 files; 394 distinct paths; 584 operations; SCALE 1598/1598 targeted V8 checks, 176 definitions; full/native gates NOT_RUN.\n595 candidate: 5537 files; 396 distinct paths; 595 operations; LAB 6/6 targeted V8 suites, 1692/1692 assertions; full/native gates NOT_RUN.\n598 candidate: 5537 files, 396 distinct paths, 598 operations; LAB 309/309 targeted V8 assertions, UI syntax only; native/full gates NOT_RUN.\n605 candidate: 5537 files, 402 distinct paths, 605 operations; TUTORIAL 71/71 limited fixture and guard checks, 6/6 syntax; full ordered loader/native NOT_RUN; shared app/Arduino conflicts open."
 }
