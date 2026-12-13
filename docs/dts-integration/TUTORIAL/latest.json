@@ -4,18 +4,18 @@
   "owner": "1686 dersin kaynak temelli toplu geliştirilmesi",
   "status": "ADAY",
   "candidate": {
-    "commit": "1dc9475bb8541c5c3e451fb40ed183a4319c9962",
-    "tree": "a12fb2b96a0f73f3411152c7bafc9e3ac3d70a5c",
-    "parent": "9abff84f14515bb5270d54996b0dc29a89ec9cdb"
+    "commit": "d6a8edd2d8b7ec965396844ae242926cb552b847",
+    "tree": "125673e616d0cc496d2e67656e9ce47e8b6dd11c",
+    "parent": "1dc9475bb8541c5c3e451fb40ed183a4319c9962"
   },
-  "history": "docs/dts-integration/TUTORIAL/history/1dc9475bb8541c5c3e451fb40ed183a4319c9962.json",
-  "historyBlob": "11f205981b63eb30bbb125c8d363ef93f16938b3",
+  "history": "docs/dts-integration/TUTORIAL/history/d6a8edd2d8b7ec965396844ae242926cb552b847.json",
+  "historyBlob": "14d5f0e10a7df7de05183b31d0cafa2e13764ba7",
   "deltaCount": 80,
   "reportedUniqueDeveloped": 936,
   "actualSourceComparisonChangedCount": 936,
-  "previousCandidate": "9abff84f14515bb5270d54996b0dc29a89ec9cdb",
+  "previousCandidate": "1dc9475bb8541c5c3e451fb40ed183a4319c9962",
   "receivedIn": null,
-  "next": "BATCH25: continue remaining op-amp outline applications, check actual topology and source evidence; defer mismatched digital arithmetic outlines for proper native topology rather than count them as analog lessons.",
+  "next": "BATCH25: execute full 61-layer ordered candidate loader, verify actual outline-032 supplement and all prior 1108 IDs, then promote only on PASS; continue LDR/NTC and remaining source-specific op-amp outlines. No native or physical acceptance.",
   "incrementalDeltaCount": 1,
   "previousReceivedIn": "b64113077970214ac4bfa9dfee53cf796187c14e",
   "preservation": {
@@ -612,5 +612,31 @@
     "registryArray": 1655,
     "registryById": 1656,
     "prior1098AllPresent": true
+  },
+  "batch25": {
+    "provisionalAdditional": 1,
+    "combinedConfirmedCandidateCount": 1108,
+    "sourceBasedAcceptedIncrement": 0,
+    "carrier": "docs/dts-integration/TUTORIAL/carriers/d6a8edd2d8b7ec965396844ae242926cb552b847/1541c15592f28d87aa97384cd0e404dfa8ceafea.blob",
+    "sourceBlob": "1541c15592f28d87aa97384cd0e404dfa8ceafea",
+    "previousHistory": "docs/dts-integration/TUTORIAL/history/1dc9475bb8541c5c3e451fb40ed183a4319c9962.json",
+    "previousHistoryBlob": "11f205981b63eb30bbb125c8d363ef93f16938b3",
+    "fixturePositive": "2/2 PASS (source-derived synthetic fixture, not actual registry)",
+    "fixtureNegative": "6/6 PASS (synthetic fixture)",
+    "syntax": "PASS",
+    "orderedV8": "NOT_RUN_TOOL_CALL_LIMIT",
+    "priorOrderedV8": "61/61 PASS BATCH24 ONLY",
+    "native": "NOT_RUN",
+    "sourceTextChecked": 1,
+    "ownTextbookFiguresInspected": 0,
+    "sourcePageVerified": false,
+    "sourceTopologyEquivalenceVerified": false,
+    "libraryArchive": {
+      "file": "DTS_TUTORIAL_ARCHIVE_B12_20261213.txt",
+      "bytes": 123431,
+      "sha256": "3dbad103ec6bf2c570d14094d69c7849bdb2eb886c576e893bb8102fc384cc55",
+      "readback": "PASS"
+    },
+    "next": "BATCH25: execute full 61-layer ordered candidate loader, verify actual outline-032 supplement and all prior 1108 IDs, then promote only on PASS; continue LDR/NTC and remaining source-specific op-amp outlines. No native or physical acceptance."
   }
 }
