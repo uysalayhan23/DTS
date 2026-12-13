@@ -4,26 +4,26 @@
   "owner": "Sensör mühendisliği, deneyler, modeller, CGI",
   "status": "ADAY",
   "candidate": {
-    "commit": "98b85caf35c5d4e9b8a36729d8e3d55912ab850b",
-    "tree": "98ae976539c1bd4495923445a990f827a00f1616",
-    "parent": "1c001a9f40cf4da0ccbe451df6c67e5e9d0dc6c9"
+    "commit": "1b4eb3fb41f4331a436ed5dab189800868926d2b",
+    "tree": "88b2291e249e9e82ee490e72eec05cef4190b77e",
+    "parent": "98b85caf35c5d4e9b8a36729d8e3d55912ab850b"
   },
   "base": {
-    "commit": "1c001a9f40cf4da0ccbe451df6c67e5e9d0dc6c9",
-    "tree": "fd21e6de16f1a2c4e73ca57612a80113ab80e0b7"
+    "commit": "98b85caf35c5d4e9b8a36729d8e3d55912ab850b",
+    "tree": "98ae976539c1bd4495923445a990f827a00f1616"
   },
-  "previousCandidate": "1c001a9f40cf4da0ccbe451df6c67e5e9d0dc6c9",
-  "previousHistory": "docs/dts-integration/SEN/history/1c001a9f40cf4da0ccbe451df6c67e5e9d0dc6c9.json",
-  "history": "docs/dts-integration/SEN/history/98b85caf35c5d4e9b8a36729d8e3d55912ab850b.json",
-  "historyBlob": "894b94719dcd1271abe0ce8ca750feeac62de671",
+  "previousCandidate": "98b85caf35c5d4e9b8a36729d8e3d55912ab850b",
+  "previousHistory": "docs/dts-integration/SEN/history/98b85caf35c5d4e9b8a36729d8e3d55912ab850b.json",
+  "history": "docs/dts-integration/SEN/history/1b4eb3fb41f4331a436ed5dab189800868926d2b.json",
+  "historyBlob": "a5835d40bc69f7e2a3edcd2f1b63fe94d2fc76ab",
   "deltaCount": 3,
-  "deltaBlob": "663e5bf3b37fbc5cc80418d66491577dcf29aced",
+  "deltaBlob": "8633e576372292041ead4cd54f7a08b82161fdf5",
   "cumulativePendingCount": 3,
-  "receivedPreviousIn": "602203e29935388fd836073a3c8373208332dfca",
-  "scope": "V53 causal R22 UI playback and R20 collision teaching; two modified runtime/education sources and one new test. No model or dashboard changes.",
+  "receivedPreviousIn": "ac4458559bf33f0de7c0fe2f630d3563b7d6fcaa",
+  "scope": "V54 R21/R22 causal exclusion of all observations sharing a known ambiguous stamp; two model modifications and one test, no UI or dashboard change.",
   "preservation": {
-    "manifest": "docs/dts-integration/SEN/carriers/98b85caf35c5d4e9b8a36729d8e3d55912ab850b/manifest.json",
-    "manifestBlob": "663e5bf3b37fbc5cc80418d66491577dcf29aced",
+    "manifest": "docs/dts-integration/SEN/carriers/1b4eb3fb41f4331a436ed5dab189800868926d2b/manifest.json",
+    "manifestBlob": "8633e576372292041ead4cd54f7a08b82161fdf5",
     "historicalCarrier": "docs/dts-integration/SEN/carriers/v48-original-html-recovery/manifest.json",
     "historicalCarrierBlob": "baed38b0a517acb1afc6141d3b612d599c551544",
     "v46Archive": "DTS-SEN-V46-Gecmis-Kazanimlar-Kurtarma.zip",
@@ -31,14 +31,14 @@
     "v46Readback": "NOT_VERIFIED",
     "sourceManifest": "docs/sen-recovery/candidates/r68-r16/manifest.json",
     "sourceManifestBlob": "4449627aedcd25db80687b264ee0ae2b1b5d48bc",
-    "previousManifest": "docs/dts-integration/SEN/carriers/1c001a9f40cf4da0ccbe451df6c67e5e9d0dc6c9/manifest.json",
-    "previousManifestBlob": "546a59c077cd0c54bbb61f99c5d427e942c2451e"
+    "previousManifest": "docs/dts-integration/SEN/carriers/98b85caf35c5d4e9b8a36729d8e3d55912ab850b/manifest.json",
+    "previousManifestBlob": "663e5bf3b37fbc5cc80418d66491577dcf29aced"
   },
   "openGates": [
-    "Original independent V44/V46 and full Studio archive bytes/inventory unavailable after targeted Library and historical chat search; do not claim recovered",
-    "23 labs/23 workshops mapping incomplete; 240 catalog entries previously resolved; 154 original physical records remain open",
+    "Original independent V44/V46 and full Studio archive bytes/inventory unavailable after targeted prior searches",
+    "Original 23 labs/23 workshops mapping incomplete; 240 catalog records resolved; 154 physical records remain open",
     "Native Node, actual Windows/Edge, Q1–Q4, full regression/check/gate/package/CRC",
-    "ANA V53 intake (3 paths) and final publication"
+    "ANA V54 intake (3 paths) and final publication"
   ],
-  "next": "Use exact historical inventories if newly accessible; otherwise continue missing behavior reconciliation against preserved original HTML and 281-path manifest, without repeating failed archive searches or opening independent workshops. Prioritize remaining original 23 labs/workshops mapping and complete native/browser acceptance when an authorized environment is available."
+  "next": "Reconcile remaining preserved historical SEN behavior and original R1–R20 inventory; prefer concrete missing behavior with source evidence, avoid repeating failed archive searches; check V54 receipt. Clarify arrival-time acceptance vs future collision exclusion in R21/R22 teaching/UI if needed."
 }
