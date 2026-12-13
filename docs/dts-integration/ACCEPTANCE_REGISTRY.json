@@ -1,7 +1,7 @@
 {
   "schema": "dts-acceptance-v1",
   "owner": "ANA",
-  "candidate": "1c15b9127ec016214d26eead5d05376012a81c38",
+  "candidate": "602203e29935388fd836073a3c8373208332dfca",
   "historical": {
     "R60": "isolated Windows 10/10; see qa/ana-r60-remote/R60-FINAL-ACCEPTANCE.md",
     "LAB": "13755 historical targeted"
@@ -86,6 +86,29 @@
         "TUTORIAL": "a65defa06b6e17502e3e13a9175a3ecf12bbfe4e",
         "SEN": "1c001a9f40cf4da0ccbe451df6c67e5e9d0dc6c9",
         "SCALE": "183dbbd07031e64f69114eed40386f115735fa60"
+      }
+    },
+    "LABEDU10EDU13SECB35": {
+      "files": 5491,
+      "deltaCount": 328,
+      "overlayOperations": 387,
+      "changes": 20,
+      "added": 4,
+      "replaced": 16,
+      "deleted": 0,
+      "treeMismatch": 0,
+      "lab": "17 exact source paths; shared tutorial-labs.js baseline exact, source comparison 3 old lines replaced and 73 new lines; previous standalone EDU14 hosts retained on all four changed pages",
+      "sec": "1 exact academy HTML delta; mapping guard revalidates lesson and disables unsafe progress operations",
+      "scale": "1 exact physical metadata delta, B35 representative rail envelope API only; inspector activation remains open; no physical anchor or fit credit",
+      "syntax": "14/14 JS/CJS V8 parse plus 1/1 SEC inline script parse",
+      "references": "318/318 static local references across six HTML; no missing",
+      "native": "NOT_RUN",
+      "sourceCandidates": {
+        "LAB": "034e3be101f7606329cf136bc31cd02cc4be3d2d",
+        "SEC": "0e2c2329b92d7241f355856a1dd584d784ab4be5",
+        "TUTORIAL": "a65defa06b6e17502e3e13a9175a3ecf12bbfe4e",
+        "SEN": "1c001a9f40cf4da0ccbe451df6c67e5e9d0dc6c9",
+        "SCALE": "2598ee094ee9974cdf56d5d2eebc3df8a51d1bc8"
       }
     }
   },
