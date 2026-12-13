@@ -4,18 +4,18 @@
   "owner": "1686 dersin kaynak temelli toplu geliştirilmesi",
   "status": "ADAY",
   "candidate": {
-    "commit": "f7c3610494dd7d4ae6c04e3548e89878f2dff30a",
-    "tree": "15f7db4aa042d1baa9a8403b56e74a928d4fa999",
-    "parent": "c871ad0bb1696a7347a41c8f311b31960a1dcfea"
+    "commit": "e1e6913a60c6c20af8229655187dca064016e3c4",
+    "tree": "62fdd12e064c45121bce3a989e920d6f2113dc5d",
+    "parent": "f7c3610494dd7d4ae6c04e3548e89878f2dff30a"
   },
-  "history": "docs/dts-integration/TUTORIAL/history/f7c3610494dd7d4ae6c04e3548e89878f2dff30a.json",
-  "historyBlob": "f3c6ad1d58e94944881387746039a656ed3777ba",
+  "history": "docs/dts-integration/TUTORIAL/history/e1e6913a60c6c20af8229655187dca064016e3c4.json",
+  "historyBlob": "facabb39a44b61aee28a84675f7445004955c3ee",
   "deltaCount": 80,
   "reportedUniqueDeveloped": 936,
   "actualSourceComparisonChangedCount": 936,
-  "previousCandidate": "c871ad0bb1696a7347a41c8f311b31960a1dcfea",
+  "previousCandidate": "f7c3610494dd7d4ae6c04e3548e89878f2dff30a",
   "receivedIn": null,
-  "next": "BATCH34: inspect remaining uncounted oscillator/filter and adjacent radio-frequency lessons; reconcile original source text/graphs and preserve all acceptance gates.",
+  "next": "BATCH35: inspect uncounted multivibrator outline 040–044 and 065–067, compare actual distinct model graphs with original textbook and preserve gates.",
   "incrementalDeltaCount": 1,
   "previousReceivedIn": "b64113077970214ac4bfa9dfee53cf796187c14e",
   "preservation": {
@@ -1116,5 +1116,77 @@
       "modified": false
     },
     "next": "BATCH34: inspect remaining uncounted oscillator/filter and adjacent radio-frequency lessons; reconcile original source text/graphs and preserve all acceptance gates."
+  },
+  "batch34": {
+    "ids": [
+      "oscillator-filter-apps-src-24",
+      "oscillator-filter-apps-src-25",
+      "oscillator-filter-apps-src-26",
+      "oscillator-filter-apps-src-28",
+      "oscillator-filter-apps-src-29",
+      "oscillator-filter-apps-src-30"
+    ],
+    "changedIds": [
+      "oscillator-filter-apps-src-24",
+      "oscillator-filter-apps-src-25",
+      "oscillator-filter-apps-src-26",
+      "oscillator-filter-apps-src-28",
+      "oscillator-filter-apps-src-29",
+      "oscillator-filter-apps-src-30"
+    ],
+    "supplementalCandidateCount": 6,
+    "cumulativeSupplementalCandidateCount": 217,
+    "combinedCandidateCount": 1153,
+    "remaining": 503,
+    "sourceBasedAcceptedIncrement": 0,
+    "carrier": "docs/dts-integration/TUTORIAL/carriers/e1e6913a60c6c20af8229655187dca064016e3c4/2a19684cc6475233936512a56b14c6a82d52a061.blob",
+    "sourceBlob": "2a19684cc6475233936512a56b14c6a82d52a061",
+    "previousHistory": "docs/dts-integration/TUTORIAL/history/f7c3610494dd7d4ae6c04e3548e89878f2dff30a.json",
+    "previousHistoryBlob": "f3c6ad1d58e94944881387746039a656ed3777ba",
+    "orderedV8": "61/61 PASS exact B33 tree identities; B34 delta executed on actual registry; candidate remote file readback",
+    "negativeGuards": "6/6 PASS",
+    "referenceArithmetic": "12/12 PASS ideal reference only",
+    "idempotence": "PASS",
+    "registryArray": 1655,
+    "registryById": 1656,
+    "priorRegistryUnchangedExcept6": 1650,
+    "protectedFieldsUnchangedFor6": [
+      "project",
+      "steps",
+      "quiz",
+      "pedagogyReview",
+      "practiceGuide",
+      "materials"
+    ],
+    "sourceTextChecked": 6,
+    "ownTextbookFiguresInspected": 0,
+    "sourceReference": "Elektronik Atölyesi 10 EET2024EA1007 pp.284–289,292–297 Temrin 74–76,78–80, figures 5.34–5.36,5.38–5.40 text only",
+    "sourceTopologyEquivalenceVerified": false,
+    "native": "NOT_RUN this batch; prior evidence preserved",
+    "findings": [
+      "Two inverting textbook stages vs single noninverting preamp",
+      "Three-input textbook mixer vs two-input model",
+      "Active tone control vs passive loaded RC",
+      "Eight LED threshold VU vs diode envelope",
+      "14 W RMS vs nominal device claim; rail clamps not short circuit protection",
+      "TDA7294 ±35 V vs TDA7293 ±40 V; 100 W/8 Ω needs 40 V peak"
+    ],
+    "countReconciliation": {
+      "reportedBefore": 1147,
+      "actualUnionBefore": 1149,
+      "reportedAfter": 1153,
+      "actualUnionAfter": 1155,
+      "unresolvedDifference": 2,
+      "policy": "Conservative reported count; six additions outside prior union."
+    },
+    "archive": {
+      "priorEvidence": {
+        "bytes": 123431,
+        "sha256": "3dbad103ec6bf2c570d14094d69c7849bdb2eb886c576e893bb8102fc384cc55"
+      },
+      "currentRehash": "NOT_RUN",
+      "modified": false
+    },
+    "next": "BATCH35: inspect uncounted multivibrator outline 040–044 and 065–067, compare actual distinct model graphs with original textbook and preserve gates."
   }
 }
