@@ -1,0 +1,35 @@
+{
+  "schema": "dts-lab-candidate-carrier-v1",
+  "candidate": {
+    "commit": "0ec645fa63a9d6e1a9e44790e2b5c56e647890aa",
+    "tree": "a77377df96106394b1c319c851996ec6367f60bc",
+    "parent": "6f16a3d680af35e86e0755344cc0219efd501e69"
+  },
+  "previousManifest": "docs/dts-integration/LAB/carriers/6f16a3d680af35e86e0755344cc0219efd501e69/manifest.json",
+  "previousManifestBlob": "99d4222f7c7d891f5fbc105a8a3098424d484736",
+  "originalVariantsPreserved": 89,
+  "entries": [
+    {
+      "path": "dist/tutorial-labs-wiring.js",
+      "sha": "48fcd4ce39cc40e01c324c7aad0bfc0b9fc9447c",
+      "mode": "100644",
+      "type": "blob",
+      "carrier": "docs/dts-integration/LAB/carriers/0ec645fa63a9d6e1a9e44790e2b5c56e647890aa/48fcd4ce39cc40e01c324c7aad0bfc0b9fc9447c.blob",
+      "originalBlob": "bcf5de4318e927b848842112f94fa42d308d6536",
+      "sourceKind": "reversible stale wire callback isolation across motor/transformer"
+    },
+    {
+      "path": "tests/tutorial-labs-wiring-stale-controls.test.cjs",
+      "sha": "912fd664a1e22b55ed9046f66ab7c2f45baf8846",
+      "mode": "100644",
+      "type": "blob",
+      "carrier": "docs/dts-integration/LAB/carriers/0ec645fa63a9d6e1a9e44790e2b5c56e647890aa/912fd664a1e22b55ed9046f66ab7c2f45baf8846.blob",
+      "originalBlob": null,
+      "sourceKind": "new targeted regression"
+    }
+  ],
+  "archive": {
+    "name": "DTS-LAB-Gecmis-Kazanimlar-R11-R12-Kurtarma.zip",
+    "sha256": "532d25e3ab08e7cf0362cd51b4ac1546aabc4402c21d619b1e06fe525194fde8"
+  }
+}

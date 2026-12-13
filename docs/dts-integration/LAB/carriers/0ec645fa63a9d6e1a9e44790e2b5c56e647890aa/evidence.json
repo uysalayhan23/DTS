@@ -1,0 +1,29 @@
+{
+  "schema": "dts-lab-targeted-evidence-v1",
+  "candidate": {
+    "commit": "0ec645fa63a9d6e1a9e44790e2b5c56e647890aa",
+    "tree": "a77377df96106394b1c319c851996ec6367f60bc",
+    "parent": "6f16a3d680af35e86e0755344cc0219efd501e69"
+  },
+  "base": {
+    "commit": "6f16a3d680af35e86e0755344cc0219efd501e69",
+    "tree": "2bd10579bd400cb3bdf9852f29301013bb7d3327"
+  },
+  "method": "Actual standalone wiring UI and actual model abf42aeef18e497e63149a2f7168e0b5e657a6a8, synthetic DOM in V8. Detached motor remove callback must not remove transformer wire sharing id.",
+  "baseline": {
+    "passed": 0,
+    "failed": 1,
+    "observed": "expected 1 got 0"
+  },
+  "patched": {
+    "passed": 1,
+    "failed": 0
+  },
+  "sourceReadback": {
+    "passed": 2,
+    "total": 2,
+    "reverseExact": true
+  },
+  "anaBaselineIdentical": true,
+  "native": "NOT_RUN"
+}
