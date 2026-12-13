@@ -43,9 +43,9 @@
     }
   ],
   "candidate": {
-    "commit": "602203e29935388fd836073a3c8373208332dfca",
-    "tree": "5cb49844e5ac850e4129eae76bf81bd76d418e2c",
-    "parent": "1c15b9127ec016214d26eead5d05376012a81c38",
+    "commit": "3e5b15f494c984b7e018aed182e20a4d1ce7b990",
+    "tree": "f21e7ea3f7c54fa4077d2415149df3cb7f17b3f1",
+    "parent": "602203e29935388fd836073a3c8373208332dfca",
     "status": "BUTUNLESIK_ADAY",
     "included": [
       "ANA R60 8-path overlay",
@@ -73,11 +73,12 @@
       "LAB EDU14 standalone profile activation 12 HTML (10 exact, 2 reversible additive merges) and 1 test; SEN V51 3 exact paths / four recovered lessons; V50 4 exact already integrated",
       "LAB 22 exact EDU08/09/12 and VISUAL15/16 recovery paths, prior EDU14 retained; SEN V52 3 exact R20 UI paths; SCALE B33 compatible ANA reference-only merge + index revision",
       "SCALE B34 exact physical metadata plus ANA opt-in DIP body/nominal PCB grid and six WAZ5 view-local reference inspector; no physical anchors or scene mutation",
-      "LAB 17 exact incremental paths: EDU08 main transformer, EDU10 live explanations, EDU13 prediction, EDU14 main profiles and tests; SEC academy study mapping fail-closed; SCALE B35 rail terminal envelope API; ANA revision alignment"
+      "LAB 17 exact incremental paths: EDU08 main transformer, EDU10 live explanations, EDU13 prediction, EDU14 main profiles and tests; SEC academy study mapping fail-closed; SCALE B35 rail terminal envelope API; ANA revision alignment",
+      "LAB EDU01–07 2 exact paths; SEN V53 3; SEC V8 7 across two candidates; SCALE B36 exact API + ANA B35/B36 read-only inspector and revision alignment"
     ],
     "notPublished": true
   },
-  "next": "Reconcile remaining LAB EDU01–07 and EDU15 original beginner/guide/free-workbench source against K4/R12; take new lane candidates; integrate B35 rail terminal envelope inspector only if exact representative definition and correct workspace owner. Recover LAB R13–54, SEN Studio/V44/V46, SEC late R27, SCALE B15/raw CAD and standalone workshop archives. Native tests and publication gates remain open.",
+  "next": "Recover LAB original EDU15 R13–R54 and compare beginner/guide/free-workbench semantic parity with preserved K4/R12, avoiding duplicate runtime; take new lane candidates. SEN Studio/V44/V46 and 23 labs, SEC late R27, SCALE B15/raw CAD and independent PID/PLC/Motor/ACDC source recovery remain open. Full regression, package/CRC and native Windows/Edge gates open.",
   "preservation": {
     "manifest": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/manifest.json",
     "manifestBlob": "d0915979c471d95ef024dc52e68fe559a8bf1f06",
@@ -87,7 +88,7 @@
     "scaleManifest": "docs/dts-integration/SCALE/carriers/56b5469c5f409d04408ce14e61676fb08a9a5ef6/manifest.json",
     "scaleManifestBlob": "35937ade9345d1907a7a5e760134ad78edf6ef3a",
     "scaleDeltaCount": 6,
-    "scope": "10 changes, 1 addition, 9 replacements; 5478 files, 295 distinct source paths, 320 overlay operations; 6/6 V8 syntax readback; 206 static local references 0 missing; native NOT_RUN",
+    "scope": "5493 files; 331 distinct paths; 402 operations; 15 changes; native NOT_RUN",
     "incrementalAnchors": [
       {
         "path": "docs/dts-integration/SEN/history/45d6bac432980edd5245f5f9e22eb463e001e3aa.json",
@@ -260,6 +261,109 @@
       ],
       "scope": "10 changes, 1 addition, 9 replacements; 5478 files, 295 distinct source paths, 320 overlay operations; 6/6 V8 syntax readback; 206 static local references 0 missing; native NOT_RUN"
     },
-    "latestANAHistory": "docs/dts-integration/ANA/history/602203e29935388fd836073a3c8373208332dfca.json"
+    "latestANAHistory": "docs/dts-integration/ANA/history/3e5b15f494c984b7e018aed182e20a4d1ce7b990.json",
+    "latestIntake": {
+      "anchors": [
+        {
+          "path": "dist/app.js",
+          "anchor": "docs/dts-integration/ANA/carriers/3e5b15f494c984b7e018aed182e20a4d1ce7b990/3ead6b451168fd91378e27dbae4fa35948d5be72.blob",
+          "sha": "3ead6b451168fd91378e27dbae4fa35948d5be72"
+        },
+        {
+          "path": "dist/index.html",
+          "anchor": "docs/dts-integration/ANA/carriers/3e5b15f494c984b7e018aed182e20a4d1ce7b990/d6b71368de6385ad7534964a6a3b083e62ef77b1.blob",
+          "sha": "d6b71368de6385ad7534964a6a3b083e62ef77b1"
+        },
+        {
+          "path": "dist/physical-metadata.js",
+          "anchor": "docs/dts-integration/ANA/carriers/3e5b15f494c984b7e018aed182e20a4d1ce7b990/783d3ff07c13834f92c9e3467de4bfacc52f4d24.blob",
+          "sha": "783d3ff07c13834f92c9e3467de4bfacc52f4d24"
+        },
+        {
+          "path": "dist/security-academy-access-3d.js",
+          "anchor": "docs/dts-integration/ANA/carriers/3e5b15f494c984b7e018aed182e20a4d1ce7b990/52b0504d3552c1745cd7378396d598af319729ff.blob",
+          "sha": "52b0504d3552c1745cd7378396d598af319729ff"
+        },
+        {
+          "path": "dist/security-academy-panel-modules-3d.js",
+          "anchor": "docs/dts-integration/ANA/carriers/3e5b15f494c984b7e018aed182e20a4d1ce7b990/c8964542155ab447de41154dd3960692416010de.blob",
+          "sha": "c8964542155ab447de41154dd3960692416010de"
+        },
+        {
+          "path": "dist/security-academy-transducer-3d.js",
+          "anchor": "docs/dts-integration/ANA/carriers/3e5b15f494c984b7e018aed182e20a4d1ce7b990/8d722397bcc122d35f657713f1e912c9ea8a4da7.blob",
+          "sha": "8d722397bcc122d35f657713f1e912c9ea8a4da7"
+        },
+        {
+          "path": "dist/security-intrusion.js",
+          "anchor": "docs/dts-integration/ANA/carriers/3e5b15f494c984b7e018aed182e20a4d1ce7b990/08900ccab8738367ee88db2ad8ebcb12ee1cfea7.blob",
+          "sha": "08900ccab8738367ee88db2ad8ebcb12ee1cfea7"
+        },
+        {
+          "path": "dist/sensor-lab-edu-content-r30.js",
+          "anchor": "docs/dts-integration/ANA/carriers/3e5b15f494c984b7e018aed182e20a4d1ce7b990/f92a1645c3087a60f605567b03ce3e859622a175.blob",
+          "sha": "f92a1645c3087a60f605567b03ce3e859622a175"
+        },
+        {
+          "path": "dist/sensor-lab-sen14r22.js",
+          "anchor": "docs/dts-integration/ANA/carriers/3e5b15f494c984b7e018aed182e20a4d1ce7b990/8160c92aad8be040dae7a744163d2d87a36c1262.blob",
+          "sha": "8160c92aad8be040dae7a744163d2d87a36c1262"
+        },
+        {
+          "path": "dist/tutorial-labs.js",
+          "anchor": "docs/dts-integration/ANA/carriers/3e5b15f494c984b7e018aed182e20a4d1ce7b990/787257d8a3d863c6e4bcedcc8d25a650f8232516.blob",
+          "sha": "787257d8a3d863c6e4bcedcc8d25a650f8232516"
+        },
+        {
+          "path": "tests/security-academy-access-3d.test.cjs",
+          "anchor": "docs/dts-integration/ANA/carriers/3e5b15f494c984b7e018aed182e20a4d1ce7b990/d34cb8501f1b9fa4a46e837250d0d603e3906cb0.blob",
+          "sha": "d34cb8501f1b9fa4a46e837250d0d603e3906cb0"
+        },
+        {
+          "path": "tests/security-academy-panel-modules-3d.test.cjs",
+          "anchor": "docs/dts-integration/ANA/carriers/3e5b15f494c984b7e018aed182e20a4d1ce7b990/66fd7f78a4c00ab2c09aa6e52aed15748a8962c6.blob",
+          "sha": "66fd7f78a4c00ab2c09aa6e52aed15748a8962c6"
+        },
+        {
+          "path": "tests/security-academy-transducer-3d.test.cjs",
+          "anchor": "docs/dts-integration/ANA/carriers/3e5b15f494c984b7e018aed182e20a4d1ce7b990/5e4d1f4020e409aa9b985d10add3ed9c0251249e.blob",
+          "sha": "5e4d1f4020e409aa9b985d10add3ed9c0251249e"
+        },
+        {
+          "path": "tests/sensor-lab-sen14r22-causal-ui.test.cjs",
+          "anchor": "docs/dts-integration/ANA/carriers/3e5b15f494c984b7e018aed182e20a4d1ce7b990/de81f5c069902b9723cd2bff93aceb6a85e9492f.blob",
+          "sha": "de81f5c069902b9723cd2bff93aceb6a85e9492f"
+        },
+        {
+          "path": "tests/tutorial-labs-edu01-07-main-restored.test.cjs",
+          "anchor": "docs/dts-integration/ANA/carriers/3e5b15f494c984b7e018aed182e20a4d1ce7b990/3900de32ab1b622926814ada0234aac6e1f70c92.blob",
+          "sha": "3900de32ab1b622926814ada0234aac6e1f70c92"
+        }
+      ],
+      "evidence": {
+        "files": 5493,
+        "deltaCount": 331,
+        "overlayOperations": 402,
+        "changes": 15,
+        "added": 2,
+        "replaced": 13,
+        "deleted": 0,
+        "treeMismatch": 0,
+        "syntax": "14/14 V8 parse on readback; not Node",
+        "references": "238/238 static local occurrences in index and SEC academy/intrusion; zero missing",
+        "scale": "11/11 targeted representative fixture API assertions, not browser or physical acceptance; B35 and B36 opt-in read-only non-panel property inspector; no scene or project mutation, coordinate credit zero; Hager heading conflict explicit",
+        "lab": "2 exact incremental source paths; main EDU01–07 source and new test; lane reports four R12 modules already preserved; no duplicate runtime, native and independent semantic parity open",
+        "sec": "7 exact incremental paths across two source candidates; access/panel/transducer geometry and intrusion reset",
+        "sen": "3 exact paths V53 R22 causal playback and R20 teaching",
+        "native": "NOT_RUN",
+        "sourceCandidates": {
+          "LAB": "2fb1d34d2d27963abe2ba6fa4d9382d3aba7af73",
+          "SEC": "3135c9bae902df756e2646332940bab6d7540f74",
+          "SEN": "98b85caf35c5d4e9b8a36729d8e3d55912ab850b",
+          "SCALE": "711ca309b223188bc77284d9dd873b669d6dfcbf",
+          "TUTORIAL": "a65defa06b6e17502e3e13a9175a3ecf12bbfe4e"
+        }
+      }
+    }
   }
 }

@@ -1,7 +1,7 @@
 {
   "schema": "dts-acceptance-v1",
   "owner": "ANA",
-  "candidate": "602203e29935388fd836073a3c8373208332dfca",
+  "candidate": "3e5b15f494c984b7e018aed182e20a4d1ce7b990",
   "historical": {
     "R60": "isolated Windows 10/10; see qa/ana-r60-remote/R60-FINAL-ACCEPTANCE.md",
     "LAB": "13755 historical targeted"
@@ -110,6 +110,30 @@
         "SEN": "1c001a9f40cf4da0ccbe451df6c67e5e9d0dc6c9",
         "SCALE": "2598ee094ee9974cdf56d5d2eebc3df8a51d1bc8"
       }
+    },
+    "LABSENSECSCALEB36": {
+      "files": 5493,
+      "deltaCount": 331,
+      "overlayOperations": 402,
+      "changes": 15,
+      "added": 2,
+      "replaced": 13,
+      "deleted": 0,
+      "treeMismatch": 0,
+      "syntax": "14/14 V8 parse on readback; not Node",
+      "references": "238/238 static local occurrences in index and SEC academy/intrusion; zero missing",
+      "scale": "11/11 targeted representative fixture API assertions, not browser or physical acceptance; B35 and B36 opt-in read-only non-panel property inspector; no scene or project mutation, coordinate credit zero; Hager heading conflict explicit",
+      "lab": "2 exact incremental source paths; main EDU01–07 source and new test; lane reports four R12 modules already preserved; no duplicate runtime, native and independent semantic parity open",
+      "sec": "7 exact incremental paths across two source candidates; access/panel/transducer geometry and intrusion reset",
+      "sen": "3 exact paths V53 R22 causal playback and R20 teaching",
+      "native": "NOT_RUN",
+      "sourceCandidates": {
+        "LAB": "2fb1d34d2d27963abe2ba6fa4d9382d3aba7af73",
+        "SEC": "3135c9bae902df756e2646332940bab6d7540f74",
+        "SEN": "98b85caf35c5d4e9b8a36729d8e3d55912ab850b",
+        "SCALE": "711ca309b223188bc77284d9dd873b669d6dfcbf",
+        "TUTORIAL": "a65defa06b6e17502e3e13a9175a3ecf12bbfe4e"
+      }
     }
   },
   "gates": {
@@ -121,5 +145,5 @@
     "windowsEdge": "NOT_RUN",
     "publication": "NOT_DONE"
   },
-  "notes": "10 changes, 1 addition, 9 replacements; 5478 files, 295 distinct source paths, 320 overlay operations; 6/6 V8 syntax readback; 206 static local references 0 missing; native NOT_RUN"
+  "notes": "5493 files; 331 distinct paths; 402 operations; 15 changes; native NOT_RUN; 14/14 V8 syntax, 238/238 static local refs, 11/11 fixture checks; native NOT_RUN"
 }

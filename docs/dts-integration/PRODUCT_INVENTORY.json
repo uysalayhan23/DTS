@@ -34,6 +34,12 @@
         "source": "034e3be101f7606329cf136bc31cd02cc4be3d2d",
         "paths": 17,
         "native": "NOT_RUN"
+      },
+      "edu01to07Intake": {
+        "candidate": "3e5b15f494c984b7e018aed182e20a4d1ce7b990",
+        "source": "2fb1d34d2d27963abe2ba6fa4d9382d3aba7af73",
+        "paths": 2,
+        "native": "NOT_RUN"
       }
     },
     {
@@ -66,7 +72,13 @@
         },
         "scope": "R11/R12 only; all 89 carrier identities verified; two diagnostic HTML/JS pairs semantically adapted, remaining behavior and R13–R54 open"
       },
-      "storage": "Legacy R12 source contains dts-lab-notebook-v1 localStorage; no migration or new storage by ANA; file:// iframe and notebook native compatibility unverified"
+      "storage": "Legacy R12 source contains dts-lab-notebook-v1 localStorage; no migration or new storage by ANA; file:// iframe and notebook native compatibility unverified",
+      "r12ParityReview": {
+        "candidate": "3e5b15f494c984b7e018aed182e20a4d1ce7b990",
+        "laneReported": "four R12 modules already present; no duplicate runtime",
+        "independentSemanticReview": "OPEN",
+        "laterRevisions": "R13–R54 OPEN"
+      }
     },
     {
       "id": "SEN",
@@ -119,6 +131,12 @@
         "source": "1c001a9f40cf4da0ccbe451df6c67e5e9d0dc6c9",
         "paths": 3,
         "native": "NOT_RUN"
+      },
+      "v53Intake": {
+        "candidate": "3e5b15f494c984b7e018aed182e20a4d1ce7b990",
+        "source": "98b85caf35c5d4e9b8a36729d8e3d55912ab850b",
+        "paths": 3,
+        "native": "NOT_RUN"
       }
     },
     {
@@ -143,6 +161,12 @@
         "candidate": "602203e29935388fd836073a3c8373208332dfca",
         "source": "0e2c2329b92d7241f355856a1dd584d784ab4be5",
         "paths": 1,
+        "native": "NOT_RUN"
+      },
+      "v8Intake": {
+        "candidate": "3e5b15f494c984b7e018aed182e20a4d1ce7b990",
+        "source": "3135c9bae902df756e2646332940bab6d7540f74",
+        "paths": 7,
         "native": "NOT_RUN"
       }
     },
@@ -176,9 +200,19 @@
         "candidate": "602203e29935388fd836073a3c8373208332dfca",
         "source": "2598ee094ee9974cdf56d5d2eebc3df8a51d1bc8",
         "paths": 1,
-        "inspectorActivation": "NOT_DONE",
+        "inspectorActivation": "CANDIDATE",
         "verifiedAnchors": 0,
-        "native": "NOT_RUN"
+        "native": "NOT_RUN",
+        "activationCandidate": "3e5b15f494c984b7e018aed182e20a4d1ce7b990"
+      },
+      "b36Intake": {
+        "candidate": "3e5b15f494c984b7e018aed182e20a4d1ce7b990",
+        "source": "711ca309b223188bc77284d9dd873b669d6dfcbf",
+        "paths": 1,
+        "inspectorActivation": "CANDIDATE",
+        "verifiedAnchors": 0,
+        "native": "NOT_RUN",
+        "scope": "Read-only rail/fuse/busbar envelopes; no installation or electrical identity certification"
       }
     },
     {
@@ -253,6 +287,12 @@
         "candidate": "602203e29935388fd836073a3c8373208332dfca",
         "source": "034e3be101f7606329cf136bc31cd02cc4be3d2d",
         "paths": 17,
+        "native": "NOT_RUN"
+      },
+      "edu01to07Intake": {
+        "candidate": "3e5b15f494c984b7e018aed182e20a4d1ce7b990",
+        "source": "2fb1d34d2d27963abe2ba6fa4d9382d3aba7af73",
+        "paths": 2,
         "native": "NOT_RUN"
       }
     }
