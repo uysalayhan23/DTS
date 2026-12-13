@@ -4,12 +4,12 @@
   "owner": "Güvenlik sistemleri akademisi ve runtime",
   "status": "ADAY",
   "candidate": {
-    "commit": "49dd7cbc3e54d98ef533c0d4a83cf7e4d810f7d6",
-    "tree": "0233e2749e62cf3b7af3868539762f18dec6dd18",
-    "parent": "d237b817a0c8b45dcbb6084c348a4dc74d2780e4"
+    "commit": "ed67e74df49a4f68900d8750fbc0353c884b0d12",
+    "tree": "729c1717c6e529c1933517350236501ef11a74f3",
+    "parent": "49dd7cbc3e54d98ef533c0d4a83cf7e4d810f7d6"
   },
-  "history": "docs/dts-integration/SEC/history/49dd7cbc3e54d98ef533c0d4a83cf7e4d810f7d6.json",
-  "historyBlob": "f7aed3f8173cf9353540fdd832c69024dd0fd066",
+  "history": "docs/dts-integration/SEC/history/ed67e74df49a4f68900d8750fbc0353c884b0d12.json",
+  "historyBlob": "16f82c620396b79dfd647e8898b739d5354853e7",
   "deltaCount": 66,
   "base": {
     "commit": "762ba4eb1320c2cb7872257cf711b033be85d235",
@@ -20,7 +20,7 @@
   "preservation": {
     "archive": null,
     "sha256": null,
-    "locator": "60 unchanged cumulative blobs retain earlier anchors; 2 updated sources anchored, previous history preserved.",
+    "locator": "66 exact cumulative path-to-anchor records; 13 previously stale/missing map entries repaired against directory metadata at 3466ec90; 2 new blobs pinned.",
     "manifest": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/manifest.json",
     "manifestBlob": "d0915979c471d95ef024dc52e68fe559a8bf1f06",
     "anchors": [
@@ -36,8 +36,8 @@
       },
       {
         "path": "dist/security-academy-acoustic-cutaway.js",
-        "sha": "8caf720e9275744933f0d7900dc0c876228ebc21",
-        "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/8caf720e9275744933f0d7900dc0c876228ebc21.blob"
+        "sha": "bdd0d0db8c7f0d14e5e4b32daedbc1f5ee29cae8",
+        "anchor": "docs/dts-integration/SEC/carriers/ed67e74df49a4f68900d8750fbc0353c884b0d12/bdd0d0db8c7f0d14e5e4b32daedbc1f5ee29cae8.blob"
       },
       {
         "path": "dist/security-academy-basics-3d.js",
@@ -66,18 +66,18 @@
       },
       {
         "path": "dist/security-academy-foundations.js",
-        "sha": "df9e75b2c71f19333b34e67940d9ae23d493b14c",
-        "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/df9e75b2c71f19333b34e67940d9ae23d493b14c.blob"
+        "sha": "7f70d5ba7e998c2937b320beb71cee483e17462b",
+        "anchor": "docs/dts-integration/SEC/carriers/ba5b7d9c7426fe8414aa52c3a5c206523310bf07/7f70d5ba7e998c2937b320beb71cee483e17462b.blob"
       },
       {
         "path": "dist/security-academy-heat-cutaway.js",
-        "sha": "679d6e593b80510a740c00e74867f4f6183d7e18",
-        "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/679d6e593b80510a740c00e74867f4f6183d7e18.blob"
+        "sha": "b18f0ac014990f2b2cacc52892526c784cd8c053",
+        "anchor": "docs/dts-integration/SEC/carriers/49dd7cbc3e54d98ef533c0d4a83cf7e4d810f7d6/b18f0ac014990f2b2cacc52892526c784cd8c053.blob"
       },
       {
         "path": "dist/security-academy-inspector-3d.js",
-        "sha": "097515f619efbc164b8aad3124ca310a2a745e0e",
-        "anchor": "docs/dts-integration/SEC/carriers/9a6e174816037f06d2ae59c2be5c69d1653cba5c/097515f619efbc164b8aad3124ca310a2a745e0e.blob"
+        "sha": "174dc31b67b08175c53be7acf1fff6dfc7690a7d",
+        "anchor": "docs/dts-integration/SEC/carriers/afcd7f462476948b74a2e46197ae0573ae50640a/174dc31b67b08175c53be7acf1fff6dfc7690a7d.blob"
       },
       {
         "path": "dist/security-academy-io-cutaway.js",
@@ -145,14 +145,29 @@
         "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/3ca108f9bfdf3985b7c120f157264830d9d8ee02.blob"
       },
       {
+        "path": "dist/security-academy-teaching.js",
+        "sha": "a57a51c4ed2e2f1b06da4cb6aec7462b8d7089a2",
+        "anchor": "docs/dts-integration/SEC/carriers/ac843ca2abf0dada0b5ceb0add8548dfec4070da/a57a51c4ed2e2f1b06da4cb6aec7462b8d7089a2.blob"
+      },
+      {
         "path": "dist/security-academy-transducer-3d.js",
         "sha": "52d7987ffcd7c65ed6d300607eca52654ffd2495",
         "anchor": "docs/dts-integration/SEC/carriers/9a6e174816037f06d2ae59c2be5c69d1653cba5c/52d7987ffcd7c65ed6d300607eca52654ffd2495.blob"
       },
       {
         "path": "dist/security-academy.html",
-        "sha": "1bbf83f4cbb0819d68270a23a6c21a7aba000565",
-        "anchor": "docs/dts-integration/SEC/carriers/3e8c606141f7b195f4b8231908be4f67f75a1c9d/1bbf83f4cbb0819d68270a23a6c21a7aba000565.blob"
+        "sha": "1dab40d3393914805433081386c5feee531a5526",
+        "anchor": "docs/dts-integration/SEC/carriers/ac843ca2abf0dada0b5ceb0add8548dfec4070da/1dab40d3393914805433081386c5feee531a5526.blob"
+      },
+      {
+        "path": "dist/security-academy.js",
+        "sha": "469ceed32ffad96eed996def64b1acc2b23a1f2a",
+        "anchor": "docs/dts-integration/SEC/carriers/1383766f7c71879934bb491ea601cfbcf4788eb6/469ceed32ffad96eed996def64b1acc2b23a1f2a.blob"
+      },
+      {
+        "path": "dist/security-guided-experiment.js",
+        "sha": "6c2016b0670f9c77e2ead099a7eab71577e2183a",
+        "anchor": "docs/dts-integration/SEC/carriers/3c035f93314350e116188b51c774f0857550cb2a/6c2016b0670f9c77e2ead099a7eab71577e2183a.blob"
       },
       {
         "path": "dist/security-intrusion.html",
@@ -181,8 +196,8 @@
       },
       {
         "path": "tests/security-academy-acoustic-cutaway.test.cjs",
-        "sha": "fc2d17aff7ac11d7823d2f458f2578a88afe097e",
-        "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/fc2d17aff7ac11d7823d2f458f2578a88afe097e.blob"
+        "sha": "ee0b4a078e4652fa577df375b14adca6440abed2",
+        "anchor": "docs/dts-integration/SEC/carriers/ed67e74df49a4f68900d8750fbc0353c884b0d12/ee0b4a078e4652fa577df375b14adca6440abed2.blob"
       },
       {
         "path": "tests/security-academy-assembly-3d.test.cjs",
@@ -216,18 +231,18 @@
       },
       {
         "path": "tests/security-academy-foundations.test.cjs",
-        "sha": "1763fb1258ba5608871d4126f76303818322b5ad",
-        "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/1763fb1258ba5608871d4126f76303818322b5ad.blob"
+        "sha": "98861ee841e62f03c410032d187bbcea76600123",
+        "anchor": "docs/dts-integration/SEC/carriers/ba5b7d9c7426fe8414aa52c3a5c206523310bf07/98861ee841e62f03c410032d187bbcea76600123.blob"
       },
       {
         "path": "tests/security-academy-heat-cutaway.test.cjs",
-        "sha": "efefbbc5c16cb240531c63b8d2f357c82e6804e1",
-        "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/efefbbc5c16cb240531c63b8d2f357c82e6804e1.blob"
+        "sha": "ae663242384540b8b652170e3d03a49404c95a73",
+        "anchor": "docs/dts-integration/SEC/carriers/49dd7cbc3e54d98ef533c0d4a83cf7e4d810f7d6/ae663242384540b8b652170e3d03a49404c95a73.blob"
       },
       {
         "path": "tests/security-academy-inspector-3d.test.cjs",
-        "sha": "f773a98f711ad6dbeb6959cce2461542cd82267a",
-        "anchor": "docs/dts-integration/SEC/carriers/9a6e174816037f06d2ae59c2be5c69d1653cba5c/f773a98f711ad6dbeb6959cce2461542cd82267a.blob"
+        "sha": "a06f06a9a1846e9e20a5eba70470bb9538da4409",
+        "anchor": "docs/dts-integration/SEC/carriers/afcd7f462476948b74a2e46197ae0573ae50640a/a06f06a9a1846e9e20a5eba70470bb9538da4409.blob"
       },
       {
         "path": "tests/security-academy-io-cutaway.test.cjs",
@@ -320,19 +335,24 @@
         "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/8a8b87c126a13fd7f9986b254b6eba93290a4b48.blob"
       },
       {
+        "path": "tests/security-academy-teaching.test.cjs",
+        "sha": "7f326da5c206c28bb1c6a72eefc5199934c90560",
+        "anchor": "docs/dts-integration/SEC/carriers/ac843ca2abf0dada0b5ceb0add8548dfec4070da/7f326da5c206c28bb1c6a72eefc5199934c90560.blob"
+      },
+      {
         "path": "tests/security-academy-transducer-3d.test.cjs",
         "sha": "5e4d1f4020e409aa9b985d10add3ed9c0251249e",
         "anchor": "docs/dts-integration/SEC/carriers/4534aa742779fd30de35ed0bd061f5e08eec9f4b/5e4d1f4020e409aa9b985d10add3ed9c0251249e.blob"
       },
       {
-        "path": "dist/security-academy.js",
-        "sha": "3a936038ce1fa94151126b48f90c731fa7962654",
-        "anchor": "docs/dts-integration/SEC/carriers/b07f6559fa589419a3d8393f93b907f77e8b44e7/3a936038ce1fa94151126b48f90c731fa7962654.blob"
+        "path": "tests/security-academy.test.cjs",
+        "sha": "05b3b3cff39edd2777e028dd9cb682f676e920c8",
+        "anchor": "docs/dts-integration/SEC/carriers/1383766f7c71879934bb491ea601cfbcf4788eb6/05b3b3cff39edd2777e028dd9cb682f676e920c8.blob"
       },
       {
-        "path": "tests/security-academy.test.cjs",
-        "sha": "ebf226a554c7e21c7c09b5f46339c76fccf69b04",
-        "anchor": "docs/dts-integration/SEC/carriers/3e8c606141f7b195f4b8231908be4f67f75a1c9d/ebf226a554c7e21c7c09b5f46339c76fccf69b04.blob"
+        "path": "tests/security-guided-experiment.test.cjs",
+        "sha": "8dfc165709f2dd11f8163f34892c27fc47999917",
+        "anchor": "docs/dts-integration/SEC/carriers/3c035f93314350e116188b51c774f0857550cb2a/8dfc165709f2dd11f8163f34892c27fc47999917.blob"
       }
     ],
     "readback": "Candidate commit and 2 path/blob identities verified; main readback after publish.",
