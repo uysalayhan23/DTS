@@ -1,0 +1,485 @@
+{
+  "schema": "dts-lab-incremental-delta-v1",
+  "base": {
+    "commit": "2fb1d34d2d27963abe2ba6fa4d9382d3aba7af73",
+    "tree": "3bd3537a6ea3768094c5ea3680a3dced6d710926"
+  },
+  "candidate": {
+    "commit": "4ae177165f2d9c141e5a7e824f1a8435627bb024",
+    "tree": "d8abdf5fa08c689cb990aa3d9eafc418c68f0d2e",
+    "parent": "2fb1d34d2d27963abe2ba6fa4d9382d3aba7af73"
+  },
+  "scope": [
+    {
+      "path": "dist/tutorial-labs-advanced.html",
+      "before": {
+        "sha": "77ec4b929ecf8e468b8ffe9b466429c97db67190",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "e9d50744942883df483035d1004ac9857d06e3c7",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anaBefore": {
+        "sha": "77ec4b929ecf8e468b8ffe9b466429c97db67190",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anaStatus": "apply"
+    },
+    {
+      "path": "dist/tutorial-labs-dynamic-motor.html",
+      "before": {
+        "sha": "3760e4578d6e40e86d73d3f9d47a80ac54672d29",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "cf7c278a2469aee1c8c397ee0c45a5d2c68619e4",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anaBefore": {
+        "sha": "bdee8a4a19d1c1d0334cf28b420cc00dfe977af7",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anaStatus": "merge_review"
+    },
+    {
+      "path": "dist/tutorial-labs-dynamic-motor.js",
+      "before": {
+        "sha": "c93ca10cc088c56283519a7ab9b8f4facf270e88",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "77d82515723d306e49ca444e501d94f96e57177e",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anaBefore": {
+        "sha": "c93ca10cc088c56283519a7ab9b8f4facf270e88",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anaStatus": "apply"
+    },
+    {
+      "path": "dist/tutorial-labs-magnetics.html",
+      "before": {
+        "sha": "aba4b9eb0eee409f3a03d4a799f6ffe3106b0bcb",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "170b25a62342e70eb7c166d4a1cd4a3e06c6c10d",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anaBefore": {
+        "sha": "8fe4ff458f14a28933dba224a7299e2033eb51aa",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anaStatus": "merge_review"
+    },
+    {
+      "path": "dist/tutorial-labs-motor-exam.html",
+      "before": {
+        "sha": "a83b1f723e48f968a2bb8011446a195574d06fbf",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "d68f4d368dc075695fd8204a4b830e646a1349e6",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anaBefore": {
+        "sha": "a83b1f723e48f968a2bb8011446a195574d06fbf",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anaStatus": "apply"
+    },
+    {
+      "path": "dist/tutorial-labs-progress.html",
+      "before": {
+        "sha": "ebf3cedeb9f106a6b6d54f3024a7f00185aced75",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "73ca06393303d4cb727df851947dd3542db88fe7",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anaBefore": {
+        "sha": "ebf3cedeb9f106a6b6d54f3024a7f00185aced75",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anaStatus": "apply"
+    },
+    {
+      "path": "dist/tutorial-labs-report-review.html",
+      "before": {
+        "sha": "dd9cd90aca2cad59054c3285ed18fb7a587168f8",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "26c1dbe665829d23a4575a899331b61ac7601486",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anaBefore": {
+        "sha": "dd9cd90aca2cad59054c3285ed18fb7a587168f8",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anaStatus": "apply"
+    },
+    {
+      "path": "dist/tutorial-labs-threephase.html",
+      "before": {
+        "sha": "3437ed7d3d44a16dc0a5e193a8d235216aa844c9",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "aa4c2c36e5f9f0e4bf195b839cfa2faad4fe1a54",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anaBefore": {
+        "sha": "29607da4412925002433ce5b16d5cf4ee0a1e9e1",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anaStatus": "merge_review"
+    },
+    {
+      "path": "dist/tutorial-labs-transformer-exam.html",
+      "before": {
+        "sha": "9d875c042e3639b39e784cb2f304130f03b452bb",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "5abcd9a784615a5a6b10292707c124f171751b09",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anaBefore": {
+        "sha": "9d875c042e3639b39e784cb2f304130f03b452bb",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anaStatus": "apply"
+    },
+    {
+      "path": "dist/tutorial-labs-vector-lesson.html",
+      "before": {
+        "sha": "b630d7f07ebe054459eb8df489773ea78d393e61",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "9e7b7225b067d82dccfbdab859b96cae1b302a14",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anaBefore": {
+        "sha": "6945a6afe4ad870de174f492d734acbeb4e06aa1",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anaStatus": "merge_review"
+    },
+    {
+      "path": "dist/tutorial-labs-wiring.html",
+      "before": {
+        "sha": "5dca1603c666dc7eff12385d7cd5a2698bc41164",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "086a0b661782bcf695be767e1347104847032a8e",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anaBefore": {
+        "sha": "77b93fea35d29491c234b0e50df6abe168211917",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anaStatus": "merge_review"
+    },
+    {
+      "path": "tests/tutorial-labs-edu04.test.cjs",
+      "before": null,
+      "after": {
+        "sha": "a179a8467a4046977dc9bdece5d5816a2ad9d13c",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anaBefore": null,
+      "anaStatus": "apply"
+    }
+  ],
+  "priorPending": [],
+  "cumulativePending": [
+    {
+      "path": "dist/tutorial-labs-advanced.html",
+      "before": {
+        "sha": "77ec4b929ecf8e468b8ffe9b466429c97db67190",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "e9d50744942883df483035d1004ac9857d06e3c7",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anaBefore": {
+        "sha": "77ec4b929ecf8e468b8ffe9b466429c97db67190",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anaStatus": "apply"
+    },
+    {
+      "path": "dist/tutorial-labs-dynamic-motor.html",
+      "before": {
+        "sha": "3760e4578d6e40e86d73d3f9d47a80ac54672d29",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "cf7c278a2469aee1c8c397ee0c45a5d2c68619e4",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anaBefore": {
+        "sha": "bdee8a4a19d1c1d0334cf28b420cc00dfe977af7",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anaStatus": "merge_review"
+    },
+    {
+      "path": "dist/tutorial-labs-dynamic-motor.js",
+      "before": {
+        "sha": "c93ca10cc088c56283519a7ab9b8f4facf270e88",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "77d82515723d306e49ca444e501d94f96e57177e",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anaBefore": {
+        "sha": "c93ca10cc088c56283519a7ab9b8f4facf270e88",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anaStatus": "apply"
+    },
+    {
+      "path": "dist/tutorial-labs-magnetics.html",
+      "before": {
+        "sha": "aba4b9eb0eee409f3a03d4a799f6ffe3106b0bcb",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "170b25a62342e70eb7c166d4a1cd4a3e06c6c10d",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anaBefore": {
+        "sha": "8fe4ff458f14a28933dba224a7299e2033eb51aa",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anaStatus": "merge_review"
+    },
+    {
+      "path": "dist/tutorial-labs-motor-exam.html",
+      "before": {
+        "sha": "a83b1f723e48f968a2bb8011446a195574d06fbf",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "d68f4d368dc075695fd8204a4b830e646a1349e6",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anaBefore": {
+        "sha": "a83b1f723e48f968a2bb8011446a195574d06fbf",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anaStatus": "apply"
+    },
+    {
+      "path": "dist/tutorial-labs-progress.html",
+      "before": {
+        "sha": "ebf3cedeb9f106a6b6d54f3024a7f00185aced75",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "73ca06393303d4cb727df851947dd3542db88fe7",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anaBefore": {
+        "sha": "ebf3cedeb9f106a6b6d54f3024a7f00185aced75",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anaStatus": "apply"
+    },
+    {
+      "path": "dist/tutorial-labs-report-review.html",
+      "before": {
+        "sha": "dd9cd90aca2cad59054c3285ed18fb7a587168f8",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "26c1dbe665829d23a4575a899331b61ac7601486",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anaBefore": {
+        "sha": "dd9cd90aca2cad59054c3285ed18fb7a587168f8",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anaStatus": "apply"
+    },
+    {
+      "path": "dist/tutorial-labs-threephase.html",
+      "before": {
+        "sha": "3437ed7d3d44a16dc0a5e193a8d235216aa844c9",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "aa4c2c36e5f9f0e4bf195b839cfa2faad4fe1a54",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anaBefore": {
+        "sha": "29607da4412925002433ce5b16d5cf4ee0a1e9e1",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anaStatus": "merge_review"
+    },
+    {
+      "path": "dist/tutorial-labs-transformer-exam.html",
+      "before": {
+        "sha": "9d875c042e3639b39e784cb2f304130f03b452bb",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "5abcd9a784615a5a6b10292707c124f171751b09",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anaBefore": {
+        "sha": "9d875c042e3639b39e784cb2f304130f03b452bb",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anaStatus": "apply"
+    },
+    {
+      "path": "dist/tutorial-labs-vector-lesson.html",
+      "before": {
+        "sha": "b630d7f07ebe054459eb8df489773ea78d393e61",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "9e7b7225b067d82dccfbdab859b96cae1b302a14",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anaBefore": {
+        "sha": "6945a6afe4ad870de174f492d734acbeb4e06aa1",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anaStatus": "merge_review"
+    },
+    {
+      "path": "dist/tutorial-labs-wiring.html",
+      "before": {
+        "sha": "5dca1603c666dc7eff12385d7cd5a2698bc41164",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "086a0b661782bcf695be767e1347104847032a8e",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anaBefore": {
+        "sha": "77b93fea35d29491c234b0e50df6abe168211917",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anaStatus": "merge_review"
+    },
+    {
+      "path": "tests/tutorial-labs-edu04.test.cjs",
+      "before": null,
+      "after": {
+        "sha": "a179a8467a4046977dc9bdece5d5816a2ad9d13c",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anaBefore": null,
+      "anaStatus": "apply"
+    }
+  ],
+  "anaChecked": {
+    "commit": "bf75b5f28b6e8f1e19ce6a038b47e2a0b36bbbc7",
+    "tree": "93fc36db2390e76e38c88116799dc511a9af92e0",
+    "receivedLAB": "2fb1d34d2d27963abe2ba6fa4d9382d3aba7af73"
+  },
+  "pendingCount": 12,
+  "conflicts": [
+    {
+      "path": "dist/tutorial-labs-dynamic-motor.html",
+      "reason": "ANA newer navigation; additive original blocks independently merged reversibly against bf75b5f28b6e8f1e19ce6a038b47e2a0b36bbbc7; ANA must recheck current source, retain navigation, no whole-file replacement"
+    },
+    {
+      "path": "dist/tutorial-labs-magnetics.html",
+      "reason": "ANA newer navigation; additive original blocks independently merged reversibly against bf75b5f28b6e8f1e19ce6a038b47e2a0b36bbbc7; ANA must recheck current source, retain navigation, no whole-file replacement"
+    },
+    {
+      "path": "dist/tutorial-labs-threephase.html",
+      "reason": "ANA newer navigation; additive original blocks independently merged reversibly against bf75b5f28b6e8f1e19ce6a038b47e2a0b36bbbc7; ANA must recheck current source, retain navigation, no whole-file replacement"
+    },
+    {
+      "path": "dist/tutorial-labs-vector-lesson.html",
+      "reason": "ANA newer navigation; additive original blocks independently merged reversibly against bf75b5f28b6e8f1e19ce6a038b47e2a0b36bbbc7; ANA must recheck current source, retain navigation, no whole-file replacement"
+    },
+    {
+      "path": "dist/tutorial-labs-wiring.html",
+      "reason": "ANA newer navigation; additive original blocks independently merged reversibly against bf75b5f28b6e8f1e19ce6a038b47e2a0b36bbbc7; ANA must recheck current source, retain navigation, no whole-file replacement"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schema": "dts-lab-evidence-v1",
+  "candidate": {
+    "commit": "4ae177165f2d9c141e5a7e824f1a8435627bb024",
+    "tree": "d8abdf5fa08c689cb990aa3d9eafc418c68f0d2e",
+    "parent": "2fb1d34d2d27963abe2ba6fa4d9382d3aba7af73"
+  },
+  "files": 5018,
+  "scope": 12,
+  "replaced": 11,
+  "added": 1,
+  "deleted": 0,
+  "treeMismatch": 0,
+  "originalStaticEDU01Blocks": 15,
+  "staticPages": 10,
+  "dynamicEDU04": "Original exact lesson section and function; additive render hook; existing model and Mesh/Startup/Visual/Edu13 preserved",
+  "targeted": "23/23 V8 assertions on original dynamic test scenarios (synthetic elements, model start/step/inertia/stall/coast/invalid and lesson order). Not Node native or browser.",
+  "test": "Exact original EDU04 test restored, offline-dom helper present; full original suite NOT_RUN",
+  "static": "Nine standalone HTML pages restored via unique anchors; exact reversible deletion, plus two EDU01 blocks in dynamic page. Diagnostics EDU01 blocks already present in ANA, 3 VISUAL17 pages already present in both. Original beginner/free pages absent as standalone; canonical EDU15 and ANA navigation preserved.",
+  "anaMerge": "Five newer ANA navigation pages compared against bf75b5f28b6e8f1e19ce6a038b47e2a0b36bbbc7; 5/5 reversible additive merges, ANA must revalidate against current source; no merged runtime published.",
+  "native": "NOT_RUN",
+  "open": [
+    "Original EDU01/02/03/05/06/07 tests applicability, historical coverage with current canonical routes; native EDU04 and full suite",
+    "Full regression/check/gate/package/CRC/real Windows Edge file:// / CGI Q1–Q4",
+    "R13–R54 and RECOVERY R19/R20 only with new original access evidence"
+  ]
+}

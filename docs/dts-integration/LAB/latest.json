@@ -4,42 +4,40 @@
   "owner": "Motorlar ve transformatörler: deney, model, CGI ve pedagojik kaynaklar",
   "status": "ADAY",
   "candidate": {
-    "commit": "2fb1d34d2d27963abe2ba6fa4d9382d3aba7af73",
-    "tree": "3bd3537a6ea3768094c5ea3680a3dced6d710926",
-    "parent": "0f780b88b6072e53ac33f67165153f4d93fdb334"
+    "commit": "4ae177165f2d9c141e5a7e824f1a8435627bb024",
+    "tree": "d8abdf5fa08c689cb990aa3d9eafc418c68f0d2e",
+    "parent": "2fb1d34d2d27963abe2ba6fa4d9382d3aba7af73"
   },
-  "history": "docs/dts-integration/LAB/history/2fb1d34d2d27963abe2ba6fa4d9382d3aba7af73.json",
-  "previousCandidate": "034e3be101f7606329cf136bc31cd02cc4be3d2d",
-  "previousReceivedIn": "602203e29935388fd836073a3c8373208332dfca",
-  "previousHandoff": "8eece4611b882691446f138a4a051c3eae48777a",
+  "history": "docs/dts-integration/LAB/history/4ae177165f2d9c141e5a7e824f1a8435627bb024.json",
+  "previousCandidate": "2fb1d34d2d27963abe2ba6fa4d9382d3aba7af73",
+  "previousReceivedIn": "bf75b5f28b6e8f1e19ce6a038b47e2a0b36bbbc7",
+  "previousHandoff": "5502d312d56d5621ecb9237e438f92fb644c310a",
   "previousK4DeltaCount": 62,
-  "incrementalDeltaCount": 2,
-  "deltaCount": 2,
+  "incrementalDeltaCount": 12,
+  "deltaCount": 12,
   "delta": {
-    "path": "docs/dts-integration/LAB/carriers/2fb1d34d2d27963abe2ba6fa4d9382d3aba7af73/delta.json",
-    "blob": "79a318882afd60cd4a9633b12c6f92e231d2c63d",
+    "path": "docs/dts-integration/LAB/carriers/4ae177165f2d9c141e5a7e824f1a8435627bb024/delta.json",
+    "blob": "98a69d64aa355aa1ba3232e7e7a6d506b2ea4d50",
     "format": "path/before/after mode/type/sha; cumulative pending based on actual ANA receipt",
-    "count": 2,
-    "pendingCount": 2
+    "count": 12,
+    "pendingCount": 12
   },
   "preservation": {
     "archive": "DTS-LAB-Gecmis-Kazanimlar-R11-R12-Kurtarma.zip",
     "sha256": "532d25e3ab08e7cf0362cd51b4ac1546aabc4402c21d619b1e06fe525194fde8",
-    "locator": "docs/dts-integration/LAB/carriers/2fb1d34d2d27963abe2ba6fa4d9382d3aba7af73/manifest.json",
-    "manifestBlob": "fb802d0c17cfd19b508984ec1628635f718c616e",
-    "readback": "Prepared exact carriers; verify remote after ref update",
+    "locator": "docs/dts-integration/LAB/carriers/4ae177165f2d9c141e5a7e824f1a8435627bb024/manifest.json",
+    "manifestBlob": "d445709fa4d8a7930f3dc4ae327f0b4f4820081c",
+    "readback": "Exact carriers prepared; remote readback required after expected-HEAD update",
     "individualOriginalVariants": 89,
-    "previousManifest": "docs/dts-integration/LAB/carriers/034e3be101f7606329cf136bc31cd02cc4be3d2d/manifest.json"
+    "previousManifest": "docs/dts-integration/LAB/carriers/2fb1d34d2d27963abe2ba6fa4d9382d3aba7af73/manifest.json"
   },
   "receivedIn": null,
-  "next": "Reconcile remaining standalone EDU01–07 lesson blocks and actual EDU04 dynamic / other live hooks against ANA integrated candidate; restore missing behavior and exact historical acceptance files only when applicable. Keep canonical EDU15 R12 embedded route and its five workshops, no duplicates. Later original archive recovery only on new evidence.",
+  "next": "Evaluate original EDU01–07 remaining acceptance files and live main/standalone behavior, especially original EDU01 test's all-pages assumption versus canonical EDU15 routes; only restore applicable missing behavior, preserve 15 restored static blocks/EDU04 and ANA diagnosis/navigation, no duplicate beginner/free pages. Native tests and R13–R54/RECOVERY archives remain open; later archive recovery only on new evidence.",
   "openGates": [
-    "Standalone EDU01–07 actual original lesson and render-hook reconciliation",
-    "Native Node historical EDU01–14 test suites; real browser/Windows/Edge/file://",
-    "ANA shared LAB source and route intake; no dashboard overwrite",
-    "Full regression/check/gate/package/CRC/CGI Q1–Q4",
-    "EDU15 R13–54 and RECOVERY R19/R20 archives"
+    "Original EDU01/02/03/05/06/07 tests applicability, historical coverage with current canonical routes; native EDU04 and full suite",
+    "Full regression/check/gate/package/CRC/real Windows Edge file:// / CGI Q1–Q4",
+    "R13–R54 and RECOVERY R19/R20 only with new original access evidence"
   ],
-  "pendingCount": 2,
-  "historyBlob": "91af387825780a6cc9adcf800e5c5ba0f2378fe2"
+  "pendingCount": 12,
+  "historyBlob": "88359e2c2676006d76f606a5b125f678a92208ac"
 }
