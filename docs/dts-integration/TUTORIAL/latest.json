@@ -15,7 +15,7 @@
   "actualSourceComparisonChangedCount": 936,
   "previousCandidate": "3f3ecb99ec325cf3882b6f59591740b6d1be0840",
   "receivedIn": null,
-  "next": "Recover only 16 missing original local files, using exact archived delta replay or byte transfer and verify full 116-path snapshot; inspect dynamic closure then execute five original native tests. No duplicate scan or new product features. Keep independent SC331 OPEN/REVIEW.",
+  "next": "Recover remaining 15 original source paths; obtain HP27 100-source ZIP again or rebuild from its exact archive and patch references only if needed for unified local test execution. Do not regenerate already verified sources. Combine HP28 exact delta; verify all 116 simultaneously and dynamic closure before five original SEC native tests.",
   "incrementalDeltaCount": 10,
   "previousReceivedIn": "5de8cc3a8cb5bcd67655c6355e1d233b791126c9",
   "preservation": {
@@ -70,6 +70,24 @@
           "reportSha256": "b2e7e5dab3fc305eeabf2693b82af198854b6d2f7779283b0e7a40aeb5ed4796",
           "libraryUpload": "NOT_ATTEMPTED_KNOWN_CAPACITY_BLOCKER"
         }
+      },
+      "localRecovery28": {
+        "manifest": "docs/dts-integration/TUTORIAL/carriers/a65defa06b6e17502e3e13a9175a3ecf12bbfe4e/native-dependencies/local-recovery-28.json",
+        "manifestBlob": "1433b916b2a604c5aa598ee91539f7747de2031a",
+        "previousVerified": 100,
+        "newVerified": 1,
+        "cumulativeHistoricalVerified": 101,
+        "missing": 15,
+        "previousPackageAccess": "BLOCKED_NOT_VISIBLE in this conversation; 100/100 prior proof retained, not revalidated",
+        "package": {
+          "name": "DTS-TUTORIAL-HP28-Exact-Recovery-Delta.zip",
+          "conversationFileId": "file_00000000ba808210a2b21c10ddb47a80",
+          "bytes": 7145,
+          "sha256": "4515625323dd6dbe4d48b6b9a5ecf3c650572c4e18b4826e763d9d856681793e",
+          "crc": "PASS",
+          "libraryUpload": "NOT_ATTEMPTED_KNOWN_CAPACITY_BLOCKER"
+        },
+        "native": "NOT_RUN"
       }
     }
   }
