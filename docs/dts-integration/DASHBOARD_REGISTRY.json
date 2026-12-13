@@ -63,8 +63,22 @@
       "id": "lab",
       "lane": "LAB",
       "kind": "href",
-      "target": "dist/lab-k4/index.html",
-      "label": "Motorlar ve Transformatörler Laboratuvarı"
+      "target": "dist/lab-k4/menu.html",
+      "label": "Motorlar ve Transformatörler Laboratuvarı",
+      "children": [
+        {
+          "id": "LAB-K4",
+          "target": "dist/lab-k4/index.html",
+          "return": "dist/index.html"
+        },
+        {
+          "id": "LAB-EDU15",
+          "target": "dist/lab-k4/education/index.html",
+          "source": "dist/lab-k4/education/edu15-r12.html",
+          "return": "dist/lab-k4/menu.html"
+        }
+      ],
+      "state": "BAGLANTI_VAR_KABUL_ACIK"
     }
   ],
   "fixed_sections": [
@@ -91,8 +105,8 @@
   },
   "candidateSource": {
     "path": "dist/index.html",
-    "blob": "eab05b3f12ee45d57fc803507fc9385edf956af0",
-    "commit": "024c192db46a1c841a83c81450e479c45880ad34",
-    "scope": "12 script rev values only; original dashboard byte-equal after reversal; 173 static references no missing"
+    "blob": "3d806b498c42150741af6d84e2d8ccc6c84ca602",
+    "commit": "4ebbbd0b872af2f27bc9eb8a23d5e338141bcd3d",
+    "scope": "Existing LAB card target and subtitle only; four locked cards and eight main entries retained."
   }
 }

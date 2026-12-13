@@ -13,16 +13,20 @@
       "id": "LAB-K4",
       "lane": "LAB",
       "state": "BUTUNLESIK_ADAY",
-      "candidate": "e5961445a821e6b9e990bf54e34c10465630aaa0",
+      "candidate": "4ebbbd0b872af2f27bc9eb8a23d5e338141bcd3d",
       "route": "dist/lab-k4/index.html",
       "return": "dist/index.html",
       "source": "291e896b2a1094133a7afeebc36ca0dc64d19ef9",
-      "handoff": "8eece4611b882691446f138a4a051c3eae48777a"
+      "handoff": "8eece4611b882691446f138a4a051c3eae48777a",
+      "receivedIn": "4ebbbd0b872af2f27bc9eb8a23d5e338141bcd3d",
+      "entry": "dist/lab-k4/index.html",
+      "navigation": "dist/lab-k4/menu.html",
+      "sourceUnchanged": "2369937319175484909ecc49dcded55d4bf67878"
     },
     {
       "id": "LAB-EDU15",
       "lane": "LAB",
-      "state": "KAYNAK_BEKLENIYOR",
+      "state": "BUTUNLESIK_ADAY",
       "partialRecovery": {
         "file": "DTS-LAB-Ilk-Dersler-R12.html",
         "libraryFileId": "libfile_851ce279bed48191a3a0409ac0102795",
@@ -32,7 +36,20 @@
         "gitBlobPresent": false,
         "log": "EDU15R12-Bagimsiz-Dogrulama.log",
         "limit": "Original standalone R12 HTML locally acquired from Library; full EDU15 ZIP not found, log historical only; no product integration."
-      }
+      },
+      "receivedIn": "4ebbbd0b872af2f27bc9eb8a23d5e338141bcd3d",
+      "source": "c27073e831d0fd392a9e6419ef797ad0ad01ac00",
+      "entry": "dist/lab-k4/education/index.html",
+      "originalCourse": "dist/lab-k4/education/edu15-r12.html",
+      "sourceBlob": "f5740a7d8c915f2cac28d8ed2bdc986f3142d905",
+      "scope": "R12 historical 115 guided steps (lane evidence); R13–R54 open; not current full EDU15",
+      "variants": {
+        "anchored": 24,
+        "absent": 13,
+        "different": 11,
+        "remainingUnanchored": 65
+      },
+      "storage": "Legacy R12 source contains dts-lab-notebook-v1 localStorage; no migration or new storage by ANA; file:// iframe and notebook native compatibility unverified"
     },
     {
       "id": "SEN",
@@ -40,8 +57,8 @@
       "state": "BUTUNLESIK_ADAY",
       "route": "dist/sensor-lab-hub-sen12c.html",
       "latestUnpublished": "See SEN/latest.json",
-      "source": "45d6bac432980edd5245f5f9e22eb463e001e3aa",
-      "receivedIn": "e5961445a821e6b9e990bf54e34c10465630aaa0",
+      "source": "0809bf220a2dda13c4161fc4f8f39d1277bf3b7d",
+      "receivedIn": "4ebbbd0b872af2f27bc9eb8a23d5e338141bcd3d",
       "deltaCount": 55,
       "scope": "3 R21 plus 52 historic paths (50 tests); original Studio and V44/V46 open",
       "native62Recovery": {
@@ -63,7 +80,8 @@
         "retainedCurrent": 5,
         "scope": "R19 exact timing, R20 duplicate stamp and causal watermark, R21 chronological event order + bound assumption guard; R15/R19/R23 playback restored; four education/navigation HTML and R21 bound warning UI retained. Native behavior acceptance open.",
         "candidate": "e5961445a821e6b9e990bf54e34c10465630aaa0"
-      }
+      },
+      "v47Intake": "6/6 exact identical to previous ANA candidate; no duplicate overlay"
     },
     {
       "id": "SEC",
@@ -72,7 +90,7 @@
       "route": "dist/security-academy.html",
       "latestUnpublished": "See SEC/latest.json",
       "academyCandidate": "1b9657cd17f5947cf6b76ef7bca087c369203c86",
-      "receivedIn": "e5961445a821e6b9e990bf54e34c10465630aaa0",
+      "receivedIn": "4ebbbd0b872af2f27bc9eb8a23d5e338141bcd3d",
       "academyDeltaCount": 57,
       "runtimeR27": "3 resistor runtime paths received; late 444-source reconciliation open",
       "runtimeDeltaCount": 3,
@@ -89,7 +107,7 @@
       "lane": "SCALE",
       "state": "BUTUNLESIK_ADAY",
       "source": "47d9fef137b07a8febee2038a9f19cff733bbd63",
-      "receivedIn": "e5961445a821e6b9e990bf54e34c10465630aaa0",
+      "receivedIn": "4ebbbd0b872af2f27bc9eb8a23d5e338141bcd3d",
       "deltaCount": 9,
       "scope": "B25 9 cumulative text paths; raw CAD exact local report, missing Git binaries; B15 open"
     },
@@ -120,7 +138,7 @@
       "curriculum": 1686,
       "latestUnpublished": "See TUTORIAL/latest.json",
       "source": "a65defa06b6e17502e3e13a9175a3ecf12bbfe4e",
-      "receivedIn": "e5961445a821e6b9e990bf54e34c10465630aaa0",
+      "receivedIn": "4ebbbd0b872af2f27bc9eb8a23d5e338141bcd3d",
       "deltaCount": 64,
       "reportedUniqueDeveloped": 936,
       "reportedAccessibleLessons": 1656,
