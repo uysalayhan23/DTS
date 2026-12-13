@@ -4,20 +4,20 @@
   "owner": "1686 dersin kaynak temelli toplu geliştirilmesi",
   "status": "ADAY",
   "candidate": {
-    "commit": "a65defa06b6e17502e3e13a9175a3ecf12bbfe4e",
-    "tree": "285cd7782e9dc78d9c2ac635f9b447ef81769e78",
-    "parent": "3f3ecb99ec325cf3882b6f59591740b6d1be0840"
+    "commit": "5ea7a33674550a7e6683f959b75e0a573cf4c9ca",
+    "tree": "26db5a3e6871f8e5de20378aa596d7ca48db9558",
+    "parent": "a65defa06b6e17502e3e13a9175a3ecf12bbfe4e"
   },
-  "history": "docs/dts-integration/TUTORIAL/history/a65defa06b6e17502e3e13a9175a3ecf12bbfe4e.json",
-  "historyBlob": "3e4a790669286b858b6a72e5b64ace80a883dfc7",
-  "deltaCount": 64,
+  "history": "docs/dts-integration/TUTORIAL/history/5ea7a33674550a7e6683f959b75e0a573cf4c9ca.json",
+  "historyBlob": "19a3aad2bed0a693197744e227c0cecd5533c1fc",
+  "deltaCount": 65,
   "reportedUniqueDeveloped": 936,
   "actualSourceComparisonChangedCount": 936,
-  "previousCandidate": "3f3ecb99ec325cf3882b6f59591740b6d1be0840",
+  "previousCandidate": "a65defa06b6e17502e3e13a9175a3ecf12bbfe4e",
   "receivedIn": null,
-  "next": "End repetitive recovery-only rounds. Continue independent source-based bulk TUTORIAL lesson development on the exact candidate, following ACCEPTANCE_PROTOCOL.md BLOCKED/REVIEW rules. Select a genuinely unmodified coherent lesson group from the actual curriculum and source outlines/available books, preserve all earlier enhancements and existing lesson topology, create a real scoped candidate/delta and targeted evidence; no count increases without source comparison. Maintain HP31 native transfer gate separately: 3 exact remote blobs still not local, HP27 package not locally accessible, current original five integration tests NOT_RUN. Reopen that gate only with a concrete new byte-transfer opportunity, not another archive rescan or identical retry. Never claim COMPLETE or publish runtime while required acceptance is open.",
-  "incrementalDeltaCount": 10,
-  "previousReceivedIn": "5de8cc3a8cb5bcd67655c6355e1d233b791126c9",
+  "next": "Continue from the new 2-path candidate. Full 61-layer curriculum load is NOT_RUN because connector limit prevented a single full execution; 19 actual layers ran successfully in sequence. Verify remaining layers without bypassing validation; preserve current 18 affected lesson IDs, then select 20–50 genuinely undeveloped source-based lessons, keeping 936 reported historical count until full comparison. ANA receives only two incremental paths, updates cache keys if needed, owns integrated publication. HP31 native transfer gate remains BLOCKED separately; do not repeat identical archive scans. No COMPLETE or runtime release while gates open.",
+  "incrementalDeltaCount": 2,
+  "previousReceivedIn": "405383463273032e7c3114580be06583f1f064aa",
   "preservation": {
     "manifest": "docs/dts-integration/TUTORIAL/carriers/a65defa06b6e17502e3e13a9175a3ecf12bbfe4e/manifest.json",
     "manifestBlob": "12e7ec8e445dfc10c7791962bed891e0ca43e820",
@@ -145,6 +145,30 @@
         "native": "NOT_RUN",
         "gate": "BLOCKED_LOCAL_TRANSFER; independent source-based lessons may continue under acceptance protocol"
       }
+    },
+    "batch01": {
+      "candidate": "5ea7a33674550a7e6683f959b75e0a573cf4c9ca",
+      "sourceCarrierRoot": "docs/dts-integration/TUTORIAL/carriers/5ea7a33674550a7e6683f959b75e0a573cf4c9ca/",
+      "tests": [
+        {
+          "id": "GROUNDING-LOADER-COMPAT",
+          "environment": "V8 JS isolate; actual first 19 curriculum source layers in loader order; no Node or browser",
+          "positive": "6 SC106–111 reference lessons byte-identical as serialized objects; entire lesson array unchanged at guard; exact historical graph accepted",
+          "negative": "mutated SC106 component type rejected by guard",
+          "result": "PASS"
+        },
+        {
+          "id": "HMT-WAZ-LOADER-COMPAT",
+          "environment": "same V8 source execution",
+          "positive": "10 existing PT100 project objects identical after layer; 2 WAZ input repairs each exactly one g2 and six wires",
+          "result": "PASS",
+          "negative": "NOT_RUN for PT100 malformed graph; no native simulation test"
+        }
+      ],
+      "priorHistory": "docs/dts-integration/TUTORIAL/history/a65defa06b6e17502e3e13a9175a3ecf12bbfe4e.json",
+      "priorHistoryBlob": "3e4a790669286b858b6a72e5b64ace80a883dfc7",
+      "fullLoader": "NOT_RUN",
+      "native": "NOT_RUN"
     }
   }
 }
