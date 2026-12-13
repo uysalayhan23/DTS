@@ -1,7 +1,7 @@
 {
   "schema": "dts-acceptance-v1",
   "owner": "ANA",
-  "candidate": "3dbee9b68e041fa4e57f1d0d8d2f6ef90e95b3c0",
+  "candidate": "09eb0552ffce5521a223b2411e7745ccb2f73b52",
   "historical": {
     "R60": "isolated Windows 10/10; see qa/ana-r60-remote/R60-FINAL-ACCEPTANCE.md",
     "LAB": "13755 historical targeted"
@@ -40,6 +40,30 @@
         "TUTORIAL": "a65defa06b6e17502e3e13a9175a3ecf12bbfe4e",
         "SEN": "e0c36b5d156269a53ee763873b72f3032a158b16",
         "SCALE": "4d259c9c7999f411fa008dc0e8b6b684bab42bd5"
+      }
+    },
+    "LABSENSCALEB33": {
+      "files": 5486,
+      "deltaCount": 319,
+      "overlayOperations": 363,
+      "changes": 27,
+      "added": 6,
+      "replaced": 21,
+      "deleted": 0,
+      "treeMismatch": 0,
+      "syntax": "19/19 V8 parse",
+      "references": "331/331 static local references across 8 HTML; EDU14 retained on six modified LAB screens",
+      "scale": "11 models / 160 datum markers and nominal PCB hole centres; all 11 preview mode available, default board reference null, hit test null, binding false, coordinate credit 0; no physical anchors or part fit accepted",
+      "scaleMerge": "Compatible exact ANA B29 base, 79 new lines and one API export line replaced; index revision reversible",
+      "lab": "22 exact incremental paths; prior merged diagnostic pages unchanged",
+      "sen": "V52 3 exact paths",
+      "native": "NOT_RUN",
+      "sourceCandidates": {
+        "LAB": "79acb52d7228c75c169d64ce03de454340f23b91",
+        "SEC": "1b9657cd17f5947cf6b76ef7bca087c369203c86",
+        "TUTORIAL": "a65defa06b6e17502e3e13a9175a3ecf12bbfe4e",
+        "SEN": "1c001a9f40cf4da0ccbe451df6c67e5e9d0dc6c9",
+        "SCALE": "e035d329d69c6d7a7da4db7400bacd8b847cb4cb"
       }
     }
   },

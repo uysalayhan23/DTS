@@ -1,0 +1,577 @@
+{
+  "schema": "dts-ana-history-v1",
+  "candidate": {
+    "commit": "09eb0552ffce5521a223b2411e7745ccb2f73b52",
+    "tree": "3e38b5fbd75c3c605afc6a291515b96853aa94df",
+    "parent": "3dbee9b68e041fa4e57f1d0d8d2f6ef90e95b3c0",
+    "status": "BUTUNLESIK_ADAY",
+    "included": [
+      "ANA R60 8-path overlay",
+      "LAB K4 62-path overlay",
+      "SEC academy 57-path overlay",
+      "TUTORIAL 59-path overlay for shared ownership review",
+      "SEN R21 3-path overlay",
+      "SCALE B23 exact six-path overlay",
+      "SEN 52 historical tests/docs",
+      "SEC R27 3 resistor runtime paths",
+      "SCALE B24 5 incremental paths",
+      "TUTORIAL 10 incremental paths (5 shared runtime, 5 tests)",
+      "SCALE B25 3 superseding source paths",
+      "ANA 12 script revision alignment, unchanged dashboard",
+      "Native62 five exact source restorations and R21 chronological + current bound-guard merge",
+      "LAB original EDU15 R12 exact course and ANA LAB sub-menu navigation",
+      "SCALE B27 exact ANA merged Arduino reference API; revision token aligned",
+      "LAB VISUAL17 3 original models and 3 original tests; no UI activation",
+      "LAB VISUAL17 16 paths (13 exact, 3 navigation-adapted), three LAB menu links",
+      "SEN V49 calibration/reference loss, 4 exact paths",
+      "SCALE B28 merged reference API 11 models/160 pins; index revision",
+      "LAB historical EDU01/EDU11 motor and transformer diagnostics explanations; live evidence hooks restored; preserved newer K4 evidence comparison and wave scaling",
+      "SEN V50 R19 optional three-channel causal matching four exact paths; V49 four paths not repeated",
+      "SCALE B29 reference-only datum API 11 models/160 markers; Arduino revision aligned",
+      "LAB EDU14 standalone profile activation 12 HTML (10 exact, 2 reversible additive merges) and 1 test; SEN V51 3 exact paths / four recovered lessons; V50 4 exact already integrated",
+      "LAB 22 exact EDU08/09/12 and VISUAL15/16 recovery paths, prior EDU14 retained; SEN V52 3 exact R20 UI paths; SCALE B33 compatible ANA reference-only merge + index revision"
+    ],
+    "notPublished": true
+  },
+  "previousCandidate": "3dbee9b68e041fa4e57f1d0d8d2f6ef90e95b3c0",
+  "base": {
+    "commit": "9aef4d18cc50658548844fa9416f73ebcba7d9e1",
+    "tree": "0c6eedd0e6071b2d24c53dcb88a58fb8b3614db5"
+  },
+  "received": {
+    "LAB": "79acb52d7228c75c169d64ce03de454340f23b91",
+    "SEC": "1b9657cd17f5947cf6b76ef7bca087c369203c86",
+    "TUTORIAL": "a65defa06b6e17502e3e13a9175a3ecf12bbfe4e",
+    "SEN": "1c001a9f40cf4da0ccbe451df6c67e5e9d0dc6c9",
+    "SCALE": "e035d329d69c6d7a7da4db7400bacd8b847cb4cb"
+  },
+  "deltaCount": 319,
+  "overlayOperations": 363,
+  "changes": [
+    {
+      "path": "dist/arduino-library.js",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "feba9a2dcf7720c158db83533ae294e8fe291114"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "42d5d95c283992b319e4e6e7dcea882e5ef1c802"
+      },
+      "lane": "SCALE"
+    },
+    {
+      "path": "dist/index.html",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "39f147ed2cf69bf54a179b89c67b2cc5aa41dcf0"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "cec7554c8eeaf2fa1cb20c94dcf2031c1c87cf61"
+      },
+      "lane": "ANA"
+    },
+    {
+      "path": "dist/sensor-lab-sen14r20.html",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "ebeb395d01d082d60528a28d306b0c583e2913f7"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "cfec4654b3ea427f2c9994584eb1256073d9b3c8"
+      },
+      "lane": "SEN"
+    },
+    {
+      "path": "dist/sensor-lab-sen14r20.js",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "221acc6adc4920fe158b20dfee00e827782333f6"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "e146a34adfe9e5d0fa212fbc8cc6768ad0e2c088"
+      },
+      "lane": "SEN"
+    },
+    {
+      "path": "dist/tutorial-labs-advanced.html",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "8ecb0ca52936f3a75285dd90477a2e27e9ad9208"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "e03435202bb18ed88d68fc8e1b234e5c34bbf883"
+      },
+      "lane": "LAB"
+    },
+    {
+      "path": "dist/tutorial-labs-advanced.js",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "926b8f98e90c770d21bd63073719caa7a6117151"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "e062854e4cc72ce3d0866cc15af56d9459d9e957"
+      },
+      "lane": "LAB"
+    },
+    {
+      "path": "dist/tutorial-labs-dynamic-motor.html",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "20989f6f646e9881459d380760adfa052d37608d"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "a97576a9f87b80771a65f4aa5b3d1993380c451a"
+      },
+      "lane": "LAB"
+    },
+    {
+      "path": "dist/tutorial-labs-edu08-magnetics.js",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "baa2b827fd056852a3446e59163e5808b09414b6"
+      },
+      "lane": "LAB"
+    },
+    {
+      "path": "dist/tutorial-labs-edu09.js",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "f3344f9df7b1084a736db8de4d1e900497933c8c"
+      },
+      "lane": "LAB"
+    },
+    {
+      "path": "dist/tutorial-labs-edu12.js",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "04474aecfd337a21b935025d4add68d418f89f15"
+      },
+      "lane": "LAB"
+    },
+    {
+      "path": "dist/tutorial-labs-magnetics.html",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "857b690140164ee42d77cb0a3f460cc42abf0b97"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "5d52deaabbb5d5a2c253f53e3326c67431fda213"
+      },
+      "lane": "LAB"
+    },
+    {
+      "path": "dist/tutorial-labs-magnetics.js",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d6d98bc0c2abc0c5bb2d313142ea587b3da1d0bd"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "b10d712da0b44c729947354236fd9b2127a85013"
+      },
+      "lane": "LAB"
+    },
+    {
+      "path": "dist/tutorial-labs-threephase.html",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "316b94ecef2160a7c0d8bfdd64e0212ac527633b"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "575268dc8a9cc5356fe61c2120434fc9701aed08"
+      },
+      "lane": "LAB"
+    },
+    {
+      "path": "dist/tutorial-labs-threephase.js",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "944febc7e3eb266596e2362652b1ba0f5e53d11e"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "8f1603effc070a521bbaf663e130948898456304"
+      },
+      "lane": "LAB"
+    },
+    {
+      "path": "dist/tutorial-labs-vector-lesson.html",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "a7a9410d865d94e049273033e95e6213bd4726b9"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "b630d7f07ebe054459eb8df489773ea78d393e61"
+      },
+      "lane": "LAB"
+    },
+    {
+      "path": "dist/tutorial-labs-vector-lesson.js",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "797798191780b4217ab27860b950bfe07e1139a0"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "cf3850474867a3b5a5567ad199ae2339c1f0b980"
+      },
+      "lane": "LAB"
+    },
+    {
+      "path": "dist/tutorial-labs-visual15-comparison.js",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "568be478ff3919f1598562b313ca3d439631b7db"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "a22ed92aade5c2bd93d37aa1c472070b25d4050d"
+      },
+      "lane": "LAB"
+    },
+    {
+      "path": "dist/tutorial-labs-visual15-energy.js",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "22cecf057ed7567bb36ae163510d18e2394e1364"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "5ddf35a66b94ac89f5781ff00326b6a4908178af"
+      },
+      "lane": "LAB"
+    },
+    {
+      "path": "dist/tutorial-labs-visual15-transformer-energy.js",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "8e05a0a4d884bc97df06da6d203d2aedffc62869"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "c681686cfd27df64f69106b5d0b2f03cf75e1115"
+      },
+      "lane": "LAB"
+    },
+    {
+      "path": "dist/tutorial-labs-visual16-causal.js",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "99b89c58924963549f2283156c6fcb2306be948f"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "a6fc2347a9bc2e2c63202049967f9bf73cbb3a91"
+      },
+      "lane": "LAB"
+    },
+    {
+      "path": "dist/tutorial-labs-visual16-magnetic-energy.js",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "ec359b7e4373acddfd9c530097a11bd8668fa02a"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "ff50647a406dc9ba431eb034e37daf19427641c0"
+      },
+      "lane": "LAB"
+    },
+    {
+      "path": "dist/tutorial-labs-visual16-operating-point.js",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "6f7678da2ae02275eee6c881d2f6978c6e873cd8"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "56ef54793e0fe23fd6efd8751650ad7f6c592747"
+      },
+      "lane": "LAB"
+    },
+    {
+      "path": "dist/tutorial-labs-wiring.html",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "65edc1f72c02d3a5bd1a589cc693b6fe4c576c32"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "5dca1603c666dc7eff12385d7cd5a2698bc41164"
+      },
+      "lane": "LAB"
+    },
+    {
+      "path": "dist/tutorial-labs-wiring.js",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "f102041c78207f1ee4afb0a64a69332c5e7a75b5"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "bcf5de4318e927b848842112f94fa42d308d6536"
+      },
+      "lane": "LAB"
+    },
+    {
+      "path": "tests/sensor-lab-sen14r20-recovered-ui.test.cjs",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "91c4f67d2ca034d4631b72b01bb41cae28835733"
+      },
+      "lane": "SEN"
+    },
+    {
+      "path": "tests/tutorial-labs-edu09.test.cjs",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "a9a00ad657b5390241d5eb8f4016e0490ff2c007"
+      },
+      "lane": "LAB"
+    },
+    {
+      "path": "tests/tutorial-labs-edu12.test.cjs",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "578443635cdf6851695b5179fa776dd7162786a6"
+      },
+      "lane": "LAB"
+    }
+  ],
+  "evidence": {
+    "files": 5486,
+    "deltaCount": 319,
+    "overlayOperations": 363,
+    "changes": 27,
+    "added": 6,
+    "replaced": 21,
+    "deleted": 0,
+    "treeMismatch": 0,
+    "syntax": "19/19 V8 parse",
+    "references": "331/331 static local references across 8 HTML; EDU14 retained on six modified LAB screens",
+    "scale": "11 models / 160 datum markers and nominal PCB hole centres; all 11 preview mode available, default board reference null, hit test null, binding false, coordinate credit 0; no physical anchors or part fit accepted",
+    "scaleMerge": "Compatible exact ANA B29 base, 79 new lines and one API export line replaced; index revision reversible",
+    "lab": "22 exact incremental paths; prior merged diagnostic pages unchanged",
+    "sen": "V52 3 exact paths",
+    "native": "NOT_RUN",
+    "sourceCandidates": {
+      "LAB": "79acb52d7228c75c169d64ce03de454340f23b91",
+      "SEC": "1b9657cd17f5947cf6b76ef7bca087c369203c86",
+      "TUTORIAL": "a65defa06b6e17502e3e13a9175a3ecf12bbfe4e",
+      "SEN": "1c001a9f40cf4da0ccbe451df6c67e5e9d0dc6c9",
+      "SCALE": "e035d329d69c6d7a7da4db7400bacd8b847cb4cb"
+    }
+  },
+  "openGates": {
+    "fullRegression": "NOT_RUN",
+    "check": "NOT_RUN",
+    "lessonGate": "NOT_RUN",
+    "package": "NOT_RUN",
+    "crc": "NOT_RUN",
+    "windowsEdge": "NOT_RUN",
+    "publication": "NOT_DONE"
+  },
+  "next": "Reconcile LAB EDU10 parallel/current/power and EDU13 prediction hooks, main transformer EDU08 and main motor/transformer EDU14 without overwriting shared runtime. Check new lane receipts, then implement explicit read-only SCALE inspector adapter (legacy default, no anchors, no persistence), recover raw CAD/B15, LAB R13–54, SEN Studio/V44/V46, SEC late R27 and standalone workshop archives. Native tests and publication gates remain open.",
+  "anchors": [
+    {
+      "path": "dist/arduino-library.js",
+      "anchor": "docs/dts-integration/ANA/carriers/09eb0552ffce5521a223b2411e7745ccb2f73b52/42d5d95c283992b319e4e6e7dcea882e5ef1c802.blob",
+      "sha": "42d5d95c283992b319e4e6e7dcea882e5ef1c802"
+    },
+    {
+      "path": "dist/index.html",
+      "anchor": "docs/dts-integration/ANA/carriers/09eb0552ffce5521a223b2411e7745ccb2f73b52/cec7554c8eeaf2fa1cb20c94dcf2031c1c87cf61.blob",
+      "sha": "cec7554c8eeaf2fa1cb20c94dcf2031c1c87cf61"
+    },
+    {
+      "path": "dist/sensor-lab-sen14r20.html",
+      "anchor": "docs/dts-integration/ANA/carriers/09eb0552ffce5521a223b2411e7745ccb2f73b52/cfec4654b3ea427f2c9994584eb1256073d9b3c8.blob",
+      "sha": "cfec4654b3ea427f2c9994584eb1256073d9b3c8"
+    },
+    {
+      "path": "dist/sensor-lab-sen14r20.js",
+      "anchor": "docs/dts-integration/ANA/carriers/09eb0552ffce5521a223b2411e7745ccb2f73b52/e146a34adfe9e5d0fa212fbc8cc6768ad0e2c088.blob",
+      "sha": "e146a34adfe9e5d0fa212fbc8cc6768ad0e2c088"
+    },
+    {
+      "path": "dist/tutorial-labs-advanced.html",
+      "anchor": "docs/dts-integration/ANA/carriers/09eb0552ffce5521a223b2411e7745ccb2f73b52/e03435202bb18ed88d68fc8e1b234e5c34bbf883.blob",
+      "sha": "e03435202bb18ed88d68fc8e1b234e5c34bbf883"
+    },
+    {
+      "path": "dist/tutorial-labs-advanced.js",
+      "anchor": "docs/dts-integration/ANA/carriers/09eb0552ffce5521a223b2411e7745ccb2f73b52/e062854e4cc72ce3d0866cc15af56d9459d9e957.blob",
+      "sha": "e062854e4cc72ce3d0866cc15af56d9459d9e957"
+    },
+    {
+      "path": "dist/tutorial-labs-dynamic-motor.html",
+      "anchor": "docs/dts-integration/ANA/carriers/09eb0552ffce5521a223b2411e7745ccb2f73b52/a97576a9f87b80771a65f4aa5b3d1993380c451a.blob",
+      "sha": "a97576a9f87b80771a65f4aa5b3d1993380c451a"
+    },
+    {
+      "path": "dist/tutorial-labs-edu08-magnetics.js",
+      "anchor": "docs/dts-integration/ANA/carriers/09eb0552ffce5521a223b2411e7745ccb2f73b52/baa2b827fd056852a3446e59163e5808b09414b6.blob",
+      "sha": "baa2b827fd056852a3446e59163e5808b09414b6"
+    },
+    {
+      "path": "dist/tutorial-labs-edu09.js",
+      "anchor": "docs/dts-integration/ANA/carriers/09eb0552ffce5521a223b2411e7745ccb2f73b52/f3344f9df7b1084a736db8de4d1e900497933c8c.blob",
+      "sha": "f3344f9df7b1084a736db8de4d1e900497933c8c"
+    },
+    {
+      "path": "dist/tutorial-labs-edu12.js",
+      "anchor": "docs/dts-integration/ANA/carriers/09eb0552ffce5521a223b2411e7745ccb2f73b52/04474aecfd337a21b935025d4add68d418f89f15.blob",
+      "sha": "04474aecfd337a21b935025d4add68d418f89f15"
+    },
+    {
+      "path": "dist/tutorial-labs-magnetics.html",
+      "anchor": "docs/dts-integration/ANA/carriers/09eb0552ffce5521a223b2411e7745ccb2f73b52/5d52deaabbb5d5a2c253f53e3326c67431fda213.blob",
+      "sha": "5d52deaabbb5d5a2c253f53e3326c67431fda213"
+    },
+    {
+      "path": "dist/tutorial-labs-magnetics.js",
+      "anchor": "docs/dts-integration/ANA/carriers/09eb0552ffce5521a223b2411e7745ccb2f73b52/b10d712da0b44c729947354236fd9b2127a85013.blob",
+      "sha": "b10d712da0b44c729947354236fd9b2127a85013"
+    },
+    {
+      "path": "dist/tutorial-labs-threephase.html",
+      "anchor": "docs/dts-integration/ANA/carriers/09eb0552ffce5521a223b2411e7745ccb2f73b52/575268dc8a9cc5356fe61c2120434fc9701aed08.blob",
+      "sha": "575268dc8a9cc5356fe61c2120434fc9701aed08"
+    },
+    {
+      "path": "dist/tutorial-labs-threephase.js",
+      "anchor": "docs/dts-integration/ANA/carriers/09eb0552ffce5521a223b2411e7745ccb2f73b52/8f1603effc070a521bbaf663e130948898456304.blob",
+      "sha": "8f1603effc070a521bbaf663e130948898456304"
+    },
+    {
+      "path": "dist/tutorial-labs-vector-lesson.html",
+      "anchor": "docs/dts-integration/ANA/carriers/09eb0552ffce5521a223b2411e7745ccb2f73b52/b630d7f07ebe054459eb8df489773ea78d393e61.blob",
+      "sha": "b630d7f07ebe054459eb8df489773ea78d393e61"
+    },
+    {
+      "path": "dist/tutorial-labs-vector-lesson.js",
+      "anchor": "docs/dts-integration/ANA/carriers/09eb0552ffce5521a223b2411e7745ccb2f73b52/cf3850474867a3b5a5567ad199ae2339c1f0b980.blob",
+      "sha": "cf3850474867a3b5a5567ad199ae2339c1f0b980"
+    },
+    {
+      "path": "dist/tutorial-labs-visual15-comparison.js",
+      "anchor": "docs/dts-integration/ANA/carriers/09eb0552ffce5521a223b2411e7745ccb2f73b52/a22ed92aade5c2bd93d37aa1c472070b25d4050d.blob",
+      "sha": "a22ed92aade5c2bd93d37aa1c472070b25d4050d"
+    },
+    {
+      "path": "dist/tutorial-labs-visual15-energy.js",
+      "anchor": "docs/dts-integration/ANA/carriers/09eb0552ffce5521a223b2411e7745ccb2f73b52/5ddf35a66b94ac89f5781ff00326b6a4908178af.blob",
+      "sha": "5ddf35a66b94ac89f5781ff00326b6a4908178af"
+    },
+    {
+      "path": "dist/tutorial-labs-visual15-transformer-energy.js",
+      "anchor": "docs/dts-integration/ANA/carriers/09eb0552ffce5521a223b2411e7745ccb2f73b52/c681686cfd27df64f69106b5d0b2f03cf75e1115.blob",
+      "sha": "c681686cfd27df64f69106b5d0b2f03cf75e1115"
+    },
+    {
+      "path": "dist/tutorial-labs-visual16-causal.js",
+      "anchor": "docs/dts-integration/ANA/carriers/09eb0552ffce5521a223b2411e7745ccb2f73b52/a6fc2347a9bc2e2c63202049967f9bf73cbb3a91.blob",
+      "sha": "a6fc2347a9bc2e2c63202049967f9bf73cbb3a91"
+    },
+    {
+      "path": "dist/tutorial-labs-visual16-magnetic-energy.js",
+      "anchor": "docs/dts-integration/ANA/carriers/09eb0552ffce5521a223b2411e7745ccb2f73b52/ff50647a406dc9ba431eb034e37daf19427641c0.blob",
+      "sha": "ff50647a406dc9ba431eb034e37daf19427641c0"
+    },
+    {
+      "path": "dist/tutorial-labs-visual16-operating-point.js",
+      "anchor": "docs/dts-integration/ANA/carriers/09eb0552ffce5521a223b2411e7745ccb2f73b52/56ef54793e0fe23fd6efd8751650ad7f6c592747.blob",
+      "sha": "56ef54793e0fe23fd6efd8751650ad7f6c592747"
+    },
+    {
+      "path": "dist/tutorial-labs-wiring.html",
+      "anchor": "docs/dts-integration/ANA/carriers/09eb0552ffce5521a223b2411e7745ccb2f73b52/5dca1603c666dc7eff12385d7cd5a2698bc41164.blob",
+      "sha": "5dca1603c666dc7eff12385d7cd5a2698bc41164"
+    },
+    {
+      "path": "dist/tutorial-labs-wiring.js",
+      "anchor": "docs/dts-integration/ANA/carriers/09eb0552ffce5521a223b2411e7745ccb2f73b52/bcf5de4318e927b848842112f94fa42d308d6536.blob",
+      "sha": "bcf5de4318e927b848842112f94fa42d308d6536"
+    },
+    {
+      "path": "tests/sensor-lab-sen14r20-recovered-ui.test.cjs",
+      "anchor": "docs/dts-integration/ANA/carriers/09eb0552ffce5521a223b2411e7745ccb2f73b52/91c4f67d2ca034d4631b72b01bb41cae28835733.blob",
+      "sha": "91c4f67d2ca034d4631b72b01bb41cae28835733"
+    },
+    {
+      "path": "tests/tutorial-labs-edu09.test.cjs",
+      "anchor": "docs/dts-integration/ANA/carriers/09eb0552ffce5521a223b2411e7745ccb2f73b52/a9a00ad657b5390241d5eb8f4016e0490ff2c007.blob",
+      "sha": "a9a00ad657b5390241d5eb8f4016e0490ff2c007"
+    },
+    {
+      "path": "tests/tutorial-labs-edu12.test.cjs",
+      "anchor": "docs/dts-integration/ANA/carriers/09eb0552ffce5521a223b2411e7745ccb2f73b52/578443635cdf6851695b5179fa776dd7162786a6.blob",
+      "sha": "578443635cdf6851695b5179fa776dd7162786a6"
+    }
+  ]
+}
