@@ -1,7 +1,7 @@
 {
   "schema": "dts-acceptance-v1",
   "owner": "ANA",
-  "candidate": "afa1c38596291a382e52a1f91d124229ea984f73",
+  "candidate": "63153f7b9e7300acc3a08a3cfc607082d5dbb7d6",
   "historical": {
     "R60": "isolated Windows 10/10; see qa/ana-r60-remote/R60-FINAL-ACCEPTANCE.md",
     "LAB": "13755 historical targeted"
@@ -327,6 +327,34 @@
         "SEC": "1c0ee9d6625a94dab3f63c7d1bad02c30f4abb5c",
         "SCALE": "ff0c2f2894bb65c19541c415f32bf7d34851d836",
         "TUTORIAL": "5ea7a33674550a7e6683f959b75e0a573cf4c9ca"
+      }
+    },
+    "ana485": {
+      "files": 5514,
+      "deltaCount": 359,
+      "overlayOperations": 485,
+      "changes": 17,
+      "added": 4,
+      "replaced": 13,
+      "deleted": 0,
+      "exact": 15,
+      "treeMismatch": 0,
+      "syntax": "ANA app V8 parse; other lane sources not all re-executed",
+      "scale": "52/52 actual inspector + actual library/API synthetic DOM checks across seven routes; discovery closed, explicit selection, report, source no mutation, close clears, panel/no selection guards; registered SVG shown; native NOT_RUN",
+      "laneIntake": {
+        "LAB": "Two original R12 tests preserved; specialist 5/5 and 11/11 historical; execution not repeated",
+        "SEN": "V58/V59 seven exact sources; specialist historical feedback 13/13; native NOT_RUN",
+        "SEC": "One precision regression test updated by specialist; historical 49 assertions not repeated",
+        "SCALE": "B42/B43 exact; seventh registered envelope route exposed through actual materialInspectorState, existing routes retained",
+        "TUTORIAL": "BATCH02–04 four exact sources; historical 28/61 loader then layer Y conflict, no new lesson count"
+      },
+      "native": "NOT_RUN",
+      "sourceCandidates": {
+        "LAB": "ac4a88c3539a6f6598ec6579540ec44525ea7165",
+        "SEN": "2320d91ca7098d9a8bcaefe610f46a49abe73a59",
+        "SEC": "9365f18c00ead2b1a3d8709e9128c3e4ee9560fe",
+        "SCALE": "3d00563d56ec8e8265125576aa188bd2638b7c59",
+        "TUTORIAL": "ec15b5c36966ea8e06a7d258866a098ba1cf6684"
       }
     }
   },

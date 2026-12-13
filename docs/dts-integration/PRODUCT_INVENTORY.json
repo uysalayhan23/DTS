@@ -445,6 +445,26 @@
     }
   ],
   "latestLaneIntake": {
+    "candidate": "63153f7b9e7300acc3a08a3cfc607082d5dbb7d6",
+    "received": {
+      "LAB": "ac4a88c3539a6f6598ec6579540ec44525ea7165",
+      "SEN": "2320d91ca7098d9a8bcaefe610f46a49abe73a59",
+      "SEC": "9365f18c00ead2b1a3d8709e9128c3e4ee9560fe",
+      "SCALE": "3d00563d56ec8e8265125576aa188bd2638b7c59",
+      "TUTORIAL": "ec15b5c36966ea8e06a7d258866a098ba1cf6684"
+    },
+    "scope": {
+      "LAB": "Two original R12 tests preserved; specialist 5/5 and 11/11 historical; execution not repeated",
+      "SEN": "V58/V59 seven exact sources; specialist historical feedback 13/13; native NOT_RUN",
+      "SEC": "One precision regression test updated by specialist; historical 49 assertions not repeated",
+      "SCALE": "B42/B43 exact; seventh registered envelope route exposed through actual materialInspectorState, existing routes retained",
+      "TUTORIAL": "BATCH02–04 four exact sources; historical 28/61 loader then layer Y conflict, no new lesson count"
+    },
+    "exact": 15,
+    "merged": 2,
+    "native": "NOT_RUN"
+  },
+  "previousLaneIntake": {
     "candidate": "afa1c38596291a382e52a1f91d124229ea984f73",
     "received": {
       "LAB": "2cefb0160c1b5d549d3d3ee2a246fe765639254d",
@@ -459,25 +479,6 @@
     },
     "exact": 2,
     "merged": 2,
-    "native": "NOT_RUN"
-  },
-  "previousLaneIntake": {
-    "candidate": "b64113077970214ac4bfa9dfee53cf796187c14e",
-    "received": {
-      "LAB": "f41d579566627b4b6a87caac1aa73e6ba10b180b",
-      "SEN": "5d9433b38205b9d07b504a1e4d8ecdc6ebc831e1",
-      "SEC": "1c0ee9d6625a94dab3f63c7d1bad02c30f4abb5c",
-      "SCALE": "c716a46ab6654000d98ab8c91965ebdf7bb00be4",
-      "TUTORIAL": "5ea7a33674550a7e6683f959b75e0a573cf4c9ca"
-    },
-    "scope": {
-      "LAB": "2 test sources, original EDU11 fixture incompatibility remains; current fixture and original EDU15 phase test preserved, not executed here",
-      "SEN": "V57 selected-channel observation journal, 4 exact paths; lane reported 59/59 assertions, not repeated in ANA",
-      "SCALE": "B40 bilingual reference report and point-pair annotations, 124 lane report cases historical only; API not activated in ANA UI",
-      "TUTORIAL": "2 exact source paths, 18 affected lesson IDs per specialist; 19/61 layers previously executed, full loader NOT_RUN; count 936 historical unchanged"
-    },
-    "exact": 9,
-    "merged": 1,
     "native": "NOT_RUN"
   }
 }
