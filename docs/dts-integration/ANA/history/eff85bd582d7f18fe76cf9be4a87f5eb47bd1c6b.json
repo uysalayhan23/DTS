@@ -1,0 +1,304 @@
+{
+  "schema": "dts-ana-history-v1",
+  "candidate": {
+    "commit": "eff85bd582d7f18fe76cf9be4a87f5eb47bd1c6b",
+    "tree": "7f619d384a0b84e7220b094842811f6ad366290f",
+    "parent": "c7b8be2e46ded68b9892fa60df377124b469ace4"
+  },
+  "previousCandidate": "c7b8be2e46ded68b9892fa60df377124b469ace4",
+  "base": {
+    "commit": "9aef4d18cc50658548844fa9416f73ebcba7d9e1",
+    "tree": "0c6eedd0e6071b2d24c53dcb88a58fb8b3614db5"
+  },
+  "received": {
+    "LAB": "9a26b38e01fbac34e864ebf612107f17fd8d1fbb",
+    "SEN": "bac22b1cb2e7d31458e53f134ee0a11ac3eaa55f",
+    "SEC": "ba5b7d9c7426fe8414aa52c3a5c206523310bf07",
+    "SCALE": "4b94b043035cee54ee3e1281b35f6a75e0a7185a",
+    "TUTORIAL": "21b2a420cb84cdc2c0499409169602def4b48fec"
+  },
+  "deltaCount": 394,
+  "overlayOperations": 582,
+  "changes": [
+    {
+      "lane": "SEC",
+      "path": "dist/security-academy-foundations.js",
+      "before": {
+        "sha": "df9e75b2c71f19333b34e67940d9ae23d493b14c",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "7f70d5ba7e998c2937b320beb71cee483e17462b",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "lane": "SEC",
+      "path": "dist/security-academy-inspector-3d.js",
+      "before": {
+        "sha": "097515f619efbc164b8aad3124ca310a2a745e0e",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "174dc31b67b08175c53be7acf1fff6dfc7690a7d",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "lane": "SEC",
+      "path": "dist/security-academy-teaching.js",
+      "before": {
+        "sha": "0a60864b0e1ba899ab3d72a5e039047a2b6a4455",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "a57a51c4ed2e2f1b06da4cb6aec7462b8d7089a2",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "lane": "SEC",
+      "path": "dist/security-academy.html",
+      "before": {
+        "sha": "1bbf83f4cbb0819d68270a23a6c21a7aba000565",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "1dab40d3393914805433081386c5feee531a5526",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "lane": "SEC",
+      "path": "dist/security-academy.js",
+      "before": {
+        "sha": "3a936038ce1fa94151126b48f90c731fa7962654",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "469ceed32ffad96eed996def64b1acc2b23a1f2a",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "lane": "SEC",
+      "path": "dist/security-guided-experiment.js",
+      "before": {
+        "sha": "7b9bae4f1019716601b130e13ff2667e1754fbe8",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "6c2016b0670f9c77e2ead099a7eab71577e2183a",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "lane": "SEC",
+      "path": "tests/security-academy-foundations.test.cjs",
+      "before": {
+        "sha": "1763fb1258ba5608871d4126f76303818322b5ad",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "98861ee841e62f03c410032d187bbcea76600123",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "lane": "SEC",
+      "path": "tests/security-academy-inspector-3d.test.cjs",
+      "before": {
+        "sha": "f773a98f711ad6dbeb6959cce2461542cd82267a",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "a06f06a9a1846e9e20a5eba70470bb9538da4409",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "lane": "SEC",
+      "path": "tests/security-academy-teaching.test.cjs",
+      "before": {
+        "sha": "3b0bff4e71549caf33cdc8c31396c21933c0394d",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "7f326da5c206c28bb1c6a72eefc5199934c90560",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "lane": "SEC",
+      "path": "tests/security-academy.test.cjs",
+      "before": {
+        "sha": "ebf226a554c7e21c7c09b5f46339c76fccf69b04",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "05b3b3cff39edd2777e028dd9cb682f676e920c8",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "lane": "SEC",
+      "path": "tests/security-guided-experiment.test.cjs",
+      "before": {
+        "sha": "793352932b86e43ea22394e26ce2bd4c79c9f03d",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "8dfc165709f2dd11f8163f34892c27fc47999917",
+        "mode": "100644",
+        "type": "blob"
+      }
+    }
+  ],
+  "evidence": {
+    "files": 5535,
+    "deltaCount": 394,
+    "overlayOperations": 582,
+    "changes": 11,
+    "added": 0,
+    "replaced": 11,
+    "deleted": 0,
+    "exact": 11,
+    "treeMismatch": 0,
+    "treeVerification": "Only dist and tests root changed; 11 exact specialist path/mode/type/blob replacements",
+    "targeted": {
+      "SEC": {
+        "suites": 5,
+        "pass": 5,
+        "cases": 74,
+        "passedCases": 74,
+        "checks": 10468,
+        "passedChecks": 10468,
+        "foundations": {
+          "cases": 22,
+          "checks": 6839
+        },
+        "teaching": {
+          "cases": 16,
+          "checks": 1756
+        },
+        "academy": {
+          "cases": 15,
+          "checks": 870
+        },
+        "inspector": {
+          "cases": 8,
+          "checks": 311
+        },
+        "guided": {
+          "cases": 13,
+          "checks": 692
+        },
+        "environment": "V8 test adapters, Function context for vm, synthetic DOM; not native Node or browser",
+        "native": "NOT_RUN"
+      }
+    },
+    "laneIntake": {
+      "LAB": "R12 workshop payload guard and accessible failure message; two anchored single replacements retaining ANA navigation; exact specialist test; 14/14 cases, 165/165 assertions in V8 synthetic DOM, native NOT_RUN.",
+      "SEN": "21 exact R18/R19/R20/R23 sources, 12 added/9 replaced; 12 original suites, 530392 assertions executed in V8 with recursive module loading and assertion/fs/path/console adapters and synthetic DOM as supplied by tests; no source edits. Native actual DOM not run.",
+      "SEC": "11 exact replacements (6 runtime, 5 original tests) academy foundation, inspector, teaching, guided experiments; 74/74 cases, 10468 assertions. V8 original test source with local adapters for node:test/assert/fs/path/vm (Function context, not actual Node VM) and synthetic DOM. Native and full gates NOT_RUN.",
+      "SCALE": "B60–61 exact cumulative physical metadata from B59 base; 173 registered definitions; 1561/1561 actual-source V8 checks. Siemens 3NP1133-1CA10 105.8×202×86.5 mm catalogue, drawing 86.3 depth unresolved; Schneider XB5AD33 30×42×70 mm catalogue, drawing 41.5 height unresolved; educational proxy only, no electrical equivalence, drilling, fit or coordinate credit. Prior model definitions unchanged. Independent PDF and DOM/native NOT_RUN.",
+      "TUTORIAL": "Unchanged; 35/61 historical, ordered loader/AE open; AG unactivated."
+    },
+    "native": "NOT_RUN",
+    "sourceCandidates": {
+      "LAB": "9a26b38e01fbac34e864ebf612107f17fd8d1fbb",
+      "SEN": "bac22b1cb2e7d31458e53f134ee0a11ac3eaa55f",
+      "SEC": "ba5b7d9c7426fe8414aa52c3a5c206523310bf07",
+      "SCALE": "4b94b043035cee54ee3e1281b35f6a75e0a7185a",
+      "TUTORIAL": "21b2a420cb84cdc2c0499409169602def4b48fec"
+    }
+  },
+  "openGates": {
+    "fullRegression": "NOT_RUN",
+    "check": "NOT_RUN",
+    "lessonGate": "NOT_RUN",
+    "package": "NOT_RUN",
+    "crc": "NOT_RUN",
+    "windowsEdge": "NOT_RUN",
+    "publication": "NOT_DONE"
+  },
+  "next": "Intake LAB, SCALE, TUTORIAL, newer SEN/SEC from verified sources. Complete EDU11 hooks/pages, SEN native parity, SEC actual DOM/CGI, SCALE app inspector/basis, TUTORIAL ordered loader/AE, recovery and full/native/package/CRC/CGI gates. No runtime publication.",
+  "anchors": [
+    {
+      "path": "dist/security-academy-foundations.js",
+      "sha": "7f70d5ba7e998c2937b320beb71cee483e17462b",
+      "anchor": "docs/dts-integration/ANA/carriers/eff85bd582d7f18fe76cf9be4a87f5eb47bd1c6b/7f70d5ba7e998c2937b320beb71cee483e17462b.blob"
+    },
+    {
+      "path": "dist/security-academy-inspector-3d.js",
+      "sha": "174dc31b67b08175c53be7acf1fff6dfc7690a7d",
+      "anchor": "docs/dts-integration/ANA/carriers/eff85bd582d7f18fe76cf9be4a87f5eb47bd1c6b/174dc31b67b08175c53be7acf1fff6dfc7690a7d.blob"
+    },
+    {
+      "path": "dist/security-academy-teaching.js",
+      "sha": "a57a51c4ed2e2f1b06da4cb6aec7462b8d7089a2",
+      "anchor": "docs/dts-integration/ANA/carriers/eff85bd582d7f18fe76cf9be4a87f5eb47bd1c6b/a57a51c4ed2e2f1b06da4cb6aec7462b8d7089a2.blob"
+    },
+    {
+      "path": "dist/security-academy.html",
+      "sha": "1dab40d3393914805433081386c5feee531a5526",
+      "anchor": "docs/dts-integration/ANA/carriers/eff85bd582d7f18fe76cf9be4a87f5eb47bd1c6b/1dab40d3393914805433081386c5feee531a5526.blob"
+    },
+    {
+      "path": "dist/security-academy.js",
+      "sha": "469ceed32ffad96eed996def64b1acc2b23a1f2a",
+      "anchor": "docs/dts-integration/ANA/carriers/eff85bd582d7f18fe76cf9be4a87f5eb47bd1c6b/469ceed32ffad96eed996def64b1acc2b23a1f2a.blob"
+    },
+    {
+      "path": "dist/security-guided-experiment.js",
+      "sha": "6c2016b0670f9c77e2ead099a7eab71577e2183a",
+      "anchor": "docs/dts-integration/ANA/carriers/eff85bd582d7f18fe76cf9be4a87f5eb47bd1c6b/6c2016b0670f9c77e2ead099a7eab71577e2183a.blob"
+    },
+    {
+      "path": "tests/security-academy-foundations.test.cjs",
+      "sha": "98861ee841e62f03c410032d187bbcea76600123",
+      "anchor": "docs/dts-integration/ANA/carriers/eff85bd582d7f18fe76cf9be4a87f5eb47bd1c6b/98861ee841e62f03c410032d187bbcea76600123.blob"
+    },
+    {
+      "path": "tests/security-academy-inspector-3d.test.cjs",
+      "sha": "a06f06a9a1846e9e20a5eba70470bb9538da4409",
+      "anchor": "docs/dts-integration/ANA/carriers/eff85bd582d7f18fe76cf9be4a87f5eb47bd1c6b/a06f06a9a1846e9e20a5eba70470bb9538da4409.blob"
+    },
+    {
+      "path": "tests/security-academy-teaching.test.cjs",
+      "sha": "7f326da5c206c28bb1c6a72eefc5199934c90560",
+      "anchor": "docs/dts-integration/ANA/carriers/eff85bd582d7f18fe76cf9be4a87f5eb47bd1c6b/7f326da5c206c28bb1c6a72eefc5199934c90560.blob"
+    },
+    {
+      "path": "tests/security-academy.test.cjs",
+      "sha": "05b3b3cff39edd2777e028dd9cb682f676e920c8",
+      "anchor": "docs/dts-integration/ANA/carriers/eff85bd582d7f18fe76cf9be4a87f5eb47bd1c6b/05b3b3cff39edd2777e028dd9cb682f676e920c8.blob"
+    },
+    {
+      "path": "tests/security-guided-experiment.test.cjs",
+      "sha": "8dfc165709f2dd11f8163f34892c27fc47999917",
+      "anchor": "docs/dts-integration/ANA/carriers/eff85bd582d7f18fe76cf9be4a87f5eb47bd1c6b/8dfc165709f2dd11f8163f34892c27fc47999917.blob"
+    }
+  ]
+}

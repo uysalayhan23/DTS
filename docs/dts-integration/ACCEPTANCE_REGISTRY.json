@@ -1,7 +1,7 @@
 {
   "schema": "dts-acceptance-v1",
   "owner": "ANA",
-  "candidate": "c7b8be2e46ded68b9892fa60df377124b469ace4",
+  "candidate": "eff85bd582d7f18fe76cf9be4a87f5eb47bd1c6b",
   "historical": {
     "R60": "isolated Windows 10/10; see qa/ana-r60-remote/R60-FINAL-ACCEPTANCE.md",
     "LAB": "13755 historical targeted"
@@ -773,6 +773,38 @@
         "environment": "V8 original test source, test adapters and synthetic DOM; no native Node or browser acceptance",
         "native": "NOT_RUN"
       }
+    },
+    "ana582": {
+      "SEC": {
+        "suites": 5,
+        "pass": 5,
+        "cases": 74,
+        "passedCases": 74,
+        "checks": 10468,
+        "passedChecks": 10468,
+        "foundations": {
+          "cases": 22,
+          "checks": 6839
+        },
+        "teaching": {
+          "cases": 16,
+          "checks": 1756
+        },
+        "academy": {
+          "cases": 15,
+          "checks": 870
+        },
+        "inspector": {
+          "cases": 8,
+          "checks": 311
+        },
+        "guided": {
+          "cases": 13,
+          "checks": 692
+        },
+        "environment": "V8 test adapters, Function context for vm, synthetic DOM; not native Node or browser",
+        "native": "NOT_RUN"
+      }
     }
   },
   "gates": {
@@ -784,5 +816,5 @@
     "windowsEdge": "NOT_RUN",
     "publication": "NOT_DONE"
   },
-  "notes": "5523 files; 377 distinct paths; 550 operations; SCALE 1561/1561 targeted V8 checks, 173 definitions. Full/native gates NOT_RUN.\n571 candidate: 5535 files; 390 distinct paths; 571 operations; SEN 12/12 targeted suites, 530392 assertions PASS; full/native gates NOT_RUN."
+  "notes": "5523 files; 377 distinct paths; 550 operations; SCALE 1561/1561 targeted V8 checks, 173 definitions. Full/native gates NOT_RUN.\n571 candidate: 5535 files; 390 distinct paths; 571 operations; SEN 12/12 targeted suites, 530392 assertions PASS; full/native gates NOT_RUN.\n582 candidate: 5535 files; 394 distinct paths; 582 operations; SEC 74/74 targeted cases, 10468 assertions; full/native gates NOT_RUN."
 }

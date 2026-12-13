@@ -445,6 +445,84 @@
     }
   ],
   "latestLaneIntake": {
+    "candidate": "eff85bd582d7f18fe76cf9be4a87f5eb47bd1c6b",
+    "history": "docs/dts-integration/ANA/history/eff85bd582d7f18fe76cf9be4a87f5eb47bd1c6b.json",
+    "received": {
+      "LAB": "9a26b38e01fbac34e864ebf612107f17fd8d1fbb",
+      "SEN": "bac22b1cb2e7d31458e53f134ee0a11ac3eaa55f",
+      "SEC": "ba5b7d9c7426fe8414aa52c3a5c206523310bf07",
+      "SCALE": "4b94b043035cee54ee3e1281b35f6a75e0a7185a",
+      "TUTORIAL": "21b2a420cb84cdc2c0499409169602def4b48fec"
+    },
+    "scope": {
+      "LAB": "R12 workshop payload guard and accessible failure message; two anchored single replacements retaining ANA navigation; exact specialist test; 14/14 cases, 165/165 assertions in V8 synthetic DOM, native NOT_RUN.",
+      "SEN": "21 exact R18/R19/R20/R23 sources, 12 added/9 replaced; 12 original suites, 530392 assertions executed in V8 with recursive module loading and assertion/fs/path/console adapters and synthetic DOM as supplied by tests; no source edits. Native actual DOM not run.",
+      "SEC": "11 exact replacements (6 runtime, 5 original tests) academy foundation, inspector, teaching, guided experiments; 74/74 cases, 10468 assertions. V8 original test source with local adapters for node:test/assert/fs/path/vm (Function context, not actual Node VM) and synthetic DOM. Native and full gates NOT_RUN.",
+      "SCALE": "B60–61 exact cumulative physical metadata from B59 base; 173 registered definitions; 1561/1561 actual-source V8 checks. Siemens 3NP1133-1CA10 105.8×202×86.5 mm catalogue, drawing 86.3 depth unresolved; Schneider XB5AD33 30×42×70 mm catalogue, drawing 41.5 height unresolved; educational proxy only, no electrical equivalence, drilling, fit or coordinate credit. Prior model definitions unchanged. Independent PDF and DOM/native NOT_RUN.",
+      "TUTORIAL": "Unchanged; 35/61 historical, ordered loader/AE open; AG unactivated."
+    },
+    "exact": 11,
+    "merged": 0,
+    "native": "NOT_RUN",
+    "anchors": [
+      {
+        "path": "dist/security-academy-foundations.js",
+        "sha": "7f70d5ba7e998c2937b320beb71cee483e17462b",
+        "anchor": "docs/dts-integration/ANA/carriers/eff85bd582d7f18fe76cf9be4a87f5eb47bd1c6b/7f70d5ba7e998c2937b320beb71cee483e17462b.blob"
+      },
+      {
+        "path": "dist/security-academy-inspector-3d.js",
+        "sha": "174dc31b67b08175c53be7acf1fff6dfc7690a7d",
+        "anchor": "docs/dts-integration/ANA/carriers/eff85bd582d7f18fe76cf9be4a87f5eb47bd1c6b/174dc31b67b08175c53be7acf1fff6dfc7690a7d.blob"
+      },
+      {
+        "path": "dist/security-academy-teaching.js",
+        "sha": "a57a51c4ed2e2f1b06da4cb6aec7462b8d7089a2",
+        "anchor": "docs/dts-integration/ANA/carriers/eff85bd582d7f18fe76cf9be4a87f5eb47bd1c6b/a57a51c4ed2e2f1b06da4cb6aec7462b8d7089a2.blob"
+      },
+      {
+        "path": "dist/security-academy.html",
+        "sha": "1dab40d3393914805433081386c5feee531a5526",
+        "anchor": "docs/dts-integration/ANA/carriers/eff85bd582d7f18fe76cf9be4a87f5eb47bd1c6b/1dab40d3393914805433081386c5feee531a5526.blob"
+      },
+      {
+        "path": "dist/security-academy.js",
+        "sha": "469ceed32ffad96eed996def64b1acc2b23a1f2a",
+        "anchor": "docs/dts-integration/ANA/carriers/eff85bd582d7f18fe76cf9be4a87f5eb47bd1c6b/469ceed32ffad96eed996def64b1acc2b23a1f2a.blob"
+      },
+      {
+        "path": "dist/security-guided-experiment.js",
+        "sha": "6c2016b0670f9c77e2ead099a7eab71577e2183a",
+        "anchor": "docs/dts-integration/ANA/carriers/eff85bd582d7f18fe76cf9be4a87f5eb47bd1c6b/6c2016b0670f9c77e2ead099a7eab71577e2183a.blob"
+      },
+      {
+        "path": "tests/security-academy-foundations.test.cjs",
+        "sha": "98861ee841e62f03c410032d187bbcea76600123",
+        "anchor": "docs/dts-integration/ANA/carriers/eff85bd582d7f18fe76cf9be4a87f5eb47bd1c6b/98861ee841e62f03c410032d187bbcea76600123.blob"
+      },
+      {
+        "path": "tests/security-academy-inspector-3d.test.cjs",
+        "sha": "a06f06a9a1846e9e20a5eba70470bb9538da4409",
+        "anchor": "docs/dts-integration/ANA/carriers/eff85bd582d7f18fe76cf9be4a87f5eb47bd1c6b/a06f06a9a1846e9e20a5eba70470bb9538da4409.blob"
+      },
+      {
+        "path": "tests/security-academy-teaching.test.cjs",
+        "sha": "7f326da5c206c28bb1c6a72eefc5199934c90560",
+        "anchor": "docs/dts-integration/ANA/carriers/eff85bd582d7f18fe76cf9be4a87f5eb47bd1c6b/7f326da5c206c28bb1c6a72eefc5199934c90560.blob"
+      },
+      {
+        "path": "tests/security-academy.test.cjs",
+        "sha": "05b3b3cff39edd2777e028dd9cb682f676e920c8",
+        "anchor": "docs/dts-integration/ANA/carriers/eff85bd582d7f18fe76cf9be4a87f5eb47bd1c6b/05b3b3cff39edd2777e028dd9cb682f676e920c8.blob"
+      },
+      {
+        "path": "tests/security-guided-experiment.test.cjs",
+        "sha": "8dfc165709f2dd11f8163f34892c27fc47999917",
+        "anchor": "docs/dts-integration/ANA/carriers/eff85bd582d7f18fe76cf9be4a87f5eb47bd1c6b/8dfc165709f2dd11f8163f34892c27fc47999917.blob"
+      }
+    ]
+  },
+  "previousLaneIntake": {
     "candidate": "c7b8be2e46ded68b9892fa60df377124b469ace4",
     "history": "docs/dts-integration/ANA/history/c7b8be2e46ded68b9892fa60df377124b469ace4.json",
     "received": {
@@ -569,39 +647,6 @@
         "path": "tests/sensor-lab-sen14r18-quality-reasons.test.cjs",
         "sha": "26e7fba96f5184a18ebe0004ccf64951e2f42621",
         "anchor": "docs/dts-integration/ANA/carriers/c7b8be2e46ded68b9892fa60df377124b469ace4/26e7fba96f5184a18ebe0004ccf64951e2f42621.blob"
-      }
-    ]
-  },
-  "previousLaneIntake": {
-    "candidate": "2ec68bbeadaa3e08081f497ca52a6ca56aa9fc38",
-    "history": "docs/dts-integration/ANA/history/2ec68bbeadaa3e08081f497ca52a6ca56aa9fc38.json",
-    "received": {
-      "LAB": "9a26b38e01fbac34e864ebf612107f17fd8d1fbb",
-      "SEN": "b05fa1c8340f2130b42bb16bc55e84a36936623c",
-      "SEC": "3e8c606141f7b195f4b8231908be4f67f75a1c9d",
-      "SCALE": "4b94b043035cee54ee3e1281b35f6a75e0a7185a",
-      "TUTORIAL": "21b2a420cb84cdc2c0499409169602def4b48fec"
-    },
-    "scope": {
-      "LAB": "R12 workshop payload guard and accessible failure message; two anchored single replacements retaining ANA navigation; exact specialist test; 14/14 cases, 165/165 assertions in V8 synthetic DOM, native NOT_RUN.",
-      "SEN": "V65 four exact R18 readout files; 3202/3202 V8 minimal Node adapter assertions; 1539 held samples; missing R17 dependency resolved with actual recursive model chain; actual DOM/native not run.",
-      "SEC": "Unchanged; affected full suites remain open.",
-      "SCALE": "B60–61 exact cumulative physical metadata from B59 base; 173 registered definitions; 1561/1561 actual-source V8 checks. Siemens 3NP1133-1CA10 105.8×202×86.5 mm catalogue, drawing 86.3 depth unresolved; Schneider XB5AD33 30×42×70 mm catalogue, drawing 41.5 height unresolved; educational proxy only, no electrical equivalence, drilling, fit or coordinate credit. Prior model definitions unchanged. Independent PDF and DOM/native NOT_RUN.",
-      "TUTORIAL": "Unchanged; 35/61 historical, ordered loader/AE open; AG unactivated."
-    },
-    "exact": 1,
-    "merged": 1,
-    "native": "NOT_RUN",
-    "anchors": [
-      {
-        "path": "dist/index.html",
-        "sha": "6c6f91d52c390cfde49a72272c9f0741ebd324cb",
-        "anchor": "docs/dts-integration/ANA/carriers/2ec68bbeadaa3e08081f497ca52a6ca56aa9fc38/6c6f91d52c390cfde49a72272c9f0741ebd324cb.blob"
-      },
-      {
-        "path": "dist/physical-metadata.js",
-        "sha": "0cd0f0a48d59f17d5f341dafe5735eff67411a7a",
-        "anchor": "docs/dts-integration/ANA/carriers/2ec68bbeadaa3e08081f497ca52a6ca56aa9fc38/0cd0f0a48d59f17d5f341dafe5735eff67411a7a.blob"
       }
     ]
   }
