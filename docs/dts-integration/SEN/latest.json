@@ -4,39 +4,42 @@
   "owner": "Sensör mühendisliği, deneyler, modeller, CGI",
   "status": "ADAY",
   "candidate": {
-    "commit": "b4603bc9b362914c8d298adf665387a84a3e53aa",
-    "tree": "34ad7ef4e6d4e781e50c0b6a963a3b4a3c600e6b",
-    "parent": "0809bf220a2dda13c4161fc4f8f39d1277bf3b7d"
+    "commit": "23fbb140e0166f58ef9510144b758f28e69b6faf",
+    "tree": "a08b31abc5ba668550eaf6c74bddbfb2df4e2705",
+    "parent": "b4603bc9b362914c8d298adf665387a84a3e53aa"
   },
   "base": {
-    "commit": "0809bf220a2dda13c4161fc4f8f39d1277bf3b7d",
-    "tree": "97cfd9d2436526142ab1cc4cf13a4579ef750fce"
+    "commit": "b4603bc9b362914c8d298adf665387a84a3e53aa",
+    "tree": "34ad7ef4e6d4e781e50c0b6a963a3b4a3c600e6b"
   },
-  "previousCandidate": "0809bf220a2dda13c4161fc4f8f39d1277bf3b7d",
-  "previousHistory": "docs/dts-integration/SEN/history/0809bf220a2dda13c4161fc4f8f39d1277bf3b7d.json",
-  "history": "docs/dts-integration/SEN/history/b4603bc9b362914c8d298adf665387a84a3e53aa.json",
-  "historyBlob": "ca2583869c3af90eb446120bb2294270543f4f16",
+  "previousCandidate": "b4603bc9b362914c8d298adf665387a84a3e53aa",
+  "previousHistory": "docs/dts-integration/SEN/history/b4603bc9b362914c8d298adf665387a84a3e53aa.json",
+  "history": "docs/dts-integration/SEN/history/23fbb140e0166f58ef9510144b758f28e69b6faf.json",
+  "historyBlob": "b31be789d4e51430026c5a746cb3494d489ca77e",
   "deltaCount": 4,
-  "deltaBlob": "ec75ee4fe43b6c3e20243cc767e7b3f46364451d",
-  "receivedPreviousIn": "4ebbbd0b872af2f27bc9eb8a23d5e338141bcd3d",
-  "scope": "V49 safe functional port of recovered V48 R18 calibration/reference loss into canonical existing lab; three modified runtime paths and one new test; no independent workshop.",
+  "deltaBlob": "9ad0481142ea027afd74bb242afd6b0b31ebba66",
+  "pendingPredecessor": "b4603bc9b362914c8d298adf665387a84a3e53aa",
+  "cumulativePendingCount": 8,
+  "receivedPreviousIn": "4ebbbd0b872af2f27bc9eb8a23d5e338141bcd3d (V47 only)",
+  "scope": "V50 optional three-channel R19 historical behavior recovery, three modified runtime paths and one new test; V49 four paths retained unchanged.",
   "preservation": {
-    "manifest": "docs/dts-integration/SEN/carriers/b4603bc9b362914c8d298adf665387a84a3e53aa/manifest.json",
-    "manifestBlob": "ec75ee4fe43b6c3e20243cc767e7b3f46364451d",
+    "manifest": "docs/dts-integration/SEN/carriers/23fbb140e0166f58ef9510144b758f28e69b6faf/manifest.json",
+    "manifestBlob": "9ad0481142ea027afd74bb242afd6b0b31ebba66",
     "historicalCarrier": "docs/dts-integration/SEN/carriers/v48-original-html-recovery/manifest.json",
     "historicalCarrierBlob": "baed38b0a517acb1afc6141d3b612d599c551544",
     "v46Archive": "DTS-SEN-V46-Gecmis-Kazanimlar-Kurtarma.zip",
     "v46Sha256": "9adc53f03e1993a5e9f1865d1a0db24f595bf796b7dd11b0b886ffc04c3d7e21",
     "v46Readback": "NOT_VERIFIED",
     "sourceManifest": "docs/sen-recovery/candidates/r68-r16/manifest.json",
-    "sourceManifestBlob": "4449627aedcd25db80687b264ee0ae2b1b5d48bc"
+    "sourceManifestBlob": "4449627aedcd25db80687b264ee0ae2b1b5d48bc",
+    "previousManifest": "docs/dts-integration/SEN/carriers/b4603bc9b362914c8d298adf665387a84a3e53aa/manifest.json",
+    "previousManifestBlob": "ec75ee4fe43b6c3e20243cc767e7b3f46364451d"
   },
   "openGates": [
-    "R19 recovered multichannel causal matching still pending",
     "Original independent V44/V46 and full Studio archive access",
     "23 labs/23 workshops/236 education-source feature reconciliation",
     "Native Node and Windows/Edge, real Q1–Q4, full regression/check/gate/package/CRC",
-    "ANA V49 ingestion; final publication"
+    "ANA V49 and V50 intake (8 distinct paths pending at last comparison); final publication"
   ],
-  "next": "Port original R19 multichannel duplicate/loss-aware causal matching within existing R19 lab without changing default R19/R20/R21 interfaces or V47 physical deadlines. Continue original V44/V46/Studio and remaining source reconciliation."
+  "next": "Reconcile 23 original labs and 236 educational sources against recovered V48 variants and current SEN candidate; recover exact independent V44/V46/Studio archives; prioritize missing source/behavior rather than new workshops."
 }
