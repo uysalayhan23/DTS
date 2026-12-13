@@ -4,19 +4,19 @@
   "owner": "Güvenlik sistemleri akademisi ve runtime",
   "status": "ADAY",
   "candidate": {
-    "commit": "715cb38b4419fbe1dd2889973188b17da6f1166d",
-    "tree": "db1dc6a76b7b753508ff2b792b25e8f20e74a058",
-    "parent": "d2a6ca39a566aafb676c2c9c1547bd99472ae3ad"
+    "commit": "e683dbffc67ce0926286babe0793ec4bddd616b2",
+    "tree": "5aec15e27b520bcfa7b5b85cf8f8c93c7b74e91d",
+    "parent": "715cb38b4419fbe1dd2889973188b17da6f1166d"
   },
-  "history": "docs/dts-integration/SEC/history/715cb38b4419fbe1dd2889973188b17da6f1166d.json",
-  "historyBlob": "0fe37c4a182b8a5a6f74435c446ca8ee1cc65e28",
-  "deltaCount": 62,
+  "history": "docs/dts-integration/SEC/history/e683dbffc67ce0926286babe0793ec4bddd616b2.json",
+  "historyBlob": "46db7e6a2d6f6ecd5ed602afd5d430b7813d3563",
+  "deltaCount": 64,
   "base": {
     "commit": "762ba4eb1320c2cb7872257cf711b033be85d235",
     "tree": "8b752f592dccf10530cbe4873db30c9eff61c26d"
   },
   "receivedIn": null,
-  "next": "ANA take latest cumulative three pending blobs, compare against last intake; affected tests and native gates remain open. Continue R27 recovery and independent product development.",
+  "next": "ANA compare and take latest cumulative five pending blobs against last intake; run affected tests; native/full gates remain open. Continue R27 recovery and independent product development.",
   "preservation": {
     "archive": null,
     "sha256": null,
@@ -351,10 +351,12 @@
       "docs/dts-integration/SEC/carriers/d2a6ca39a566aafb676c2c9c1547bd99472ae3ad/227fb78ecaf96940fbfe1fbda9251e877d2e92ba.blob",
       "docs/dts-integration/SEC/carriers/d2a6ca39a566aafb676c2c9c1547bd99472ae3ad/804e1ea0b11548a99d10942094eafbdf6c8c3219.blob",
       "docs/dts-integration/SEC/carriers/715cb38b4419fbe1dd2889973188b17da6f1166d/30662cbf89b777be200244ae455a2d31e83d3617.blob",
-      "docs/dts-integration/SEC/carriers/715cb38b4419fbe1dd2889973188b17da6f1166d/4e0baee40d28c83afd6218bb81f3f8122cb888dc.blob"
+      "docs/dts-integration/SEC/carriers/715cb38b4419fbe1dd2889973188b17da6f1166d/4e0baee40d28c83afd6218bb81f3f8122cb888dc.blob",
+      "docs/dts-integration/SEC/carriers/e683dbffc67ce0926286babe0793ec4bddd616b2/0562201966d1a92f3276181af121de50f8fd51dd.blob",
+      "docs/dts-integration/SEC/carriers/e683dbffc67ce0926286babe0793ec4bddd616b2/09abfbd72c211b85470466c223b74525e028d67d.blob"
     ]
   },
   "incrementalDeltaCount": 2,
-  "previousCandidate": "d2a6ca39a566aafb676c2c9c1547bd99472ae3ad",
+  "previousCandidate": "715cb38b4419fbe1dd2889973188b17da6f1166d",
   "previousReceivedIn": null
 }
