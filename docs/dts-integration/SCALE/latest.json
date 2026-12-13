@@ -4,28 +4,28 @@
   "owner": "Fiziksel ölçüler, terminal geometrisi, kütüphane ve çalışma uzayı oranları",
   "status": "ADAY",
   "candidate": {
-    "commit": "4c76fb783f1f85f8974b664f09a47de7bcd7efa1",
-    "tree": "9dac5544592f8ccf6ef3943bb7e342f98947e209",
-    "parent": "ec7e46eb79c0710fbdcf03002387495b65dc291b"
+    "commit": "26989d8731cd3f644129f66d333970082e86d62b",
+    "tree": "4df8089801023cf25d5df2e61ebb83d83363619d",
+    "parent": "4c76fb783f1f85f8974b664f09a47de7bcd7efa1"
   },
   "base": {
     "commit": "b2c7d6534a0427d99fafa1db155d1d89fbbb820f",
     "tree": "076cd1de72c66111366f3b4627f65e412ffe80f4"
   },
-  "history": "docs/dts-integration/SCALE/history/4c76fb783f1f85f8974b664f09a47de7bcd7efa1.json",
-  "historyBlob": "12127f953f8ce161cdda880e249363918adf0b40",
-  "previousCandidate": "ec7e46eb79c0710fbdcf03002387495b65dc291b",
-  "previousHistory": "docs/dts-integration/SCALE/history/ec7e46eb79c0710fbdcf03002387495b65dc291b.json",
+  "history": "docs/dts-integration/SCALE/history/26989d8731cd3f644129f66d333970082e86d62b.json",
+  "historyBlob": "390048f253471e4d13f78ceb7e1cbdcdea318fab",
+  "previousCandidate": "4c76fb783f1f85f8974b664f09a47de7bcd7efa1",
+  "previousHistory": "docs/dts-integration/SCALE/history/4c76fb783f1f85f8974b664f09a47de7bcd7efa1.json",
   "deltaCount": 10,
   "delta": {
-    "path": "docs/dts-integration/SCALE/carriers/4c76fb783f1f85f8974b664f09a47de7bcd7efa1/manifest.json",
-    "blob": "6700debe79960d1b32b74f02c193bc04ecce900e"
+    "path": "docs/dts-integration/SCALE/carriers/26989d8731cd3f644129f66d333970082e86d62b/manifest.json",
+    "blob": "56640cff4e384199fd163eef807cc531ecbe53ec"
   },
   "preservation": {
-    "manifest": "docs/dts-integration/SCALE/carriers/4c76fb783f1f85f8974b664f09a47de7bcd7efa1/manifest.json",
-    "previousManifest": "docs/dts-integration/SCALE/carriers/ec7e46eb79c0710fbdcf03002387495b65dc291b/manifest.json",
-    "scope": "10 cumulative exact source carriers; B72 single incremental source; prior immutable records retained."
+    "manifest": "docs/dts-integration/SCALE/carriers/26989d8731cd3f644129f66d333970082e86d62b/manifest.json",
+    "previousManifest": "docs/dts-integration/SCALE/carriers/4c76fb783f1f85f8974b664f09a47de7bcd7efa1/manifest.json",
+    "scope": "10 cumulative exact source carriers; B73 single incremental source; prior immutable records retained."
   },
-  "scope": "B72 exposes seven previously recorded Visaton FRS 8 (article 2003) drawing callouts in the measurement/report/annotation API: flange axial 4.6, front/rear diameters 71/60, horizontal slot spacing 58.5, slot size callouts 4.5/5.5 and baffle cutout diameter 73 mm. Separate measurement bases, TR/EN labels, exact B62 page-1 provenance; nonspatial documentary evidence only. No slot orientation, hole locations, machining guidance, tolerance, electrical equivalence or fit inferred. Ambiguous 83/93 callouts remain unpromoted. Existing 78×78×40 reference envelope and all other states unchanged; no new manufacturer review.",
-  "next": "B73: verify ANA B62–B72 actual cumulative source intake; continue source-confirmed model or evidenced defect; B15/WAZ5 recovery and native/full gates remain open."
+  "scope": "B73 exposes four already recorded Rittal SK 3241.100 family drawing callouts in measurement/report/annotation API: 224 mm cutout width and height, 234 mm drilling pitch, 4.5 mm diameter; distinct measurement bases, TR/EN labels, recorded B63 drawing-page provenance. Documentary and nonspatial only; no executable machining, hole positions, tolerance, fit or electrical binding. Existing 255×255×132 derived reference and T1/T2 metrics, locked legacy geometry and all other states preserved. No new manufacturer review.",
+  "next": "B74: verify ANA B62–B73 actual cumulative source intake; continue source-confirmed model or evidenced defect; B15/WAZ5 recovery and native/full gates remain open."
 }
