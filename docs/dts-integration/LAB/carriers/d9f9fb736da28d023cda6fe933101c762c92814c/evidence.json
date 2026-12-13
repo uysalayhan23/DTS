@@ -1,0 +1,23 @@
+{
+  "schema": "dts-lab-targeted-evidence-v1",
+  "candidate": {
+    "commit": "d9f9fb736da28d023cda6fe933101c762c92814c",
+    "tree": "db25133c7cac77227234581a8da8e19e29881220",
+    "parent": "bc0747f393b0dbbb60af7d1b5bfad5d6d9bdf044"
+  },
+  "base": {
+    "commit": "bc0747f393b0dbbb60af7d1b5bfad5d6d9bdf044",
+    "tree": "2c93ec3c2e9f21a76f501ebc2755ba198f3f096f"
+  },
+  "method": "Actual electrical and task models; actual UI with synthetic DOM",
+  "patched": {
+    "modelAssertionsPassed": 180,
+    "domAssertionsPassed": 6,
+    "checks": "six model fault repairs, diagnosis/hints, latest per-fault competency, bench separation, invalid record rejection, source/output short energy gates and history clearing"
+  },
+  "sourceReadback": {
+    "passed": 3,
+    "total": 3
+  },
+  "native": "NOT_RUN"
+}
