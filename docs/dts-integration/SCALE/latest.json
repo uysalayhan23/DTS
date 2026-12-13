@@ -4,28 +4,28 @@
   "owner": "Fiziksel ölçüler, terminal geometrisi, kütüphane ve çalışma uzayı oranları",
   "status": "ADAY",
   "candidate": {
-    "commit": "3d00563d56ec8e8265125576aa188bd2638b7c59",
-    "tree": "d8a44475fed9468fccb8d09146497ac6af671fde",
-    "parent": "9fce4a3bfa33baa60073992c0435bc49513a1304"
+    "commit": "deae12c693ad71de016028095cc56eaba1bb34a4",
+    "tree": "be11549b56dcefeb22dfa0a2d499bfd6d85bcff9",
+    "parent": "3d00563d56ec8e8265125576aa188bd2638b7c59"
   },
   "base": {
     "commit": "b2c7d6534a0427d99fafa1db155d1d89fbbb820f",
     "tree": "076cd1de72c66111366f3b4627f65e412ffe80f4"
   },
-  "history": "docs/dts-integration/SCALE/history/3d00563d56ec8e8265125576aa188bd2638b7c59.json",
-  "historyBlob": "13f45dccd7c2085e801f2c0fa15f27e53ce9b558",
-  "previousCandidate": "9fce4a3bfa33baa60073992c0435bc49513a1304",
-  "previousHistory": "docs/dts-integration/SCALE/history/9fce4a3bfa33baa60073992c0435bc49513a1304.json",
+  "history": "docs/dts-integration/SCALE/history/deae12c693ad71de016028095cc56eaba1bb34a4.json",
+  "historyBlob": "86e6c74b67806f8a3cce3786bb21e718106a3343",
+  "previousCandidate": "3d00563d56ec8e8265125576aa188bd2638b7c59",
+  "previousHistory": "docs/dts-integration/SCALE/history/3d00563d56ec8e8265125576aa188bd2638b7c59.json",
   "deltaCount": 10,
   "delta": {
-    "path": "docs/dts-integration/SCALE/carriers/3d00563d56ec8e8265125576aa188bd2638b7c59/manifest.json",
-    "blob": "9ff1465f54375e4938dae56374c6c656232d2dbb"
+    "path": "docs/dts-integration/SCALE/carriers/deae12c693ad71de016028095cc56eaba1bb34a4/manifest.json",
+    "blob": "59153c35ac095c60084e2b85b7a93ef7f65ef0a3"
   },
   "preservation": {
-    "manifest": "docs/dts-integration/SCALE/carriers/3d00563d56ec8e8265125576aa188bd2638b7c59/manifest.json",
-    "previousManifest": "docs/dts-integration/SCALE/carriers/9fce4a3bfa33baa60073992c0435bc49513a1304/manifest.json",
-    "scope": "10 cumulative exact carriers plus retained B33 Arduino ANA variant; cumulative B34-B43 physical metadata."
+    "manifest": "docs/dts-integration/SCALE/carriers/deae12c693ad71de016028095cc56eaba1bb34a4/manifest.json",
+    "previousManifest": "docs/dts-integration/SCALE/carriers/3d00563d56ec8e8265125576aa188bd2638b7c59/manifest.json",
+    "scope": "10 cumulative exact carriers plus retained B33 Arduino ANA variant; B44 source and manufacturer evidence."
   },
-  "scope": "B16-B42 preserved; B43 registered nominal catalogue dimension reference envelopes (front/side/top), 12 existing product records and 13 real library definitions, seventh inspector route; inherited source evidence distinguished from generic grids and CAD. No new physical product certification.",
-  "next": "B44: inspect actual ANA intake and identify a substantive uncovered material family or recoverable historical source using verified inventory; prioritize real manufacturer-backed dimensions/terminal evidence only if available. Avoid another inspector wrapper, blind source searches, or unverified electrical anchors."
+  "scope": "B44 independently checked ABB ACS800-04-0075-3 R5 nominal dimensions; 265 × 602 × 275.5 mm reference envelope with option-dependent depth and no terminal/mounting coordinates. Existing 13 mapped definitions and all electrical/legacy geometry preserved.",
+  "next": "B45: use real uncovered inventory and exact manufacturer article identity; prioritize a further physical material model (e.g. KOB ASTAR SB2 only if capacity/model dimensional variant is resolved), or accessible original recovery. Do not infer dimensions from generic photographs. Preserve B15/CAD gates."
 }
