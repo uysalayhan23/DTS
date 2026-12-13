@@ -4,28 +4,28 @@
   "owner": "Fiziksel ölçüler, terminal geometrisi, kütüphane ve çalışma uzayı oranları",
   "status": "ADAY",
   "candidate": {
-    "commit": "711ca309b223188bc77284d9dd873b669d6dfcbf",
-    "tree": "c9f641e1e2e3c2685b7eab63b880bec58a1f1a75",
-    "parent": "2598ee094ee9974cdf56d5d2eebc3df8a51d1bc8"
+    "commit": "1b4a0ae3f1fdc2161ca7f306a7534ac5f0289b23",
+    "tree": "861614405b38d06c39408b0e7cc0baeb1ac750a4",
+    "parent": "711ca309b223188bc77284d9dd873b669d6dfcbf"
   },
   "base": {
     "commit": "b2c7d6534a0427d99fafa1db155d1d89fbbb820f",
     "tree": "076cd1de72c66111366f3b4627f65e412ffe80f4"
   },
-  "history": "docs/dts-integration/SCALE/history/711ca309b223188bc77284d9dd873b669d6dfcbf.json",
-  "historyBlob": "de4349c27d38e166870a8a28b62f4f77522c48f5",
-  "previousCandidate": "2598ee094ee9974cdf56d5d2eebc3df8a51d1bc8",
-  "previousHistory": "docs/dts-integration/SCALE/history/2598ee094ee9974cdf56d5d2eebc3df8a51d1bc8.json",
+  "history": "docs/dts-integration/SCALE/history/1b4a0ae3f1fdc2161ca7f306a7534ac5f0289b23.json",
+  "historyBlob": "23db68423c7dc525adf27cd76084710cd5730b04",
+  "previousCandidate": "711ca309b223188bc77284d9dd873b669d6dfcbf",
+  "previousHistory": "docs/dts-integration/SCALE/history/711ca309b223188bc77284d9dd873b669d6dfcbf.json",
   "deltaCount": 10,
   "delta": {
-    "path": "docs/dts-integration/SCALE/carriers/711ca309b223188bc77284d9dd873b669d6dfcbf/manifest.json",
-    "blob": "f423efcc98012a0f7c3b933886f4ce0be53c6c3a"
+    "path": "docs/dts-integration/SCALE/carriers/1b4a0ae3f1fdc2161ca7f306a7534ac5f0289b23/manifest.json",
+    "blob": "2734cf6bcddbccec056fdeb3dc4733765cb5c21b"
   },
   "preservation": {
-    "manifest": "docs/dts-integration/SCALE/carriers/711ca309b223188bc77284d9dd873b669d6dfcbf/manifest.json",
-    "previousManifest": "docs/dts-integration/SCALE/carriers/2598ee094ee9974cdf56d5d2eebc3df8a51d1bc8/manifest.json",
-    "scope": "10 cumulative exact carriers plus retained B33 Arduino ANA variant; cumulative B34 DXF, B35 rail and B36 fuse/busbar references."
+    "manifest": "docs/dts-integration/SCALE/carriers/1b4a0ae3f1fdc2161ca7f306a7534ac5f0289b23/manifest.json",
+    "previousManifest": "docs/dts-integration/SCALE/carriers/711ca309b223188bc77284d9dd873b669d6dfcbf/manifest.json",
+    "scope": "10 cumulative exact carriers plus retained B33 Arduino ANA variant; cumulative B34-B37 physical metadata."
   },
-  "scope": "B16-B35 preserved; B36 manufacturer HTML dimensions for WSI 6 and Hager KN06N/KN06E, 14 existing representative definitions, 26 envelope cases; nonbinding front/side preview. Hager page titles conflict with descriptions; exact terminal identity and mounting not promoted.",
-  "next": "Batch extend independent representative envelope references for existing Eaton GDB, Siemens NH000 and TE CBS50 models with exact verified manufacturer data and explicit evidence gaps; no repetitive testing or blocked archive/CAD bridge. ANA optional inspector/native integration remains open."
+  "scope": "B16-B36 preserved; B37 three independently reviewed existing representative models: Eaton GDB-1A, Siemens 3NA3820 and TE CBS50-4P-BR; exact catalogue envelopes and supplementary drawing dimensions exposed as nonbinding front/side reference.",
+  "next": "Build a unified read-only SCALE material inspection dispatcher for existing B27-B37 reference APIs, with explicit selection and evidence-status separation, no wiring or runtime publication. Prepare ANA integration examples, avoid repeating blocked archive/CAD bridge."
 }
