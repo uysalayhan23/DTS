@@ -4,28 +4,28 @@
   "owner": "Fiziksel ölçüler, terminal geometrisi, kütüphane ve çalışma uzayı oranları",
   "status": "ADAY",
   "candidate": {
-    "commit": "bfefd35ee9f66be7e375e6ea90fc3e18c7106603",
-    "tree": "d1895e25cf11ff5a52d87f86c219a9cb11164616",
-    "parent": "1ca843e55ec157dce5fb120ce4707417ecc3cf62"
+    "commit": "f0b571c7490bdf614fdd858f9d707ec12c9c6913",
+    "tree": "046fc916705ecb52e795c7ef4a4738a7d912d80c",
+    "parent": "bfefd35ee9f66be7e375e6ea90fc3e18c7106603"
   },
   "base": {
     "commit": "b2c7d6534a0427d99fafa1db155d1d89fbbb820f",
     "tree": "076cd1de72c66111366f3b4627f65e412ffe80f4"
   },
-  "history": "docs/dts-integration/SCALE/history/bfefd35ee9f66be7e375e6ea90fc3e18c7106603.json",
-  "historyBlob": "3f059eb304ba5dc056d83004ca84c8a0d5e32e34",
-  "previousCandidate": "1ca843e55ec157dce5fb120ce4707417ecc3cf62",
-  "previousHistory": "docs/dts-integration/SCALE/history/1ca843e55ec157dce5fb120ce4707417ecc3cf62.json",
+  "history": "docs/dts-integration/SCALE/history/f0b571c7490bdf614fdd858f9d707ec12c9c6913.json",
+  "historyBlob": "658fb55b8f0fb5ec7245257424a6e6e206d60f0e",
+  "previousCandidate": "bfefd35ee9f66be7e375e6ea90fc3e18c7106603",
+  "previousHistory": "docs/dts-integration/SCALE/history/bfefd35ee9f66be7e375e6ea90fc3e18c7106603.json",
   "deltaCount": 10,
   "delta": {
-    "path": "docs/dts-integration/SCALE/carriers/bfefd35ee9f66be7e375e6ea90fc3e18c7106603/manifest.json",
-    "blob": "6a9a33f398c491d931d8b4230316ff83d24fcbb7"
+    "path": "docs/dts-integration/SCALE/carriers/f0b571c7490bdf614fdd858f9d707ec12c9c6913/manifest.json",
+    "blob": "e12b27e54d74c9ed0d3b96f545c368a6799bbe7b"
   },
   "preservation": {
-    "manifest": "docs/dts-integration/SCALE/carriers/bfefd35ee9f66be7e375e6ea90fc3e18c7106603/manifest.json",
-    "previousManifest": "docs/dts-integration/SCALE/carriers/1ca843e55ec157dce5fb120ce4707417ecc3cf62/manifest.json",
-    "scope": "10 cumulative exact source carriers and retained ANA Arduino merge; B52 two model references."
+    "manifest": "docs/dts-integration/SCALE/carriers/f0b571c7490bdf614fdd858f9d707ec12c9c6913/manifest.json",
+    "previousManifest": "docs/dts-integration/SCALE/carriers/bfefd35ee9f66be7e375e6ea90fc3e18c7106603/manifest.json",
+    "scope": "10 cumulative exact source carriers and retained ANA Arduino merge; B53 discrepancy-aware reference."
   },
-  "scope": "B52 two compatible exact models: Baumer IFRM 12P1702/L article 10214390 nominal 12×12×40 mm; Pepperl+Fuchs NBB5-18GM50-E2-T-V1 nominal 18×18×69 mm. Manufacturer datasheet screenshots and mechanical tables reviewed, nuts/cable/mating plug excluded, no fit/terminal geometry; 23 mapped definitions; numeric same-basis comparison only.",
-  "next": "B53: verify actual ANA intake B50–B52; select uncovered exact model (wenglor I12H003 or other evidenced model), preserve XS112 discrepancy and B15/WAZ5 recovery/native gates. Single complete current handoff with FINAL LOCKED protocol."
+  "scope": "B53 wenglor I12H003 exact model drawing nominal 12×12×44.5 mm; official model PDF version 0 p.1 screenshot and official 2024 system overview p.2 screenshot show unresolved 44.5 vs 46 mm difference. Separate measurement basis and bilingual warning; 24 mapped definitions, no installed fit/terminal coordinates.",
+  "next": "B54: verify actual ANA intake B50–B53, choose uncovered exact model from actual inventory, retain I12H003 and XS112 discrepancies, preserve B15/WAZ5 recovery and native acceptance gates. Single complete handoff with FINAL LOCKED protocol."
 }
