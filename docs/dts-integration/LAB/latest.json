@@ -4,39 +4,39 @@
   "owner": "Motorlar ve transformatörler: deney, model, CGI ve pedagojik kaynaklar",
   "status": "ADAY",
   "candidate": {
-    "commit": "7db3f1fbd59ecb441a962a072b4a72d39a493419",
-    "tree": "6e5af95858ef5e5cd654ac23cdfb1209228cae99",
-    "parent": "2f778f6b1465288b199d3259ed0623bfa3fdfd12"
+    "commit": "93c691c27dce529573fd026033a28a5b3775cb66",
+    "tree": "1230124c55f715bdfd515a75458f660db8c8c112",
+    "parent": "7db3f1fbd59ecb441a962a072b4a72d39a493419"
   },
-  "history": "docs/dts-integration/LAB/history/7db3f1fbd59ecb441a962a072b4a72d39a493419.json",
-  "historyBlob": "ab531abe2ef64f9b39e02bad9a7ca49267e4fb5c",
-  "previousCandidate": "2f778f6b1465288b199d3259ed0623bfa3fdfd12",
+  "history": "docs/dts-integration/LAB/history/93c691c27dce529573fd026033a28a5b3775cb66.json",
+  "historyBlob": "91bc17526a5bf17e0c829205ac508216220a62b1",
+  "previousCandidate": "7db3f1fbd59ecb441a962a072b4a72d39a493419",
   "previousReceivedIn": "b9f7136048411a141e3c5ca6b952aa32e45f65bb",
   "previousK4DeltaCount": 62,
   "incrementalDeltaCount": 1,
   "deltaCount": 1,
   "delta": {
-    "path": "docs/dts-integration/LAB/carriers/7db3f1fbd59ecb441a962a072b4a72d39a493419/delta.json",
-    "blob": "4d181678409b113f9a4fcd11dc9026585fb1476f",
+    "path": "docs/dts-integration/LAB/carriers/93c691c27dce529573fd026033a28a5b3775cb66/delta.json",
+    "blob": "956aa8eeffc09c6e899641556c738c67e7a12ff5",
     "count": 1,
-    "pendingCount": 1
+    "pendingCount": 2
   },
   "preservation": {
     "archive": "DTS-LAB-Gecmis-Kazanimlar-R11-R12-Kurtarma.zip",
     "sha256": "532d25e3ab08e7cf0362cd51b4ac1546aabc4402c21d619b1e06fe525194fde8",
-    "locator": "docs/dts-integration/LAB/carriers/7db3f1fbd59ecb441a962a072b4a72d39a493419/manifest.json",
-    "manifestBlob": "ec8b7d242bba036f3e4034b9e51bfff0fcf00072",
+    "locator": "docs/dts-integration/LAB/carriers/93c691c27dce529573fd026033a28a5b3775cb66/manifest.json",
+    "manifestBlob": "30a2a723fa4b3cfadad9421a6566791f379124be",
     "individualOriginalVariants": 89,
-    "previousManifest": "docs/dts-integration/LAB/carriers/2f778f6b1465288b199d3259ed0623bfa3fdfd12/manifest.json",
+    "previousManifest": "docs/dts-integration/LAB/carriers/7db3f1fbd59ecb441a962a072b4a72d39a493419/manifest.json",
     "readback": "verify remote after expected-HEAD update"
   },
   "receivedIn": null,
-  "next": "Evaluate five embedded R11 workshop internal model/DOM interactions, record isolation and navigation in current R12; verify ANA exact receipt of guided-main test. Preserve original sources, no duplicate runtime; native gates remain open.",
+  "next": "Reconcile historical standalone entry/return contracts with current ANA navigation, inspect EDU11 original fixture mismatch and produce separate source-compatible test if needed; verify ANA receipt of both pending tests. Do not repeat passed synthetic flows without cause.",
   "openGates": [
-    "R11 embedded internal workshop DOM/model interactions and storage isolation NOT_RUN; outer launch only synthetic",
+    "Native browser iframe sandbox, actual persistent storage and focus/layout/timers NOT_RUN; five embedded internal flows now exercised only in synthetic DOM",
     "Historical standalone navigation mapping; EDU11 original fixture reconciliation",
     "Native Node/full regression/check/gate/package/CRC/Windows Edge file:// and CGI Q1–Q4 NOT_RUN",
     "R13–R54 and RECOVERY R19/R20 only on new original access evidence"
   ],
-  "pendingCount": 1
+  "pendingCount": 2
 }

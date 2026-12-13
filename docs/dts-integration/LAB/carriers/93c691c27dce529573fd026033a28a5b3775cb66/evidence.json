@@ -1,0 +1,42 @@
+{
+  "schema": "dts-lab-scoped-evidence-v1",
+  "candidate": {
+    "commit": "93c691c27dce529573fd026033a28a5b3775cb66",
+    "tree": "1230124c55f715bdfd515a75458f660db8c8c112",
+    "parent": "7db3f1fbd59ecb441a962a072b4a72d39a493419"
+  },
+  "files": 5033,
+  "added": 1,
+  "replaced": 0,
+  "deleted": 0,
+  "treeMismatch": 0,
+  "source": {
+    "path": "tests/tutorial-labs-edu15-r12-workshop-internal.test.cjs",
+    "sha": "6e722fd19ca5459506e34eef806d37d121d85897",
+    "sha256": "55411b7904e141a36ff704bd4feaf6ef566ac264791a211ef65530e909ffe9a4",
+    "bytes": 5030
+  },
+  "tests": {
+    "result": "5/5 V8 synthetic DOM callbacks; 44 guided lessons (9 wiring,8 threephase,5 vector,11 dynamic,11 magnetics); all actual inline scripts, original visual relocation and identity, teach/reveal/action/result, retry/next restoration, portable expert link suppressed and zero mocked storage calls. Native NOT_RUN.",
+    "positive": "5 callbacks, 44 lessons, 55 actual inline scripts; five first-lesson retries; model result status and visual parent restoration",
+    "fixture": "Existing offline DOM helper extended with browser-like string append, dataset and element properties. First magnetic initialization failed on synthetic append(string), corrected adapter only. Blank location search adapter, non-running timers. No product edits.",
+    "native": "NOT_RUN",
+    "limits": "Synthetic DOM; no physical layout, actual browser sandbox, native persistent storage or real timer scheduling. Model result presence, not independently recomputed every numeric value."
+  },
+  "received": {
+    "anaChecked": {
+      "commit": "b9f7136048411a141e3c5ca6b952aa32e45f65bb",
+      "tree": "305c82f60e1c518d35d4c088ee1f19691d6b7002",
+      "receivedLAB": "ac4a88c3539a6f6598ec6579540ec44525ea7165",
+      "note": "Prior guided-main test absent; workshop-launch test exact from previous check; no full candidate receipt claim."
+    },
+    "priorExact": 0,
+    "newPending": 2
+  },
+  "open": [
+    "Native browser iframe sandbox, actual persistent storage and focus/layout/timers NOT_RUN; five embedded internal flows now exercised only in synthetic DOM",
+    "Historical standalone navigation mapping; EDU11 original fixture reconciliation",
+    "Native Node/full regression/check/gate/package/CRC/Windows Edge file:// and CGI Q1–Q4 NOT_RUN",
+    "R13–R54 and RECOVERY R19/R20 only on new original access evidence"
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "schema": "dts-lab-incremental-delta-v1",
+  "base": {
+    "commit": "7db3f1fbd59ecb441a962a072b4a72d39a493419",
+    "tree": "6e5af95858ef5e5cd654ac23cdfb1209228cae99"
+  },
+  "candidate": {
+    "commit": "93c691c27dce529573fd026033a28a5b3775cb66",
+    "tree": "1230124c55f715bdfd515a75458f660db8c8c112",
+    "parent": "7db3f1fbd59ecb441a962a072b4a72d39a493419"
+  },
+  "scope": [
+    {
+      "path": "tests/tutorial-labs-edu15-r12-workshop-internal.test.cjs",
+      "before": null,
+      "after": {
+        "sha": "6e722fd19ca5459506e34eef806d37d121d85897",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anaBefore": null,
+      "anaStatus": "apply"
+    }
+  ],
+  "priorPending": [
+    {
+      "path": "tests/tutorial-labs-edu15-r12-guided-main.test.cjs",
+      "before": null,
+      "after": {
+        "sha": "6692cb4c75242e785d8f123ca39ea0807c51bd97",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anaBefore": null,
+      "anaStatus": "apply"
+    }
+  ],
+  "cumulativePending": [
+    {
+      "path": "tests/tutorial-labs-edu15-r12-guided-main.test.cjs",
+      "before": null,
+      "after": {
+        "sha": "6692cb4c75242e785d8f123ca39ea0807c51bd97",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anaBefore": null,
+      "anaStatus": "apply"
+    },
+    {
+      "path": "tests/tutorial-labs-edu15-r12-workshop-internal.test.cjs",
+      "before": null,
+      "after": {
+        "sha": "6e722fd19ca5459506e34eef806d37d121d85897",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anaBefore": null,
+      "anaStatus": "apply"
+    }
+  ],
+  "anaChecked": {
+    "commit": "b9f7136048411a141e3c5ca6b952aa32e45f65bb",
+    "tree": "305c82f60e1c518d35d4c088ee1f19691d6b7002",
+    "receivedLAB": "ac4a88c3539a6f6598ec6579540ec44525ea7165",
+    "note": "Prior guided-main test absent; workshop-launch test exact from previous check; no full candidate receipt claim."
+  },
+  "pendingCount": 2,
+  "conflicts": [],
+  "semanticSatisfied": [],
+  "receivedPrior": {
+    "exact": 0,
+    "merged": 0
+  }
+}
