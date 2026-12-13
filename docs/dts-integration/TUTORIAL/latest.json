@@ -4,18 +4,18 @@
   "owner": "1686 dersin kaynak temelli toplu geliştirilmesi",
   "status": "ADAY",
   "candidate": {
-    "commit": "9abff84f14515bb5270d54996b0dc29a89ec9cdb",
-    "tree": "f38022f0b7aed27866f5ec845e15caec8a80e77b",
-    "parent": "7b574e008433272b2ab77b4b38fe11c91e4ef593"
+    "commit": "1dc9475bb8541c5c3e451fb40ed183a4319c9962",
+    "tree": "a12fb2b96a0f73f3411152c7bafc9e3ac3d70a5c",
+    "parent": "9abff84f14515bb5270d54996b0dc29a89ec9cdb"
   },
-  "history": "docs/dts-integration/TUTORIAL/history/9abff84f14515bb5270d54996b0dc29a89ec9cdb.json",
-  "historyBlob": "63ccbb058ea78d22c428fb5e383c70c3b04794d4",
+  "history": "docs/dts-integration/TUTORIAL/history/1dc9475bb8541c5c3e451fb40ed183a4319c9962.json",
+  "historyBlob": "11f205981b63eb30bbb125c8d363ef93f16938b3",
   "deltaCount": 80,
   "reportedUniqueDeveloped": 936,
   "actualSourceComparisonChangedCount": 936,
-  "previousCandidate": "7b574e008433272b2ab77b4b38fe11c91e4ef593",
+  "previousCandidate": "9abff84f14515bb5270d54996b0dc29a89ec9cdb",
   "receivedIn": null,
-  "next": "BATCH24: select next undeveloped source-specific lessons by actual registry and verified textbook evidence; retain all prior gates and 1686 historic target reconciliation.",
+  "next": "BATCH25: continue remaining op-amp outline applications, check actual topology and source evidence; defer mismatched digital arithmetic outlines for proper native topology rather than count them as analog lessons.",
   "incrementalDeltaCount": 1,
   "previousReceivedIn": "b64113077970214ac4bfa9dfee53cf796187c14e",
   "preservation": {
@@ -594,5 +594,23 @@
     "registryArray": 1655,
     "registryById": 1656,
     "prior1091AllPresent": true
+  },
+  "batch24": {
+    "supplementalCandidateCount": 10,
+    "cumulativeSupplementalCandidateCount": 172,
+    "combinedCandidateCount": 1108,
+    "sourceBasedAcceptedIncrement": 0,
+    "carrier": "docs/dts-integration/TUTORIAL/carriers/1dc9475bb8541c5c3e451fb40ed183a4319c9962/da74b14777336a6deb88393814ab785e0986c25c.blob",
+    "sourceBlob": "da74b14777336a6deb88393814ab785e0986c25c",
+    "previousHistory": "docs/dts-integration/TUTORIAL/history/9abff84f14515bb5270d54996b0dc29a89ec9cdb.json",
+    "previousHistoryBlob": "63ccbb058ea78d22c428fb5e383c70c3b04794d4",
+    "orderedV8": "61/61 PASS",
+    "negativeGuards": "8/8 PASS",
+    "sourceTextChecked": 10,
+    "ownTextbookFiguresInspected": 0,
+    "native": "NOT_RUN",
+    "registryArray": 1655,
+    "registryById": 1656,
+    "prior1098AllPresent": true
   }
 }
