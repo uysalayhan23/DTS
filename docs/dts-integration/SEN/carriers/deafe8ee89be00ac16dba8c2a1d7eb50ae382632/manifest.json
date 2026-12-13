@@ -1,0 +1,86 @@
+{
+  "schema": "dts-sen-carrier-v1",
+  "candidate": {
+    "commit": "deafe8ee89be00ac16dba8c2a1d7eb50ae382632",
+    "tree": "ef9bc086feaf5ca443e92345091541e0edc0fbc1",
+    "parent": "da376ccef1c2780c40e84322cdb5119b62e70387"
+  },
+  "base": {
+    "commit": "da376ccef1c2780c40e84322cdb5119b62e70387",
+    "tree": "5df1ef0afe92c0f6ea47c7565c21ee4d6c86dbe7"
+  },
+  "entries": [
+    {
+      "path": "dist/sensor-lab-sen14r19.js",
+      "before": {
+        "sha": "aa4a73959f6003072777340082502b6b79e3ed63",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "3ace41ea0556852e01f9a84e2ff189072753a048",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "sha256": "b80c14fb687e1af3ebd748ecf4caf2249b526b3edd1f464cc232619dba0b5afe",
+      "anchor": "docs/dts-integration/SEN/carriers/deafe8ee89be00ac16dba8c2a1d7eb50ae382632/3ace41ea0556852e01f9a84e2ff189072753a048.blob"
+    },
+    {
+      "path": "tests/sensor-lab-sen14r19-alarm-log.test.cjs",
+      "before": null,
+      "after": {
+        "sha": "feab0563c91cbdf6906f2c6389bd95b11244b567",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "sha256": "eb838a5dc68f01ba80d6d8d3dc0efe6e378c0191cfa70a3b8ac6269b03883e8f",
+      "anchor": "docs/dts-integration/SEN/carriers/deafe8ee89be00ac16dba8c2a1d7eb50ae382632/feab0563c91cbdf6906f2c6389bd95b11244b567.blob"
+    }
+  ],
+  "incremental": [
+    {
+      "path": "dist/sensor-lab-sen14r19.js",
+      "before": {
+        "sha": "aa4a73959f6003072777340082502b6b79e3ed63",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "3ace41ea0556852e01f9a84e2ff189072753a048",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "sha256": "b80c14fb687e1af3ebd748ecf4caf2249b526b3edd1f464cc232619dba0b5afe",
+      "anchor": "docs/dts-integration/SEN/carriers/deafe8ee89be00ac16dba8c2a1d7eb50ae382632/3ace41ea0556852e01f9a84e2ff189072753a048.blob"
+    },
+    {
+      "path": "tests/sensor-lab-sen14r19-alarm-log.test.cjs",
+      "before": null,
+      "after": {
+        "sha": "feab0563c91cbdf6906f2c6389bd95b11244b567",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "sha256": "eb838a5dc68f01ba80d6d8d3dc0efe6e378c0191cfa70a3b8ac6269b03883e8f",
+      "anchor": "docs/dts-integration/SEN/carriers/deafe8ee89be00ac16dba8c2a1d7eb50ae382632/feab0563c91cbdf6906f2c6389bd95b11244b567.blob"
+    }
+  ],
+  "incrementalCount": 2,
+  "cumulativePendingCount": 2,
+  "previousReceipt": {
+    "candidate": "da376ccef1c2780c40e84322cdb5119b62e70387",
+    "checkedIn": "8f0ae0ba55786f74335b79b74d16a5f26200127c",
+    "exact": 5,
+    "total": 5
+  },
+  "pendingBase": {
+    "commit": "8f0ae0ba55786f74335b79b74d16a5f26200127c",
+    "tree": "9329f28087edea0937848bdf7cfb257046ffb7eb"
+  },
+  "previousManifest": "docs/dts-integration/SEN/carriers/da376ccef1c2780c40e84322cdb5119b62e70387/manifest.json",
+  "policy": {
+    "path": "docs/dts-integration/SEN/CONTEXT_OPTIMIZATION_V1_1.md",
+    "blob": "f9079803e9a37db5e86e68d9f54c0b3bf2bab81f",
+    "note": "historical; final user protocol governs"
+  }
+}
