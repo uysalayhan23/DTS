@@ -445,6 +445,27 @@
     }
   ],
   "latestLaneIntake": {
+    "candidate": "da5b0d2c2578a80884e5ed464a262d2d5536e2bd",
+    "history": "docs/dts-integration/ANA/history/da5b0d2c2578a80884e5ed464a262d2d5536e2bd.json",
+    "received": {
+      "LAB": "93c691c27dce529573fd026033a28a5b3775cb66",
+      "SEN": "954c83b6ef9df645f9959330f143be508e3ce03c",
+      "SEC": "9a6e174816037f06d2ae59c2be5c69d1653cba5c",
+      "SCALE": "deae12c693ad71de016028095cc56eaba1bb34a4",
+      "TUTORIAL": "c4821a6cc84559069847f1d4d61bc09d3db502c3"
+    },
+    "scope": {
+      "LAB": "Two exact guided-main and workshop-internal tests. 8/8 actual-source synthetic cases, 992 per-case assertions, including 36 motor/transformer guided lessons and 44 embedded workshop lessons.",
+      "SEN": "V61 four exact sources; dry and historical presets 2/2, 35 assertions actual-source V8 synthetic DOM/model.",
+      "SEC": "No new intake; 4/4 actual-source inspector geometry/ray/registry cases, 17 assertions; SEC-4-05 registry selection tested, native assembly/render visual acceptance open.",
+      "SCALE": "No new intake; ANA state point-pair correction and B44 ABB R5 exact identity, no manufactured coordinates.",
+      "TUTORIAL": "BATCH07 AA exact one source; syntax PASS, specialist historical 31/61 only; AB mismatch and integrated loader open; unique 936 unchanged."
+    },
+    "exact": 7,
+    "merged": 2,
+    "native": "NOT_RUN"
+  },
+  "previousLaneIntake": {
     "candidate": "b9f7136048411a141e3c5ca6b952aa32e45f65bb",
     "history": "docs/dts-integration/ANA/history/b9f7136048411a141e3c5ca6b952aa32e45f65bb.json",
     "received": {
@@ -463,26 +484,6 @@
     },
     "exact": 12,
     "merged": 1,
-    "native": "NOT_RUN"
-  },
-  "previousLaneIntake": {
-    "candidate": "63153f7b9e7300acc3a08a3cfc607082d5dbb7d6",
-    "received": {
-      "LAB": "ac4a88c3539a6f6598ec6579540ec44525ea7165",
-      "SEN": "2320d91ca7098d9a8bcaefe610f46a49abe73a59",
-      "SEC": "9365f18c00ead2b1a3d8709e9128c3e4ee9560fe",
-      "SCALE": "3d00563d56ec8e8265125576aa188bd2638b7c59",
-      "TUTORIAL": "ec15b5c36966ea8e06a7d258866a098ba1cf6684"
-    },
-    "scope": {
-      "LAB": "Two original R12 tests preserved; specialist 5/5 and 11/11 historical; execution not repeated",
-      "SEN": "V58/V59 seven exact sources; specialist historical feedback 13/13; native NOT_RUN",
-      "SEC": "One precision regression test updated by specialist; historical 49 assertions not repeated",
-      "SCALE": "B42/B43 exact; seventh registered envelope route exposed through actual materialInspectorState, existing routes retained",
-      "TUTORIAL": "BATCH02–04 four exact sources; historical 28/61 loader then layer Y conflict, no new lesson count"
-    },
-    "exact": 15,
-    "merged": 2,
     "native": "NOT_RUN"
   }
 }
