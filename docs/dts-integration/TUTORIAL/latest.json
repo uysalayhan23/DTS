@@ -4,18 +4,18 @@
   "owner": "1686 dersin kaynak temelli toplu geliştirilmesi",
   "status": "ADAY",
   "candidate": {
-    "commit": "5b5e26473205d4e345629342592098896e953f7d",
-    "tree": "26bdac55bdbe1fdb03e1465482594575ce64985e",
-    "parent": "d6a8edd2d8b7ec965396844ae242926cb552b847"
+    "commit": "862b050037c3ca55e3ca2a59e9e5d5ad355c2b2d",
+    "tree": "321ac61a47eb1bcb1b68de08b1761cf08ae8d030",
+    "parent": "5b5e26473205d4e345629342592098896e953f7d"
   },
-  "history": "docs/dts-integration/TUTORIAL/history/5b5e26473205d4e345629342592098896e953f7d.json",
-  "historyBlob": "a17dc081742f096db6cb6fb20d68efbc0f730c55",
+  "history": "docs/dts-integration/TUTORIAL/history/862b050037c3ca55e3ca2a59e9e5d5ad355c2b2d.json",
+  "historyBlob": "de94b51fb251c3f7e6fa4d0af17a11f81969875b",
   "deltaCount": 80,
   "reportedUniqueDeveloped": 936,
   "actualSourceComparisonChangedCount": 936,
-  "previousCandidate": "d6a8edd2d8b7ec965396844ae242926cb552b847",
+  "previousCandidate": "5b5e26473205d4e345629342592098896e953f7d",
   "receivedIn": null,
-  "next": "BATCH27: source-based remaining op-amp outline 043 onward; LDR/NTC Temrin 42/43 exist outside this outline sequence, inspect actual registry IDs and avoid duplicate counting; keep native/physical/independent acceptance open.",
+  "next": "BATCH28: inspect source text and actual digital arithmetic outline graphs 046–054; replace stale analog learner guidance with topology-specific digital lessons only where original acceptance and source identity are preserved; inspect unused CMOS inputs and comparator cascade without claiming native acceptance.",
   "incrementalDeltaCount": 1,
   "previousReceivedIn": "b64113077970214ac4bfa9dfee53cf796187c14e",
   "preservation": {
@@ -699,5 +699,54 @@
       "archiveSha256": "3dbad103ec6bf2c570d14094d69c7849bdb2eb886c576e893bb8102fc384cc55"
     },
     "next": "BATCH27: source-based remaining op-amp outline 043 onward; LDR/NTC Temrin 42/43 exist outside this outline sequence, inspect actual registry IDs and avoid duplicate counting; keep native/physical/independent acceptance open."
+  },
+  "batch27": {
+    "supplementalCandidateCount": 4,
+    "cumulativeSupplementalCandidateCount": 187,
+    "combinedCandidateCount": 1123,
+    "remaining": 533,
+    "sourceBasedAcceptedIncrement": 0,
+    "carrier": "docs/dts-integration/TUTORIAL/carriers/862b050037c3ca55e3ca2a59e9e5d5ad355c2b2d/69540e681b050d629b9b7821a3db0d6ab69fcf8f.blob",
+    "sourceBlob": "69540e681b050d629b9b7821a3db0d6ab69fcf8f",
+    "previousHistory": "docs/dts-integration/TUTORIAL/history/5b5e26473205d4e345629342592098896e953f7d.json",
+    "previousHistoryBlob": "a17dc081742f096db6cb6fb20d68efbc0f730c55",
+    "orderedV8": "61/61 PASS (exact B26 ordered source tree checked; B27 final-layer delta executed and remote byte-exact readback)",
+    "negativeGuards": "4/4 PASS against source-derived registry snapshots",
+    "native": "NOT_RUN",
+    "sourceTextChecked": 4,
+    "ownTextbookFiguresInspected": 0,
+    "sourceTopologyEquivalenceVerified": false,
+    "registryArray": 1655,
+    "registryById": 1656,
+    "priorRegistryUnchangedExcept4": 1652,
+    "protectedFieldsUnchangedFor4": [
+      "project",
+      "steps",
+      "quiz",
+      "pedagogyReview"
+    ],
+    "ids": [
+      "opamp-apps-outline-043",
+      "opamp-apps-outline-044",
+      "sensor-analog-apps-outline-054",
+      "sensor-analog-apps-outline-055"
+    ],
+    "findings": [
+      "LDR source topology polarity differs",
+      "NTC bias shifts ideal threshold to 12.57 V / 9.09 kΩ",
+      "rectifier is non-equivalent DC single-diode model; spare B channel termination absent",
+      "Schmitt trigger ideal 14.55/9.45 V thresholds; physical output and source resistance not verified"
+    ],
+    "sourceBundleProof": {
+      "scope": "temporary unreferenced Git blobs containing actual ordered sources used to overcome Code Mode call limit",
+      "blobs": [
+        "ff7f31f0e99b26d0857570fe7f8daa558e18295f",
+        "69a8c81745cb4b607c5c7b639f64780ce2322918",
+        "06d80b3d9ba77e4e39d48b7bc98f177cd437df7f",
+        "5b9101652d922859258637fe3f829ac30f2d7a52"
+      ],
+      "archiveSha256": "3dbad103ec6bf2c570d14094d69c7849bdb2eb886c576e893bb8102fc384cc55"
+    },
+    "next": "BATCH28: inspect source text and actual digital arithmetic outline graphs 046–054; replace stale analog learner guidance with topology-specific digital lessons only where original acceptance and source identity are preserved; inspect unused CMOS inputs and comparator cascade without claiming native acceptance."
   }
 }
