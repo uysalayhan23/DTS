@@ -4,28 +4,28 @@
   "owner": "Fiziksel ölçüler, terminal geometrisi, kütüphane ve çalışma uzayı oranları",
   "status": "ADAY",
   "candidate": {
-    "commit": "83f95ce9bafdb64e0861b5b66d1627497c20c163",
-    "tree": "96f45c627f617bf4b79d42dd7b486609edd63f00",
-    "parent": "cc2d12e4e0675d253e16b0b8e2abff0e788982ff"
+    "commit": "2f35051360e7d25f3885cab3892f907b26248332",
+    "tree": "3b7973dbc8804babc9a29bc0c9b4d1987d69730b",
+    "parent": "83f95ce9bafdb64e0861b5b66d1627497c20c163"
   },
   "base": {
     "commit": "b2c7d6534a0427d99fafa1db155d1d89fbbb820f",
     "tree": "076cd1de72c66111366f3b4627f65e412ffe80f4"
   },
-  "history": "docs/dts-integration/SCALE/history/83f95ce9bafdb64e0861b5b66d1627497c20c163.json",
-  "historyBlob": "1bba010f2dd6284be2390fd54b782a4c1f1679fc",
-  "previousCandidate": "cc2d12e4e0675d253e16b0b8e2abff0e788982ff",
-  "previousHistory": "docs/dts-integration/SCALE/history/cc2d12e4e0675d253e16b0b8e2abff0e788982ff.json",
+  "history": "docs/dts-integration/SCALE/history/2f35051360e7d25f3885cab3892f907b26248332.json",
+  "historyBlob": "c50f759238ad3d292ff823f85b5a419dcc7af300",
+  "previousCandidate": "83f95ce9bafdb64e0861b5b66d1627497c20c163",
+  "previousHistory": "docs/dts-integration/SCALE/history/83f95ce9bafdb64e0861b5b66d1627497c20c163.json",
   "deltaCount": 10,
   "delta": {
-    "path": "docs/dts-integration/SCALE/carriers/83f95ce9bafdb64e0861b5b66d1627497c20c163/manifest.json",
-    "blob": "e820bea82a3c24a5ede754a1292806369b1bdcde"
+    "path": "docs/dts-integration/SCALE/carriers/2f35051360e7d25f3885cab3892f907b26248332/manifest.json",
+    "blob": "ac9aa0f4bc012c40b6e8d8ae97fd64254d7cd930"
   },
   "preservation": {
-    "manifest": "docs/dts-integration/SCALE/carriers/83f95ce9bafdb64e0861b5b66d1627497c20c163/manifest.json",
-    "previousManifest": "docs/dts-integration/SCALE/carriers/cc2d12e4e0675d253e16b0b8e2abff0e788982ff/manifest.json",
-    "scope": "10 cumulative exact source carriers and retained ANA Arduino merge; B59 GMTCNT family body envelopes."
+    "manifest": "docs/dts-integration/SCALE/carriers/2f35051360e7d25f3885cab3892f907b26248332/manifest.json",
+    "previousManifest": "docs/dts-integration/SCALE/carriers/83f95ce9bafdb64e0861b5b66d1627497c20c163/manifest.json",
+    "scope": "10 cumulative exact source carriers; B60 one incremental source, B59 and earlier immutable records retained."
   },
-  "scope": "B59 22 GMTCNT model definitions: eight GLC CPUs and fourteen GXM modules. Manufacturer family drawings GLC pp.3/6 and GXM pp.2/3 visually reviewed; GLC 52×91×64.3 mm, GXM 25.3×91×63.9 mm. Family body dimensions only, projecting BUS connectors and lugs excluded; individual revision and maximum extent not established. GXM-06AN excluded (absent from mechanical manual); 2026 catalogue text cross-check, screenshot unavailable. No electrical or mounting change. 171 registered definitions.",
-  "next": "B60: verify ANA actual B56–B59 intake; select next source-confirmed model; retain 171 registered definitions and GMTCNT family limits, GXM-06AN excluded, previous discrepancy and legacy locks, B15/WAZ5 recovery and native gates. FINAL LOCKED single complete transfer."
+  "scope": "B60 Siemens 3NP1133-1CA10 exact article nominal catalogue reference 105.8 × 202 × 86.5 mm; drawing depth 86.3 mm unresolved, no tolerance or maximum extent inferred. Manufacturer-authored distributor PDF pp.3–4 visually inspected, official PDF unavailable. Three-pole NH00/NH000, mounting plate, no handle travel/terminal coordinates/fit. 172 registered definitions; educational layout and prior gains unchanged.",
+  "next": "B61: verify ANA B60 intake against B59 exact source; choose next source-confirmed exact model, retain 172 registered definitions and all prior restrictions/discrepancies; B15/WAZ5 recovery, native and full acceptance open. Use FINAL LOCKED verified Library current file and compact pointer."
 }
