@@ -1,0 +1,64 @@
+{
+  "schema": "dts-lab-evidence-v1",
+  "candidate": {
+    "commit": "2fb1d34d2d27963abe2ba6fa4d9382d3aba7af73",
+    "tree": "3bd3537a6ea3768094c5ea3680a3dced6d710926",
+    "parent": "0f780b88b6072e53ac33f67165153f4d93fdb334"
+  },
+  "files": {
+    "before": 5016,
+    "after": 5017,
+    "changed": 2,
+    "added": 1,
+    "deleted": 0
+  },
+  "scope": "Exact original R11 EDU01–07 main teaching helpers and calls; 15 reversible source anchors, 75,616 source characters in helper blocks, no model or storage replacement. One targeted regression test.",
+  "tests": [
+    {
+      "name": "Before/after calcMotor/calcTransformer",
+      "pass": 10,
+      "fail": 0,
+      "engine": "V8 exact JSON comparison"
+    },
+    {
+      "name": "Main EDU01–07 targeted test file",
+      "pass": 13,
+      "fail": 0,
+      "engine": "V8 CommonJS/assert/selector stand-in; not Node native or real DOM",
+      "note": "Initial stand-in lacked nested querySelector; six harness errors corrected without runtime change. Final 13/13 includes read-only model result equality."
+    }
+  ],
+  "edu15": {
+    "canonical": "dist/lab-k4/education/edu15-r12.html",
+    "blob": "f5740a7d8c915f2cac28d8ed2bdc986f3142d905",
+    "verifiedExactModules": [
+      {
+        "name": "baslangic.js",
+        "blob": "1595c1e322977d7bda980273a368efea5101f498",
+        "where": "inline"
+      },
+      {
+        "name": "rehber.js",
+        "blob": "43a5fcbfc10a34b695f978b3ebb5d14c351a05ca",
+        "where": "inline"
+      },
+      {
+        "name": "edu15r11.js",
+        "blob": "8dfb5e8e5f781135cc824adc417c0affab0e19d0",
+        "where": "five decoded workshop pages"
+      },
+      {
+        "name": "edu15r12.js",
+        "blob": "d64dfc1e2ae0df44cd33bbcacc6942a929676906",
+        "where": "dynamic and magnetics decoded pages"
+      }
+    ],
+    "portableRoutes": "Source has embedded main guided and five workshop routes. No new duplicate course or free-workbench page added; old R11 free route remains preserved in carrier, canonical ANA route decision and real acceptance open."
+  },
+  "limitations": [
+    "Standalone EDU01–07 historical differences not yet fully reconciled; seven original test files remain preserved but not activated or run",
+    "Native Node, real DOM, Windows/Edge, file:// and full regression not run",
+    "EDU15 R13–54 and RECOVERY archives remain unresolved"
+  ],
+  "anaConflicts": []
+}
