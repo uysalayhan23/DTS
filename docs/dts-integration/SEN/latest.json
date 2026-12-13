@@ -4,27 +4,27 @@
   "owner": "Sensör mühendisliği, deneyler, modeller, CGI",
   "status": "ADAY",
   "candidate": {
-    "commit": "23fbb140e0166f58ef9510144b758f28e69b6faf",
-    "tree": "a08b31abc5ba668550eaf6c74bddbfb2df4e2705",
-    "parent": "b4603bc9b362914c8d298adf665387a84a3e53aa"
+    "commit": "e0c36b5d156269a53ee763873b72f3032a158b16",
+    "tree": "eb27eda800cc98361ebaff13546cd41e6ab1219a",
+    "parent": "23fbb140e0166f58ef9510144b758f28e69b6faf"
   },
   "base": {
-    "commit": "b4603bc9b362914c8d298adf665387a84a3e53aa",
-    "tree": "34ad7ef4e6d4e781e50c0b6a963a3b4a3c600e6b"
+    "commit": "23fbb140e0166f58ef9510144b758f28e69b6faf",
+    "tree": "a08b31abc5ba668550eaf6c74bddbfb2df4e2705"
   },
-  "previousCandidate": "b4603bc9b362914c8d298adf665387a84a3e53aa",
-  "previousHistory": "docs/dts-integration/SEN/history/b4603bc9b362914c8d298adf665387a84a3e53aa.json",
-  "history": "docs/dts-integration/SEN/history/23fbb140e0166f58ef9510144b758f28e69b6faf.json",
-  "historyBlob": "b31be789d4e51430026c5a746cb3494d489ca77e",
-  "deltaCount": 4,
-  "deltaBlob": "9ad0481142ea027afd74bb242afd6b0b31ebba66",
-  "pendingPredecessor": "b4603bc9b362914c8d298adf665387a84a3e53aa",
-  "cumulativePendingCount": 8,
-  "receivedPreviousIn": "4ebbbd0b872af2f27bc9eb8a23d5e338141bcd3d (V47 only)",
-  "scope": "V50 optional three-channel R19 historical behavior recovery, three modified runtime paths and one new test; V49 four paths retained unchanged.",
+  "previousCandidate": "23fbb140e0166f58ef9510144b758f28e69b6faf",
+  "previousHistory": "docs/dts-integration/SEN/history/23fbb140e0166f58ef9510144b758f28e69b6faf.json",
+  "history": "docs/dts-integration/SEN/history/e0c36b5d156269a53ee763873b72f3032a158b16.json",
+  "historyBlob": "e35419188ed32e311c7990a4ccd56c976b081119",
+  "deltaCount": 3,
+  "deltaBlob": "1c3d3fa691fde4e6a2e932eec42f3afe5538b39e",
+  "pendingPredecessor": "23fbb140e0166f58ef9510144b758f28e69b6faf",
+  "cumulativePendingCount": 7,
+  "receivedPreviousIn": "d03c89e28093073ff281754c383358045dc4e72d (V49 4/4; V50 0/4)",
+  "scope": "V51 existing R30/R33 education source extension for recovered R18/R19; preserve original 236 catalog records, add four source-resolved lessons and one test; no dashboard or model changes.",
   "preservation": {
-    "manifest": "docs/dts-integration/SEN/carriers/23fbb140e0166f58ef9510144b758f28e69b6faf/manifest.json",
-    "manifestBlob": "9ad0481142ea027afd74bb242afd6b0b31ebba66",
+    "manifest": "docs/dts-integration/SEN/carriers/e0c36b5d156269a53ee763873b72f3032a158b16/manifest.json",
+    "manifestBlob": "1c3d3fa691fde4e6a2e932eec42f3afe5538b39e",
     "historicalCarrier": "docs/dts-integration/SEN/carriers/v48-original-html-recovery/manifest.json",
     "historicalCarrierBlob": "baed38b0a517acb1afc6141d3b612d599c551544",
     "v46Archive": "DTS-SEN-V46-Gecmis-Kazanimlar-Kurtarma.zip",
@@ -32,14 +32,14 @@
     "v46Readback": "NOT_VERIFIED",
     "sourceManifest": "docs/sen-recovery/candidates/r68-r16/manifest.json",
     "sourceManifestBlob": "4449627aedcd25db80687b264ee0ae2b1b5d48bc",
-    "previousManifest": "docs/dts-integration/SEN/carriers/b4603bc9b362914c8d298adf665387a84a3e53aa/manifest.json",
-    "previousManifestBlob": "ec75ee4fe43b6c3e20243cc767e7b3f46364451d"
+    "previousManifest": "docs/dts-integration/SEN/carriers/23fbb140e0166f58ef9510144b758f28e69b6faf/manifest.json",
+    "previousManifestBlob": "9ad0481142ea027afd74bb242afd6b0b31ebba66"
   },
   "openGates": [
     "Original independent V44/V46 and full Studio archive access",
-    "23 labs/23 workshops/236 education-source feature reconciliation",
-    "Native Node and Windows/Edge, real Q1–Q4, full regression/check/gate/package/CRC",
-    "ANA V49 and V50 intake (8 distinct paths pending at last comparison); final publication"
+    "Original 23 labs/23 workshops mapping; 236 current catalog records source-resolved, not proof of original archive completeness",
+    "Native Node, Windows/Edge, actual Q1–Q4, full regression/check/gate/package/CRC",
+    "ANA V50/V51 intake (7 distinct paths pending at last comparison); final publication"
   ],
-  "next": "Reconcile 23 original labs and 236 educational sources against recovered V48 variants and current SEN candidate; recover exact independent V44/V46/Studio archives; prioritize missing source/behavior rather than new workshops."
+  "next": "Reconcile independent original 23 labs/23 workshops with current 44 education pages and 55 hub cards; verify exact original V44/V46/Studio artifacts, prioritize missing sources and avoid duplicate workshops. Review SEN12C absent direct hub card with ANA (no unauthorized dashboard edits)."
 }

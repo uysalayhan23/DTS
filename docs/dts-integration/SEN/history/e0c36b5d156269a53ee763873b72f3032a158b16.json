@@ -1,0 +1,171 @@
+{
+  "schema": "dts-lane-handoff-v1",
+  "lane": "SEN",
+  "id": "e0c36b5d156269a53ee763873b72f3032a158b16",
+  "status": "ADAY",
+  "base": {
+    "commit": "23fbb140e0166f58ef9510144b758f28e69b6faf",
+    "tree": "a08b31abc5ba668550eaf6c74bddbfb2df4e2705"
+  },
+  "candidate": {
+    "commit": "e0c36b5d156269a53ee763873b72f3032a158b16",
+    "tree": "eb27eda800cc98361ebaff13546cd41e6ab1219a",
+    "parent": "23fbb140e0166f58ef9510144b758f28e69b6faf"
+  },
+  "previousCandidate": "23fbb140e0166f58ef9510144b758f28e69b6faf",
+  "previousHistory": "docs/dts-integration/SEN/history/23fbb140e0166f58ef9510144b758f28e69b6faf.json",
+  "receivedPreviousIn": "d03c89e28093073ff281754c383358045dc4e72d (V49 4/4; V50 0/4)",
+  "pendingPredecessor": {
+    "candidate": "23fbb140e0166f58ef9510144b758f28e69b6faf",
+    "history": "docs/dts-integration/SEN/history/23fbb140e0166f58ef9510144b758f28e69b6faf.json",
+    "historyBlob": "b31be789d4e51430026c5a746cb3494d489ca77e",
+    "entries": [
+      {
+        "path": "dist/sensor-lab-sen14r19-model.js",
+        "before": {
+          "sha": "9f8021be2a4e138d8aeb71b93cd9f7d29c568c5e",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "after": {
+          "sha": "477d9f44eabe045e03ac6321a6efa5c60d43611b",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "anchor": "docs/dts-integration/SEN/carriers/23fbb140e0166f58ef9510144b758f28e69b6faf/477d9f44eabe045e03ac6321a6efa5c60d43611b.blob"
+      },
+      {
+        "path": "dist/sensor-lab-sen14r19.html",
+        "before": {
+          "sha": "95ab4bc7e8064ae0b88ab9520f2a4b5aa0db87eb",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "after": {
+          "sha": "4dcb14a869e1d7ecd17398b1d5750c03082c76cb",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "anchor": "docs/dts-integration/SEN/carriers/23fbb140e0166f58ef9510144b758f28e69b6faf/4dcb14a869e1d7ecd17398b1d5750c03082c76cb.blob"
+      },
+      {
+        "path": "dist/sensor-lab-sen14r19.js",
+        "before": {
+          "sha": "ed51c94473367ad0286d7cf36f432703b2a1b453",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "after": {
+          "sha": "371df649c9d43e2e80429eacc70ba264add8eb8c",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "anchor": "docs/dts-integration/SEN/carriers/23fbb140e0166f58ef9510144b758f28e69b6faf/371df649c9d43e2e80429eacc70ba264add8eb8c.blob"
+      },
+      {
+        "path": "tests/sensor-lab-sen14r19-recovered-multi.test.cjs",
+        "before": null,
+        "after": {
+          "sha": "b9ba87e65b0d095a85870275e76703ce0c330d4c",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "anchor": "docs/dts-integration/SEN/carriers/23fbb140e0166f58ef9510144b758f28e69b6faf/b9ba87e65b0d095a85870275e76703ce0c330d4c.blob"
+      }
+    ],
+    "receipt": "V50 0/4 in ANA candidate d03c89e28093073ff281754c383358045dc4e72d; V49 4/4 received; verify anew before applying"
+  },
+  "cumulativePendingCount": 7,
+  "scope": "V51 existing R30/R33 education source extension for recovered R18/R19; preserve original 236 catalog records, add four source-resolved lessons and one test; no dashboard or model changes.",
+  "delta": {
+    "path": "docs/dts-integration/SEN/carriers/e0c36b5d156269a53ee763873b72f3032a158b16/manifest.json",
+    "blob": "1c3d3fa691fde4e6a2e932eec42f3afe5538b39e",
+    "count": 3,
+    "entries": [
+      {
+        "path": "dist/sensor-lab-edu-catalog-r33.js",
+        "before": {
+          "sha": "5ce532308957c9344057698bd0073ccaccb70fb8",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "after": {
+          "sha": "c9ef9d065a3e4195028dab0d25b21ff8dc51ce3c",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "anchor": "docs/dts-integration/SEN/carriers/e0c36b5d156269a53ee763873b72f3032a158b16/c9ef9d065a3e4195028dab0d25b21ff8dc51ce3c.blob"
+      },
+      {
+        "path": "dist/sensor-lab-edu-content-r30.js",
+        "before": {
+          "sha": "06b0e41bf9cfca965a36dc6b5eb149a39dcde6c5",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "after": {
+          "sha": "709f87d369de06e20393de4307dca3d318f4524a",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "anchor": "docs/dts-integration/SEN/carriers/e0c36b5d156269a53ee763873b72f3032a158b16/709f87d369de06e20393de4307dca3d318f4524a.blob"
+      },
+      {
+        "path": "tests/sensor-lab-edu-recovered-r18-r19.test.cjs",
+        "before": null,
+        "after": {
+          "sha": "1161bfed5f76a0e7b6ac05d1448fa333168e1502",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "anchor": "docs/dts-integration/SEN/carriers/e0c36b5d156269a53ee763873b72f3032a158b16/1161bfed5f76a0e7b6ac05d1448fa333168e1502.blob"
+      }
+    ]
+  },
+  "features": [
+    "Channel calibration event timing and independent channels",
+    "Reference loss and fresh matching",
+    "Three-channel duplicate packet discrimination",
+    "Reference/matching/assumed clock/instrument uncertainty comparison",
+    "Existing R30 controls/visible evidence and R33 lesson keys extended"
+  ],
+  "navigation": {
+    "entry": "dist/sensor-lab-edu-center.html",
+    "lessons": [
+      "dist/sensor-lab-sen14r18.html#sen30edu:channelCalibration",
+      "dist/sensor-lab-sen14r18.html#sen30edu:referenceLoss",
+      "dist/sensor-lab-sen14r19.html#sen30edu:multiDuplicate",
+      "dist/sensor-lab-sen14r19.html#sen30edu:multiUncertainty"
+    ],
+    "dashboard": "unchanged; ANA owns. 55 distinct hub cards; SEN12C catalog page lacks direct canonical hub card; do not assume unavailable; ANA review."
+  },
+  "storage": "unchanged",
+  "offline": "existing nine content modules and local scripts; no new dependencies",
+  "package": "two existing education paths, one new test; package gate open",
+  "evidence": {
+    "candidateTree": "three exact changes, zero deletions, V49/V50 8/8 retained",
+    "sourceReconciliation": "44 catalog pages, nine layers, original 236/236 resolve and titles match; 236/236 original entries unchanged, 18/18 original R30 lessons unchanged; 240/240 new catalog records resolve, no duplicate key",
+    "targeted": "2/2 JS isolate checks using test adapters; native Node and actual browser NOT_RUN",
+    "scopeLimit": "Original independent 23+23 lab/workshop mapping and original archives not verified"
+  },
+  "preservation": {
+    "manifest": "docs/dts-integration/SEN/carriers/e0c36b5d156269a53ee763873b72f3032a158b16/manifest.json",
+    "manifestBlob": "1c3d3fa691fde4e6a2e932eec42f3afe5538b39e",
+    "historicalCarrier": "docs/dts-integration/SEN/carriers/v48-original-html-recovery/manifest.json",
+    "historicalCarrierBlob": "baed38b0a517acb1afc6141d3b612d599c551544",
+    "v46Archive": "DTS-SEN-V46-Gecmis-Kazanimlar-Kurtarma.zip",
+    "v46Sha256": "9adc53f03e1993a5e9f1865d1a0db24f595bf796b7dd11b0b886ffc04c3d7e21",
+    "v46Readback": "NOT_VERIFIED",
+    "sourceManifest": "docs/sen-recovery/candidates/r68-r16/manifest.json",
+    "sourceManifestBlob": "4449627aedcd25db80687b264ee0ae2b1b5d48bc",
+    "previousManifest": "docs/dts-integration/SEN/carriers/23fbb140e0166f58ef9510144b758f28e69b6faf/manifest.json",
+    "previousManifestBlob": "9ad0481142ea027afd74bb242afd6b0b31ebba66"
+  },
+  "openGates": [
+    "Original independent V44/V46 and full Studio archive access",
+    "Original 23 labs/23 workshops mapping; 236 current catalog records source-resolved, not proof of original archive completeness",
+    "Native Node, Windows/Edge, actual Q1–Q4, full regression/check/gate/package/CRC",
+    "ANA V50/V51 intake (7 distinct paths pending at last comparison); final publication"
+  ],
+  "next": "Reconcile independent original 23 labs/23 workshops with current 44 education pages and 55 hub cards; verify exact original V44/V46/Studio artifacts, prioritize missing sources and avoid duplicate workshops. Review SEN12C absent direct hub card with ANA (no unauthorized dashboard edits)."
+}
