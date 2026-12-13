@@ -1,0 +1,200 @@
+{
+  "schema": "dts-lane-handoff-v1",
+  "lane": "SEN",
+  "id": "d088115dad82605717483faef328c419cef73ee6",
+  "status": "ADAY",
+  "base": {
+    "commit": "3b7ecaeb4543c57479b2510d4b5c426c23a896af",
+    "tree": "3dd02d24775ca3bfa700b9527aac22eb25231aa0"
+  },
+  "candidate": {
+    "commit": "d088115dad82605717483faef328c419cef73ee6",
+    "tree": "15a933071e1800d3422fe20ca7bdf01137c2946f",
+    "parent": "3b7ecaeb4543c57479b2510d4b5c426c23a896af"
+  },
+  "previousCandidate": "3b7ecaeb4543c57479b2510d4b5c426c23a896af",
+  "previousHistory": "docs/dts-integration/SEN/history/3b7ecaeb4543c57479b2510d4b5c426c23a896af.json",
+  "receivedPreviousIn": null,
+  "cumulativePendingCount": 6,
+  "scope": "V56 existing R22 collision preset with R30 guided experiment and actual-model mock-DOM regression for R21/R22; no model or dashboard change",
+  "delta": {
+    "path": "docs/dts-integration/SEN/carriers/d088115dad82605717483faef328c419cef73ee6/manifest.json",
+    "blob": "b0df36530c55a6bcffa96f1e286e17233fe1d210",
+    "count": 6,
+    "incrementalCount": 4,
+    "entries": [
+      {
+        "path": "dist/sensor-lab-sen14r21.js",
+        "before": {
+          "sha": "1d9e935b7ca1c14c9ca2b39d5630157d963b31a3",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "after": {
+          "sha": "4b8d35848cb8856f90d0119e26402401d136261e",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "anchor": "docs/dts-integration/SEN/carriers/3b7ecaeb4543c57479b2510d4b5c426c23a896af/4b8d35848cb8856f90d0119e26402401d136261e.blob"
+      },
+      {
+        "path": "tests/sensor-lab-sen14r21-r22-collision-display.test.cjs",
+        "before": null,
+        "after": {
+          "sha": "a8290f3b6135b38de2368888100a0e3794f80318",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "anchor": "docs/dts-integration/SEN/carriers/3b7ecaeb4543c57479b2510d4b5c426c23a896af/a8290f3b6135b38de2368888100a0e3794f80318.blob"
+      },
+      {
+        "path": "dist/sensor-lab-sen14r22.js",
+        "before": {
+          "sha": "8160c92aad8be040dae7a744163d2d87a36c1262",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "after": {
+          "sha": "f6fe2dcf77963b35418dff40b98917f7fd590454",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "anchor": "docs/dts-integration/SEN/carriers/d088115dad82605717483faef328c419cef73ee6/f6fe2dcf77963b35418dff40b98917f7fd590454.blob"
+      },
+      {
+        "path": "dist/sensor-lab-sen14r22.html",
+        "before": {
+          "sha": "5bbc20e81bd67f1d5ca7b28dd3d6b7d5e964fb16",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "after": {
+          "sha": "eca7ba8e083213b69add6741936c67fff1c83b6e",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "anchor": "docs/dts-integration/SEN/carriers/d088115dad82605717483faef328c419cef73ee6/eca7ba8e083213b69add6741936c67fff1c83b6e.blob"
+      },
+      {
+        "path": "dist/sensor-lab-edu-content-r30.js",
+        "before": {
+          "sha": "f92a1645c3087a60f605567b03ce3e859622a175",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "after": {
+          "sha": "7aadd68ade7600e300e760132b43e64f12b62795",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "anchor": "docs/dts-integration/SEN/carriers/d088115dad82605717483faef328c419cef73ee6/7aadd68ade7600e300e760132b43e64f12b62795.blob"
+      },
+      {
+        "path": "tests/sensor-lab-sen14r21-r22-collision-live-ui.test.cjs",
+        "before": null,
+        "after": {
+          "sha": "5c0d08aeb0f4917eb1015e023cf7bea5d8cf4548",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "anchor": "docs/dts-integration/SEN/carriers/d088115dad82605717483faef328c419cef73ee6/5c0d08aeb0f4917eb1015e023cf7bea5d8cf4548.blob"
+      }
+    ],
+    "incremental": [
+      {
+        "path": "dist/sensor-lab-sen14r22.js",
+        "before": {
+          "sha": "10a183cca83210a7a629e6eb5461487acedd882d",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "after": {
+          "sha": "f6fe2dcf77963b35418dff40b98917f7fd590454",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "anchor": "docs/dts-integration/SEN/carriers/d088115dad82605717483faef328c419cef73ee6/f6fe2dcf77963b35418dff40b98917f7fd590454.blob"
+      },
+      {
+        "path": "dist/sensor-lab-sen14r22.html",
+        "before": {
+          "sha": "5bbc20e81bd67f1d5ca7b28dd3d6b7d5e964fb16",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "after": {
+          "sha": "eca7ba8e083213b69add6741936c67fff1c83b6e",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "anchor": "docs/dts-integration/SEN/carriers/d088115dad82605717483faef328c419cef73ee6/eca7ba8e083213b69add6741936c67fff1c83b6e.blob"
+      },
+      {
+        "path": "dist/sensor-lab-edu-content-r30.js",
+        "before": {
+          "sha": "030b974c14c4991fbe1663209400f2119d149e33",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "after": {
+          "sha": "7aadd68ade7600e300e760132b43e64f12b62795",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "anchor": "docs/dts-integration/SEN/carriers/d088115dad82605717483faef328c419cef73ee6/7aadd68ade7600e300e760132b43e64f12b62795.blob"
+      },
+      {
+        "path": "tests/sensor-lab-sen14r21-r22-collision-live-ui.test.cjs",
+        "before": null,
+        "after": {
+          "sha": "5c0d08aeb0f4917eb1015e023cf7bea5d8cf4548",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "anchor": "docs/dts-integration/SEN/carriers/d088115dad82605717483faef328c419cef73ee6/5c0d08aeb0f4917eb1015e023cf7bea5d8cf4548.blob"
+      }
+    ]
+  },
+  "features": [
+    "R22 visible Damga çakışması preset in existing navigation, quantum .5 s and reference period .25 s; existing normal and precise preserved",
+    "R30 guides cursor .45/.50 s comparison in separate experiment",
+    "R21/R22 actual models and full UI script mock DOM regression, forward/backward cursor and normal reset"
+  ],
+  "navigation": {
+    "entry": [
+      "dist/sensor-lab-sen14r21.html",
+      "dist/sensor-lab-sen14r22.html"
+    ],
+    "return": "dist/sensor-lab-hub-sen12c.html",
+    "dashboard": "unchanged; ANA owns"
+  },
+  "storage": "unchanged",
+  "offline": "existing local scripts, no new dependencies",
+  "package": "three existing runtime paths and one test; no storage or dependency changes; full package gate open",
+  "evidence": {
+    "candidateCompare": "4 paths exact, 3 modified/1 added/0 removed",
+    "targeted": "2/2 test groups, 18/18 assertions on actual 13 model dependencies and actual candidate UI scripts with DOM and Node module adapters in JS isolate. Native Node/real browser NOT_RUN.",
+    "priorReceipt": "ANA a808121a4ebccea60d7f6399e1d14b539f8e3c6b V54 3/3 exact, V55 0/4 exact (3 earlier blobs, test absent); 6 unique pending paths after supersession",
+    "limit": "No new original archive, no physical or visual acceptance"
+  },
+  "preservation": {
+    "manifest": "docs/dts-integration/SEN/carriers/d088115dad82605717483faef328c419cef73ee6/manifest.json",
+    "manifestBlob": "b0df36530c55a6bcffa96f1e286e17233fe1d210",
+    "historicalCarrier": "docs/dts-integration/SEN/carriers/v48-original-html-recovery/manifest.json",
+    "historicalCarrierBlob": "baed38b0a517acb1afc6141d3b612d599c551544",
+    "v46Archive": "DTS-SEN-V46-Gecmis-Kazanimlar-Kurtarma.zip",
+    "v46Sha256": "9adc53f03e1993a5e9f1865d1a0db24f595bf796b7dd11b0b886ffc04c3d7e21",
+    "v46Readback": "NOT_VERIFIED",
+    "sourceManifest": "docs/sen-recovery/candidates/r68-r16/manifest.json",
+    "sourceManifestBlob": "4449627aedcd25db80687b264ee0ae2b1b5d48bc",
+    "previousManifest": "docs/dts-integration/SEN/carriers/3b7ecaeb4543c57479b2510d4b5c426c23a896af/manifest.json",
+    "previousManifestBlob": "635a369f1a6caf90eeff71c21a45a256455cda77"
+  },
+  "openGates": [
+    "Original independent V44/V46 and full Studio archive bytes/inventory unavailable after targeted prior searches",
+    "Original 23 labs/23 workshops mapping incomplete; 240 catalog records resolved; 154 physical records remain open",
+    "Native Node, actual Windows/Edge, Q1–Q4, full regression/check/gate/package/CRC",
+    "ANA V55+V56 six unique pending paths and final publication"
+  ],
+  "next": "Verify ANA receipt; map accessible original 23 labs/23 workshops source/feature evidence, do not count variants as independent environments; seek V44/V46/Studio only with new access evidence."
+}

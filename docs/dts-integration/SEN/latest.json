@@ -4,26 +4,26 @@
   "owner": "Sensör mühendisliği, deneyler, modeller, CGI",
   "status": "ADAY",
   "candidate": {
-    "commit": "3b7ecaeb4543c57479b2510d4b5c426c23a896af",
-    "tree": "3dd02d24775ca3bfa700b9527aac22eb25231aa0",
-    "parent": "1b4eb3fb41f4331a436ed5dab189800868926d2b"
+    "commit": "d088115dad82605717483faef328c419cef73ee6",
+    "tree": "15a933071e1800d3422fe20ca7bdf01137c2946f",
+    "parent": "3b7ecaeb4543c57479b2510d4b5c426c23a896af"
   },
   "base": {
-    "commit": "1b4eb3fb41f4331a436ed5dab189800868926d2b",
-    "tree": "88b2291e249e9e82ee490e72eec05cef4190b77e"
+    "commit": "3b7ecaeb4543c57479b2510d4b5c426c23a896af",
+    "tree": "3dd02d24775ca3bfa700b9527aac22eb25231aa0"
   },
-  "previousCandidate": "1b4eb3fb41f4331a436ed5dab189800868926d2b",
-  "previousHistory": "docs/dts-integration/SEN/history/1b4eb3fb41f4331a436ed5dab189800868926d2b.json",
-  "history": "docs/dts-integration/SEN/history/3b7ecaeb4543c57479b2510d4b5c426c23a896af.json",
-  "historyBlob": "c78d94be543a58387c8671bdd292cbde72ebbee5",
-  "deltaCount": 7,
-  "deltaBlob": "635a369f1a6caf90eeff71c21a45a256455cda77",
-  "cumulativePendingCount": 7,
-  "receivedPreviousIn": "ac4458559bf33f0de7c0fe2f630d3563b7d6fcaa",
-  "scope": "V55 R21/R22 causal arrival-versus-subsequent-exclusion display and existing R30 lesson updates; no model change",
+  "previousCandidate": "3b7ecaeb4543c57479b2510d4b5c426c23a896af",
+  "previousHistory": "docs/dts-integration/SEN/history/3b7ecaeb4543c57479b2510d4b5c426c23a896af.json",
+  "history": "docs/dts-integration/SEN/history/d088115dad82605717483faef328c419cef73ee6.json",
+  "historyBlob": "cdb195afc30fd33d405519cf559ff12e2aa6196c",
+  "deltaCount": 6,
+  "deltaBlob": "b0df36530c55a6bcffa96f1e286e17233fe1d210",
+  "cumulativePendingCount": 6,
+  "receivedPreviousIn": null,
+  "scope": "V56 existing R22 collision preset with R30 guided experiment and actual-model mock-DOM regression for R21/R22; no model or dashboard change",
   "preservation": {
-    "manifest": "docs/dts-integration/SEN/carriers/3b7ecaeb4543c57479b2510d4b5c426c23a896af/manifest.json",
-    "manifestBlob": "635a369f1a6caf90eeff71c21a45a256455cda77",
+    "manifest": "docs/dts-integration/SEN/carriers/d088115dad82605717483faef328c419cef73ee6/manifest.json",
+    "manifestBlob": "b0df36530c55a6bcffa96f1e286e17233fe1d210",
     "historicalCarrier": "docs/dts-integration/SEN/carriers/v48-original-html-recovery/manifest.json",
     "historicalCarrierBlob": "baed38b0a517acb1afc6141d3b612d599c551544",
     "v46Archive": "DTS-SEN-V46-Gecmis-Kazanimlar-Kurtarma.zip",
@@ -31,15 +31,15 @@
     "v46Readback": "NOT_VERIFIED",
     "sourceManifest": "docs/sen-recovery/candidates/r68-r16/manifest.json",
     "sourceManifestBlob": "4449627aedcd25db80687b264ee0ae2b1b5d48bc",
-    "previousManifest": "docs/dts-integration/SEN/carriers/1b4eb3fb41f4331a436ed5dab189800868926d2b/manifest.json",
-    "previousManifestBlob": "8633e576372292041ead4cd54f7a08b82161fdf5"
+    "previousManifest": "docs/dts-integration/SEN/carriers/3b7ecaeb4543c57479b2510d4b5c426c23a896af/manifest.json",
+    "previousManifestBlob": "635a369f1a6caf90eeff71c21a45a256455cda77"
   },
   "openGates": [
     "Original independent V44/V46 and full Studio archive bytes/inventory unavailable after targeted prior searches",
     "Original 23 labs/23 workshops mapping incomplete; 240 catalog records resolved; 154 physical records remain open",
     "Native Node, actual Windows/Edge, Q1–Q4, full regression/check/gate/package/CRC",
-    "ANA V54+V55 intake (7 paths) and final publication"
+    "ANA V55+V56 six unique pending paths and final publication"
   ],
-  "next": "Check ANA receipt; run source-based actual model/UI causal scenario if supported; then original 23 labs/23 workshops source and feature mapping; only pursue original archive recovery on new access evidence.",
+  "next": "Verify ANA receipt; map accessible original 23 labs/23 workshops source/feature evidence, do not count variants as independent environments; seek V44/V46/Studio only with new access evidence.",
   "incrementalDeltaCount": 4
 }
