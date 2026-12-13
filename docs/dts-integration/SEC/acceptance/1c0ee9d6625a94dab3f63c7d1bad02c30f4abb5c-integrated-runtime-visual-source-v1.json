@@ -1,0 +1,142 @@
+{
+  "schema": "dts-sec-integrated-runtime-visual-source-v1",
+  "candidate": "1c0ee9d6625a94dab3f63c7d1bad02c30f4abb5c",
+  "anaCandidate": "b64113077970214ac4bfa9dfee53cf796187c14e",
+  "anaTree": "91adf15b0867923eb5429d23b1e8e96edb767953",
+  "observedMain": "22a0a5b421da6f231afd10961c52eb034d24865f",
+  "sourceIntake": {
+    "exact": 60,
+    "total": 60
+  },
+  "environment": "V8 isolate, actual source and existing test callbacks; adapted node:test/assert, plain-data clone, in-memory fs/path and Function-based vm adapter; mock SVG builder where original test specifies. Not native Node, browser, or visual acceptance.",
+  "harnessLimitations": "Two large batches exceeded tool-call cap before results; split into three successful batches. No product defect established, no runtime edits.",
+  "suites": [
+    {
+      "path": "tests/security-access-live-art.test.cjs",
+      "blob": "abf874c7a650ea0db14b06b4190e2f82fc14cd65",
+      "callbacks": 13,
+      "passed": 13,
+      "assertions": 61
+    },
+    {
+      "path": "tests/security-animation-teaching.test.cjs",
+      "blob": "3a8aa549217af74166aa996d7f5d7867bde324bf",
+      "callbacks": 10,
+      "passed": 10,
+      "assertions": 172
+    },
+    {
+      "path": "tests/security-fire-live-art.test.cjs",
+      "blob": "a3990fd318f93a4489c4fcc6bb108524062188a6",
+      "callbacks": 14,
+      "passed": 14,
+      "assertions": 44
+    },
+    {
+      "path": "tests/security-intrusion-atlas.test.cjs",
+      "blob": "6eda4510f113a8e3e8e47d28d88205ff7c5d7450",
+      "callbacks": 12,
+      "passed": 12,
+      "assertions": 68
+    },
+    {
+      "path": "tests/security-intrusion-live-art.test.cjs",
+      "blob": "3d2cffee6bffdd89ca8c52ff152e8e876dfce976",
+      "callbacks": 11,
+      "passed": 11,
+      "assertions": 40
+    },
+    {
+      "path": "tests/security-intrusion-routing.test.cjs",
+      "blob": "ab507bce2e24bd3509046f2e915ea2f0125b5cb4",
+      "callbacks": 10,
+      "passed": 10,
+      "assertions": 90
+    },
+    {
+      "path": "tests/security-module-teaching.test.cjs",
+      "blob": "5da67d6cb6eb3ed39ad72bc0b7502fff6b1348bb",
+      "callbacks": 14,
+      "passed": 14,
+      "assertions": 137
+    },
+    {
+      "path": "tests/security-sec02.test.cjs",
+      "blob": "4974d1a4704ecff5e85e0fac68943a312b678405",
+      "callbacks": 11,
+      "passed": 11,
+      "assertions": 27
+    },
+    {
+      "path": "tests/security-studio-artwork.test.cjs",
+      "blob": "6965de5cb030a1b8aca79d608c738ce6da0eedea",
+      "callbacks": 3,
+      "passed": 3,
+      "assertions": 162
+    },
+    {
+      "path": "tests/security-studio-cable-edge.test.cjs",
+      "blob": "61b8d0f67cd3aec2639a8229ee2754e34ba302cc",
+      "callbacks": 3,
+      "passed": 3,
+      "assertions": 3034
+    },
+    {
+      "path": "tests/security-studio-mounting-geometry.test.cjs",
+      "blob": "8ba5bda24717c07fc3c36fd039dda1ba096ac121",
+      "callbacks": 1,
+      "passed": 1,
+      "assertions": 9
+    },
+    {
+      "path": "tests/security-studio-product-reference.test.cjs",
+      "blob": "dabc03c1c162e1b050a43fbba59059f0c09f5256",
+      "callbacks": 3,
+      "passed": 3,
+      "assertions": 54
+    },
+    {
+      "path": "tests/security-studio-route.test.cjs",
+      "blob": "02b2c70b205029d2888377955bb07a50aac1188e",
+      "callbacks": 3,
+      "passed": 3,
+      "assertions": 13
+    },
+    {
+      "path": "tests/security-studio-terminal-profile.test.cjs",
+      "blob": "b1114ebb26568e4aba259f9a2a2f78d6eb911435",
+      "callbacks": 6,
+      "passed": 6,
+      "assertions": 25
+    }
+  ],
+  "totals": {
+    "suites": 14,
+    "callbacks": 114,
+    "passed": 114,
+    "assertions": 3936
+  },
+  "priorAcceptance": [
+    "acceptance/1c0ee9d6625a94dab3f63c7d1bad02c30f4abb5c-integrated-source-v1.json",
+    "acceptance/1c0ee9d6625a94dab3f63c7d1bad02c30f4abb5c-integrated-studio-source-v1.json",
+    "acceptance/1c0ee9d6625a94dab3f63c7d1bad02c30f4abb5c-integrated-advanced-source-v1.json"
+  ],
+  "cumulative": {
+    "distinctSuites": 43,
+    "callbacks": 516,
+    "assertions": 7614,
+    "remainingAcademySuites": 30
+  },
+  "handoffProtocol": {
+    "path": "docs/dts-integration/SEC/context-optimization-v1.1.txt",
+    "blob": "b5c6af85e698465dc11423a521e5ea231c8d791d"
+  },
+  "openGates": [
+    "30 remaining Academy source suites in integrated candidate, including inspection, section, precision, assembly, cutaways and studio render",
+    "Native Windows/Edge and file://",
+    "CGI Q1–Q4",
+    "package/CRC and final release (ANA)",
+    "late R27 444-source original recovery BLOCKED"
+  ],
+  "next": "Run remaining Academy source tests against exact integrated candidate in bounded dependency batches; reuse verified evidence only when exact inputs match; fix proven defects, avoid repeated acceptance loops."
+}
