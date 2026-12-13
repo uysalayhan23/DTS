@@ -1,7 +1,7 @@
 {
   "schema": "dts-acceptance-v1",
   "owner": "ANA",
-  "candidate": "a808121a4ebccea60d7f6399e1d14b539f8e3c6b",
+  "candidate": "405383463273032e7c3114580be06583f1f064aa",
   "historical": {
     "R60": "isolated Windows 10/10; see qa/ana-r60-remote/R60-FINAL-ACCEPTANCE.md",
     "LAB": "13755 historical targeted"
@@ -208,6 +208,38 @@
         "SCALE": "a1823a5b2cd4810acf6e98a0b51b7a7a2c062ac7",
         "TUTORIAL": "a65defa06b6e17502e3e13a9175a3ecf12bbfe4e"
       }
+    },
+    "LABEDU01to07SENV55": {
+      "files": 5504,
+      "deltaCount": 343,
+      "overlayOperations": 448,
+      "changes": 10,
+      "added": 7,
+      "replaced": 3,
+      "deleted": 0,
+      "exact": 10,
+      "treeMismatch": 0,
+      "syntax": "10/10 V8 source parse; not Node execution",
+      "priorReceipts": "LAB 12/12 (including five previously merged navigation paths); SEN V54 3/3 exact; no repeat",
+      "diagnostics": "2/2 exact inserted blocks (1387 and 1334 characters) present in existing ANA diagnostic HTML; preserve ANA blobs cbcbf9c0f34b280adf71677ea3557b6de401eb36 and 87946278141140490ecb05ac78ee80d73588c66b",
+      "laneIntake": {
+        "LAB": "6 exact original test source files; seven EDU01–07 suite sources now present including EDU04; specialist 90/90 historical V8, integrated test execution NOT_RUN",
+        "SEN": "V55 4 exact paths, R21/R22 display distinguishes arrival acceptance from later exclusion, existing R30 teaching, no model change; specialist 12/12 historical V8 synthetic fixture, integrated behavior NOT_RUN"
+      },
+      "native": "NOT_RUN",
+      "sourceCandidates": {
+        "LAB": "ecb1372afbb648effa9dd1df612cbd6eb2d4eb7f",
+        "SEN": "3b7ecaeb4543c57479b2510d4b5c426c23a896af",
+        "SEC": "1c0ee9d6625a94dab3f63c7d1bad02c30f4abb5c",
+        "SCALE": "a1823a5b2cd4810acf6e98a0b51b7a7a2c062ac7",
+        "TUTORIAL": "a65defa06b6e17502e3e13a9175a3ecf12bbfe4e"
+      },
+      "queuedAtDelivery": {
+        "SEN": "d088115dad82605717483faef328c419cef73ee6",
+        "SCALE": "91e0542cb358ba807f55527c1329b10189c289a9",
+        "TUTORIAL": "HP30 112/116 historical recovery; four missing; same product candidate",
+        "SEC": "integrated-source-v1 evidence only; not new product candidate"
+      }
     }
   },
   "gates": {
@@ -219,5 +251,5 @@
     "windowsEdge": "NOT_RUN",
     "publication": "NOT_DONE"
   },
-  "notes": "5497 files; 336 distinct paths; 438 operations; 26 changes; native NOT_RUN; 16/16 syntax, 212/212 static refs; native NOT_RUN."
+  "notes": "5504 files; 343 distinct paths; 448 operations; 10 exact source changes; 10/10 syntax; integrated native NOT_RUN."
 }

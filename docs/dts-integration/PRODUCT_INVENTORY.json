@@ -40,6 +40,13 @@
         "source": "2fb1d34d2d27963abe2ba6fa4d9382d3aba7af73",
         "paths": 2,
         "native": "NOT_RUN"
+      },
+      "edu01to07OriginalTests": {
+        "candidate": "405383463273032e7c3114580be06583f1f064aa",
+        "source": "ecb1372afbb648effa9dd1df612cbd6eb2d4eb7f",
+        "added": 6,
+        "completeSuiteSourceCount": 7,
+        "native": "NOT_RUN"
       }
     },
     {
@@ -149,6 +156,12 @@
         "candidate": "3e5b15f494c984b7e018aed182e20a4d1ce7b990",
         "source": "98b85caf35c5d4e9b8a36729d8e3d55912ab850b",
         "paths": 3,
+        "native": "NOT_RUN"
+      },
+      "v55Intake": {
+        "candidate": "405383463273032e7c3114580be06583f1f064aa",
+        "source": "3b7ecaeb4543c57479b2510d4b5c426c23a896af",
+        "paths": 4,
         "native": "NOT_RUN"
       }
     },
@@ -307,10 +320,34 @@
         "source": "2fb1d34d2d27963abe2ba6fa4d9382d3aba7af73",
         "paths": 2,
         "native": "NOT_RUN"
+      },
+      "edu01to07OriginalTests": {
+        "candidate": "405383463273032e7c3114580be06583f1f064aa",
+        "source": "ecb1372afbb648effa9dd1df612cbd6eb2d4eb7f",
+        "added": 6,
+        "completeSuiteSourceCount": 7,
+        "native": "NOT_RUN"
       }
     }
   ],
   "latestLaneIntake": {
+    "candidate": "405383463273032e7c3114580be06583f1f064aa",
+    "received": {
+      "LAB": "ecb1372afbb648effa9dd1df612cbd6eb2d4eb7f",
+      "SEN": "3b7ecaeb4543c57479b2510d4b5c426c23a896af",
+      "SEC": "1c0ee9d6625a94dab3f63c7d1bad02c30f4abb5c",
+      "SCALE": "a1823a5b2cd4810acf6e98a0b51b7a7a2c062ac7",
+      "TUTORIAL": "a65defa06b6e17502e3e13a9175a3ecf12bbfe4e"
+    },
+    "scope": {
+      "LAB": "6 exact original test source files; seven EDU01–07 suite sources now present including EDU04; specialist 90/90 historical V8, integrated test execution NOT_RUN",
+      "SEN": "V55 4 exact paths, R21/R22 display distinguishes arrival acceptance from later exclusion, existing R30 teaching, no model change; specialist 12/12 historical V8 synthetic fixture, integrated behavior NOT_RUN"
+    },
+    "exact": 10,
+    "merged": 0,
+    "native": "NOT_RUN"
+  },
+  "previousLaneIntake": {
     "candidate": "a808121a4ebccea60d7f6399e1d14b539f8e3c6b",
     "received": {
       "LAB": "4ae177165f2d9c141e5a7e824f1a8435627bb024",
