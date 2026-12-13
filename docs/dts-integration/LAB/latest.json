@@ -4,40 +4,40 @@
   "owner": "Motorlar ve transformatörler: deney, model, CGI ve pedagojik kaynaklar",
   "status": "ADAY",
   "candidate": {
-    "commit": "ecb1372afbb648effa9dd1df612cbd6eb2d4eb7f",
-    "tree": "d5fb6629a337cdabcf9263958729c950348bf329",
-    "parent": "4ae177165f2d9c141e5a7e824f1a8435627bb024"
+    "commit": "520888afeaad97d1e2920af693218056472e9d88",
+    "tree": "66d48b6617e23fd24848cda3e2c62c132a65e1aa",
+    "parent": "ecb1372afbb648effa9dd1df612cbd6eb2d4eb7f"
   },
-  "history": "docs/dts-integration/LAB/history/ecb1372afbb648effa9dd1df612cbd6eb2d4eb7f.json",
-  "previousCandidate": "4ae177165f2d9c141e5a7e824f1a8435627bb024",
-  "previousReceivedIn": "bf75b5f28b6e8f1e19ce6a038b47e2a0b36bbbc7",
-  "previousHandoff": "d18f377dbafc204ab94ab468a732a665d151d774",
+  "history": "docs/dts-integration/LAB/history/520888afeaad97d1e2920af693218056472e9d88.json",
+  "previousCandidate": "ecb1372afbb648effa9dd1df612cbd6eb2d4eb7f",
+  "previousReceivedIn": "a808121a4ebccea60d7f6399e1d14b539f8e3c6b",
+  "previousHandoff": "e0fb270f246ea8b96eed59aea9299a617f405573",
   "previousK4DeltaCount": 62,
-  "incrementalDeltaCount": 8,
-  "deltaCount": 18,
+  "incrementalDeltaCount": 5,
+  "deltaCount": 7,
   "delta": {
-    "path": "docs/dts-integration/LAB/carriers/ecb1372afbb648effa9dd1df612cbd6eb2d4eb7f/delta.json",
-    "blob": "d676935a125c6cb927786abeef81286e091261e8",
+    "path": "docs/dts-integration/LAB/carriers/520888afeaad97d1e2920af693218056472e9d88/delta.json",
+    "blob": "77fd3e000877940a2ba289428505c10b0e4ef8a8",
     "format": "path/before/after mode/type/sha; cumulative pending based on actual ANA receipt",
-    "count": 8,
-    "pendingCount": 18
+    "count": 5,
+    "pendingCount": 7
   },
   "preservation": {
     "archive": "DTS-LAB-Gecmis-Kazanimlar-R11-R12-Kurtarma.zip",
     "sha256": "532d25e3ab08e7cf0362cd51b4ac1546aabc4402c21d619b1e06fe525194fde8",
-    "locator": "docs/dts-integration/LAB/carriers/ecb1372afbb648effa9dd1df612cbd6eb2d4eb7f/manifest.json",
-    "manifestBlob": "d260ad2551e66956313d0e4c8ea79bd1cdeac411",
+    "locator": "docs/dts-integration/LAB/carriers/520888afeaad97d1e2920af693218056472e9d88/manifest.json",
+    "manifestBlob": "12f1eb8736f43cb94ae616356bfd92532cade040",
     "readback": "Prepared exact carriers; verify remote after expected-HEAD update",
     "individualOriginalVariants": 89,
-    "previousManifest": "docs/dts-integration/LAB/carriers/4ae177165f2d9c141e5a7e824f1a8435627bb024/manifest.json"
+    "previousManifest": "docs/dts-integration/LAB/carriers/ecb1372afbb648effa9dd1df612cbd6eb2d4eb7f/manifest.json"
   },
   "receivedIn": null,
-  "next": "Reconcile remaining historical LAB01–13 / VISUAL08–17 and EDU08–14 coverage against current LAB and ANA candidate trees, prioritize genuinely missing live experiment/render behavior and original acceptance dependencies. Do not repeat restored EDU01–07 or duplicate EDU15. R13–R54/RECOVERY R19/R20 only on new original access evidence. ANA must preserve its newer diagnostics/navigation and only take cumulative pending paths.",
+  "next": "Evaluate five remaining original EDU11 hook/page cases using current diagnostic scaling and evidence controls; reconcile six preserved legacy EDU15 R11 test suites with canonical R12 embedded course and five workshops without duplicating runtime. Preserve ANA navigation, all LAB01–13 VISUAL08–17 EDU01–14 and prior gains. R13–R54/RECOVERY R19/R20 only on new original access evidence.",
   "openGates": [
-    "ANA intake of 18 pending paths; five earlier navigation merge reviews, two diagnostics semantic already present",
-    "Native Node seven original EDU01–07 suites and full regression/check/gate/package/CRC/Windows Edge file:// / CGI Q1–Q4",
-    "R13–R54 and RECOVERY R19/R20 original archives only on new evidence"
+    "Five EDU11 hook/page cases and native suites",
+    "Full regression/check/gate/package/CRC/Windows Edge file:// / CGI Q1–Q4",
+    "EDU15 legacy acceptance migration; R13–R54 and RECOVERY R19/R20 only on new original evidence"
   ],
-  "pendingCount": 18,
-  "historyBlob": "a84702c639092f4c1f0dbdb1d9a1c605f78c0c91"
+  "pendingCount": 7,
+  "historyBlob": "e8d3ad33766930006ee098bb1f580d09b3cdf24a"
 }

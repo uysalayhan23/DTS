@@ -1,0 +1,337 @@
+{
+  "schema": "dts-lab-incremental-delta-v1",
+  "base": {
+    "commit": "ecb1372afbb648effa9dd1df612cbd6eb2d4eb7f",
+    "tree": "d5fb6629a337cdabcf9263958729c950348bf329"
+  },
+  "candidate": {
+    "commit": "520888afeaad97d1e2920af693218056472e9d88",
+    "tree": "66d48b6617e23fd24848cda3e2c62c132a65e1aa",
+    "parent": "ecb1372afbb648effa9dd1df612cbd6eb2d4eb7f"
+  },
+  "scope": [
+    {
+      "path": "dist/tutorial-labs-diagnostics.html",
+      "before": {
+        "sha": "8f0d1b08627e18ed2942d2be9062b6905b04deac",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "281127a5a39975e64452f795c4766cd90ea50339",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anaBefore": {
+        "sha": "cbcbf9c0f34b280adf71677ea3557b6de401eb36",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anaStatus": "already_present_semantic"
+    },
+    {
+      "path": "dist/tutorial-labs-diagnostics.js",
+      "before": {
+        "sha": "316dff4f90ce8a9daf814f9a5e467d02707d1e61",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "7f6d4b7e272a4dde9e7710e8050fd91799788cfc",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anaBefore": {
+        "sha": "7f6d4b7e272a4dde9e7710e8050fd91799788cfc",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anaStatus": "already_present_semantic"
+    },
+    {
+      "path": "dist/tutorial-labs-transformer-diagnostics.html",
+      "before": {
+        "sha": "e4787e0daf63733c12d61e10b147ef9429efd190",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "833db7037b3b2cf95d8b183161bd826f8385e843",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anaBefore": {
+        "sha": "87946278141140490ecb05ac78ee80d73588c66b",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anaStatus": "already_present_semantic"
+    },
+    {
+      "path": "dist/tutorial-labs-transformer-diagnostics.js",
+      "before": {
+        "sha": "1fccab14ab91ac531be972e973256ef1ed1a25d4",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "708713babbff98bb96cc6e6136f68e40e4c148ca",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anaBefore": {
+        "sha": "708713babbff98bb96cc6e6136f68e40e4c148ca",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anaStatus": "already_present_semantic"
+    },
+    {
+      "path": "tests/tutorial-labs-edu11.test.cjs",
+      "before": null,
+      "after": {
+        "sha": "b2f3c6daaa7cb9fc621ba1a1cac7b239ab763a10",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anaBefore": null,
+      "anaStatus": "apply"
+    }
+  ],
+  "priorPending": [
+    {
+      "path": "tests/tutorial-labs-edu01.test.cjs",
+      "before": null,
+      "after": {
+        "sha": "872161926a465bf58cc302203a385b132e76f0c4",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anaBefore": null,
+      "anaStatus": "apply"
+    },
+    {
+      "path": "tests/tutorial-labs-edu02.test.cjs",
+      "before": null,
+      "after": {
+        "sha": "38074aa2b08675ed16a60e7b92919ab9d77ed163",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anaBefore": null,
+      "anaStatus": "apply"
+    },
+    {
+      "path": "tests/tutorial-labs-edu03.test.cjs",
+      "before": null,
+      "after": {
+        "sha": "4a0dcb239c1f58b98d6a9a200951b096d61704a1",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anaBefore": null,
+      "anaStatus": "apply"
+    },
+    {
+      "path": "tests/tutorial-labs-edu05.test.cjs",
+      "before": null,
+      "after": {
+        "sha": "c1f593810ba5051a6256b7fe402af42302acfbdb",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anaBefore": null,
+      "anaStatus": "apply"
+    },
+    {
+      "path": "tests/tutorial-labs-edu06.test.cjs",
+      "before": null,
+      "after": {
+        "sha": "3a5ad1d8b3f210fbff454927993897b2ccbb339d",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anaBefore": null,
+      "anaStatus": "apply"
+    },
+    {
+      "path": "tests/tutorial-labs-edu07.test.cjs",
+      "before": null,
+      "after": {
+        "sha": "dd0576aa9b27e9fec8cf8f7a3cc811361bdf72a3",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anaBefore": null,
+      "anaStatus": "apply"
+    }
+  ],
+  "cumulativePending": [
+    {
+      "path": "tests/tutorial-labs-edu01.test.cjs",
+      "before": null,
+      "after": {
+        "sha": "872161926a465bf58cc302203a385b132e76f0c4",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anaBefore": null,
+      "anaStatus": "apply"
+    },
+    {
+      "path": "tests/tutorial-labs-edu02.test.cjs",
+      "before": null,
+      "after": {
+        "sha": "38074aa2b08675ed16a60e7b92919ab9d77ed163",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anaBefore": null,
+      "anaStatus": "apply"
+    },
+    {
+      "path": "tests/tutorial-labs-edu03.test.cjs",
+      "before": null,
+      "after": {
+        "sha": "4a0dcb239c1f58b98d6a9a200951b096d61704a1",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anaBefore": null,
+      "anaStatus": "apply"
+    },
+    {
+      "path": "tests/tutorial-labs-edu05.test.cjs",
+      "before": null,
+      "after": {
+        "sha": "c1f593810ba5051a6256b7fe402af42302acfbdb",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anaBefore": null,
+      "anaStatus": "apply"
+    },
+    {
+      "path": "tests/tutorial-labs-edu06.test.cjs",
+      "before": null,
+      "after": {
+        "sha": "3a5ad1d8b3f210fbff454927993897b2ccbb339d",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anaBefore": null,
+      "anaStatus": "apply"
+    },
+    {
+      "path": "tests/tutorial-labs-edu07.test.cjs",
+      "before": null,
+      "after": {
+        "sha": "dd0576aa9b27e9fec8cf8f7a3cc811361bdf72a3",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anaBefore": null,
+      "anaStatus": "apply"
+    },
+    {
+      "path": "tests/tutorial-labs-edu11.test.cjs",
+      "before": null,
+      "after": {
+        "sha": "b2f3c6daaa7cb9fc621ba1a1cac7b239ab763a10",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anaBefore": null,
+      "anaStatus": "apply"
+    }
+  ],
+  "anaChecked": {
+    "commit": "a808121a4ebccea60d7f6399e1d14b539f8e3c6b",
+    "tree": "0859123b83e638efdc1da8941496c5ae2df34688",
+    "receivedLAB": "4ae177165f2d9c141e5a7e824f1a8435627bb024"
+  },
+  "pendingCount": 7,
+  "conflicts": [],
+  "semanticSatisfied": [
+    {
+      "path": "dist/tutorial-labs-diagnostics.html",
+      "before": {
+        "sha": "8f0d1b08627e18ed2942d2be9062b6905b04deac",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "281127a5a39975e64452f795c4766cd90ea50339",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anaBefore": {
+        "sha": "cbcbf9c0f34b280adf71677ea3557b6de401eb36",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anaStatus": "already_present_semantic"
+    },
+    {
+      "path": "dist/tutorial-labs-diagnostics.js",
+      "before": {
+        "sha": "316dff4f90ce8a9daf814f9a5e467d02707d1e61",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "7f6d4b7e272a4dde9e7710e8050fd91799788cfc",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anaBefore": {
+        "sha": "7f6d4b7e272a4dde9e7710e8050fd91799788cfc",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anaStatus": "already_present_semantic"
+    },
+    {
+      "path": "dist/tutorial-labs-transformer-diagnostics.html",
+      "before": {
+        "sha": "e4787e0daf63733c12d61e10b147ef9429efd190",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "833db7037b3b2cf95d8b183161bd826f8385e843",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anaBefore": {
+        "sha": "87946278141140490ecb05ac78ee80d73588c66b",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anaStatus": "already_present_semantic"
+    },
+    {
+      "path": "dist/tutorial-labs-transformer-diagnostics.js",
+      "before": {
+        "sha": "1fccab14ab91ac531be972e973256ef1ed1a25d4",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "708713babbff98bb96cc6e6136f68e40e4c148ca",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anaBefore": {
+        "sha": "708713babbff98bb96cc6e6136f68e40e4c148ca",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anaStatus": "already_present_semantic"
+    }
+  ],
+  "receivedPrior": {
+    "exact": 7,
+    "merged": 5
+  }
+}
