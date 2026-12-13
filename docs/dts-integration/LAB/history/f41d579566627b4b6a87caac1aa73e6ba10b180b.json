@@ -1,0 +1,69 @@
+{
+  "schema": "dts-lane-handoff-v1",
+  "lane": "LAB",
+  "id": "f41d579566627b4b6a87caac1aa73e6ba10b180b",
+  "status": "ADAY",
+  "base": {
+    "commit": "520888afeaad97d1e2920af693218056472e9d88",
+    "tree": "66d48b6617e23fd24848cda3e2c62c132a65e1aa"
+  },
+  "candidate": {
+    "commit": "f41d579566627b4b6a87caac1aa73e6ba10b180b",
+    "tree": "d77b6ae7475e09ff299cd644e801cbcf411150f1",
+    "parent": "520888afeaad97d1e2920af693218056472e9d88"
+  },
+  "previousCandidate": "520888afeaad97d1e2920af693218056472e9d88",
+  "delta": {
+    "path": "docs/dts-integration/LAB/carriers/f41d579566627b4b6a87caac1aa73e6ba10b180b/delta.json",
+    "blob": "865f28ab1974c5d7942b2544397ba57aa69dfe9a",
+    "count": 2,
+    "pendingCount": 2
+  },
+  "preservation": {
+    "archive": "DTS-LAB-Gecmis-Kazanimlar-R11-R12-Kurtarma.zip",
+    "sha256": "532d25e3ab08e7cf0362cd51b4ac1546aabc4402c21d619b1e06fe525194fde8",
+    "locator": "docs/dts-integration/LAB/carriers/f41d579566627b4b6a87caac1aa73e6ba10b180b/manifest.json",
+    "manifestBlob": "13755294447883ce422ca2ae71c5c59ffc0349a9",
+    "individualOriginalVariants": 89,
+    "previousManifest": "docs/dts-integration/LAB/carriers/520888afeaad97d1e2920af693218056472e9d88/manifest.json",
+    "readback": "verify remote after expected-HEAD update"
+  },
+  "features": [
+    {
+      "id": "LAB-EDU11-CURRENT-PAGES",
+      "scope": "Separate adapted hook/page acceptance source; 5/5 static hooks and four page callbacks with ownerDocument-compatible synthetic DOM. No runtime change; original retained."
+    },
+    {
+      "id": "LAB-EDU15-PHASE-REVERSAL",
+      "scope": "Byte-identical original EDU15 test activated; 1 callback/8 assertions V8 PASS. Five legacy test suites mapped for follow-up, no new standalone course."
+    }
+  ],
+  "dashboard": {
+    "requests": [
+      "Two pending test paths only; preserve ANA runtime/navigation."
+    ],
+    "entry": [],
+    "return": "Existing ANA navigation preserved",
+    "dependencies": [],
+    "storageSchema": "No changes",
+    "offline": "Native file:// NOT_RUN",
+    "packagePaths": []
+  },
+  "tests": [
+    {
+      "ref": "docs/dts-integration/LAB/carriers/f41d579566627b4b6a87caac1aa73e6ba10b180b/evidence.json",
+      "blob": "a4d66c5eede503a920649fb0c7852220d196ccc2",
+      "result": "5/5 static hooks, 4/4 synthetic DOM page callbacks after fixture adaptation, 1/1 EDU15 callback (8 assertions) V8. Native NOT_RUN; original fixture issue disclosed."
+    }
+  ],
+  "openGates": [
+    "Original EDU11 fixture lacks ownerDocument; original active suite unchanged, native NOT_RUN; reconcile before full gate",
+    "Five older EDU15 suites need canonical R12 mapping; no duplicate standalone runtime",
+    "Full native Node regression/check/gate/package/CRC, Windows Edge file:// and CGI Q1–Q4 NOT_RUN",
+    "R13–R54 and RECOVERY R19/R20 only on new source access evidence"
+  ],
+  "blockers": [
+    "Original active EDU11 test DOM fixture missing ownerDocument; native not executed."
+  ],
+  "next": "Reconcile five preserved EDU15 R7/R8/R9/R10/R11 test suites with canonical R12 course and five embedded workshops; begin with R7/R8 embedded curriculum and guide gating, preserve original sources and ANA navigation. Verify ANA receipt of two new test paths; report original EDU11 DOM fixture incompatibility and reconcile for eventual native full gate without claiming original PASS. No redundant standalone runtime; previous gains preserved."
+}

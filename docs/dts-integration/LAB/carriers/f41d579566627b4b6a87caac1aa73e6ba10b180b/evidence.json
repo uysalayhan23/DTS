@@ -1,0 +1,97 @@
+{
+  "schema": "dts-lab-scoped-evidence-v1",
+  "candidate": {
+    "commit": "f41d579566627b4b6a87caac1aa73e6ba10b180b",
+    "tree": "d77b6ae7475e09ff299cd644e801cbcf411150f1",
+    "parent": "520888afeaad97d1e2920af693218056472e9d88"
+  },
+  "files": 5027,
+  "scope": "two test additions, no runtime or existing source changes",
+  "replaced": 0,
+  "added": 2,
+  "deleted": 0,
+  "treeMismatch": 0,
+  "EDU11": {
+    "staticHooks": "5/5 placements and loaders across four pages",
+    "pageCases": [
+      {
+        "name": "motor acquired evidence",
+        "result": "PASS"
+      },
+      {
+        "name": "transformer lock and reset",
+        "result": "PASS"
+      },
+      {
+        "name": "measurement cursor/tab/probe",
+        "result": "PASS"
+      },
+      {
+        "name": "identification reasons/reset",
+        "result": "PASS"
+      }
+    ],
+    "environment": "V8 new Function, original callbacks, fs/vm/assert adapters, synthetic DOM; ownerDocument added to fixture-created elements, not runtime",
+    "initialHarnessFailures": [
+      "console absent from isolate, corrected",
+      "motor evidence comparison needs cell.ownerDocument; original DOM double lacks it, adapted fixture passes"
+    ],
+    "originalModelCases": "15/15 prior evidence; not rerun",
+    "originalNative": "NOT_RUN",
+    "native": "NOT_RUN",
+    "visual": "NOT_RUN",
+    "note": "Shared scale runtime untouched; probe/tab/cursor exercised but numeric scale-specific coverage and EDU14 mount/browser acceptance remain open."
+  },
+  "EDU15": {
+    "originalTest": "1/1 callback, 8/8 assertions in V8; exact R11 blob activated; native NOT_RUN",
+    "canonical": "LAB course f5740a7d8c915f2cac28d8ed2bdc986f3142d905 unchanged; ANA course c0b8652e038631b2f14ce2d4fb17f70b8ffcbb97 preserved",
+    "legacy": [
+      {
+        "suite": "edu15r7",
+        "cases": 12,
+        "status": "REVIEW",
+        "reason": "standalone baslangic JS/HTML and serbest paths absent; map embedded curriculum and ANA entry separately"
+      },
+      {
+        "suite": "edu15r8",
+        "cases": 12,
+        "status": "REVIEW",
+        "reason": "standalone rehber and baslangic absent; map embedded routes, gating, portable/local distinction"
+      },
+      {
+        "suite": "edu15r9",
+        "cases": 6,
+        "status": "REVIEW",
+        "reason": "guided main API and standalone entry dependencies; actual embedded mode requires evaluation"
+      },
+      {
+        "suite": "edu15r10",
+        "cases": 3,
+        "status": "REVIEW",
+        "reason": "main model and dashboard DOM; check actual guided content/API before adapting"
+      },
+      {
+        "suite": "edu15r11",
+        "status": "REVIEW",
+        "reason": "standalone edu15r11 JS absent, map five embedded workshops; original model callbacks and host UI tests separately"
+      }
+    ],
+    "originalSixSource": "docs/dts-integration/LAB/carriers/9fbcb7cb710a3014a5864d7e620c27945a5ad82d/original/R11/tests/",
+    "legacyRuntimeCreated": false
+  },
+  "received": {
+    "ANA": {
+      "commit": "24aea66e1cea449c72402d57280cc3c373eb34ec",
+      "tree": "2916f967fd6c2235ab9249a444281f6ae5d2dcdc",
+      "receivedLAB": "520888afeaad97d1e2920af693218056472e9d88"
+    },
+    "previousPendingExact": 7,
+    "newPending": 2
+  },
+  "open": [
+    "Original EDU11 fixture lacks ownerDocument; original active suite remains unchanged, native suite NOT_RUN; ANA must reconcile before full gate",
+    "Five older EDU15 suites require canonical R12 mapping; no duplicate standalone runtime",
+    "Full Node regression/check/gate/package/CRC, actual Windows Edge file:// and CGI Q1–Q4 NOT_RUN",
+    "R13–R54 and RECOVERY R19/R20 original archives only on new access evidence"
+  ]
+}
