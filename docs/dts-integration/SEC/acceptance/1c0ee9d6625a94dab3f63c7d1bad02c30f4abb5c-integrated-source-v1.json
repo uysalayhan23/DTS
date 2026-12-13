@@ -1,0 +1,137 @@
+{
+  "schema": "dts-sec-integrated-acceptance-v1",
+  "candidate": "1c0ee9d6625a94dab3f63c7d1bad02c30f4abb5c",
+  "anaCandidate": "a808121a4ebccea60d7f6399e1d14b539f8e3c6b",
+  "anaTree": "0859123b83e638efdc1da8941496c5ae2df34688",
+  "observedMain": "b41aa16313581e6a7bfc60c0ff31175ed2b533a5",
+  "sourceIntake": {
+    "exact": 60,
+    "total": 60,
+    "pendingPrior": 10,
+    "receivedPrior": 10,
+    "comparison": "path/mode/type/blob in ANA tree"
+  },
+  "academic": {
+    "testFiles": [
+      "tests/security-academy.test.cjs",
+      "tests/security-academy-teaching.test.cjs",
+      "tests/security-academy-foundations.test.cjs"
+    ],
+    "environment": "Code Mode V8 isolate; actual candidate JS; adapted node:test, assert, fs/path; no native browser or native Node",
+    "callbacks": 29,
+    "passed": 29,
+    "assertions": 1018,
+    "units": [
+      {
+        "unit": 1,
+        "lessons": 5,
+        "scenarios": 15,
+        "outcomes": 37,
+        "errors": 0
+      },
+      {
+        "unit": 2,
+        "lessons": 7,
+        "scenarios": 22,
+        "outcomes": 60,
+        "errors": 0
+      },
+      {
+        "unit": 3,
+        "lessons": 7,
+        "scenarios": 23,
+        "outcomes": 63,
+        "errors": 0
+      },
+      {
+        "unit": 4,
+        "lessons": 15,
+        "scenarios": 47,
+        "outcomes": 130,
+        "errors": 0
+      },
+      {
+        "unit": 5,
+        "lessons": 6,
+        "scenarios": 19,
+        "outcomes": 51,
+        "errors": 0
+      },
+      {
+        "unit": 6,
+        "lessons": 4,
+        "scenarios": 14,
+        "outcomes": 42,
+        "errors": 0
+      },
+      {
+        "unit": 7,
+        "lessons": 5,
+        "scenarios": 15,
+        "outcomes": 39,
+        "errors": 0
+      }
+    ],
+    "lessons": 49,
+    "scenarios": 155,
+    "outcomes": 422,
+    "errors": 0
+  },
+  "dependencies": {
+    "scope": "direct HTML src/href only, distinct per page; no recursive CSS/JS runtime dependency claims",
+    "pages": [
+      {
+        "page": "security-academy.html",
+        "local": 34,
+        "scripts": 29,
+        "missing": [],
+        "external": [],
+        "duplicateIds": []
+      },
+      {
+        "page": "security-intrusion.html",
+        "local": 30,
+        "scripts": 20,
+        "missing": [],
+        "external": [],
+        "duplicateIds": []
+      },
+      {
+        "page": "security-studio.html",
+        "local": 32,
+        "scripts": 21,
+        "missing": [],
+        "external": [],
+        "duplicateIds": []
+      },
+      {
+        "page": "security-access.html",
+        "local": 27,
+        "scripts": 18,
+        "missing": [],
+        "external": [],
+        "duplicateIds": []
+      }
+    ]
+  },
+  "geometry": {
+    "registeredLessonIds": 49,
+    "positions": 98,
+    "partInstances": 2756,
+    "errors": [],
+    "overlap": {
+      "id": "SEC-4-05",
+      "first": "fire",
+      "second": "transducer",
+      "note": "First registration wins in shared inspector; both family-specific exhibits exist. Not counted twice. No DOM visibility or browser acceptance claimed."
+    }
+  },
+  "openGates": [
+    "Native Windows/Edge and file://",
+    "CGI Q1–Q4 visual acceptance",
+    "full regression",
+    "package/CRC and final release (ANA)",
+    "late R27 original 444-source recovery BLOCKED"
+  ],
+  "next": "Target source-level fire/intrusion/access model and training regressions against integrated candidate; no repeat of passed academy scope unless changed. Check guided exercise scope and source dependencies; fix only proven faults. No Actions/Work/Codex."
+}
