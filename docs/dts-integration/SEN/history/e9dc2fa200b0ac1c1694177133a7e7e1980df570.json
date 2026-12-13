@@ -1,0 +1,659 @@
+{
+  "schema": "dts-lane-handoff-v1",
+  "lane": "SEN",
+  "id": "e9dc2fa200b0ac1c1694177133a7e7e1980df570",
+  "status": "ADAY",
+  "base": {
+    "commit": "dd4f89b4170bacf329fbffe5bebaad9a2d0193f1",
+    "tree": "acf53aac1a4b98fda4ccc42f3a91faa1fe015a66"
+  },
+  "candidate": {
+    "commit": "e9dc2fa200b0ac1c1694177133a7e7e1980df570",
+    "tree": "e6c0b1b778f13f979126f9b05c14947e777d4681",
+    "parent": "dd4f89b4170bacf329fbffe5bebaad9a2d0193f1"
+  },
+  "previousCandidate": "dd4f89b4170bacf329fbffe5bebaad9a2d0193f1",
+  "previousHistory": "docs/dts-integration/SEN/history/dd4f89b4170bacf329fbffe5bebaad9a2d0193f1.json",
+  "receivedPreviousIn": null,
+  "cumulativePendingCount": 25,
+  "scope": "V92 R19 historical three-channel physical measurement evidence",
+  "delta": {
+    "path": "docs/dts-integration/SEN/carriers/e9dc2fa200b0ac1c1694177133a7e7e1980df570/manifest.json",
+    "blob": "e42637a7c1ac5dab24c59d922c79d6f03f97e4df",
+    "count": 25,
+    "incrementalCount": 4,
+    "entries": [
+      {
+        "path": "dist/sensor-lab-sen14r19-model.js",
+        "before": {
+          "sha": "477d9f44eabe045e03ac6321a6efa5c60d43611b",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "after": {
+          "sha": "9ac523e206171bfddeb14c7e640c6a6653993f6e",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "sha256": "89ee97033c77ae05e3ac2755af77048a94f8d007cf3ceb6aed79a796835eede3",
+        "anchor": "docs/dts-integration/SEN/carriers/e9dc2fa200b0ac1c1694177133a7e7e1980df570/9ac523e206171bfddeb14c7e640c6a6653993f6e.blob"
+      },
+      {
+        "path": "dist/sensor-lab-sen14r19.js",
+        "before": {
+          "sha": "3ace41ea0556852e01f9a84e2ff189072753a048",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "after": {
+          "sha": "ae1f9bb81a2d395ed9e4a58b84beec9deb2cfe38",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "sha256": "9166afbf0c0bb616f2520915885db209d468966a2a4fb876e4b960de5c68b658",
+        "anchor": "docs/dts-integration/SEN/carriers/e9dc2fa200b0ac1c1694177133a7e7e1980df570/ae1f9bb81a2d395ed9e4a58b84beec9deb2cfe38.blob"
+      },
+      {
+        "path": "dist/sensor-lab-sen14r19.html",
+        "before": {
+          "sha": "ae01cda4574795006a314d5acc239a28cbf063eb",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "after": {
+          "sha": "0021601929fa626a3501f8b2eb277beadf1967d5",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "sha256": "79e5dc3768770a1c59b30623c13a1ed06cffece5ff1e2f4ec17a51d027f355c8",
+        "anchor": "docs/dts-integration/SEN/carriers/e9dc2fa200b0ac1c1694177133a7e7e1980df570/0021601929fa626a3501f8b2eb277beadf1967d5.blob"
+      },
+      {
+        "path": "tests/sensor-lab-sen14r19-physical-evidence.test.cjs",
+        "before": null,
+        "after": {
+          "sha": "5bcb1c7005a5d9516060e2d36694ad999b5e26fa",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "sha256": "63a1bbc155adc8fa263f666efe1e93450b841a8bd7c109ebf854073f904db6df",
+        "anchor": "docs/dts-integration/SEN/carriers/e9dc2fa200b0ac1c1694177133a7e7e1980df570/5bcb1c7005a5d9516060e2d36694ad999b5e26fa.blob"
+      },
+      {
+        "path": "tests/sensor-lab-sen14r19-bounded-buffer.test.cjs",
+        "before": null,
+        "after": {
+          "sha": "5c5b45acb7c22e8a3146c2d34a22d633339a9697",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "sha256": "9e9dbdcb2026135887a30fc1d068234823ff64d78753e1f232144757e728f610",
+        "anchor": "docs/dts-integration/SEN/carriers/dd4f89b4170bacf329fbffe5bebaad9a2d0193f1/5c5b45acb7c22e8a3146c2d34a22d633339a9697.blob"
+      },
+      {
+        "path": "tests/sensor-lab-sen14r19-naive-comparison.test.cjs",
+        "before": null,
+        "after": {
+          "sha": "ca8290af5e584f683fea87706e1547f58be6376d",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "sha256": "8118d5ea3995de02cde3ad7c396b8bdab8f95fb479ce6809f5841c1179b2ef6c",
+        "anchor": "docs/dts-integration/SEN/carriers/28af3b8a59e731c8e308734aaf154d014c282600/ca8290af5e584f683fea87706e1547f58be6376d.blob"
+      },
+      {
+        "path": "tests/sensor-lab-sen14r19-live-current-evidence.test.cjs",
+        "before": null,
+        "after": {
+          "sha": "8455c194f1a606051ae92d8498d44e3aafd39248",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "sha256": "4b646f02a402ff1105979b89030bbfddc2c4b7d750b01daaec401dbb3959395f",
+        "anchor": "docs/dts-integration/SEN/carriers/f833014ffd941ee27e530d73ee286bc428d43658/8455c194f1a606051ae92d8498d44e3aafd39248.blob"
+      },
+      {
+        "path": "dist/sensor-lab-sen14r18-model.js",
+        "before": {
+          "sha": "36433b22239e12fb8240dfae16f3b6d1c2bf1803",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "after": {
+          "sha": "545ca3c79adff4bf56658150c3ef2bdaddc4d4d7",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "sha256": "02e6c9aab89a116abe31441e888da60e7990b921a9823b864c7be9feb56a2022",
+        "anchor": "docs/dts-integration/SEN/carriers/717ac7d33d2ff2d4ae6fc7d6ec74850d1cdc2c5b/545ca3c79adff4bf56658150c3ef2bdaddc4d4d7.blob"
+      },
+      {
+        "path": "dist/sensor-lab-sen14r18.js",
+        "before": {
+          "sha": "b4c357096faafe9633b0c4500a5df37a8de0fb87",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "after": {
+          "sha": "188327e9acf73a3b823a310dfc2456ef432a7caf",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "sha256": "c0ea4fbce6b36268568b98f9a74ff79e16ae7ed69594dbaf9457f39ee30349be",
+        "anchor": "docs/dts-integration/SEN/carriers/717ac7d33d2ff2d4ae6fc7d6ec74850d1cdc2c5b/188327e9acf73a3b823a310dfc2456ef432a7caf.blob"
+      },
+      {
+        "path": "dist/sensor-lab-sen14r18.html",
+        "before": {
+          "sha": "e811d6bbdf70959418573afc444b06f44982c9f6",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "after": {
+          "sha": "f739a71a9241af0386327323bc03f45e3b21e14e",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "sha256": "594e8ffd587767ca448ed179e1c962db0080b6e70a7c22c429e3f625232f232d",
+        "anchor": "docs/dts-integration/SEN/carriers/717ac7d33d2ff2d4ae6fc7d6ec74850d1cdc2c5b/f739a71a9241af0386327323bc03f45e3b21e14e.blob"
+      },
+      {
+        "path": "tests/sensor-lab-sen14r18-current-faults.test.cjs",
+        "before": null,
+        "after": {
+          "sha": "4038f2f28fbaa0e514c14da334f950dd08627e2a",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "sha256": "43726c01a5e7c4cfdb65655be110962ba80b8b129f332732e7b8c6dc6f7d219b",
+        "anchor": "docs/dts-integration/SEN/carriers/717ac7d33d2ff2d4ae6fc7d6ec74850d1cdc2c5b/4038f2f28fbaa0e514c14da334f950dd08627e2a.blob"
+      },
+      {
+        "path": "tests/sensor-lab-sen14r18-live-quality-guard.test.cjs",
+        "before": null,
+        "after": {
+          "sha": "fc3f00b7b9fb71fdce3ff66b45a71a7e0b051df0",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "sha256": "8513eebf53fc9f38b7b08ed370dfc4c650e8952629e1bcbadf37ecd16aed5dc1",
+        "anchor": "docs/dts-integration/SEN/carriers/734f8951ef21aeacdbe8cd2752883ed78d3c85e7/fc3f00b7b9fb71fdce3ff66b45a71a7e0b051df0.blob"
+      },
+      {
+        "path": "tests/sensor-lab-sen14r19-quality-guard.test.cjs",
+        "before": null,
+        "after": {
+          "sha": "30d1a1a547087fe7f0ac8f3cc391d27a98e24af5",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "sha256": "c2c8128ab1e0092cc79df37b3292a960624c4b368bcc941b2a0487bacb17e2fd",
+        "anchor": "docs/dts-integration/SEN/carriers/b6df7f7b5923d30fbacb17c80c7fdcbd11e5db04/30d1a1a547087fe7f0ac8f3cc391d27a98e24af5.blob"
+      },
+      {
+        "path": "tests/sensor-lab-sen14r19-volume-gate.test.cjs",
+        "before": null,
+        "after": {
+          "sha": "3d793d6bdae6e6f4b21deef1887a43bdba8fc508",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "sha256": "55ad6a71fd7885b3b663054bf3a658a1cff590d557cca29c1b82d827b899ef19",
+        "anchor": "docs/dts-integration/SEN/carriers/d1685366b905089d30ce654b777506124085fa1c/3d793d6bdae6e6f4b21deef1887a43bdba8fc508.blob"
+      },
+      {
+        "path": "tests/sensor-lab-sen14r19-strict-bracket.test.cjs",
+        "before": null,
+        "after": {
+          "sha": "15108366735dbbd7825b0a0baca52c91ef3259ca",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "sha256": "40afcd9dd82ea62fb717ff776e7b041deb9225dde446a165f7865a4a7d42dda9",
+        "anchor": "docs/dts-integration/SEN/carriers/70b1410c6f4c2061064d14f2f69d56fd0bc49dca/15108366735dbbd7825b0a0baca52c91ef3259ca.blob"
+      },
+      {
+        "path": "tests/sensor-lab-sen14r18-volume-quality.test.cjs",
+        "before": null,
+        "after": {
+          "sha": "23433c63107c426e9ad9c4fe74da784ff9b38677",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "sha256": "4499103596aa2a698ad3e94821c7e01b7f9f9db1894466f194549bd8c6f0e9b6",
+        "anchor": "docs/dts-integration/SEN/carriers/744bf0a7f37743f67fd24cb6a85fed1e1ddd1b0f/23433c63107c426e9ad9c4fe74da784ff9b38677.blob"
+      },
+      {
+        "path": "tests/sensor-lab-sen14r19-single-journal.test.cjs",
+        "before": null,
+        "after": {
+          "sha": "79c2cbad91118cede03846cf978369f087638d7f",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "sha256": "a9b66b3e3c0d2ba9f7ba216ac12c61c7014754a24a1398a9096ffd571e934674",
+        "anchor": "docs/dts-integration/SEN/carriers/3b618e20a22a723ade0387369288a1d3b7173c86/79c2cbad91118cede03846cf978369f087638d7f.blob"
+      },
+      {
+        "path": "dist/sensor-lab-sen14r22.js",
+        "before": {
+          "sha": "f6fe2dcf77963b35418dff40b98917f7fd590454",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "after": {
+          "sha": "c1ab9a6e3f7e28a23bb9c0936eafc51f85561e21",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "sha256": "3aa1dd433439d103aaa44de8dba50bfc78770d38f9ecc70e00763f3600d99cc6",
+        "anchor": "docs/dts-integration/SEN/carriers/9586d99532d10c196477c6aaed6f592ffc796478/c1ab9a6e3f7e28a23bb9c0936eafc51f85561e21.blob"
+      },
+      {
+        "path": "dist/sensor-lab-sen14r22.html",
+        "before": {
+          "sha": "eca7ba8e083213b69add6741936c67fff1c83b6e",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "after": {
+          "sha": "3dcca48698cdb54ebb5fde4b53541db46d4ee3d6",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "sha256": "ea37fd9e7c712574da796c71ad5829c62539183fbe188ec3db184995ca8f7275",
+        "anchor": "docs/dts-integration/SEN/carriers/9586d99532d10c196477c6aaed6f592ffc796478/3dcca48698cdb54ebb5fde4b53541db46d4ee3d6.blob"
+      },
+      {
+        "path": "tests/sensor-lab-sen14r22-calibration-history.test.cjs",
+        "before": null,
+        "after": {
+          "sha": "e96b41900e4f5515dc194530576bd706f881d056",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "sha256": "3c016c1272a6da89bbb59acd7e1d45ad90ed713ff0a09dddad225ed3e0c9be85",
+        "anchor": "docs/dts-integration/SEN/carriers/9586d99532d10c196477c6aaed6f592ffc796478/e96b41900e4f5515dc194530576bd706f881d056.blob"
+      },
+      {
+        "path": "dist/sensor-lab-sen14r21.js",
+        "before": {
+          "sha": "4b8d35848cb8856f90d0119e26402401d136261e",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "after": {
+          "sha": "1e37d65291a24eba2c148308a585d20902f0f0b6",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "sha256": "a22b891e5982cfcca093152b148d7e5d4f17178548b66f43d4adfa94bb9255cd",
+        "anchor": "docs/dts-integration/SEN/carriers/42e30ed8d893bf05c6577c7cea85ea2d7a6cacfc/1e37d65291a24eba2c148308a585d20902f0f0b6.blob"
+      },
+      {
+        "path": "dist/sensor-lab-sen14r21.html",
+        "before": {
+          "sha": "972d2e28e26a2dd2e20de70b952883fc65b9778b",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "after": {
+          "sha": "2edb4c5ee694e877b8dad4cb196f477c71963685",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "sha256": "41cbe5896b63d0a09e0b0857eb389c41e92f21e85d3ef02869b54d7b0616e4c8",
+        "anchor": "docs/dts-integration/SEN/carriers/42e30ed8d893bf05c6577c7cea85ea2d7a6cacfc/2edb4c5ee694e877b8dad4cb196f477c71963685.blob"
+      },
+      {
+        "path": "tests/sensor-lab-sen14r21-decision-packets.test.cjs",
+        "before": null,
+        "after": {
+          "sha": "caa65314fd58f920b9251fdf4f68bbafb97de761",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "sha256": "7dd9fed6426fb380ce34495c9206d7c0cd7f49083f3b22c9ed223d88eafbd158",
+        "anchor": "docs/dts-integration/SEN/carriers/42e30ed8d893bf05c6577c7cea85ea2d7a6cacfc/caa65314fd58f920b9251fdf4f68bbafb97de761.blob"
+      },
+      {
+        "path": "tests/sensor-lab-sen14r18-confirmed-dwell.test.cjs",
+        "before": null,
+        "after": {
+          "sha": "85b663e2ef58c89b1e99f81db8923fe83eae5797",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "sha256": "c323795b0678f680d18711d59a1b1a47bb430a0b2f68cfffe5ce29915252fc00",
+        "anchor": "docs/dts-integration/SEN/carriers/d34b674ae2a13119b5355a977319b229f40efe32/85b663e2ef58c89b1e99f81db8923fe83eae5797.blob"
+      },
+      {
+        "path": "tests/sensor-lab-sen14r18-readmission-conditions.test.cjs",
+        "before": null,
+        "after": {
+          "sha": "555d536c88536fdd32728072611390e095033306",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "sha256": "ed761df09c7367b13a414bd694967c17fd6c3c1ce54f94c5d3c0e14b0dd5b40f",
+        "anchor": "docs/dts-integration/SEN/carriers/003d6fca9c7737ad682d2ad0e62c56994b1c1952/555d536c88536fdd32728072611390e095033306.blob"
+      }
+    ]
+  },
+  "features": [
+    "Restore historical three-channel physical R18 measurement evidence as read-only R19 cursor projection: live and sampled current/quality, held vs valid temperature, stamp/age, wet state, reference health, depth. No modification to finalized decisions, alarm or volume. Restore reference uncertainty, alarm threshold and observation-duration controls within existing validated bounds. Model evidence opt-in; multi UI enables it."
+  ],
+  "navigation": {
+    "entry": "dist/sensor-lab-sen14r19.html",
+    "return": "dist/sensor-lab-hub-sen12c.html",
+    "unchanged": true
+  },
+  "storage": "unchanged",
+  "offline": "existing local scripts, no new dependencies",
+  "package": "three runtime files and one targeted test",
+  "evidence": {
+    "targeted": {
+      "assertions": 220588,
+      "scenarios": 8,
+      "invalidHeld": 2843,
+      "liveSampleMismatch": 30834,
+      "dry": 2338,
+      "referenceUnavailable": 300,
+      "defaultParity": 10,
+      "uiChecks": 4,
+      "syntax": "PASS",
+      "environment": "V8 JS isolate using actual repository files and assertion/DOM adapters"
+    },
+    "priorV91Regression": {
+      "files": 16,
+      "passed": 16,
+      "assertions": 795172,
+      "registeredTests": 28,
+      "notes": "7+7+2 groups; prior V91 targeted file already passed."
+    },
+    "regression": "V92 full affected suite not completed",
+    "originalSource": {
+      "path": "docs/dts-integration/SEN/carriers/v48-original-html-recovery/original-html/SEN14-R19-Zaman-Butunlugu.html.blob",
+      "blob": "487f24b6ab5cf9af4e4cf7a4661a7304b301247d"
+    },
+    "previousV91": {
+      "history": "docs/dts-integration/SEN/history/dd4f89b4170bacf329fbffe5bebaad9a2d0193f1.json",
+      "blob": "97a7e014a6f9a140745c1339a4f035a92b9f4927"
+    },
+    "priorReceipt": {
+      "candidate": "dd4f89b4170bacf329fbffe5bebaad9a2d0193f1",
+      "checkedIn": "844d063088c13003b7eba65f62a6bd50ae3f1bcc",
+      "exact": 0,
+      "total": 24,
+      "entries": [
+        {
+          "path": "dist/sensor-lab-sen14r19-model.js",
+          "received": false,
+          "pending": true
+        },
+        {
+          "path": "dist/sensor-lab-sen14r19.js",
+          "received": false,
+          "pending": true
+        },
+        {
+          "path": "dist/sensor-lab-sen14r19.html",
+          "received": false,
+          "pending": true
+        },
+        {
+          "path": "tests/sensor-lab-sen14r19-bounded-buffer.test.cjs",
+          "received": false,
+          "pending": true
+        },
+        {
+          "path": "tests/sensor-lab-sen14r19-naive-comparison.test.cjs",
+          "received": false,
+          "pending": true
+        },
+        {
+          "path": "tests/sensor-lab-sen14r19-live-current-evidence.test.cjs",
+          "received": false,
+          "pending": true
+        },
+        {
+          "path": "dist/sensor-lab-sen14r18-model.js",
+          "received": false,
+          "pending": true
+        },
+        {
+          "path": "dist/sensor-lab-sen14r18.js",
+          "received": false,
+          "pending": true
+        },
+        {
+          "path": "dist/sensor-lab-sen14r18.html",
+          "received": false,
+          "pending": true
+        },
+        {
+          "path": "tests/sensor-lab-sen14r18-current-faults.test.cjs",
+          "received": false,
+          "pending": true
+        },
+        {
+          "path": "tests/sensor-lab-sen14r18-live-quality-guard.test.cjs",
+          "received": false,
+          "pending": true
+        },
+        {
+          "path": "tests/sensor-lab-sen14r19-quality-guard.test.cjs",
+          "received": false,
+          "pending": true
+        },
+        {
+          "path": "tests/sensor-lab-sen14r19-volume-gate.test.cjs",
+          "received": false,
+          "pending": true
+        },
+        {
+          "path": "tests/sensor-lab-sen14r19-strict-bracket.test.cjs",
+          "received": false,
+          "pending": true
+        },
+        {
+          "path": "tests/sensor-lab-sen14r18-volume-quality.test.cjs",
+          "received": false,
+          "pending": true
+        },
+        {
+          "path": "tests/sensor-lab-sen14r19-single-journal.test.cjs",
+          "received": false,
+          "pending": true
+        },
+        {
+          "path": "dist/sensor-lab-sen14r22.js",
+          "received": false,
+          "pending": true
+        },
+        {
+          "path": "dist/sensor-lab-sen14r22.html",
+          "received": false,
+          "pending": true
+        },
+        {
+          "path": "tests/sensor-lab-sen14r22-calibration-history.test.cjs",
+          "received": false,
+          "pending": true
+        },
+        {
+          "path": "dist/sensor-lab-sen14r21.js",
+          "received": false,
+          "pending": true
+        },
+        {
+          "path": "dist/sensor-lab-sen14r21.html",
+          "received": false,
+          "pending": true
+        },
+        {
+          "path": "tests/sensor-lab-sen14r21-decision-packets.test.cjs",
+          "received": false,
+          "pending": true
+        },
+        {
+          "path": "tests/sensor-lab-sen14r18-confirmed-dwell.test.cjs",
+          "received": false,
+          "pending": true
+        },
+        {
+          "path": "tests/sensor-lab-sen14r18-readmission-conditions.test.cjs",
+          "received": false,
+          "pending": true
+        }
+      ]
+    },
+    "native": "NOT_RUN"
+  },
+  "preservation": {
+    "manifest": "docs/dts-integration/SEN/carriers/e9dc2fa200b0ac1c1694177133a7e7e1980df570/manifest.json",
+    "manifestBlob": "e42637a7c1ac5dab24c59d922c79d6f03f97e4df",
+    "historicalCarrier": "docs/dts-integration/SEN/carriers/v48-original-html-recovery/manifest.json",
+    "historicalCarrierBlob": "baed38b0a517acb1afc6141d3b612d599c551544",
+    "v46Archive": "DTS-SEN-V46-Gecmis-Kazanimlar-Kurtarma.zip",
+    "v46Sha256": "9adc53f03e1993a5e9f1865d1a0db24f595bf796b7dd11b0b886ffc04c3d7e21",
+    "v46Readback": "NOT_VERIFIED",
+    "sourceManifest": "docs/sen-recovery/candidates/r68-r16/manifest.json",
+    "sourceManifestBlob": "4449627aedcd25db80687b264ee0ae2b1b5d48bc",
+    "previousManifest": "docs/dts-integration/SEN/carriers/dd4f89b4170bacf329fbffe5bebaad9a2d0193f1/manifest.json",
+    "previousManifestBlob": "d3e5d4af45e6b9c89da102fc38f076adcf72d948"
+  },
+  "openGates": [
+    "Original independent V44/V46 and full Studio archive bytes/inventory unavailable after targeted prior searches",
+    "Original 23 labs/23 workshops mapping incomplete; 240 catalog records resolved; 154 physical records remain open",
+    "Native Node, actual Windows/Edge, Q1–Q4, full regression/check/gate/package/CRC",
+    "ANA V92 25 pending paths and final publication",
+    "V92 affected regression not completed; V91 prior 16/16 existing suites passed in V8 adapters; V92 targeted 220588 checks and 10 default parity checks passed."
+  ],
+  "next": "Complete V92 affected R19 regression, verify ANA receipt, continue historical engineering and independent inventory recovery; native/full acceptance remains open.",
+  "historicalMapping": {
+    "sourceManifest": "docs/dts-integration/SEN/carriers/v48-original-html-recovery/manifest.json",
+    "sourceManifestBlob": "baed38b0a517acb1afc6141d3b612d599c551544",
+    "readback": 16,
+    "canonicalRoutes": 13,
+    "entries": [
+      {
+        "original": "SEN14-R11-Sicaklik-Olcum-Fizigi.html",
+        "anchor": "docs/dts-integration/SEN/carriers/v48-original-html-recovery/original-html/SEN14-R11-Sicaklik-Olcum-Fizigi.html.blob",
+        "sha": "93e0841784637f6b878e9fc491a95562fa4eeed8",
+        "canonical": "dist/sensor-lab-sen14r11.html",
+        "status": "TITLE_AND_ROUTE_COUNTERPART_NOT_FULL_FEATURE_ACCEPTANCE"
+      },
+      {
+        "original": "SEN14-R13-Isi-Transferi.html",
+        "anchor": "docs/dts-integration/SEN/carriers/v48-original-html-recovery/original-html/SEN14-R13-Isi-Transferi.html.blob",
+        "sha": "8d135445f48644607159c1bfe0e48cb47bcce8e8",
+        "canonical": "dist/sensor-lab-sen14r13.html",
+        "status": "TITLE_AND_ROUTE_COUNTERPART_NOT_FULL_FEATURE_ACCEPTANCE"
+      },
+      {
+        "original": "SEN14-R14-Termowell.html",
+        "anchor": "docs/dts-integration/SEN/carriers/v48-original-html-recovery/original-html/SEN14-R14-Termowell.html.blob",
+        "sha": "7ca2d5bd963b7effd5e320c8bffdd8ea196d0925",
+        "canonical": "dist/sensor-lab-sen14r14.html",
+        "status": "TITLE_AND_ROUTE_COUNTERPART_NOT_FULL_FEATURE_ACCEPTANCE"
+      },
+      {
+        "original": "SEN14-R15-Dinamik-Proses.html",
+        "anchor": "docs/dts-integration/SEN/carriers/v48-original-html-recovery/original-html/SEN14-R15-Dinamik-Proses.html.blob",
+        "sha": "b5956194b49f40822dc563ee8376df4346fdfde2",
+        "canonical": "dist/sensor-lab-sen14r15.html",
+        "status": "TITLE_AND_ROUTE_COUNTERPART_NOT_FULL_FEATURE_ACCEPTANCE"
+      },
+      {
+        "original": "SEN14-R16-Cok-Noktali.html",
+        "anchor": "docs/dts-integration/SEN/carriers/v48-original-html-recovery/original-html/SEN14-R16-Cok-Noktali.html.blob",
+        "sha": "18a22fc59440f38e4da95dc85a391e25995aafae",
+        "canonical": "dist/sensor-lab-sen14r16.html",
+        "status": "TITLE_AND_ROUTE_COUNTERPART_NOT_FULL_FEATURE_ACCEPTANCE"
+      },
+      {
+        "original": "SEN14-R17-Proses-Olcum-Kalitesi.html",
+        "anchor": "docs/dts-integration/SEN/carriers/v48-original-html-recovery/original-html/SEN14-R17-Proses-Olcum-Kalitesi.html.blob",
+        "sha": "0bb5cd1785ae16ab6fc89b42a8fd8091eb00e362",
+        "canonical": "dist/sensor-lab-sen14r17.html",
+        "status": "TITLE_AND_ROUTE_COUNTERPART_NOT_FULL_FEATURE_ACCEPTANCE"
+      },
+      {
+        "original": "SEN14-R18-Kalibrasyon-Zaman.html",
+        "anchor": "docs/dts-integration/SEN/carriers/v48-original-html-recovery/original-html/SEN14-R18-Kalibrasyon-Zaman.html.blob",
+        "sha": "548db0d14d1f9c70210dbd1fbf0dd1e840f2d01d",
+        "canonical": "dist/sensor-lab-sen14r18.html",
+        "status": "TITLE_AND_ROUTE_COUNTERPART_NOT_FULL_FEATURE_ACCEPTANCE"
+      },
+      {
+        "original": "SEN14-R18-Metrologi.html",
+        "anchor": "docs/dts-integration/SEN/carriers/v48-original-html-recovery/original-html/SEN14-R18-Metrologi.html.blob",
+        "sha": "c0f9d79d82e0ddc5a3f74b29af5606d697673eee",
+        "canonical": "dist/sensor-lab-sen14r18.html",
+        "status": "VARIANT_PARTIAL_FEATURE_RECONCILIATION"
+      },
+      {
+        "original": "SEN14-R19-Asenkron-Olcum.html",
+        "anchor": "docs/dts-integration/SEN/carriers/v48-original-html-recovery/original-html/SEN14-R19-Asenkron-Olcum.html.blob",
+        "sha": "945cacb222a1948ecc9eae52ad71f51fb186df3e",
+        "canonical": "dist/sensor-lab-sen14r19.html",
+        "status": "TITLE_AND_ROUTE_COUNTERPART_NOT_FULL_FEATURE_ACCEPTANCE"
+      },
+      {
+        "original": "SEN14-R19-Zaman-Butunlugu.html",
+        "anchor": "docs/dts-integration/SEN/carriers/v48-original-html-recovery/original-html/SEN14-R19-Zaman-Butunlugu.html.blob",
+        "sha": "487f24b6ab5cf9af4e4cf7a4661a7304b301247d",
+        "canonical": "dist/sensor-lab-sen14r19.html",
+        "status": "VARIANT_PARTIAL_FEATURE_RECONCILIATION"
+      },
+      {
+        "original": "SEN14-R20-Saat-Senkronizasyonu.html",
+        "anchor": "docs/dts-integration/SEN/carriers/v48-original-html-recovery/original-html/SEN14-R20-Saat-Senkronizasyonu.html.blob",
+        "sha": "cc0bc814e75808e7f094a6d5f7eef78112e35534",
+        "canonical": "dist/sensor-lab-sen14r20.html",
+        "status": "TITLE_AND_ROUTE_COUNTERPART_NOT_FULL_FEATURE_ACCEPTANCE"
+      },
+      {
+        "original": "SEN14-R21-Dinamik-Saat.html",
+        "anchor": "docs/dts-integration/SEN/carriers/v48-original-html-recovery/original-html/SEN14-R21-Dinamik-Saat.html.blob",
+        "sha": "778234c27655768fbd42d361ff61268dfa68fdbf",
+        "canonical": "dist/sensor-lab-sen14r21.html",
+        "status": "TITLE_AND_ROUTE_COUNTERPART_NOT_FULL_FEATURE_ACCEPTANCE"
+      },
+      {
+        "original": "SEN14-R22-Zaman-Transferi.html",
+        "anchor": "docs/dts-integration/SEN/carriers/v48-original-html-recovery/original-html/SEN14-R22-Zaman-Transferi.html.blob",
+        "sha": "c603b2ec544e773105686986bf098bdb26a8862d",
+        "canonical": "dist/sensor-lab-sen14r22.html",
+        "status": "TITLE_AND_ROUTE_COUNTERPART_NOT_FULL_FEATURE_ACCEPTANCE"
+      },
+      {
+        "original": "SEN14-R23-Coklu-Referans.html",
+        "anchor": "docs/dts-integration/SEN/carriers/v48-original-html-recovery/original-html/SEN14-R23-Coklu-Referans.html.blob",
+        "sha": "b781293ff6a37455f7f1f57d1f1a0db18a3d3644",
+        "canonical": "dist/sensor-lab-sen14r23.html",
+        "status": "TITLE_AND_ROUTE_COUNTERPART_NOT_FULL_FEATURE_ACCEPTANCE"
+      },
+      {
+        "original": "SEN14-R24-Egitim-PT100.html",
+        "anchor": "docs/dts-integration/SEN/carriers/v48-original-html-recovery/original-html/SEN14-R24-Egitim-PT100.html.blob",
+        "sha": "cb50c1e6be579de62914f0903000966379f343c3",
+        "canonical": "dist/sensor-lab-sen04.html",
+        "status": "TITLE_AND_ROUTE_COUNTERPART_NOT_FULL_FEATURE_ACCEPTANCE"
+      },
+      {
+        "original": "SEN14-R25-EDU-PT100.html",
+        "anchor": "docs/dts-integration/SEN/carriers/v48-original-html-recovery/original-html/SEN14-R25-EDU-PT100.html.blob",
+        "sha": "5dc7f3eb8c2021ff9aa864384ef6d8fad58dd7d3",
+        "canonical": "dist/sensor-lab-sen04.html",
+        "status": "TITLE_AND_ROUTE_COUNTERPART_NOT_FULL_FEATURE_ACCEPTANCE"
+      }
+    ],
+    "limit": "Not original 23 CGI/23 workshops inventory; variants not counted as distinct environments; R18 suspect regional/full-estimate distinction and R19 delayed alarm/journal, strict bracketing, causal volume gate, continuous decision quality guard restored; alternate features not fully reconciled; no new original archive retrieved."
+  },
+  "policy": {
+    "path": "docs/dts-integration/SEN/CONTEXT_OPTIMIZATION_V1_1.md",
+    "blob": "f9079803e9a37db5e86e68d9f54c0b3bf2bab81f"
+  }
+}
