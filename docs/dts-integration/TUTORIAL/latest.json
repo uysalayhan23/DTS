@@ -4,18 +4,18 @@
   "owner": "1686 dersin kaynak temelli toplu geliştirilmesi",
   "status": "ADAY",
   "candidate": {
-    "commit": "932bc996cde4fb33c5db05b25280e28551f58c33",
-    "tree": "196e94e954932e3bbbeee41fea1a1b60b504e6d2",
-    "parent": "0fe4f9352e2000f5dc7caf87cfbe3d2cfa8c58ac"
+    "commit": "c871ad0bb1696a7347a41c8f311b31960a1dcfea",
+    "tree": "8022a382014457ab7e9b74288e67035f97b76f84",
+    "parent": "932bc996cde4fb33c5db05b25280e28551f58c33"
   },
-  "history": "docs/dts-integration/TUTORIAL/history/932bc996cde4fb33c5db05b25280e28551f58c33.json",
-  "historyBlob": "f683688df90d4b4e023c0a0d2ca7838b2bd99bfb",
+  "history": "docs/dts-integration/TUTORIAL/history/c871ad0bb1696a7347a41c8f311b31960a1dcfea.json",
+  "historyBlob": "8479adc69a73b82fee6e21938904c03e776c9ebe",
   "deltaCount": 80,
   "reportedUniqueDeveloped": 936,
   "actualSourceComparisonChangedCount": 936,
-  "previousCandidate": "0fe4f9352e2000f5dc7caf87cfbe3d2cfa8c58ac",
+  "previousCandidate": "932bc996cde4fb33c5db05b25280e28551f58c33",
   "receivedIn": null,
-  "next": "BATCH32: inspect uncounted Schmitt trigger and 555 source lessons 013–017, compare actual graphs to original textbook text and distinguish ideal/native acceptance.",
+  "next": "BATCH33: inspect uncounted active/passive filter lessons 018–021 against original textbook and actual graphs; continue unique candidates, preserve acceptance gates.",
   "incrementalDeltaCount": 1,
   "previousReceivedIn": "b64113077970214ac4bfa9dfee53cf796187c14e",
   "preservation": {
@@ -981,5 +981,75 @@
       "localReadback": "PASS"
     },
     "next": "BATCH32: inspect uncounted Schmitt trigger and 555 source lessons 013–017, compare actual graphs to original textbook text and distinguish ideal/native acceptance."
+  },
+  "batch32": {
+    "ids": [
+      "oscillator-filter-apps-src-13",
+      "oscillator-filter-apps-src-14",
+      "oscillator-filter-apps-src-15",
+      "oscillator-filter-apps-src-16",
+      "oscillator-filter-apps-src-17"
+    ],
+    "changedIds": [
+      "oscillator-filter-apps-src-13",
+      "oscillator-filter-apps-src-14",
+      "oscillator-filter-apps-src-15",
+      "oscillator-filter-apps-src-16",
+      "oscillator-filter-apps-src-17"
+    ],
+    "supplementalCandidateCount": 5,
+    "cumulativeSupplementalCandidateCount": 207,
+    "combinedCandidateCount": 1143,
+    "remaining": 513,
+    "sourceBasedAcceptedIncrement": 0,
+    "carrier": "docs/dts-integration/TUTORIAL/carriers/c871ad0bb1696a7347a41c8f311b31960a1dcfea/350a84936452a05d5d15b654a404d6f2c336a4ee.blob",
+    "sourceBlob": "350a84936452a05d5d15b654a404d6f2c336a4ee",
+    "previousHistory": "docs/dts-integration/TUTORIAL/history/932bc996cde4fb33c5db05b25280e28551f58c33.json",
+    "previousHistoryBlob": "f683688df90d4b4e023c0a0d2ca7838b2bd99bfb",
+    "orderedV8": "61/61 PASS B31 exact tree; B32 delta executed on actual registry and exact blob readback",
+    "negativeGuards": "5/5 PASS",
+    "referenceArithmeticAndStates": "21/21 PASS ideal reference only",
+    "idempotence": "PASS",
+    "registryArray": 1655,
+    "registryById": 1656,
+    "priorRegistryUnchangedExcept5": 1651,
+    "protectedFieldsUnchangedFor5": [
+      "project",
+      "steps",
+      "quiz",
+      "pedagogyReview",
+      "practiceGuide",
+      "materials"
+    ],
+    "sourceTextChecked": 5,
+    "ownTextbookFiguresInspected": 0,
+    "sourceReference": "Analog-Dijital Elektronik Atölyesi 10 pp.233–242; Temrin 65–69",
+    "sourceTopologyEquivalenceVerified": false,
+    "native": "NOT_RUN",
+    "findings": [
+      "BC237 Schmitt source vs LM358P model; spare channel termination open",
+      "Standard astable vs diode-separated textbook oscillator",
+      "LED PWM model vs BDX53C motor driver",
+      "Monostable ideal ln(3)RC timing and trigger-release constraint",
+      "Bistable reset priority and unknown power-up state"
+    ],
+    "countReconciliation": {
+      "reportedBefore": 1138,
+      "actualUnionBefore": 1140,
+      "reportedAfter": 1143,
+      "actualUnionAfter": 1145,
+      "unresolvedDifference": 2,
+      "policy": "Retain conservative reported count; five additions outside prior ID union."
+    },
+    "archive": {
+      "priorEvidence": {
+        "bytes": 123431,
+        "sha256": "3dbad103ec6bf2c570d14094d69c7849bdb2eb886c576e893bb8102fc384cc55",
+        "localReadback": "PASS"
+      },
+      "modified": false,
+      "currentRehash": "NOT_RUN"
+    },
+    "next": "BATCH33: inspect uncounted active/passive filter lessons 018–021 against original textbook and actual graphs; continue unique candidates, preserve acceptance gates."
   }
 }
