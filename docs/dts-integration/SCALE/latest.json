@@ -4,28 +4,28 @@
   "owner": "Fiziksel ölçüler, terminal geometrisi, kütüphane ve çalışma uzayı oranları",
   "status": "ADAY",
   "candidate": {
-    "commit": "cea98e3d9446071235a5e9d7c439004a79a759aa",
-    "tree": "c6d85572a790a7b4c643ac0b4e285847c5985a61",
-    "parent": "fa2c57e9462a7b3d2e4be61e3dbc67cad94294b2"
+    "commit": "7330dc97bf745a0c114ffc78b41b95fd1c1e065a",
+    "tree": "cb0b4c3d048c5622ec6b3dbff3589393bd1dadf2",
+    "parent": "cea98e3d9446071235a5e9d7c439004a79a759aa"
   },
   "base": {
     "commit": "b2c7d6534a0427d99fafa1db155d1d89fbbb820f",
     "tree": "076cd1de72c66111366f3b4627f65e412ffe80f4"
   },
-  "history": "docs/dts-integration/SCALE/history/cea98e3d9446071235a5e9d7c439004a79a759aa.json",
-  "historyBlob": "ab4a179270cc1549d938eca55e3b78db37f77d97",
-  "previousCandidate": "fa2c57e9462a7b3d2e4be61e3dbc67cad94294b2",
-  "previousHistory": "docs/dts-integration/SCALE/history/fa2c57e9462a7b3d2e4be61e3dbc67cad94294b2.json",
+  "history": "docs/dts-integration/SCALE/history/7330dc97bf745a0c114ffc78b41b95fd1c1e065a.json",
+  "historyBlob": "077b80fc86a2d4015c94fba72b7d393327e3aa81",
+  "previousCandidate": "cea98e3d9446071235a5e9d7c439004a79a759aa",
+  "previousHistory": "docs/dts-integration/SCALE/history/cea98e3d9446071235a5e9d7c439004a79a759aa.json",
   "deltaCount": 10,
   "delta": {
-    "path": "docs/dts-integration/SCALE/carriers/cea98e3d9446071235a5e9d7c439004a79a759aa/manifest.json",
-    "blob": "79b4a6e896fd912a2f7c3c62ffed8ffed4ee3f19"
+    "path": "docs/dts-integration/SCALE/carriers/7330dc97bf745a0c114ffc78b41b95fd1c1e065a/manifest.json",
+    "blob": "b4b793fbb6a409177b71a4d651df73fad0ef82f0"
   },
   "preservation": {
-    "manifest": "docs/dts-integration/SCALE/carriers/cea98e3d9446071235a5e9d7c439004a79a759aa/manifest.json",
-    "previousManifest": "docs/dts-integration/SCALE/carriers/fa2c57e9462a7b3d2e4be61e3dbc67cad94294b2/manifest.json",
-    "scope": "10 cumulative exact source carriers; B64 single incremental source; prior immutable records retained."
+    "manifest": "docs/dts-integration/SCALE/carriers/7330dc97bf745a0c114ffc78b41b95fd1c1e065a/manifest.json",
+    "previousManifest": "docs/dts-integration/SCALE/carriers/cea98e3d9446071235a5e9d7c439004a79a759aa/manifest.json",
+    "scope": "10 cumulative exact source carriers; B65 single incremental source; prior immutable records retained."
   },
-  "scope": "B64 Rittal SK 3241.100: T1 25 mm front projection and T2 maximum 107 mm rear installation depth were documented in B63 but absent as separately measurable structured metrics. Expose both as bilingual reference-only metrics and nonspatial report annotations, with separate comparison bases from each other and the existing derived 132 mm total. B63 evidence, existing three nominal metrics, SVG, source links, warnings, legacy 107 mm panel geometry, 174 registered definitions, other routes and electrical/mounting restrictions preserved. No new source review or fit credit.",
-  "next": "B65: verify ANA cumulative B62–B64 intake actual source; continue source-confirmed model or evidenced product defect, preserve B15/WAZ5 recovery and native/full gates, FINAL LOCKED short Library pointer."
+  "scope": "B65 fixes inconsistent workspace acceptance: direct WAZ5 DXF, rail-terminal, fuse/busbar, independent-envelope and registered-product-envelope reference/markup routes now share the existing inspector's full locked workspace contract (version, 2 scene/mm, 6400×4200 scene, 3200×2100 mm). Reject incomplete or inconsistent descriptors before reference geometry; all valid outputs unchanged. Existing inspector adapter guards unified without semantic change. B64 Rittal metrics, 174 registered definitions, legacy layout and restrictions preserved.",
+  "next": "B66: verify ANA cumulative B62–B65 actual source intake; continue source-confirmed exact model or evidenced product defect, preserve B15/WAZ5 recovery and native/full gates; FINAL LOCKED short Library pointer."
 }
