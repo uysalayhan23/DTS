@@ -4,18 +4,18 @@
   "owner": "1686 dersin kaynak temelli toplu geliştirilmesi",
   "status": "ADAY",
   "candidate": {
-    "commit": "0fe4f9352e2000f5dc7caf87cfbe3d2cfa8c58ac",
-    "tree": "3880bca51e5c0e51ee0819b9f2b52b5e2f73b02b",
-    "parent": "ac3ee882c6378af455d8b61cb5251e6a7976dfaf"
+    "commit": "932bc996cde4fb33c5db05b25280e28551f58c33",
+    "tree": "196e94e954932e3bbbeee41fea1a1b60b504e6d2",
+    "parent": "0fe4f9352e2000f5dc7caf87cfbe3d2cfa8c58ac"
   },
-  "history": "docs/dts-integration/TUTORIAL/history/0fe4f9352e2000f5dc7caf87cfbe3d2cfa8c58ac.json",
-  "historyBlob": "cc22881647c12fe88506b2ccd5488faf9af1a5f1",
+  "history": "docs/dts-integration/TUTORIAL/history/932bc996cde4fb33c5db05b25280e28551f58c33.json",
+  "historyBlob": "f683688df90d4b4e023c0a0d2ca7838b2bd99bfb",
   "deltaCount": 80,
   "reportedUniqueDeveloped": 936,
   "actualSourceComparisonChangedCount": 936,
-  "previousCandidate": "ac3ee882c6378af455d8b61cb5251e6a7976dfaf",
+  "previousCandidate": "0fe4f9352e2000f5dc7caf87cfbe3d2cfa8c58ac",
   "receivedIn": null,
-  "next": "BATCH31: select uncounted source-based lessons after sequential-logic source review; preserve acceptance gates.",
+  "next": "BATCH32: inspect uncounted Schmitt trigger and 555 source lessons 013–017, compare actual graphs to original textbook text and distinguish ideal/native acceptance.",
   "incrementalDeltaCount": 1,
   "previousReceivedIn": "b64113077970214ac4bfa9dfee53cf796187c14e",
   "preservation": {
@@ -915,5 +915,71 @@
       "localReadback": "PASS"
     },
     "next": "BATCH31: select uncounted source-based lessons after sequential-logic source review; preserve acceptance gates."
+  },
+  "batch31": {
+    "ids": [
+      "oscillator-filter-apps-src-06",
+      "oscillator-filter-apps-src-07",
+      "oscillator-filter-apps-src-08",
+      "oscillator-filter-apps-src-09",
+      "oscillator-filter-apps-src-10"
+    ],
+    "changedIds": [
+      "oscillator-filter-apps-src-06",
+      "oscillator-filter-apps-src-07",
+      "oscillator-filter-apps-src-08",
+      "oscillator-filter-apps-src-09",
+      "oscillator-filter-apps-src-10"
+    ],
+    "supplementalCandidateCount": 5,
+    "cumulativeSupplementalCandidateCount": 202,
+    "combinedCandidateCount": 1138,
+    "remaining": 518,
+    "sourceBasedAcceptedIncrement": 0,
+    "carrier": "docs/dts-integration/TUTORIAL/carriers/932bc996cde4fb33c5db05b25280e28551f58c33/84f469f466b43dc25ab45bbb9841e8bdff26641a.blob",
+    "sourceBlob": "84f469f466b43dc25ab45bbb9841e8bdff26641a",
+    "previousHistory": "docs/dts-integration/TUTORIAL/history/0fe4f9352e2000f5dc7caf87cfbe3d2cfa8c58ac.json",
+    "previousHistoryBlob": "cc22881647c12fe88506b2ccd5488faf9af1a5f1",
+    "orderedV8": "61/61 PASS B30 exact tree; B31 delta executed on actual registry and exact blob readback",
+    "negativeGuards": "5/5 PASS",
+    "referenceArithmetic": "12/12 PASS ideal reference only",
+    "idempotence": "PASS",
+    "registryArray": 1655,
+    "registryById": 1656,
+    "priorRegistryUnchangedExcept5": 1651,
+    "protectedFieldsUnchangedFor5": [
+      "project",
+      "steps",
+      "quiz",
+      "pedagogyReview",
+      "practiceGuide",
+      "materials"
+    ],
+    "sourceTextChecked": 5,
+    "ownTextbookFiguresInspected": 0,
+    "sourceReference": "Analog-Dijital Elektronik Atölyesi 10 pp.205–210,225–228; Temrin 58–62",
+    "sourceTopologyEquivalenceVerified": false,
+    "native": "NOT_RUN",
+    "findings": [
+      "BC237 textbook vs BD139 model",
+      "SET trigger opposite branch/polarity",
+      "RC component and timing differences",
+      "AC clipping vs DC sweep model",
+      "1 kHz source vs 50 Hz model, RC/T difference"
+    ],
+    "countReconciliation": {
+      "reportedBefore": 1133,
+      "actualUnionBefore": 1135,
+      "reportedAfter": 1138,
+      "actualUnionAfter": 1140,
+      "unresolvedDifference": 2,
+      "policy": "Retain conservative reported count until historical ID union reconciliation; all five additions verified outside union."
+    },
+    "archive": {
+      "bytes": 123431,
+      "sha256": "3dbad103ec6bf2c570d14094d69c7849bdb2eb886c576e893bb8102fc384cc55",
+      "localReadback": "PASS"
+    },
+    "next": "BATCH32: inspect uncounted Schmitt trigger and 555 source lessons 013–017, compare actual graphs to original textbook text and distinguish ideal/native acceptance."
   }
 }
