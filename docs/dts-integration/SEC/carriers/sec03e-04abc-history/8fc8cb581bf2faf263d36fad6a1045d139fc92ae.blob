@@ -1,0 +1,77 @@
+/* DTS Security Academy — conceptual low-voltage training, not a certified field design. */
+(function(root){'use strict';
+const rows=[
+['Temel eğitim',[
+['Algılama ve ihbar','Sensör olay üretir; panel olayı değerlendirir; çıkış bilgi verir.','Sensör|Panel|İhbar','Panel','Sensör|Panel|Akü','Olayı panel üzerinden çıkışa ilet.'],
+['NO, NC ve COM','Kontakların normal durumu, enerjisiz veya mekanik olarak işletilmemiş durumdur.','Kuru kontak|Giriş|Gösterge','Kuru kontak','Kuru kontak|Akü|Siren','Kontak ve giriş arasındaki mantıksal ilişkiyi kur.'],
+['Besleme ve akü','Yedek enerji kapasitesi yük ve bekleme süresi hesabına bağlıdır.','Güç kaynağı|Akü|Panel','Akü','Akü|Zone|Okuyucu','Besleme ve akü gözetimini eşleştir.'],
+['EOL ve hat gözetimi','Hat sonu elemanı üreticiye özgü denetim akımına göre seçilir; alarm ve hat arızası aynı şey değildir.','Hat sonu gözetimi|Panel|Arıza göstergesi','Hat sonu gözetimi','Hat sonu gözetimi|Siren|Kart','Normal ve arıza durumlarını ayır.'],
+['Zone, loop ve adres','Zone mantıksal grup; loop haberleşme çevrimi; adres tekil cihaz kimliğidir.','Adresli cihaz|Loop|Zone','Zone','Zone|Loop|Adres','Cihazın çevrimi ve grubu arasında ilişki kur.']]],
+['Hırsız alarm sistemleri',[
+['Alarm paneli ve keypad','Keypad yetkili kullanıcı komutlarını panele iletir.','Keypad|Alarm paneli|İhbar','Alarm paneli','Alarm paneli|PIR|Akü','Yetkili işletme komutlarının akışını incele.'],
+['Manyetik kontak','Kapı veya pencerenin durumunu panel girişine bildirir.','Manyetik kontak|Zone|Panel','Manyetik kontak','Manyetik kontak|Siren|PSU','Kapı durumu bilgisinin yolunu kur.'],
+['PIR ve çift teknolojili dedektör','PIR hareketle değişen kızılötesi ışımayı algılar; çift teknoloji farklı algılama ilkelerini birleştirir.','PIR|Zone|Panel','PIR','PIR|Keypad|Akü','Hareket algılama girişini eşleştir.'],
+['Cam kırılma ve şok dedektörü','Akustik ve titreşim algılama farklı fiziksel olayları izler.','Şok dedektörü|Zone|Panel','Şok dedektörü','Şok dedektörü|Siren|Kart','Dedektör olayını panele aktar.'],
+['Zone türleri','Giriş gecikmeli, anlık ve sürekli izlenen bölgeler farklı işletme amaçlarına sahiptir.','Zone|Alarm paneli|Durum göstergesi','Zone','Zone|Akü|Flaşör','Zone sınıflandırmasını öğren.'],
+['Tamper ve panik ihbarı','Sabotaj gözetimi ile yardım talebi farklı olay sınıflarıdır.','Tamper|Panel|Olay kaydı','Olay kaydı','Olay kaydı|Akü|Loop','Yetkili test olayını kayda aktar.'],
+['Siren ve haberleşme','Siren yerel ihbar, haberleşme modülü uzaktan yetkili bildirim görevi görür.','Panel|Siren|Haberleşme','Siren','Siren|PIR|EOL','İhbar işlevlerini ayırt et.']]],
+['Konvansiyonel yangın alarm',[
+['Konvansiyonel panel','Panel cihazın tekil adresi yerine izlenen algılama bölgesini bildirir.','Zone|Yangın paneli|İhbar','Zone','Zone|Kart|Adres','Bölgesel algılama akışını kur.'],
+['Optik duman dedektörü','Optik algılama duman parçacıklarının ışık saçılmasını kullanabilir.','Optik duman|Zone|Panel','Optik duman','Optik duman|Kilit|Akü','Duman algısı ile zone ihbarını ilişkilendir.'],
+['Isı ve kombine dedektör','Isı dedektörü sıcaklık veya artış hızı; kombine cihaz birden fazla algılama ölçütü kullanır.','Isı dedektörü|Zone|Panel','Isı dedektörü','Isı dedektörü|Keypad|Kilit','Isı algılamasını bölgeye aktar.'],
+['Manuel ihbar butonu (MCP)','Manuel ihbar, kullanıcı tarafından yangın olayının bildirilmesini sağlar.','MCP|Zone|Panel','MCP','MCP|Akü|Okuyucu','Manuel ihbar akışını kur.'],
+['Siren ve flaşör hattı','Bildirim hattı, algılama hattından farklı bir görev yürütür; yük uyumu ve gözetim üreticiye bağlıdır.','Panel|İhbar hattı|Siren/flaşör','İhbar hattı','İhbar hattı|Kart|PIR','Algılama ve bildirim devrelerini ayır.'],
+['Kat ve mahal zonlaması','Zonlama olay yerinin anlaşılmasını kolaylaştırır; gerçek proje sınırları mevzuat ve tasarıma bağlıdır.','Mahaller|Zone|Panel','Zone','Zone|Akü|Siren','Mahalleri mantıksal bölgeye ata.'],
+['Hat arızası ve reset','Hat arızası, yangın alarmı ve susturma farklı durumlar olarak gösterilir.','Hat gözetimi|Panel|Arıza kaydı','Arıza kaydı','Arıza kaydı|Kart|Kilit','Arıza kaydını yangın alarmından ayır.']]],
+['Adresli yangın alarm',[
+['Adresli panel ve loop','Bir haberleşme çevriminde uyumlu cihazlar tekil kimliklerle izlenir.','Adresli panel|Loop|Cihaz','Loop','Loop|Siren|Kart','Panel ve çevrim ilişkisini kur.'],
+['Adres, etiket ve zone','Cihaz adresi ve mantıksal zone farklıdır; aynı zone birden fazla cihaz içerebilir.','Cihaz adresi|Mahal etiketi|Zone','Cihaz adresi','Cihaz adresi|Akü|Siren','Tekil kimlik ve grup bilgisini eşleştir.'],
+['Adresli optik duman','Panel uyumlu dedektörün olayını adresiyle raporlar.','Adresli duman|Loop|Panel','Adresli duman','Adresli duman|Kilit|PSU','Tekil cihaz ihbarını incele.'],
+['Adresli ısı ve multisensör','Algılama türü cihaz ve mahal koşullarına uygun seçilir.','Multisensör|Loop|Panel','Multisensör','Multisensör|Keypad|Turnike','Çoklu algılama cihazını çevrimle eşleştir.'],
+['Adresli MCP ve sounder beacon','MCP giriş olayı oluşturur; sesli/görsel ihbarcı çıkış işlevi yürütür.','Adresli MCP|Panel|Sounder beacon','Sounder beacon','Sounder beacon|MCP|Akü','Giriş ve çıkışı ayır.'],
+['SCI kısa devre izolatörü','Uyumlu izolatör arızalı çevrim bölümünü ayırabilir; kalan kapsam topolojiye ve donanıma bağlıdır.','Loop|SCI|Cihaz grubu','SCI','SCI|Kart|Kilit','İzolasyonun kavramsal rolünü öğren.'],
+['SIM tek giriş modülü','SIM örneği harici kuru kontak olayını izler; giriş davranışı ve sonlandırma üreticiye özgüdür.','Akış şalteri|SIM|Panel','SIM','SIM|SOM|Siren','Sprinkler akış bilgisini izle.'],
+['DIM çift giriş modülü','DIM iki bağımsız saha girişini izler; iki giriş aynı çıkış değildir.','İki saha kontağı|DIM|Panel','DIM','DIM|SOM|SCI','İki bağımsız giriş bilgisini ilişkilendir.'],
+['MIM kompakt giriş modülü','MIM adlandırması üreticiye göre değişebilir; burada mini giriş izleme ailesinin kavramsal örneğidir.','Harici kontak|MIM|Panel','MIM','MIM|SOM|Turnike','Kompakt giriş modülünün görevini öğren.'],
+['SOM ve çift röle çıkış modülü','SOM tek röle çıkış örneğidir; çift çıkış için üreticiye özgü DOM/DRC gibi adlar bulunabilir.','Panel|SOM/DOM/DRC|Harici kontrol','SOM/DOM/DRC','SOM/DOM/DRC|SIM|EOL','Komut çıkışını izleme girişinden ayır.'],
+['I/O modülü','Giriş ve çıkış işlevleri bir arayüzde bulunabilir; geri bildirim komuttan bağımsız doğrulanır.','Panel komutu|I/O modülü|Geri bildirim','Geri bildirim','Geri bildirim|Akü|Kart','Komut ve geri bildirimi ayır.'],
+['SZM/DZM zone izleme','Tek veya çift konvansiyonel algılama devresini uyumlu adresli sisteme dahil eder.','Konvansiyonel zone|SZM/DZM|Loop','SZM/DZM','SZM/DZM|SOM|Turnike','Konvansiyonel bölgeyi adresli arayüzle ilişkilendir.'],
+['SCM ve POM çıkışları','Gözetimli siren kontrolü ve beslemeli çıkış ayrı özelliklerdir; POM/SCM adları modele bağlıdır.','Panel|SCM/POM|Uyarıcı yük','SCM/POM','SCM/POM|SIM|MIM','Çıkış yükü ile modül işlevini ayır.'],
+['Loop kartı, repeater ve PSU','Çevrim genişletme, uzak gösterge ve ek enerji farklı ihtiyaçları karşılar.','Loop kartı|Panel|Repeater','Repeater','Repeater|MCP|Kilit','Uzak gösterim işlevini tanı.'],
+['Adres çakışması ve cihaz kaybı','Tekil kimliklerin çakışması veya cihazın kaybı ayrı arıza olaylarıdır.','Cihaz listesi|Panel|Arıza kaydı','Arıza kaydı','Arıza kaydı|Siren|Kart','Kimlik denetimiyle arızayı ayır.']]],
+['Kartlı geçiş ve turnike',[
+['Okuyucu ve denetleyici','Okuyucu kimlik bilgisini iletir; geçiş kararını yetkili denetleyici verir.','Kart okuyucu|Kontrolör|Kilit','Kontrolör','Kontrolör|Akü|Siren','Yetkili kimlik akışını kur.'],
+['D0/D1 ve RS-485','Wiegand veri uçları ile RS-485 seri haberleşme farklı arayüzlerdir; uyumluluk belgelenmelidir.','Okuyucu|Veri arayüzü|Kontrolör','Veri arayüzü','Veri arayüzü|Kilit|Siren','Veri ve güç işlevini ayır.'],
+['REX ve kapı kontağı','Çıkış isteği ile kapının konum bilgisi farklı girdilerdir.','REX/kapı kontağı|Kontrolör|Olay kaydı','Olay kaydı','Olay kaydı|PIR|Loop','Giriş geri bildirimlerini incele.'],
+['Manyetik kilit ve elektrikli karşılık','Kilit tipi ve güvenli çıkış davranışı gerçek tahliye tasarımıyla birlikte değerlendirilir.','Kontrolör|Kilit arayüzü|Kapı','Kilit arayüzü','Kilit arayüzü|Loop|PIR','Yetkili geçiş komutunu incele.'],
+['Turnike geçişi','Geçiş yetkisi ile fiziksel geçiş doğrulaması farklı olaylardır.','Okuyucu|Turnike kontrolörü|Geçiş kaydı','Geçiş kaydı','Geçiş kaydı|Akü|PIR','Geçiş olayını kayda bağla.'],
+['Kimlik yöntemleri ve olaylar','Kart, biyometrik terminal ve ziyaretçi yetkisi farklı veri ve gizlilik gereksinimleri taşır.','Kimlik terminali|Kontrolör|Yetki kaydı','Yetki kaydı','Yetki kaydı|Siren|EOL','Yetki kararının kayıt işlevini öğren.']]],
+['Entegre güvenlik sistemleri',[
+['Sebep-sonuç matrisi','Tetikleyici olay, hedef çıktı ve geri bildirim onaylı yangın senaryosunda ayrı tanımlanır.','Yangın olayı|Senaryo matrisi|Çıkış','Senaryo matrisi','Senaryo matrisi|Akü|Kart','Olay ile onaylı komutu ilişkilendir.'],
+['Sprinkler ve yangın pompası izleme','Akış, çalışma ve arıza durumları ayrı giriş olaylarıdır; pompa kontrol güvenliği ayrı tasarımdır.','Pompa geri bildirimi|Giriş modülü|Panel','Giriş modülü','Giriş modülü|SOM|Kilit','İzleme ve kontrolü ayır.'],
+['HVAC, fan ve damper','Onaylı senaryoda komut ile gerçekleşen konum/çalışma geri bildirimi ayrı izlenir.','Panel|Kontrol arayüzü|HVAC/damper','Kontrol arayüzü','Kontrol arayüzü|MCP|Kart','Bina sistemi entegrasyonunu incele.'],
+['Asansör ve tahliye erişimi','Yangın geri çağırma ve güvenli çıkış senaryoları yetkili proje ve cihaz arayüzleriyle belirlenir.','Panel|Onaylı arayüz|Tahliye sistemi','Onaylı arayüz','Onaylı arayüz|SIM|PIR','Bağımsız güvenlik işlevlerini ayır.']]],
+['Uygulamalı proje atölyesi',[
+['Küçük ofis alarm projesi','İşlevsel blokları kur; algılama, panel ve ihbar görevlerini ayır.','Dedektörler|Alarm paneli|İhbar','Alarm paneli','Alarm paneli|Akü|Kart','Kavramsal ofis projesini tamamla.'],
+['İki katlı yangın zonlaması','Mahalleri etiketle ve iki mantıksal bölgenin algılama olayını ayır.','Katlar|Zone planı|Panel','Zone planı','Zone planı|Siren|Kilit','Zonlama planını oluştur.'],
+['Adresli loop ve modül projesi','Uyumlu cihazlar, giriş modülleri ve çıkışların rollerini tekil kimliklerle ayır.','Saha modülleri|Loop|Panel','Loop','Loop|Kart|Akü','Adresli projenin mantıksal bağlantısını kur.'],
+['Yetkili geçiş ve tahliye testi','Yetkili erişim ile onaylı tahliye işlevleri bağımsız sınanır.','Yetki kararı|Kontrolör|Geçiş','Kontrolör','Kontrolör|PIR|EOL','Yetki ve tahliye davranışlarını karşılaştır.'],
+['Devreye alma ve bakım','Gerçek kabul yetkili kişilerce, üretici dokümanları ve ilgili mevzuatla yapılır.','Test planı|Yetkili kontrol|Kayıt','Kayıt','Kayıt|Siren|Kart','Test ve bakım kanıtının işlevini öğren.']]]
+];
+const tracks=rows.map(([title,lessons],i)=>({title,lessons:lessons.map(([title,description,devices,answer,choices,exercise],j)=>({id:'SEC-'+(i+1)+'-'+String(j+1).padStart(2,'0'),title,description,devices:devices.split('|'),answer,choices:choices.split('|'),question:'Bu derste açıklanan anahtar ekipman veya kavram hangisi?',exercise}))}));
+const initial=()=>({alarm:false,input:false,fault:false,sound:false,release:false,granted:false});
+function step(s,event){s={...s};switch(event){case 'alarm':s.alarm=s.input=s.sound=true;break;case 'clear':s.input=false;break;case 'silence':s.sound=false;break;case 'reset':if(!s.input){s.alarm=s.sound=false;}break;case 'fault':s.fault=true;break;case 'repair':s.fault=false;break;case 'granted':s.granted=true;break;case 'denied':case 'close':s.granted=false;break;}s.release=s.alarm||s.granted;return s;}
+const validEdge=e=>Array.isArray(e)&&e.length===2&&e.every(v=>typeof v==='string'&&v.length>0&&!v.includes('\u0000'))&&e[0]!==e[1];
+const edge=e=>JSON.stringify([...e].sort());
+function checkLinks(expected,actual){if(!Array.isArray(expected)||!Array.isArray(actual)||!expected.every(validEdge)||!actual.every(validEdge)||expected.length!==actual.length)return false;const a=new Set(actual.map(edge)),b=new Set(expected.map(edge));return a.size===actual.length&&b.size===expected.length&&[...b].every(k=>a.has(k));}
+const api={tracks,initial,step,checkLinks};if(typeof module==='object'&&module.exports)module.exports=api;
+if(!root.document)return;const d=root.document,by=id=>d.getElementById(id);let track=0,lesson=0,selected=null,links=[],sim=initial();
+function el(tag,txt){const n=d.createElement(tag);if(txt!==undefined)n.textContent=txt;return n;}
+function btn(label,fn){const b=el('button',label);b.type='button';b.addEventListener('click',fn);return b;}
+function render(){const t=tracks[track],l=t.lessons[lesson];by('tracks').replaceChildren(...tracks.map((t,i)=>{const b=btn((i+1)+'. '+t.title,()=>{track=i;lesson=0;resetLesson();});b.setAttribute('aria-pressed',String(i===track));return b;}));by('lessons').replaceChildren(...t.lessons.map((l,i)=>{const b=btn(l.id+' · '+l.title,()=>{lesson=i;resetLesson();});b.setAttribute('aria-pressed',String(i===lesson));return b;}));by('title').textContent=l.title;by('description').textContent=l.description;by('exercise').textContent=l.exercise;by('question').textContent=l.question;by('choices').replaceChildren(...l.choices.map(v=>btn(v,()=>{by('feedback').textContent=v===l.answer?'Doğru: '+l.description:'Tekrar konu açıklamasını incele.';})));by('next').disabled=track===tracks.length-1&&lesson===t.lessons.length-1;draw();}
+function resetLesson(){selected=null;links=[];sim=initial();by('feedback').textContent='';by('wire-status').textContent='İki blok seçerek mantıksal bağlantı oluştur.';render();showState();}
+function draw(){const l=tracks[track].lessons[lesson],expected=l.devices.slice(1).map((_,i)=>[String(i),String(i+1)]);by('blocks').replaceChildren(...l.devices.map((name,i)=>{const k=String(i),b=btn(name,()=>{if(selected===null){selected=k;}else if(selected!==k){if(!links.some(a=>edge(a)===edge([selected,k])))links.push([selected,k]);selected=null;}draw();});b.setAttribute('aria-pressed',String(k===selected));return b;}));by('wires').textContent=links.map(([a,b])=>l.devices[Number(a)]+' ↔ '+l.devices[Number(b)]).join(' · ')||'Henüz bağlantı yok';by('wire-status').textContent=checkLinks(expected,links)?'Doğru mantıksal topoloji.':links.length?'Bağlantıları kontrol et.':'İki blok seçerek mantıksal bağlantı oluştur.';by('flow').replaceChildren(...l.devices.map((name,i)=>{const n=el('span',name);n.style.setProperty('--i',String(i));return n;}));}
+function showState(){by('state').textContent=['Alarm: '+(sim.alarm?'AKTİF':'normal'),'Arıza: '+(sim.fault?'AKTİF':'normal'),'İhbar: '+(sim.sound?'aktif':'sessiz'),'Kavramsal tahliye/izin: '+(sim.release?'aktif':'pasif')].join(' | ');by('flow').classList.toggle('active',sim.alarm||sim.granted);by('flow').classList.toggle('fault',sim.fault);}
+function init(){by('events').replaceChildren(...[['alarm','Sanal yangın alarmı'],['clear','Algı normale döndü'],['silence','Sustur'],['reset','Reset'],['fault','Hat arızası'],['repair','Arıza giderildi'],['granted','Yetkili kart'],['denied','Yetkisiz kart'],['close','Geçiş bitti']].map(([key,label])=>btn(label,()=>{sim=step(sim,key);showState();})));by('clear-links').addEventListener('click',()=>{selected=null;links=[];draw();});by('next').addEventListener('click',()=>{if(lesson<tracks[track].lessons.length-1)lesson++;else if(track<tracks.length-1){track++;lesson=0;}resetLesson();});resetLesson();}
+if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',init,{once:true});else init();
+})(typeof window==='object'?window:globalThis);
