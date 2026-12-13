@@ -4,28 +4,28 @@
   "owner": "Fiziksel ölçüler, terminal geometrisi, kütüphane ve çalışma uzayı oranları",
   "status": "ADAY",
   "candidate": {
-    "commit": "afd499121dbfd22b13c7be82bbc6eaf531d77829",
-    "tree": "06ef6f9669fdce60e24c5e44f6e41c0da23a52e2",
-    "parent": "28b5c82057ea03af54440e93b1e168913889fd0c"
+    "commit": "3c69e0aa84d171ed05c84236bd158cc8fc33ce9d",
+    "tree": "882aa256be11f5293b40e7de88c54f81cc094acb",
+    "parent": "afd499121dbfd22b13c7be82bbc6eaf531d77829"
   },
   "base": {
     "commit": "b2c7d6534a0427d99fafa1db155d1d89fbbb820f",
     "tree": "076cd1de72c66111366f3b4627f65e412ffe80f4"
   },
-  "history": "docs/dts-integration/SCALE/history/afd499121dbfd22b13c7be82bbc6eaf531d77829.json",
-  "historyBlob": "94f10500f7e4508bd1425c0c752843c8d285689b",
-  "previousCandidate": "28b5c82057ea03af54440e93b1e168913889fd0c",
-  "previousHistory": "docs/dts-integration/SCALE/history/28b5c82057ea03af54440e93b1e168913889fd0c.json",
+  "history": "docs/dts-integration/SCALE/history/3c69e0aa84d171ed05c84236bd158cc8fc33ce9d.json",
+  "historyBlob": "d51669cc88d4dd46ece43ad4426e88e49e7f0652",
+  "previousCandidate": "afd499121dbfd22b13c7be82bbc6eaf531d77829",
+  "previousHistory": "docs/dts-integration/SCALE/history/afd499121dbfd22b13c7be82bbc6eaf531d77829.json",
   "deltaCount": 10,
   "delta": {
-    "path": "docs/dts-integration/SCALE/carriers/afd499121dbfd22b13c7be82bbc6eaf531d77829/manifest.json",
-    "blob": "2f0228f38a92251f3e947a17bb83c4f5756dcf1b"
+    "path": "docs/dts-integration/SCALE/carriers/3c69e0aa84d171ed05c84236bd158cc8fc33ce9d/manifest.json",
+    "blob": "8af5cebda811861ca49992d6de23c03cca8f51ad"
   },
   "preservation": {
-    "manifest": "docs/dts-integration/SCALE/carriers/afd499121dbfd22b13c7be82bbc6eaf531d77829/manifest.json",
-    "previousManifest": "docs/dts-integration/SCALE/carriers/28b5c82057ea03af54440e93b1e168913889fd0c/manifest.json",
-    "scope": "10 cumulative exact carriers plus B31 ANA variant; prior history immutable"
+    "manifest": "docs/dts-integration/SCALE/carriers/3c69e0aa84d171ed05c84236bd158cc8fc33ce9d/manifest.json",
+    "previousManifest": "docs/dts-integration/SCALE/carriers/afd499121dbfd22b13c7be82bbc6eaf531d77829/manifest.json",
+    "scope": "10 cumulative exact carriers plus B32 ANA variant; prior history immutable"
   },
-  "scope": "B16-B30 cumulative plus B31 independent review of two TI drawing pages and five orderable package identities; 72 along-row nominal positions, no verified transverse electrical anchor; six other models pending",
-  "next": "Independently inspect exact ADI MAX485/MAX7219, Microchip MCP23017 and Toshiba TLP521 package drawings, record evidence or discrepancies in packageTerminalEvidence; find explicit formed-lead centre/PCB hole evidence, never derive anchors from outside span. ANA integrate optional nonbinding material inspector preview, native acceptance open. No blind B15 search."
+  "scope": "B16-B31 cumulative plus B32 six additional package drawing reviews (88 nominal pin references); 11 models/160 references covered by inspected package-family or archived drawings, zero verified wire anchors.",
+  "next": "Find manufacturer recommended board footprint / formed-lead geometry with named plane and exact package revision; distinguish PCB design nominal from actual lead centre. Where unavailable, retain zero anchor credit and advance independent physical material inventory / original CAD transfer with evidence. ANA B30+ preview integration and native acceptance open. No blind B15 search."
 }
