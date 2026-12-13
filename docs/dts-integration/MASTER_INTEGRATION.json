@@ -43,9 +43,9 @@
     }
   ],
   "candidate": {
-    "commit": "09eb0552ffce5521a223b2411e7745ccb2f73b52",
-    "tree": "3e38b5fbd75c3c605afc6a291515b96853aa94df",
-    "parent": "3dbee9b68e041fa4e57f1d0d8d2f6ef90e95b3c0",
+    "commit": "1c15b9127ec016214d26eead5d05376012a81c38",
+    "tree": "9e35da41258be8893ccfe297061437986cd5c21d",
+    "parent": "09eb0552ffce5521a223b2411e7745ccb2f73b52",
     "status": "BUTUNLESIK_ADAY",
     "included": [
       "ANA R60 8-path overlay",
@@ -71,11 +71,12 @@
       "SEN V50 R19 optional three-channel causal matching four exact paths; V49 four paths not repeated",
       "SCALE B29 reference-only datum API 11 models/160 markers; Arduino revision aligned",
       "LAB EDU14 standalone profile activation 12 HTML (10 exact, 2 reversible additive merges) and 1 test; SEN V51 3 exact paths / four recovered lessons; V50 4 exact already integrated",
-      "LAB 22 exact EDU08/09/12 and VISUAL15/16 recovery paths, prior EDU14 retained; SEN V52 3 exact R20 UI paths; SCALE B33 compatible ANA reference-only merge + index revision"
+      "LAB 22 exact EDU08/09/12 and VISUAL15/16 recovery paths, prior EDU14 retained; SEN V52 3 exact R20 UI paths; SCALE B33 compatible ANA reference-only merge + index revision",
+      "SCALE B34 exact physical metadata plus ANA opt-in DIP body/nominal PCB grid and six WAZ5 view-local reference inspector; no physical anchors or scene mutation"
     ],
     "notPublished": true
   },
-  "next": "Reconcile LAB EDU10 parallel/current/power and EDU13 prediction hooks, main transformer EDU08 and main motor/transformer EDU14 without overwriting shared runtime. Check new lane receipts, then implement explicit read-only SCALE inspector adapter (legacy default, no anchors, no persistence), recover raw CAD/B15, LAB R13–54, SEN Studio/V44/V46, SEC late R27 and standalone workshop archives. Native tests and publication gates remain open.",
+  "next": "Reconcile LAB EDU10 parallel/current/power and EDU13 prediction hooks, main transformer EDU08 and main motor/transformer EDU14 without overwriting shared runtime; check new lane receipts. Recover raw CAD/B15, LAB R13–54, SEN Studio/V44/V46, SEC late R27 and standalone workshop archives. Verify actual browser inspector with prepared test; native tests and publication gates remain open.",
   "preservation": {
     "manifest": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/manifest.json",
     "manifestBlob": "d0915979c471d95ef024dc52e68fe559a8bf1f06",
@@ -258,6 +259,6 @@
       ],
       "scope": "10 changes, 1 addition, 9 replacements; 5478 files, 295 distinct source paths, 320 overlay operations; 6/6 V8 syntax readback; 206 static local references 0 missing; native NOT_RUN"
     },
-    "latestANAHistory": "docs/dts-integration/ANA/history/09eb0552ffce5521a223b2411e7745ccb2f73b52.json"
+    "latestANAHistory": "docs/dts-integration/ANA/history/1c15b9127ec016214d26eead5d05376012a81c38.json"
   }
 }

@@ -1,0 +1,159 @@
+{
+  "schema": "dts-ana-history-v1",
+  "candidate": {
+    "commit": "1c15b9127ec016214d26eead5d05376012a81c38",
+    "tree": "9e35da41258be8893ccfe297061437986cd5c21d",
+    "parent": "09eb0552ffce5521a223b2411e7745ccb2f73b52",
+    "status": "BUTUNLESIK_ADAY",
+    "included": [
+      "ANA R60 8-path overlay",
+      "LAB K4 62-path overlay",
+      "SEC academy 57-path overlay",
+      "TUTORIAL 59-path overlay for shared ownership review",
+      "SEN R21 3-path overlay",
+      "SCALE B23 exact six-path overlay",
+      "SEN 52 historical tests/docs",
+      "SEC R27 3 resistor runtime paths",
+      "SCALE B24 5 incremental paths",
+      "TUTORIAL 10 incremental paths (5 shared runtime, 5 tests)",
+      "SCALE B25 3 superseding source paths",
+      "ANA 12 script revision alignment, unchanged dashboard",
+      "Native62 five exact source restorations and R21 chronological + current bound-guard merge",
+      "LAB original EDU15 R12 exact course and ANA LAB sub-menu navigation",
+      "SCALE B27 exact ANA merged Arduino reference API; revision token aligned",
+      "LAB VISUAL17 3 original models and 3 original tests; no UI activation",
+      "LAB VISUAL17 16 paths (13 exact, 3 navigation-adapted), three LAB menu links",
+      "SEN V49 calibration/reference loss, 4 exact paths",
+      "SCALE B28 merged reference API 11 models/160 pins; index revision",
+      "LAB historical EDU01/EDU11 motor and transformer diagnostics explanations; live evidence hooks restored; preserved newer K4 evidence comparison and wave scaling",
+      "SEN V50 R19 optional three-channel causal matching four exact paths; V49 four paths not repeated",
+      "SCALE B29 reference-only datum API 11 models/160 markers; Arduino revision aligned",
+      "LAB EDU14 standalone profile activation 12 HTML (10 exact, 2 reversible additive merges) and 1 test; SEN V51 3 exact paths / four recovered lessons; V50 4 exact already integrated",
+      "LAB 22 exact EDU08/09/12 and VISUAL15/16 recovery paths, prior EDU14 retained; SEN V52 3 exact R20 UI paths; SCALE B33 compatible ANA reference-only merge + index revision",
+      "SCALE B34 exact physical metadata plus ANA opt-in DIP body/nominal PCB grid and six WAZ5 view-local reference inspector; no physical anchors or scene mutation"
+    ],
+    "notPublished": true
+  },
+  "previousCandidate": "09eb0552ffce5521a223b2411e7745ccb2f73b52",
+  "base": {
+    "commit": "9aef4d18cc50658548844fa9416f73ebcba7d9e1",
+    "tree": "0c6eedd0e6071b2d24c53dcb88a58fb8b3614db5"
+  },
+  "received": {
+    "LAB": "79acb52d7228c75c169d64ce03de454340f23b91",
+    "SEC": "1b9657cd17f5947cf6b76ef7bca087c369203c86",
+    "TUTORIAL": "a65defa06b6e17502e3e13a9175a3ecf12bbfe4e",
+    "SEN": "1c001a9f40cf4da0ccbe451df6c67e5e9d0dc6c9",
+    "SCALE": "183dbbd07031e64f69114eed40386f115735fa60"
+  },
+  "deltaCount": 320,
+  "overlayOperations": 367,
+  "changes": [
+    {
+      "path": "dist/app.js",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "961b4b97a06f51938a07d5101649be1c537233a8"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "9692c72d3e7af3096724c93c3273b8bbe5078b42"
+      },
+      "lane": "ANA"
+    },
+    {
+      "path": "dist/index.html",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "cec7554c8eeaf2fa1cb20c94dcf2031c1c87cf61"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "9ca7d77fdb6e06b427c1bf2611fab026b7eb636f"
+      },
+      "lane": "ANA"
+    },
+    {
+      "path": "dist/physical-metadata.js",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "557ccaf19072d23e1135f68d2a4d0a880e18e222"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "89994ca35140afc0ac03f3420cc0488ead8822e1"
+      },
+      "lane": "SCALE"
+    },
+    {
+      "path": "tests/scale-reference-inspector.test.cjs",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "f70c21d17cdea11d531f3402d299a084d2e62005"
+      },
+      "lane": "ANA"
+    }
+  ],
+  "evidence": {
+    "files": 5487,
+    "deltaCount": 320,
+    "overlayOperations": 367,
+    "changes": 4,
+    "added": 1,
+    "replaced": 3,
+    "deleted": 0,
+    "treeMismatch": 0,
+    "scale": "B34 exact physical metadata; existing property panel opt-in reference viewer for 11 DIP models and six WAZ5 view-local references; legacy default; no project persistence or scene anchors; WAZ5 reference is not full contour or terminal mapping",
+    "targeted": "52 assertions in V8 synthetic DOM using exact Arduino, physical metadata, workspace modules and app adapter function; board SVG wrapper verified; native Node and browser NOT_RUN",
+    "syntax": "app and test V8 parse; physical metadata evaluated in V8",
+    "lab": "No new LAB candidate at opening; EDU10/13 and main adapters remain open",
+    "native": "NOT_RUN",
+    "sourceCandidates": {
+      "LAB": "79acb52d7228c75c169d64ce03de454340f23b91",
+      "SEC": "1b9657cd17f5947cf6b76ef7bca087c369203c86",
+      "TUTORIAL": "a65defa06b6e17502e3e13a9175a3ecf12bbfe4e",
+      "SEN": "1c001a9f40cf4da0ccbe451df6c67e5e9d0dc6c9",
+      "SCALE": "183dbbd07031e64f69114eed40386f115735fa60"
+    }
+  },
+  "openGates": {
+    "fullRegression": "NOT_RUN",
+    "check": "NOT_RUN",
+    "lessonGate": "NOT_RUN",
+    "package": "NOT_RUN",
+    "crc": "NOT_RUN",
+    "windowsEdge": "NOT_RUN",
+    "publication": "NOT_DONE"
+  },
+  "next": "Reconcile LAB EDU10 parallel/current/power and EDU13 prediction hooks, main transformer EDU08 and main motor/transformer EDU14 without overwriting shared runtime; check new lane receipts. Recover raw CAD/B15, LAB R13–54, SEN Studio/V44/V46, SEC late R27 and standalone workshop archives. Verify actual browser inspector with prepared test; native tests and publication gates remain open.",
+  "anchors": [
+    {
+      "path": "dist/app.js",
+      "anchor": "docs/dts-integration/ANA/carriers/1c15b9127ec016214d26eead5d05376012a81c38/9692c72d3e7af3096724c93c3273b8bbe5078b42.blob",
+      "sha": "9692c72d3e7af3096724c93c3273b8bbe5078b42"
+    },
+    {
+      "path": "dist/index.html",
+      "anchor": "docs/dts-integration/ANA/carriers/1c15b9127ec016214d26eead5d05376012a81c38/9ca7d77fdb6e06b427c1bf2611fab026b7eb636f.blob",
+      "sha": "9ca7d77fdb6e06b427c1bf2611fab026b7eb636f"
+    },
+    {
+      "path": "dist/physical-metadata.js",
+      "anchor": "docs/dts-integration/ANA/carriers/1c15b9127ec016214d26eead5d05376012a81c38/89994ca35140afc0ac03f3420cc0488ead8822e1.blob",
+      "sha": "89994ca35140afc0ac03f3420cc0488ead8822e1"
+    },
+    {
+      "path": "tests/scale-reference-inspector.test.cjs",
+      "anchor": "docs/dts-integration/ANA/carriers/1c15b9127ec016214d26eead5d05376012a81c38/f70c21d17cdea11d531f3402d299a084d2e62005.blob",
+      "sha": "f70c21d17cdea11d531f3402d299a084d2e62005"
+    }
+  ]
+}
