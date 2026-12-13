@@ -4,26 +4,26 @@
   "owner": "Sensör mühendisliği, deneyler, modeller, CGI",
   "status": "ADAY",
   "candidate": {
-    "commit": "6b9559ba7dba72a4a923b43bc37d5fed6c5307e8",
-    "tree": "aaf9a0a0d4823d3fbabfa7db67ddfd81483a800f",
-    "parent": "5d9433b38205b9d07b504a1e4d8ecdc6ebc831e1"
+    "commit": "2320d91ca7098d9a8bcaefe610f46a49abe73a59",
+    "tree": "ecd98245bf51fc4300dc31758d9b00f473bd912c",
+    "parent": "6b9559ba7dba72a4a923b43bc37d5fed6c5307e8"
   },
   "base": {
-    "commit": "5d9433b38205b9d07b504a1e4d8ecdc6ebc831e1",
-    "tree": "78339d27082a9c1193d00c0479f6e8ae3b5c44ad"
+    "commit": "6b9559ba7dba72a4a923b43bc37d5fed6c5307e8",
+    "tree": "aaf9a0a0d4823d3fbabfa7db67ddfd81483a800f"
   },
-  "previousCandidate": "5d9433b38205b9d07b504a1e4d8ecdc6ebc831e1",
-  "previousHistory": "docs/dts-integration/SEN/history/5d9433b38205b9d07b504a1e4d8ecdc6ebc831e1.json",
-  "history": "docs/dts-integration/SEN/history/6b9559ba7dba72a4a923b43bc37d5fed6c5307e8.json",
-  "historyBlob": "84b27e9dbdc05b544f10b70b08f3ebdbe0188193",
-  "deltaCount": 4,
-  "deltaBlob": "634c775779d5b222f1e250670f2cd13894038936",
-  "cumulativePendingCount": 4,
-  "receivedPreviousIn": "b64113077970214ac4bfa9dfee53cf796187c14e",
-  "scope": "V58 recover historical R19 delayed residual alarm as read-only educational replay of current finalized exact/linear observations",
+  "previousCandidate": "6b9559ba7dba72a4a923b43bc37d5fed6c5307e8",
+  "previousHistory": "docs/dts-integration/SEN/history/6b9559ba7dba72a4a923b43bc37d5fed6c5307e8.json",
+  "history": "docs/dts-integration/SEN/history/2320d91ca7098d9a8bcaefe610f46a49abe73a59.json",
+  "historyBlob": "05baf4de222b5fbda8c56b3873d37fb92e7dd1ad",
+  "deltaCount": 7,
+  "deltaBlob": "00de43b47b00a8f3694f018b1d8cc4bdc6f2cbae",
+  "cumulativePendingCount": 7,
+  "receivedPreviousIn": null,
+  "scope": "V59 R18 historical operator outcome feedback and distinct reference quality/alarm/exclusion presentation",
   "preservation": {
-    "manifest": "docs/dts-integration/SEN/carriers/6b9559ba7dba72a4a923b43bc37d5fed6c5307e8/manifest.json",
-    "manifestBlob": "634c775779d5b222f1e250670f2cd13894038936",
+    "manifest": "docs/dts-integration/SEN/carriers/2320d91ca7098d9a8bcaefe610f46a49abe73a59/manifest.json",
+    "manifestBlob": "00de43b47b00a8f3694f018b1d8cc4bdc6f2cbae",
     "historicalCarrier": "docs/dts-integration/SEN/carriers/v48-original-html-recovery/manifest.json",
     "historicalCarrierBlob": "baed38b0a517acb1afc6141d3b612d599c551544",
     "v46Archive": "DTS-SEN-V46-Gecmis-Kazanimlar-Kurtarma.zip",
@@ -31,16 +31,16 @@
     "v46Readback": "NOT_VERIFIED",
     "sourceManifest": "docs/sen-recovery/candidates/r68-r16/manifest.json",
     "sourceManifestBlob": "4449627aedcd25db80687b264ee0ae2b1b5d48bc",
-    "previousManifest": "docs/dts-integration/SEN/carriers/5d9433b38205b9d07b504a1e4d8ecdc6ebc831e1/manifest.json",
-    "previousManifestBlob": "b9d0e82fc16306ae6f659f768e498278e4dbc781"
+    "previousManifest": "docs/dts-integration/SEN/carriers/6b9559ba7dba72a4a923b43bc37d5fed6c5307e8/manifest.json",
+    "previousManifestBlob": "634c775779d5b222f1e250670f2cd13894038936"
   },
   "openGates": [
     "Original independent V44/V46 and full Studio archive bytes/inventory unavailable after targeted prior searches",
     "Original 23 labs/23 workshops mapping incomplete; 240 catalog records resolved; 154 physical records remain open",
     "Native Node, actual Windows/Edge, Q1–Q4, full regression/check/gate/package/CRC",
-    "ANA V58 four pending paths and final publication"
+    "ANA 7 unique pending paths and final publication"
   ],
-  "next": "Verify ANA receipt; reconcile R18 historical metrology operator feedback/quality and event distinctions against actual current source; preserve original 23+23 inventory gap.",
+  "next": "Verify ANA receipt; R18 historical operator scenario preset and remaining metrology feature reconciliation; preserve 23+23 inventory gap and all prior gains.",
   "incrementalDeltaCount": 4,
   "policy": {
     "path": "docs/dts-integration/SEN/CONTEXT_OPTIMIZATION_V1_1.md",
