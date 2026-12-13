@@ -1,7 +1,7 @@
 {
   "schema": "dts-acceptance-v1",
   "owner": "ANA",
-  "candidate": "4160cac6c6c099eead03c14e49976ab8a487ecef",
+  "candidate": "3dbee9b68e041fa4e57f1d0d8d2f6ef90e95b3c0",
   "historical": {
     "R60": "isolated Windows 10/10; see qa/ana-r60-remote/R60-FINAL-ACCEPTANCE.md",
     "LAB": "13755 historical targeted"
@@ -19,7 +19,29 @@
     "LABEDU15": "Exact original R12 source in candidate; 180 static local reference occurrences across 3 edited navigation pages, no missing targets. LAB lane 42 syntax/21 model checks historical only. Native iframe/file:// and legacy notebook compatibility NOT_RUN.",
     "B27Visual17": "7/7 syntax via V8; 6 original LAB model/test paths and SCALE merged source exact; six dependencies match LAB evidence; 9 previous SCALE paths unchanged; native and UI NOT_RUN",
     "Visual17V49B28": "11/11 V8 syntax readback; 222 static references 0 missing; native NOT_RUN",
-    "LabDiagnosticsV50B29": "6/6 V8 syntax readback; 206 static local references 0 missing; 89/89 historical LAB carrier identity readback, 19 identical/38 differing/32 absent before adaptation; source-level guards only, native NOT_RUN"
+    "LabDiagnosticsV50B29": "6/6 V8 syntax readback; 206 static local references 0 missing; 89/89 historical LAB carrier identity readback, 19 identical/38 differing/32 absent before adaptation; source-level guards only, native NOT_RUN",
+    "LABEDU14SENV51": {
+      "files": 5480,
+      "deltaCount": 304,
+      "overlayOperations": 336,
+      "changes": 16,
+      "added": 2,
+      "replaced": 14,
+      "deleted": 0,
+      "treeMismatch": 0,
+      "syntax": "5/5 V8 parse; not native Node",
+      "references": "229/229 static local occurrences; zero missing; 12 hosts and loaders present",
+      "diagnosticMerge": "Exact two insertions reversible; original ANA EDU01/11 and K4 content preserved",
+      "senV50": "4/4 exact, no repeated transfer",
+      "native": "NOT_RUN",
+      "sourceCandidates": {
+        "LAB": "923b4f2fa0a7a83259a5e1afefb6bd4faeb9ce97",
+        "SEC": "1b9657cd17f5947cf6b76ef7bca087c369203c86",
+        "TUTORIAL": "a65defa06b6e17502e3e13a9175a3ecf12bbfe4e",
+        "SEN": "e0c36b5d156269a53ee763873b72f3032a158b16",
+        "SCALE": "4d259c9c7999f411fa008dc0e8b6b684bab42bd5"
+      }
+    }
   },
   "gates": {
     "fullRegression": "NOT_RUN",
