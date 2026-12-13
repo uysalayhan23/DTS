@@ -1,0 +1,26 @@
+{
+  "sourceTransfer": "61/61 base64, byte length, SHA256, Git blob and archive equality independently verified; CRC PASS",
+  "candidateTree": "16 exact additions, 4990 unchanged, 5006 files",
+  "static": {
+    "html": 3,
+    "css": 3,
+    "js": 7,
+    "docs": 3,
+    "localReferenceCount": 37,
+    "unresolved": [],
+    "syntax": "7/7 JS syntax PASS in isolate"
+  },
+  "originalNative": {
+    "node": "v22.16.0",
+    "tests": "36/36 PASS",
+    "scope": "original 12-file R11 dependency closure, not new candidate",
+    "tapSha256": "3c7f607e0764312ee5abff2c44992208be72d0c123664c4d4447d88531c2424b"
+  },
+  "candidateNative": "NOT_RUN: scope-model and diagnostics-model differ; 10/12 test closure exact, preserve newer models",
+  "ui": "NOT_RUN; native browser and Windows/Edge open",
+  "ana": {
+    "commit": "0f134476250d402fee115eabcb5665cb087e7d6f",
+    "priorPending": 0,
+    "pendingCount": 16
+  }
+}

@@ -4,37 +4,40 @@
   "owner": "Motorlar ve transformatörler: deney, model, CGI ve pedagojik kaynaklar",
   "status": "ADAY",
   "candidate": {
-    "commit": "fe79cab2c21efafbc2ae7dc26156d9757e765619",
-    "tree": "996628e82940e58f263d7aaa27ba10dc54693e74",
-    "parent": "c27073e831d0fd392a9e6419ef797ad0ad01ac00"
+    "commit": "9fbcb7cb710a3014a5864d7e620c27945a5ad82d",
+    "tree": "d61e52620a2e3bcd3ff09f4cdb6955cd66e1e9ad",
+    "parent": "fe79cab2c21efafbc2ae7dc26156d9757e765619"
   },
-  "history": "docs/dts-integration/LAB/history/fe79cab2c21efafbc2ae7dc26156d9757e765619.json",
-  "historyBlob": "55fac0df187953768b63f96aecac22e4986f1899",
-  "previousCandidate": "c27073e831d0fd392a9e6419ef797ad0ad01ac00",
+  "history": "docs/dts-integration/LAB/history/9fbcb7cb710a3014a5864d7e620c27945a5ad82d.json",
+  "previousCandidate": "fe79cab2c21efafbc2ae7dc26156d9757e765619",
   "previousReceivedIn": "4ebbbd0b872af2f27bc9eb8a23d5e338141bcd3d",
   "previousHandoff": "8eece4611b882691446f138a4a051c3eae48777a",
   "previousK4DeltaCount": 62,
-  "incrementalDeltaCount": 6,
-  "deltaCount": 6,
+  "incrementalDeltaCount": 16,
+  "deltaCount": 16,
   "delta": {
-    "path": "docs/dts-integration/LAB/carriers/fe79cab2c21efafbc2ae7dc26156d9757e765619/delta.json",
-    "blob": "0c37ba6995085f33f0d118a2006816dd6d316560",
-    "format": "path/before/after mode/type/sha",
-    "count": 6
+    "path": "docs/dts-integration/LAB/carriers/9fbcb7cb710a3014a5864d7e620c27945a5ad82d/delta.json",
+    "blob": "29bcadd72d0fc9cc94ec4e47ffc4f2b11d00c000",
+    "format": "path/before/after mode/type/sha; priorPending includes unreceived predecessor",
+    "count": 16,
+    "pendingCount": 16
   },
   "preservation": {
     "archive": "DTS-LAB-Gecmis-Kazanimlar-R11-R12-Kurtarma.zip",
     "sha256": "532d25e3ab08e7cf0362cd51b4ac1546aabc4402c21d619b1e06fe525194fde8",
-    "locator": "docs/dts-integration/LAB/carriers/fe79cab2c21efafbc2ae7dc26156d9757e765619/manifest.json",
-    "manifestBlob": "42cc3fbbfedc7c6c85b4641ec8be56afa33cc7a5",
-    "readback": "exact source and prepared tree verified; live readback after atomic update required",
-    "individualOriginalVariants": 28
+    "locator": "docs/dts-integration/LAB/carriers/9fbcb7cb710a3014a5864d7e620c27945a5ad82d/manifest.json",
+    "manifestBlob": "40ccf71d6063eced8f93a45a1eaada6305994d23",
+    "readback": "61/61 new originals checked in prepared Git tree; live readback required",
+    "individualOriginalVariants": 89
   },
   "receivedIn": null,
-  "next": "Receive six exact VISUAL17 model/test paths only; LAB import remaining verified text transfer records, restore three original UI surfaces with dependency reconciliation, then recover later historical archives.",
+  "next": "ANA intake pending VISUAL17 sources (prior six if not received plus 16 new); LAB reconcile differing historical behavior and test exact new candidate, then recover later source chain only from new locators.",
   "openGates": [
-    "Original VISUAL17 A/B/C HTML, CSS and original guide scripts; complete UI and ANA existing category navigation",
-    "61 original variants and R12 original full manifest/test; R13–54 original archives; RECOVERY R19 and R20 reconstructed chain",
-    "Native Node candidate regression, full check/gate/package, CRC, Windows/Edge/file:// and Q1–Q4, final integrated acceptance"
-  ]
+    "Candidate native model regression with newer scope/diagnostics",
+    "VISUAL17 native UI and ANA routing/package",
+    "Full regression/check/gate/package/CRC/Windows/Edge/CGI Q1–Q4",
+    "EDU15 R13–54 and RECOVERY R19/R20 original/reconstructed archives"
+  ],
+  "pendingCount": 16,
+  "historyBlob": "8f63bd9236f212fd81c00efc7827805f1aab94a2"
 }
