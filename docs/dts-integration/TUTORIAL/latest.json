@@ -4,18 +4,18 @@
   "owner": "1686 dersin kaynak temelli toplu geliştirilmesi",
   "status": "ADAY",
   "candidate": {
-    "commit": "d6a8edd2d8b7ec965396844ae242926cb552b847",
-    "tree": "125673e616d0cc496d2e67656e9ce47e8b6dd11c",
-    "parent": "1dc9475bb8541c5c3e451fb40ed183a4319c9962"
+    "commit": "5b5e26473205d4e345629342592098896e953f7d",
+    "tree": "26bdac55bdbe1fdb03e1465482594575ce64985e",
+    "parent": "d6a8edd2d8b7ec965396844ae242926cb552b847"
   },
-  "history": "docs/dts-integration/TUTORIAL/history/d6a8edd2d8b7ec965396844ae242926cb552b847.json",
-  "historyBlob": "14d5f0e10a7df7de05183b31d0cafa2e13764ba7",
+  "history": "docs/dts-integration/TUTORIAL/history/5b5e26473205d4e345629342592098896e953f7d.json",
+  "historyBlob": "a17dc081742f096db6cb6fb20d68efbc0f730c55",
   "deltaCount": 80,
   "reportedUniqueDeveloped": 936,
   "actualSourceComparisonChangedCount": 936,
-  "previousCandidate": "1dc9475bb8541c5c3e451fb40ed183a4319c9962",
+  "previousCandidate": "d6a8edd2d8b7ec965396844ae242926cb552b847",
   "receivedIn": null,
-  "next": "BATCH25: execute full 61-layer ordered candidate loader, verify actual outline-032 supplement and all prior 1108 IDs, then promote only on PASS; continue LDR/NTC and remaining source-specific op-amp outlines. No native or physical acceptance.",
+  "next": "BATCH27: source-based remaining op-amp outline 043 onward; LDR/NTC Temrin 42/43 exist outside this outline sequence, inspect actual registry IDs and avoid duplicate counting; keep native/physical/independent acceptance open.",
   "incrementalDeltaCount": 1,
   "previousReceivedIn": "b64113077970214ac4bfa9dfee53cf796187c14e",
   "preservation": {
@@ -614,8 +614,8 @@
     "prior1098AllPresent": true
   },
   "batch25": {
-    "provisionalAdditional": 1,
-    "combinedConfirmedCandidateCount": 1108,
+    "provisionalAdditional": 0,
+    "combinedConfirmedCandidateCount": 1109,
     "sourceBasedAcceptedIncrement": 0,
     "carrier": "docs/dts-integration/TUTORIAL/carriers/d6a8edd2d8b7ec965396844ae242926cb552b847/1541c15592f28d87aa97384cd0e404dfa8ceafea.blob",
     "sourceBlob": "1541c15592f28d87aa97384cd0e404dfa8ceafea",
@@ -624,7 +624,7 @@
     "fixturePositive": "2/2 PASS (source-derived synthetic fixture, not actual registry)",
     "fixtureNegative": "6/6 PASS (synthetic fixture)",
     "syntax": "PASS",
-    "orderedV8": "NOT_RUN_TOOL_CALL_LIMIT",
+    "orderedV8": "61/61 PASS",
     "priorOrderedV8": "61/61 PASS BATCH24 ONLY",
     "native": "NOT_RUN",
     "sourceTextChecked": 1,
@@ -637,6 +637,67 @@
       "sha256": "3dbad103ec6bf2c570d14094d69c7849bdb2eb886c576e893bb8102fc384cc55",
       "readback": "PASS"
     },
-    "next": "BATCH25: execute full 61-layer ordered candidate loader, verify actual outline-032 supplement and all prior 1108 IDs, then promote only on PASS; continue LDR/NTC and remaining source-specific op-amp outlines. No native or physical acceptance."
+    "next": "BATCH25: execute full 61-layer ordered candidate loader, verify actual outline-032 supplement and all prior 1108 IDs, then promote only on PASS; continue LDR/NTC and remaining source-specific op-amp outlines. No native or physical acceptance.",
+    "supplementalCandidateCount": 1,
+    "cumulativeSupplementalCandidateCount": 173,
+    "actualRegistryChanged": 1,
+    "verificationHistory": "docs/dts-integration/TUTORIAL/history/5b5e26473205d4e345629342592098896e953f7d.json"
+  },
+  "batch26": {
+    "supplementalCandidateCount": 10,
+    "cumulativeSupplementalCandidateCount": 183,
+    "combinedCandidateCount": 1119,
+    "remaining": 537,
+    "sourceBasedAcceptedIncrement": 0,
+    "carrier": "docs/dts-integration/TUTORIAL/carriers/5b5e26473205d4e345629342592098896e953f7d/2b98923eebdeda5932ccdae470766ced327ad195.blob",
+    "sourceBlob": "2b98923eebdeda5932ccdae470766ced327ad195",
+    "previousHistory": "docs/dts-integration/TUTORIAL/history/d6a8edd2d8b7ec965396844ae242926cb552b847.json",
+    "previousHistoryBlob": "14d5f0e10a7df7de05183b31d0cafa2e13764ba7",
+    "orderedV8": "61/61 PASS (exact B25 ordered sources tree matched, B26 appended delta executed at end and byte-exact remote readback)",
+    "negativeGuards": "10/10 PASS against actual source-derived registry snapshots",
+    "native": "NOT_RUN",
+    "sourceTextChecked": 10,
+    "ownTextbookFiguresInspected": 0,
+    "sourceTopologyEquivalenceVerified": false,
+    "registryArray": 1655,
+    "registryById": 1656,
+    "priorRegistryUnchangedExcept10": 1646,
+    "protectedFieldsUnchangedFor10": [
+      "project",
+      "steps",
+      "quiz",
+      "pedagogyReview"
+    ],
+    "ids": [
+      "opamp-apps-outline-033",
+      "opamp-apps-outline-034",
+      "opamp-apps-outline-035",
+      "opamp-apps-outline-036",
+      "opamp-apps-outline-037",
+      "opamp-apps-outline-038",
+      "opamp-apps-outline-039",
+      "opamp-apps-outline-040",
+      "opamp-apps-outline-041",
+      "opamp-apps-outline-042"
+    ],
+    "fix": "041/042 correct ideal integrator ramp sign in beginnerSteps; native response not verified",
+    "batch25Verification": {
+      "orderedV8": "61/61 PASS",
+      "actualLesson": "opamp-apps-outline-032",
+      "onlyOneChanged": true,
+      "otherRegistryObjectsUnchanged": 1655,
+      "combinedCandidateCount": 1109
+    },
+    "sourceBundleProof": {
+      "scope": "temporary unreferenced Git blobs containing actual ordered sources used to overcome Code Mode call limit",
+      "blobs": [
+        "ff7f31f0e99b26d0857570fe7f8daa558e18295f",
+        "69a8c81745cb4b607c5c7b639f64780ce2322918",
+        "06d80b3d9ba77e4e39d48b7bc98f177cd437df7f",
+        "5b9101652d922859258637fe3f829ac30f2d7a52"
+      ],
+      "archiveSha256": "3dbad103ec6bf2c570d14094d69c7849bdb2eb886c576e893bb8102fc384cc55"
+    },
+    "next": "BATCH27: source-based remaining op-amp outline 043 onward; LDR/NTC Temrin 42/43 exist outside this outline sequence, inspect actual registry IDs and avoid duplicate counting; keep native/physical/independent acceptance open."
   }
 }
