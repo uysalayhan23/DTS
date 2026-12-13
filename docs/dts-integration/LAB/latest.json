@@ -4,42 +4,42 @@
   "owner": "Motorlar ve transformatörler: deney, model, CGI ve pedagojik kaynaklar",
   "status": "ADAY",
   "candidate": {
-    "commit": "79acb52d7228c75c169d64ce03de454340f23b91",
-    "tree": "a8a2391cc6a87d57662aa7708f6c07e54205b77d",
-    "parent": "acccdce9da76e863571417c2d71968bf9b95660d"
+    "commit": "034e3be101f7606329cf136bc31cd02cc4be3d2d",
+    "tree": "eab8b53275a7fd852b6555a9a2e3953bb136d201",
+    "parent": "40fbcce8b996dfd87df6600ef24f28c8692d1803"
   },
-  "history": "docs/dts-integration/LAB/history/79acb52d7228c75c169d64ce03de454340f23b91.json",
-  "previousCandidate": "923b4f2fa0a7a83259a5e1afefb6bd4faeb9ce97",
-  "previousReceivedIn": "4160cac6c6c099eead03c14e49976ab8a487ecef",
+  "history": "docs/dts-integration/LAB/history/034e3be101f7606329cf136bc31cd02cc4be3d2d.json",
+  "previousCandidate": "79acb52d7228c75c169d64ce03de454340f23b91",
+  "previousReceivedIn": "09eb0552ffce5521a223b2411e7745ccb2f73b52",
   "previousHandoff": "8eece4611b882691446f138a4a051c3eae48777a",
   "previousK4DeltaCount": 62,
-  "incrementalDeltaCount": 22,
-  "deltaCount": 22,
+  "incrementalDeltaCount": 17,
+  "deltaCount": 17,
   "delta": {
-    "path": "docs/dts-integration/LAB/carriers/79acb52d7228c75c169d64ce03de454340f23b91/delta.json",
-    "blob": "307bc370c59b6ecf38bc1a09b23e522206904b8e",
-    "format": "path/before/after mode/type/sha; cumulativePending includes unreceived EDU14",
-    "count": 22,
-    "pendingCount": 29
+    "path": "docs/dts-integration/LAB/carriers/034e3be101f7606329cf136bc31cd02cc4be3d2d/delta.json",
+    "blob": "d8c0544eed22265bad5e2321ec054d043fda4759",
+    "format": "path/before/after mode/type/sha; cumulative pending based on actual ANA receipt",
+    "count": 17,
+    "pendingCount": 17
   },
   "preservation": {
     "archive": "DTS-LAB-Gecmis-Kazanimlar-R11-R12-Kurtarma.zip",
     "sha256": "532d25e3ab08e7cf0362cd51b4ac1546aabc4402c21d619b1e06fe525194fde8",
-    "locator": "docs/dts-integration/LAB/carriers/79acb52d7228c75c169d64ce03de454340f23b91/manifest.json",
-    "manifestBlob": "bf7b8cf4193c98361398df388333ccec54f382df",
+    "locator": "docs/dts-integration/LAB/carriers/034e3be101f7606329cf136bc31cd02cc4be3d2d/manifest.json",
+    "manifestBlob": "c755cecc327a1adac78fc2052834b47bd3869f8f",
     "readback": "Prepared exact carriers; verify remote after ref update",
     "individualOriginalVariants": 89,
-    "previousManifest": "docs/dts-integration/LAB/carriers/923b4f2fa0a7a83259a5e1afefb6bd4faeb9ce97/manifest.json"
+    "previousManifest": "docs/dts-integration/LAB/carriers/79acb52d7228c75c169d64ce03de454340f23b91/manifest.json"
   },
   "receivedIn": null,
-  "next": "Recover EDU10 live parallel/current/power teaching and EDU13 prediction hooks in existing surfaces, reconcile EDU08 main transformer profile and EDU14 main motor/transformer with ANA without overwriting shared tutorial-labs.js; recover later archives only with new evidence.",
+  "next": "Reconcile remaining R11/R12 historical runtime differences: prioritize EDU01–07 and EDU15 beginner/guide/free-workbench original source and dependencies; compare against embedded original R12 course and K4, restore only missing behavior, preserve ANA intake. Later R13–54/RECOVERY archive recovery only on new evidence.",
   "openGates": [
-    "Native Node exact candidate EDU09/12 and VISUAL17; original EDU08 full test pending",
-    "Real Windows/Edge file:// and UI acceptance",
-    "ANA three-way merge of diagnostic pages and any pending delta conflicts",
+    "Native Node original EDU08/10/13/14 and existing regression",
+    "Real browser/Windows/Edge file:// and UI acceptance",
+    "ANA shared main LAB source review and pending delta conflicts",
     "Full regression/check/gate/package/CRC/CGI Q1–Q4",
     "EDU15 R13–54 and RECOVERY R19/R20 archives"
   ],
-  "pendingCount": 29,
-  "historyBlob": "4e532c07ea96ebdc9c71c6d91f4750e536015f60"
+  "pendingCount": 17,
+  "historyBlob": "db297c4cd1d28fe5cf1ab7b84e138f9280eab66f"
 }

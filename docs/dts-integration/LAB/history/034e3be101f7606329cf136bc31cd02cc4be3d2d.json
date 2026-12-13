@@ -1,0 +1,97 @@
+{
+  "schema": "dts-lane-handoff-v1",
+  "lane": "LAB",
+  "id": "034e3be101f7606329cf136bc31cd02cc4be3d2d",
+  "status": "ADAY",
+  "base": {
+    "commit": "79acb52d7228c75c169d64ce03de454340f23b91",
+    "tree": "a8a2391cc6a87d57662aa7708f6c07e54205b77d"
+  },
+  "candidate": {
+    "commit": "034e3be101f7606329cf136bc31cd02cc4be3d2d",
+    "tree": "eab8b53275a7fd852b6555a9a2e3953bb136d201",
+    "parent": "40fbcce8b996dfd87df6600ef24f28c8692d1803"
+  },
+  "previousCandidate": "79acb52d7228c75c169d64ce03de454340f23b91",
+  "delta": {
+    "path": "docs/dts-integration/LAB/carriers/034e3be101f7606329cf136bc31cd02cc4be3d2d/delta.json",
+    "blob": "d8c0544eed22265bad5e2321ec054d043fda4759",
+    "format": "path/before/after mode/type/sha; cumulative pending based on actual ANA receipt",
+    "count": 17,
+    "pendingCount": 17
+  },
+  "preservation": {
+    "archive": "DTS-LAB-Gecmis-Kazanimlar-R11-R12-Kurtarma.zip",
+    "sha256": "532d25e3ab08e7cf0362cd51b4ac1546aabc4402c21d619b1e06fe525194fde8",
+    "locator": "docs/dts-integration/LAB/carriers/034e3be101f7606329cf136bc31cd02cc4be3d2d/manifest.json",
+    "manifestBlob": "c755cecc327a1adac78fc2052834b47bd3869f8f",
+    "readback": "Prepared exact carriers; verify remote after ref update",
+    "individualOriginalVariants": 89,
+    "previousManifest": "docs/dts-integration/LAB/carriers/79acb52d7228c75c169d64ce03de454340f23b91/manifest.json"
+  },
+  "features": [
+    {
+      "id": "LAB-EDU10",
+      "scope": "Six original lesson blocks, parallel, current, power, scope and branch live teaching hooks"
+    },
+    {
+      "id": "LAB-EDU13",
+      "scope": "Dynamic motor, threephase and causal guided experiment mounts; main motor and transformer original guided profiles restored in additive candidate"
+    },
+    {
+      "id": "LAB-EDU08-14-MAIN",
+      "scope": "Original main density/loss live teaching and original cumulative levels restored with 8 reversible insertions; existing solver source preserved"
+    }
+  ],
+  "dashboard": {
+    "requests": [
+      "ANA intake cumulative pending only; preserve ANA ownership of dashboard and runtime publication; merge shared LAB source against live candidate"
+    ],
+    "entry": [
+      "dist/tutorial-labs-advanced.html",
+      "dist/tutorial-labs-dynamic-motor.html",
+      "dist/tutorial-labs-magnetics.html",
+      "dist/tutorial-labs-threephase.html"
+    ],
+    "return": "Existing navigation preserved",
+    "dependencies": [
+      "dist/tutorial-labs.js",
+      "dist/tutorial-labs-edu10.js",
+      "dist/tutorial-labs-edu13.js",
+      "dist/tutorial-labs-edu14.js"
+    ],
+    "storageSchema": "No changes",
+    "offline": "Local sources; native file:// open",
+    "packagePaths": [
+      "dist/tutorial-labs-advanced.html",
+      "dist/tutorial-labs-advanced.js",
+      "dist/tutorial-labs-current.js",
+      "dist/tutorial-labs-dynamic-motor.html",
+      "dist/tutorial-labs-dynamic-motor.js",
+      "dist/tutorial-labs-magnetics.html",
+      "dist/tutorial-labs-power.js",
+      "dist/tutorial-labs-scope.js",
+      "dist/tutorial-labs-threephase.html",
+      "dist/tutorial-labs-threephase.js",
+      "dist/tutorial-labs-visual14-parallel.js",
+      "dist/tutorial-labs-visual16-causal.js",
+      "dist/tutorial-labs.js"
+    ]
+  },
+  "tests": [
+    {
+      "ref": "docs/dts-integration/LAB/carriers/034e3be101f7606329cf136bc31cd02cc4be3d2d/evidence.json",
+      "blob": "fd88d55c831f4c0575ce8117bee1d86a27645d6a",
+      "result": "30 original behavioral checks, 6 solver comparisons, 18 static checks; no native Node/browser PASS"
+    }
+  ],
+  "openGates": [
+    "Native Node original EDU08/10/13/14 and existing regression",
+    "Real browser/Windows/Edge file:// and UI acceptance",
+    "ANA shared main LAB source review and pending delta conflicts",
+    "Full regression/check/gate/package/CRC/CGI Q1–Q4",
+    "EDU15 R13–54 and RECOVERY R19/R20 archives"
+  ],
+  "blockers": [],
+  "next": "Reconcile remaining R11/R12 historical runtime differences: prioritize EDU01–07 and EDU15 beginner/guide/free-workbench original source and dependencies; compare against embedded original R12 course and K4, restore only missing behavior, preserve ANA intake. Later R13–54/RECOVERY archive recovery only on new evidence."
+}

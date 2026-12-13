@@ -1,0 +1,57 @@
+{
+  "schema": "dts-lab-evidence-v1",
+  "candidate": {
+    "commit": "034e3be101f7606329cf136bc31cd02cc4be3d2d",
+    "tree": "eab8b53275a7fd852b6555a9a2e3953bb136d201",
+    "parent": "40fbcce8b996dfd87df6600ef24f28c8692d1803"
+  },
+  "files": {
+    "before": 5012,
+    "after": 5016,
+    "changed": 17,
+    "added": 4,
+    "deleted": 0
+  },
+  "scope": "Six exact original EDU10 lesson blocks, five live instrument hooks plus invalid reset, three EDU13 standalone mounts, original EDU08/13/14 main helpers added to current main LAB source (eight reversible insertion anchors), four exact original test files. No historical full-file overwrite.",
+  "tests": [
+    {
+      "name": "EDU10 original behavioral tests",
+      "pass": 16,
+      "fail": 0,
+      "engine": "V8 CommonJS assertion shim; one runtime-source check separately performed"
+    },
+    {
+      "name": "EDU13 historical behavioral tests",
+      "pass": 14,
+      "fail": 0,
+      "engine": "V8 CommonJS assertion shim; two main UI/FS tests not run as original native tests"
+    },
+    {
+      "name": "Main calcMotor/calcTransformer comparisons",
+      "pass": 6,
+      "fail": 0,
+      "engine": "V8, exact current baseline vs additive candidate, default/25Hz/50%/zero-load fixtures"
+    },
+    {
+      "name": "Final candidate static hooks/loaders",
+      "pass": 18,
+      "fail": 0,
+      "engine": "Git source readback"
+    }
+  ],
+  "mainMerge": {
+    "baseline": "4c60375505c2b451f1800d17633eaa1be00d00bb",
+    "baselineMatchedANAAtInspection": true,
+    "additiveReversible": true,
+    "anchors": 8,
+    "source": "Original R11 carrier tutorial-labs.js",
+    "noRuntimePublication": true
+  },
+  "limitations": [
+    "Node native tests, real DOM, Windows/Edge/file:// not executed",
+    "Full EDU08/14 native test suites not executed",
+    "EDU13 main native interaction and original full source check open",
+    "ANA shared main LAB source intake must use three-way reconciliation if base differs"
+  ],
+  "anaConflicts": []
+}
