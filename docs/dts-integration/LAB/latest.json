@@ -4,39 +4,39 @@
   "owner": "Motorlar ve transformatörler: deney, model, CGI ve pedagojik kaynaklar",
   "status": "ADAY",
   "candidate": {
-    "commit": "f6abc941041effc124240a2f600bebb9e9730f34",
-    "tree": "bfbde52a17dc7baff96637d79c82ad2feeb87a85",
-    "parent": "4e087f45fbfe45e697eb647fcc6d51cf1212b791"
+    "commit": "af3f7d8ae7888efbc6249680dacdd3a7ebd5c9d1",
+    "tree": "07e38e17453ca7bac1f915e9cc6d58df91070140",
+    "parent": "f6abc941041effc124240a2f600bebb9e9730f34"
   },
-  "history": "docs/dts-integration/LAB/history/f6abc941041effc124240a2f600bebb9e9730f34.json",
-  "historyBlob": "52b42142457e9f6a6fec6d654be8e7a013cea64c",
-  "previousCandidate": "4e087f45fbfe45e697eb647fcc6d51cf1212b791",
+  "history": "docs/dts-integration/LAB/history/af3f7d8ae7888efbc6249680dacdd3a7ebd5c9d1.json",
+  "historyBlob": "bdbff38181321b9b493dd85e028095c83733eb66",
+  "previousCandidate": "f6abc941041effc124240a2f600bebb9e9730f34",
   "previousReceivedIn": "fbc6b7a9a0920266c3b53b824e26095bfc878b2f",
   "previousK4DeltaCount": 62,
   "incrementalDeltaCount": 1,
   "deltaCount": 1,
   "delta": {
-    "path": "docs/dts-integration/LAB/carriers/f6abc941041effc124240a2f600bebb9e9730f34/delta.json",
-    "blob": "95f2cf728b94328a62015592a908e58b39094104",
+    "path": "docs/dts-integration/LAB/carriers/af3f7d8ae7888efbc6249680dacdd3a7ebd5c9d1/delta.json",
+    "blob": "cbad8a461bdd38ccf97f08444f920015dca7bb5a",
     "count": 1,
-    "pendingCount": 1
+    "pendingCount": 2
   },
   "preservation": {
     "archive": "DTS-LAB-Gecmis-Kazanimlar-R11-R12-Kurtarma.zip",
     "sha256": "532d25e3ab08e7cf0362cd51b4ac1546aabc4402c21d619b1e06fe525194fde8",
-    "locator": "docs/dts-integration/LAB/carriers/f6abc941041effc124240a2f600bebb9e9730f34/manifest.json",
-    "manifestBlob": "79291c9acc4fe91515c6e1b4d74add39fe4bfd11",
+    "locator": "docs/dts-integration/LAB/carriers/af3f7d8ae7888efbc6249680dacdd3a7ebd5c9d1/manifest.json",
+    "manifestBlob": "dc15ddea711df2777f635da017f7f4e5c0ce1d34",
     "individualOriginalVariants": 89,
-    "previousManifest": "docs/dts-integration/LAB/carriers/4e087f45fbfe45e697eb647fcc6d51cf1212b791/manifest.json",
+    "previousManifest": "docs/dts-integration/LAB/carriers/f6abc941041effc124240a2f600bebb9e9730f34/manifest.json",
     "readback": "verify remote after expected-HEAD update"
   },
   "receivedIn": null,
-  "next": "Verify ANA applies only exact guard (not full course overwrite), keep direct shortcuts and returnFocus. Continue historical recovery and actual missing LAB behavior; no repeat of passed synthetic tests absent changed source.",
+  "next": "Verify ANA receives both cumulative paths (guard reversible merge and append-only test), preserve direct shortcuts and returnFocus. Continue actual missing LAB behavior and historical recovery without repeating unchanged passing tests.",
   "openGates": [
-    "ANA merge of the guard, native Node/real browser DOM and standalone navigation acceptance",
+    "ANA guard merge and exact test intake pending; native Node and real browser DOM/standalone navigation acceptance",
     "EDU11 remaining central hook/page recording and native acceptance",
     "Full native regression/check/gate/package/CRC/Windows Edge file:// and CGI Q1–Q4 NOT_RUN",
     "R13–R54 and RECOVERY R19/R20 only on new original access evidence"
   ],
-  "pendingCount": 1
+  "pendingCount": 2
 }

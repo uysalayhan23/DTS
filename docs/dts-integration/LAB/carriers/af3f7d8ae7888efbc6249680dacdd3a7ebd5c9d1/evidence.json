@@ -1,0 +1,46 @@
+{
+  "schema": "dts-lab-targeted-evidence-v1",
+  "candidate": {
+    "commit": "af3f7d8ae7888efbc6249680dacdd3a7ebd5c9d1",
+    "tree": "07e38e17453ca7bac1f915e9cc6d58df91070140",
+    "parent": "f6abc941041effc124240a2f600bebb9e9730f34"
+  },
+  "base": {
+    "commit": "f6abc941041effc124240a2f600bebb9e9730f34",
+    "tree": "bfbde52a17dc7baff96637d79c82ad2feeb87a85"
+  },
+  "method": "Actual R12 embedded modules and real course mount, guide completion and event callbacks in original synthetic DOM fixture; V8 adaptation of node:test/assert/fs/path. All original 8 tests remain byte-identical; append-only 25 lines, 5 regression cases.",
+  "baseline": {
+    "passed": 0,
+    "failed": 5,
+    "failures": [
+      "null payload throws",
+      "blank hides course",
+      "whitespace hides course",
+      "duplicate opens second section",
+      "detached host throws"
+    ]
+  },
+  "patched": {
+    "passed": 13,
+    "failed": 0,
+    "originalCases": 8,
+    "newCases": 5
+  },
+  "anaProposedMerge": {
+    "commit": "fbc6b7a9a0920266c3b53b824e26095bfc878b2f",
+    "tree": "d19d292cd2fc850077a8a47e9e5b5479f40b332e",
+    "passed": 5,
+    "failed": 0,
+    "scope": "new cases on actual ANA course with earlier single guard replacement, direct shortcuts retained",
+    "notIntegrated": true
+  },
+  "sourceReadback": {
+    "sha": "d94da4a4885e2ee78089071bc59e835d8897013c",
+    "sha256": "31ffa253744760d30ab461e4619567755fd15775ce68eea9d28b645000aff28e",
+    "bytes": 8108,
+    "appendOnly": true
+  },
+  "native": "NOT_RUN",
+  "priorGuardEvidence": "docs/dts-integration/LAB/carriers/f6abc941041effc124240a2f600bebb9e9730f34/evidence.json"
+}
