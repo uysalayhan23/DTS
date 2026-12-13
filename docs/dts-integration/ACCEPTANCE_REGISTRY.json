@@ -1,7 +1,7 @@
 {
   "schema": "dts-acceptance-v1",
   "owner": "ANA",
-  "candidate": "ce7bb7c706a157aca0b9f0d2b0ce92181af2aa23",
+  "candidate": "54fef891cd0e844ac7c156a7cca1a83764f61185",
   "historical": {
     "R60": "isolated Windows 10/10; see qa/ana-r60-remote/R60-FINAL-ACCEPTANCE.md",
     "LAB": "13755 historical targeted"
@@ -532,6 +532,52 @@
         "SCALE": "7511b8ec90824ce37fc922f5ae0e66c18cef9fc4",
         "TUTORIAL": "31e0ef1b298ae84085bdd1afc1a464eca7f7b494"
       }
+    },
+    "ana530": {
+      "files": 5521,
+      "deltaCount": 375,
+      "overlayOperations": 530,
+      "changes": 5,
+      "added": 0,
+      "replaced": 5,
+      "deleted": 0,
+      "exact": 4,
+      "syntax": "3/3 changed JS/CJS parse PASS",
+      "treeVerification": "exact five expected direct dist/tests blobs; remaining root/subtree identities preserved; +1 distinct path vs original base",
+      "laneIntake": {
+        "LAB": "EDU11 active test execution blocked by tool-call limit before results; no PASS; source unchanged.",
+        "SEN": "V63 unchanged, 525 evidence retained.",
+        "SEC": "Exact HTML and test; actual previous-lesson inline guard cross-unit and mismatch case 1/1, 9 assertions; full suites open.",
+        "SCALE": "B48–49 cumulative exact physical metadata; 19/19 real registered definitions reference state, dimensions, no physical binding or coordinate credit; no native/PDF independent verification.",
+        "TUTORIAL": "AD exact Colpitts concept; syntax only; specialist historical 35/61, AE next, AG review unactivated, unique 936 unchanged."
+      },
+      "targeted": {
+        "SEC": {
+          "cases": 1,
+          "assertions": 9,
+          "environment": "V8 actual HTML inline script and exact test with synthetic DOM/VM adapter"
+        },
+        "SCALE": {
+          "cases": 19,
+          "environment": "V8 actual workspace/library/Arduino/physical metadata; all registered definitions, reference state and scale invariants"
+        },
+        "LAB": {
+          "status": "NOT_RUN",
+          "reason": "tool-call limit before execution"
+        },
+        "TUTORIAL": {
+          "orderedLoader": "NOT_RUN",
+          "specialistHistorical": "35/61"
+        }
+      },
+      "native": "NOT_RUN",
+      "sourceCandidates": {
+        "LAB": "4e087f45fbfe45e697eb647fcc6d51cf1212b791",
+        "SEN": "da376ccef1c2780c40e84322cdb5119b62e70387",
+        "SEC": "3e8c606141f7b195f4b8231908be4f67f75a1c9d",
+        "SCALE": "4b6f1af73f67b980ee9a2e2864c676fd18a1e98d",
+        "TUTORIAL": "21b2a420cb84cdc2c0499409169602def4b48fec"
+      }
     }
   },
   "gates": {
@@ -543,5 +589,5 @@
     "windowsEdge": "NOT_RUN",
     "publication": "NOT_DONE"
   },
-  "notes": "5521 files; 374 distinct paths; 525 operations; 11 changes; 9/9 V8 parse; SEN 4/4 (217 assertions) targeted actual-source synthetic. Native/full gates NOT_RUN."
+  "notes": "5521 files; 375 distinct paths; 530 operations; 5 changes; 3/3 parse; 19/19 reference definitions, SEC previous lesson 1/1 (9 assertions); native/full gates NOT_RUN."
 }

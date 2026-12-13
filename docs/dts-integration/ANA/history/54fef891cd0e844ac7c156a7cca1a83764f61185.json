@@ -1,0 +1,177 @@
+{
+  "schema": "dts-ana-history-v1",
+  "candidate": {
+    "commit": "54fef891cd0e844ac7c156a7cca1a83764f61185",
+    "tree": "ebf4df380cb038047f9f12625012ea9209c4f5d5",
+    "parent": "ce7bb7c706a157aca0b9f0d2b0ce92181af2aa23"
+  },
+  "previousCandidate": "ce7bb7c706a157aca0b9f0d2b0ce92181af2aa23",
+  "base": {
+    "commit": "9aef4d18cc50658548844fa9416f73ebcba7d9e1",
+    "tree": "0c6eedd0e6071b2d24c53dcb88a58fb8b3614db5"
+  },
+  "received": {
+    "LAB": "4e087f45fbfe45e697eb647fcc6d51cf1212b791",
+    "SEN": "da376ccef1c2780c40e84322cdb5119b62e70387",
+    "SEC": "3e8c606141f7b195f4b8231908be4f67f75a1c9d",
+    "SCALE": "4b6f1af73f67b980ee9a2e2864c676fd18a1e98d",
+    "TUTORIAL": "21b2a420cb84cdc2c0499409169602def4b48fec"
+  },
+  "deltaCount": 375,
+  "overlayOperations": 530,
+  "changes": [
+    {
+      "lane": "ANA",
+      "path": "dist/index.html",
+      "before": {
+        "sha": "265c64d8003624d65db1da750b335afeabc18d2d",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "9831a18fbf71a70480501bed9c9af788ec7f061d",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "lane": "SCALE",
+      "path": "dist/physical-metadata.js",
+      "before": {
+        "sha": "c27838344c853f1d1e046148a4d04d02f8d9d66c",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "407c69559cbf543adbd47f33302cabc82b2e1dc7",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "lane": "SEC",
+      "path": "dist/security-academy.html",
+      "before": {
+        "sha": "9c393a4ae21aed5af2b518b5552bb7a220f71558",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "1bbf83f4cbb0819d68270a23a6c21a7aba000565",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "lane": "TUTORIAL",
+      "path": "dist/tutorial-modulation-concepts-batch-ad.js",
+      "before": {
+        "sha": "d2bab9bbd3770fa3f0638e3d84fec1ea005df545",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "61f061c43c88cd1d2f02a883ecc691f84bb7693b",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "lane": "SEC",
+      "path": "tests/security-academy.test.cjs",
+      "before": {
+        "sha": "92f79ea2b9766315a410a5f55a49077aeaadb774",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "ebf226a554c7e21c7c09b5f46339c76fccf69b04",
+        "mode": "100644",
+        "type": "blob"
+      }
+    }
+  ],
+  "evidence": {
+    "files": 5521,
+    "deltaCount": 375,
+    "overlayOperations": 530,
+    "changes": 5,
+    "added": 0,
+    "replaced": 5,
+    "deleted": 0,
+    "exact": 4,
+    "syntax": "3/3 changed JS/CJS parse PASS",
+    "treeVerification": "exact five expected direct dist/tests blobs; remaining root/subtree identities preserved; +1 distinct path vs original base",
+    "laneIntake": {
+      "LAB": "EDU11 active test execution blocked by tool-call limit before results; no PASS; source unchanged.",
+      "SEN": "V63 unchanged, 525 evidence retained.",
+      "SEC": "Exact HTML and test; actual previous-lesson inline guard cross-unit and mismatch case 1/1, 9 assertions; full suites open.",
+      "SCALE": "B48–49 cumulative exact physical metadata; 19/19 real registered definitions reference state, dimensions, no physical binding or coordinate credit; no native/PDF independent verification.",
+      "TUTORIAL": "AD exact Colpitts concept; syntax only; specialist historical 35/61, AE next, AG review unactivated, unique 936 unchanged."
+    },
+    "targeted": {
+      "SEC": {
+        "cases": 1,
+        "assertions": 9,
+        "environment": "V8 actual HTML inline script and exact test with synthetic DOM/VM adapter"
+      },
+      "SCALE": {
+        "cases": 19,
+        "environment": "V8 actual workspace/library/Arduino/physical metadata; all registered definitions, reference state and scale invariants"
+      },
+      "LAB": {
+        "status": "NOT_RUN",
+        "reason": "tool-call limit before execution"
+      },
+      "TUTORIAL": {
+        "orderedLoader": "NOT_RUN",
+        "specialistHistorical": "35/61"
+      }
+    },
+    "native": "NOT_RUN",
+    "sourceCandidates": {
+      "LAB": "4e087f45fbfe45e697eb647fcc6d51cf1212b791",
+      "SEN": "da376ccef1c2780c40e84322cdb5119b62e70387",
+      "SEC": "3e8c606141f7b195f4b8231908be4f67f75a1c9d",
+      "SCALE": "4b6f1af73f67b980ee9a2e2864c676fd18a1e98d",
+      "TUTORIAL": "21b2a420cb84cdc2c0499409169602def4b48fec"
+    }
+  },
+  "openGates": {
+    "fullRegression": "NOT_RUN",
+    "check": "NOT_RUN",
+    "lessonGate": "NOT_RUN",
+    "package": "NOT_RUN",
+    "crc": "NOT_RUN",
+    "windowsEdge": "NOT_RUN",
+    "publication": "NOT_DONE"
+  },
+  "next": "Check changed latest pointers; execute EDU11 model/page tests split by dependency to stay within tool limit, affected SEC suites, SCALE negative identity and actual app UI, TUTORIAL ordered loader and AE mismatch. AG stays unactivated. Preserve LAB standalone, SEN original 23+23, SEC late R27, SCALE B15/CAD independent workshops, HP31. Native/full regression/check/gate/package/CRC/CGI open; no runtime publication. Active transfer V1.2, historical archive separate.",
+  "anchors": [
+    {
+      "path": "dist/index.html",
+      "anchor": "docs/dts-integration/ANA/carriers/54fef891cd0e844ac7c156a7cca1a83764f61185/9831a18fbf71a70480501bed9c9af788ec7f061d.blob",
+      "sha": "9831a18fbf71a70480501bed9c9af788ec7f061d"
+    },
+    {
+      "path": "dist/physical-metadata.js",
+      "anchor": "docs/dts-integration/ANA/carriers/54fef891cd0e844ac7c156a7cca1a83764f61185/407c69559cbf543adbd47f33302cabc82b2e1dc7.blob",
+      "sha": "407c69559cbf543adbd47f33302cabc82b2e1dc7"
+    },
+    {
+      "path": "dist/security-academy.html",
+      "anchor": "docs/dts-integration/ANA/carriers/54fef891cd0e844ac7c156a7cca1a83764f61185/1bbf83f4cbb0819d68270a23a6c21a7aba000565.blob",
+      "sha": "1bbf83f4cbb0819d68270a23a6c21a7aba000565"
+    },
+    {
+      "path": "dist/tutorial-modulation-concepts-batch-ad.js",
+      "anchor": "docs/dts-integration/ANA/carriers/54fef891cd0e844ac7c156a7cca1a83764f61185/61f061c43c88cd1d2f02a883ecc691f84bb7693b.blob",
+      "sha": "61f061c43c88cd1d2f02a883ecc691f84bb7693b"
+    },
+    {
+      "path": "tests/security-academy.test.cjs",
+      "anchor": "docs/dts-integration/ANA/carriers/54fef891cd0e844ac7c156a7cca1a83764f61185/ebf226a554c7e21c7c09b5f46339c76fccf69b04.blob",
+      "sha": "ebf226a554c7e21c7c09b5f46339c76fccf69b04"
+    }
+  ]
+}
