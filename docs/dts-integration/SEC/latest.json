@@ -4,19 +4,19 @@
   "owner": "Güvenlik sistemleri akademisi ve runtime",
   "status": "ADAY",
   "candidate": {
-    "commit": "f28c572fd4b3bde3cfa8ea7dfa733af72dfcf6b2",
-    "tree": "fc51c9ca04ab618ade6f3ae34e49c2d4c064f944",
-    "parent": "3e8c606141f7b195f4b8231908be4f67f75a1c9d"
+    "commit": "f2f61415a4a5ff900e7a5aadf0418ebed43351df",
+    "tree": "8a16c041133284646fbb79987b59370be3776bbd",
+    "parent": "f28c572fd4b3bde3cfa8ea7dfa733af72dfcf6b2"
   },
-  "history": "docs/dts-integration/SEC/history/f28c572fd4b3bde3cfa8ea7dfa733af72dfcf6b2.json",
-  "historyBlob": "af06a192a090f38fd0d75011750d27d089000d9e",
+  "history": "docs/dts-integration/SEC/history/f2f61415a4a5ff900e7a5aadf0418ebed43351df.json",
+  "historyBlob": "81a69ec35653d4cea9aae62e32c2d93d9cab88cc",
   "deltaCount": 62,
   "base": {
     "commit": "762ba4eb1320c2cb7872257cf711b033be85d235",
     "tree": "8b752f592dccf10530cbe4873db30c9eff61c26d"
   },
   "receivedIn": null,
-  "next": "ANA compare and take three exact blobs; affected academy/teaching tests; native gates remain open; continue SEC and R27 recovery.",
+  "next": "ANA take latest cumulative three pending blobs (HTML from prior candidate; JS/test superseded); compare against last intake; affected tests and native gates remain open. Continue R27 recovery.",
   "preservation": {
     "archive": null,
     "sha256": null,
@@ -340,10 +340,12 @@
     "incrementalAnchors": [
       "docs/dts-integration/SEC/carriers/f28c572fd4b3bde3cfa8ea7dfa733af72dfcf6b2/0bef74b4ea721ddafe1b7853cdf14892be58df41.blob",
       "docs/dts-integration/SEC/carriers/f28c572fd4b3bde3cfa8ea7dfa733af72dfcf6b2/375bb884c54999560aa6a4a6a7177eed39ec0377.blob",
-      "docs/dts-integration/SEC/carriers/f28c572fd4b3bde3cfa8ea7dfa733af72dfcf6b2/2ef6b01eb1b665598349477e7c93c99f39234fbd.blob"
+      "docs/dts-integration/SEC/carriers/f28c572fd4b3bde3cfa8ea7dfa733af72dfcf6b2/2ef6b01eb1b665598349477e7c93c99f39234fbd.blob",
+      "docs/dts-integration/SEC/carriers/f2f61415a4a5ff900e7a5aadf0418ebed43351df/d00f9548456c351a3a8289e4a84fb72ace689025.blob",
+      "docs/dts-integration/SEC/carriers/f2f61415a4a5ff900e7a5aadf0418ebed43351df/c6950dc5af3acb922ecbbaaa9a8796bb32c233a5.blob"
     ]
   },
-  "incrementalDeltaCount": 3,
-  "previousCandidate": "3e8c606141f7b195f4b8231908be4f67f75a1c9d",
+  "incrementalDeltaCount": 2,
+  "previousCandidate": "f28c572fd4b3bde3cfa8ea7dfa733af72dfcf6b2",
   "previousReceivedIn": null
 }
