@@ -4,26 +4,26 @@
   "owner": "Sensör mühendisliği, deneyler, modeller, CGI",
   "status": "ADAY",
   "candidate": {
-    "commit": "d088115dad82605717483faef328c419cef73ee6",
-    "tree": "15a933071e1800d3422fe20ca7bdf01137c2946f",
-    "parent": "3b7ecaeb4543c57479b2510d4b5c426c23a896af"
+    "commit": "5d9433b38205b9d07b504a1e4d8ecdc6ebc831e1",
+    "tree": "78339d27082a9c1193d00c0479f6e8ae3b5c44ad",
+    "parent": "d088115dad82605717483faef328c419cef73ee6"
   },
   "base": {
-    "commit": "3b7ecaeb4543c57479b2510d4b5c426c23a896af",
-    "tree": "3dd02d24775ca3bfa700b9527aac22eb25231aa0"
+    "commit": "d088115dad82605717483faef328c419cef73ee6",
+    "tree": "15a933071e1800d3422fe20ca7bdf01137c2946f"
   },
-  "previousCandidate": "3b7ecaeb4543c57479b2510d4b5c426c23a896af",
-  "previousHistory": "docs/dts-integration/SEN/history/3b7ecaeb4543c57479b2510d4b5c426c23a896af.json",
-  "history": "docs/dts-integration/SEN/history/d088115dad82605717483faef328c419cef73ee6.json",
-  "historyBlob": "cdb195afc30fd33d405519cf559ff12e2aa6196c",
-  "deltaCount": 6,
-  "deltaBlob": "b0df36530c55a6bcffa96f1e286e17233fe1d210",
-  "cumulativePendingCount": 6,
-  "receivedPreviousIn": null,
-  "scope": "V56 existing R22 collision preset with R30 guided experiment and actual-model mock-DOM regression for R21/R22; no model or dashboard change",
+  "previousCandidate": "d088115dad82605717483faef328c419cef73ee6",
+  "previousHistory": "docs/dts-integration/SEN/history/d088115dad82605717483faef328c419cef73ee6.json",
+  "history": "docs/dts-integration/SEN/history/5d9433b38205b9d07b504a1e4d8ecdc6ebc831e1.json",
+  "historyBlob": "a0a67a33027671c8f7b0c0eff76b03577163b14e",
+  "deltaCount": 4,
+  "deltaBlob": "b9d0e82fc16306ae6f659f768e498278e4dbc781",
+  "cumulativePendingCount": 4,
+  "receivedPreviousIn": "24aea66e1cea449c72402d57280cc3c373eb34ec",
+  "scope": "V57 restore original R19 selected-channel observation journal in existing optional multi-channel workshop; current model only",
   "preservation": {
-    "manifest": "docs/dts-integration/SEN/carriers/d088115dad82605717483faef328c419cef73ee6/manifest.json",
-    "manifestBlob": "b0df36530c55a6bcffa96f1e286e17233fe1d210",
+    "manifest": "docs/dts-integration/SEN/carriers/5d9433b38205b9d07b504a1e4d8ecdc6ebc831e1/manifest.json",
+    "manifestBlob": "b9d0e82fc16306ae6f659f768e498278e4dbc781",
     "historicalCarrier": "docs/dts-integration/SEN/carriers/v48-original-html-recovery/manifest.json",
     "historicalCarrierBlob": "baed38b0a517acb1afc6141d3b612d599c551544",
     "v46Archive": "DTS-SEN-V46-Gecmis-Kazanimlar-Kurtarma.zip",
@@ -31,15 +31,15 @@
     "v46Readback": "NOT_VERIFIED",
     "sourceManifest": "docs/sen-recovery/candidates/r68-r16/manifest.json",
     "sourceManifestBlob": "4449627aedcd25db80687b264ee0ae2b1b5d48bc",
-    "previousManifest": "docs/dts-integration/SEN/carriers/3b7ecaeb4543c57479b2510d4b5c426c23a896af/manifest.json",
-    "previousManifestBlob": "635a369f1a6caf90eeff71c21a45a256455cda77"
+    "previousManifest": "docs/dts-integration/SEN/carriers/d088115dad82605717483faef328c419cef73ee6/manifest.json",
+    "previousManifestBlob": "b0df36530c55a6bcffa96f1e286e17233fe1d210"
   },
   "openGates": [
     "Original independent V44/V46 and full Studio archive bytes/inventory unavailable after targeted prior searches",
     "Original 23 labs/23 workshops mapping incomplete; 240 catalog records resolved; 154 physical records remain open",
     "Native Node, actual Windows/Edge, Q1–Q4, full regression/check/gate/package/CRC",
-    "ANA V55+V56 six unique pending paths and final publication"
+    "ANA V57 four pending paths and final publication"
   ],
-  "next": "Verify ANA receipt; map accessible original 23 labs/23 workshops source/feature evidence, do not count variants as independent environments; seek V44/V46/Studio only with new access evidence.",
+  "next": "Check ANA receipt; compare original R19 residual alarm semantics and R18 variants against current model without conflating models; only port demonstrably missing behavior; preserve original 23+23 inventory gap.",
   "incrementalDeltaCount": 4
 }
