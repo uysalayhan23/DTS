@@ -445,6 +445,27 @@
     }
   ],
   "latestLaneIntake": {
+    "candidate": "b9f7136048411a141e3c5ca6b952aa32e45f65bb",
+    "history": "docs/dts-integration/ANA/history/b9f7136048411a141e3c5ca6b952aa32e45f65bb.json",
+    "received": {
+      "LAB": "2f778f6b1465288b199d3259ed0623bfa3fdfd12",
+      "SEN": "473b58832431d9c137cfe5252a2d5bce97bdfb7a",
+      "SEC": "9a6e174816037f06d2ae59c2be5c69d1653cba5c",
+      "SCALE": "deae12c693ad71de016028095cc56eaba1bb34a4",
+      "TUTORIAL": "e5163dc032c8c67c8750b11414e5ad08279da9f2"
+    },
+    "scope": {
+      "LAB": "Exact R12 workshop launch regression test; execution NOT_RUN",
+      "SEN": "V60 R18 historical presets four exact sources; syntax only",
+      "SEC": "Four exact inspector/fire/transducer/test sources; targeted execution NOT_RUN",
+      "SCALE": "B44 ABB R5 reference envelope exact; ANA index revision only; no new physical coordinate credit",
+      "TUTORIAL": "BATCH05–06 Y/Z two exact layers; historical 30/61, integrated ordered execution NOT_RUN; 936 unique unchanged"
+    },
+    "exact": 12,
+    "merged": 1,
+    "native": "NOT_RUN"
+  },
+  "previousLaneIntake": {
     "candidate": "63153f7b9e7300acc3a08a3cfc607082d5dbb7d6",
     "received": {
       "LAB": "ac4a88c3539a6f6598ec6579540ec44525ea7165",
@@ -461,23 +482,6 @@
       "TUTORIAL": "BATCH02–04 four exact sources; historical 28/61 loader then layer Y conflict, no new lesson count"
     },
     "exact": 15,
-    "merged": 2,
-    "native": "NOT_RUN"
-  },
-  "previousLaneIntake": {
-    "candidate": "afa1c38596291a382e52a1f91d124229ea984f73",
-    "received": {
-      "LAB": "2cefb0160c1b5d549d3d3ee2a246fe765639254d",
-      "SEN": "5d9433b38205b9d07b504a1e4d8ecdc6ebc831e1",
-      "SEC": "1c0ee9d6625a94dab3f63c7d1bad02c30f4abb5c",
-      "SCALE": "ff0c2f2894bb65c19541c415f32bf7d34851d836",
-      "TUTORIAL": "5ea7a33674550a7e6683f959b75e0a573cf4c9ca"
-    },
-    "scope": {
-      "LAB": "R7/R8 new original test preserved; not executed",
-      "SCALE": "B41 exact; ANA opt-in report and isolated point-pair annotation, legacy fallback retained; correct DTSArduinoLibrary used rather than runtime"
-    },
-    "exact": 2,
     "merged": 2,
     "native": "NOT_RUN"
   }

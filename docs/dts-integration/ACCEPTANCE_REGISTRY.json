@@ -1,7 +1,7 @@
 {
   "schema": "dts-acceptance-v1",
   "owner": "ANA",
-  "candidate": "63153f7b9e7300acc3a08a3cfc607082d5dbb7d6",
+  "candidate": "b9f7136048411a141e3c5ca6b952aa32e45f65bb",
   "historical": {
     "R60": "isolated Windows 10/10; see qa/ana-r60-remote/R60-FINAL-ACCEPTANCE.md",
     "LAB": "13755 historical targeted"
@@ -356,6 +356,34 @@
         "SCALE": "3d00563d56ec8e8265125576aa188bd2638b7c59",
         "TUTORIAL": "ec15b5c36966ea8e06a7d258866a098ba1cf6684"
       }
+    },
+    "ana498": {
+      "files": 5516,
+      "deltaCount": 363,
+      "overlayOperations": 498,
+      "changes": 13,
+      "added": 2,
+      "replaced": 11,
+      "deleted": 0,
+      "exact": 12,
+      "treeMismatch": 0,
+      "syntax": "11/11 changed JS/CJS V8 parse, not executed",
+      "treeVerification": "All root entries except dist/tests identical; complete immediate dist/tests tree comparison yields exactly 13 blob changes; unchanged subtrees identical; original base checks +4 unique",
+      "laneIntake": {
+        "LAB": "Exact R12 workshop launch regression test; execution NOT_RUN",
+        "SEN": "V60 R18 historical presets four exact sources; syntax only",
+        "SEC": "Four exact inspector/fire/transducer/test sources; targeted execution NOT_RUN",
+        "SCALE": "B44 ABB R5 reference envelope exact; ANA index revision only; no new physical coordinate credit",
+        "TUTORIAL": "BATCH05–06 Y/Z two exact layers; historical 30/61, integrated ordered execution NOT_RUN; 936 unique unchanged"
+      },
+      "native": "NOT_RUN",
+      "sourceCandidates": {
+        "LAB": "2f778f6b1465288b199d3259ed0623bfa3fdfd12",
+        "SEN": "473b58832431d9c137cfe5252a2d5bce97bdfb7a",
+        "SEC": "9a6e174816037f06d2ae59c2be5c69d1653cba5c",
+        "SCALE": "deae12c693ad71de016028095cc56eaba1bb34a4",
+        "TUTORIAL": "e5163dc032c8c67c8750b11414e5ad08279da9f2"
+      }
     }
   },
   "gates": {
@@ -367,5 +395,5 @@
     "windowsEdge": "NOT_RUN",
     "publication": "NOT_DONE"
   },
-  "notes": "5509 files; 350 distinct paths; 464 operations; 10 changes; 8/8 syntax, 22/22 R19 refs; native NOT_RUN."
+  "notes": "5516 files; 363 distinct paths; 498 operations; 13 changes; 11/11 V8 parse; targeted runtime and native NOT_RUN."
 }
