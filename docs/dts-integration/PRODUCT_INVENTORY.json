@@ -445,6 +445,27 @@
     }
   ],
   "latestLaneIntake": {
+    "candidate": "8f0ae0ba55786f74335b79b74d16a5f26200127c",
+    "history": "docs/dts-integration/ANA/history/8f0ae0ba55786f74335b79b74d16a5f26200127c.json",
+    "received": {
+      "LAB": "4e087f45fbfe45e697eb647fcc6d51cf1212b791",
+      "SEN": "da376ccef1c2780c40e84322cdb5119b62e70387",
+      "SEC": "3e8c606141f7b195f4b8231908be4f67f75a1c9d",
+      "SCALE": "f0b571c7490bdf614fdd858f9d707ec12c9c6913",
+      "TUTORIAL": "21b2a420cb84cdc2c0499409169602def4b48fec"
+    },
+    "scope": {
+      "LAB": "Corrected EDU11 exact first 15 model cases executed: 14 passed initially, one V8 dynamic require adapter missing dependency (M.solve). Same failing case rerun with all seven explicit transformer model dependencies passes; 15/15 cases and 41 assertions final. DOM hooks/page tests and native still open.",
+      "SEN": "V63 unchanged; historical 525 evidence.",
+      "SEC": "Unchanged; 530 targeted previous lesson evidence retained; full suites open.",
+      "SCALE": "B53 exact I12H003 12×12×44.5 mm nominal drawing vs overview 46 mm unresolved. 24 mapped definitions, 29/29 actual-source checks; new wrong brand/model/space rejected; no fit/anchors/coordinate credit. Independent PDF/native NOT_RUN; XS112 discrepancy retained.",
+      "TUTORIAL": "Unchanged; 35/61 historical; ordered loader/AE open, AG unactivated."
+    },
+    "exact": 1,
+    "merged": 1,
+    "native": "NOT_RUN"
+  },
+  "previousLaneIntake": {
     "candidate": "b03eae20b2a163f99fb48822ef7eda4279ce590d",
     "history": "docs/dts-integration/ANA/history/b03eae20b2a163f99fb48822ef7eda4279ce590d.json",
     "received": {
@@ -462,27 +483,6 @@
       "TUTORIAL": "Unchanged; 35/61 historical, ordered loader and AE open; AG unactivated."
     },
     "exact": 1,
-    "merged": 1,
-    "native": "NOT_RUN"
-  },
-  "previousLaneIntake": {
-    "candidate": "54fef891cd0e844ac7c156a7cca1a83764f61185",
-    "history": "docs/dts-integration/ANA/history/54fef891cd0e844ac7c156a7cca1a83764f61185.json",
-    "received": {
-      "LAB": "4e087f45fbfe45e697eb647fcc6d51cf1212b791",
-      "SEN": "da376ccef1c2780c40e84322cdb5119b62e70387",
-      "SEC": "3e8c606141f7b195f4b8231908be4f67f75a1c9d",
-      "SCALE": "4b6f1af73f67b980ee9a2e2864c676fd18a1e98d",
-      "TUTORIAL": "21b2a420cb84cdc2c0499409169602def4b48fec"
-    },
-    "scope": {
-      "LAB": "EDU11 active test execution blocked by tool-call limit before results; no PASS; source unchanged.",
-      "SEN": "V63 unchanged, 525 evidence retained.",
-      "SEC": "Exact HTML and test; actual previous-lesson inline guard cross-unit and mismatch case 1/1, 9 assertions; full suites open.",
-      "SCALE": "B48–49 cumulative exact physical metadata; 19/19 real registered definitions reference state, dimensions, no physical binding or coordinate credit; no native/PDF independent verification.",
-      "TUTORIAL": "AD exact Colpitts concept; syntax only; specialist historical 35/61, AE next, AG review unactivated, unique 936 unchanged."
-    },
-    "exact": 4,
     "merged": 1,
     "native": "NOT_RUN"
   }

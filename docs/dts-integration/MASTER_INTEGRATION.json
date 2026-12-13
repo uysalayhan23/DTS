@@ -43,9 +43,9 @@
     }
   ],
   "candidate": {
-    "commit": "b03eae20b2a163f99fb48822ef7eda4279ce590d",
-    "tree": "6d166e2f1c64ed3dd13f12aa6ec1e0c04dd4d3b5",
-    "parent": "54fef891cd0e844ac7c156a7cca1a83764f61185",
+    "commit": "8f0ae0ba55786f74335b79b74d16a5f26200127c",
+    "tree": "9329f28087edea0937848bdf7cfb257046ffb7eb",
+    "parent": "b03eae20b2a163f99fb48822ef7eda4279ce590d",
     "status": "BUTUNLESIK_ADAY",
     "included": [
       "ANA R60 8-path overlay",
@@ -88,11 +88,12 @@
       "SEN V62 4, SCALE B45 1, TUTORIAL AB 1 exact; ANA index metadata revision",
       "LAB EDU11 corrected test, SEN V63 4, SEC academy 2, SCALE B46-B47 1, TUTORIAL AC/AG 2 exact; ANA index revision",
       "SEC academy HTML/test 2, SCALE B48-B49 1, TUTORIAL AD 1 exact; ANA physical metadata revision",
-      "SCALE B50-B52 cumulative exact metadata; ANA index revision"
+      "SCALE B50-B52 cumulative exact metadata; ANA index revision",
+      "SCALE B53 exact metadata; ANA index revision; EDU11 model tests verified"
     ],
     "notPublished": true
   },
-  "next": "Verify live identities; receive new expert changes only. Execute EDU11 split model/page tests, SEC affected suites, SCALE B50–B52 actual inspector and basis comparisons, TUTORIAL ordered loader and AE mismatch. Keep XS112 discrepancy, AG unactivated, all recovery gates and native/full regression/check/gate/package/CRC/CGI open. No runtime publication. FINAL LOCKED single complete transfer with verified archival access.",
+  "next": "Check live identities and new specialist deltas; execute EDU11 remaining DOM hooks/page cases split by page, affected SEC suites, SCALE actual inspector and basis comparisons, TUTORIAL ordered loader and AE. Keep XS112 and I12H003 discrepancy, AG unactivated, all original recovery and native/full regression/check/gate/package/CRC/CGI gates open. No runtime publication. FINAL LOCKED single transfer.",
   "preservation": {
     "manifest": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/manifest.json",
     "manifestBlob": "d0915979c471d95ef024dc52e68fe559a8bf1f06",
@@ -102,7 +103,7 @@
     "scaleManifest": "docs/dts-integration/SCALE/carriers/56b5469c5f409d04408ce14e61676fb08a9a5ef6/manifest.json",
     "scaleManifestBlob": "35937ade9345d1907a7a5e760134ad78edf6ef3a",
     "scaleDeltaCount": 6,
-    "scope": "5521 files; 375 distinct paths; 532 operations; native NOT_RUN",
+    "scope": "5521 files; 375 distinct paths; 534 operations; native NOT_RUN",
     "incrementalAnchors": [
       {
         "path": "docs/dts-integration/SEN/history/45d6bac432980edd5245f5f9e22eb463e001e3aa.json",
@@ -276,6 +277,39 @@
       "scope": "10 changes, 1 addition, 9 replacements; 5478 files, 295 distinct source paths, 320 overlay operations; 6/6 V8 syntax readback; 206 static local references 0 missing; native NOT_RUN"
     },
     "latestIntake": {
+      "candidate": "8f0ae0ba55786f74335b79b74d16a5f26200127c",
+      "history": "docs/dts-integration/ANA/history/8f0ae0ba55786f74335b79b74d16a5f26200127c.json",
+      "received": {
+        "LAB": "4e087f45fbfe45e697eb647fcc6d51cf1212b791",
+        "SEN": "da376ccef1c2780c40e84322cdb5119b62e70387",
+        "SEC": "3e8c606141f7b195f4b8231908be4f67f75a1c9d",
+        "SCALE": "f0b571c7490bdf614fdd858f9d707ec12c9c6913",
+        "TUTORIAL": "21b2a420cb84cdc2c0499409169602def4b48fec"
+      },
+      "scope": {
+        "LAB": "Corrected EDU11 exact first 15 model cases executed: 14 passed initially, one V8 dynamic require adapter missing dependency (M.solve). Same failing case rerun with all seven explicit transformer model dependencies passes; 15/15 cases and 41 assertions final. DOM hooks/page tests and native still open.",
+        "SEN": "V63 unchanged; historical 525 evidence.",
+        "SEC": "Unchanged; 530 targeted previous lesson evidence retained; full suites open.",
+        "SCALE": "B53 exact I12H003 12×12×44.5 mm nominal drawing vs overview 46 mm unresolved. 24 mapped definitions, 29/29 actual-source checks; new wrong brand/model/space rejected; no fit/anchors/coordinate credit. Independent PDF/native NOT_RUN; XS112 discrepancy retained.",
+        "TUTORIAL": "Unchanged; 35/61 historical; ordered loader/AE open, AG unactivated."
+      },
+      "exact": 1,
+      "merged": 1,
+      "native": "NOT_RUN",
+      "anchors": [
+        {
+          "path": "dist/index.html",
+          "sha": "388b3dfa033531238d1c8b5401359266149dcede",
+          "anchor": "docs/dts-integration/ANA/carriers/8f0ae0ba55786f74335b79b74d16a5f26200127c/388b3dfa033531238d1c8b5401359266149dcede.blob"
+        },
+        {
+          "path": "dist/physical-metadata.js",
+          "sha": "71938f0f827b4c5c3eef13e5d2ddadff579c906c",
+          "anchor": "docs/dts-integration/ANA/carriers/8f0ae0ba55786f74335b79b74d16a5f26200127c/71938f0f827b4c5c3eef13e5d2ddadff579c906c.blob"
+        }
+      ]
+    },
+    "previousIntake": {
       "candidate": "b03eae20b2a163f99fb48822ef7eda4279ce590d",
       "history": "docs/dts-integration/ANA/history/b03eae20b2a163f99fb48822ef7eda4279ce590d.json",
       "received": {
@@ -307,61 +341,13 @@
           "anchor": "docs/dts-integration/ANA/carriers/b03eae20b2a163f99fb48822ef7eda4279ce590d/285245bd4a944179de8557921595cd7b704b06d9.blob"
         }
       ]
-    },
-    "previousIntake": {
-      "candidate": "54fef891cd0e844ac7c156a7cca1a83764f61185",
-      "history": "docs/dts-integration/ANA/history/54fef891cd0e844ac7c156a7cca1a83764f61185.json",
-      "received": {
-        "LAB": "4e087f45fbfe45e697eb647fcc6d51cf1212b791",
-        "SEN": "da376ccef1c2780c40e84322cdb5119b62e70387",
-        "SEC": "3e8c606141f7b195f4b8231908be4f67f75a1c9d",
-        "SCALE": "4b6f1af73f67b980ee9a2e2864c676fd18a1e98d",
-        "TUTORIAL": "21b2a420cb84cdc2c0499409169602def4b48fec"
-      },
-      "scope": {
-        "LAB": "EDU11 active test execution blocked by tool-call limit before results; no PASS; source unchanged.",
-        "SEN": "V63 unchanged, 525 evidence retained.",
-        "SEC": "Exact HTML and test; actual previous-lesson inline guard cross-unit and mismatch case 1/1, 9 assertions; full suites open.",
-        "SCALE": "B48–49 cumulative exact physical metadata; 19/19 real registered definitions reference state, dimensions, no physical binding or coordinate credit; no native/PDF independent verification.",
-        "TUTORIAL": "AD exact Colpitts concept; syntax only; specialist historical 35/61, AE next, AG review unactivated, unique 936 unchanged."
-      },
-      "exact": 4,
-      "merged": 1,
-      "native": "NOT_RUN",
-      "anchors": [
-        {
-          "path": "dist/index.html",
-          "anchor": "docs/dts-integration/ANA/carriers/54fef891cd0e844ac7c156a7cca1a83764f61185/9831a18fbf71a70480501bed9c9af788ec7f061d.blob",
-          "sha": "9831a18fbf71a70480501bed9c9af788ec7f061d"
-        },
-        {
-          "path": "dist/physical-metadata.js",
-          "anchor": "docs/dts-integration/ANA/carriers/54fef891cd0e844ac7c156a7cca1a83764f61185/407c69559cbf543adbd47f33302cabc82b2e1dc7.blob",
-          "sha": "407c69559cbf543adbd47f33302cabc82b2e1dc7"
-        },
-        {
-          "path": "dist/security-academy.html",
-          "anchor": "docs/dts-integration/ANA/carriers/54fef891cd0e844ac7c156a7cca1a83764f61185/1bbf83f4cbb0819d68270a23a6c21a7aba000565.blob",
-          "sha": "1bbf83f4cbb0819d68270a23a6c21a7aba000565"
-        },
-        {
-          "path": "dist/tutorial-modulation-concepts-batch-ad.js",
-          "anchor": "docs/dts-integration/ANA/carriers/54fef891cd0e844ac7c156a7cca1a83764f61185/61f061c43c88cd1d2f02a883ecc691f84bb7693b.blob",
-          "sha": "61f061c43c88cd1d2f02a883ecc691f84bb7693b"
-        },
-        {
-          "path": "tests/security-academy.test.cjs",
-          "anchor": "docs/dts-integration/ANA/carriers/54fef891cd0e844ac7c156a7cca1a83764f61185/ebf226a554c7e21c7c09b5f46339c76fccf69b04.blob",
-          "sha": "ebf226a554c7e21c7c09b5f46339c76fccf69b04"
-        }
-      ]
     }
   },
   "received": {
     "LAB": "4e087f45fbfe45e697eb647fcc6d51cf1212b791",
     "SEN": "da376ccef1c2780c40e84322cdb5119b62e70387",
     "SEC": "3e8c606141f7b195f4b8231908be4f67f75a1c9d",
-    "SCALE": "bfefd35ee9f66be7e375e6ea90fc3e18c7106603",
+    "SCALE": "f0b571c7490bdf614fdd858f9d707ec12c9c6913",
     "TUTORIAL": "21b2a420cb84cdc2c0499409169602def4b48fec"
   }
 }

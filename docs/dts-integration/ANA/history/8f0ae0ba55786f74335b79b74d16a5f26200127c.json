@@ -1,0 +1,128 @@
+{
+  "schema": "dts-ana-history-v1",
+  "candidate": {
+    "commit": "8f0ae0ba55786f74335b79b74d16a5f26200127c",
+    "tree": "9329f28087edea0937848bdf7cfb257046ffb7eb",
+    "parent": "b03eae20b2a163f99fb48822ef7eda4279ce590d"
+  },
+  "previousCandidate": "b03eae20b2a163f99fb48822ef7eda4279ce590d",
+  "base": {
+    "commit": "9aef4d18cc50658548844fa9416f73ebcba7d9e1",
+    "tree": "0c6eedd0e6071b2d24c53dcb88a58fb8b3614db5"
+  },
+  "received": {
+    "LAB": "4e087f45fbfe45e697eb647fcc6d51cf1212b791",
+    "SEN": "da376ccef1c2780c40e84322cdb5119b62e70387",
+    "SEC": "3e8c606141f7b195f4b8231908be4f67f75a1c9d",
+    "SCALE": "f0b571c7490bdf614fdd858f9d707ec12c9c6913",
+    "TUTORIAL": "21b2a420cb84cdc2c0499409169602def4b48fec"
+  },
+  "deltaCount": 375,
+  "overlayOperations": 534,
+  "changes": [
+    {
+      "lane": "ANA",
+      "path": "dist/index.html",
+      "before": {
+        "sha": "a12ae1adf3da9826cb3496a7e67aece0a6dfa9f0",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "388b3dfa033531238d1c8b5401359266149dcede",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "lane": "SCALE",
+      "path": "dist/physical-metadata.js",
+      "before": {
+        "sha": "285245bd4a944179de8557921595cd7b704b06d9",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "71938f0f827b4c5c3eef13e5d2ddadff579c906c",
+        "mode": "100644",
+        "type": "blob"
+      }
+    }
+  ],
+  "evidence": {
+    "files": 5521,
+    "deltaCount": 375,
+    "overlayOperations": 534,
+    "changes": 2,
+    "added": 0,
+    "replaced": 2,
+    "deleted": 0,
+    "exact": 1,
+    "treeMismatch": 0,
+    "treeVerification": "Only dist changed; exact two direct blobs; other root and dist child identities preserved.",
+    "targeted": {
+      "SCALE": {
+        "checks": 29,
+        "pass": 29,
+        "mappedDefinitions": 24,
+        "environment": "V8 actual workspace/library/Arduino/physical metadata",
+        "independentPDF": "NOT_RUN",
+        "native": "NOT_RUN"
+      },
+      "LAB": {
+        "cases": 15,
+        "pass": 15,
+        "assertions": 41,
+        "initial": {
+          "pass": 14,
+          "fail": 1,
+          "assertions": 39,
+          "reason": "V8 adapter dynamic require not loaded; M.solve unavailable"
+        },
+        "retry": {
+          "pass": 1,
+          "assertions": 2,
+          "explicitTransformerDependencies": 7
+        },
+        "environment": "V8 actual source and exact model tests; minimal Node adapter; DOM/page/native NOT_RUN"
+      }
+    },
+    "laneIntake": {
+      "LAB": "Corrected EDU11 exact first 15 model cases executed: 14 passed initially, one V8 dynamic require adapter missing dependency (M.solve). Same failing case rerun with all seven explicit transformer model dependencies passes; 15/15 cases and 41 assertions final. DOM hooks/page tests and native still open.",
+      "SEN": "V63 unchanged; historical 525 evidence.",
+      "SEC": "Unchanged; 530 targeted previous lesson evidence retained; full suites open.",
+      "SCALE": "B53 exact I12H003 12×12×44.5 mm nominal drawing vs overview 46 mm unresolved. 24 mapped definitions, 29/29 actual-source checks; new wrong brand/model/space rejected; no fit/anchors/coordinate credit. Independent PDF/native NOT_RUN; XS112 discrepancy retained.",
+      "TUTORIAL": "Unchanged; 35/61 historical; ordered loader/AE open, AG unactivated."
+    },
+    "native": "NOT_RUN",
+    "sourceCandidates": {
+      "LAB": "4e087f45fbfe45e697eb647fcc6d51cf1212b791",
+      "SEN": "da376ccef1c2780c40e84322cdb5119b62e70387",
+      "SEC": "3e8c606141f7b195f4b8231908be4f67f75a1c9d",
+      "SCALE": "f0b571c7490bdf614fdd858f9d707ec12c9c6913",
+      "TUTORIAL": "21b2a420cb84cdc2c0499409169602def4b48fec"
+    }
+  },
+  "openGates": {
+    "fullRegression": "NOT_RUN",
+    "check": "NOT_RUN",
+    "lessonGate": "NOT_RUN",
+    "package": "NOT_RUN",
+    "crc": "NOT_RUN",
+    "windowsEdge": "NOT_RUN",
+    "publication": "NOT_DONE"
+  },
+  "next": "Check live identities and new specialist deltas; execute EDU11 remaining DOM hooks/page cases split by page, affected SEC suites, SCALE actual inspector and basis comparisons, TUTORIAL ordered loader and AE. Keep XS112 and I12H003 discrepancy, AG unactivated, all original recovery and native/full regression/check/gate/package/CRC/CGI gates open. No runtime publication. FINAL LOCKED single transfer.",
+  "anchors": [
+    {
+      "path": "dist/index.html",
+      "sha": "388b3dfa033531238d1c8b5401359266149dcede",
+      "anchor": "docs/dts-integration/ANA/carriers/8f0ae0ba55786f74335b79b74d16a5f26200127c/388b3dfa033531238d1c8b5401359266149dcede.blob"
+    },
+    {
+      "path": "dist/physical-metadata.js",
+      "sha": "71938f0f827b4c5c3eef13e5d2ddadff579c906c",
+      "anchor": "docs/dts-integration/ANA/carriers/8f0ae0ba55786f74335b79b74d16a5f26200127c/71938f0f827b4c5c3eef13e5d2ddadff579c906c.blob"
+    }
+  ]
+}
