@@ -4,30 +4,35 @@
   "owner": "Güvenlik sistemleri akademisi ve runtime",
   "status": "ADAY",
   "candidate": {
-    "commit": "0e2c2329b92d7241f355856a1dd584d784ab4be5",
-    "tree": "5e248d79f156716fb8b5e47a5f62690124a39bf2",
-    "parent": "1b9657cd17f5947cf6b76ef7bca087c369203c86"
+    "commit": "4534aa742779fd30de35ed0bd061f5e08eec9f4b",
+    "tree": "69e5dccbe9ed5140c37b4000dc12c044d20c6fe7",
+    "parent": "0e2c2329b92d7241f355856a1dd584d784ab4be5"
   },
-  "history": "docs/dts-integration/SEC/history/0e2c2329b92d7241f355856a1dd584d784ab4be5.json",
-  "historyBlob": "716aab5b5b15aece9859ab3e380b49aa4027fa55",
+  "history": "docs/dts-integration/SEC/history/4534aa742779fd30de35ed0bd061f5e08eec9f4b.json",
+  "historyBlob": "df52328ce96f0eedadb9d7d64a53a10c9d180c49",
   "deltaCount": 60,
   "base": {
     "commit": "762ba4eb1320c2cb7872257cf711b033be85d235",
     "tree": "8b752f592dccf10530cbe4873db30c9eff61c26d"
   },
   "receivedIn": null,
-  "next": "Continue targeted historical behavioral reconciliation for intrusion HTML/JS, then V8 detail progression; late R27 original archive remains blocked.",
+  "next": "Continue V8 detail on access and panel families, first determine unique detail count from actual prior IDs; native gates open, late R27 blocked.",
   "preservation": {
     "archive": null,
     "sha256": null,
-    "locator": "59 unchanged delta blobs retain previous anchors; 1 changed HTML blob anchored in SEC candidate carrier. Previous historical HTML remains anchored.",
+    "locator": "57 unchanged cumulative delta blobs retain previous anchors; 3 changed blobs anchored in SEC candidate carrier. Previous versions retained.",
     "manifest": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/manifest.json",
     "manifestBlob": "d0915979c471d95ef024dc52e68fe559a8bf1f06",
-    "readback": "Current candidate single changed path readback verified before metadata publish; anchor readback required after publish.",
+    "readback": "3/3 changed candidate blobs verified; carrier readback after publish.",
     "retentionRisk": "Original dangling candidate commit and complete late R27 archive still not guaranteed; reconstruct 60-path delta from pinned base and anchors.",
-    "incrementalAnchor": "docs/dts-integration/SEC/carriers/0e2c2329b92d7241f355856a1dd584d784ab4be5/9c393a4ae21aed5af2b518b5552bb7a220f71558.blob"
+    "incrementalAnchor": "docs/dts-integration/SEC/carriers/0e2c2329b92d7241f355856a1dd584d784ab4be5/9c393a4ae21aed5af2b518b5552bb7a220f71558.blob",
+    "incrementalAnchors": [
+      "docs/dts-integration/SEC/carriers/4534aa742779fd30de35ed0bd061f5e08eec9f4b/8d722397bcc122d35f657713f1e912c9ea8a4da7.blob",
+      "docs/dts-integration/SEC/carriers/4534aa742779fd30de35ed0bd061f5e08eec9f4b/5e4d1f4020e409aa9b985d10add3ed9c0251249e.blob",
+      "docs/dts-integration/SEC/carriers/4534aa742779fd30de35ed0bd061f5e08eec9f4b/08900ccab8738367ee88db2ad8ebcb12ee1cfea7.blob"
+    ]
   },
-  "incrementalDeltaCount": 1,
-  "previousCandidate": "1b9657cd17f5947cf6b76ef7bca087c369203c86",
-  "previousReceivedIn": "ANA intake 60/60; exact current integrated candidate comparison required"
+  "incrementalDeltaCount": 3,
+  "previousCandidate": "0e2c2329b92d7241f355856a1dd584d784ab4be5",
+  "previousReceivedIn": "602203e29935388fd836073a3c8373208332dfca"
 }
