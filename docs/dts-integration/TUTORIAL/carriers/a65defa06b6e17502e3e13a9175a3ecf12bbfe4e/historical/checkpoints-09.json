@@ -1,0 +1,74 @@
+{
+  "schema": "dts-tutorial-historical-checkpoint-v1",
+  "round": "HISTORICAL-PRESERVATION-25",
+  "previousManifest": "docs/dts-integration/TUTORIAL/carriers/a65defa06b6e17502e3e13a9175a3ecf12bbfe4e/historical/checkpoints-08.json",
+  "previousManifestBlob": "cad810035656601ceddaffa8c8e7a18031ff2547",
+  "sourceCandidate": "a65defa06b6e17502e3e13a9175a3ecf12bbfe4e",
+  "preflight": {
+    "commit": "a5faabd233fb681398779e8399895c65a6427c3e",
+    "tree": "dc37af6d4e41a5804fd9d4317570643c9008cab8",
+    "parent": "b8a9cb8efd7f7e2845f10a1fdda354d4a3770f5a"
+  },
+  "method": "Transferred exact archived line deltas into GitHub connector against immutable SC146 source; fourth runtime variant derived from exact native guard blob; create_blob returned all five original SHA IDs. This is exact original-byte recovery, not an independently redesigned implementation.",
+  "entries": [
+    {
+      "path": "dist/conductors.js",
+      "sha": "46425815f927cc63a84322bf265d0772d9f76dd6",
+      "bytes": 33730,
+      "sha256": "a2b3dbc82c3708cb2de707cadc171ccd00a879a4202124006ea71e3a22e5aa6e",
+      "mode": "100644",
+      "storage": "Exact Git blob carrier; original archived delta reapplied to exact base in connector and create_blob SHA matched",
+      "anchor": "docs/dts-integration/TUTORIAL/carriers/a65defa06b6e17502e3e13a9175a3ecf12bbfe4e/historical/blobs/46425815f927cc63a84322bf265d0772d9f76dd6.blob"
+    },
+    {
+      "path": "dist/arduino-runtime.js",
+      "sha": "0a354ad9291c7466325b671d87e19dc411b725f5",
+      "bytes": 99147,
+      "sha256": "78566e4c9fa1dbc9109ec186e82fff586686529f223e55f4fa9941651f871210",
+      "mode": "100644",
+      "storage": "Exact Git blob carrier; original archived delta reapplied to exact base in connector and create_blob SHA matched",
+      "anchor": "docs/dts-integration/TUTORIAL/carriers/a65defa06b6e17502e3e13a9175a3ecf12bbfe4e/historical/blobs/0a354ad9291c7466325b671d87e19dc411b725f5.blob"
+    },
+    {
+      "path": "dist/simulation.js",
+      "sha": "3a37bc46362764a2fcb923a3ffb3b45e92360ea5",
+      "bytes": 132763,
+      "sha256": "884dff27c709bcaaf738e9da3a38aa8a62c22af5f73fa81cf2e5f129f2d10c6c",
+      "mode": "100644",
+      "storage": "Exact Git blob carrier; original archived delta reapplied to exact base in connector and create_blob SHA matched",
+      "anchor": "docs/dts-integration/TUTORIAL/carriers/a65defa06b6e17502e3e13a9175a3ecf12bbfe4e/historical/blobs/3a37bc46362764a2fcb923a3ffb3b45e92360ea5.blob"
+    },
+    {
+      "path": "dist/tutorial-next50-guidance.js",
+      "sha": "c60e1b5acf6b5a3f0cb9283ece81cefa592ec2e2",
+      "bytes": 202769,
+      "sha256": "f9c5720e3ff0fe9bdbe3bbf0de137b02fc41dd6750759836aec07950900ee9f2",
+      "mode": "100644",
+      "storage": "Exact Git blob carrier; original archived delta reapplied to exact base in connector and create_blob SHA matched",
+      "anchor": "docs/dts-integration/TUTORIAL/carriers/a65defa06b6e17502e3e13a9175a3ecf12bbfe4e/historical/blobs/c60e1b5acf6b5a3f0cb9283ece81cefa592ec2e2.blob"
+    },
+    {
+      "path": "dist/arduino-runtime.js",
+      "sha": "dde6bc58a38ace03f22bee74b64aa6c8686e8a52",
+      "bytes": 99333,
+      "sha256": "51e48edf72b237f4bb5ac1b0dfd28fe21e1533365caad7b514c9edcd3180da22",
+      "mode": "100644",
+      "storage": "Exact Git blob carrier; original archived delta reapplied to exact base in connector and create_blob SHA matched",
+      "anchor": "docs/dts-integration/TUTORIAL/carriers/a65defa06b6e17502e3e13a9175a3ecf12bbfe4e/historical/blobs/dde6bc58a38ace03f22bee74b64aa6c8686e8a52.blob"
+    }
+  ],
+  "previousGitAnchors": 126,
+  "newGitAnchors": 5,
+  "totalGitAnchors": 131,
+  "totalUniqueRecoveredOrAnchored": 131,
+  "productDelta": 0,
+  "historicalNative": "Prior historical 46/46 preserved; current five SEC native NOT_RUN",
+  "anaIntake": {
+    "candidate": "4160cac6c6c099eead03c14e49976ab8a487ecef",
+    "source": "docs/dts-integration/ANA/latest.json",
+    "blob": "fe0841e469c30a4058e79bd61b1c5b05d455aa7c",
+    "receivedTutorial": "a65defa06b6e17502e3e13a9175a3ecf12bbfe4e",
+    "newDeliveryNeeded": false
+  },
+  "next": "Assemble exact candidate dependency closure for five SEC native tests and run in allowed Node environment; seek independent SC331 archive; keep historical and current acceptance separate."
+}
