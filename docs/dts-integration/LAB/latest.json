@@ -4,40 +4,40 @@
   "owner": "Motorlar ve transformatörler: deney, model, CGI ve pedagojik kaynaklar",
   "status": "ADAY",
   "candidate": {
-    "commit": "4ae177165f2d9c141e5a7e824f1a8435627bb024",
-    "tree": "d8abdf5fa08c689cb990aa3d9eafc418c68f0d2e",
-    "parent": "2fb1d34d2d27963abe2ba6fa4d9382d3aba7af73"
+    "commit": "ecb1372afbb648effa9dd1df612cbd6eb2d4eb7f",
+    "tree": "d5fb6629a337cdabcf9263958729c950348bf329",
+    "parent": "4ae177165f2d9c141e5a7e824f1a8435627bb024"
   },
-  "history": "docs/dts-integration/LAB/history/4ae177165f2d9c141e5a7e824f1a8435627bb024.json",
-  "previousCandidate": "2fb1d34d2d27963abe2ba6fa4d9382d3aba7af73",
+  "history": "docs/dts-integration/LAB/history/ecb1372afbb648effa9dd1df612cbd6eb2d4eb7f.json",
+  "previousCandidate": "4ae177165f2d9c141e5a7e824f1a8435627bb024",
   "previousReceivedIn": "bf75b5f28b6e8f1e19ce6a038b47e2a0b36bbbc7",
-  "previousHandoff": "5502d312d56d5621ecb9237e438f92fb644c310a",
+  "previousHandoff": "d18f377dbafc204ab94ab468a732a665d151d774",
   "previousK4DeltaCount": 62,
-  "incrementalDeltaCount": 12,
-  "deltaCount": 12,
+  "incrementalDeltaCount": 8,
+  "deltaCount": 18,
   "delta": {
-    "path": "docs/dts-integration/LAB/carriers/4ae177165f2d9c141e5a7e824f1a8435627bb024/delta.json",
-    "blob": "98a69d64aa355aa1ba3232e7e7a6d506b2ea4d50",
+    "path": "docs/dts-integration/LAB/carriers/ecb1372afbb648effa9dd1df612cbd6eb2d4eb7f/delta.json",
+    "blob": "d676935a125c6cb927786abeef81286e091261e8",
     "format": "path/before/after mode/type/sha; cumulative pending based on actual ANA receipt",
-    "count": 12,
-    "pendingCount": 12
+    "count": 8,
+    "pendingCount": 18
   },
   "preservation": {
     "archive": "DTS-LAB-Gecmis-Kazanimlar-R11-R12-Kurtarma.zip",
     "sha256": "532d25e3ab08e7cf0362cd51b4ac1546aabc4402c21d619b1e06fe525194fde8",
-    "locator": "docs/dts-integration/LAB/carriers/4ae177165f2d9c141e5a7e824f1a8435627bb024/manifest.json",
-    "manifestBlob": "d445709fa4d8a7930f3dc4ae327f0b4f4820081c",
-    "readback": "Exact carriers prepared; remote readback required after expected-HEAD update",
+    "locator": "docs/dts-integration/LAB/carriers/ecb1372afbb648effa9dd1df612cbd6eb2d4eb7f/manifest.json",
+    "manifestBlob": "d260ad2551e66956313d0e4c8ea79bd1cdeac411",
+    "readback": "Prepared exact carriers; verify remote after expected-HEAD update",
     "individualOriginalVariants": 89,
-    "previousManifest": "docs/dts-integration/LAB/carriers/2fb1d34d2d27963abe2ba6fa4d9382d3aba7af73/manifest.json"
+    "previousManifest": "docs/dts-integration/LAB/carriers/4ae177165f2d9c141e5a7e824f1a8435627bb024/manifest.json"
   },
   "receivedIn": null,
-  "next": "Evaluate original EDU01–07 remaining acceptance files and live main/standalone behavior, especially original EDU01 test's all-pages assumption versus canonical EDU15 routes; only restore applicable missing behavior, preserve 15 restored static blocks/EDU04 and ANA diagnosis/navigation, no duplicate beginner/free pages. Native tests and R13–R54/RECOVERY archives remain open; later archive recovery only on new evidence.",
+  "next": "Reconcile remaining historical LAB01–13 / VISUAL08–17 and EDU08–14 coverage against current LAB and ANA candidate trees, prioritize genuinely missing live experiment/render behavior and original acceptance dependencies. Do not repeat restored EDU01–07 or duplicate EDU15. R13–R54/RECOVERY R19/R20 only on new original access evidence. ANA must preserve its newer diagnostics/navigation and only take cumulative pending paths.",
   "openGates": [
-    "Original EDU01/02/03/05/06/07 tests applicability, historical coverage with current canonical routes; native EDU04 and full suite",
-    "Full regression/check/gate/package/CRC/real Windows Edge file:// / CGI Q1–Q4",
-    "R13–R54 and RECOVERY R19/R20 only with new original access evidence"
+    "ANA intake of 18 pending paths; five earlier navigation merge reviews, two diagnostics semantic already present",
+    "Native Node seven original EDU01–07 suites and full regression/check/gate/package/CRC/Windows Edge file:// / CGI Q1–Q4",
+    "R13–R54 and RECOVERY R19/R20 original archives only on new evidence"
   ],
-  "pendingCount": 12,
-  "historyBlob": "88359e2c2676006d76f606a5b125f678a92208ac"
+  "pendingCount": 18,
+  "historyBlob": "a84702c639092f4c1f0dbdb1d9a1c605f78c0c91"
 }

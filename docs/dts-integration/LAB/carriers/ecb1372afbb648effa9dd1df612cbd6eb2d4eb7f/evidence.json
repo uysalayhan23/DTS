@@ -1,0 +1,35 @@
+{
+  "schema": "dts-lab-evidence-v1",
+  "candidate": {
+    "commit": "ecb1372afbb648effa9dd1df612cbd6eb2d4eb7f",
+    "tree": "d5fb6629a337cdabcf9263958729c950348bf329",
+    "parent": "4ae177165f2d9c141e5a7e824f1a8435627bb024"
+  },
+  "files": 5024,
+  "scope": 8,
+  "replaced": 2,
+  "added": 6,
+  "deleted": 0,
+  "treeMismatch": 0,
+  "originalTests": "EDU01/02/03/05/06/07 exact historical blobs; EDU04 already restored, seven suites total.",
+  "checks": {
+    "EDU01_static": "15/15 current standalone pages using original assertions",
+    "EDU01_main": "2/2",
+    "EDU02": "11/11",
+    "EDU03": "10/10",
+    "EDU04": "12/12",
+    "EDU05": "15/15",
+    "EDU06": "12/12",
+    "EDU07": "13/13",
+    "total": "90/90"
+  },
+  "method": "Original test callbacks evaluated using V8, repo offline-dom helper, isolated LAB fixture with actual release token, Node assert/fs/path/vm/test adapters, no full app or native Node. EDU02/03/05/06/07 run before candidate creation on identical unchanged main runtime. EDU01 static cases evaluated separately on candidate readback; main/dynamic cases on candidate. Not native browser, full package or full regression.",
+  "diagnostics": "Two exact original EDU01 blocks restored to LAB alone, both already present in ANA newer diagnostics; do not reapply or overwrite ANA.",
+  "edu15": "Five original embedded workshop JSON payloads identical between LAB R12 and ANA navigation-adapted R12, each has EDU01; no duplicated beginner/free standalone routes.",
+  "native": "NOT_RUN",
+  "open": [
+    "ANA intake of 18 pending paths; five earlier navigation merge reviews, two diagnostics semantic already present",
+    "Native Node seven original EDU01–07 suites and full regression/check/gate/package/CRC/Windows Edge file:// / CGI Q1–Q4",
+    "R13–R54 and RECOVERY R19/R20 original archives only on new evidence"
+  ]
+}
