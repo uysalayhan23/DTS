@@ -1,0 +1,261 @@
+{
+  "schema": "dts-lab-incremental-delta-v1",
+  "base": {
+    "commit": "45b025ecf78d5426702a5d6af5508165a223bf09",
+    "tree": "8ee5203d3d2bc3ec39568deab8edfcef49a537f7"
+  },
+  "candidate": {
+    "commit": "3db623ed46dcb53ed64d1da0aaa6c2d3cff3bda2",
+    "tree": "4b847c232d50bd4ad95731057eb05fa8a78c5849",
+    "parent": "45b025ecf78d5426702a5d6af5508165a223bf09"
+  },
+  "scope": [
+    {
+      "path": "dist/tutorial-labs-wiring-tasks.js",
+      "before": {
+        "sha": "ebec6933fd7dfd5c39da8f17219dc5abe0a0a2c9",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "a559fd0b6a43c385425a01a1120adb6f0b2dbbca",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anaBefore": {
+        "sha": "050d814ce21ef3f5f953ab40154ba6c2f6209db4",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anaStatus": "apply",
+      "carrier": "docs/dts-integration/LAB/carriers/3db623ed46dcb53ed64d1da0aaa6c2d3cff3bda2/a559fd0b6a43c385425a01a1120adb6f0b2dbbca.blob"
+    },
+    {
+      "path": "tests/tutorial-labs-wiring-stale-controls.test.cjs",
+      "before": {
+        "sha": "4a06e461c686072788246be0ae53a65fc70da97b",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "65d64b0dc0c17e5adbd75cce3abf77c823a7471e",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anaBefore": {
+        "sha": "77e27d16bfb40af1cd474809330e45725fd8efcb",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anaStatus": "apply",
+      "carrier": "docs/dts-integration/LAB/carriers/3db623ed46dcb53ed64d1da0aaa6c2d3cff3bda2/65d64b0dc0c17e5adbd75cce3abf77c823a7471e.blob"
+    }
+  ],
+  "priorPending": [
+    {
+      "path": "tests/tutorial-labs-wiring-stale-controls.test.cjs",
+      "before": {
+        "sha": "77e27d16bfb40af1cd474809330e45725fd8efcb",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "4a06e461c686072788246be0ae53a65fc70da97b",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anaBefore": {
+        "sha": "77e27d16bfb40af1cd474809330e45725fd8efcb",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anaStatus": "apply",
+      "carrier": "docs/dts-integration/LAB/carriers/45b025ecf78d5426702a5d6af5508165a223bf09/4a06e461c686072788246be0ae53a65fc70da97b.blob"
+    },
+    {
+      "path": "dist/tutorial-labs-wiring-tasks-model.js",
+      "before": {
+        "sha": "ac2d65347d013faa4c95c66aca942f50195218fd",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "ffbf55fd4d66c4f656d993ba2969dafb66a0e5d1",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anaBefore": {
+        "sha": "64b6977075439f3e7649257948c6d5e074b51a2d",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anaStatus": "apply",
+      "carrier": "docs/dts-integration/LAB/carriers/e1931106b0030c894d6ade01c96cf0f054e591bb/ffbf55fd4d66c4f656d993ba2969dafb66a0e5d1.blob"
+    },
+    {
+      "path": "dist/tutorial-labs-wiring-tasks.js",
+      "before": {
+        "sha": "050d814ce21ef3f5f953ab40154ba6c2f6209db4",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "ebec6933fd7dfd5c39da8f17219dc5abe0a0a2c9",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anaBefore": {
+        "sha": "dd2986d25e9d98b9cf2249a3eb61d392b64f10ca",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anaStatus": "apply",
+      "carrier": "docs/dts-integration/LAB/carriers/45b025ecf78d5426702a5d6af5508165a223bf09/ebec6933fd7dfd5c39da8f17219dc5abe0a0a2c9.blob"
+    },
+    {
+      "path": "tests/tutorial-labs-wiring-tasks.test.cjs",
+      "before": {
+        "sha": "ebd1b9a48e4093aa94200ac9d80756820f362072",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "e8db14028b1ab21b2826c6e4b205ae3ea9e58d75",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anaBefore": {
+        "sha": "c29c451e26b7adf29b9fa2dfff8d78b22fa3f2c1",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anaStatus": "apply",
+      "carrier": "docs/dts-integration/LAB/carriers/e1931106b0030c894d6ade01c96cf0f054e591bb/e8db14028b1ab21b2826c6e4b205ae3ea9e58d75.blob"
+    }
+  ],
+  "cumulativePending": [
+    {
+      "path": "tests/tutorial-labs-wiring-stale-controls.test.cjs",
+      "before": {
+        "sha": "4a06e461c686072788246be0ae53a65fc70da97b",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "65d64b0dc0c17e5adbd75cce3abf77c823a7471e",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anaBefore": {
+        "sha": "77e27d16bfb40af1cd474809330e45725fd8efcb",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anaStatus": "apply",
+      "carrier": "docs/dts-integration/LAB/carriers/3db623ed46dcb53ed64d1da0aaa6c2d3cff3bda2/65d64b0dc0c17e5adbd75cce3abf77c823a7471e.blob"
+    },
+    {
+      "path": "dist/tutorial-labs-wiring-tasks.js",
+      "before": {
+        "sha": "ebec6933fd7dfd5c39da8f17219dc5abe0a0a2c9",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "a559fd0b6a43c385425a01a1120adb6f0b2dbbca",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anaBefore": {
+        "sha": "050d814ce21ef3f5f953ab40154ba6c2f6209db4",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anaStatus": "apply",
+      "carrier": "docs/dts-integration/LAB/carriers/3db623ed46dcb53ed64d1da0aaa6c2d3cff3bda2/a559fd0b6a43c385425a01a1120adb6f0b2dbbca.blob"
+    }
+  ],
+  "anaChecked": {
+    "commit": "64bd3787bdc0e7b3644fc77607311b012c0b92a1",
+    "tree": "37858c6aeb76f8301de46fd6b9403138c5077fad",
+    "receivedLAB": "e1931106b0030c894d6ade01c96cf0f054e591bb",
+    "note": "Prior report handoff intake reconciled by exact blob. Failed recapture/probe change revokes current repair status while historical reports remain."
+  },
+  "pendingCount": 2,
+  "conflicts": [],
+  "semanticSatisfied": [],
+  "receivedPrior": {
+    "exact": 0,
+    "merged": 0
+  },
+  "storageHandoff": {
+    "owner": "ANA",
+    "api": "DTSLabWiringTasksUI.prepareReportExport()",
+    "schema": "dts-lab-report-export-v1",
+    "reportSchema": "dts-lab-session-report-v1",
+    "mimeType": "application/json",
+    "encoding": "utf-8",
+    "maxReports": 32,
+    "maxBytes": 262144,
+    "writePolicy": "new-file-only",
+    "saved": false,
+    "native": "NOT_RUN",
+    "note": "Do not pass report to circuit project store; ANA must provide artifact writer with no overwrite, cancellation, write/readback checks."
+  },
+  "receivedPaths": [
+    {
+      "path": "dist/lab-k4/education/edu15-r12.html",
+      "lab": "f8ccfab9ab8575b30039f714c81170f897d0c413",
+      "ana": "f25b42be7cbdb9e00d1f3fd4636c2b65fe03f438",
+      "status": "received-with-navigation-adapter"
+    },
+    {
+      "path": "tests/tutorial-labs-edu15-r12-workshop-launch.test.cjs",
+      "lab": "cf16896f977b117f7ee0d4808a5101ac92aa2937",
+      "ana": "cf16896f977b117f7ee0d4808a5101ac92aa2937",
+      "status": "received-exact"
+    },
+    {
+      "path": "tests/tutorial-labs-edu15-r12-r7-r8.test.cjs",
+      "lab": "344ea0d698e68dc7d339e66b6f964609ed57968b",
+      "ana": "344ea0d698e68dc7d339e66b6f964609ed57968b",
+      "status": "received-exact"
+    },
+    {
+      "path": "tests/tutorial-labs-edu15-r12-workshop-internal.test.cjs",
+      "lab": "4d12c89f6435f6c23d75788a00c436d39b275038",
+      "ana": "4d12c89f6435f6c23d75788a00c436d39b275038",
+      "status": "received-exact"
+    },
+    {
+      "path": "dist/tutorial-labs-wiring.js",
+      "lab": "283cd622a2548fa906f442307c6275b4ff58e8ba",
+      "ana": "283cd622a2548fa906f442307c6275b4ff58e8ba",
+      "status": "received-exact"
+    },
+    {
+      "path": "dist/tutorial-labs-scope.js",
+      "lab": "83770aed9c37f67a57e93ad6bc6f48d15b6e6e33",
+      "ana": "83770aed9c37f67a57e93ad6bc6f48d15b6e6e33",
+      "status": "received-exact"
+    },
+    {
+      "path": "tests/tutorial-labs-wiring-scope-lifecycle.test.cjs",
+      "lab": "77dd46d90ff67c1b5871e7ffb5db84a9eec21f73",
+      "ana": "77dd46d90ff67c1b5871e7ffb5db84a9eec21f73",
+      "status": "received-exact"
+    },
+    {
+      "path": "dist/tutorial-labs-wiring-tasks-model.js",
+      "lab": "ffbf55fd4d66c4f656d993ba2969dafb66a0e5d1",
+      "ana": "ffbf55fd4d66c4f656d993ba2969dafb66a0e5d1",
+      "status": "received-exact"
+    },
+    {
+      "path": "tests/tutorial-labs-wiring-tasks.test.cjs",
+      "lab": "e8db14028b1ab21b2826c6e4b205ae3ea9e58d75",
+      "ana": "e8db14028b1ab21b2826c6e4b205ae3ea9e58d75",
+      "status": "received-exact"
+    }
+  ]
+}
