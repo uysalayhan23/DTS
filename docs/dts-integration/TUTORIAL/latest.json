@@ -4,18 +4,18 @@
   "owner": "1686 dersin kaynak temelli toplu geliştirilmesi",
   "status": "ADAY",
   "candidate": {
-    "commit": "ac3ee882c6378af455d8b61cb5251e6a7976dfaf",
-    "tree": "17ee7d4a59ee78b5f00c3f63efba6bdd6185def0",
-    "parent": "fa7cffe734c399d1ff27548969297aebbdbea9e7"
+    "commit": "0fe4f9352e2000f5dc7caf87cfbe3d2cfa8c58ac",
+    "tree": "3880bca51e5c0e51ee0819b9f2b52b5e2f73b02b",
+    "parent": "ac3ee882c6378af455d8b61cb5251e6a7976dfaf"
   },
-  "history": "docs/dts-integration/TUTORIAL/history/ac3ee882c6378af455d8b61cb5251e6a7976dfaf.json",
-  "historyBlob": "72ea99fef0627a32b4150674cdec636610d8930c",
+  "history": "docs/dts-integration/TUTORIAL/history/0fe4f9352e2000f5dc7caf87cfbe3d2cfa8c58ac.json",
+  "historyBlob": "cc22881647c12fe88506b2ccd5488faf9af1a5f1",
   "deltaCount": 80,
   "reportedUniqueDeveloped": 936,
   "actualSourceComparisonChangedCount": 936,
-  "previousCandidate": "fa7cffe734c399d1ff27548969297aebbdbea9e7",
+  "previousCandidate": "ac3ee882c6378af455d8b61cb5251e6a7976dfaf",
   "receivedIn": null,
-  "next": "BATCH30: inspect original sequential-logic outline sources and actual lesson graphs; correct source-specific guidance and source/model discrepancies without double counting; preserve native and independent acceptance gates.",
+  "next": "BATCH31: select uncounted source-based lessons after sequential-logic source review; preserve acceptance gates.",
   "incrementalDeltaCount": 1,
   "previousReceivedIn": "b64113077970214ac4bfa9dfee53cf796187c14e",
   "preservation": {
@@ -852,5 +852,68 @@
       "056 textbook LM741 pinout vs actual LM358P model; explicit pin differences, Vref=12V, ideal gain −4.7, limits and spare-channel caveat"
     ],
     "next": "BATCH30: inspect original sequential-logic outline sources and actual lesson graphs; correct source-specific guidance and source/model discrepancies without double counting; preserve native and independent acceptance gates."
+  },
+  "batch30": {
+    "ids": [],
+    "improvedPreviouslyCountedIds": [
+      "digital-sequential-apps-outline-013",
+      "digital-sequential-apps-outline-014",
+      "digital-sequential-apps-outline-015",
+      "digital-sequential-apps-outline-016",
+      "digital-sequential-apps-outline-017",
+      "digital-sequential-apps-outline-020",
+      "digital-sequential-apps-outline-021"
+    ],
+    "changedIds": [
+      "digital-sequential-apps-outline-013",
+      "digital-sequential-apps-outline-014",
+      "digital-sequential-apps-outline-015",
+      "digital-sequential-apps-outline-016",
+      "digital-sequential-apps-outline-017",
+      "digital-sequential-apps-outline-020",
+      "digital-sequential-apps-outline-021"
+    ],
+    "supplementalCandidateCount": 0,
+    "cumulativeSupplementalCandidateCount": 197,
+    "combinedCandidateCount": 1133,
+    "remaining": 523,
+    "sourceBasedAcceptedIncrement": 0,
+    "carrier": "docs/dts-integration/TUTORIAL/carriers/0fe4f9352e2000f5dc7caf87cfbe3d2cfa8c58ac/80a25895785e6f3fb6486bc6f58167bc547a66b4.blob",
+    "sourceBlob": "80a25895785e6f3fb6486bc6f58167bc547a66b4",
+    "previousHistory": "docs/dts-integration/TUTORIAL/history/ac3ee882c6378af455d8b61cb5251e6a7976dfaf.json",
+    "previousHistoryBlob": "72ea99fef0627a32b4150674cdec636610d8930c",
+    "orderedV8": "61/61 PASS B29 exact tree; B30 delta executed on actual registry and exact blob readback",
+    "negativeGuards": "7/7 PASS",
+    "booleanReferenceChecks": "16/16 PASS ideal reference only",
+    "idempotence": "PASS",
+    "registryArray": 1655,
+    "registryById": 1656,
+    "priorRegistryUnchangedExcept7": 1649,
+    "protectedFieldsUnchangedFor7": [
+      "project",
+      "steps",
+      "quiz",
+      "pedagogyReview",
+      "practiceGuide",
+      "materials"
+    ],
+    "sourceTextChecked": 7,
+    "ownTextbookFiguresInspected": 0,
+    "sourceReference": "Analog-Dijital Elektronik Atölyesi 10 pp.330–333,339–340",
+    "sourceTopologyEquivalenceVerified": false,
+    "native": "NOT_RUN",
+    "findings": [
+      "RS gating does not eliminate forbidden combination",
+      "7402 NOR vs SN74HC00N NAND",
+      "Synchronous propagation delays remain",
+      "CD4017 not equivalent to binary counter",
+      "All 7 already counted"
+    ],
+    "archive": {
+      "bytes": 123431,
+      "sha256": "3dbad103ec6bf2c570d14094d69c7849bdb2eb886c576e893bb8102fc384cc55",
+      "localReadback": "PASS"
+    },
+    "next": "BATCH31: select uncounted source-based lessons after sequential-logic source review; preserve acceptance gates."
   }
 }
