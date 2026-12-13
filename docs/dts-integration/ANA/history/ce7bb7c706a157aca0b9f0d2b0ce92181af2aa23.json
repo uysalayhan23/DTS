@@ -1,0 +1,282 @@
+{
+  "schema": "dts-ana-history-v1",
+  "candidate": {
+    "commit": "ce7bb7c706a157aca0b9f0d2b0ce92181af2aa23",
+    "tree": "516845266644cdcf77fc71ee1ec5fdd4329c92b1",
+    "parent": "8fff15d579edf01e029fe4ac911ee5ec979412f6"
+  },
+  "previousCandidate": "8fff15d579edf01e029fe4ac911ee5ec979412f6",
+  "base": {
+    "commit": "9aef4d18cc50658548844fa9416f73ebcba7d9e1",
+    "tree": "0c6eedd0e6071b2d24c53dcb88a58fb8b3614db5"
+  },
+  "received": {
+    "LAB": "4e087f45fbfe45e697eb647fcc6d51cf1212b791",
+    "SEN": "da376ccef1c2780c40e84322cdb5119b62e70387",
+    "SEC": "b07f6559fa589419a3d8393f93b907f77e8b44e7",
+    "SCALE": "7511b8ec90824ce37fc922f5ae0e66c18cef9fc4",
+    "TUTORIAL": "31e0ef1b298ae84085bdd1afc1a464eca7f7b494"
+  },
+  "deltaCount": 374,
+  "overlayOperations": 525,
+  "changes": [
+    {
+      "lane": "ANA",
+      "path": "dist/index.html",
+      "before": {
+        "sha": "70c822f5ffab2c50a5d04c6e215f569cdad57b7f",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "265c64d8003624d65db1da750b335afeabc18d2d",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "lane": "SCALE",
+      "path": "dist/physical-metadata.js",
+      "before": {
+        "sha": "b66b0c1553f16bea36d55ae5d7a69abf7aac6434",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "c27838344c853f1d1e046148a4d04d02f8d9d66c",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "lane": "SEC",
+      "path": "dist/security-academy.js",
+      "before": {
+        "sha": "b302f5d6fffa93abb979ed25c623685f5d1cecb8",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "3a936038ce1fa94151126b48f90c731fa7962654",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "lane": "SEN",
+      "path": "dist/sensor-lab-edu-content-r30.js",
+      "before": {
+        "sha": "9c2cc10b9ea376d621bd158a46341ea67686c1c3",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "32cff7011622b92e1011ca80bb2e3c11cb0adbcc",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "lane": "SEN",
+      "path": "dist/sensor-lab-sen14r18.html",
+      "before": {
+        "sha": "b19cf912ca80298404de11ffd11fd9c89de8d7f4",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "5ad6f283a003e24d72715fe71bcc6c93ea900a0e",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "lane": "SEN",
+      "path": "dist/sensor-lab-sen14r18.js",
+      "before": {
+        "sha": "338dc6e8549143f721f15556ef12f0e522797510",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "30d71178ab673671147768baaac22c003ab70d7e",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "lane": "TUTORIAL",
+      "path": "dist/tutorial-active-filter-wired-batch-ag.js",
+      "before": {
+        "sha": "61d02e605d9e6a288bca7d5e0a821f7a229f0aa4",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "f6b19b3883fcc79ab5b700f1d99f161de034a3af",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "lane": "TUTORIAL",
+      "path": "dist/tutorial-filter-source-batch-ac.js",
+      "before": {
+        "sha": "3393642b85f723deeab278b9b67d7b52340fc064",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "cebc054c2bfd3fea2fb38a316bc2d25a8cc45273",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "lane": "SEC",
+      "path": "tests/security-academy.test.cjs",
+      "before": {
+        "sha": "78d42bfebaf0c913b878e4b5ffeb851174725336",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "92f79ea2b9766315a410a5f55a49077aeaadb774",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "lane": "LAB",
+      "path": "tests/tutorial-labs-edu11.test.cjs",
+      "before": {
+        "sha": "b2f3c6daaa7cb9fc621ba1a1cac7b239ab763a10",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "034017576977965558c390b65e31da47ab6eea8a",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "lane": "SEN",
+      "path": "tests/sensor-lab-sen14r18-normalized-residual.test.cjs",
+      "before": null,
+      "after": {
+        "sha": "3de7477fd5f04229b6be6656e5b0e520174d9c13",
+        "mode": "100644",
+        "type": "blob"
+      }
+    }
+  ],
+  "evidence": {
+    "files": 5521,
+    "deltaCount": 374,
+    "overlayOperations": 525,
+    "changes": 11,
+    "added": 1,
+    "replaced": 10,
+    "deleted": 0,
+    "exact": 10,
+    "treeMismatch": 0,
+    "syntax": "9/9 changed JS/CJS V8 parse PASS",
+    "treeVerification": "Root differs only dist/tests; exactly eleven expected direct blob changes; unchanged subtree hashes identical; original base +5 distinct paths.",
+    "laneIntake": {
+      "LAB": "EDU11 corrected active test exact; runtime test execution NOT_RUN; prior original retained by earlier anchor.",
+      "SEN": "V63 four exact incremental sources; normalized residual and volume budget 4/4, 217 assertions actual-source V8 synthetic/model; no native.",
+      "SEC": "Two exact academy source/test paths; syntax only, affected navigation/teaching suites NOT_RUN.",
+      "SCALE": "B46–B47 cumulative exact physical metadata; syntax only; B45 preserved in 514 chain; new model inspection and independent source checks NOT_RUN.",
+      "TUTORIAL": "BATCH09–10 AC/AG exact; syntax only; specialist 34/61 historical, AD next; AG review-unactivated variants not approved for activation, unique 936 unchanged."
+    },
+    "targeted": {
+      "SEN": {
+        "cases": 4,
+        "assertions": 217,
+        "environment": "V8 actual current source/model chain; synthetic DOM and minimal Node adapters",
+        "native": "NOT_RUN"
+      },
+      "TUTORIAL": {
+        "orderedLoader": "NOT_RUN",
+        "specialistHistorical": "34/61",
+        "nextMismatch": "AD modulation outline-054"
+      }
+    },
+    "native": "NOT_RUN",
+    "sourceCandidates": {
+      "LAB": "4e087f45fbfe45e697eb647fcc6d51cf1212b791",
+      "SEN": "da376ccef1c2780c40e84322cdb5119b62e70387",
+      "SEC": "b07f6559fa589419a3d8393f93b907f77e8b44e7",
+      "SCALE": "7511b8ec90824ce37fc922f5ae0e66c18cef9fc4",
+      "TUTORIAL": "31e0ef1b298ae84085bdd1afc1a464eca7f7b494"
+    }
+  },
+  "openGates": {
+    "fullRegression": "NOT_RUN",
+    "check": "NOT_RUN",
+    "lessonGate": "NOT_RUN",
+    "package": "NOT_RUN",
+    "crc": "NOT_RUN",
+    "windowsEdge": "NOT_RUN",
+    "publication": "NOT_DONE"
+  },
+  "next": "Check latest pointers, preserve 514 intermediate and 525 receipts. Execute corrected EDU11 active fixture, SEC affected academy/navigation suites, B46/B47 registered envelope identity and regressions, and actual ordered tutorial layers. AD mismatch remains; AG review variants stay unactivated. LAB standalone, SEN original 23+23, SEC late R27, SCALE B15/CAD and independent workshops, HP31 remain open. Native/full regression/check/gate/package/CRC/CGI open; no runtime main publication.",
+  "anchors": [
+    {
+      "path": "dist/index.html",
+      "anchor": "docs/dts-integration/ANA/carriers/ce7bb7c706a157aca0b9f0d2b0ce92181af2aa23/265c64d8003624d65db1da750b335afeabc18d2d.blob",
+      "sha": "265c64d8003624d65db1da750b335afeabc18d2d"
+    },
+    {
+      "path": "dist/physical-metadata.js",
+      "anchor": "docs/dts-integration/ANA/carriers/ce7bb7c706a157aca0b9f0d2b0ce92181af2aa23/c27838344c853f1d1e046148a4d04d02f8d9d66c.blob",
+      "sha": "c27838344c853f1d1e046148a4d04d02f8d9d66c"
+    },
+    {
+      "path": "dist/security-academy.js",
+      "anchor": "docs/dts-integration/ANA/carriers/ce7bb7c706a157aca0b9f0d2b0ce92181af2aa23/3a936038ce1fa94151126b48f90c731fa7962654.blob",
+      "sha": "3a936038ce1fa94151126b48f90c731fa7962654"
+    },
+    {
+      "path": "dist/sensor-lab-edu-content-r30.js",
+      "anchor": "docs/dts-integration/ANA/carriers/ce7bb7c706a157aca0b9f0d2b0ce92181af2aa23/32cff7011622b92e1011ca80bb2e3c11cb0adbcc.blob",
+      "sha": "32cff7011622b92e1011ca80bb2e3c11cb0adbcc"
+    },
+    {
+      "path": "dist/sensor-lab-sen14r18.html",
+      "anchor": "docs/dts-integration/ANA/carriers/ce7bb7c706a157aca0b9f0d2b0ce92181af2aa23/5ad6f283a003e24d72715fe71bcc6c93ea900a0e.blob",
+      "sha": "5ad6f283a003e24d72715fe71bcc6c93ea900a0e"
+    },
+    {
+      "path": "dist/sensor-lab-sen14r18.js",
+      "anchor": "docs/dts-integration/ANA/carriers/ce7bb7c706a157aca0b9f0d2b0ce92181af2aa23/30d71178ab673671147768baaac22c003ab70d7e.blob",
+      "sha": "30d71178ab673671147768baaac22c003ab70d7e"
+    },
+    {
+      "path": "dist/tutorial-active-filter-wired-batch-ag.js",
+      "anchor": "docs/dts-integration/ANA/carriers/ce7bb7c706a157aca0b9f0d2b0ce92181af2aa23/f6b19b3883fcc79ab5b700f1d99f161de034a3af.blob",
+      "sha": "f6b19b3883fcc79ab5b700f1d99f161de034a3af"
+    },
+    {
+      "path": "dist/tutorial-filter-source-batch-ac.js",
+      "anchor": "docs/dts-integration/ANA/carriers/ce7bb7c706a157aca0b9f0d2b0ce92181af2aa23/cebc054c2bfd3fea2fb38a316bc2d25a8cc45273.blob",
+      "sha": "cebc054c2bfd3fea2fb38a316bc2d25a8cc45273"
+    },
+    {
+      "path": "tests/security-academy.test.cjs",
+      "anchor": "docs/dts-integration/ANA/carriers/ce7bb7c706a157aca0b9f0d2b0ce92181af2aa23/92f79ea2b9766315a410a5f55a49077aeaadb774.blob",
+      "sha": "92f79ea2b9766315a410a5f55a49077aeaadb774"
+    },
+    {
+      "path": "tests/tutorial-labs-edu11.test.cjs",
+      "anchor": "docs/dts-integration/ANA/carriers/ce7bb7c706a157aca0b9f0d2b0ce92181af2aa23/034017576977965558c390b65e31da47ab6eea8a.blob",
+      "sha": "034017576977965558c390b65e31da47ab6eea8a"
+    },
+    {
+      "path": "tests/sensor-lab-sen14r18-normalized-residual.test.cjs",
+      "anchor": "docs/dts-integration/ANA/carriers/ce7bb7c706a157aca0b9f0d2b0ce92181af2aa23/3de7477fd5f04229b6be6656e5b0e520174d9c13.blob",
+      "sha": "3de7477fd5f04229b6be6656e5b0e520174d9c13"
+    }
+  ]
+}

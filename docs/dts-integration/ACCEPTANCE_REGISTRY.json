@@ -1,7 +1,7 @@
 {
   "schema": "dts-acceptance-v1",
   "owner": "ANA",
-  "candidate": "da5b0d2c2578a80884e5ed464a262d2d5536e2bd",
+  "candidate": "ce7bb7c706a157aca0b9f0d2b0ce92181af2aa23",
   "historical": {
     "R60": "isolated Windows 10/10; see qa/ana-r60-remote/R60-FINAL-ACCEPTANCE.md",
     "LAB": "13755 historical targeted"
@@ -444,6 +444,94 @@
         "SCALE": "deae12c693ad71de016028095cc56eaba1bb34a4",
         "TUTORIAL": "c4821a6cc84559069847f1d4d61bc09d3db502c3"
       }
+    },
+    "ana514": {
+      "files": 5520,
+      "deltaCount": 369,
+      "overlayOperations": 514,
+      "changes": 7,
+      "added": 1,
+      "replaced": 6,
+      "deleted": 0,
+      "exact": 6,
+      "treeMismatch": 0,
+      "syntax": "5/5 changed JS/CJS V8 parse PASS",
+      "treeVerification": "Root differs only dist/tests; complete immediate subtree comparison exactly seven expected blob changes; unchanged subtree hashes identical; original base +2 distinct paths.",
+      "laneIntake": {
+        "LAB": "Unchanged; 507 targeted evidence retained, not rerun.",
+        "SEN": "V62 four exact sources; weighted volume uncertainty reconstructs actual current total, UI variance and prior dry/operator presets 4/4, 167 assertions.",
+        "SEC": "Unchanged; 507 evidence retained, not rerun.",
+        "SCALE": "B45 exact Wenglor U1KT003 switching housing 12/32/16 mm; 17 actual-source inspector/identity/negative/guard checks; ABB B44 retained. Manufacturer text/drawing extraction only, independent PDF visual verification open.",
+        "TUTORIAL": "BATCH08 AB exact; syntax PASS; specialist historical 32/61, next AC mismatch; integrated full loader NOT_RUN; unique 936 unchanged."
+      },
+      "targeted": {
+        "SEN": {
+          "cases": 4,
+          "assertions": 167,
+          "environment": "V8 actual R18 model chain and UI/test source, synthetic DOM, minimal Node adapters; not native",
+          "native": "NOT_RUN"
+        },
+        "SCALE": {
+          "checks": 17,
+          "environment": "V8 actual app inspector, workspace/library/Arduino/physical metadata source and synthetic DOM; positive, negative and ABB preservation checks",
+          "sourceReviewStatus": "manufacturer-text-and-drawing-extraction-b45",
+          "native": "NOT_RUN"
+        },
+        "TUTORIAL": {
+          "orderedLoader": "NOT_RUN",
+          "specialistHistorical": "32/61",
+          "nextMismatch": "AC oscillator-filter-apps-outline-047"
+        }
+      },
+      "native": "NOT_RUN",
+      "sourceCandidates": {
+        "LAB": "93c691c27dce529573fd026033a28a5b3775cb66",
+        "SEN": "aa7496f3f497823c454eb9b7417bd007cada3ee3",
+        "SEC": "9a6e174816037f06d2ae59c2be5c69d1653cba5c",
+        "SCALE": "650397d5a8fd78e89e459bff41205f43438d9249",
+        "TUTORIAL": "c55c6f06425ea2f3e742eb9feab8092d09afb8fe"
+      }
+    },
+    "ana525": {
+      "files": 5521,
+      "deltaCount": 374,
+      "overlayOperations": 525,
+      "changes": 11,
+      "added": 1,
+      "replaced": 10,
+      "deleted": 0,
+      "exact": 10,
+      "treeMismatch": 0,
+      "syntax": "9/9 changed JS/CJS V8 parse PASS",
+      "treeVerification": "Root differs only dist/tests; exactly eleven expected direct blob changes; unchanged subtree hashes identical; original base +5 distinct paths.",
+      "laneIntake": {
+        "LAB": "EDU11 corrected active test exact; runtime test execution NOT_RUN; prior original retained by earlier anchor.",
+        "SEN": "V63 four exact incremental sources; normalized residual and volume budget 4/4, 217 assertions actual-source V8 synthetic/model; no native.",
+        "SEC": "Two exact academy source/test paths; syntax only, affected navigation/teaching suites NOT_RUN.",
+        "SCALE": "B46–B47 cumulative exact physical metadata; syntax only; B45 preserved in 514 chain; new model inspection and independent source checks NOT_RUN.",
+        "TUTORIAL": "BATCH09–10 AC/AG exact; syntax only; specialist 34/61 historical, AD next; AG review-unactivated variants not approved for activation, unique 936 unchanged."
+      },
+      "targeted": {
+        "SEN": {
+          "cases": 4,
+          "assertions": 217,
+          "environment": "V8 actual current source/model chain; synthetic DOM and minimal Node adapters",
+          "native": "NOT_RUN"
+        },
+        "TUTORIAL": {
+          "orderedLoader": "NOT_RUN",
+          "specialistHistorical": "34/61",
+          "nextMismatch": "AD modulation outline-054"
+        }
+      },
+      "native": "NOT_RUN",
+      "sourceCandidates": {
+        "LAB": "4e087f45fbfe45e697eb647fcc6d51cf1212b791",
+        "SEN": "da376ccef1c2780c40e84322cdb5119b62e70387",
+        "SEC": "b07f6559fa589419a3d8393f93b907f77e8b44e7",
+        "SCALE": "7511b8ec90824ce37fc922f5ae0e66c18cef9fc4",
+        "TUTORIAL": "31e0ef1b298ae84085bdd1afc1a464eca7f7b494"
+      }
     }
   },
   "gates": {
@@ -455,5 +543,5 @@
     "windowsEdge": "NOT_RUN",
     "publication": "NOT_DONE"
   },
-  "notes": "5519 files; 367 distinct paths; 507 operations; 9 changes; 7/7 V8 parse; ANA 38 checks including reproduction, LAB 8/8, SEN 2/2, SEC 4/4 synthetic/actual-source targeted. Native/full gates NOT_RUN."
+  "notes": "5521 files; 374 distinct paths; 525 operations; 11 changes; 9/9 V8 parse; SEN 4/4 (217 assertions) targeted actual-source synthetic. Native/full gates NOT_RUN."
 }
