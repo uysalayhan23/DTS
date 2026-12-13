@@ -4,28 +4,28 @@
   "owner": "Fiziksel ölçüler, terminal geometrisi, kütüphane ve çalışma uzayı oranları",
   "status": "ADAY",
   "candidate": {
-    "commit": "7511b8ec90824ce37fc922f5ae0e66c18cef9fc4",
-    "tree": "45ba3bfd402a8cdf195bddaa494e27708e5a1c77",
-    "parent": "89c49c247c5a4ec720e120ba931b5dc49f45c14a"
+    "commit": "f73d6d4a4000106da4be0b8e8e58e72630ca3dfa",
+    "tree": "ace635702a3d6751d207b451f31d426d17f8e99e",
+    "parent": "7511b8ec90824ce37fc922f5ae0e66c18cef9fc4"
   },
   "base": {
     "commit": "b2c7d6534a0427d99fafa1db155d1d89fbbb820f",
     "tree": "076cd1de72c66111366f3b4627f65e412ffe80f4"
   },
-  "history": "docs/dts-integration/SCALE/history/7511b8ec90824ce37fc922f5ae0e66c18cef9fc4.json",
-  "historyBlob": "0f3cff1d4865310954bc7a801a0e50e7e9cc492d",
-  "previousCandidate": "89c49c247c5a4ec720e120ba931b5dc49f45c14a",
-  "previousHistory": "docs/dts-integration/SCALE/history/89c49c247c5a4ec720e120ba931b5dc49f45c14a.json",
+  "history": "docs/dts-integration/SCALE/history/f73d6d4a4000106da4be0b8e8e58e72630ca3dfa.json",
+  "historyBlob": "6500b9832fb2ace637c5d714948a127cd9346630",
+  "previousCandidate": "7511b8ec90824ce37fc922f5ae0e66c18cef9fc4",
+  "previousHistory": "docs/dts-integration/SCALE/history/7511b8ec90824ce37fc922f5ae0e66c18cef9fc4.json",
   "deltaCount": 10,
   "delta": {
-    "path": "docs/dts-integration/SCALE/carriers/7511b8ec90824ce37fc922f5ae0e66c18cef9fc4/manifest.json",
-    "blob": "e69b64258ca49af3fdd5e30f045fce29d3acb916"
+    "path": "docs/dts-integration/SCALE/carriers/f73d6d4a4000106da4be0b8e8e58e72630ca3dfa/manifest.json",
+    "blob": "2c9d9cbf75f61b195e6da75c10b36882f3537670"
   },
   "preservation": {
-    "manifest": "docs/dts-integration/SCALE/carriers/7511b8ec90824ce37fc922f5ae0e66c18cef9fc4/manifest.json",
-    "previousManifest": "docs/dts-integration/SCALE/carriers/89c49c247c5a4ec720e120ba931b5dc49f45c14a/manifest.json",
-    "scope": "10 cumulative exact source carriers and retained ANA Arduino merge; exact B47 source and evidence."
+    "manifest": "docs/dts-integration/SCALE/carriers/f73d6d4a4000106da4be0b8e8e58e72630ca3dfa/manifest.json",
+    "previousManifest": "docs/dts-integration/SCALE/carriers/7511b8ec90824ce37fc922f5ae0e66c18cef9fc4/manifest.json",
+    "scope": "10 cumulative exact source carriers and retained ANA Arduino merge; exact B48 source and evidence."
   },
-  "scope": "B47 Autonics PR12-4DN nut-inclusive nominal square envelope 21 × 21 × 46 mm excluding cable; 12 mm sensing face, M12×1 thread; distinct metric basis and rejected incompatible model variants. Manufacturer-authored TCD210245AC p.7 screenshot inspected via distributor mirror; direct manufacturer PDF open failed. 17 mapped definitions, no physical binding.",
-  "next": "B48: verify actual ANA intake of B45–B47; select new exact manufacturer model from real uncovered inventory; preserve B15/WAZ5 and native gates. Avoid generic SB2 capacity assignment."
+  "scope": "B48 Tense ERV-03 nominal 23 × 95 × 60 mm envelope; official product-linked ERV-XX family drawing DK-002-4 page 1 inspected visually. 90 mm body height, separate ER-XX dimensions excluded. 18 mapped definitions, no physical binding or electrical matching.",
+  "next": "B49: check actual ANA intake of B45–B48; select uncovered exact manufacturer model with verified dimensional evidence; SB2 only after resolving capacity variant. Preserve B15/WAZ5 and all native gates."
 }
