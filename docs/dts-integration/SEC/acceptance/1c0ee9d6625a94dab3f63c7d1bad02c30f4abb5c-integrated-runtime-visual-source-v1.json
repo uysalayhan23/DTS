@@ -124,7 +124,7 @@
   "cumulative": {
     "distinctSuites": 43,
     "callbacks": 516,
-    "assertions": 7614,
+    "assertions": 7613,
     "remainingAcademySuites": 30
   },
   "handoffProtocol": {
@@ -138,5 +138,11 @@
     "package/CRC and final release (ANA)",
     "late R27 444-source original recovery BLOCKED"
   ],
-  "next": "Run remaining Academy source tests against exact integrated candidate in bounded dependency batches; reuse verified evidence only when exact inputs match; fix proven defects, avoid repeated acceptance loops."
+  "next": "Run remaining Academy source tests against exact integrated candidate in bounded dependency batches; reuse verified evidence only when exact inputs match; fix proven defects, avoid repeated acceptance loops.",
+  "accountingCorrection": {
+    "previousReportBlob": "302f107632a7563c1894e1bee8e5d45a290742be",
+    "reason": "Per-suite assertion counts sum to 3936; one batch-level counter differed by one. Use per-suite totals conservatively.",
+    "previousCumulative": 7614,
+    "correctedCumulative": 7613
+  }
 }
