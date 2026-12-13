@@ -4,28 +4,28 @@
   "owner": "Fiziksel ölçüler, terminal geometrisi, kütüphane ve çalışma uzayı oranları",
   "status": "ADAY",
   "candidate": {
-    "commit": "b156fbf7c38b739382c6929d5c12f1385e317944",
-    "tree": "3b8df23ec2b5f6fa622b3a03a62bba5bcf2b74bd",
-    "parent": "cfc48bf993619f44a9cab50215d235f6dd0f940a"
+    "commit": "ebc8257fe9c0c7c505ede82c2a438e93f2f26b8a",
+    "tree": "02ac14889f890d9fdf5df50cf14f1063291e4ff6",
+    "parent": "b156fbf7c38b739382c6929d5c12f1385e317944"
   },
   "base": {
     "commit": "b2c7d6534a0427d99fafa1db155d1d89fbbb820f",
     "tree": "076cd1de72c66111366f3b4627f65e412ffe80f4"
   },
-  "history": "docs/dts-integration/SCALE/history/b156fbf7c38b739382c6929d5c12f1385e317944.json",
-  "historyBlob": "0c77f93a55431d734b3b251d3e665f8f4d6b91dd",
-  "previousCandidate": "cfc48bf993619f44a9cab50215d235f6dd0f940a",
-  "previousHistory": "docs/dts-integration/SCALE/history/cfc48bf993619f44a9cab50215d235f6dd0f940a.json",
+  "history": "docs/dts-integration/SCALE/history/ebc8257fe9c0c7c505ede82c2a438e93f2f26b8a.json",
+  "historyBlob": "e626f6d9c1078b6e7024193c74d1e3d5d4b55480",
+  "previousCandidate": "b156fbf7c38b739382c6929d5c12f1385e317944",
+  "previousHistory": "docs/dts-integration/SCALE/history/b156fbf7c38b739382c6929d5c12f1385e317944.json",
   "deltaCount": 10,
   "delta": {
-    "path": "docs/dts-integration/SCALE/carriers/b156fbf7c38b739382c6929d5c12f1385e317944/manifest.json",
-    "blob": "8ea2fc3e69537068b94a4209ca0fb45d60f48b73"
+    "path": "docs/dts-integration/SCALE/carriers/ebc8257fe9c0c7c505ede82c2a438e93f2f26b8a/manifest.json",
+    "blob": "1b1111f77acfb3b2ab4f890df7bf5f18494af485"
   },
   "preservation": {
-    "manifest": "docs/dts-integration/SCALE/carriers/b156fbf7c38b739382c6929d5c12f1385e317944/manifest.json",
-    "previousManifest": "docs/dts-integration/SCALE/carriers/cfc48bf993619f44a9cab50215d235f6dd0f940a/manifest.json",
-    "scope": "10 cumulative exact source carriers; B89 single incremental source; prior immutable records retained."
+    "manifest": "docs/dts-integration/SCALE/carriers/ebc8257fe9c0c7c505ede82c2a438e93f2f26b8a/manifest.json",
+    "previousManifest": "docs/dts-integration/SCALE/carriers/b156fbf7c38b739382c6929d5c12f1385e317944/manifest.json",
+    "scope": "10 cumulative exact source carriers; B90 single incremental source; prior immutable records retained."
   },
-  "scope": "B89 fixes nominal PCB reference comparison: adjacent-hole pitch and full row length shared a basis/axis and were wrongly comparable. Reject mismatched metric identities within generic PCB grid only; preserve 63,258 compatible comparisons including 8,676 equivalent aliases, all 618 TR/EN inspector states, geometry and prior evidence. 11 DIP models; 242 ordered formerly accepted pitch/length pairs rejected. No manufacturing or coordinate credit.",
-  "next": "B90: check ANA actual cumulative receipt B85–B89; continue source-confirmed model or evidenced defect; B15/WAZ5 recovery and native/full gates remain open."
+  "scope": "B90 exposes four previously recorded B44 ABB ACS800-04-0075-3 R5 documentary metrics: catalogue rounded depth 276 mm (catalogue p14 text-only, not visually inspected), additional drawing depth 282.3 mm and mounting-view callouts 587.5/237.5 mm (manual p139, prior visual review). TR/EN labels, separate comparison bases, exact recorded source/page/review and nonspatial annotations. Existing 265×602×275.5 mm reference, option-dependent depth, geometry and restrictions unchanged; no new manufacturer review, fit, drilling, coordinates or electrical credit.",
+  "next": "B91: check ANA actual cumulative receipt B85–B90; continue source-confirmed model or evidenced defect; B15/WAZ5 recovery and native/full gates remain open."
 }
