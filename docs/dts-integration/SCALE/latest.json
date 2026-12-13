@@ -4,28 +4,28 @@
   "owner": "Fiziksel ölçüler, terminal geometrisi, kütüphane ve çalışma uzayı oranları",
   "status": "ADAY",
   "candidate": {
-    "commit": "8d8a95f3c812372669ebddc05f04b0c8c2e4316b",
-    "tree": "1337cc7663c53e728863910c3a48f7de61fd8096",
-    "parent": "f0b571c7490bdf614fdd858f9d707ec12c9c6913"
+    "commit": "c69e599bf0c07533792e64f13818479f5eb955ec",
+    "tree": "f6d43ea676fc079fe87fd7c2f046b8ab391bebaf",
+    "parent": "8d8a95f3c812372669ebddc05f04b0c8c2e4316b"
   },
   "base": {
     "commit": "b2c7d6534a0427d99fafa1db155d1d89fbbb820f",
     "tree": "076cd1de72c66111366f3b4627f65e412ffe80f4"
   },
-  "history": "docs/dts-integration/SCALE/history/8d8a95f3c812372669ebddc05f04b0c8c2e4316b.json",
-  "historyBlob": "1379113449172c779da9d285eaa569809bcd33e4",
-  "previousCandidate": "f0b571c7490bdf614fdd858f9d707ec12c9c6913",
-  "previousHistory": "docs/dts-integration/SCALE/history/f0b571c7490bdf614fdd858f9d707ec12c9c6913.json",
+  "history": "docs/dts-integration/SCALE/history/c69e599bf0c07533792e64f13818479f5eb955ec.json",
+  "historyBlob": "cd05c1c8219081a5bad573a6c71444e51334da04",
+  "previousCandidate": "8d8a95f3c812372669ebddc05f04b0c8c2e4316b",
+  "previousHistory": "docs/dts-integration/SCALE/history/8d8a95f3c812372669ebddc05f04b0c8c2e4316b.json",
   "deltaCount": 10,
   "delta": {
-    "path": "docs/dts-integration/SCALE/carriers/8d8a95f3c812372669ebddc05f04b0c8c2e4316b/manifest.json",
-    "blob": "2ef9da8b1706ffc5deedf3425e0cec8340dcb0d0"
+    "path": "docs/dts-integration/SCALE/carriers/c69e599bf0c07533792e64f13818479f5eb955ec/manifest.json",
+    "blob": "b297eaa85f6bbc63758f45a2cc001a8dde865509"
   },
   "preservation": {
-    "manifest": "docs/dts-integration/SCALE/carriers/8d8a95f3c812372669ebddc05f04b0c8c2e4316b/manifest.json",
-    "previousManifest": "docs/dts-integration/SCALE/carriers/f0b571c7490bdf614fdd858f9d707ec12c9c6913/manifest.json",
-    "scope": "10 cumulative exact source carriers and retained ANA Arduino merge; B54 two nominal overall reference envelopes."
+    "manifest": "docs/dts-integration/SCALE/carriers/c69e599bf0c07533792e64f13818479f5eb955ec/manifest.json",
+    "previousManifest": "docs/dts-integration/SCALE/carriers/8d8a95f3c812372669ebddc05f04b0c8c2e4316b/manifest.json",
+    "scope": "10 cumulative exact source carriers and retained ANA Arduino merge; B55 39 PLC CPU envelopes."
   },
-  "scope": "B54 Tense FKV-03 nominal overall 23×95×60 mm (90 mm body); FS-R 44×75×84.5 mm (80 mm body depth); product-linked DK-004-7 p.1 drawings visually inspected. Strict actual library identity, separate overall basis and TR/EN limitation; FKV-03 user-locked 23×60 educational layout untouched. 26 mapped definitions; no fit/terminal or electrical match.",
-  "next": "B55: verify actual ANA B54 blob intake; select uncovered exact model; preserve prior 26 definitions and B53/XS112 discrepancies, FKV-03 user-locked legacy size, B15/WAZ5 recovery and native gates. Single complete FINAL LOCKED transfer."
+  "scope": "B55 39 orderable Omron CP2E CPU definitions: N 25, S 9, E 5. P145-E1-2-7 pp.5,6,10,41,42 visually reviewed; 86/130/150/195×110×80 mm overall bracket-inclusive reference; body 90 mm, cables excluded. Exact model, supply/output/I/O identity; documentary hole callouts only. 65 registered definitions, no legacy layout or electrical/mounting binding.",
+  "next": "B56: verify actual ANA B55 blob intake; select next uncovered exact model family, preserve 65 registered previews, prior discrepancy and legacy locks, B15/WAZ5 recovery and native gates. FINAL LOCKED single complete transfer."
 }
