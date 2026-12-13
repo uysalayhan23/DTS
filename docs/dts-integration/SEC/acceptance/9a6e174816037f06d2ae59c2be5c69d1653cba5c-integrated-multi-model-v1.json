@@ -1,0 +1,157 @@
+{
+  "schema": "dts-sec-integrated-multi-model-v1",
+  "candidate": "9a6e174816037f06d2ae59c2be5c69d1653cba5c",
+  "anaCandidate": "b9f7136048411a141e3c5ca6b952aa32e45f65bb",
+  "anaTree": "305c82f60e1c518d35d4c088ee1f19691d6b7002",
+  "observedMain": "a6ad6555462d092c475bc324b61b2356f6eedba7",
+  "sourceIntake": {
+    "exact": 60,
+    "total": 60,
+    "incrementalReceived": 4,
+    "incrementalTotal": 4
+  },
+  "environment": "Actual integrated sources in V8 isolate, adapted node:test/assert interfaces and minimal DOM mock. Not native browser or native Node. No runtime source edits this turn.",
+  "suites": [
+    {
+      "path": "tests/security-academy-assembly-3d.test.cjs",
+      "blob": "be74aafee274f3be80b8842f29846817dbcc1577",
+      "callbacks": 3,
+      "passed": 3,
+      "assertions": 9
+    },
+    {
+      "path": "tests/security-academy-inspector-3d.test.cjs",
+      "blob": "f773a98f711ad6dbeb6959cce2461542cd82267a",
+      "callbacks": 4,
+      "passed": 4,
+      "assertions": 17
+    },
+    {
+      "path": "tests/security-academy-precision-3d.test.cjs",
+      "blob": "f9399b5260c6fdcf8037e834fe6b4308cddad784",
+      "callbacks": 3,
+      "passed": 3,
+      "assertions": 49
+    },
+    {
+      "path": "tests/security-academy-progressive-3d.test.cjs",
+      "blob": "d29646c7c2384ce9a6c2e134a5a068bf50b84e3b",
+      "callbacks": 3,
+      "passed": 3,
+      "assertions": 24
+    },
+    {
+      "path": "tests/security-academy-section-3d.test.cjs",
+      "blob": "8b97580aaece124753a3c26d7a40d78ce0ba0620",
+      "callbacks": 3,
+      "passed": 3,
+      "assertions": 13
+    },
+    {
+      "path": "tests/security-academy-studio-3d.test.cjs",
+      "blob": "4253432fb4134d48907ea3e5c73829883ad5c4ea",
+      "callbacks": 3,
+      "passed": 3,
+      "assertions": 13
+    },
+    {
+      "path": "tests/security-academy-studio-finish-3d.test.cjs",
+      "blob": "8a8b87c126a13fd7f9986b254b6eba93290a4b48",
+      "callbacks": 3,
+      "passed": 3,
+      "assertions": 9
+    },
+    {
+      "path": "tests/security-academy-fire-3d.test.cjs",
+      "blob": "60a096937dc088ccad55bd850360ebbf2a916196",
+      "callbacks": 4,
+      "passed": 4,
+      "assertions": 94
+    },
+    {
+      "path": "tests/security-academy-transducer-3d.test.cjs",
+      "blob": "5e4d1f4020e409aa9b985d10add3ed9c0251249e",
+      "callbacks": 4,
+      "passed": 4,
+      "assertions": 56
+    },
+    {
+      "path": "tests/security-academy-access-3d.test.cjs",
+      "blob": "d34cb8501f1b9fa4a46e837250d0d603e3906cb0",
+      "callbacks": 4,
+      "passed": 4,
+      "assertions": 77
+    },
+    {
+      "path": "tests/security-academy-basics-3d.test.cjs",
+      "blob": "ded0f077cf3e368f2f11b8b53ec21a8bc6178950",
+      "callbacks": 4,
+      "passed": 4,
+      "assertions": 162
+    },
+    {
+      "path": "tests/security-academy-panel-modules-3d.test.cjs",
+      "blob": "66fd7f78a4c00ab2c09aa6e52aed15748a8962c6",
+      "callbacks": 4,
+      "passed": 4,
+      "assertions": 175
+    },
+    {
+      "path": "tests/security-academy-project-3d.test.cjs",
+      "blob": "0ec3d7eebcfeb42568197312cfccbc70e8aefd35",
+      "callbacks": 4,
+      "passed": 4,
+      "assertions": 123
+    },
+    {
+      "path": "tests/security-academy-sensor-detail-3d.test.cjs",
+      "blob": "66175138c0b289512e693f8b22815d2a63e2d106",
+      "callbacks": 2,
+      "passed": 2,
+      "assertions": 16
+    },
+    {
+      "path": "tests/security-academy-sensor-3d.test.cjs",
+      "blob": "28bc5a0fbc8ba4b1f3000349b826be3e1989d3fd",
+      "callbacks": 3,
+      "passed": 3,
+      "assertions": 18
+    },
+    {
+      "path": "tests/security-academy-device-3d.test.cjs",
+      "blob": "75317dcc439272bf747786f2d8a050800d9c1fd9",
+      "callbacks": 4,
+      "passed": 4,
+      "assertions": 67
+    }
+  ],
+  "totals": {
+    "suites": 16,
+    "callbacks": 55,
+    "passed": 55,
+    "assertions": 922
+  },
+  "dom": {
+    "registeredLessons": 49,
+    "registeredModels": 50,
+    "checks": 1526,
+    "passed": 1526,
+    "scope": "Actual script registration order, actual inspector initialization, first-model part option coverage across 49 lessons, second-model option coverage in SEC-4-05, labelled selector and cancelled queued stale render. No actual canvas painting or native interaction acceptance."
+  },
+  "previousEvidence": {
+    "path": "docs/dts-integration/SEC/acceptance/9365f18c00ead2b1a3d8709e9128c3e4ee9560fe-integrated-academy-visual-source-v1.json",
+    "blob": "2dd812bfdab7fae66c8b0ffb016b64060dd5fd89",
+    "note": "Previous 73-suite historical checkpoint remains; do not add reruns as unique tests."
+  },
+  "handoffProtocol": {
+    "path": "docs/dts-integration/SEC/context-optimization-v1.1.txt",
+    "blob": "b5c6af85e698465dc11423a521e5ea231c8d791d"
+  },
+  "openGates": [
+    "Native Windows/Edge and actual file://",
+    "CGI Q1–Q4 native visual acceptance",
+    "package/CRC and final release (ANA)",
+    "late R27 original recovery BLOCKED"
+  ],
+  "next": "Review remaining real educational/runtime gaps without repeating passed source suites. Prioritize lesson-specific state and navigation consistency, recover historical missing sources only with new real locator; do not claim native or final publication."
+}
