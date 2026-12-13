@@ -15,7 +15,7 @@
   "actualSourceComparisonChangedCount": 936,
   "previousCandidate": "3f3ecb99ec325cf3882b6f59591740b6d1be0840",
   "receivedIn": null,
-  "next": "Assemble exact candidate dependency closure for five SEC native tests and run in allowed Node environment; seek independent SC331 archive; keep historical and current acceptance separate.",
+  "next": "Use exact 116-path snapshot to acquire local bytes, verify Git blob identity for every path; execute original five tests under Node 22+ only when dependency/runtime closure is complete. Continue historical archive search without repeating failed title/DNS loops.",
   "incrementalDeltaCount": 10,
   "previousReceivedIn": "5de8cc3a8cb5bcd67655c6355e1d233b791126c9",
   "preservation": {
@@ -45,6 +45,16 @@
     "historicalUniqueRecoveredOrAnchored": 131,
     "archiveRecoveryStatus": "SC146 original and 3 SC147 trees exact replay; all five previously archive-only missing blobs now anchored in Git",
     "historicalCheckpointManifest09": "docs/dts-integration/TUTORIAL/carriers/a65defa06b6e17502e3e13a9175a3ecf12bbfe4e/historical/checkpoints-09.json",
-    "historicalCheckpointManifest09Blob": "b0c75c3e971021e62c1961677a96de8385ea73c9"
+    "historicalCheckpointManifest09Blob": "b0c75c3e971021e62c1961677a96de8385ea73c9",
+    "nativeDependencySnapshot": {
+      "manifest": "docs/dts-integration/TUTORIAL/carriers/a65defa06b6e17502e3e13a9175a3ecf12bbfe4e/native-dependencies/manifest.json",
+      "manifestBlob": "79034bcfae98c487c1ba15ce96eebdad5783f5bd",
+      "tree": "0d4a6a4e7f7058fad039a8ed38ded499e6c309c5",
+      "paths": 116,
+      "identicalSC146": 64,
+      "changedOrNew": 52,
+      "newAnchor": 1,
+      "native": "NOT_RUN"
+    }
   }
 }
