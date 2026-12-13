@@ -4,28 +4,28 @@
   "owner": "Fiziksel ölçüler, terminal geometrisi, kütüphane ve çalışma uzayı oranları",
   "status": "ADAY",
   "candidate": {
-    "commit": "4a89ef176cbfe8f9aabcc38d92467168ead2b6fa",
-    "tree": "194654edd794925cb692c10f6807a018c489fb6e",
-    "parent": "1d5157aa0f331bf0e48273e47711f15fd09a736b"
+    "commit": "b338cd5eebbc831bd6ba54a04885a417aaa9b2d3",
+    "tree": "2d5355c638483a252ed4074b08ad265d7257ca7b",
+    "parent": "4a89ef176cbfe8f9aabcc38d92467168ead2b6fa"
   },
   "base": {
     "commit": "b2c7d6534a0427d99fafa1db155d1d89fbbb820f",
     "tree": "076cd1de72c66111366f3b4627f65e412ffe80f4"
   },
-  "history": "docs/dts-integration/SCALE/history/4a89ef176cbfe8f9aabcc38d92467168ead2b6fa.json",
-  "historyBlob": "5d45e8e43e0f6cfb7ec3389e19bb359d09fe0954",
-  "previousCandidate": "1d5157aa0f331bf0e48273e47711f15fd09a736b",
-  "previousHistory": "docs/dts-integration/SCALE/history/1d5157aa0f331bf0e48273e47711f15fd09a736b.json",
+  "history": "docs/dts-integration/SCALE/history/b338cd5eebbc831bd6ba54a04885a417aaa9b2d3.json",
+  "historyBlob": "ff155ba6d745472fc94b9c4f4dda871a68d25bd6",
+  "previousCandidate": "4a89ef176cbfe8f9aabcc38d92467168ead2b6fa",
+  "previousHistory": "docs/dts-integration/SCALE/history/4a89ef176cbfe8f9aabcc38d92467168ead2b6fa.json",
   "deltaCount": 10,
   "delta": {
-    "path": "docs/dts-integration/SCALE/carriers/4a89ef176cbfe8f9aabcc38d92467168ead2b6fa/manifest.json",
-    "blob": "8b22393c516e2df61585c7d8c05542c68ad41f55"
+    "path": "docs/dts-integration/SCALE/carriers/b338cd5eebbc831bd6ba54a04885a417aaa9b2d3/manifest.json",
+    "blob": "6fc57a8c560058421a2f2967109c8c2e2ec81421"
   },
   "preservation": {
-    "manifest": "docs/dts-integration/SCALE/carriers/4a89ef176cbfe8f9aabcc38d92467168ead2b6fa/manifest.json",
-    "previousManifest": "docs/dts-integration/SCALE/carriers/1d5157aa0f331bf0e48273e47711f15fd09a736b/manifest.json",
-    "scope": "10 cumulative exact source carriers; B84 single incremental source; prior immutable records retained."
+    "manifest": "docs/dts-integration/SCALE/carriers/b338cd5eebbc831bd6ba54a04885a417aaa9b2d3/manifest.json",
+    "previousManifest": "docs/dts-integration/SCALE/carriers/4a89ef176cbfe8f9aabcc38d92467168ead2b6fa/manifest.json",
+    "scope": "10 cumulative exact source carriers; B85 single incremental source; prior immutable records retained."
   },
-  "scope": "B84 resolves B45 visual PDF inspection gap for wenglor U1KT003, manufacturer manual 2.0.0 31.01.2024 pages 7 and 11 visually reviewed 2026-12-13. Four model-specific documentary metrics: cable length 200 mm (table p7); front diameter callout 11.4 mm, hole diameter 3.2 mm and hole centre pitch 26.8 mm (drawing p11). Housing 12×32×16 mm visually confirmed. B45 historical evidence retained; new B84 provenance and corrected TR/EN limitations. No machining, coordinate, fit or electrical credit.",
-  "next": "B85: verify ANA B62–B84 cumulative source intake; continue source-confirmed model or evidenced defect; B15/WAZ5 recovery and native/full gates remain open."
+  "scope": "B85 independently visually rechecked wenglor U1KT003 manual 2.0.0 31.01.2024 pages 7 and 11 on 2026-12-14, including B84 values. Adds four orthographic drawing-only callouts from U1KT003 lower drawing page 11: front width 11 mm, front vertical 20.5 mm, side detail 3.5 mm, rear vertical 12.4 mm. TR/EN, separate reference bases, no inferred coordinates, machining, installed fit or electrical credit; prior geometry and B84 evidence unchanged.",
+  "next": "B86: verify ANA B62–B85 cumulative source intake; continue source-confirmed model or evidenced defect; B15/WAZ5 recovery and native/full gates remain open."
 }
