@@ -47,6 +47,13 @@
         "added": 6,
         "completeSuiteSourceCount": 7,
         "native": "NOT_RUN"
+      },
+      "edu11OriginalTest": {
+        "candidate": "24aea66e1cea449c72402d57280cc3c373eb34ec",
+        "source": "520888afeaad97d1e2920af693218056472e9d88",
+        "added": 1,
+        "semanticRuntime": 4,
+        "native": "NOT_RUN"
       }
     },
     {
@@ -163,6 +170,12 @@
         "source": "3b7ecaeb4543c57479b2510d4b5c426c23a896af",
         "paths": 4,
         "native": "NOT_RUN"
+      },
+      "v56Intake": {
+        "candidate": "24aea66e1cea449c72402d57280cc3c373eb34ec",
+        "source": "d088115dad82605717483faef328c419cef73ee6",
+        "paths": 4,
+        "native": "NOT_RUN"
       }
     },
     {
@@ -239,27 +252,62 @@
         "verifiedAnchors": 0,
         "native": "NOT_RUN",
         "scope": "Read-only rail/fuse/busbar envelopes; no installation or electrical identity certification"
+      },
+      "b39Intake": {
+        "candidate": "24aea66e1cea449c72402d57280cc3c373eb34ec",
+        "source": "91e0542cb358ba807f55527c1329b10189c289a9",
+        "paths": 1,
+        "inspector": "PENDING",
+        "native": "NOT_RUN"
       }
     },
     {
       "id": "SCALE-PID",
       "lane": "SCALE",
-      "state": "KAYNAK_BEKLENIYOR"
+      "state": "KAYNAK_BEKLENIYOR",
+      "b39Intake": {
+        "candidate": "24aea66e1cea449c72402d57280cc3c373eb34ec",
+        "source": "91e0542cb358ba807f55527c1329b10189c289a9",
+        "paths": 1,
+        "inspector": "PENDING",
+        "native": "NOT_RUN"
+      }
     },
     {
       "id": "SCALE-PLC",
       "lane": "SCALE",
-      "state": "KAYNAK_BEKLENIYOR"
+      "state": "KAYNAK_BEKLENIYOR",
+      "b39Intake": {
+        "candidate": "24aea66e1cea449c72402d57280cc3c373eb34ec",
+        "source": "91e0542cb358ba807f55527c1329b10189c289a9",
+        "paths": 1,
+        "inspector": "PENDING",
+        "native": "NOT_RUN"
+      }
     },
     {
       "id": "SCALE-MOTOR",
       "lane": "SCALE",
-      "state": "KAYNAK_BEKLENIYOR"
+      "state": "KAYNAK_BEKLENIYOR",
+      "b39Intake": {
+        "candidate": "24aea66e1cea449c72402d57280cc3c373eb34ec",
+        "source": "91e0542cb358ba807f55527c1329b10189c289a9",
+        "paths": 1,
+        "inspector": "PENDING",
+        "native": "NOT_RUN"
+      }
     },
     {
       "id": "SCALE-ACDC",
       "lane": "SCALE",
-      "state": "KAYNAK_BEKLENIYOR"
+      "state": "KAYNAK_BEKLENIYOR",
+      "b39Intake": {
+        "candidate": "24aea66e1cea449c72402d57280cc3c373eb34ec",
+        "source": "91e0542cb358ba807f55527c1329b10189c289a9",
+        "paths": 1,
+        "inspector": "PENDING",
+        "native": "NOT_RUN"
+      }
     },
     {
       "id": "TUTORIAL",
@@ -327,10 +375,35 @@
         "added": 6,
         "completeSuiteSourceCount": 7,
         "native": "NOT_RUN"
+      },
+      "edu11OriginalTest": {
+        "candidate": "24aea66e1cea449c72402d57280cc3c373eb34ec",
+        "source": "520888afeaad97d1e2920af693218056472e9d88",
+        "added": 1,
+        "semanticRuntime": 4,
+        "native": "NOT_RUN"
       }
     }
   ],
   "latestLaneIntake": {
+    "candidate": "24aea66e1cea449c72402d57280cc3c373eb34ec",
+    "received": {
+      "LAB": "520888afeaad97d1e2920af693218056472e9d88",
+      "SEN": "d088115dad82605717483faef328c419cef73ee6",
+      "SEC": "1c0ee9d6625a94dab3f63c7d1bad02c30f4abb5c",
+      "SCALE": "91e0542cb358ba807f55527c1329b10189c289a9",
+      "TUTORIAL": "a65defa06b6e17502e3e13a9175a3ecf12bbfe4e"
+    },
+    "scope": {
+      "LAB": "one original EDU11 test source; four runtime paths already exact/semantically covered; integrated tests NOT_RUN",
+      "SEN": "V56 four exact changes, R22 collision preset/R30 experiment and mock-DOM regression; lane historical 18/18, integrated execution NOT_RUN",
+      "SCALE": "B39 reference measurement/comparison API; six routes, lane historical 80 preview cases; ANA inspector not yet adapted"
+    },
+    "exact": 6,
+    "merged": 0,
+    "native": "NOT_RUN"
+  },
+  "previousLaneIntake": {
     "candidate": "405383463273032e7c3114580be06583f1f064aa",
     "received": {
       "LAB": "ecb1372afbb648effa9dd1df612cbd6eb2d4eb7f",
@@ -345,25 +418,6 @@
     },
     "exact": 10,
     "merged": 0,
-    "native": "NOT_RUN"
-  },
-  "previousLaneIntake": {
-    "candidate": "a808121a4ebccea60d7f6399e1d14b539f8e3c6b",
-    "received": {
-      "LAB": "4ae177165f2d9c141e5a7e824f1a8435627bb024",
-      "SEN": "1b4eb3fb41f4331a436ed5dab189800868926d2b",
-      "SEC": "1c0ee9d6625a94dab3f63c7d1bad02c30f4abb5c",
-      "SCALE": "a1823a5b2cd4810acf6e98a0b51b7a7a2c062ac7",
-      "TUTORIAL": "a65defa06b6e17502e3e13a9175a3ecf12bbfe4e"
-    },
-    "scope": {
-      "LAB": "12 paths; 15 restored static lesson blocks and EDU04 dynamic hook per specialist record; five HTML merges preserve ANA navigation",
-      "SEN": "3 paths V54 R21/R22 collision causality",
-      "SEC": "10 paths V8 specialist reports 49/49 source detail, integrated acceptance open",
-      "SCALE": "1 path B37/B38; read-only dispatcher six routes, 58 preview cases per specialist record; not activated in ANA UI"
-    },
-    "merged": 5,
-    "exact": 21,
     "native": "NOT_RUN"
   }
 }
