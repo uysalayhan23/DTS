@@ -4,18 +4,18 @@
   "owner": "1686 dersin kaynak temelli toplu geliştirilmesi",
   "status": "ADAY",
   "candidate": {
-    "commit": "862b050037c3ca55e3ca2a59e9e5d5ad355c2b2d",
-    "tree": "321ac61a47eb1bcb1b68de08b1761cf08ae8d030",
-    "parent": "5b5e26473205d4e345629342592098896e953f7d"
+    "commit": "fa7cffe734c399d1ff27548969297aebbdbea9e7",
+    "tree": "ab9c73f635ecddae494c66e0dbb703d5b105640b",
+    "parent": "862b050037c3ca55e3ca2a59e9e5d5ad355c2b2d"
   },
-  "history": "docs/dts-integration/TUTORIAL/history/862b050037c3ca55e3ca2a59e9e5d5ad355c2b2d.json",
-  "historyBlob": "de94b51fb251c3f7e6fa4d0af17a11f81969875b",
+  "history": "docs/dts-integration/TUTORIAL/history/fa7cffe734c399d1ff27548969297aebbdbea9e7.json",
+  "historyBlob": "b7cb3d6f14cc7aae69b1a9e77e60d96002b717e3",
   "deltaCount": 80,
   "reportedUniqueDeveloped": 936,
   "actualSourceComparisonChangedCount": 936,
-  "previousCandidate": "5b5e26473205d4e345629342592098896e953f7d",
+  "previousCandidate": "862b050037c3ca55e3ca2a59e9e5d5ad355c2b2d",
   "receivedIn": null,
-  "next": "BATCH28: inspect source text and actual digital arithmetic outline graphs 046–054; replace stale analog learner guidance with topology-specific digital lessons only where original acceptance and source identity are preserved; inspect unused CMOS inputs and comparator cascade without claiming native acceptance.",
+  "next": "BATCH29: inspect remaining op-amp 055/056 and adjacent sequential-logic outline records against original source pages; correct stale narratives and source/model differences, preserve native acceptance gates.",
   "incrementalDeltaCount": 1,
   "previousReceivedIn": "b64113077970214ac4bfa9dfee53cf796187c14e",
   "preservation": {
@@ -748,5 +748,63 @@
       "archiveSha256": "3dbad103ec6bf2c570d14094d69c7849bdb2eb886c576e893bb8102fc384cc55"
     },
     "next": "BATCH28: inspect source text and actual digital arithmetic outline graphs 046–054; replace stale analog learner guidance with topology-specific digital lessons only where original acceptance and source identity are preserved; inspect unused CMOS inputs and comparator cascade without claiming native acceptance."
+  },
+  "batch28": {
+    "supplementalCandidateCount": 9,
+    "cumulativeSupplementalCandidateCount": 196,
+    "combinedCandidateCount": 1132,
+    "remaining": 524,
+    "sourceBasedAcceptedIncrement": 0,
+    "carrier": "docs/dts-integration/TUTORIAL/carriers/fa7cffe734c399d1ff27548969297aebbdbea9e7/898b9a69df30c83d3fba101a17c5db8f59cfcbb3.blob",
+    "sourceBlob": "898b9a69df30c83d3fba101a17c5db8f59cfcbb3",
+    "previousHistory": "docs/dts-integration/TUTORIAL/history/862b050037c3ca55e3ca2a59e9e5d5ad355c2b2d.json",
+    "previousHistoryBlob": "de94b51fb251c3f7e6fa4d0af17a11f81969875b",
+    "orderedV8": "61/61 PASS (exact B27 ordered source tree checked; B28 final-layer delta executed and remote byte-exact readback)",
+    "negativeGuards": "9/9 PASS",
+    "booleanReferenceChecks": "296/296 PASS (algebraic reference, not native solver)",
+    "idempotence": "PASS",
+    "native": "NOT_RUN",
+    "sourceTextChecked": 9,
+    "ownTextbookFiguresInspected": 0,
+    "sourceTopologyEquivalenceVerified": false,
+    "registryArray": 1655,
+    "registryById": 1656,
+    "priorRegistryUnchangedExcept9": 1647,
+    "protectedFieldsUnchangedFor9": [
+      "project",
+      "steps",
+      "quiz",
+      "pedagogyReview",
+      "practiceGuide",
+      "materials"
+    ],
+    "ids": [
+      "opamp-apps-outline-046",
+      "opamp-apps-outline-047",
+      "opamp-apps-outline-048",
+      "opamp-apps-outline-049",
+      "opamp-apps-outline-050",
+      "opamp-apps-outline-051",
+      "opamp-apps-outline-052",
+      "opamp-apps-outline-053",
+      "opamp-apps-outline-054"
+    ],
+    "findings": [
+      "stale LM358P and 24 V guidance replaced with 5 V digital guidance in explanation, concepts, learningGoal, beginnerSteps and meb.appLearningGoal",
+      "Temrin 89 source four-bit 74LS83 vs model one-bit full adder",
+      "Temrin 90 source text erroneously lists 74LS83, model CD74HC85; figure not inspected",
+      "unused CMOS inputs and output drive limitations remain open"
+    ],
+    "sourceBundleProof": {
+      "scope": "temporary unreferenced Git blobs containing actual ordered sources used to overcome Code Mode call limit",
+      "blobs": [
+        "ff7f31f0e99b26d0857570fe7f8daa558e18295f",
+        "69a8c81745cb4b607c5c7b639f64780ce2322918",
+        "06d80b3d9ba77e4e39d48b7bc98f177cd437df7f",
+        "5b9101652d922859258637fe3f829ac30f2d7a52"
+      ],
+      "archiveSha256": "3dbad103ec6bf2c570d14094d69c7849bdb2eb886c576e893bb8102fc384cc55"
+    },
+    "next": "BATCH29: inspect remaining op-amp 055/056 and adjacent sequential-logic outline records against original source pages; correct stale narratives and source/model differences, preserve native acceptance gates."
   }
 }
