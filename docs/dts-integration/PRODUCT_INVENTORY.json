@@ -44,10 +44,10 @@
       "sourceBlob": "f5740a7d8c915f2cac28d8ed2bdc986f3142d905",
       "scope": "R12 historical 115 guided steps (lane evidence); R13–R54 open; not current full EDU15",
       "variants": {
-        "anchored": 24,
+        "anchored": 28,
         "absent": 13,
         "different": 11,
-        "remainingUnanchored": 65
+        "remainingUnanchored": 61
       },
       "storage": "Legacy R12 source contains dts-lab-notebook-v1 localStorage; no migration or new storage by ANA; file:// iframe and notebook native compatibility unverified"
     },
@@ -106,10 +106,10 @@
       "id": "SCALE-COMMON",
       "lane": "SCALE",
       "state": "BUTUNLESIK_ADAY",
-      "source": "47d9fef137b07a8febee2038a9f19cff733bbd63",
-      "receivedIn": "4ebbbd0b872af2f27bc9eb8a23d5e338141bcd3d",
-      "deltaCount": 9,
-      "scope": "B25 9 cumulative text paths; raw CAD exact local report, missing Git binaries; B15 open"
+      "source": "58b628c3be5a9b28330d0bdf58dc4976ff1beb35",
+      "receivedIn": "0f134476250d402fee115eabcb5665cb087e7d6f",
+      "deltaCount": 10,
+      "scope": "B27 merged package reference API for four TI PDIP nominal models; no physical pin binding, raw CAD Git transfer open"
     },
     {
       "id": "SCALE-PID",
@@ -143,6 +143,14 @@
       "reportedUniqueDeveloped": 936,
       "reportedAccessibleLessons": 1656,
       "sharedRuntimeOwnership": "Scoped incremental delta inspected; native and remaining historical variants REVIEW"
+    },
+    {
+      "id": "LAB-VISUAL17",
+      "lane": "LAB",
+      "state": "BUTUNLESIK_ADAY",
+      "source": "fe79cab2c21efafbc2ae7dc26156d9757e765619",
+      "receivedIn": "0f134476250d402fee115eabcb5665cb087e7d6f",
+      "scope": "3 exact models and 3 tests; original UI/guide integration and native acceptance open"
     }
   ]
 }

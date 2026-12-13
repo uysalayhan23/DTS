@@ -1,7 +1,7 @@
 {
   "schema": "dts-acceptance-v1",
   "owner": "ANA",
-  "candidate": "4ebbbd0b872af2f27bc9eb8a23d5e338141bcd3d",
+  "candidate": "0f134476250d402fee115eabcb5665cb087e7d6f",
   "historical": {
     "R60": "isolated Windows 10/10; see qa/ana-r60-remote/R60-FINAL-ACCEPTANCE.md",
     "LAB": "13755 historical targeted"
@@ -16,7 +16,8 @@
     "combinedIncremental": "10/10 JavaScript parse via V8 new Function on candidate readback; complete recursive tree zero mismatches; not Node/Windows",
     "ANAIndex": "12 script revision values use exact integrated blob prefixes; reversible byte-equivalent original index; 173 static local reference occurrences, 0 missing; native NOT_RUN",
     "SENNative62": "10/10 targeted model checks with 12 actual readback model modules loaded in V8 CommonJS adapter; exact fractional time, causal arrivals, duplicate timestamp, future collision, valid/invalid asymmetry, context-change. UI native and full regression NOT_RUN.",
-    "LABEDU15": "Exact original R12 source in candidate; 180 static local reference occurrences across 3 edited navigation pages, no missing targets. LAB lane 42 syntax/21 model checks historical only. Native iframe/file:// and legacy notebook compatibility NOT_RUN."
+    "LABEDU15": "Exact original R12 source in candidate; 180 static local reference occurrences across 3 edited navigation pages, no missing targets. LAB lane 42 syntax/21 model checks historical only. Native iframe/file:// and legacy notebook compatibility NOT_RUN.",
+    "B27Visual17": "7/7 syntax via V8; 6 original LAB model/test paths and SCALE merged source exact; six dependencies match LAB evidence; 9 previous SCALE paths unchanged; native and UI NOT_RUN"
   },
   "gates": {
     "fullRegression": "NOT_RUN",
@@ -27,5 +28,5 @@
     "windowsEdge": "NOT_RUN",
     "publication": "NOT_DONE"
   },
-  "notes": "267 distinct source paths, 279 overlay operations. All full gates NOT_RUN."
+  "notes": "273 distinct paths, 287 overlay operations, 5460 files, full tree exact; full gates NOT_RUN"
 }

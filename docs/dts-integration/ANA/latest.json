@@ -4,9 +4,9 @@
   "owner": "Ana dashboard, alt menü bütünleşmesi, navigasyon, ortak depolama, paketleme ve yayın",
   "status": "BUTUNLESIK_ADAY",
   "candidate": {
-    "commit": "4ebbbd0b872af2f27bc9eb8a23d5e338141bcd3d",
-    "tree": "d9c3fe35d080e04600d52901a4d8aeb0bfbd3d7c",
-    "parent": "9aef4d18cc50658548844fa9416f73ebcba7d9e1",
+    "commit": "0f134476250d402fee115eabcb5665cb087e7d6f",
+    "tree": "45a7ecd9c5c8131bb62fc4d8fe577b761209905b",
+    "parent": "4ebbbd0b872af2f27bc9eb8a23d5e338141bcd3d",
     "status": "BUTUNLESIK_ADAY",
     "included": [
       "ANA R60 8-path overlay",
@@ -22,13 +22,15 @@
       "SCALE B25 3 superseding source paths",
       "ANA 12 script revision alignment, unchanged dashboard",
       "Native62 five exact source restorations and R21 chronological + current bound-guard merge",
-      "LAB original EDU15 R12 exact course and ANA LAB sub-menu navigation"
+      "LAB original EDU15 R12 exact course and ANA LAB sub-menu navigation",
+      "SCALE B27 exact ANA merged Arduino reference API; revision token aligned",
+      "LAB VISUAL17 3 original models and 3 original tests; no UI activation"
     ],
     "notPublished": true
   },
-  "history": "docs/dts-integration/ANA/history/4ebbbd0b872af2f27bc9eb8a23d5e338141bcd3d.json",
-  "next": "Recover R13–R54 original LAB source chain, 65 unanchored LAB variants and original SEN Studio/V44/V46; SEC late R27 and SCALE B15/binary CAD/independent workshops. Review 24 LAB original variants (13 absent, 11 differing) for behavior; do not overwrite existing K4. Verify LAB menu, R12 nested iframe file:// and legacy notebook compatibility, full package/regression/native gates. No repeat of 267-path overlay.",
-  "deltaCount": 267,
+  "history": "docs/dts-integration/ANA/history/0f134476250d402fee115eabcb5665cb087e7d6f.json",
+  "next": "Restore original VISUAL17 UI and guides with dependency review; recover LAB remaining 61 variants and R13–R54, SEN Studio/V44/V46, SEC late R27, SCALE B15/binary CAD/independent workshops. Test combined candidate; no repeat of 273 paths.",
+  "deltaCount": 273,
   "base": {
     "commit": "9aef4d18cc50658548844fa9416f73ebcba7d9e1",
     "tree": "0c6eedd0e6071b2d24c53dcb88a58fb8b3614db5"
@@ -42,7 +44,7 @@
     "scaleManifest": "docs/dts-integration/SCALE/carriers/56b5469c5f409d04408ce14e61676fb08a9a5ef6/manifest.json",
     "scaleManifestBlob": "35937ade9345d1907a7a5e760134ad78edf6ef3a",
     "scaleDeltaCount": 6,
-    "scope": "267 distinct source paths, 279 overlay operations. Three new navigation/carrier blobs; original historical course byte-identical. SEN V47 6/6 already identical, not counted again.",
+    "scope": "273 distinct source paths, 287 overlay operations; 5460 files; 0 deletions",
     "incrementalAnchors": [
       {
         "path": "docs/dts-integration/SEN/history/45d6bac432980edd5245f5f9e22eb463e001e3aa.json",
@@ -92,15 +94,33 @@
         "docs/dts-integration/ANA/carriers/4ebbbd0b872af2f27bc9eb8a23d5e338141bcd3d/887a7ef68b1c54ce72b5177bce7089b054dd9191.blob",
         "docs/dts-integration/ANA/carriers/4ebbbd0b872af2f27bc9eb8a23d5e338141bcd3d/e50582380d9960e55663574d99ccb6c426ff9448.blob"
       ]
+    },
+    "b27Visual17Intake": {
+      "lab": {
+        "candidate": "fe79cab2c21efafbc2ae7dc26156d9757e765619",
+        "manifest": "docs/dts-integration/LAB/carriers/fe79cab2c21efafbc2ae7dc26156d9757e765619/manifest.json",
+        "delta": "docs/dts-integration/LAB/carriers/fe79cab2c21efafbc2ae7dc26156d9757e765619/delta.json",
+        "deltaBlob": "0c37ba6995085f33f0d118a2006816dd6d316560",
+        "paths": 6
+      },
+      "scale": {
+        "candidate": "58b628c3be5a9b28330d0bdf58dc4976ff1beb35",
+        "manifest": "docs/dts-integration/SCALE/carriers/58b628c3be5a9b28330d0bdf58dc4976ff1beb35/manifest.json",
+        "manifestBlob": "338ee4168968f7443322796499637cecdb12d0cd",
+        "paths": 1,
+        "alreadyIdentical": 9
+      },
+      "indexAnchor": "docs/dts-integration/ANA/carriers/0f134476250d402fee115eabcb5665cb087e7d6f/b065147d422ad0db498fb625f273af42945c25d9.blob",
+      "scope": "8 changes, 6 additions, 2 replacements; full candidate tree 5460 files, zero mismatch, 273 distinct paths vs original base; syntax 7/7, native NOT_RUN"
     }
   },
   "received": {
-    "LAB": "c27073e831d0fd392a9e6419ef797ad0ad01ac00",
+    "LAB": "fe79cab2c21efafbc2ae7dc26156d9757e765619",
     "SEC": "1b9657cd17f5947cf6b76ef7bca087c369203c86",
     "TUTORIAL": "a65defa06b6e17502e3e13a9175a3ecf12bbfe4e",
     "SEN": "0809bf220a2dda13c4161fc4f8f39d1277bf3b7d",
-    "SCALE": "47d9fef137b07a8febee2038a9f19cff733bbd63"
+    "SCALE": "58b628c3be5a9b28330d0bdf58dc4976ff1beb35"
   },
-  "previousCandidate": "e5961445a821e6b9e990bf54e34c10465630aaa0",
-  "overlayOperations": 279
+  "previousCandidate": "4ebbbd0b872af2f27bc9eb8a23d5e338141bcd3d",
+  "overlayOperations": 287
 }
