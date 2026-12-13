@@ -1,7 +1,7 @@
 {
   "schema": "dts-acceptance-v1",
   "owner": "ANA",
-  "candidate": "fbc6b7a9a0920266c3b53b824e26095bfc878b2f",
+  "candidate": "9515ae76075bb61a10216c56583edaaf132ae995",
   "historical": {
     "R60": "isolated Windows 10/10; see qa/ana-r60-remote/R60-FINAL-ACCEPTANCE.md",
     "LAB": "13755 historical targeted"
@@ -712,6 +712,24 @@
         "SCALE": "8d8a95f3c812372669ebddc05f04b0c8c2e4316b",
         "TUTORIAL": "21b2a420cb84cdc2c0499409169602def4b48fec"
       }
+    },
+    "ana544": {
+      "SEN": {
+        "assertions": 3202,
+        "pass": 3202,
+        "heldSamples": 1539,
+        "environment": "V8 exact specialist test and recursive actual model dependencies; minimal Node adapter",
+        "native": "NOT_RUN"
+      },
+      "SCALE": {
+        "checks": 914,
+        "pass": 914,
+        "mappedDefinitions": 65,
+        "newCP2E": 39,
+        "environment": "V8 actual candidate workspace/library/Arduino/metadata; TR/EN inspector state and negative identity guards",
+        "independentPDF": "NOT_RUN",
+        "native": "NOT_RUN"
+      }
     }
   },
   "gates": {
@@ -723,5 +741,5 @@
     "windowsEdge": "NOT_RUN",
     "publication": "NOT_DONE"
   },
-  "notes": "5522 files; 376 distinct paths; 538 operations; SCALE 35/35, 26 definitions; SEN V64 12/12 assertions; full/native gates NOT_RUN."
+  "notes": "5523 files; 377 distinct paths (one added); 544 operations; SEN 3202/3202 and SCALE 914/914 targeted V8 checks; native/full gates NOT_RUN."
 }

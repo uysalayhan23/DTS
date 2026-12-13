@@ -43,9 +43,9 @@
     }
   ],
   "candidate": {
-    "commit": "fbc6b7a9a0920266c3b53b824e26095bfc878b2f",
-    "tree": "d19d292cd2fc850077a8a47e9e5b5479f40b332e",
-    "parent": "8f0ae0ba55786f74335b79b74d16a5f26200127c",
+    "commit": "9515ae76075bb61a10216c56583edaaf132ae995",
+    "tree": "ca87f127b78b58b5f7e6352b16c2cc3127e146d4",
+    "parent": "fbc6b7a9a0920266c3b53b824e26095bfc878b2f",
     "status": "BUTUNLESIK_ADAY",
     "included": [
       "ANA R60 8-path overlay",
@@ -90,11 +90,12 @@
       "SEC academy HTML/test 2, SCALE B48-B49 1, TUTORIAL AD 1 exact; ANA physical metadata revision",
       "SCALE B50-B52 cumulative exact metadata; ANA index revision",
       "SCALE B53 exact metadata; ANA index revision; EDU11 model tests verified",
-      "SEN V64 two exact files; SCALE B54 exact metadata; ANA index revision"
+      "SEN V64 two exact files; SCALE B54 exact metadata; ANA index revision",
+      "SEN V65 4 exact paths; SCALE B55 1 exact metadata; ANA index revision"
     ],
     "notPublished": true
   },
-  "next": "Check live identities and new specialist deltas. Complete EDU11 remaining DOM hooks/pages split by page, SEC affected suites, SCALE actual app inspector/basis comparisons, SEN R19 actual UI and R18 recovery, TUTORIAL ordered loader and AE. Keep XS112/I12H003 unresolved, FKV-03 user-locked educational size, AG unactivated, recovery and native/full regression/check/gate/package/CRC/CGI gates open. No runtime publication. FINAL LOCKED single transfer.",
+  "next": "Take pending LAB, SEN and SCALE newer latest candidates after three-way source and carrier verification. Complete prior open EDU11 hooks/pages, SEN actual UI, SEC affected suites, SCALE app inspector/basis, TUTORIAL ordered loader/AE, recovery and full/native/package gates. No runtime publication. FINAL LOCKED single transfer.",
   "preservation": {
     "manifest": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/manifest.json",
     "manifestBlob": "d0915979c471d95ef024dc52e68fe559a8bf1f06",
@@ -278,6 +279,59 @@
       "scope": "10 changes, 1 addition, 9 replacements; 5478 files, 295 distinct source paths, 320 overlay operations; 6/6 V8 syntax readback; 206 static local references 0 missing; native NOT_RUN"
     },
     "latestIntake": {
+      "candidate": "9515ae76075bb61a10216c56583edaaf132ae995",
+      "history": "docs/dts-integration/ANA/history/9515ae76075bb61a10216c56583edaaf132ae995.json",
+      "received": {
+        "LAB": "4e087f45fbfe45e697eb647fcc6d51cf1212b791",
+        "SEN": "b05fa1c8340f2130b42bb16bc55e84a36936623c",
+        "SEC": "3e8c606141f7b195f4b8231908be4f67f75a1c9d",
+        "SCALE": "c69e599bf0c07533792e64f13818479f5eb955ec",
+        "TUTORIAL": "21b2a420cb84cdc2c0499409169602def4b48fec"
+      },
+      "scope": {
+        "LAB": "Unchanged; 534 EDU11 model 15/15 historical; remaining hooks/pages native open.",
+        "SEN": "V65 four exact R18 readout files; 3202/3202 V8 minimal Node adapter assertions; 1539 held samples; missing R17 dependency resolved with actual recursive model chain; actual DOM/native not run.",
+        "SEC": "Unchanged; affected full suites remain open.",
+        "SCALE": "B55 exact physical metadata; 914/914 V8 checks on actual combined workspace, library, Arduino and metadata; 65 registered, 39 CP2E (N25/S9/E5); preview-only, no fit/anchors/coordinate credit; first adapter omitted required selection, corrected; independent PDF and actual DOM/native NOT_RUN.",
+        "TUTORIAL": "Unchanged; 35/61 historical, ordered loader/AE open; AG unactivated."
+      },
+      "exact": 5,
+      "merged": 1,
+      "native": "NOT_RUN",
+      "anchors": [
+        {
+          "path": "dist/index.html",
+          "sha": "4a8aa278fdf07a8905932bfb70bbe4ccf03226ec",
+          "anchor": "docs/dts-integration/ANA/carriers/9515ae76075bb61a10216c56583edaaf132ae995/4a8aa278fdf07a8905932bfb70bbe4ccf03226ec.blob"
+        },
+        {
+          "path": "dist/physical-metadata.js",
+          "sha": "ab8ddef8cebce6099754326edeed161c3a6fd98c",
+          "anchor": "docs/dts-integration/ANA/carriers/9515ae76075bb61a10216c56583edaaf132ae995/ab8ddef8cebce6099754326edeed161c3a6fd98c.blob"
+        },
+        {
+          "path": "dist/sensor-lab-sen14r18-model.js",
+          "sha": "36433b22239e12fb8240dfae16f3b6d1c2bf1803",
+          "anchor": "docs/dts-integration/ANA/carriers/9515ae76075bb61a10216c56583edaaf132ae995/36433b22239e12fb8240dfae16f3b6d1c2bf1803.blob"
+        },
+        {
+          "path": "dist/sensor-lab-sen14r18.js",
+          "sha": "b4c357096faafe9633b0c4500a5df37a8de0fb87",
+          "anchor": "docs/dts-integration/ANA/carriers/9515ae76075bb61a10216c56583edaaf132ae995/b4c357096faafe9633b0c4500a5df37a8de0fb87.blob"
+        },
+        {
+          "path": "dist/sensor-lab-sen14r18.html",
+          "sha": "e811d6bbdf70959418573afc444b06f44982c9f6",
+          "anchor": "docs/dts-integration/ANA/carriers/9515ae76075bb61a10216c56583edaaf132ae995/e811d6bbdf70959418573afc444b06f44982c9f6.blob"
+        },
+        {
+          "path": "tests/sensor-lab-sen14r18-channel-readout.test.cjs",
+          "sha": "ca309c279aebda0180ffbfce8db261c778af0258",
+          "anchor": "docs/dts-integration/ANA/carriers/9515ae76075bb61a10216c56583edaaf132ae995/ca309c279aebda0180ffbfce8db261c778af0258.blob"
+        }
+      ]
+    },
+    "previousIntake": {
       "candidate": "fbc6b7a9a0920266c3b53b824e26095bfc878b2f",
       "history": "docs/dts-integration/ANA/history/fbc6b7a9a0920266c3b53b824e26095bfc878b2f.json",
       "received": {
@@ -317,39 +371,6 @@
           "path": "tests/sensor-lab-sen14r19-alarm-log.test.cjs",
           "sha": "feab0563c91cbdf6906f2c6389bd95b11244b567",
           "anchor": "docs/dts-integration/ANA/carriers/fbc6b7a9a0920266c3b53b824e26095bfc878b2f/feab0563c91cbdf6906f2c6389bd95b11244b567.blob"
-        }
-      ]
-    },
-    "previousIntake": {
-      "candidate": "8f0ae0ba55786f74335b79b74d16a5f26200127c",
-      "history": "docs/dts-integration/ANA/history/8f0ae0ba55786f74335b79b74d16a5f26200127c.json",
-      "received": {
-        "LAB": "4e087f45fbfe45e697eb647fcc6d51cf1212b791",
-        "SEN": "da376ccef1c2780c40e84322cdb5119b62e70387",
-        "SEC": "3e8c606141f7b195f4b8231908be4f67f75a1c9d",
-        "SCALE": "f0b571c7490bdf614fdd858f9d707ec12c9c6913",
-        "TUTORIAL": "21b2a420cb84cdc2c0499409169602def4b48fec"
-      },
-      "scope": {
-        "LAB": "Corrected EDU11 exact first 15 model cases executed: 14 passed initially, one V8 dynamic require adapter missing dependency (M.solve). Same failing case rerun with all seven explicit transformer model dependencies passes; 15/15 cases and 41 assertions final. DOM hooks/page tests and native still open.",
-        "SEN": "V63 unchanged; historical 525 evidence.",
-        "SEC": "Unchanged; 530 targeted previous lesson evidence retained; full suites open.",
-        "SCALE": "B53 exact I12H003 12×12×44.5 mm nominal drawing vs overview 46 mm unresolved. 24 mapped definitions, 29/29 actual-source checks; new wrong brand/model/space rejected; no fit/anchors/coordinate credit. Independent PDF/native NOT_RUN; XS112 discrepancy retained.",
-        "TUTORIAL": "Unchanged; 35/61 historical; ordered loader/AE open, AG unactivated."
-      },
-      "exact": 1,
-      "merged": 1,
-      "native": "NOT_RUN",
-      "anchors": [
-        {
-          "path": "dist/index.html",
-          "sha": "388b3dfa033531238d1c8b5401359266149dcede",
-          "anchor": "docs/dts-integration/ANA/carriers/8f0ae0ba55786f74335b79b74d16a5f26200127c/388b3dfa033531238d1c8b5401359266149dcede.blob"
-        },
-        {
-          "path": "dist/physical-metadata.js",
-          "sha": "71938f0f827b4c5c3eef13e5d2ddadff579c906c",
-          "anchor": "docs/dts-integration/ANA/carriers/8f0ae0ba55786f74335b79b74d16a5f26200127c/71938f0f827b4c5c3eef13e5d2ddadff579c906c.blob"
         }
       ]
     }
