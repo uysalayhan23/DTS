@@ -1,7 +1,7 @@
 {
   "schema": "dts-acceptance-v1",
   "owner": "ANA",
-  "candidate": "ac4458559bf33f0de7c0fe2f630d3563b7d6fcaa",
+  "candidate": "bf75b5f28b6e8f1e19ce6a038b47e2a0b36bbbc7",
   "historical": {
     "R60": "isolated Windows 10/10; see qa/ana-r60-remote/R60-FINAL-ACCEPTANCE.md",
     "LAB": "13755 historical targeted"
@@ -157,6 +157,29 @@
         "SCALE": "711ca309b223188bc77284d9dd873b669d6dfcbf",
         "TUTORIAL": "a65defa06b6e17502e3e13a9175a3ecf12bbfe4e"
       }
+    },
+    "ANAEDU15FreeReturn": {
+      "files": 5495,
+      "deltaCount": 333,
+      "overlayOperations": 412,
+      "changes": 7,
+      "added": 1,
+      "replaced": 6,
+      "deleted": 0,
+      "treeMismatch": 0,
+      "syntax": "1/1 V8 test parse; no Node execution",
+      "references": "124/124 static local references across six HTML pages",
+      "structural": "26/26 V8 structural assertions; original K4 return links retained; five LAB menu cards retained",
+      "scope": "Five free workspace links now open isolated tabs with noopener, preserving current R12 tab if the browser permits; each has explicit education return link starting a new session; no solver/storage changes. Native session retention unverified.",
+      "packaging": "Existing package.py allows dist/ paths; no packaging source changes; actual package/CRC NOT_RUN",
+      "native": "NOT_RUN",
+      "sourceCandidates": {
+        "LAB": "2fb1d34d2d27963abe2ba6fa4d9382d3aba7af73",
+        "SEC": "3135c9bae902df756e2646332940bab6d7540f74",
+        "SEN": "98b85caf35c5d4e9b8a36729d8e3d55912ab850b",
+        "SCALE": "711ca309b223188bc77284d9dd873b669d6dfcbf",
+        "TUTORIAL": "a65defa06b6e17502e3e13a9175a3ecf12bbfe4e"
+      }
     }
   },
   "gates": {
@@ -168,5 +191,5 @@
     "windowsEdge": "NOT_RUN",
     "publication": "NOT_DONE"
   },
-  "notes": "5494 files; 332 distinct paths; 405 operations; 3 changes; native NOT_RUN; 15/15 V8 syntax, 9/9 static local links, 24/24 synthetic DOM/structural checks; native NOT_RUN"
+  "notes": "5495 files; 333 distinct paths; 412 operations; 7 changes; native NOT_RUN; 26/26 structural, 124/124 local refs, native NOT_RUN"
 }

@@ -43,9 +43,9 @@
     }
   ],
   "candidate": {
-    "commit": "ac4458559bf33f0de7c0fe2f630d3563b7d6fcaa",
-    "tree": "dae218c5541edc60207591b6b7c45764e5ac520d",
-    "parent": "3e5b15f494c984b7e018aed182e20a4d1ce7b990",
+    "commit": "bf75b5f28b6e8f1e19ce6a038b47e2a0b36bbbc7",
+    "tree": "93fc36db2390e76e38c88116799dc511a9af92e0",
+    "parent": "ac4458559bf33f0de7c0fe2f630d3563b7d6fcaa",
     "status": "BUTUNLESIK_ADAY",
     "included": [
       "ANA R60 8-path overlay",
@@ -75,11 +75,12 @@
       "SCALE B34 exact physical metadata plus ANA opt-in DIP body/nominal PCB grid and six WAZ5 view-local reference inspector; no physical anchors or scene mutation",
       "LAB 17 exact incremental paths: EDU08 main transformer, EDU10 live explanations, EDU13 prediction, EDU14 main profiles and tests; SEC academy study mapping fail-closed; SCALE B35 rail terminal envelope API; ANA revision alignment",
       "LAB EDU01–07 2 exact paths; SEN V53 3; SEC V8 7 across two candidates; SCALE B36 exact API + ANA B35/B36 read-only inspector and revision alignment",
-      "ANA EDU15 navigation: five direct original R12 guided workshops and five current free experiment links; original R12 source anchored; 3 paths"
+      "ANA EDU15 navigation: five direct original R12 guided workshops and five current free experiment links; original R12 source anchored; 3 paths",
+      "ANA EDU15 free workspace separate tabs + explicit return links on five existing screens; 7 paths"
     ],
     "notPublished": true
   },
-  "next": "Recover newly accessible LAB EDU15 R13–R54 original archives, prioritizing terminal workshop; no repeat of same unsuccessful Library title search unless new evidence. Reconcile remaining standalone EDU01–07 lesson blocks/EDU04 dynamic hooks with LAB lane and take new candidates. SEN Studio/V44/V46 and 23 labs, SEC late R27, SCALE B15/raw CAD and independent PID/PLC/Motor/ACDC remain open. Full regression, package/CRC and native Windows/Edge gates open.",
+  "next": "Take new lane candidates; prioritize LAB remaining standalone EDU01–07 and EDU04 dynamic hooks, and recover EDU15 R13–R54 only from new source evidence. Next ANA independent task: inspect SEN original 23-lab route coverage and canonical dashboard links, without replacing expert models. Preserve all gates and historical open backlog.",
   "preservation": {
     "manifest": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/manifest.json",
     "manifestBlob": "d0915979c471d95ef024dc52e68fe559a8bf1f06",
@@ -89,7 +90,7 @@
     "scaleManifest": "docs/dts-integration/SCALE/carriers/56b5469c5f409d04408ce14e61676fb08a9a5ef6/manifest.json",
     "scaleManifestBlob": "35937ade9345d1907a7a5e760134ad78edf6ef3a",
     "scaleDeltaCount": 6,
-    "scope": "5494 files; 332 distinct paths; 405 operations; 3 changes; native NOT_RUN",
+    "scope": "5495 files; 333 distinct paths; 412 operations; 7 changes; native NOT_RUN",
     "incrementalAnchors": [
       {
         "path": "docs/dts-integration/SEN/history/45d6bac432980edd5245f5f9e22eb463e001e3aa.json",
@@ -262,39 +263,59 @@
       ],
       "scope": "10 changes, 1 addition, 9 replacements; 5478 files, 295 distinct source paths, 320 overlay operations; 6/6 V8 syntax readback; 206 static local references 0 missing; native NOT_RUN"
     },
-    "latestANAHistory": "docs/dts-integration/ANA/history/ac4458559bf33f0de7c0fe2f630d3563b7d6fcaa.json",
+    "latestANAHistory": "docs/dts-integration/ANA/history/bf75b5f28b6e8f1e19ce6a038b47e2a0b36bbbc7.json",
     "latestIntake": {
       "anchors": [
         {
-          "path": "dist/lab-k4/education/edu15-r12.html",
-          "anchor": "docs/dts-integration/ANA/carriers/ac4458559bf33f0de7c0fe2f630d3563b7d6fcaa/c0b8652e038631b2f14ce2d4fb17f70b8ffcbb97.blob",
-          "sha": "c0b8652e038631b2f14ce2d4fb17f70b8ffcbb97"
-        },
-        {
           "path": "dist/lab-k4/education/index.html",
-          "anchor": "docs/dts-integration/ANA/carriers/ac4458559bf33f0de7c0fe2f630d3563b7d6fcaa/7442df704162960ed117a00364f0d8d31a7b05a2.blob",
-          "sha": "7442df704162960ed117a00364f0d8d31a7b05a2"
+          "anchor": "docs/dts-integration/ANA/carriers/bf75b5f28b6e8f1e19ce6a038b47e2a0b36bbbc7/5999b23a570c2bf7a70c1320c9d1fa63125fb5d9.blob",
+          "sha": "5999b23a570c2bf7a70c1320c9d1fa63125fb5d9"
         },
         {
-          "path": "tests/ana-edu15-workspace-routes.test.cjs",
-          "anchor": "docs/dts-integration/ANA/carriers/ac4458559bf33f0de7c0fe2f630d3563b7d6fcaa/963a9aa0e9efeb2453d77adf29b72f3386dbe717.blob",
-          "sha": "963a9aa0e9efeb2453d77adf29b72f3386dbe717"
+          "path": "dist/tutorial-labs-dynamic-motor.html",
+          "anchor": "docs/dts-integration/ANA/carriers/bf75b5f28b6e8f1e19ce6a038b47e2a0b36bbbc7/bdee8a4a19d1c1d0334cf28b420cc00dfe977af7.blob",
+          "sha": "bdee8a4a19d1c1d0334cf28b420cc00dfe977af7"
+        },
+        {
+          "path": "dist/tutorial-labs-magnetics.html",
+          "anchor": "docs/dts-integration/ANA/carriers/bf75b5f28b6e8f1e19ce6a038b47e2a0b36bbbc7/8fe4ff458f14a28933dba224a7299e2033eb51aa.blob",
+          "sha": "8fe4ff458f14a28933dba224a7299e2033eb51aa"
+        },
+        {
+          "path": "dist/tutorial-labs-threephase.html",
+          "anchor": "docs/dts-integration/ANA/carriers/bf75b5f28b6e8f1e19ce6a038b47e2a0b36bbbc7/29607da4412925002433ce5b16d5cf4ee0a1e9e1.blob",
+          "sha": "29607da4412925002433ce5b16d5cf4ee0a1e9e1"
+        },
+        {
+          "path": "dist/tutorial-labs-vector-lesson.html",
+          "anchor": "docs/dts-integration/ANA/carriers/bf75b5f28b6e8f1e19ce6a038b47e2a0b36bbbc7/6945a6afe4ad870de174f492d734acbeb4e06aa1.blob",
+          "sha": "6945a6afe4ad870de174f492d734acbeb4e06aa1"
+        },
+        {
+          "path": "dist/tutorial-labs-wiring.html",
+          "anchor": "docs/dts-integration/ANA/carriers/bf75b5f28b6e8f1e19ce6a038b47e2a0b36bbbc7/77b93fea35d29491c234b0e50df6abe168211917.blob",
+          "sha": "77b93fea35d29491c234b0e50df6abe168211917"
+        },
+        {
+          "path": "tests/ana-edu15-free-return.test.cjs",
+          "anchor": "docs/dts-integration/ANA/carriers/bf75b5f28b6e8f1e19ce6a038b47e2a0b36bbbc7/f846d470bb33fdb50ae21e177632c230cca39faf.blob",
+          "sha": "f846d470bb33fdb50ae21e177632c230cca39faf"
         }
       ],
       "evidence": {
-        "files": 5494,
-        "deltaCount": 332,
-        "overlayOperations": 405,
-        "changes": 3,
+        "files": 5495,
+        "deltaCount": 333,
+        "overlayOperations": 412,
+        "changes": 7,
         "added": 1,
-        "replaced": 2,
+        "replaced": 6,
         "deleted": 0,
         "treeMismatch": 0,
-        "syntax": "15/15 V8 parse (14 course scripts, 1 test); test file not run in Node",
-        "references": "9/9 wrapper local references, zero missing",
-        "fixture": "24/24 V8 synthetic DOM and structural checks; all five original embedded workshop HTML payloads byte-identical; open/back/focus/sandbox tested",
-        "lab": "ANA navigation only: optional direct access to five original R12 guided workshops without completing or awarding novice course progress; five current free experiment links in existing education wrapper; no new main/LAB card, no solver/storage changes. Original unmodified R12 preserved at docs/dts-integration/LAB/carriers/c27073e831d0fd392a9e6419ef797ad0ad01ac00/original/R12/DTS-LAB-Ilk-Dersler-R12.html",
-        "archiveSearch": "Library title search found only R11/R12 HTML; later R13–R54 source not recovered; candidate recursive tree no later EDU15 source found.",
+        "syntax": "1/1 V8 test parse; no Node execution",
+        "references": "124/124 static local references across six HTML pages",
+        "structural": "26/26 V8 structural assertions; original K4 return links retained; five LAB menu cards retained",
+        "scope": "Five free workspace links now open isolated tabs with noopener, preserving current R12 tab if the browser permits; each has explicit education return link starting a new session; no solver/storage changes. Native session retention unverified.",
+        "packaging": "Existing package.py allows dist/ paths; no packaging source changes; actual package/CRC NOT_RUN",
         "native": "NOT_RUN",
         "sourceCandidates": {
           "LAB": "2fb1d34d2d27963abe2ba6fa4d9382d3aba7af73",

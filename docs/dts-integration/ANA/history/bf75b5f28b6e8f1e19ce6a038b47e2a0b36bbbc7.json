@@ -1,0 +1,221 @@
+{
+  "schema": "dts-ana-history-v1",
+  "candidate": {
+    "commit": "bf75b5f28b6e8f1e19ce6a038b47e2a0b36bbbc7",
+    "tree": "93fc36db2390e76e38c88116799dc511a9af92e0",
+    "parent": "ac4458559bf33f0de7c0fe2f630d3563b7d6fcaa",
+    "status": "BUTUNLESIK_ADAY",
+    "included": [
+      "ANA R60 8-path overlay",
+      "LAB K4 62-path overlay",
+      "SEC academy 57-path overlay",
+      "TUTORIAL 59-path overlay for shared ownership review",
+      "SEN R21 3-path overlay",
+      "SCALE B23 exact six-path overlay",
+      "SEN 52 historical tests/docs",
+      "SEC R27 3 resistor runtime paths",
+      "SCALE B24 5 incremental paths",
+      "TUTORIAL 10 incremental paths (5 shared runtime, 5 tests)",
+      "SCALE B25 3 superseding source paths",
+      "ANA 12 script revision alignment, unchanged dashboard",
+      "Native62 five exact source restorations and R21 chronological + current bound-guard merge",
+      "LAB original EDU15 R12 exact course and ANA LAB sub-menu navigation",
+      "SCALE B27 exact ANA merged Arduino reference API; revision token aligned",
+      "LAB VISUAL17 3 original models and 3 original tests; no UI activation",
+      "LAB VISUAL17 16 paths (13 exact, 3 navigation-adapted), three LAB menu links",
+      "SEN V49 calibration/reference loss, 4 exact paths",
+      "SCALE B28 merged reference API 11 models/160 pins; index revision",
+      "LAB historical EDU01/EDU11 motor and transformer diagnostics explanations; live evidence hooks restored; preserved newer K4 evidence comparison and wave scaling",
+      "SEN V50 R19 optional three-channel causal matching four exact paths; V49 four paths not repeated",
+      "SCALE B29 reference-only datum API 11 models/160 markers; Arduino revision aligned",
+      "LAB EDU14 standalone profile activation 12 HTML (10 exact, 2 reversible additive merges) and 1 test; SEN V51 3 exact paths / four recovered lessons; V50 4 exact already integrated",
+      "LAB 22 exact EDU08/09/12 and VISUAL15/16 recovery paths, prior EDU14 retained; SEN V52 3 exact R20 UI paths; SCALE B33 compatible ANA reference-only merge + index revision",
+      "SCALE B34 exact physical metadata plus ANA opt-in DIP body/nominal PCB grid and six WAZ5 view-local reference inspector; no physical anchors or scene mutation",
+      "LAB 17 exact incremental paths: EDU08 main transformer, EDU10 live explanations, EDU13 prediction, EDU14 main profiles and tests; SEC academy study mapping fail-closed; SCALE B35 rail terminal envelope API; ANA revision alignment",
+      "LAB EDU01–07 2 exact paths; SEN V53 3; SEC V8 7 across two candidates; SCALE B36 exact API + ANA B35/B36 read-only inspector and revision alignment",
+      "ANA EDU15 navigation: five direct original R12 guided workshops and five current free experiment links; original R12 source anchored; 3 paths",
+      "ANA EDU15 free workspace separate tabs + explicit return links on five existing screens; 7 paths"
+    ],
+    "notPublished": true
+  },
+  "previousCandidate": "ac4458559bf33f0de7c0fe2f630d3563b7d6fcaa",
+  "base": {
+    "commit": "9aef4d18cc50658548844fa9416f73ebcba7d9e1",
+    "tree": "0c6eedd0e6071b2d24c53dcb88a58fb8b3614db5"
+  },
+  "received": {
+    "LAB": "2fb1d34d2d27963abe2ba6fa4d9382d3aba7af73",
+    "SEC": "3135c9bae902df756e2646332940bab6d7540f74",
+    "SEN": "98b85caf35c5d4e9b8a36729d8e3d55912ab850b",
+    "SCALE": "711ca309b223188bc77284d9dd873b669d6dfcbf",
+    "TUTORIAL": "a65defa06b6e17502e3e13a9175a3ecf12bbfe4e"
+  },
+  "deltaCount": 333,
+  "overlayOperations": 412,
+  "changes": [
+    {
+      "lane": "ANA",
+      "path": "dist/lab-k4/education/index.html",
+      "before": {
+        "sha": "7442df704162960ed117a00364f0d8d31a7b05a2",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "5999b23a570c2bf7a70c1320c9d1fa63125fb5d9",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "lane": "ANA",
+      "path": "dist/tutorial-labs-dynamic-motor.html",
+      "before": {
+        "sha": "3760e4578d6e40e86d73d3f9d47a80ac54672d29",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "bdee8a4a19d1c1d0334cf28b420cc00dfe977af7",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "lane": "ANA",
+      "path": "dist/tutorial-labs-magnetics.html",
+      "before": {
+        "sha": "aba4b9eb0eee409f3a03d4a799f6ffe3106b0bcb",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "8fe4ff458f14a28933dba224a7299e2033eb51aa",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "lane": "ANA",
+      "path": "dist/tutorial-labs-threephase.html",
+      "before": {
+        "sha": "3437ed7d3d44a16dc0a5e193a8d235216aa844c9",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "29607da4412925002433ce5b16d5cf4ee0a1e9e1",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "lane": "ANA",
+      "path": "dist/tutorial-labs-vector-lesson.html",
+      "before": {
+        "sha": "b630d7f07ebe054459eb8df489773ea78d393e61",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "6945a6afe4ad870de174f492d734acbeb4e06aa1",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "lane": "ANA",
+      "path": "dist/tutorial-labs-wiring.html",
+      "before": {
+        "sha": "5dca1603c666dc7eff12385d7cd5a2698bc41164",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "77b93fea35d29491c234b0e50df6abe168211917",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "lane": "ANA",
+      "path": "tests/ana-edu15-free-return.test.cjs",
+      "before": null,
+      "after": {
+        "sha": "f846d470bb33fdb50ae21e177632c230cca39faf",
+        "mode": "100644",
+        "type": "blob"
+      }
+    }
+  ],
+  "evidence": {
+    "files": 5495,
+    "deltaCount": 333,
+    "overlayOperations": 412,
+    "changes": 7,
+    "added": 1,
+    "replaced": 6,
+    "deleted": 0,
+    "treeMismatch": 0,
+    "syntax": "1/1 V8 test parse; no Node execution",
+    "references": "124/124 static local references across six HTML pages",
+    "structural": "26/26 V8 structural assertions; original K4 return links retained; five LAB menu cards retained",
+    "scope": "Five free workspace links now open isolated tabs with noopener, preserving current R12 tab if the browser permits; each has explicit education return link starting a new session; no solver/storage changes. Native session retention unverified.",
+    "packaging": "Existing package.py allows dist/ paths; no packaging source changes; actual package/CRC NOT_RUN",
+    "native": "NOT_RUN",
+    "sourceCandidates": {
+      "LAB": "2fb1d34d2d27963abe2ba6fa4d9382d3aba7af73",
+      "SEC": "3135c9bae902df756e2646332940bab6d7540f74",
+      "SEN": "98b85caf35c5d4e9b8a36729d8e3d55912ab850b",
+      "SCALE": "711ca309b223188bc77284d9dd873b669d6dfcbf",
+      "TUTORIAL": "a65defa06b6e17502e3e13a9175a3ecf12bbfe4e"
+    }
+  },
+  "openGates": {
+    "fullRegression": "NOT_RUN",
+    "check": "NOT_RUN",
+    "lessonGate": "NOT_RUN",
+    "package": "NOT_RUN",
+    "crc": "NOT_RUN",
+    "windowsEdge": "NOT_RUN",
+    "publication": "NOT_DONE"
+  },
+  "next": "Take new lane candidates; prioritize LAB remaining standalone EDU01–07 and EDU04 dynamic hooks, and recover EDU15 R13–R54 only from new source evidence. Next ANA independent task: inspect SEN original 23-lab route coverage and canonical dashboard links, without replacing expert models. Preserve all gates and historical open backlog.",
+  "anchors": [
+    {
+      "path": "dist/lab-k4/education/index.html",
+      "anchor": "docs/dts-integration/ANA/carriers/bf75b5f28b6e8f1e19ce6a038b47e2a0b36bbbc7/5999b23a570c2bf7a70c1320c9d1fa63125fb5d9.blob",
+      "sha": "5999b23a570c2bf7a70c1320c9d1fa63125fb5d9"
+    },
+    {
+      "path": "dist/tutorial-labs-dynamic-motor.html",
+      "anchor": "docs/dts-integration/ANA/carriers/bf75b5f28b6e8f1e19ce6a038b47e2a0b36bbbc7/bdee8a4a19d1c1d0334cf28b420cc00dfe977af7.blob",
+      "sha": "bdee8a4a19d1c1d0334cf28b420cc00dfe977af7"
+    },
+    {
+      "path": "dist/tutorial-labs-magnetics.html",
+      "anchor": "docs/dts-integration/ANA/carriers/bf75b5f28b6e8f1e19ce6a038b47e2a0b36bbbc7/8fe4ff458f14a28933dba224a7299e2033eb51aa.blob",
+      "sha": "8fe4ff458f14a28933dba224a7299e2033eb51aa"
+    },
+    {
+      "path": "dist/tutorial-labs-threephase.html",
+      "anchor": "docs/dts-integration/ANA/carriers/bf75b5f28b6e8f1e19ce6a038b47e2a0b36bbbc7/29607da4412925002433ce5b16d5cf4ee0a1e9e1.blob",
+      "sha": "29607da4412925002433ce5b16d5cf4ee0a1e9e1"
+    },
+    {
+      "path": "dist/tutorial-labs-vector-lesson.html",
+      "anchor": "docs/dts-integration/ANA/carriers/bf75b5f28b6e8f1e19ce6a038b47e2a0b36bbbc7/6945a6afe4ad870de174f492d734acbeb4e06aa1.blob",
+      "sha": "6945a6afe4ad870de174f492d734acbeb4e06aa1"
+    },
+    {
+      "path": "dist/tutorial-labs-wiring.html",
+      "anchor": "docs/dts-integration/ANA/carriers/bf75b5f28b6e8f1e19ce6a038b47e2a0b36bbbc7/77b93fea35d29491c234b0e50df6abe168211917.blob",
+      "sha": "77b93fea35d29491c234b0e50df6abe168211917"
+    },
+    {
+      "path": "tests/ana-edu15-free-return.test.cjs",
+      "anchor": "docs/dts-integration/ANA/carriers/bf75b5f28b6e8f1e19ce6a038b47e2a0b36bbbc7/f846d470bb33fdb50ae21e177632c230cca39faf.blob",
+      "sha": "f846d470bb33fdb50ae21e177632c230cca39faf"
+    }
+  ]
+}
