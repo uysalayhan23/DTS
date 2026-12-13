@@ -1,0 +1,28 @@
+{
+  "schema": "dts-lab-targeted-evidence-v1",
+  "candidate": {
+    "commit": "ea8b36dbde4809de23548fc295238ffd57d62d91",
+    "tree": "adf3293a8f4dfa63d595060d236a868d5ae9f58c",
+    "parent": "0ec645fa63a9d6e1a9e44790e2b5c56e647890aa"
+  },
+  "base": {
+    "commit": "0ec645fa63a9d6e1a9e44790e2b5c56e647890aa",
+    "tree": "a77377df96106394b1c319c851996ec6367f60bc"
+  },
+  "method": "Actual standalone wiring UI and model, synthetic DOM V8",
+  "baseline": {
+    "passed": 1,
+    "failed": 1
+  },
+  "patched": {
+    "passed": 2,
+    "failed": 0
+  },
+  "sourceReadback": {
+    "passed": 2,
+    "total": 2,
+    "reverseExact": true,
+    "appendOnly": true
+  },
+  "native": "NOT_RUN"
+}

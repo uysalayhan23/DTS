@@ -1,0 +1,35 @@
+{
+  "schema": "dts-lab-candidate-carrier-v1",
+  "candidate": {
+    "commit": "ea8b36dbde4809de23548fc295238ffd57d62d91",
+    "tree": "adf3293a8f4dfa63d595060d236a868d5ae9f58c",
+    "parent": "0ec645fa63a9d6e1a9e44790e2b5c56e647890aa"
+  },
+  "previousManifest": "docs/dts-integration/LAB/carriers/0ec645fa63a9d6e1a9e44790e2b5c56e647890aa/manifest.json",
+  "previousManifestBlob": "9b91296a66caace55ac2cb0cf0c1256d5b7a66d7",
+  "originalVariantsPreserved": 89,
+  "entries": [
+    {
+      "path": "dist/tutorial-labs-wiring.js",
+      "sha": "303c63dfe4c2dd7c81a6ad453f02cd3b8d4ec9f8",
+      "mode": "100644",
+      "type": "blob",
+      "carrier": "docs/dts-integration/LAB/carriers/ea8b36dbde4809de23548fc295238ffd57d62d91/303c63dfe4c2dd7c81a6ad453f02cd3b8d4ec9f8.blob",
+      "originalBlob": "48fcd4ce39cc40e01c324c7aad0bfc0b9fc9447c",
+      "sourceKind": "detached terminal callback isolation"
+    },
+    {
+      "path": "tests/tutorial-labs-wiring-stale-controls.test.cjs",
+      "sha": "9838178aaaeb6fb31df7c868a9747650b16e727b",
+      "mode": "100644",
+      "type": "blob",
+      "carrier": "docs/dts-integration/LAB/carriers/ea8b36dbde4809de23548fc295238ffd57d62d91/9838178aaaeb6fb31df7c868a9747650b16e727b.blob",
+      "originalBlob": "912fd664a1e22b55ed9046f66ab7c2f45baf8846",
+      "sourceKind": "append-only regression"
+    }
+  ],
+  "archive": {
+    "name": "DTS-LAB-Gecmis-Kazanimlar-R11-R12-Kurtarma.zip",
+    "sha256": "532d25e3ab08e7cf0362cd51b4ac1546aabc4402c21d619b1e06fe525194fde8"
+  }
+}
