@@ -4,18 +4,18 @@
   "owner": "1686 dersin kaynak temelli toplu geliştirilmesi",
   "status": "ADAY",
   "candidate": {
-    "commit": "daace74ac5ad136c275f646a32af2ec8f885c1df",
-    "tree": "53d546babb918ee19beb9f6699c231e2a11b5602",
-    "parent": "ec15b5c36966ea8e06a7d258866a098ba1cf6684"
+    "commit": "e5163dc032c8c67c8750b11414e5ad08279da9f2",
+    "tree": "1a9f901b4350b2abbeabd3bbbd4249273d441eb7",
+    "parent": "daace74ac5ad136c275f646a32af2ec8f885c1df"
   },
-  "history": "docs/dts-integration/TUTORIAL/history/daace74ac5ad136c275f646a32af2ec8f885c1df.json",
-  "historyBlob": "dc02890301d68a94e31866ff6ef96a59c1c4423a",
-  "deltaCount": 70,
+  "history": "docs/dts-integration/TUTORIAL/history/e5163dc032c8c67c8750b11414e5ad08279da9f2.json",
+  "historyBlob": "5734a61930b59391225e7dafd3ed6f13fa67275a",
+  "deltaCount": 71,
   "reportedUniqueDeveloped": 936,
   "actualSourceComparisonChangedCount": 936,
-  "previousCandidate": "ec15b5c36966ea8e06a7d258866a098ba1cf6684",
+  "previousCandidate": "daace74ac5ad136c275f646a32af2ec8f885c1df",
   "receivedIn": null,
-  "next": "BATCH06: inspect actual Z-layer oscillator-filter-apps-src-01 graph conversion conflict and all related Z rows; preserve existing authored topology and guide, test positive and negative, continue from 29/61. New unique count unchanged; 20–50 undeveloped lessons pending. Do not bypass guards or duplicate overlays. ANA intake from actual latest only; HP31 native separate blocked. V1.1 LOCKED.",
+  "next": "BATCH07: inspect actual AA-layer oscillator-filter-apps-src-11 mismatch and all related AA rows, preserve authored concept and source graph; test positive and negative, continue from 30/61. New unique count unchanged; 20–50 undeveloped lessons pending. Do not bypass guards or duplicate overlays. ANA intake from actual latest only; HP31 native separate blocked. V1.1 LOCKED.",
   "incrementalDeltaCount": 1,
   "previousReceivedIn": "b64113077970214ac4bfa9dfee53cf796187c14e",
   "preservation": {
@@ -314,6 +314,40 @@
         "path": "dist/tutorial-opamp-source-batch-y.js",
         "sha256": "c8720d99d820c94157dfc8f6a980f647154a4b80847c50eda8392a8139dcbd69",
         "bytes": 14946
+      }
+    ]
+  },
+  "batch06": {
+    "candidate": "e5163dc032c8c67c8750b11414e5ad08279da9f2",
+    "sourceCarrierRoot": "docs/dts-integration/TUTORIAL/carriers/e5163dc032c8c67c8750b11414e5ad08279da9f2/",
+    "tests": [
+      {
+        "id": "OSCILLATOR-Z-AUTHORED-COMPAT",
+        "result": "PASS",
+        "environment": "V8 actual ordered source execution; 61 path/SHA references matched candidate tree",
+        "positive": "Five authored oscillator concept cards 01–05 and all project objects unchanged; zero wires, reference-only and no physical acceptance retained",
+        "negative": "5/5: altered quiz answer, device type, referenceOnly flag, guide and physical acceptance rejected"
+      },
+      {
+        "id": "FULL-ORDERED-LAYER-PROBE",
+        "result": "PARTIAL_FAIL",
+        "environment": "V8 direct source execution; not browser or Node",
+        "executed": 30,
+        "total": 61,
+        "failedPath": "dist/tutorial-oscillator-filter-truth-batch-aa.js",
+        "error": "Locked oscillator/filter source not matched oscillator-filter-apps-src-11",
+        "native": "NOT_RUN"
+      }
+    ],
+    "priorHistory": "docs/dts-integration/TUTORIAL/history/daace74ac5ad136c275f646a32af2ec8f885c1df.json",
+    "priorHistoryBlob": "dc02890301d68a94e31866ff6ef96a59c1c4423a",
+    "fullLoader": "FAIL_30_OF_61",
+    "native": "NOT_RUN",
+    "sourceSHA256": [
+      {
+        "path": "dist/tutorial-oscillator-source-batch-z.js",
+        "sha256": "c4eb0e39532063fe7bed57e30b3414a1211c1e3e9ec62294fff0109055f03392",
+        "bytes": 15781
       }
     ]
   }
