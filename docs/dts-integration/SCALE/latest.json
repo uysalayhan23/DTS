@@ -4,28 +4,28 @@
   "owner": "Fiziksel ölçüler, terminal geometrisi, kütüphane ve çalışma uzayı oranları",
   "status": "ADAY",
   "candidate": {
-    "commit": "47d9fef137b07a8febee2038a9f19cff733bbd63",
-    "tree": "681d49d9c39e457985aa710bf689db4084971c0c",
-    "parent": "6dff5a7bb6af5baacaf3e82427d87dd541c9b1f3"
+    "commit": "58b628c3be5a9b28330d0bdf58dc4976ff1beb35",
+    "tree": "fa9f3f81276a85be30d7c83ed45b3d86c01bca6d",
+    "parent": "47d9fef137b07a8febee2038a9f19cff733bbd63"
   },
   "base": {
     "commit": "b2c7d6534a0427d99fafa1db155d1d89fbbb820f",
     "tree": "076cd1de72c66111366f3b4627f65e412ffe80f4"
   },
-  "history": "docs/dts-integration/SCALE/history/47d9fef137b07a8febee2038a9f19cff733bbd63.json",
-  "historyBlob": "298b8aea41e315fbd4d49d271066c8593379d1c6",
-  "previousCandidate": "6dff5a7bb6af5baacaf3e82427d87dd541c9b1f3",
-  "previousHistory": "docs/dts-integration/SCALE/history/6dff5a7bb6af5baacaf3e82427d87dd541c9b1f3.json",
-  "deltaCount": 9,
+  "history": "docs/dts-integration/SCALE/history/58b628c3be5a9b28330d0bdf58dc4976ff1beb35.json",
+  "historyBlob": "d06a3c1e004501e0ef91d500d68dd004a3279d4a",
+  "previousCandidate": "47d9fef137b07a8febee2038a9f19cff733bbd63",
+  "previousHistory": "docs/dts-integration/SCALE/history/47d9fef137b07a8febee2038a9f19cff733bbd63.json",
+  "deltaCount": 10,
   "delta": {
-    "path": "docs/dts-integration/SCALE/carriers/47d9fef137b07a8febee2038a9f19cff733bbd63/manifest.json",
-    "blob": "9c11ee26dd42ae786c088319aefb8450d7e02595"
+    "path": "docs/dts-integration/SCALE/carriers/58b628c3be5a9b28330d0bdf58dc4976ff1beb35/manifest.json",
+    "blob": "338ee4168968f7443322796499637cecdb12d0cd"
   },
   "preservation": {
-    "manifest": "docs/dts-integration/SCALE/carriers/47d9fef137b07a8febee2038a9f19cff733bbd63/manifest.json",
-    "previousManifest": "docs/dts-integration/SCALE/carriers/6dff5a7bb6af5baacaf3e82427d87dd541c9b1f3/manifest.json",
-    "scope": "3 new exact text carriers; six prior anchors; raw binaries recovered locally and reproducible from historical artifact, not anchored in Git or Library."
+    "manifest": "docs/dts-integration/SCALE/carriers/58b628c3be5a9b28330d0bdf58dc4976ff1beb35/manifest.json",
+    "previousManifest": "docs/dts-integration/SCALE/carriers/47d9fef137b07a8febee2038a9f19cff733bbd63/manifest.json",
+    "scope": "10 cumulative exact source carriers plus separately tested ANA merged Arduino library variant; historical CAD binary transfer still open."
   },
-  "scope": "B16-B24 plus B25 exact historical lossless STEP ZIP metadata and recovery status; three raw binaries recovered locally, not Git/runtime packaged; B15 open",
-  "next": "ANA receive only pending delta from recorded prior receipt; verify binary package transfer. Continue B15 original 95 patches/21 blocks and independent PID/PLC/motor/ACDC source/entry recovery; do not redo CAD acquisition."
+  "scope": "B16-B25 plus R12 B27 new manufacturer-backed four TI PDIP nominal reference models, not original B15 or final physical scale closure",
+  "next": "Verify exact manufacturer package drawings for MAX485/MAX232/MAX7219/MCP23017/TLP521 variants and transverse row coordinates; then propose versioned material view with ANA ownership, preserving legacy wiring. Original B15 archive remains missing; no repeat of blind search."
 }
