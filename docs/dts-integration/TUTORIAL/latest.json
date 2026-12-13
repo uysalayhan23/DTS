@@ -4,20 +4,20 @@
   "owner": "1686 dersin kaynak temelli toplu geliştirilmesi",
   "status": "ADAY",
   "candidate": {
-    "commit": "5ea7a33674550a7e6683f959b75e0a573cf4c9ca",
-    "tree": "26db5a3e6871f8e5de20378aa596d7ca48db9558",
-    "parent": "a65defa06b6e17502e3e13a9175a3ecf12bbfe4e"
+    "commit": "a28ea1711c5cf269bf796ea4307f81d964a8f63a",
+    "tree": "a08b5a12baed7e9d3be9d1d0e80692443ae2a5e3",
+    "parent": "5ea7a33674550a7e6683f959b75e0a573cf4c9ca"
   },
-  "history": "docs/dts-integration/TUTORIAL/history/5ea7a33674550a7e6683f959b75e0a573cf4c9ca.json",
-  "historyBlob": "19a3aad2bed0a693197744e227c0cecd5533c1fc",
-  "deltaCount": 65,
+  "history": "docs/dts-integration/TUTORIAL/history/a28ea1711c5cf269bf796ea4307f81d964a8f63a.json",
+  "historyBlob": "17514b4929ab3f929268dc399a36d8d530a6d253",
+  "deltaCount": 67,
   "reportedUniqueDeveloped": 936,
   "actualSourceComparisonChangedCount": 936,
-  "previousCandidate": "a65defa06b6e17502e3e13a9175a3ecf12bbfe4e",
+  "previousCandidate": "5ea7a33674550a7e6683f959b75e0a573cf4c9ca",
   "receivedIn": null,
-  "next": "Continue from the new 2-path candidate. Full 61-layer curriculum load is NOT_RUN because connector limit prevented a single full execution; 19 actual layers ran successfully in sequence. Verify remaining layers without bypassing validation; preserve current 18 affected lesson IDs, then select 20–50 genuinely undeveloped source-based lessons, keeping 936 reported historical count until full comparison. ANA receives only two incremental paths, updates cache keys if needed, owns integrated publication. HP31 native transfer gate remains BLOCKED separately; do not repeat identical archive scans. No COMPLETE or runtime release while gates open.",
+  "next": "BATCH03: first resolve actual source quiz collision in tutorial-sensor-source-batch-w.js (sensor-analog-apps-src-11) by preserving exact previously authored source lesson, not disabling guards. Use original candidate and test targeted positive/negative cases. Continue from 26/61 layer checkpoint; full ordered execution still FAIL. No duplicate previous delta. Then 20–50 real undeveloped source-based lessons; 936 historical count unchanged. HP31 local native transfer separately BLOCKED. Use V1.1 LOCKED exactly once in separate handoff; no automation changes.",
   "incrementalDeltaCount": 2,
-  "previousReceivedIn": "405383463273032e7c3114580be06583f1f064aa",
+  "previousReceivedIn": "b64113077970214ac4bfa9dfee53cf796187c14e",
   "preservation": {
     "manifest": "docs/dts-integration/TUTORIAL/carriers/a65defa06b6e17502e3e13a9175a3ecf12bbfe4e/manifest.json",
     "manifestBlob": "12e7ec8e445dfc10c7791962bed891e0ca43e820",
@@ -169,6 +169,50 @@
       "priorHistoryBlob": "3e4a790669286b858b6a72e5b64ace80a883dfc7",
       "fullLoader": "NOT_RUN",
       "native": "NOT_RUN"
+    },
+    "batch02": {
+      "candidate": "a28ea1711c5cf269bf796ea4307f81d964a8f63a",
+      "sourceCarrierRoot": "docs/dts-integration/TUTORIAL/carriers/a28ea1711c5cf269bf796ea4307f81d964a8f63a/",
+      "tests": [
+        {
+          "id": "PROXIMITY-AUTHORED-COMPAT",
+          "result": "PASS",
+          "environment": "V8 actual ordered source execution",
+          "positive": "6 source-authored lesson objects exactly preserved; all project objects unchanged in sensor layer",
+          "negative": "Changed WH endpoint rejected"
+        },
+        {
+          "id": "OPTO-AUTHORED-COMPAT",
+          "result": "PASS",
+          "environment": "V8 actual ordered source execution",
+          "positive": "SC141 source-authored TLP521 lesson object exactly preserved; all project objects unchanged in semiconductor layer",
+          "negative": "NOT_RUN for opto-specific guard"
+        },
+        {
+          "id": "FULL-ORDERED-LAYER-PROBE",
+          "result": "PARTIAL_FAIL",
+          "environment": "V8; 61 actual candidate layer paths matched tree; 26 executed in sequence with two tested replacements",
+          "failedPath": "dist/tutorial-sensor-source-batch-w.js",
+          "error": "Specific source quiz already present sensor-analog-apps-src-11",
+          "native": "NOT_RUN"
+        }
+      ],
+      "priorHistory": "docs/dts-integration/TUTORIAL/history/5ea7a33674550a7e6683f959b75e0a573cf4c9ca.json",
+      "priorHistoryBlob": "19a3aad2bed0a693197744e227c0cecd5533c1fc",
+      "fullLoader": "FAIL_26_OF_61",
+      "native": "NOT_RUN",
+      "sourceSHA256": [
+        {
+          "path": "dist/tutorial-sensor-batch-j.js",
+          "sha256": "6cf6597c64c9662a69ca7f8910a2bbd03b241ec2e3474a8959f3a6ccc8650366",
+          "bytes": 22081
+        },
+        {
+          "path": "dist/tutorial-switching-semiconductors-batch-v.js",
+          "sha256": "25633618944aa700f9518c1f9950784396d8296c71db4c31e6ba679ea9864358",
+          "bytes": 9611
+        }
+      ]
     }
   }
 }
