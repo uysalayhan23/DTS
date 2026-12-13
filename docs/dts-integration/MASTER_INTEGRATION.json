@@ -43,9 +43,9 @@
     }
   ],
   "candidate": {
-    "commit": "8f0ae0ba55786f74335b79b74d16a5f26200127c",
-    "tree": "9329f28087edea0937848bdf7cfb257046ffb7eb",
-    "parent": "b03eae20b2a163f99fb48822ef7eda4279ce590d",
+    "commit": "fbc6b7a9a0920266c3b53b824e26095bfc878b2f",
+    "tree": "d19d292cd2fc850077a8a47e9e5b5479f40b332e",
+    "parent": "8f0ae0ba55786f74335b79b74d16a5f26200127c",
     "status": "BUTUNLESIK_ADAY",
     "included": [
       "ANA R60 8-path overlay",
@@ -89,11 +89,12 @@
       "LAB EDU11 corrected test, SEN V63 4, SEC academy 2, SCALE B46-B47 1, TUTORIAL AC/AG 2 exact; ANA index revision",
       "SEC academy HTML/test 2, SCALE B48-B49 1, TUTORIAL AD 1 exact; ANA physical metadata revision",
       "SCALE B50-B52 cumulative exact metadata; ANA index revision",
-      "SCALE B53 exact metadata; ANA index revision; EDU11 model tests verified"
+      "SCALE B53 exact metadata; ANA index revision; EDU11 model tests verified",
+      "SEN V64 two exact files; SCALE B54 exact metadata; ANA index revision"
     ],
     "notPublished": true
   },
-  "next": "Check live identities and new specialist deltas; execute EDU11 remaining DOM hooks/page cases split by page, affected SEC suites, SCALE actual inspector and basis comparisons, TUTORIAL ordered loader and AE. Keep XS112 and I12H003 discrepancy, AG unactivated, all original recovery and native/full regression/check/gate/package/CRC/CGI gates open. No runtime publication. FINAL LOCKED single transfer.",
+  "next": "Check live identities and new specialist deltas. Complete EDU11 remaining DOM hooks/pages split by page, SEC affected suites, SCALE actual app inspector/basis comparisons, SEN R19 actual UI and R18 recovery, TUTORIAL ordered loader and AE. Keep XS112/I12H003 unresolved, FKV-03 user-locked educational size, AG unactivated, recovery and native/full regression/check/gate/package/CRC/CGI gates open. No runtime publication. FINAL LOCKED single transfer.",
   "preservation": {
     "manifest": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/manifest.json",
     "manifestBlob": "d0915979c471d95ef024dc52e68fe559a8bf1f06",
@@ -103,7 +104,7 @@
     "scaleManifest": "docs/dts-integration/SCALE/carriers/56b5469c5f409d04408ce14e61676fb08a9a5ef6/manifest.json",
     "scaleManifestBlob": "35937ade9345d1907a7a5e760134ad78edf6ef3a",
     "scaleDeltaCount": 6,
-    "scope": "5521 files; 375 distinct paths; 534 operations; native NOT_RUN",
+    "scope": "5522 files; 376 distinct paths; 538 operations; native NOT_RUN",
     "incrementalAnchors": [
       {
         "path": "docs/dts-integration/SEN/history/45d6bac432980edd5245f5f9e22eb463e001e3aa.json",
@@ -277,6 +278,49 @@
       "scope": "10 changes, 1 addition, 9 replacements; 5478 files, 295 distinct source paths, 320 overlay operations; 6/6 V8 syntax readback; 206 static local references 0 missing; native NOT_RUN"
     },
     "latestIntake": {
+      "candidate": "fbc6b7a9a0920266c3b53b824e26095bfc878b2f",
+      "history": "docs/dts-integration/ANA/history/fbc6b7a9a0920266c3b53b824e26095bfc878b2f.json",
+      "received": {
+        "LAB": "4e087f45fbfe45e697eb647fcc6d51cf1212b791",
+        "SEN": "deafe8ee89be00ac16dba8c2a1d7eb50ae382632",
+        "SEC": "3e8c606141f7b195f4b8231908be4f67f75a1c9d",
+        "SCALE": "8d8a95f3c812372669ebddc05f04b0c8c2e4316b",
+        "TUTORIAL": "21b2a420cb84cdc2c0499409169602def4b48fec"
+      },
+      "scope": {
+        "LAB": "Unchanged; 534 EDU11 model 15/15 historical; remaining hooks/pages native open.",
+        "SEN": "V64 exact R19 delayed residual alarm event log + exact regression test; 12/12 actual-source assertions, minimal V8 Node adapter. No full DOM/native.",
+        "SEC": "Unchanged; affected full suites remain open.",
+        "SCALE": "B54 exact FKV-03 23×95×60 and FS-R 44×75×84.5 nominal envelope; 26 mapped definitions, 35/35 actual-source checks; no fit/anchors/coordinate credit. FKV-03 locked legacy 23×60 educational layout untouched (46×120 scene). Source specialist drawing review inherited, independent PDF/native NOT_RUN. B51/B53 discrepancies preserved.",
+        "TUTORIAL": "Unchanged; 35/61 historical, ordered loader/AE open; AG unactivated."
+      },
+      "exact": 3,
+      "merged": 1,
+      "native": "NOT_RUN",
+      "anchors": [
+        {
+          "path": "dist/index.html",
+          "sha": "f6997c5a9cef3c37f8e2f2acb6ab540041d2e58d",
+          "anchor": "docs/dts-integration/ANA/carriers/fbc6b7a9a0920266c3b53b824e26095bfc878b2f/f6997c5a9cef3c37f8e2f2acb6ab540041d2e58d.blob"
+        },
+        {
+          "path": "dist/physical-metadata.js",
+          "sha": "b88db8bba0bb9da81516a0b2c4f796fa6e05ecca",
+          "anchor": "docs/dts-integration/ANA/carriers/fbc6b7a9a0920266c3b53b824e26095bfc878b2f/b88db8bba0bb9da81516a0b2c4f796fa6e05ecca.blob"
+        },
+        {
+          "path": "dist/sensor-lab-sen14r19.js",
+          "sha": "3ace41ea0556852e01f9a84e2ff189072753a048",
+          "anchor": "docs/dts-integration/ANA/carriers/fbc6b7a9a0920266c3b53b824e26095bfc878b2f/3ace41ea0556852e01f9a84e2ff189072753a048.blob"
+        },
+        {
+          "path": "tests/sensor-lab-sen14r19-alarm-log.test.cjs",
+          "sha": "feab0563c91cbdf6906f2c6389bd95b11244b567",
+          "anchor": "docs/dts-integration/ANA/carriers/fbc6b7a9a0920266c3b53b824e26095bfc878b2f/feab0563c91cbdf6906f2c6389bd95b11244b567.blob"
+        }
+      ]
+    },
+    "previousIntake": {
       "candidate": "8f0ae0ba55786f74335b79b74d16a5f26200127c",
       "history": "docs/dts-integration/ANA/history/8f0ae0ba55786f74335b79b74d16a5f26200127c.json",
       "received": {
@@ -308,46 +352,13 @@
           "anchor": "docs/dts-integration/ANA/carriers/8f0ae0ba55786f74335b79b74d16a5f26200127c/71938f0f827b4c5c3eef13e5d2ddadff579c906c.blob"
         }
       ]
-    },
-    "previousIntake": {
-      "candidate": "b03eae20b2a163f99fb48822ef7eda4279ce590d",
-      "history": "docs/dts-integration/ANA/history/b03eae20b2a163f99fb48822ef7eda4279ce590d.json",
-      "received": {
-        "LAB": "4e087f45fbfe45e697eb647fcc6d51cf1212b791",
-        "SEN": "da376ccef1c2780c40e84322cdb5119b62e70387",
-        "SEC": "3e8c606141f7b195f4b8231908be4f67f75a1c9d",
-        "SCALE": "bfefd35ee9f66be7e375e6ea90fc3e18c7106603",
-        "TUTORIAL": "21b2a420cb84cdc2c0499409169602def4b48fec"
-      },
-      "scope": {
-        "LAB": "Unchanged; EDU11 execution and standalone native open.",
-        "SEN": "V63 unchanged; historical 525 evidence.",
-        "SEC": "Unchanged; 530 targeted previous lesson evidence retained; full suites open.",
-        "SCALE": "B50–B52 cumulative exact; 23 real mapped definitions, 40 targeted checks pass; Omron, Telemecanique, Baumer and P+F new nominal envelopes; XS112 50/49 discrepancy remains unresolved, no fit or physical binding. Independent manufacturer PDF and native NOT_RUN.",
-        "TUTORIAL": "Unchanged; 35/61 historical, ordered loader and AE open; AG unactivated."
-      },
-      "exact": 1,
-      "merged": 1,
-      "native": "NOT_RUN",
-      "anchors": [
-        {
-          "path": "dist/index.html",
-          "sha": "a12ae1adf3da9826cb3496a7e67aece0a6dfa9f0",
-          "anchor": "docs/dts-integration/ANA/carriers/b03eae20b2a163f99fb48822ef7eda4279ce590d/a12ae1adf3da9826cb3496a7e67aece0a6dfa9f0.blob"
-        },
-        {
-          "path": "dist/physical-metadata.js",
-          "sha": "285245bd4a944179de8557921595cd7b704b06d9",
-          "anchor": "docs/dts-integration/ANA/carriers/b03eae20b2a163f99fb48822ef7eda4279ce590d/285245bd4a944179de8557921595cd7b704b06d9.blob"
-        }
-      ]
     }
   },
   "received": {
     "LAB": "4e087f45fbfe45e697eb647fcc6d51cf1212b791",
-    "SEN": "da376ccef1c2780c40e84322cdb5119b62e70387",
+    "SEN": "deafe8ee89be00ac16dba8c2a1d7eb50ae382632",
     "SEC": "3e8c606141f7b195f4b8231908be4f67f75a1c9d",
-    "SCALE": "f0b571c7490bdf614fdd858f9d707ec12c9c6913",
+    "SCALE": "8d8a95f3c812372669ebddc05f04b0c8c2e4316b",
     "TUTORIAL": "21b2a420cb84cdc2c0499409169602def4b48fec"
   }
 }

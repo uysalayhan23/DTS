@@ -1,0 +1,151 @@
+{
+  "schema": "dts-ana-history-v1",
+  "candidate": {
+    "commit": "fbc6b7a9a0920266c3b53b824e26095bfc878b2f",
+    "tree": "d19d292cd2fc850077a8a47e9e5b5479f40b332e",
+    "parent": "8f0ae0ba55786f74335b79b74d16a5f26200127c"
+  },
+  "previousCandidate": "8f0ae0ba55786f74335b79b74d16a5f26200127c",
+  "base": {
+    "commit": "9aef4d18cc50658548844fa9416f73ebcba7d9e1",
+    "tree": "0c6eedd0e6071b2d24c53dcb88a58fb8b3614db5"
+  },
+  "received": {
+    "LAB": "4e087f45fbfe45e697eb647fcc6d51cf1212b791",
+    "SEN": "deafe8ee89be00ac16dba8c2a1d7eb50ae382632",
+    "SEC": "3e8c606141f7b195f4b8231908be4f67f75a1c9d",
+    "SCALE": "8d8a95f3c812372669ebddc05f04b0c8c2e4316b",
+    "TUTORIAL": "21b2a420cb84cdc2c0499409169602def4b48fec"
+  },
+  "deltaCount": 376,
+  "overlayOperations": 538,
+  "changes": [
+    {
+      "lane": "ANA",
+      "path": "dist/index.html",
+      "before": {
+        "sha": "388b3dfa033531238d1c8b5401359266149dcede",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "f6997c5a9cef3c37f8e2f2acb6ab540041d2e58d",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "lane": "SCALE",
+      "path": "dist/physical-metadata.js",
+      "before": {
+        "sha": "71938f0f827b4c5c3eef13e5d2ddadff579c906c",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "b88db8bba0bb9da81516a0b2c4f796fa6e05ecca",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "lane": "SEN",
+      "path": "dist/sensor-lab-sen14r19.js",
+      "before": {
+        "sha": "aa4a73959f6003072777340082502b6b79e3ed63",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "3ace41ea0556852e01f9a84e2ff189072753a048",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "lane": "SEN",
+      "path": "tests/sensor-lab-sen14r19-alarm-log.test.cjs",
+      "before": null,
+      "after": {
+        "sha": "feab0563c91cbdf6906f2c6389bd95b11244b567",
+        "mode": "100644",
+        "type": "blob"
+      }
+    }
+  ],
+  "evidence": {
+    "files": 5522,
+    "deltaCount": 376,
+    "overlayOperations": 538,
+    "changes": 4,
+    "added": 1,
+    "replaced": 3,
+    "deleted": 0,
+    "exact": 3,
+    "treeMismatch": 0,
+    "treeVerification": "Only dist and tests roots changed; exactly four expected path/mode/type/blob differences; all other direct child and root identities preserved.",
+    "targeted": {
+      "SEN": {
+        "assertions": 12,
+        "pass": 12,
+        "environment": "V8 exact specialist test, real R19 functions extracted per test, minimal Node adapters",
+        "native": "NOT_RUN"
+      },
+      "SCALE": {
+        "checks": 35,
+        "pass": 35,
+        "mappedDefinitions": 26,
+        "environment": "V8 actual workspace/library/Arduino/physical metadata sources; reference state, dimensions, negative identity and space guards",
+        "independentPDF": "NOT_RUN",
+        "native": "NOT_RUN"
+      }
+    },
+    "laneIntake": {
+      "LAB": "Unchanged; 534 EDU11 model 15/15 historical; remaining hooks/pages native open.",
+      "SEN": "V64 exact R19 delayed residual alarm event log + exact regression test; 12/12 actual-source assertions, minimal V8 Node adapter. No full DOM/native.",
+      "SEC": "Unchanged; affected full suites remain open.",
+      "SCALE": "B54 exact FKV-03 23×95×60 and FS-R 44×75×84.5 nominal envelope; 26 mapped definitions, 35/35 actual-source checks; no fit/anchors/coordinate credit. FKV-03 locked legacy 23×60 educational layout untouched (46×120 scene). Source specialist drawing review inherited, independent PDF/native NOT_RUN. B51/B53 discrepancies preserved.",
+      "TUTORIAL": "Unchanged; 35/61 historical, ordered loader/AE open; AG unactivated."
+    },
+    "native": "NOT_RUN",
+    "sourceCandidates": {
+      "LAB": "4e087f45fbfe45e697eb647fcc6d51cf1212b791",
+      "SEN": "deafe8ee89be00ac16dba8c2a1d7eb50ae382632",
+      "SEC": "3e8c606141f7b195f4b8231908be4f67f75a1c9d",
+      "SCALE": "8d8a95f3c812372669ebddc05f04b0c8c2e4316b",
+      "TUTORIAL": "21b2a420cb84cdc2c0499409169602def4b48fec"
+    }
+  },
+  "openGates": {
+    "fullRegression": "NOT_RUN",
+    "check": "NOT_RUN",
+    "lessonGate": "NOT_RUN",
+    "package": "NOT_RUN",
+    "crc": "NOT_RUN",
+    "windowsEdge": "NOT_RUN",
+    "publication": "NOT_DONE"
+  },
+  "next": "Check live identities and new specialist deltas. Complete EDU11 remaining DOM hooks/pages split by page, SEC affected suites, SCALE actual app inspector/basis comparisons, SEN R19 actual UI and R18 recovery, TUTORIAL ordered loader and AE. Keep XS112/I12H003 unresolved, FKV-03 user-locked educational size, AG unactivated, recovery and native/full regression/check/gate/package/CRC/CGI gates open. No runtime publication. FINAL LOCKED single transfer.",
+  "anchors": [
+    {
+      "path": "dist/index.html",
+      "sha": "f6997c5a9cef3c37f8e2f2acb6ab540041d2e58d",
+      "anchor": "docs/dts-integration/ANA/carriers/fbc6b7a9a0920266c3b53b824e26095bfc878b2f/f6997c5a9cef3c37f8e2f2acb6ab540041d2e58d.blob"
+    },
+    {
+      "path": "dist/physical-metadata.js",
+      "sha": "b88db8bba0bb9da81516a0b2c4f796fa6e05ecca",
+      "anchor": "docs/dts-integration/ANA/carriers/fbc6b7a9a0920266c3b53b824e26095bfc878b2f/b88db8bba0bb9da81516a0b2c4f796fa6e05ecca.blob"
+    },
+    {
+      "path": "dist/sensor-lab-sen14r19.js",
+      "sha": "3ace41ea0556852e01f9a84e2ff189072753a048",
+      "anchor": "docs/dts-integration/ANA/carriers/fbc6b7a9a0920266c3b53b824e26095bfc878b2f/3ace41ea0556852e01f9a84e2ff189072753a048.blob"
+    },
+    {
+      "path": "tests/sensor-lab-sen14r19-alarm-log.test.cjs",
+      "sha": "feab0563c91cbdf6906f2c6389bd95b11244b567",
+      "anchor": "docs/dts-integration/ANA/carriers/fbc6b7a9a0920266c3b53b824e26095bfc878b2f/feab0563c91cbdf6906f2c6389bd95b11244b567.blob"
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 {
   "schema": "dts-acceptance-v1",
   "owner": "ANA",
-  "candidate": "8f0ae0ba55786f74335b79b74d16a5f26200127c",
+  "candidate": "fbc6b7a9a0920266c3b53b824e26095bfc878b2f",
   "historical": {
     "R60": "isolated Windows 10/10; see qa/ana-r60-remote/R60-FINAL-ACCEPTANCE.md",
     "LAB": "13755 historical targeted"
@@ -669,6 +669,49 @@
         "SCALE": "f0b571c7490bdf614fdd858f9d707ec12c9c6913",
         "TUTORIAL": "21b2a420cb84cdc2c0499409169602def4b48fec"
       }
+    },
+    "ana538": {
+      "files": 5522,
+      "deltaCount": 376,
+      "overlayOperations": 538,
+      "changes": 4,
+      "added": 1,
+      "replaced": 3,
+      "deleted": 0,
+      "exact": 3,
+      "treeMismatch": 0,
+      "treeVerification": "Only dist and tests roots changed; exactly four expected path/mode/type/blob differences; all other direct child and root identities preserved.",
+      "targeted": {
+        "SEN": {
+          "assertions": 12,
+          "pass": 12,
+          "environment": "V8 exact specialist test, real R19 functions extracted per test, minimal Node adapters",
+          "native": "NOT_RUN"
+        },
+        "SCALE": {
+          "checks": 35,
+          "pass": 35,
+          "mappedDefinitions": 26,
+          "environment": "V8 actual workspace/library/Arduino/physical metadata sources; reference state, dimensions, negative identity and space guards",
+          "independentPDF": "NOT_RUN",
+          "native": "NOT_RUN"
+        }
+      },
+      "laneIntake": {
+        "LAB": "Unchanged; 534 EDU11 model 15/15 historical; remaining hooks/pages native open.",
+        "SEN": "V64 exact R19 delayed residual alarm event log + exact regression test; 12/12 actual-source assertions, minimal V8 Node adapter. No full DOM/native.",
+        "SEC": "Unchanged; affected full suites remain open.",
+        "SCALE": "B54 exact FKV-03 23×95×60 and FS-R 44×75×84.5 nominal envelope; 26 mapped definitions, 35/35 actual-source checks; no fit/anchors/coordinate credit. FKV-03 locked legacy 23×60 educational layout untouched (46×120 scene). Source specialist drawing review inherited, independent PDF/native NOT_RUN. B51/B53 discrepancies preserved.",
+        "TUTORIAL": "Unchanged; 35/61 historical, ordered loader/AE open; AG unactivated."
+      },
+      "native": "NOT_RUN",
+      "sourceCandidates": {
+        "LAB": "4e087f45fbfe45e697eb647fcc6d51cf1212b791",
+        "SEN": "deafe8ee89be00ac16dba8c2a1d7eb50ae382632",
+        "SEC": "3e8c606141f7b195f4b8231908be4f67f75a1c9d",
+        "SCALE": "8d8a95f3c812372669ebddc05f04b0c8c2e4316b",
+        "TUTORIAL": "21b2a420cb84cdc2c0499409169602def4b48fec"
+      }
     }
   },
   "gates": {
@@ -680,5 +723,5 @@
     "windowsEdge": "NOT_RUN",
     "publication": "NOT_DONE"
   },
-  "notes": "5521 files; 375 distinct paths; 534 operations; SCALE 29/29, 24 definitions; LAB 15/15 model cases 41 assertions after adapter correction; DOM/full/native gates NOT_RUN."
+  "notes": "5522 files; 376 distinct paths; 538 operations; SCALE 35/35, 26 definitions; SEN V64 12/12 assertions; full/native gates NOT_RUN."
 }
