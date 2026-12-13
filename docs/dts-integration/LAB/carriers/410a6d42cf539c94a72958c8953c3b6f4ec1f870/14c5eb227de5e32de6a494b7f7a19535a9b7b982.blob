@@ -1,0 +1,59 @@
+'use strict';
+const {test}=require('node:test'),a=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
+const W=require('../dist/tutorial-labs-wiring-model.js'),S=require('../dist/tutorial-labs-scope-model.js'),V=require('../dist/tutorial-labs-wiring-meter-model.js');
+const src=n=>fs.readFileSync(path.join(__dirname,'../dist/tutorial-labs-'+n+'.js'),'utf8');
+test('Detached scope cannot overwrite active measurement after workspace switch',()=>{
+ class N{
+ constructor(tag){this.tag=tag;this.children=[];this.dataset={};this.style={};this.classList={add(){},toggle(){}};this.attrs={};this.value='';this.parentElement=null;this.live=false;this.events={};}
+ get isConnected(){return this.live||!!this.parentElement?.isConnected}
+ get valueAsNumber(){return Number(this.value)}
+ append(...nodes){for(const n of nodes){n.parentElement=this;this.children.push(n)}}
+ replaceChildren(...nodes){for(const n of this.children)n.parentElement=null;this.children=[];this.append(...nodes)}
+ set innerHTML(v){this.replaceChildren();for(const k of ['scope-controls','scope-channels','scope-metrics','scope-plot','scope-state','scope-cursors']){const n=new N('div');n.className=k;this.append(n)}}
+ setAttribute(k,v){this.attrs[k]=v}
+ querySelectorAll(s){return this.children.flatMap(n=>[...((s.startsWith('.')?n.className===s.slice(1):n.tag===s)?[n]:[]),...n.querySelectorAll(s)])}
+ querySelector(s){return this.querySelectorAll(s)[0]}
+ addEventListener(k,fn){this.events[k]=fn}
+ }
+ const nodes=new Map(),doc={getElementById(id){if(!nodes.has(id)){const n=new N('div');n.live=true;nodes.set(id,n)}return nodes.get(id)},createElement:t=>new N(t),createElementNS:(_,t)=>new N(t),addEventListener(){}};
+ let published=0;const win={DTSLabWiring:W,DTSLabScope:S,DTSLabWiringMeter:V,DTSLabEdu10:{scope:ch=>ch,publish(){published++}}};
+ new Function('window','document',src('scope'))(win,doc);
+ const api=win.DTSLabScopeUI,mounts=[];win.DTSLabScopeUI={mount(node,provider){const instance=api.mount(node,provider);mounts.push({node,instance});return instance}};
+ new Function('window','document',src('wiring'))(win,doc);
+ const q=id=>doc.getElementById(id),pin=id=>q('terminals').querySelectorAll('button').find(b=>b.dataset.terminal===id).onclick();
+ for(const pair of [['L1','U1'],['L2','V1'],['L3','W1'],['U2','V2'],['V2','W2']])for(const p of pair)pin(p);
+ q('start').onclick();a.ok(mounts[0].instance.capture()[0].ok);
+ const old=mounts[0];q('transformer-tab').onclick();
+ for(const pair of [['L','P1'],['N','P2'],['A','X1'],['X2','Y1'],['Y2','B']])for(const p of pair)pin(p);
+ q('start').onclick();const active=mounts[1];a.equal(active.instance.capture()[1].rms,24);
+ a.equal(old.node.isConnected,false);const count=published;old.instance.render();a.equal(published,count);a.equal(old.instance.capture().length,0);a.equal(active.instance.capture()[1].rms,24);
+ q('motor-tab').onclick();a.equal(mounts[2].instance.capture()[0].ok,false);a.equal(old.instance.capture().length,0);
+});
+
+test('Measurement notebook compares only identical ordered probe pairs and clears history',()=>{
+ class N{
+ constructor(tag){this.tag=tag;this.children=[];this.dataset={};this.style={};this.classList={add(){},toggle(){}};this.attrs={};this.value='';this.parentElement=null;this.live=false;this.events={};}
+ get isConnected(){return this.live||!!this.parentElement?.isConnected}
+ get valueAsNumber(){return Number(this.value)}
+ append(...nodes){for(const n of nodes){n.parentElement=this;this.children.push(n)}}
+ replaceChildren(...nodes){for(const n of this.children)n.parentElement=null;this.children=[];this.append(...nodes)}
+ set innerHTML(v){this.replaceChildren();for(const k of ['scope-controls','scope-channels','scope-metrics','scope-plot','scope-state','scope-cursors']){const n=new N('div');n.className=k;this.append(n)}}
+ setAttribute(k,v){this.attrs[k]=v}
+ querySelectorAll(s){return this.children.flatMap(n=>[...((s.startsWith('.')?n.className===s.slice(1):n.tag===s)?[n]:[]),...n.querySelectorAll(s)])}
+ querySelector(s){return this.querySelectorAll(s)[0]}
+ addEventListener(k,fn){this.events[k]=fn}
+ }
+ const nodes=new Map(),doc={getElementById(id){if(!nodes.has(id)){const n=new N('div');n.live=true;nodes.set(id,n)}return nodes.get(id)},createElement:t=>new N(t),createElementNS:(_,t)=>new N(t),addEventListener(){}};
+ let published=0;const win={DTSLabWiring:W,DTSLabScope:S,DTSLabWiringMeter:V,DTSLabEdu10:{scope:ch=>ch,publish(){published++}}};
+ new Function('window','document',src('scope'))(win,doc);
+ const api=win.DTSLabScopeUI,mounts=[];win.DTSLabScopeUI={mount(node,provider){const instance=api.mount(node,provider);mounts.push({node,instance});return instance}};
+ new Function('window','document',src('wiring'))(win,doc);
+ const q=id=>doc.getElementById(id),pin=id=>q('terminals').querySelectorAll('button').find(b=>b.dataset.terminal===id).onclick();
+ for(const pair of [['L1','U1'],['L2','V1'],['L3','W1'],['U2','V2'],['V2','W2']])for(const p of pair)pin(p);
+ q('start').onclick();
+ const node=mounts[0].node,button=label=>node.querySelectorAll('button').find(b=>b.textContent===label),save=()=>button('Canlı ölçümleri kaydet').onclick(),comparison=()=>node.querySelectorAll('section').find(n=>n.attrs['data-scope-comparison']==='true');
+ save();a.equal(comparison(),undefined);q('stop').onclick();q('supply').value='230';q('supply').onchange();q('start').onclick();save();
+ a.ok(comparison());let lines=comparison().querySelectorAll('li').map(n=>n.textContent);a.ok(lines.some(s=>s.includes('CH1')&&s.includes('400 → 230 V RMS')&&s.includes('fark -170 V')));
+ const red=node.querySelectorAll('select').find(n=>n.id==='scope-red-0');red.value='L3';save();lines=comparison().querySelectorAll('li').map(n=>n.textContent);a.ok(lines.some(s=>s.includes('CH1')&&s.includes('karşılaştırılamaz')));a.ok(lines.some(s=>s.includes('CH2')&&s.includes('fark 0 V')));
+ button('Kayıtları temizle').onclick();a.equal(comparison(),undefined);
+});

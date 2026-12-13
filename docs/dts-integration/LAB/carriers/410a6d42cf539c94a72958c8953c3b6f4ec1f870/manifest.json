@@ -1,0 +1,35 @@
+{
+  "schema": "dts-lab-candidate-carrier-v1",
+  "candidate": {
+    "commit": "410a6d42cf539c94a72958c8953c3b6f4ec1f870",
+    "tree": "1aed238fe3110ca5ca772440e91b99095822a063",
+    "parent": "8f6dbb40b376a760d7e1afcfc4c2f19c6a18d965"
+  },
+  "previousManifest": "docs/dts-integration/LAB/carriers/8f6dbb40b376a760d7e1afcfc4c2f19c6a18d965/manifest.json",
+  "previousManifestBlob": "f135bd0767190c316c113e410c09d5a457cc64b9",
+  "originalVariantsPreserved": 89,
+  "entries": [
+    {
+      "path": "dist/tutorial-labs-scope.js",
+      "sha": "76c7aeff045642e8be7c8f9ee37b00ad9dba7755",
+      "mode": "100644",
+      "type": "blob",
+      "carrier": "docs/dts-integration/LAB/carriers/410a6d42cf539c94a72958c8953c3b6f4ec1f870/76c7aeff045642e8be7c8f9ee37b00ad9dba7755.blob",
+      "originalBlob": "65edc961d1755cf6e665a98e792620b5ecde03da",
+      "sourceKind": "RMS successive record comparison with identical ordered probe pairs"
+    },
+    {
+      "path": "tests/tutorial-labs-wiring-scope-lifecycle.test.cjs",
+      "sha": "14c5eb227de5e32de6a494b7f7a19535a9b7b982",
+      "mode": "100644",
+      "type": "blob",
+      "carrier": "docs/dts-integration/LAB/carriers/410a6d42cf539c94a72958c8953c3b6f4ec1f870/14c5eb227de5e32de6a494b7f7a19535a9b7b982.blob",
+      "originalBlob": "1cf526397ccf06346b80573ed78c18b674aa65de",
+      "sourceKind": "append-only notebook regression"
+    }
+  ],
+  "archive": {
+    "name": "DTS-LAB-Gecmis-Kazanimlar-R11-R12-Kurtarma.zip",
+    "sha256": "532d25e3ab08e7cf0362cd51b4ac1546aabc4402c21d619b1e06fe525194fde8"
+  }
+}
