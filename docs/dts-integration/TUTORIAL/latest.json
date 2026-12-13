@@ -4,18 +4,18 @@
   "owner": "1686 dersin kaynak temelli toplu geliştirilmesi",
   "status": "ADAY",
   "candidate": {
-    "commit": "ec15b5c36966ea8e06a7d258866a098ba1cf6684",
-    "tree": "ff97f6cb0a31cc8d6d591b71a141272291e83ae1",
-    "parent": "fbc0ff7c2f579694ae3f2fc29dcb940aa271f6dc"
+    "commit": "daace74ac5ad136c275f646a32af2ec8f885c1df",
+    "tree": "53d546babb918ee19beb9f6699c231e2a11b5602",
+    "parent": "ec15b5c36966ea8e06a7d258866a098ba1cf6684"
   },
-  "history": "docs/dts-integration/TUTORIAL/history/ec15b5c36966ea8e06a7d258866a098ba1cf6684.json",
-  "historyBlob": "3b0206bd9dc4337fec20d6cb761ee7bb95f54604",
-  "deltaCount": 69,
+  "history": "docs/dts-integration/TUTORIAL/history/daace74ac5ad136c275f646a32af2ec8f885c1df.json",
+  "historyBlob": "dc02890301d68a94e31866ff6ef96a59c1c4423a",
+  "deltaCount": 70,
   "reportedUniqueDeveloped": 936,
   "actualSourceComparisonChangedCount": 936,
-  "previousCandidate": "fbc0ff7c2f579694ae3f2fc29dcb940aa271f6dc",
+  "previousCandidate": "ec15b5c36966ea8e06a7d258866a098ba1cf6684",
   "receivedIn": null,
-  "next": "BATCH05: inspect actual Y-layer opamp-apps-src-07 authored quiz conflict; preserve exact existing graph and guide, test positive and negative, continue from 28/61. New unique count unchanged; 20–50 undeveloped lessons still pending. Inspect all related conflicts within same layer before patching. ANA intake from actual latest only; no duplicate overlays; HP31 native separate blocked. V1.1 LOCKED.",
+  "next": "BATCH06: inspect actual Z-layer oscillator-filter-apps-src-01 graph conversion conflict and all related Z rows; preserve existing authored topology and guide, test positive and negative, continue from 29/61. New unique count unchanged; 20–50 undeveloped lessons pending. Do not bypass guards or duplicate overlays. ANA intake from actual latest only; HP31 native separate blocked. V1.1 LOCKED.",
   "incrementalDeltaCount": 1,
   "previousReceivedIn": "b64113077970214ac4bfa9dfee53cf796187c14e",
   "preservation": {
@@ -280,6 +280,40 @@
         "path": "dist/tutorial-sensor-followup-batch-x.js",
         "sha256": "a9898781a67841f77891a4d39f88a9d132cbf43795d84927d4b5cfa26af80fbe",
         "bytes": 17149
+      }
+    ]
+  },
+  "batch05": {
+    "candidate": "daace74ac5ad136c275f646a32af2ec8f885c1df",
+    "sourceCarrierRoot": "docs/dts-integration/TUTORIAL/carriers/daace74ac5ad136c275f646a32af2ec8f885c1df/",
+    "tests": [
+      {
+        "id": "OPAMP-Y-AUTHORED-COMPAT",
+        "result": "PASS",
+        "environment": "V8 actual ordered source execution; 61 path/SHA references matched candidate tree",
+        "positive": "Complete authored LDR comparator lesson opamp-apps-src-07 and all project objects unchanged; 14 terminal connections, 24 V supply and resistor values, diagnostic quiz and guide guarded",
+        "negative": "4/4: altered quiz answer, wire endpoint, resistor value and diagnostic guide rejected"
+      },
+      {
+        "id": "FULL-ORDERED-LAYER-PROBE",
+        "result": "PARTIAL_FAIL",
+        "environment": "V8 direct source execution; not browser or Node",
+        "executed": 29,
+        "total": 61,
+        "failedPath": "dist/tutorial-oscillator-source-batch-z.js",
+        "error": "Unwired oscillator unexpectedly converted oscillator-filter-apps-src-01",
+        "native": "NOT_RUN"
+      }
+    ],
+    "priorHistory": "docs/dts-integration/TUTORIAL/history/ec15b5c36966ea8e06a7d258866a098ba1cf6684.json",
+    "priorHistoryBlob": "3b0206bd9dc4337fec20d6cb761ee7bb95f54604",
+    "fullLoader": "FAIL_29_OF_61",
+    "native": "NOT_RUN",
+    "sourceSHA256": [
+      {
+        "path": "dist/tutorial-opamp-source-batch-y.js",
+        "sha256": "c8720d99d820c94157dfc8f6a980f647154a4b80847c50eda8392a8139dcbd69",
+        "bytes": 14946
       }
     ]
   }
