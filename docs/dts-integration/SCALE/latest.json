@@ -4,28 +4,28 @@
   "owner": "Fiziksel ölçüler, terminal geometrisi, kütüphane ve çalışma uzayı oranları",
   "status": "ADAY",
   "candidate": {
-    "commit": "3c69e0aa84d171ed05c84236bd158cc8fc33ce9d",
-    "tree": "882aa256be11f5293b40e7de88c54f81cc094acb",
-    "parent": "afd499121dbfd22b13c7be82bbc6eaf531d77829"
+    "commit": "e035d329d69c6d7a7da4db7400bacd8b847cb4cb",
+    "tree": "b82af9aeb03d91e77a9134aed9d39fe42337c541",
+    "parent": "3c69e0aa84d171ed05c84236bd158cc8fc33ce9d"
   },
   "base": {
     "commit": "b2c7d6534a0427d99fafa1db155d1d89fbbb820f",
     "tree": "076cd1de72c66111366f3b4627f65e412ffe80f4"
   },
-  "history": "docs/dts-integration/SCALE/history/3c69e0aa84d171ed05c84236bd158cc8fc33ce9d.json",
-  "historyBlob": "d51669cc88d4dd46ece43ad4426e88e49e7f0652",
-  "previousCandidate": "afd499121dbfd22b13c7be82bbc6eaf531d77829",
-  "previousHistory": "docs/dts-integration/SCALE/history/afd499121dbfd22b13c7be82bbc6eaf531d77829.json",
+  "history": "docs/dts-integration/SCALE/history/e035d329d69c6d7a7da4db7400bacd8b847cb4cb.json",
+  "historyBlob": "feb97090f821a6438cd09fa8291f944aab3aca28",
+  "previousCandidate": "3c69e0aa84d171ed05c84236bd158cc8fc33ce9d",
+  "previousHistory": "docs/dts-integration/SCALE/history/3c69e0aa84d171ed05c84236bd158cc8fc33ce9d.json",
   "deltaCount": 10,
   "delta": {
-    "path": "docs/dts-integration/SCALE/carriers/3c69e0aa84d171ed05c84236bd158cc8fc33ce9d/manifest.json",
-    "blob": "8af5cebda811861ca49992d6de23c03cca8f51ad"
+    "path": "docs/dts-integration/SCALE/carriers/e035d329d69c6d7a7da4db7400bacd8b847cb4cb/manifest.json",
+    "blob": "618155f3b748c55405d337c9c40b95baf41436cc"
   },
   "preservation": {
-    "manifest": "docs/dts-integration/SCALE/carriers/3c69e0aa84d171ed05c84236bd158cc8fc33ce9d/manifest.json",
-    "previousManifest": "docs/dts-integration/SCALE/carriers/afd499121dbfd22b13c7be82bbc6eaf531d77829/manifest.json",
-    "scope": "10 cumulative exact carriers plus B32 ANA variant; prior history immutable"
+    "manifest": "docs/dts-integration/SCALE/carriers/e035d329d69c6d7a7da4db7400bacd8b847cb4cb/manifest.json",
+    "previousManifest": "docs/dts-integration/SCALE/carriers/3c69e0aa84d171ed05c84236bd158cc8fc33ce9d/manifest.json",
+    "scope": "10 cumulative exact carriers plus B33 ANA variant; prior history immutable"
   },
-  "scope": "B16-B31 cumulative plus B32 six additional package drawing reviews (88 nominal pin references); 11 models/160 references covered by inspected package-family or archived drawings, zero verified wire anchors.",
-  "next": "Find manufacturer recommended board footprint / formed-lead geometry with named plane and exact package revision; distinguish PCB design nominal from actual lead centre. Where unavailable, retain zero anchor credit and advance independent physical material inventory / original CAD transfer with evidence. ANA B30+ preview integration and native acceptance open. No blind B15 search."
+  "scope": "B16-B32 cumulative plus B33 optional generic nominal PCB grid separate from actual lead centres, 11 models/160 proposed holes; independently observed four outline PDF pages covering nine model family mappings/128 references; no manufacturer land-pattern or fit acceptance.",
+  "next": "Do not repeat blind DIP footprint search. Prioritize original WAZ5 CAD binary recovery/transfer from recorded artifact/hash with exact byte verification, or independent physical library inventory if unavailable; keep DIP physical anchors disabled pending exact part-specific formed lead and PCB evidence. ANA B30+ preview integration/native acceptance open."
 }
