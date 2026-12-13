@@ -515,7 +515,25 @@
       "passed": 13,
       "notes": "7+5+1 batches; final file rerun after assertion adapter notEqual omission, passed. V87 targeted already passed."
     },
-    "regression": "V88 full affected suite not yet completed",
+    "regression": {
+      "files": 14,
+      "passed": 14,
+      "assertions": 573051,
+      "registeredTests": 29,
+      "environment": "V8 JS isolate using actual candidate repository files and Node/assert/DOM adapters; not native browser or Node acceptance",
+      "groups": [
+        {
+          "files": 7,
+          "assertions": 252379,
+          "registered": 6
+        },
+        {
+          "files": 7,
+          "assertions": 320672,
+          "registered": 23
+        }
+      ]
+    },
     "originalSource": {
       "path": "docs/dts-integration/SEN/carriers/v48-original-html-recovery/original-html/SEN14-R18-Metrologi.html.blob",
       "blob": "c0f9d79d82e0ddc5a3f74b29af5606d697673eee"
@@ -712,7 +730,8 @@
         }
       ]
     },
-    "native": "NOT_RUN"
+    "native": "NOT_RUN",
+    "previousHistoryBlob": "276a7c1be2f5589a70ffd2d5d17d384980db4c9a"
   },
   "preservation": {
     "manifest": "docs/dts-integration/SEN/carriers/717ac7d33d2ff2d4ae6fc7d6ec74850d1cdc2c5b/manifest.json",
@@ -731,10 +750,9 @@
     "Original independent V44/V46 and full Studio archive bytes/inventory unavailable after targeted prior searches",
     "Original 23 labs/23 workshops mapping incomplete; 240 catalog records resolved; 154 physical records remain open",
     "Native Node, actual Windows/Edge, Q1–Q4, full regression/check/gate/package/CRC",
-    "ANA V88 37 pending paths and final publication",
-    "V88 affected full regression after new current-fault changes not yet completed; V87 prior suite 13/13 completed, V88 targeted and 7 parity scenarios PASS."
+    "ANA V88 37 pending paths and final publication"
   ],
-  "next": "Verify ANA receipt and complete V88 affected regression/native gates; prioritize historical engineering gaps and independent original inventory recovery.",
+  "next": "Verify ANA receipt, continue substantial historical engineering recovery and independent original inventory; native/full product acceptance remains open.",
   "historicalMapping": {
     "sourceManifest": "docs/dts-integration/SEN/carriers/v48-original-html-recovery/manifest.json",
     "sourceManifestBlob": "baed38b0a517acb1afc6141d3b612d599c551544",
