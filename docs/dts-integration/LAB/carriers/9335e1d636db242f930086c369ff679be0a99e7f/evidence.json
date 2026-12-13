@@ -1,0 +1,27 @@
+{
+  "schema": "dts-lab-targeted-evidence-v1",
+  "candidate": {
+    "commit": "9335e1d636db242f930086c369ff679be0a99e7f",
+    "tree": "d2b4b19432e8bf284a46f2c5b6cdf49a60327b3d",
+    "parent": "e8ecd7b6ac428eb2a943f57e8b2cbaae725c35a1"
+  },
+  "base": {
+    "commit": "e8ecd7b6ac428eb2a943f57e8b2cbaae725c35a1",
+    "tree": "f24017dba81cbc41211a92103a3e6b432ab98dbe"
+  },
+  "method": "Actual wiring and task models; actual UI with synthetic DOM",
+  "baseline": {
+    "failed": 1,
+    "reason": "diagnosisOptions absent"
+  },
+  "patched": {
+    "modelAssertionsPassed": 132,
+    "domAssertionsPassed": 9,
+    "checks": "initial isolation, fault load, incorrect diagnosis, hint count, correct diagnosis, diagnosis lock, verified repair, deenergization invalidation, workspace isolation"
+  },
+  "sourceReadback": {
+    "passed": 3,
+    "total": 3
+  },
+  "native": "NOT_RUN"
+}

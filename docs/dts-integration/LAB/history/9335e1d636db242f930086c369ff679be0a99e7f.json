@@ -1,0 +1,43 @@
+{
+  "schema": "dts-lane-pointer-v1",
+  "lane": "LAB",
+  "owner": "Motorlar ve transformatörler: deney, model, CGI ve pedagojik kaynaklar",
+  "status": "ADAY",
+  "candidate": {
+    "commit": "9335e1d636db242f930086c369ff679be0a99e7f",
+    "tree": "d2b4b19432e8bf284a46f2c5b6cdf49a60327b3d",
+    "parent": "e8ecd7b6ac428eb2a943f57e8b2cbaae725c35a1"
+  },
+  "history": "docs/dts-integration/LAB/history/9335e1d636db242f930086c369ff679be0a99e7f.json",
+  "previousCandidate": "e8ecd7b6ac428eb2a943f57e8b2cbaae725c35a1",
+  "previousReceivedIn": "9515ae76075bb61a10216c56583edaaf132ae995",
+  "previousK4DeltaCount": 62,
+  "incrementalDeltaCount": 2,
+  "deltaCount": 2,
+  "delta": {
+    "path": "docs/dts-integration/LAB/carriers/9335e1d636db242f930086c369ff679be0a99e7f/delta.json",
+    "blob": "33c6a9e26c21e4afbf44fc770276cd0c78043186",
+    "count": 3,
+    "pendingCount": 11
+  },
+  "preservation": {
+    "archive": "DTS-LAB-Gecmis-Kazanimlar-R11-R12-Kurtarma.zip",
+    "sha256": "532d25e3ab08e7cf0362cd51b4ac1546aabc4402c21d619b1e06fe525194fde8",
+    "locator": "docs/dts-integration/LAB/carriers/9335e1d636db242f930086c369ff679be0a99e7f/manifest.json",
+    "manifestBlob": "9eaed306de038bc7872eca5797c426be1633a462",
+    "individualOriginalVariants": 89,
+    "previousManifest": "docs/dts-integration/LAB/carriers/e8ecd7b6ac428eb2a943f57e8b2cbaae725c35a1/manifest.json",
+    "readback": "verify remote after expected-HEAD update"
+  },
+  "receivedIn": null,
+  "next": "Verify ANA intake; multi-stage faults and session performance history; dedicated half-cycle regression.",
+  "openGates": [
+    "ANA seven ordered recipes (first two present on checked ANA) and three final test intakes; direct shortcut feedback belongs to ANA",
+    "Native Node, browser DOM, file://, iframe, focus, storage, CGI Q1–Q4, full regression/check/gate/package/CRC NOT_RUN",
+    "EDU11 central remaining hook/page evidence open",
+    "R13–R54 and RECOVERY R19/R20 only on new original access evidence",
+    "Expert wiring two exact paths; native DOM and stale callback lifecycle acceptance open",
+    "Scope detached lifecycle two exact paths; native browser and record controls acceptance open"
+  ],
+  "pendingCount": 11
+}
