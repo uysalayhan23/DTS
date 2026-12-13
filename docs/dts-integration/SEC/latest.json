@@ -4,33 +4,36 @@
   "owner": "Güvenlik sistemleri akademisi ve runtime",
   "status": "ADAY",
   "candidate": {
-    "commit": "9365f18c00ead2b1a3d8709e9128c3e4ee9560fe",
-    "tree": "ed105eeb4dcab77c777b0571150733eb6caedd93",
-    "parent": "1c0ee9d6625a94dab3f63c7d1bad02c30f4abb5c"
+    "commit": "9a6e174816037f06d2ae59c2be5c69d1653cba5c",
+    "tree": "ba44015056b4ec4e7cddf0a40bdd30ce58fb5279",
+    "parent": "9365f18c00ead2b1a3d8709e9128c3e4ee9560fe"
   },
-  "history": "docs/dts-integration/SEC/history/9365f18c00ead2b1a3d8709e9128c3e4ee9560fe.json",
-  "historyBlob": "714ca50ace368f41865272f0341bcedebca36697",
+  "history": "docs/dts-integration/SEC/history/9a6e174816037f06d2ae59c2be5c69d1653cba5c.json",
+  "historyBlob": "2874aa40b3ce125cd777785bb1f77693a37c2bf3",
   "deltaCount": 60,
   "base": {
     "commit": "762ba4eb1320c2cb7872257cf711b033be85d235",
     "tree": "8b752f592dccf10530cbe4873db30c9eff61c26d"
   },
   "receivedIn": null,
-  "next": "Finish remaining Academy integrated source tests, preserve 49/49 V8 coverage and verify single pending test delta ANA intake.",
+  "next": "Verify ANA intake of four changed sources, perform affected inspector/assembly and render integration checks, and target remaining actual product gaps. Prior 73-suite evidence applies to unchanged inputs only. Native visual acceptance stays open.",
   "preservation": {
     "archive": null,
     "sha256": null,
-    "locator": "59 unchanged cumulative blobs retain prior anchors; one changed test permanently anchored. Runtime unchanged.",
+    "locator": "56 unchanged cumulative blobs retain earlier anchors; 4 changed sources anchored, previous history preserved.",
     "manifest": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/manifest.json",
     "manifestBlob": "d0915979c471d95ef024dc52e68fe559a8bf1f06",
-    "readback": "Candidate commit and test blob verified; main readback after publish.",
+    "readback": "Candidate commit and 4 path/blob identities verified; main readback after publish.",
     "retentionRisk": "Original dangling candidate commit and complete late R27 archive still not guaranteed; reconstruct 60-path delta from pinned base and anchors.",
     "incrementalAnchor": "docs/dts-integration/SEC/carriers/0e2c2329b92d7241f355856a1dd584d784ab4be5/9c393a4ae21aed5af2b518b5552bb7a220f71558.blob",
     "incrementalAnchors": [
-      "docs/dts-integration/SEC/carriers/9365f18c00ead2b1a3d8709e9128c3e4ee9560fe/f9399b5260c6fdcf8037e834fe6b4308cddad784.blob"
+      "docs/dts-integration/SEC/carriers/9a6e174816037f06d2ae59c2be5c69d1653cba5c/097515f619efbc164b8aad3124ca310a2a745e0e.blob",
+      "docs/dts-integration/SEC/carriers/9a6e174816037f06d2ae59c2be5c69d1653cba5c/2f096c9e1a7a07c36f82a68ee79feb7bb8f3a401.blob",
+      "docs/dts-integration/SEC/carriers/9a6e174816037f06d2ae59c2be5c69d1653cba5c/52d7987ffcd7c65ed6d300607eca52654ffd2495.blob",
+      "docs/dts-integration/SEC/carriers/9a6e174816037f06d2ae59c2be5c69d1653cba5c/f773a98f711ad6dbeb6959cce2461542cd82267a.blob"
     ]
   },
-  "incrementalDeltaCount": 1,
-  "previousCandidate": "1c0ee9d6625a94dab3f63c7d1bad02c30f4abb5c",
-  "previousReceivedIn": "afa1c38596291a382e52a1f91d124229ea984f73"
+  "incrementalDeltaCount": 4,
+  "previousCandidate": "9365f18c00ead2b1a3d8709e9128c3e4ee9560fe",
+  "previousReceivedIn": "63153f7b9e7300acc3a08a3cfc607082d5dbb7d6"
 }
