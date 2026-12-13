@@ -1,0 +1,12 @@
+'use strict';
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
+const s=fs.readFileSync(path.join(__dirname,'../dist/sensor-lab-sen14r20.js'),'utf8');
+const range=new Function(s.slice(s.indexOf('function watermarkRange('),s.indexOf('function render(){'))+'return watermarkRange;')();
+assert.equal(range([],10,15).hi,15);
+assert.equal(range([],10,-5).lo,-5);
+assert.equal(range([{physical:5,stamp:4,arrival:99,drop:false}],10,null).hi,11);
+assert.equal(range([{physical:5,stamp:4,arrival:9,drop:false}],10,null).hi,11);
+assert.equal(range([{physical:11,stamp:999,arrival:99,drop:false}],10,null).hi,11);
+assert.equal(range([{physical:5,stamp:14,arrival:99,drop:false}],10,null).hi,14);
+assert.equal(range([{physical:1,stamp:-999,arrival:2,drop:false}],10,null).lo,2);
+assert.ok(s.includes('{lo,hi}=watermarkRange(recent,t,r.watermark)'));
