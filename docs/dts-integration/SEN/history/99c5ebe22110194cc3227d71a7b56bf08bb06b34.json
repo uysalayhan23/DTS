@@ -1,0 +1,327 @@
+{
+  "schema": "dts-lane-history-v1",
+  "lane": "SEN",
+  "status": "ADAY",
+  "id": "99c5ebe22110194cc3227d71a7b56bf08bb06b34",
+  "candidate": {
+    "commit": "99c5ebe22110194cc3227d71a7b56bf08bb06b34",
+    "tree": "63b671a3a275d00d632d554d67e29431ba234d1b",
+    "parent": "dd10fe6e61e822c541061fa9da38429c648b9eaa"
+  },
+  "base": {
+    "commit": "dd10fe6e61e822c541061fa9da38429c648b9eaa",
+    "tree": "797060be6ea083ff9e8cc79e3d05029cf94911ac"
+  },
+  "previousCandidate": "dd10fe6e61e822c541061fa9da38429c648b9eaa",
+  "previousHistory": "docs/dts-integration/SEN/history/dd10fe6e61e822c541061fa9da38429c648b9eaa.json",
+  "cumulativePendingCount": 4,
+  "scope": "V98 R23 per-packet causal context proof",
+  "delta": {
+    "path": "docs/dts-integration/SEN/carriers/99c5ebe22110194cc3227d71a7b56bf08bb06b34/manifest.json",
+    "blob": "96d8ebaface457eedb9e78380c1ee47559b36e9b",
+    "count": 4,
+    "incrementalCount": 4,
+    "entries": [
+      {
+        "path": "dist/sensor-lab-sen14r23-model.js",
+        "before": {
+          "sha": "b1f259908c78fb29a0b836f1e54888b12bf4173a",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "after": {
+          "sha": "fc3f699328853f448afb67c67f7e4010d5ee27b7",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "sha256": "ed4c8887b4762ab924ddae86deb955debbcf8e17c2f635b8455738a18daf99bf",
+        "anchor": "docs/dts-integration/SEN/carriers/99c5ebe22110194cc3227d71a7b56bf08bb06b34/fc3f699328853f448afb67c67f7e4010d5ee27b7.blob"
+      },
+      {
+        "path": "dist/sensor-lab-sen14r23.js",
+        "before": {
+          "sha": "62b76c8b57a5a975a805dba30601d16db3271708",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "after": {
+          "sha": "fd4da127bebd47ba813ad70f5cf90e775c780e55",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "sha256": "720e6bbf7f9dc5666566eda848aafb3ac74eb25c133e658d58cb2a44ad88850d",
+        "anchor": "docs/dts-integration/SEN/carriers/99c5ebe22110194cc3227d71a7b56bf08bb06b34/fd4da127bebd47ba813ad70f5cf90e775c780e55.blob"
+      },
+      {
+        "path": "dist/sensor-lab-sen14r23.html",
+        "before": {
+          "sha": "f7ae9ffe4e290b36e1dd77f484bd2589804b9303",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "after": {
+          "sha": "649629816542ed851689d96797749406f4504268",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "sha256": "a4993c501056f92b9eb486c3c6ca008fa348c805d9076f5855eeae4b32f9fdbc",
+        "anchor": "docs/dts-integration/SEN/carriers/99c5ebe22110194cc3227d71a7b56bf08bb06b34/649629816542ed851689d96797749406f4504268.blob"
+      },
+      {
+        "path": "tests/sensor-lab-sen14r23-packet-proof.test.cjs",
+        "before": null,
+        "after": {
+          "sha": "27cc8c86f409f16709fe5c69ac91e5a70bbdc237",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "sha256": "e3d10cedcd31f5dcc599d327d8caba2d52e59c4c8551c5b727553490c4cce22f",
+        "anchor": "docs/dts-integration/SEN/carriers/99c5ebe22110194cc3227d71a7b56bf08bb06b34/27cc8c86f409f16709fe5c69ac91e5a70bbdc237.blob"
+      }
+    ]
+  },
+  "features": [
+    "Opt-in packet context audit, active in R23 UI: accepted arrival, epoch/version, corrected stamp, clock bound and collision known by decision. Frozen proof records, later collision cannot rewrite past decisions. Legacy outputs and 13 audited scenario decision outputs unchanged except proof records. Educational model, not cryptographic proof."
+  ],
+  "evidence": {
+    "targeted": {
+      "assertions": 17862,
+      "packetProofs": 4577,
+      "decisions": 1027,
+      "scenarioParity": 13,
+      "uiAdapterCases": 3,
+      "environment": "V8 repository source with assert/fs/path/DOM adapters"
+    },
+    "regression": {
+      "files": 14,
+      "passed": 14,
+      "assertions": 317145,
+      "registeredTests": 74
+    },
+    "remaining": "V95/V96 targeted reruns on V98 and native/full acceptance pending",
+    "previousV97": {
+      "history": "docs/dts-integration/SEN/history/dd10fe6e61e822c541061fa9da38429c648b9eaa.json",
+      "blob": "784a97c032d036f7cdb346af723ba7b11817e232"
+    },
+    "priorReceipt": {
+      "candidate": "dd10fe6e61e822c541061fa9da38429c648b9eaa",
+      "checkedIn": "806d84a1245ab49418658fb348caeba9ea6be6f7",
+      "exact": 38,
+      "total": 38,
+      "entries": [
+        {
+          "path": "dist/sensor-lab-sen14r23-model.js",
+          "received": true,
+          "pending": false
+        },
+        {
+          "path": "dist/sensor-lab-sen14r23.js",
+          "received": true,
+          "pending": false
+        },
+        {
+          "path": "dist/sensor-lab-sen14r23.html",
+          "received": true,
+          "pending": false
+        },
+        {
+          "path": "tests/sensor-lab-sen14r23-evidence-integrity.test.cjs",
+          "received": true,
+          "pending": false
+        },
+        {
+          "path": "dist/sensor-lab-sen14r22-model.js",
+          "received": true,
+          "pending": false
+        },
+        {
+          "path": "dist/sensor-lab-sen14r22.html",
+          "received": true,
+          "pending": false
+        },
+        {
+          "path": "dist/sensor-lab-sen14r22.js",
+          "received": true,
+          "pending": false
+        },
+        {
+          "path": "tests/sensor-lab-sen14r22-r23-asymmetry-audit.test.cjs",
+          "received": true,
+          "pending": false
+        },
+        {
+          "path": "dist/sensor-lab-sen14r21.js",
+          "received": true,
+          "pending": false
+        },
+        {
+          "path": "tests/sensor-lab-sen14r21-r23-reference-isolation.test.cjs",
+          "received": true,
+          "pending": false
+        },
+        {
+          "path": "dist/sensor-lab-sen14r21-model.js",
+          "received": true,
+          "pending": false
+        },
+        {
+          "path": "dist/sensor-lab-sen14r21.html",
+          "received": true,
+          "pending": false
+        },
+        {
+          "path": "tests/sensor-lab-sen14r21-r23-quality-continuity.test.cjs",
+          "received": true,
+          "pending": false
+        },
+        {
+          "path": "dist/sensor-lab-sen14r20-model.js",
+          "received": true,
+          "pending": false
+        },
+        {
+          "path": "dist/sensor-lab-sen14r20.js",
+          "received": true,
+          "pending": false
+        },
+        {
+          "path": "dist/sensor-lab-sen14r20.html",
+          "received": true,
+          "pending": false
+        },
+        {
+          "path": "tests/sensor-lab-sen14r20-quality-continuity.test.cjs",
+          "received": true,
+          "pending": false
+        },
+        {
+          "path": "dist/sensor-lab-sen14r19-model.js",
+          "received": true,
+          "pending": false
+        },
+        {
+          "path": "dist/sensor-lab-sen14r19.js",
+          "received": true,
+          "pending": false
+        },
+        {
+          "path": "dist/sensor-lab-sen14r19.html",
+          "received": true,
+          "pending": false
+        },
+        {
+          "path": "tests/sensor-lab-sen14r19-physical-evidence.test.cjs",
+          "received": true,
+          "pending": false
+        },
+        {
+          "path": "tests/sensor-lab-sen14r19-bounded-buffer.test.cjs",
+          "received": true,
+          "pending": false
+        },
+        {
+          "path": "tests/sensor-lab-sen14r19-naive-comparison.test.cjs",
+          "received": true,
+          "pending": false
+        },
+        {
+          "path": "tests/sensor-lab-sen14r19-live-current-evidence.test.cjs",
+          "received": true,
+          "pending": false
+        },
+        {
+          "path": "dist/sensor-lab-sen14r18-model.js",
+          "received": true,
+          "pending": false
+        },
+        {
+          "path": "dist/sensor-lab-sen14r18.js",
+          "received": true,
+          "pending": false
+        },
+        {
+          "path": "dist/sensor-lab-sen14r18.html",
+          "received": true,
+          "pending": false
+        },
+        {
+          "path": "tests/sensor-lab-sen14r18-current-faults.test.cjs",
+          "received": true,
+          "pending": false
+        },
+        {
+          "path": "tests/sensor-lab-sen14r18-live-quality-guard.test.cjs",
+          "received": true,
+          "pending": false
+        },
+        {
+          "path": "tests/sensor-lab-sen14r19-quality-guard.test.cjs",
+          "received": true,
+          "pending": false
+        },
+        {
+          "path": "tests/sensor-lab-sen14r19-volume-gate.test.cjs",
+          "received": true,
+          "pending": false
+        },
+        {
+          "path": "tests/sensor-lab-sen14r19-strict-bracket.test.cjs",
+          "received": true,
+          "pending": false
+        },
+        {
+          "path": "tests/sensor-lab-sen14r18-volume-quality.test.cjs",
+          "received": true,
+          "pending": false
+        },
+        {
+          "path": "tests/sensor-lab-sen14r19-single-journal.test.cjs",
+          "received": true,
+          "pending": false
+        },
+        {
+          "path": "tests/sensor-lab-sen14r22-calibration-history.test.cjs",
+          "received": true,
+          "pending": false
+        },
+        {
+          "path": "tests/sensor-lab-sen14r21-decision-packets.test.cjs",
+          "received": true,
+          "pending": false
+        },
+        {
+          "path": "tests/sensor-lab-sen14r18-confirmed-dwell.test.cjs",
+          "received": true,
+          "pending": false
+        },
+        {
+          "path": "tests/sensor-lab-sen14r18-readmission-conditions.test.cjs",
+          "received": true,
+          "pending": false
+        }
+      ]
+    },
+    "native": "NOT_RUN"
+  },
+  "preservation": {
+    "manifest": "docs/dts-integration/SEN/carriers/99c5ebe22110194cc3227d71a7b56bf08bb06b34/manifest.json",
+    "manifestBlob": "96d8ebaface457eedb9e78380c1ee47559b36e9b",
+    "historicalCarrier": "docs/dts-integration/SEN/carriers/v48-original-html-recovery/manifest.json",
+    "historicalCarrierBlob": "baed38b0a517acb1afc6141d3b612d599c551544",
+    "v46Archive": "DTS-SEN-V46-Gecmis-Kazanimlar-Kurtarma.zip",
+    "v46Sha256": "9adc53f03e1993a5e9f1865d1a0db24f595bf796b7dd11b0b886ffc04c3d7e21",
+    "v46Readback": "NOT_VERIFIED",
+    "sourceManifest": "docs/sen-recovery/candidates/r68-r16/manifest.json",
+    "sourceManifestBlob": "4449627aedcd25db80687b264ee0ae2b1b5d48bc",
+    "previousManifest": "docs/dts-integration/SEN/carriers/dd10fe6e61e822c541061fa9da38429c648b9eaa/manifest.json",
+    "previousManifestBlob": "c880383a3c84378edaaa11b52395139f6abf5c73"
+  },
+  "openGates": [
+    "Original independent V44/V46 and full Studio archive bytes/inventory unavailable after targeted prior searches",
+    "Original 23 labs/23 workshops mapping incomplete; 240 catalog records resolved; 154 physical records remain open",
+    "Native Node, actual Windows/Edge, Q1–Q4, full regression/check/gate/package/CRC",
+    "ANA V98 4 pending paths and final publication",
+    "V98 targeted 17862 checks, 4577 packet proofs, 13 legacy and audited scenario parity, 3 UI adapter cases; 14 affected regression files PASS including R21/R22 remaining files, V95/V96 targeted cross-scenario reruns on V98 pending; native gates open."
+  ],
+  "next": "Complete V98 cross-scenario targeted reruns, verify ANA receipt, continue historical engineering and independent inventory recovery; native/full gates remain open."
+}

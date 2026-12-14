@@ -4,26 +4,26 @@
   "owner": "Sensör mühendisliği, deneyler, modeller, CGI",
   "status": "ADAY",
   "candidate": {
-    "commit": "dd10fe6e61e822c541061fa9da38429c648b9eaa",
-    "tree": "797060be6ea083ff9e8cc79e3d05029cf94911ac",
-    "parent": "4e598796a4e22234890396a47ffd9995b31e5c34"
+    "commit": "99c5ebe22110194cc3227d71a7b56bf08bb06b34",
+    "tree": "63b671a3a275d00d632d554d67e29431ba234d1b",
+    "parent": "dd10fe6e61e822c541061fa9da38429c648b9eaa"
   },
   "base": {
-    "commit": "4e598796a4e22234890396a47ffd9995b31e5c34",
-    "tree": "5561fcc6db37b350b7b362781721a81a1184a66b"
+    "commit": "dd10fe6e61e822c541061fa9da38429c648b9eaa",
+    "tree": "797060be6ea083ff9e8cc79e3d05029cf94911ac"
   },
-  "previousCandidate": "4e598796a4e22234890396a47ffd9995b31e5c34",
-  "previousHistory": "docs/dts-integration/SEN/history/4e598796a4e22234890396a47ffd9995b31e5c34.json",
-  "history": "docs/dts-integration/SEN/history/dd10fe6e61e822c541061fa9da38429c648b9eaa.json",
-  "historyBlob": "784a97c032d036f7cdb346af723ba7b11817e232",
-  "deltaCount": 38,
-  "deltaBlob": "c880383a3c84378edaaa11b52395139f6abf5c73",
-  "cumulativePendingCount": 38,
-  "receivedPreviousIn": null,
-  "scope": "V97 R23 evidence integrity and deterministic playback",
+  "previousCandidate": "dd10fe6e61e822c541061fa9da38429c648b9eaa",
+  "previousHistory": "docs/dts-integration/SEN/history/dd10fe6e61e822c541061fa9da38429c648b9eaa.json",
+  "history": "docs/dts-integration/SEN/history/99c5ebe22110194cc3227d71a7b56bf08bb06b34.json",
+  "historyBlob": "458d5ce5d1ff1653ae8310f9fa26c4f92f0d8873",
+  "deltaCount": 4,
+  "deltaBlob": "96d8ebaface457eedb9e78380c1ee47559b36e9b",
+  "cumulativePendingCount": 4,
+  "receivedPreviousIn": "806d84a1245ab49418658fb348caeba9ea6be6f7",
+  "scope": "V98 R23 per-packet causal context proof",
   "preservation": {
-    "manifest": "docs/dts-integration/SEN/carriers/dd10fe6e61e822c541061fa9da38429c648b9eaa/manifest.json",
-    "manifestBlob": "c880383a3c84378edaaa11b52395139f6abf5c73",
+    "manifest": "docs/dts-integration/SEN/carriers/99c5ebe22110194cc3227d71a7b56bf08bb06b34/manifest.json",
+    "manifestBlob": "96d8ebaface457eedb9e78380c1ee47559b36e9b",
     "historicalCarrier": "docs/dts-integration/SEN/carriers/v48-original-html-recovery/manifest.json",
     "historicalCarrierBlob": "baed38b0a517acb1afc6141d3b612d599c551544",
     "v46Archive": "DTS-SEN-V46-Gecmis-Kazanimlar-Kurtarma.zip",
@@ -31,17 +31,17 @@
     "v46Readback": "NOT_VERIFIED",
     "sourceManifest": "docs/sen-recovery/candidates/r68-r16/manifest.json",
     "sourceManifestBlob": "4449627aedcd25db80687b264ee0ae2b1b5d48bc",
-    "previousManifest": "docs/dts-integration/SEN/carriers/4e598796a4e22234890396a47ffd9995b31e5c34/manifest.json",
-    "previousManifestBlob": "bbc9e7dd528e7939a1a8640f3898e7c253633b25"
+    "previousManifest": "docs/dts-integration/SEN/carriers/dd10fe6e61e822c541061fa9da38429c648b9eaa/manifest.json",
+    "previousManifestBlob": "c880383a3c84378edaaa11b52395139f6abf5c73"
   },
   "openGates": [
     "Original independent V44/V46 and full Studio archive bytes/inventory unavailable after targeted prior searches",
     "Original 23 labs/23 workshops mapping incomplete; 240 catalog records resolved; 154 physical records remain open",
     "Native Node, actual Windows/Edge, Q1–Q4, full regression/check/gate/package/CRC",
-    "ANA V97 38 pending paths and final publication",
-    "V97 targeted 4306 checks, 13 scenario parity, 4 playback adapter cases, R23 3/3 regression, V95 and V96 targeted reruns PASS; remaining R21/R22 affected regression and native gates open."
+    "ANA V98 4 pending paths and final publication",
+    "V98 targeted 17862 checks, 4577 packet proofs, 13 legacy and audited scenario parity, 3 UI adapter cases; 14 affected regression files PASS including R21/R22 remaining files, V95/V96 targeted cross-scenario reruns on V98 pending; native gates open."
   ],
-  "next": "Complete remaining affected regression, verify ANA receipt, continue historical engineering and independent inventory recovery; native/full product gates remain open.",
+  "next": "Complete V98 cross-scenario targeted reruns, verify ANA receipt, continue historical engineering and independent inventory recovery; native/full gates remain open.",
   "incrementalDeltaCount": 4,
   "policy": {
     "path": "docs/dts-integration/SEN/CONTEXT_OPTIMIZATION_V1_1.md",
