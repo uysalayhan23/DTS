@@ -4,9 +4,9 @@
   "owner": "Ana dashboard, alt menü bütünleşmesi, navigasyon, ortak depolama, paketleme ve yayın",
   "status": "BUTUNLESIK_ADAY",
   "candidate": {
-    "commit": "31b93839e798570d1222f0a25fa2549321565e0b",
-    "tree": "31d6be57f23106e053b4f1ba9f77679be0e639a1",
-    "parent": "ec790d1aca10941a68f982be5a71c4c3ade70533",
+    "commit": "d2b067860a59777c677fd621df9b81cbc47313c4",
+    "tree": "0a25e23e3836ef19fb7d1be66418a5e38418db08",
+    "parent": "31b93839e798570d1222f0a25fa2549321565e0b",
     "status": "BUTUNLESIK_ADAY",
     "included": [
       "ANA R60 8-path overlay",
@@ -96,12 +96,13 @@
       "ANA 705 SEN V123–V127 five-commit cumulative intake: 7 exact paths (2 runtime replacements, 5 original tests added), zero conflicts. 34/34 original targeted suites, 94306/94306 assertions (5 new suites 1440/1440), including 22 R23 base synchronous callbacks; 49/49 bundle test/runtime input identities on final candidate. V8 CommonJS/assert/fs/path and synthetic DOM adapters. Initial two combined runs timed out; smaller groups completed; initial missing HTML and node:test adapter corrected, excluded failed attempts. No native/full or physical acceptance. A-anchor deadline, singleton-only later event visibility and original recovery remain open.",
       "ANA 706 SEC six-commit cumulative intake: 14 exact source/test paths plus 1 ANA legacy test fixture adaptation (6 runtime replacements, 6 new tests, 3 changed tests), no source conflicts. 19 targeted suites, 148/148 callbacks, 1270/1270 assertions, 38/38 final input identities. Original pause-persistent fixture initially 4/5 (paletteSerial missing and obsolete single MIME write assumption); adapted only the fixture to initialize palette ownership state and verify both payloads and stale rejection; 5/5 PASS. Native/full physical gates and historical Atlas 9-case and late R27 recovery remain open.",
       "ANA 707 SCALE B137–B141 five-commit cumulative intake: one exact runtime path, no conflicts/adaptations. Five original adjacent-source V8 replays 516/516 PASS (107+94+102+107+106); final cumulative preservation 97/97 PASS across five target fixtures, four scale factors and 13 registry records; 613/613 total. Five original source and five replay anchors independently matched on pinned main. Weidmüller WAZ5 module banks/strip length; Rittal 3241.xxx conditional opening; Siemens SENTRON 3P/2P/1P documentary geometry and distinct edition dimensions. No change to physical fit/binding/mounting datum/coordinate credit; no revalidation of manufacturer PDF image pages in ANA (specialist source evidence retained). Native/full, B15 original ZIP, direct STEP ZIP and physical acceptance open.",
-      "ANA 708 TUTORIAL B69–B71 exact cumulative A23 append; one specialist blob and three minimal ANA cache-chain/loader adaptations. 61/61 exact ordered layer identities; actual 60 lazy layers after base, V8 synthetic DOM. 47/47 structural/loader/coach checks and 79/79 analytical/suffix-stage checks = 126/126. Exactly six existing lessons changed, 1650 others unchanged; 1655 array/1656 byId unchanged, project/steps/quizzes preserved; six actual coach noteHtml checks. Old A23 and stale cache rejected; idempotent. No new final acceptance or physical/native/browser/full credit. Specialist reports 1212/1656 candidates, 444 remaining. First preparation H2 transport error retried successfully."
+      "ANA 708 TUTORIAL B69–B71 exact cumulative A23 append; one specialist blob and three minimal ANA cache-chain/loader adaptations. 61/61 exact ordered layer identities; actual 60 lazy layers after base, V8 synthetic DOM. 47/47 structural/loader/coach checks and 79/79 analytical/suffix-stage checks = 126/126. Exactly six existing lessons changed, 1650 others unchanged; 1655 array/1656 byId unchanged, project/steps/quizzes preserved; six actual coach noteHtml checks. Old A23 and stale cache rejected; idempotent. No new final acceptance or physical/native/browser/full credit. Specialist reports 1212/1656 candidates, 444 remaining. First preparation H2 transport error retried successfully.",
+      "ANA 709 LAB five-commit cumulative intake: 2 exact test files, 1 reversible R12 HTML adaptation (65 ordered recipes, 159 occurrences; source reconstruction and reverse ANA equality exact). Two original suites 82/82 callbacks, 1444/1444 assertions including top-level assertions, V8 synthetic DOM/CommonJS/fs/path/assert/URLSearchParams adapter; 5617/5617 candidate blob entries equal expected SHA/mode, zero mismatches. No new native/full, storage export, or physical acceptance."
     ],
     "notPublished": true
   },
-  "history": "docs/dts-integration/ANA/history/31b93839e798570d1222f0a25fa2549321565e0b.json",
-  "next": "709 LAB cumulative real intake, regression and permanent preservation; preserve pending SEN/SEC/SCALE/TUTORIAL and full gates. LOCKED.",
+  "history": "docs/dts-integration/ANA/history/d2b067860a59777c677fd621df9b81cbc47313c4.json",
+  "next": "710 SEN cumulative real intake, regression and permanent preservation; preserve pending SEC/SCALE/TUTORIAL and full gates. LOCKED.",
   "deltaCount": 488,
   "base": {
     "commit": "9aef4d18cc50658548844fa9416f73ebcba7d9e1",
@@ -290,6 +291,30 @@
       "scope": "10 changes, 1 addition, 9 replacements; 5478 files, 295 distinct source paths, 320 overlay operations; 6/6 V8 syntax readback; 206 static local references 0 missing; native NOT_RUN"
     },
     "latestIntake": {
+      "source": "74cc386ac80ca4034b94ead8d499b15c6b93c0e3",
+      "candidate": "d2b067860a59777c677fd621df9b81cbc47313c4",
+      "history": "docs/dts-integration/ANA/history/d2b067860a59777c677fd621df9b81cbc47313c4.json",
+      "exact": 2,
+      "adapted": 1,
+      "anchors": [
+        {
+          "path": "dist/lab-k4/education/edu15-r12.html",
+          "sha": "1c2c1fa38359c74321f1361a508ec7c2aa662a06",
+          "anchor": "docs/dts-integration/ANA/carriers/d2b067860a59777c677fd621df9b81cbc47313c4/1c2c1fa38359c74321f1361a508ec7c2aa662a06.blob"
+        },
+        {
+          "path": "tests/tutorial-labs-edu15-r12-workshop-internal.test.cjs",
+          "sha": "8bed7f49c48215f56f4756d5a13f52b2cd1db279",
+          "anchor": "docs/dts-integration/ANA/carriers/d2b067860a59777c677fd621df9b81cbc47313c4/8bed7f49c48215f56f4756d5a13f52b2cd1db279.blob"
+        },
+        {
+          "path": "tests/tutorial-labs-edu15-r12-workshop-launch.test.cjs",
+          "sha": "fea48e7eea8f740fdd6ddd1a99ee2509f6f9e191",
+          "anchor": "docs/dts-integration/ANA/carriers/d2b067860a59777c677fd621df9b81cbc47313c4/fea48e7eea8f740fdd6ddd1a99ee2509f6f9e191.blob"
+        }
+      ]
+    },
+    "previousIntake": {
       "source": "fc82dc761088c3a555dbf6abfa969da074cc0bb6",
       "candidate": "31b93839e798570d1222f0a25fa2549321565e0b",
       "history": "docs/dts-integration/ANA/history/31b93839e798570d1222f0a25fa2549321565e0b.json",
@@ -317,31 +342,17 @@
           "anchor": "docs/dts-integration/ANA/carriers/31b93839e798570d1222f0a25fa2549321565e0b/d198f5e9b3eefa7f5c52654ec4e1383d710ceba8.blob"
         }
       ]
-    },
-    "previousIntake": {
-      "source": "e5fdd85d267979c84ade944dedaa495b60bd6bb2",
-      "candidate": "ec790d1aca10941a68f982be5a71c4c3ade70533",
-      "history": "docs/dts-integration/ANA/history/ec790d1aca10941a68f982be5a71c4c3ade70533.json",
-      "exact": 1,
-      "adapted": 0,
-      "anchors": [
-        {
-          "path": "dist/physical-metadata.js",
-          "sha": "83cae654804972ced05b1ebec1a10acf8df6cc7d",
-          "anchor": "docs/dts-integration/ANA/carriers/ec790d1aca10941a68f982be5a71c4c3ade70533/83cae654804972ced05b1ebec1a10acf8df6cc7d.blob"
-        }
-      ]
     }
   },
   "received": {
-    "LAB": "9cad82e374c343007173298a0bb110bfb6f8295b",
+    "LAB": "74cc386ac80ca4034b94ead8d499b15c6b93c0e3",
     "SEN": "b3828a218b090ff38c73ceacee8691670e15b3e7",
     "SEC": "20f80c37d4882885c9f12392a51464b942db15ce",
     "SCALE": "e5fdd85d267979c84ade944dedaa495b60bd6bb2",
     "TUTORIAL": "fc82dc761088c3a555dbf6abfa969da074cc0bb6"
   },
-  "previousCandidate": "ec790d1aca10941a68f982be5a71c4c3ade70533",
-  "overlayOperations": 877,
+  "previousCandidate": "31b93839e798570d1222f0a25fa2549321565e0b",
+  "overlayOperations": 880,
   "partialTUTORIAL": null,
   "tutorialReceipt": {
     "source": "fc82dc761088c3a555dbf6abfa969da074cc0bb6",
