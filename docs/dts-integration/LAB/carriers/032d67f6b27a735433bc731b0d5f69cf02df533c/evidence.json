@@ -1,0 +1,84 @@
+{
+  "schema": "dts-lab-targeted-evidence-v1",
+  "candidate": {
+    "commit": "032d67f6b27a735433bc731b0d5f69cf02df533c",
+    "tree": "8cf9dbce4e3d6694e221503e70ddcb2815183afb",
+    "parent": "3ca43a8056555aa2cab18b5081e2d11f59634820"
+  },
+  "base": {
+    "commit": "3ca43a8056555aa2cab18b5081e2d11f59634820",
+    "tree": "b319a281164e1f591a0db3f6a2b0cfb044d3970c"
+  },
+  "method": "Actual embedded source and three actual CJS suites in V8 synthetic DOM with explicit scheduler doubles, validity and CommonJS/fs/path/assert adapters. No native timer or browser claim.",
+  "baseline": {
+    "internalPassed": 49,
+    "internalTotal": 55,
+    "assertionAttempts": 1166,
+    "newPassed": 3,
+    "newTotal": 9,
+    "newFailed": 6
+  },
+  "patched": {
+    "internalPassed": 55,
+    "internalAssertions": 1190,
+    "launchPassed": 24,
+    "launchAssertions": 235,
+    "r7r8Passed": 17,
+    "r7r8Assertions": 561,
+    "totalDistinctTests": 96,
+    "totalAssertions": 1986
+  },
+  "anaOverlay": {
+    "passed": 96,
+    "assertions": 1986,
+    "incrementalRecipes": 14,
+    "recipesSinceReceipt": 55,
+    "reverseExact": true,
+    "originalAnaBlob": "e688d15ddb1d41dcd4afcd4b2c1ac8d4b1f36cea",
+    "executedAgainst": "2e7144cefb9700ca6292150951ab72c20f576fd8",
+    "liveEquivalent": "ec790d1aca10941a68f982be5a71c4c3ade70533",
+    "dependencyBlobs": [
+      "344ea0d698e68dc7d339e66b6f964609ed57968b",
+      "9b52c97b2844e62a00306297aabf80225f063383"
+    ]
+  },
+  "ana": {
+    "commit": "ec790d1aca10941a68f982be5a71c4c3ade70533",
+    "tree": "ce59abddf9c3f4beca37ceb42cb96cc198378172",
+    "received": "9cad82e374c343007173298a0bb110bfb6f8295b",
+    "pending": 3,
+    "conflicts": 0,
+    "mergeRequired": 1
+  },
+  "recovery": {
+    "originalR11Workshop": "de0317718d37b47bdc2969a8dd371fcdfb606d8e",
+    "originalSourceInspectedThisTurn": false,
+    "newOriginalVariants": 0,
+    "originalVariantsPreserved": 89,
+    "note": "Prior exact original inventory preserved; no repeat inspection and no new archive recovery claimed."
+  },
+  "engineering": [
+    "Threephase period callback and render stop when deenergized; motor phasor manual phase, comparison manual time and independent operating stop cancel active timer.",
+    "Operating point generation/availability/error exposed; guided capture and shutdown stop independent operating energy and clear comparison data.",
+    "Raw quality counts finite, null/undefined and nonfinite numbers, preserves raw value; nonfinite evidence visibly flagged, no physical measurement or whole-record validity guarantee.",
+    "Direct queued callback regression for threephase, motor phasor, operating, comparison, magnetic main and magnetic causal. Three already passing baseline cases retained."
+  ],
+  "optimization": {
+    "measuredBlocks": [
+      {
+        "name": "initial patch and suites",
+        "sourceFetchCalls": 7,
+        "sourceCharacters": 2530611
+      },
+      {
+        "name": "final refinement and suites",
+        "sourceFetchCalls": 9,
+        "sourceCharacters": 3761672
+      }
+    ],
+    "note": "Selected blocks, not total session. First 94/94 intermediate superseded by 96/96 final; repeated affected source reads needed across isolated tool calls. 14 recipes include a redundant causal change/reversal, both byte-reversible. Prior broad analysis not repeated."
+  },
+  "native": "NOT_RUN",
+  "fullProductRegression": "NOT_RUN",
+  "limitations": "No physical measurement, no native browser/real-time scheduler or full product/CGI/package publication. Quality is aggregate raw structure classification, not per-field engineering validation; deliberate missing values and invalid values remain distinguishable. Raw in memory, no export. Native iframe destruction, BFCache, focus, detached panel observers, per-metric validity and broader original parity remain open. ANA runtime not published."
+}

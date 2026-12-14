@@ -4,33 +4,33 @@
   "owner": "Motorlar ve transformatörler: deney, model, CGI ve pedagojik kaynaklar",
   "status": "ADAY",
   "candidate": {
-    "commit": "3ca43a8056555aa2cab18b5081e2d11f59634820",
-    "tree": "b319a281164e1f591a0db3f6a2b0cfb044d3970c",
-    "parent": "cea8f60fa5846018c60a7f771c7b5012430e73f4"
+    "commit": "032d67f6b27a735433bc731b0d5f69cf02df533c",
+    "tree": "8cf9dbce4e3d6694e221503e70ddcb2815183afb",
+    "parent": "3ca43a8056555aa2cab18b5081e2d11f59634820"
   },
-  "history": "docs/dts-integration/LAB/history/3ca43a8056555aa2cab18b5081e2d11f59634820.json",
-  "previousCandidate": "cea8f60fa5846018c60a7f771c7b5012430e73f4",
+  "history": "docs/dts-integration/LAB/history/032d67f6b27a735433bc731b0d5f69cf02df533c.json",
+  "previousCandidate": "3ca43a8056555aa2cab18b5081e2d11f59634820",
   "previousReceivedIn": "9cad82e374c343007173298a0bb110bfb6f8295b",
   "previousK4DeltaCount": 62,
   "incrementalDeltaCount": 2,
   "deltaCount": 3,
   "delta": {
-    "path": "docs/dts-integration/LAB/carriers/3ca43a8056555aa2cab18b5081e2d11f59634820/delta.json",
-    "blob": "511cb6df03e66412069e0bb0e3e5a19fc9298b06",
+    "path": "docs/dts-integration/LAB/carriers/032d67f6b27a735433bc731b0d5f69cf02df533c/delta.json",
+    "blob": "4d4cf2e79f39f0f310213d7a1656406914ee31ec",
     "count": 2,
     "pendingCount": 3
   },
   "preservation": {
     "archive": "DTS-LAB-Gecmis-Kazanimlar-R11-R12-Kurtarma.zip",
     "sha256": "532d25e3ab08e7cf0362cd51b4ac1546aabc4402c21d619b1e06fe525194fde8",
-    "locator": "docs/dts-integration/LAB/carriers/3ca43a8056555aa2cab18b5081e2d11f59634820/manifest.json",
-    "manifestBlob": "e4a12ab90eb6d8bf2f5c304efe12a1e677eaee8c",
+    "locator": "docs/dts-integration/LAB/carriers/032d67f6b27a735433bc731b0d5f69cf02df533c/manifest.json",
+    "manifestBlob": "3880f84db6976700c083f062838ee032d0d52575",
     "individualOriginalVariants": 89,
-    "previousManifest": "docs/dts-integration/LAB/carriers/cea8f60fa5846018c60a7f771c7b5012430e73f4/manifest.json",
+    "previousManifest": "docs/dts-integration/LAB/carriers/3ca43a8056555aa2cab18b5081e2d11f59634820/manifest.json",
     "readback": "Verify remote after expected-HEAD update"
   },
   "receivedIn": null,
-  "next": "Extend actual secondary owner callback replay (threephase, magnetic main/causal, motor phasor/operating/comparison), verify raw evidence validity/owner identity and independent panel lifecycle. Native/full gates open; original R13–R54 only with exact new source evidence.",
+  "next": "Implement per-metric raw evidence validity and owner binding, detached secondary panel lifecycle/resize/visibility handling; preserve numeric unavailable versus invalid distinction. Native/full gates open; original R13–R54 only with exact new source evidence.",
   "openGates": [
     "Native Node, browser DOM, file://, iframe, focus, storage, CGI Q1–Q4, full regression/check/gate/package/CRC NOT_RUN",
     "R13–R54 and RECOVERY R19/R20 only on new original access evidence",
@@ -67,16 +67,17 @@
     "R12 five embedded workshop control ownership 49/49 tests, 1437 assertions; ANA cumulative merge overlay 49/49, 1437 assertions; native/full, close/range direct tests and wider parity open.",
     "R12 five shared measurement snapshots/fault/close API 54/54 (1537 assertions) and separate ANA overlay 54/54; raw telemetry, actual iframe/pagehide, real timers/native/full NOT_RUN",
     "R12 child/parent shutdown and detached visual ownership 73/73 (1742 assertions) in LAB and separate ANA overlay; browser sandbox delivery, BFCache, real timers and MutationObserver, native/full NOT_RUN; externally destroyed frame best effort.",
-    "R12 portable clock and raw evidence 87/87 (1943 assertions) LAB and separate ANA overlay; direct callback replay vector/dynamic main; remaining secondary panel direct replay and real browser/native/full NOT_RUN"
+    "R12 portable clock and raw evidence 87/87 (1943 assertions) LAB and separate ANA overlay; direct callback replay vector/dynamic main; remaining secondary panel direct replay and real browser/native/full NOT_RUN",
+    "Secondary panel ownership and raw aggregate quality 96/96 (1986 assertions) LAB and separate ANA overlay; native/full, per-metric validity and detached panel lifecycle NOT_RUN"
   ],
   "pendingCount": 3,
   "evidence": {
-    "path": "docs/dts-integration/LAB/carriers/3ca43a8056555aa2cab18b5081e2d11f59634820/evidence.json",
-    "blob": "6086b6ea486a29b244fd8141c85f48656fb157f3"
+    "path": "docs/dts-integration/LAB/carriers/032d67f6b27a735433bc731b0d5f69cf02df533c/evidence.json",
+    "blob": "10a782e7b0c3f994d576d425c9b1d14eb72d2967"
   },
   "delivery": {
-    "expectedMain": "e036e3041c152f97a00dd90a4d46325284dac7d2",
-    "expectedMainTree": "6341c8d3d562175a683c064d8ddd207475f472fe",
+    "expectedMain": "0790d296c847eded930ce80c0a4f916ef885e9ce",
+    "expectedMainTree": "7ae707ab802d9b06f0cfa6fce4d8dd86442394a0",
     "mode": "metadata-only",
     "force": false
   }
