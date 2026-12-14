@@ -1,0 +1,45 @@
+
+(function(root,signature){
+'use strict';
+const L=root.DTSTutorialLessons,id='oscillator-filter-apps-src-18',l=L&&L.byId[id];
+if(!l||!L._batch74Ne555Bistable||L._batch75LowPass)return;
+const p=l.project;
+if(!p||JSON.stringify([p.components,p.wires,p.junctions])!==signature)return;
+const finite=(v,n)=>{if(typeof v!=='number'||!Number.isFinite(v))throw new RangeError(n);return v;};
+const pos=(v,n)=>{if(finite(v,n)<=0)throw new RangeError(n);return v;};
+const nonneg=(v,n)=>{if(finite(v,n)<0)throw new RangeError(n);return v;};
+function parameters({resistance=10000,capacitance=1e-7,sourceResistance=0}={}){
+ const R=pos(resistance,'R'),C=pos(capacitance,'C'),Rs=nonneg(sourceResistance,'Rs');
+ const effectiveResistance=pos(R+Rs,'effective R'),tau=pos(effectiveResistance*C,'tau'),cutoff=pos(1/(2*Math.PI*tau),'cutoff');
+ return {effectiveResistance,tau,cutoff,physicalAcceptance:false};
+}
+function response(options={},frequency=0){
+ const f=nonneg(frequency,'frequency'),p=parameters(options),x=finite(f/p.cutoff,'normalized frequency');
+ const magnitude=1/Math.hypot(1,x),phaseDegrees=-Math.atan(x)*180/Math.PI;
+ return {...p,frequency:f,normalizedFrequency:x,magnitude,decibels:20*Math.log10(magnitude),phaseDegrees,physicalAcceptance:false};
+}
+function step(options={}, {initial=0,final=1,time=0}={}){
+ finite(initial,'initial');finite(final,'final');nonneg(time,'time');
+ const p=parameters(options),delta=finite(final-initial,'delta'),ratio=time/p.tau;
+ const voltage=finite(initial+delta*(-Math.expm1(-ratio)),'voltage');
+ return {...p,time,voltage,physicalAcceptance:false};
+}
+function sine(options={}, {frequency=160,offset,peak,supply=12,time=0}={}){
+ const f=pos(frequency,'frequency'),o=finite(offset,'offset'),a=nonneg(peak,'peak'),V=pos(supply,'supply');nonneg(time,'time');
+ const h=response(options,f),outPeak=finite(a*h.magnitude,'out peak'),inputMin=finite(o-a,'input min'),inputMax=finite(o+a,'input max'),outputMin=finite(o-outPeak,'output min'),outputMax=finite(o+outPeak,'output max');
+ const phase=finite(2*Math.PI*finite(f*time,'cycles'),'phase');
+ const input=finite(o+a*Math.sin(phase),'input'),output=finite(o+outPeak*Math.sin(phase+h.phaseDegrees*Math.PI/180),'output');
+ const idealSupplyRange=inputMin>=0&&inputMax<=V&&outputMin>=0&&outputMax<=V;
+ return {...h,offset:o,inputPeak:a,outputPeak:outPeak,inputMin,inputMax,outputMin,outputMax,input,output,idealSupplyRange,deviceHeadroomVerified:false,physicalAcceptance:false};
+}
+function sweep(options={}, {min=1,max=10000,count=81}={}){
+ pos(min,'min');pos(max,'max');if(max<=min||!Number.isInteger(count)||count<2||count>512)throw new RangeError('sweep limits');
+ const lo=Math.log(min),hi=Math.log(max);
+ return Array.from({length:count},(_,i)=>response(options,i===0?min:i===count-1?max:Math.exp(lo+(hi-lo)*i/(count-1))));
+}
+const p0=parameters(),at=response({},p0.cutoff),loaded=parameters({sourceResistance:1000});
+l.explanation+=' Analitik izleyici modeli: ideal kaynak ve sonsuz giriş empedansı varsayımıyla τ='+p0.tau.toFixed(3)+' s, fc='+p0.cutoff.toFixed(2)+' Hz; H(jω)=1/(1+jωRC). Kesimde genlik '+at.magnitude.toFixed(4)+', faz '+at.phaseDegrees.toFixed(0)+'° olur. Kaynak seri direnci varsayımsal 1 kΩ ise etkin R=11 kΩ, kesim '+loaded.cutoff.toFixed(2)+' Hz olur. Basamakta çıkış ideal olarak başlangıçtan son değere üstel yaklaşır; bir τ sonunda değişimin %63,2 si gerçekleşir. Sinüs DC ofseti ile AC tepe genliği ayrı girilir; 0–12 V dışına taşan ideal giriş/çıkış aralığı işaretlenir, kırpılma benzetimi yapılmaz. Raylar içinde kalmak gerçek LM358P ortak-mod, çıkış salınımı, bant genişliği veya slew-rate kabulü değildir. Gerçek kaynak genliği/ofseti, B kanalı sonlandırması, V1 AC ölçümü, kitap 741 kazanç ağı ve native frekans cevabı doğrulanmadı.';
+l.beginnerSteps=[...l.beginnerSteps,'Kesim frekansının onda biri, kendisi ve on katında genlik ve fazı karşılaştır; varsayımsal kaynak direnci eklenince kesimin nasıl değiştiğini hesapla.','Basamak yanıtında bir ve beş zaman sabitini karşılaştır.','Sinüs için DC ofset ve AC tepe değerini ayrı seç; ideal 0–12 V aralığını kontrol et, bunu gerçek LM358P çalışma garantisi sayma.'];
+l.batch75Analytic={model:'ideal-buffered-first-order-low-pass',nominal:p0,atCutoff:at,sourceResistanceExample:loaded,physicalAcceptance:false};
+L._batch75LowPass=Object.freeze({parameters,response,step,sine,sweep});
+})(typeof window==='undefined'?globalThis:window,"[[{\"id\":\"g1\",\"typeId\":\"arduino-bench-supply\",\"x\":70,\"y\":130,\"rotation\":0,\"ref\":\"G1\",\"label\":\"Yalnız sanal 12 V DC op-amp beslemesi\",\"state\":false,\"address\":\"\",\"note\":\"\",\"dcVoltage\":12,\"currentLimit\":1,\"tutorialPurpose\":\"LM358P beslemesini sağlar; gerçek şebeke veya filtre kazancı ölçümü değildir.\"},{\"id\":\"u1\",\"typeId\":\"lm358p-dip8\",\"x\":820,\"y\":270,\"rotation\":0,\"ref\":\"U1\",\"label\":\"LM358P PDIP-8 · A kanalı\",\"state\":false,\"address\":\"\",\"note\":\"\",\"tutorialPurpose\":\"Gerçek katalog pinleri: U1/8 V+, U1/4 V-, U1/3 IN+, U1/2 IN-, U1/1 OUT.\"},{\"id\":\"fg1\",\"typeId\":\"arduino-signal-generator\",\"x\":70,\"y\":450,\"rotation\":0,\"ref\":\"FG1\",\"label\":\"Sanal sinüs işaret kaynağı\",\"state\":false,\"address\":\"\",\"note\":\"\",\"generatorEnabled\":true,\"generatorWaveform\":\"sine\",\"generatorFrequency\":160,\"generatorAmplitude\":0.4,\"generatorOffset\":1,\"generatorDuty\":50,\"tutorialPurpose\":\"Yalnız yazılımsal 1–1,4 V aralıklı sinüs işareti; osiloskop ve üretici kalibrasyonu yok.\"},{\"id\":\"r1\",\"typeId\":\"resistor\",\"x\":450,\"y\":410,\"rotation\":0,\"ref\":\"R1\",\"label\":\"10 kΩ RC direnç\",\"state\":false,\"address\":\"\",\"note\":\"\",\"resistance\":10000,\"tutorialPurpose\":\"FG1 girişinden U1/3 düğümüne seri alçak geçiş direncidir.\"},{\"id\":\"c1\",\"typeId\":\"capacitor\",\"x\":620,\"y\":565,\"rotation\":0,\"ref\":\"C1\",\"label\":\"100 nF RC kondansatör\",\"state\":false,\"address\":\"\",\"note\":\"\",\"capacitance\":1e-7,\"tutorialPurpose\":\"R1 sonrası U1/3 düğümünü sanal GND referansına şöntleyen alçak geçiş kondansatörüdür.\"},{\"id\":\"v1\",\"typeId\":\"meter-voltmeter\",\"x\":1120,\"y\":320,\"rotation\":0,\"ref\":\"V1\",\"label\":\"Çıkış düğümü sanal voltmetresi\",\"state\":false,\"address\":\"\",\"note\":\"\",\"tutorialPurpose\":\"OUT ve GND arasındaki kayıtlı gerilim ölçme uçlarıdır; frekans kazancı, AC RMS, dB veya Windows çıktısı henüz doğrulanmadı.\"}],[{\"id\":\"pgw44688\",\"from\":{\"c\":\"g1\",\"p\":\"P\"},\"to\":{\"c\":\"u1\",\"p\":\"8\"},\"color\":\"#8b5a2b\",\"role\":\"SIGNAL\",\"size\":\"1.5\",\"points\":[],\"tutorialHint\":\"g1/P → u1/8\",\"tutorialWhy\":\"U1/8 pozitif sanal 12 V besleme ucudur.\"},{\"id\":\"pgw44689\",\"from\":{\"c\":\"g1\",\"p\":\"M\"},\"to\":{\"c\":\"u1\",\"p\":\"4\"},\"color\":\"#111827\",\"role\":\"SIGNAL\",\"size\":\"1.5\",\"points\":[],\"tutorialHint\":\"g1/M → u1/4\",\"tutorialWhy\":\"U1/4 negatif besleme ucudur; tek kaynağın 0 V referansıdır.\"},{\"id\":\"pgw44690\",\"from\":{\"c\":\"fg1\",\"p\":\"GND\"},\"to\":{\"c\":\"g1\",\"p\":\"M\"},\"color\":\"#111827\",\"role\":\"SIGNAL\",\"size\":\"1.5\",\"points\":[],\"tutorialHint\":\"fg1/GND → g1/M\",\"tutorialWhy\":\"FG1 ve U1 ortak sanal 0 V referansındadır.\"},{\"id\":\"pgw44691\",\"from\":{\"c\":\"fg1\",\"p\":\"OUT\"},\"to\":{\"c\":\"r1\",\"p\":\"1\"},\"color\":\"#43a047\",\"role\":\"SIGNAL\",\"size\":\"1.5\",\"points\":[],\"tutorialHint\":\"fg1/OUT → r1/1\",\"tutorialWhy\":\"FG1/OUT alçak geçiş seri direncine gelir.\"},{\"id\":\"pgw44692\",\"from\":{\"c\":\"r1\",\"p\":\"2\"},\"to\":{\"c\":\"u1\",\"p\":\"3\"},\"color\":\"#43a047\",\"role\":\"SIGNAL\",\"size\":\"1.5\",\"points\":[],\"tutorialHint\":\"r1/2 → u1/3\",\"tutorialWhy\":\"RC ara düğümü fiziksel LM358P pin 3 e girer.\"},{\"id\":\"pgw44693\",\"from\":{\"c\":\"r1\",\"p\":\"2\"},\"to\":{\"c\":\"c1\",\"p\":\"1\"},\"color\":\"#43a047\",\"role\":\"SIGNAL\",\"size\":\"1.5\",\"points\":[],\"tutorialHint\":\"r1/2 → c1/1\",\"tutorialWhy\":\"RC giriş düğümü şönt 100 nF kondansatöre bağlanır.\"},{\"id\":\"pgw44694\",\"from\":{\"c\":\"c1\",\"p\":\"2\"},\"to\":{\"c\":\"g1\",\"p\":\"M\"},\"color\":\"#111827\",\"role\":\"SIGNAL\",\"size\":\"1.5\",\"points\":[],\"tutorialHint\":\"c1/2 → g1/M\",\"tutorialWhy\":\"Şönt C1 in 0 V dönüş ucudur.\"},{\"id\":\"pgw44695\",\"from\":{\"c\":\"u1\",\"p\":\"1\"},\"to\":{\"c\":\"u1\",\"p\":\"2\"},\"color\":\"#43a047\",\"role\":\"SIGNAL\",\"size\":\"1.5\",\"points\":[],\"tutorialHint\":\"u1/1 → u1/2\",\"tutorialWhy\":\"OUT pin 1 doğrudan IN- pin 2 ye negatif geri beslenir: unity buffer.\"},{\"id\":\"pgw44696\",\"from\":{\"c\":\"u1\",\"p\":\"1\"},\"to\":{\"c\":\"v1\",\"p\":\"1\"},\"color\":\"#43a047\",\"role\":\"SIGNAL\",\"size\":\"1.5\",\"points\":[],\"tutorialHint\":\"u1/1 → v1/1\",\"tutorialWhy\":\"V1 artı ucu LM358P OUT pin 1 de ölçüm referansıdır.\"},{\"id\":\"pgw44697\",\"from\":{\"c\":\"v1\",\"p\":\"2\"},\"to\":{\"c\":\"g1\",\"p\":\"M\"},\"color\":\"#111827\",\"role\":\"SIGNAL\",\"size\":\"1.5\",\"points\":[],\"tutorialHint\":\"v1/2 → g1/M\",\"tutorialWhy\":\"V1 eksi ucu FG1 ile ortak 0 V a döner.\"}],[]]");
