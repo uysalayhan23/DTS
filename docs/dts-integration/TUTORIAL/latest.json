@@ -4,18 +4,18 @@
   "owner": "1686 dersin kaynak temelli toplu geliştirilmesi",
   "status": "ADAY",
   "candidate": {
-    "commit": "38444004ec1f80f573bfc1035debc2d25f41a1b4",
-    "tree": "f3797cdaaa9f7e0314c242fdffdbbe626355ea2b",
-    "parent": "71a15dbb9ce8379eeb58ff0955396213c86f9231"
+    "commit": "54c82da1fa7a1541fd22d319bfb0c318b4eb9ba9",
+    "tree": "e79ab74b8542b04d37e9dab7ca22db7cc666a3a6",
+    "parent": "38444004ec1f80f573bfc1035debc2d25f41a1b4"
   },
-  "history": "docs/dts-integration/TUTORIAL/history/38444004ec1f80f573bfc1035debc2d25f41a1b4.json",
-  "historyBlob": "62c932e52cbe0d045d5832d04b657df12ad4f496",
+  "history": "docs/dts-integration/TUTORIAL/history/54c82da1fa7a1541fd22d319bfb0c318b4eb9ba9.json",
+  "historyBlob": "701b4a05b2593eae288eb80a72c39fd9897400c9",
   "deltaCount": 80,
   "reportedUniqueDeveloped": 936,
   "actualSourceComparisonChangedCount": 936,
-  "previousCandidate": "71a15dbb9ce8379eeb58ff0955396213c86f9231",
+  "previousCandidate": "38444004ec1f80f573bfc1035debc2d25f41a1b4",
   "receivedIn": null,
-  "next": "B53 Temrin 29–30 pp.117–120; source comparison, preserve earlier gates",
+  "next": "B54: EET2024ADE1009 s.121–124 IR alıcı-verici ve izleyen uygulama; özgün kaynak ve grafik karşılaştırması; açık kapıları koru.",
   "incrementalDeltaCount": 1,
   "previousReceivedIn": "b64113077970214ac4bfa9dfee53cf796187c14e",
   "preservation": {
@@ -2487,5 +2487,63 @@
       "rehash": "PASS"
     },
     "manifestBlob": "e096f32aecbb10184712b7e00fbc083fd4b64e8a"
+  },
+  "batch53": {
+    "ids": [],
+    "changedIds": [
+      "sensor-analog-apps-src-10",
+      "sensor-analog-apps-outline-051",
+      "sensor-analog-apps-src-11",
+      "sensor-analog-apps-outline-052"
+    ],
+    "improvedPreviouslyCountedIds": [
+      "sensor-analog-apps-src-10",
+      "sensor-analog-apps-outline-051",
+      "sensor-analog-apps-src-11",
+      "sensor-analog-apps-outline-052"
+    ],
+    "supplementalCandidateCount": 0,
+    "cumulativeSupplementalCandidateCount": 276,
+    "combinedCandidateCount": 1212,
+    "remaining": 444,
+    "sourceBasedAcceptedIncrement": 0,
+    "carrier": "docs/dts-integration/TUTORIAL/carriers/54c82da1fa7a1541fd22d319bfb0c318b4eb9ba9/cd66efcb081db6271e1c7862cb6540fae883e581.blob",
+    "sourceBlob": "cd66efcb081db6271e1c7862cb6540fae883e581",
+    "manifest": "docs/dts-integration/TUTORIAL/carriers/54c82da1fa7a1541fd22d319bfb0c318b4eb9ba9/manifest.json",
+    "previousHistory": "docs/dts-integration/TUTORIAL/history/38444004ec1f80f573bfc1035debc2d25f41a1b4.json",
+    "previousHistoryBlob": "62c932e52cbe0d045d5832d04b657df12ad4f496",
+    "orderedV8": "61/61 prior exact layer SHA and execution; B53 suffix executed on exact registry; new whole blob local Git SHA and remote candidate readback match",
+    "positive": "4/4 PASS",
+    "negativeGuards": "6/6 PASS (4 altered graphs, registry size and preceding status)",
+    "referenceMath": "10/10 PASS",
+    "idempotence": "PASS",
+    "protectedFields": "PASS full registry comparison excluding 4 append-only fields",
+    "sourceReference": "EET2024ADE1009 pp.117–120, primary figures 2.39 and 2.40 inspected; actual DTS DC models differ; no AC simulation or physical equivalence",
+    "native": "NOT_RUN",
+    "physical": "NOT_RUN",
+    "next": "B54: EET2024ADE1009 s.121–124 IR alıcı-verici ve izleyen uygulama; özgün kaynak ve grafik karşılaştırması; açık kapıları koru.",
+    "toolEvidence": {
+      "preflight": "18 GitHub calls plus book and Library reads; current main re-read",
+      "discovery": "5 source blob calls, 61 layers",
+      "build": {
+        "calls": 10,
+        "receivedJSONCharacters": 10098277,
+        "sourceCharacters": 2949498,
+        "patchCharacters": 81235
+      },
+      "deliveryPreparation": {
+        "calls": 8,
+        "receivedJSONCharacters": 3733816
+      },
+      "application": "Tool-side hashes, replay, diff and JSON filtering; isolated calls required rereads; two manifest inspection attempts (6 calls), one failed output filter; no measured token savings asserted"
+    },
+    "activeInput": {
+      "file": "DTS_TUTORIAL_B52_AKTIF_DEVAM.txt",
+      "fileId": "file_00000000400c8210a0c34c78bd1fd1e4",
+      "bytes": 22746,
+      "sha256": "45327a0d0bf55fc3055af20971f34a16313408ed07415b0f8ed6aacbda49f44b",
+      "rehash": "PASS"
+    },
+    "manifestBlob": "4ec1616c29544b33e73d8b4efc4d244f307306ae"
   }
 }
