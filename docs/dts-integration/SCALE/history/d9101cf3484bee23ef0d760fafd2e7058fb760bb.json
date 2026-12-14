@@ -1,0 +1,69 @@
+{
+  "schema": "dts-lane-handoff-v1",
+  "lane": "SCALE",
+  "status": "ADAY",
+  "base": {
+    "commit": "b2c7d6534a0427d99fafa1db155d1d89fbbb820f",
+    "tree": "076cd1de72c66111366f3b4627f65e412ffe80f4"
+  },
+  "candidate": {
+    "commit": "d9101cf3484bee23ef0d760fafd2e7058fb760bb",
+    "tree": "f2be0228fbc90c1fb58a513afd2d1bd84eef0e45",
+    "parent": "d6dfad8136e073d020f7e02a02d40be1b81d004d"
+  },
+  "previousCandidate": "d6dfad8136e073d020f7e02a02d40be1b81d004d",
+  "previousHistory": "docs/dts-integration/SCALE/history/d6dfad8136e073d020f7e02a02d40be1b81d004d.json",
+  "scope": "B119 rejects invalid/inverted DXF header extents, inconsistent scene dimensions and out-of-frame centres. 108 actual-source checks (six views, unchanged metrics and 30 pairs/60 localized cases), 11 isolated checks; 119/119 PASS. ANA B116 exact source; B117–B119 pending. Native/full NOT_RUN; no new raw CAD evidence or physical credit.",
+  "features": [
+    {
+      "id": "SCALE-B119-DXF-EXTENTS-GATE",
+      "count": 1
+    }
+  ],
+  "delta": {
+    "path": "docs/dts-integration/SCALE/carriers/d9101cf3484bee23ef0d760fafd2e7058fb760bb/manifest.json",
+    "blob": "65c712e390dd7479c47fb0ade53c8cfa2ea26f7f"
+  },
+  "incrementalDeltaCount": 1,
+  "preservation": {
+    "manifest": "docs/dts-integration/SCALE/carriers/d9101cf3484bee23ef0d760fafd2e7058fb760bb/manifest.json",
+    "previousManifest": "docs/dts-integration/SCALE/carriers/d6dfad8136e073d020f7e02a02d40be1b81d004d/manifest.json",
+    "scope": "10 cumulative exact carriers; B119 single incremental source; previous records retained."
+  },
+  "tests": {
+    "actualSource": {
+      "pass": 108,
+      "total": 108
+    },
+    "isolated": {
+      "pass": 11,
+      "total": 11
+    },
+    "views": 6,
+    "pairs": 30,
+    "localizedCases": 60,
+    "native": "NOT_RUN",
+    "full": "NOT_RUN"
+  },
+  "toolEvidence": {
+    "sourceCodeUnits": 242093,
+    "netDeltaCodeUnits": 425,
+    "developmentSourceReads": 2,
+    "notes": "source/test processing in tools, compact output"
+  },
+  "ANAComparison": {
+    "candidate": "310d3cfba23a2bec245669d5aac6f4cc77417746",
+    "source": "6597adb8538d9b7e5963ad52efb9b33dc02f9e9d",
+    "B117_B119": "pending"
+  },
+  "dashboard": "no change",
+  "storage": "no change; read-only",
+  "offline": "no new dependency",
+  "package": "existing dist/physical-metadata.js",
+  "openGates": [
+    "native/full",
+    "original CAD binary transfer",
+    "physical binding"
+  ],
+  "next": "B120: verify actual ANA receipt and develop next evidenced SCALE defect; preserve LOCKED, short archive, no new protocol."
+}
