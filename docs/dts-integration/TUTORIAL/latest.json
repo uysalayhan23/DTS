@@ -4,23 +4,23 @@
   "owner": "1686 dersin kaynak temelli toplu geliştirilmesi",
   "status": "ADAY",
   "candidate": {
-    "commit": "5bcdd6ffac1ec2713691597c04c4ed45a8076a93",
-    "tree": "da3d1a2ec950563c9ab3341fbcf331c76ff46920",
-    "parent": "55f97f14cfdcdf7dddb446410d8b89990630e7ea"
+    "commit": "848e4563445723cebad6b7cc35a420eb2d1c7f13",
+    "tree": "1f74ed39f41de552c8dd07e4393b117462c1feb5",
+    "parent": "5bcdd6ffac1ec2713691597c04c4ed45a8076a93"
   },
-  "history": "docs/dts-integration/TUTORIAL/history/5bcdd6ffac1ec2713691597c04c4ed45a8076a93.json",
-  "historyBlob": "0d26f49a15a6989454750aeada56de8d0df14a47",
+  "history": "docs/dts-integration/TUTORIAL/history/848e4563445723cebad6b7cc35a420eb2d1c7f13.json",
+  "historyBlob": "403f5c701e86120b802a60be5476842357ced9ba",
   "deltaCount": 80,
   "reportedUniqueDeveloped": 936,
   "actualSourceComparisonChangedCount": 936,
-  "previousCandidate": "55f97f14cfdcdf7dddb446410d8b89990630e7ea",
+  "previousCandidate": "5bcdd6ffac1ec2713691597c04c4ed45a8076a93",
   "receivedIn": null,
-  "next": "BATCH45: continue textbook pp.72 onward, DIAC/TRIAC follow-up and optocoupler/opto-triac; compare exact registry and original source, preserve all gates and count only new IDs.",
+  "next": "BATCH46: continue textbook chapter 2 from pp.79–84, sensor/transducer/transmitter concepts, range, accuracy versus precision, repeatability and source-mapped actual registry lessons; preserve all gates and count only new IDs.",
   "incrementalDeltaCount": 1,
   "previousReceivedIn": "b64113077970214ac4bfa9dfee53cf796187c14e",
   "preservation": {
-    "previousHistory": "docs/dts-integration/TUTORIAL/history/55f97f14cfdcdf7dddb446410d8b89990630e7ea.json",
-    "previousHistoryBlob": "be37d50a73177dc928a34f9bb7f7f1a6398d4073",
+    "previousHistory": "docs/dts-integration/TUTORIAL/history/5bcdd6ffac1ec2713691597c04c4ed45a8076a93.json",
+    "previousHistoryBlob": "0d26f49a15a6989454750aeada56de8d0df14a47",
     "priorRecovery": {
       "manifest": "docs/dts-integration/TUTORIAL/carriers/a65defa06b6e17502e3e13a9175a3ecf12bbfe4e/manifest.json",
       "manifestBlob": "12e7ec8e445dfc10c7791962bed891e0ca43e820",
@@ -221,6 +221,14 @@
       "manifest": "docs/dts-integration/TUTORIAL/carriers/5bcdd6ffac1ec2713691597c04c4ed45a8076a93/manifest.json",
       "manifestBlob": "c96d890c0ed27628184f26f1ddbe95a6d1385bee",
       "sourceBlob": "1254376fb5a7cd5976792d8e98e59860e2acf1a4",
+      "readback": "candidate exact source PASS; permanent carrier to be read back"
+    },
+    "batch45": {
+      "candidate": "848e4563445723cebad6b7cc35a420eb2d1c7f13",
+      "carrier": "docs/dts-integration/TUTORIAL/carriers/848e4563445723cebad6b7cc35a420eb2d1c7f13/f3392fcfedcd8ed7f1715d7602a95a7215b99658.blob",
+      "manifest": "docs/dts-integration/TUTORIAL/carriers/848e4563445723cebad6b7cc35a420eb2d1c7f13/manifest.json",
+      "manifestBlob": "edb6f8cd1a0a1ecf15bd86d64b8d10a5e6100d98",
+      "sourceBlob": "f3392fcfedcd8ed7f1715d7602a95a7215b99658",
       "readback": "candidate exact source PASS; permanent carrier to be read back"
     }
   },
@@ -1906,5 +1914,94 @@
     },
     "next": "BATCH45: continue textbook pp.72 onward, DIAC/TRIAC follow-up and optocoupler/opto-triac; compare exact registry and original source, preserve all gates and count only new IDs.",
     "manifestBlob": "c96d890c0ed27628184f26f1ddbe95a6d1385bee"
+  },
+  "batch45": {
+    "ids": [
+      "electronic-switching-outline-060"
+    ],
+    "changedIds": [
+      "electronic-switching-src-18",
+      "electronic-switching-src-19",
+      "electronic-switching-outline-056",
+      "electronic-switching-outline-057",
+      "electronic-switching-outline-058",
+      "electronic-switching-outline-059",
+      "electronic-switching-outline-060",
+      "electronic-switching-outline-064"
+    ],
+    "improvedPreviouslyCountedIds": [
+      "electronic-switching-src-18",
+      "electronic-switching-src-19",
+      "electronic-switching-outline-056",
+      "electronic-switching-outline-057",
+      "electronic-switching-outline-058",
+      "electronic-switching-outline-059",
+      "electronic-switching-outline-064"
+    ],
+    "supplementalCandidateCount": 1,
+    "cumulativeSupplementalCandidateCount": 266,
+    "combinedCandidateCount": 1202,
+    "remaining": 454,
+    "sourceBasedAcceptedIncrement": 0,
+    "carrier": "docs/dts-integration/TUTORIAL/carriers/848e4563445723cebad6b7cc35a420eb2d1c7f13/f3392fcfedcd8ed7f1715d7602a95a7215b99658.blob",
+    "sourceBlob": "f3392fcfedcd8ed7f1715d7602a95a7215b99658",
+    "manifest": "docs/dts-integration/TUTORIAL/carriers/848e4563445723cebad6b7cc35a420eb2d1c7f13/manifest.json",
+    "previousHistory": "docs/dts-integration/TUTORIAL/history/5bcdd6ffac1ec2713691597c04c4ed45a8076a93.json",
+    "previousHistoryBlob": "0d26f49a15a6989454750aeada56de8d0df14a47",
+    "orderedV8": "61/61 PASS; previous and candidate exact layer tree identities, complete execution/replay and remote candidate readback",
+    "negativeGuards": "8/8 PASS actual previous registry copies, wrong endpoint or component type, no partial changes",
+    "referenceMath": "11/11 PASS ideal arithmetic only",
+    "idempotence": "PASS",
+    "registryArray": 1655,
+    "registryById": 1656,
+    "priorRegistryUnchangedExcept8": 1648,
+    "protectedFieldsUnchangedFor8": [
+      "project",
+      "steps",
+      "quiz",
+      "pedagogyReview",
+      "practiceGuide",
+      "materials",
+      "summary",
+      "safety"
+    ],
+    "priorWiredBeginnerStepsPreserved": true,
+    "sourceTextChecked": 8,
+    "ownTextbookFigureReferencesInspected": 6,
+    "originalPagesRenderedAndInspected": [
+      72,
+      73,
+      74,
+      75,
+      76,
+      77
+    ],
+    "sourceReference": "Analog-Dijital Elektronik Atölyesi 10 EET2024ADE1009, pp.72–77; Library file_00000000282882108a9d91d54bc9417d",
+    "sourceTopologyEquivalenceVerified": false,
+    "native": "NOT_RUN",
+    "findings": [
+      "4N35 DIP6 source vs TLP521-1 DIP4 model, 5/12 V source vs 5/5 V model; no voltmeter or visible LED",
+      "Ideal IF 3.8 mA, assumed VCE 0.2 V load current 1.021 mA and required effective CTR 26.9%; no physical CTR guarantee",
+      "Photodiode, phototransistor, photothyristor and phototriac distinctions; SSR AC/DC, thermal and leakage limits",
+      "555/MOC3023/BT136 source vs T1/MOC3021/BTA16 virtual model; no actual RC oscillator, diode or oscilloscope",
+      "Book ideal frequency reference 0.720 Hz and 480 Hz; diode topology prevents asserting exact frequency; T1 2 Hz 500 ms period/250 ms ON; AC 50 Hz 20 ms period",
+      "Ideal MOC LED current 11.52 mA; LED OFF does not guarantee immediate TRIAC turn-off"
+    ],
+    "countReconciliation": {
+      "reportedBefore": 1201,
+      "reportedAfter": 1202,
+      "priorRecordedUnion": 1202,
+      "updatedRecordedUnion": 1203,
+      "policy": "Conservative prior count plus one ID absent anywhere in previous history; historical discrepancy retained"
+    },
+    "activeInput": {
+      "file": "DTS_TUTORIAL_B44_AKTIF_DEVAM.txt",
+      "fileId": "file_00000000ba048210ba41876cbf8801f3",
+      "bytes": 21854,
+      "sha256": "0453f6b7da4ed1a6c90a84eb4aa00cde0e79e65730243ae045e97e00d792e40c",
+      "currentRehash": "PASS"
+    },
+    "next": "BATCH46: continue textbook chapter 2 from pp.79–84, sensor/transducer/transmitter concepts, range, accuracy versus precision, repeatability and source-mapped actual registry lessons; preserve all gates and count only new IDs.",
+    "manifestBlob": "edb6f8cd1a0a1ecf15bd86d64b8d10a5e6100d98"
   }
 }
