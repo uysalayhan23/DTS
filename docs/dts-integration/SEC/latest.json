@@ -4,23 +4,23 @@
   "owner": "Güvenlik sistemleri akademisi ve runtime",
   "status": "ADAY",
   "candidate": {
-    "commit": "b900cdc1201cbeb487b13e4b19b54721818955c8",
-    "tree": "11aaeec0bbc172e0a43177bfb4d3172f342fbe89",
-    "parent": "d6e7316286c66dbd71237370047eec3d531ecf25"
+    "commit": "467fda33005e117fffe251d2f384b62c1a47fcc0",
+    "tree": "29a7ff1a78e73ae16175a634338e9f528e7b2b0b",
+    "parent": "b900cdc1201cbeb487b13e4b19b54721818955c8"
   },
-  "history": "docs/dts-integration/SEC/history/b900cdc1201cbeb487b13e4b19b54721818955c8.json",
-  "historyBlob": "eb883408bae2fe1e79a0d364614e4e746225e921",
+  "history": "docs/dts-integration/SEC/history/467fda33005e117fffe251d2f384b62c1a47fcc0.json",
+  "historyBlob": "747c1ff9cf14196e12f31d18c260411f4127f015",
   "deltaCount": 68,
   "base": {
     "commit": "762ba4eb1320c2cb7872257cf711b033be85d235",
     "tree": "8b752f592dccf10530cbe4873db30c9eff61c26d"
   },
   "receivedIn": null,
-  "next": "ANA intake cumulative SEC delta; SEC next independently verify neighboring exhibit navigation or teaching issue and affected regression. Full/native/R27 gates open.",
+  "next": "ANA intake cumulative SEC delta; SEC next independently verify another exhibit selection issue or teaching issue and affected regression. Full/native/R27 gates open.",
   "preservation": {
     "archive": null,
     "sha256": null,
-    "locator": "68 cumulative exact path-to-anchor records; two new exact blobs; prior history retained.",
+    "locator": "68 cumulative exact path-to-anchor records; three new exact blobs; prior history retained.",
     "manifest": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/manifest.json",
     "manifestBlob": "d0915979c471d95ef024dc52e68fe559a8bf1f06",
     "anchors": [
@@ -126,8 +126,8 @@
       },
       {
         "path": "dist/security-academy-project-exhibit.js",
-        "sha": "6b258b5605a0178ceb48dd92242ae448243523bf",
-        "anchor": "docs/dts-integration/SEC/carriers/b900cdc1201cbeb487b13e4b19b54721818955c8/6b258b5605a0178ceb48dd92242ae448243523bf.blob"
+        "sha": "5b308d52d2f7c72e0d6fa1d37d339faf4a2a87d7",
+        "anchor": "docs/dts-integration/SEC/carriers/467fda33005e117fffe251d2f384b62c1a47fcc0/5b308d52d2f7c72e0d6fa1d37d339faf4a2a87d7.blob"
       },
       {
         "path": "dist/security-academy-ray-3d.js",
@@ -301,8 +301,8 @@
       },
       {
         "path": "tests/security-academy-project-exhibit.test.cjs",
-        "sha": "e297b7a6593623ec9fb482688fb5c94e9abe2d5e",
-        "anchor": "docs/dts-integration/SEC/carriers/b900cdc1201cbeb487b13e4b19b54721818955c8/e297b7a6593623ec9fb482688fb5c94e9abe2d5e.blob"
+        "sha": "9fbe49c0750c63850f8a89ecfa2a84308f364ff6",
+        "anchor": "docs/dts-integration/SEC/carriers/467fda33005e117fffe251d2f384b62c1a47fcc0/9fbe49c0750c63850f8a89ecfa2a84308f364ff6.blob"
       },
       {
         "path": "tests/security-academy-reed-cutaway.test.cjs",
@@ -356,8 +356,8 @@
       },
       {
         "path": "tests/security-academy-exhibit-navigation.test.cjs",
-        "sha": "04b78dcb52424772eace795e756a7110789ab1ca",
-        "anchor": "docs/dts-integration/SEC/carriers/87119452438504785a2c616ec2c99468d94fbec1/04b78dcb52424772eace795e756a7110789ab1ca.blob"
+        "sha": "c2ba34e1973c5133a2d0c99277b66cf4fe4aaaf8",
+        "anchor": "docs/dts-integration/SEC/carriers/467fda33005e117fffe251d2f384b62c1a47fcc0/c2ba34e1973c5133a2d0c99277b66cf4fe4aaaf8.blob"
       },
       {
         "path": "tests/security-academy-progress-import.test.cjs",
@@ -365,7 +365,7 @@
         "anchor": "docs/dts-integration/SEC/carriers/2651ef47dcb8ca60442affb7bcea3c067e74f931/bf4a7a4709b28926cfc344df018696b10a9b8c97.blob"
       }
     ],
-    "readback": "Exact candidate and 761 adapted assertions rechecked; remote main carrier readback pending.",
+    "readback": "Exact candidate and 5735 adapted assertions rechecked; remote main carrier readback pending.",
     "retentionRisk": "Original dangling candidate and complete late R27 archive not guaranteed; reconstruct 68-path delta from pinned base and exact anchors.",
     "incrementalAnchors": [
       "docs/dts-integration/SEC/carriers/f28c572fd4b3bde3cfa8ea7dfa733af72dfcf6b2/0bef74b4ea721ddafe1b7853cdf14892be58df41.blob",
@@ -429,10 +429,13 @@
       "docs/dts-integration/SEC/carriers/d6e7316286c66dbd71237370047eec3d531ecf25/0148efcede1a05924cfa1c239788d2062e927ec6.blob",
       "docs/dts-integration/SEC/carriers/d6e7316286c66dbd71237370047eec3d531ecf25/060ccfa2ab3ffc04eb8472a04afc2d6110f90c3c.blob",
       "docs/dts-integration/SEC/carriers/b900cdc1201cbeb487b13e4b19b54721818955c8/6b258b5605a0178ceb48dd92242ae448243523bf.blob",
-      "docs/dts-integration/SEC/carriers/b900cdc1201cbeb487b13e4b19b54721818955c8/e297b7a6593623ec9fb482688fb5c94e9abe2d5e.blob"
+      "docs/dts-integration/SEC/carriers/b900cdc1201cbeb487b13e4b19b54721818955c8/e297b7a6593623ec9fb482688fb5c94e9abe2d5e.blob",
+      "docs/dts-integration/SEC/carriers/467fda33005e117fffe251d2f384b62c1a47fcc0/5b308d52d2f7c72e0d6fa1d37d339faf4a2a87d7.blob",
+      "docs/dts-integration/SEC/carriers/467fda33005e117fffe251d2f384b62c1a47fcc0/9fbe49c0750c63850f8a89ecfa2a84308f364ff6.blob",
+      "docs/dts-integration/SEC/carriers/467fda33005e117fffe251d2f384b62c1a47fcc0/c2ba34e1973c5133a2d0c99277b66cf4fe4aaaf8.blob"
     ]
   },
-  "incrementalDeltaCount": 2,
-  "previousCandidate": "d6e7316286c66dbd71237370047eec3d531ecf25",
+  "incrementalDeltaCount": 3,
+  "previousCandidate": "b900cdc1201cbeb487b13e4b19b54721818955c8",
   "previousReceivedIn": null
 }
