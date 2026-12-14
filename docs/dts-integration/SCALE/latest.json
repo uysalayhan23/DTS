@@ -4,28 +4,28 @@
   "owner": "Fiziksel ölçüler, terminal geometrisi, kütüphane ve çalışma uzayı oranları",
   "status": "ADAY",
   "candidate": {
-    "commit": "b19e8967d4f1c78cd666dc9efd78b332c2fd0fcd",
-    "tree": "baed3d4480c22c21dd8070fd1e472a0173cd0841",
-    "parent": "5c14f33d66c4b80d862bd64dcc7ac22f7ae06929"
+    "commit": "23c1ae02d31be82b5046b7106c64c5c472ee50c8",
+    "tree": "c65d85d7fbb66af4f2924d4fb726989d7cebe7f9",
+    "parent": "b19e8967d4f1c78cd666dc9efd78b332c2fd0fcd"
   },
   "base": {
     "commit": "b2c7d6534a0427d99fafa1db155d1d89fbbb820f",
     "tree": "076cd1de72c66111366f3b4627f65e412ffe80f4"
   },
-  "history": "docs/dts-integration/SCALE/history/b19e8967d4f1c78cd666dc9efd78b332c2fd0fcd.json",
-  "historyBlob": "74c9acd39fdd47947c300f9cf808ae558cf339e5",
-  "previousCandidate": "5c14f33d66c4b80d862bd64dcc7ac22f7ae06929",
-  "previousHistory": "docs/dts-integration/SCALE/history/5c14f33d66c4b80d862bd64dcc7ac22f7ae06929.json",
+  "history": "docs/dts-integration/SCALE/history/23c1ae02d31be82b5046b7106c64c5c472ee50c8.json",
+  "historyBlob": "ea5d5f4e10b4709dc64e4fa833ad3e9f27919561",
+  "previousCandidate": "b19e8967d4f1c78cd666dc9efd78b332c2fd0fcd",
+  "previousHistory": "docs/dts-integration/SCALE/history/b19e8967d4f1c78cd666dc9efd78b332c2fd0fcd.json",
   "deltaCount": 10,
   "delta": {
-    "path": "docs/dts-integration/SCALE/carriers/b19e8967d4f1c78cd666dc9efd78b332c2fd0fcd/manifest.json",
-    "blob": "48cff5faec8e4eab5f88646360b4c2d171a96707"
+    "path": "docs/dts-integration/SCALE/carriers/23c1ae02d31be82b5046b7106c64c5c472ee50c8/manifest.json",
+    "blob": "005cee5f8619e5f1e00064b848c4660132a66801"
   },
   "preservation": {
-    "manifest": "docs/dts-integration/SCALE/carriers/b19e8967d4f1c78cd666dc9efd78b332c2fd0fcd/manifest.json",
-    "previousManifest": "docs/dts-integration/SCALE/carriers/5c14f33d66c4b80d862bd64dcc7ac22f7ae06929/manifest.json",
-    "scope": "10 cumulative exact source carriers; B95 single incremental source; prior immutable records retained."
+    "manifest": "docs/dts-integration/SCALE/carriers/23c1ae02d31be82b5046b7106c64c5c472ee50c8/manifest.json",
+    "previousManifest": "docs/dts-integration/SCALE/carriers/b19e8967d4f1c78cd666dc9efd78b332c2fd0fcd/manifest.json",
+    "scope": "10 cumulative exact source carriers; B96 single incremental source; prior immutable records retained."
   },
-  "scope": "B95 exposes WAZ5 article 8540300000 distinct diameter classes derived only from previously recorded DXF circles: top/bottom 3 and 4.7 mm, left/right 2.92 mm; no circles in front/back records. Six new metric instances across four views; eight TR/EN states; immutable exact member/archive hash provenance, existing source index and all coordinates preserved. Class/view-specific comparison and no machining, hole/terminal mapping, fit, coordinate or electrical credit. Raw CAD archive not recovered or reread in this batch.",
-  "next": "B96: check ANA actual cumulative receipt B85–B95; continue source-confirmed model or evidenced defect; B15/WAZ5 original recovery and native/full gates remain open."
+  "scope": "B96 exposes WAZ5 article 8540300000 adjacent circle centre column pitch 5.08 mm and row pitch 15.5 mm, only in complete recorded top/bottom 3x2 DXF reference grids. Derive from six unique centre pairs and equal adjacent column spacing, confirm against prior recorded pitches and 28 ordered adjacent point-distance checks. Four new metric instances, two routes, four bilingual states, exact member/archive hash provenance; view/axis-specific comparisons. All prior geometry, points, source index, diameters and legacy behavior preserved. No new raw CAD review or recovery, hole/terminal mapping, manufacturing, fit or physical/electrical acceptance.",
+  "next": "B97: check ANA actual cumulative receipt B85–B96; continue source-confirmed model or evidenced defect; B15/WAZ5 original recovery and native/full gates remain open."
 }
