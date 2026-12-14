@@ -1,0 +1,43 @@
+{
+  "schema": "dts-lab-candidate-carrier-v1",
+  "candidate": {
+    "commit": "9cad82e374c343007173298a0bb110bfb6f8295b",
+    "tree": "600f1bccdc1c733df7433a37117243d128e2350e",
+    "parent": "a0e214c985e1bbaf6895a3e862f252b536c5cd8b"
+  },
+  "previousManifest": "docs/dts-integration/LAB/carriers/a0e214c985e1bbaf6895a3e862f252b536c5cd8b/manifest.json",
+  "previousManifestBlob": "1f1223408e5d04f0442a97584d1ed26851aa1fcd",
+  "originalVariantsPreserved": 89,
+  "entries": [
+    {
+      "path": "dist/lab-k4/education/edu15-r12.html",
+      "sha": "680e15b99bdecd550816ed0b08bb678f0633b9ab",
+      "mode": "100644",
+      "type": "blob",
+      "carrier": "docs/dts-integration/LAB/carriers/9cad82e374c343007173298a0bb110bfb6f8295b/680e15b99bdecd550816ed0b08bb678f0633b9ab.blob",
+      "originalBlob": "e2e2d1909e203ae05a2dc35ef508cf13f738f49e"
+    },
+    {
+      "path": "tests/tutorial-labs-edu15-r12-workshop-internal.test.cjs",
+      "sha": "ae445c2e34c9cfaf3dca6673a8e351464a86d451",
+      "mode": "100644",
+      "type": "blob",
+      "carrier": "docs/dts-integration/LAB/carriers/9cad82e374c343007173298a0bb110bfb6f8295b/ae445c2e34c9cfaf3dca6673a8e351464a86d451.blob",
+      "originalBlob": "4d12c89f6435f6c23d75788a00c436d39b275038"
+    }
+  ],
+  "mergeRecipes": {
+    "path": "docs/dts-integration/LAB/carriers/9cad82e374c343007173298a0bb110bfb6f8295b/merge-recipes.json",
+    "blob": "0094b60ac5466bd1867265d4eccbb279fa263254",
+    "count": 12
+  },
+  "incrementalRecipes": {
+    "path": "docs/dts-integration/LAB/carriers/9cad82e374c343007173298a0bb110bfb6f8295b/incremental-recipes.json",
+    "blob": "cfacef78f6870b3c8d9072dea2dd90cb14022979",
+    "count": 5
+  },
+  "archive": {
+    "name": "DTS-LAB-Gecmis-Kazanimlar-R11-R12-Kurtarma.zip",
+    "sha256": "532d25e3ab08e7cf0362cd51b4ac1546aabc4402c21d619b1e06fe525194fde8"
+  }
+}

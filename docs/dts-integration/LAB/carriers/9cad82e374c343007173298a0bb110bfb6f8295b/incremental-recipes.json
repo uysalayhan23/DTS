@@ -1,0 +1,32 @@
+[
+  {
+    "anchor": "let index=0,phase='teach',first=null,after=null,moved=[];",
+    "replacement": "let index=0,phase='teach',first=null,after=null,moved=[],revision=0,closed=false;const current=rev=\\u003e!closed\\u0026\\u0026rev===revision\\u0026\\u0026!host.hidden\\u0026\\u0026doc.body.contains(host);",
+    "occurrences": 5,
+    "reverseExact": true
+  },
+  {
+    "anchor": "b.onclick=fn;return b};\\nfunction restore()",
+    "replacement": "const rev=revision;b.onclick=()=\\u003e{if(current(rev)\\u0026\\u0026!b.disabled)fn();};return b};\\nfunction restore()",
+    "occurrences": 5,
+    "reverseExact": true
+  },
+  {
+    "anchor": "function render(focus=false){restore();host.textContent='';const l=ls[index];",
+    "replacement": "function render(focus=false){if(closed)return;revision++;restore();host.textContent='';const l=ls[index];",
+    "occurrences": 5,
+    "reverseExact": true
+  },
+  {
+    "anchor": "function change(i){restore();adapter.stop?.();index=i;phase='teach';first=after=null;render(true)}",
+    "replacement": "function change(i){if(closed||!Number.isInteger(i)||i\\u003c0||i\\u003e=ls.length)return;restore();adapter.stop?.();index=i;phase='teach';first=after=null;render(true)}",
+    "occurrences": 5,
+    "reverseExact": true
+  },
+  {
+    "anchor": "close(){restore();adapter.stop?.();host.remove();main.hidden=false;if(header)header.hidden=false}",
+    "replacement": "close(){if(closed)return;closed=true;revision++;restore();adapter.stop?.();host.remove();main.hidden=false;if(header)header.hidden=false}",
+    "occurrences": 5,
+    "reverseExact": true
+  }
+]
