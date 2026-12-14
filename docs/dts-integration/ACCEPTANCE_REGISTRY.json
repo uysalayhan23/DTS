@@ -1,7 +1,7 @@
 {
   "schema": "dts-acceptance-v1",
   "owner": "ANA",
-  "candidate": "ef309debb690b4b4bced1ad0dddc8c21f963bc0d",
+  "candidate": "490bf8c1d2a4670bccc2663df4b8fa3e3dc7fa0b",
   "historical": {
     "R60": "isolated Windows 10/10; see qa/ana-r60-remote/R60-FINAL-ACCEPTANCE.md",
     "LAB": "13755 historical targeted"
@@ -1468,6 +1468,24 @@
       "bundleBlob": "c2dd53fd896f762ac66dfcec41cb1567d6fdc02d",
       "environment": "V8 actual CommonJS/fs/assert/node:test and DOM adapters, not native Node or browser",
       "remaining": "R21/R22 affected regression and native/full gates NOT_RUN"
+    },
+    "ana687SEC": {
+      "sourceBase": "779b63fcf3c00c26c5cec932072f412a7cba930c",
+      "sourceHead": "2a6a73ac6d98891a213fa84b0dcbdf12748dd42e",
+      "commits": 6,
+      "exactPaths": 5,
+      "conflicts": 0,
+      "originalSuites": 3,
+      "cases": 15,
+      "assertions": 5476,
+      "bySuite": {
+        "basics": 534,
+        "project": 399,
+        "navigation": 4543
+      },
+      "syntax": 5,
+      "environment": "V8 adapter, actual ANA sources, synthetic DOM; native NOT_RUN",
+      "remainingAffectedRegression": "Older SEC suites and full gates open."
     }
   },
   "gates": {
