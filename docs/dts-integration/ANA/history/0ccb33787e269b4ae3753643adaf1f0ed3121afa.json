@@ -1,0 +1,788 @@
+{
+  "schema": "dts-ana-integration-history-v1",
+  "candidate": {
+    "commit": "0ccb33787e269b4ae3753643adaf1f0ed3121afa",
+    "tree": "790de95fce153af42b8b66e28f2115ec24ef1e6e",
+    "parent": "e7e955f81c0f1387ea432f39b2cc639a6965b280",
+    "status": "BUTUNLESIK_ADAY",
+    "included": [
+      "ANA R60 8-path overlay",
+      "LAB K4 62-path overlay",
+      "SEC academy 57-path overlay",
+      "TUTORIAL 59-path overlay for shared ownership review",
+      "SEN R21 3-path overlay",
+      "SCALE B23 exact six-path overlay",
+      "SEN 52 historical tests/docs",
+      "SEC R27 3 resistor runtime paths",
+      "SCALE B24 5 incremental paths",
+      "TUTORIAL 10 incremental paths (5 shared runtime, 5 tests)",
+      "SCALE B25 3 superseding source paths",
+      "ANA 12 script revision alignment, unchanged dashboard",
+      "Native62 five exact source restorations and R21 chronological + current bound-guard merge",
+      "LAB original EDU15 R12 exact course and ANA LAB sub-menu navigation",
+      "SCALE B27 exact ANA merged Arduino reference API; revision token aligned",
+      "LAB VISUAL17 3 original models and 3 original tests; no UI activation",
+      "LAB VISUAL17 16 paths (13 exact, 3 navigation-adapted), three LAB menu links",
+      "SEN V49 calibration/reference loss, 4 exact paths",
+      "SCALE B28 merged reference API 11 models/160 pins; index revision",
+      "LAB historical EDU01/EDU11 motor and transformer diagnostics explanations; live evidence hooks restored; preserved newer K4 evidence comparison and wave scaling",
+      "SEN V50 R19 optional three-channel causal matching four exact paths; V49 four paths not repeated",
+      "SCALE B29 reference-only datum API 11 models/160 markers; Arduino revision aligned",
+      "LAB EDU14 standalone profile activation 12 HTML (10 exact, 2 reversible additive merges) and 1 test; SEN V51 3 exact paths / four recovered lessons; V50 4 exact already integrated",
+      "LAB 22 exact EDU08/09/12 and VISUAL15/16 recovery paths, prior EDU14 retained; SEN V52 3 exact R20 UI paths; SCALE B33 compatible ANA reference-only merge + index revision",
+      "SCALE B34 exact physical metadata plus ANA opt-in DIP body/nominal PCB grid and six WAZ5 view-local reference inspector; no physical anchors or scene mutation",
+      "LAB 17 exact incremental paths: EDU08 main transformer, EDU10 live explanations, EDU13 prediction, EDU14 main profiles and tests; SEC academy study mapping fail-closed; SCALE B35 rail terminal envelope API; ANA revision alignment",
+      "LAB EDU01–07 2 exact paths; SEN V53 3; SEC V8 7 across two candidates; SCALE B36 exact API + ANA B35/B36 read-only inspector and revision alignment",
+      "ANA EDU15 navigation: five direct original R12 guided workshops and five current free experiment links; original R12 source anchored; 3 paths",
+      "ANA EDU15 free workspace separate tabs + explicit return links on five existing screens; 7 paths",
+      "LAB 12, SEN V54 3, SEC V8 10, SCALE B37/B38 1; 21 exact + 5 reversible LAB/ANA merges",
+      "LAB six exact original EDU01–07 tests; two exact diagnostic blocks already present; SEN V55 four exact causal UI/lesson/test paths",
+      "LAB EDU11 exact original test; existing four diagnostic sources preserved; SEN V56 four exact experiment/UI/test paths; SCALE B39 exact read-only metrics API",
+      "LAB 2 original/current fixture tests; SEN V57 4 paths; SCALE B40 1 path; TUTORIAL 2 teaching sources; ANA index revision alignment",
+      "LAB R7/R8 original test, SCALE B41 exact, ANA six-mode opt-in report/isolated annotation and library API correction",
+      "LAB 2, SEN V58/V59 7, SEC precision 1, SCALE B42/B43 1, TUTORIAL BATCH02–04 4 exact, ANA seventh registered reference route and index revision",
+      "LAB launch test 1, SEN V60 4, SEC inspector 4, SCALE B44 1, TUTORIAL Y/Z 2 exact; ANA index scale revision",
+      "LAB guided-main/internal tests 2, SEN V61 4, TUTORIAL AA 1 exact; ANA state-aware local point pair selector and app revision",
+      "SEN V62 4, SCALE B45 1, TUTORIAL AB 1 exact; ANA index metadata revision",
+      "LAB EDU11 corrected test, SEN V63 4, SEC academy 2, SCALE B46-B47 1, TUTORIAL AC/AG 2 exact; ANA index revision",
+      "SEC academy HTML/test 2, SCALE B48-B49 1, TUTORIAL AD 1 exact; ANA physical metadata revision",
+      "SCALE B50-B52 cumulative exact metadata; ANA index revision",
+      "SCALE B53 exact metadata; ANA index revision; EDU11 model tests verified",
+      "SEN V64 two exact files; SCALE B54 exact metadata; ANA index revision",
+      "SEN V65 4 exact paths; SCALE B55 1 exact metadata; ANA index revision",
+      "LAB R12 launch safety and accessible failure; SCALE B59 physical metadata; ANA index revision",
+      "SCALE B60–61 exact metadata and ANA index revision",
+      "SEN exact 21 R18 R19 R20 R23 sources, 12 original targeted suites",
+      "SEC 11 exact academy and guided experiment sources; 74 targeted cases",
+      "SCALE B62–B84 exact physical metadata and ANA cache revision",
+      "LAB 10 exact sources plus reversible ANA R12 workshop HTML merge; 6 original targeted suites",
+      "LAB 3 exact report-export handoff paths; original 309 assertions",
+      "TUTORIAL B33 partial four exact layers and three ANA loader/cache adaptations",
+      "TUTORIAL B34 exact audio teaching source; ANA loader guard/cache chain; shared app and Arduino all specialist hunks already present",
+      "TUTORIAL B35/B36 exact source and cache/guard chain; full ordered V8 curriculum and source receipt",
+      "LAB five exact cumulative wiring and revision-bound evidence paths; original model and stale-control suites",
+      "SEN R18–R23 38 exact cumulative paths: 18 source replacements and 20 new original tests; quality and timing evidence",
+      "SEC academy 21 exact source/test changes: nine exhibits, navigation and asynchronous progress import",
+      "SCALE B85–B98 exact physical metadata, ANA index cache revision; 6026 targeted V8 checks",
+      "TUTORIAL B37–B40 exact A23 and three ANA loader/cache adaptations; ordered V8 PASS",
+      "LAB 13 exact source/test paths: wiring and scope lifecycle, meter, terminal trace, three-phase and EDU11/VISUAL17 evidence; 4 original suites, 29/29 cases, 293/293 checks; native/full gates open.",
+      "SEN V103: 8 exact source/test paths, R22/R23 measurement proof, reference/PLC budget, matching and packet replay, consensus interval display; 4 new original suites 51326/51326, 4 existing R23 suites 13663/13663, 6831/6831 independent model checks on identical V102/V103 blob, 92/92 V103 display checks. Other affected regression/native/full open.",
+      "SEC 8 exact source/test replacements: anonymous passage-count bounds, ideal charge balance, group membership/identity, wire selection, unit progress/next unstudied navigation, progress import/export and learning tab; four original suites, 36/36 cases, 1323/1323 assertions; eight syntax checks, 29 local script references. Native/full open.",
+      "SCALE B99–B110 exact physical metadata plus ANA cache revision: DXF centre diagonal, finite geometry guards, archived member/archive provenance, validated source index, reference comparison and point-pair provenance. V8: 318 B109 independent, 54 original inspector assertions (window adapter), 632 B110 independent; 1004 checks total across intermediate and final source. No new CAD review, zero physical/coordinate credit, full/native NOT_RUN.",
+      "TUTORIAL B41–B48 exact cumulative A23 source plus 3 ANA loader/cache adaptations; 60 unchanged curriculum layer identities against B47 (B48 diff only A23), 56 record applications across 54 distinct IDs; 580 B41–B47 and 82 B48 embedded expected-snapshot fixture checks, 19 final production loader synthetic marker checks, 681 total. All 4 candidate paths read back, 3 cache links and previous SCALE token preserved. Specialist B48 reports 61/61 ordered V8 and 1207/1656 candidates; not independently replayed full registry here. Source topology equivalence, independent full ordered replay, original suites and full/native gates remain open.",
+      "LAB latest equals ANA receipt 12e8d75a0fd741cb68e636aef7e71691d762263b; no repeated intake. SEN V104–V107 exact six paths, three added and three replaced; majority proof, persistent group UI, invalid input/decision guards. Seven original suites on final V107: 61278/61278 assertions using V8 with real ANA model dependencies and synthetic DOM/fs/path/assert adapters; majority proof 3426, UI 6087 (1027 decisions, 2227 groups, 13 scenarios), negative 439 (32 cases), budget 10056, match replay 9554, packet proof 17863, reference budget 13853. Five JS syntax checks and six exact candidate blobs. Native and remaining affected regression NOT_RUN.",
+      "SEN V107 final consensus-bound negative validation, 1 exact model replacement and 1 exact new test atop parallel six-path receipt. Final cumulative seven paths, 12 R23 original suites 76876 assertions (22 node:test cases), 1029 independent checks, 55 negative cases, 26 HTML local references, 28 test-input identities, 6 syntax checks; V8 adapter only.",
+      "SEC six-commit cumulative intake: five exact replacements, fictional record completeness, dry contact concept, monitor label comparison, shared-time-base signed stamps, independent inventory evidence and persistent exhibit navigation. Three original suites 15/15 cases, 5476/5476 assertions (534 basics,399 project,4543 navigation); actual ANA sources with V8 CommonJS/DOM/fs/path/assert/vm adapters, 49 lessons forward/reverse. Five syntax checks and exact candidate path readback. Parallel SEN latest preserved (two disjoint paths). Native and older affected regression NOT_RUN.",
+      "SCALE B111–B116 cumulative exact physical metadata and reversible ANA index cache token. DXF recorded centre/provenance, finite geometry, source-bound annotation, localized marker classes, raw up-axis vs local down-axis. 54 original inspector assertions and 1824 independent final-source checks (28 localized points, 180 point pair/locale/zoom cases), 1878/1878 final pass in V8 with synthetic DOM/window adapter. Earlier adapter failures not native/product acceptance. No original CAD recheck, physical binding or coordinate credit; native/full/terminal consistency open.",
+      "ANA 689 TUTORIAL B49–B51 exact A23 append; 713 targeted fixture assertions; native/full open",
+      "ANA 690 LAB/SEN six exact sources/tests; 5163 targeted assertions",
+      "ANA 691 SEC seven commits, fourteen exact source/test replacements; 6588 targeted checks",
+      "ANA 692 SCALE B117–B121 exact metadata and reversible cache token; 153 targeted checks",
+      "ANA 693 TUTORIAL B52–B58 exact append; 16 record applications; 585 targeted checks",
+      "ANA 694 LAB five-commit cumulative EDU13 lifecycle intake: 11 exact paths (6 runtime, 2 updated and 3 added tests), 23/23 targeted cases, 289/289 assertions including 10 hook checks; V8 synthetic DOM/CommonJS/fs/path/vm/assert adapter; full/native NOT_RUN.",
+      "ANA 695 SEN V111–V119 nine-commit cumulative intake: 11 exact paths, 2 runtime replacements and 9 new original tests. All 19 executed original targeted suites PASS, 70754 assertions; nine new 3243; reference/match/packet/budget 51326; quality continuity 2597; consensus input 2786; packet input 2237; asymmetry 3204; majority proof 3426; consensus bound 1935. V8 CommonJS/assert/fs/path adapters, no native claim. 16 remaining related R21–R23 suites and full/native gates open.",
+      "ANA 696 SEC cumulative exact intake: 28 paths (20 runtime replacements, 1 test replacement, 7 new original tests); 13 original targeted suites, 114/114 cases, 36984/36984 checks on final candidate using V8 CommonJS/assert/fs/path/vm and synthetic DOM adapters. Includes 49 lessons forward/reverse across 13 exhibits and real resistor raster geometry. Prior SEC receipt commit 404; immutable 68-path history compared with final 78-path history, current ANA and actual SEC source tree; zero conflicts. Older affected regression and native/full gates open.",
+      "ANA 697 SCALE B122–B128 seven-commit intake, 5 exact source paths (original WAZ5 STEP/DXF, physical metadata and 2 Python QA files), 1 reversible ANA index cache token adaptation, 4 added/2 replaced/0 deleted. Original recovered Library archive SHA256 verified, exact original asset identities, six DXF members CRC/hash, deterministic STEP ZIP staged only, 18/18 actual Python tests, 280 independent JS checks and 54/54 original inspector assertions (V8 with DOM/window adapters). No package publication, physical binding, fit/collision or new coordinate credit. Manufacturer table evidence inherited, page screenshots unavailable. Full/native acceptance open.",
+      "ANA 698 TUTORIAL B59–B61 three-commit exact A23 append; 1 specialist blob and 3 minimal ANA cache-chain/loader adaptations. 61/61 exact source identities and actual lazy load in V8 DOM adapter, 107/107 accepted targeted checks (81 staged analytic/record checks + 26 actual loader/render/cache checks). Seven previously counted opamp lessons improved, all other records unchanged, protected project fields intact, 1655 array/1656 byId stable. B61 absence and old cache token rejected. Initial HTML direct-script expectation wrong; actual lazy loader order verified. No new textbook-page, source-topology or native/physical acceptance credit.",
+      "ANA 699 LAB EDU13 four-commit cumulative intake, five exact LAB paths plus one reversible ANA index cache revision; 48/48 original targeted cases, 366/366 assertions (32 new cases/203, 14 model/144, 2 integration/19). V8 actual source, original offline-dom helper with actual ANA hub/panel and minimal host, CommonJS/fs/path/vm/assert adapters. No full dashboard or native acceptance; delayed async completion and older affected regression open.",
+      "ANA 700 SEN V120–V122 three-commit cumulative exact intake: 4 paths (1 model replacement, 3 added original tests), 29/29 original targeted suites, 92866/92866 assertions; new 382/382, base 22/22 synchronous callbacks. V8 actual integrated sources with CommonJS/assert/fs/path and synthetic DOM adapters. Shared PLC target/value identity and uncertainty consistency, audit/legacy fail closed; no physical or native acceptance. Numerical conditioning and duplicate target checks remain open.",
+      "ANA 701 SEC four-commit cumulative exact intake: 8 paths (5 runtime replacements, 3 new original tests), 16/16 original targeted suites, 190/190 cases, 935/935 assertions, 59/59 local script references across access/intrusion/studio. 18 new cases/61 checks. V8 actual integrated sources with CommonJS/assert/fs/path and original synthetic DOM fixtures; JSON-only structuredClone adapter for exported project fixture. No native/full or physical acceptance. Historical R27 and older affected regression remain open.",
+      "ANA 702 SCALE B129–B136 eight-commit cumulative exact intake: one physical-metadata.js replacement, zero conflicts, all other paths exact. Original B130–B135 sequential source-pair replay 570/570; B136 actual ANA candidate 132/132; final cumulative 363/363 checks; 1065/1065 total distinct executed checks, 495 on final candidate. Six model definitions, 79 added documentary metrics; 13 componentMap legacy records preserved. B129 original replay file absent (404); historical 285/285 not counted, B129 contexts and metrics tested on final. CAD DXF/STEP and B125 gate identities unchanged. Manufacturer source reviews inherited from specialist, not newly inspected. No fit, physical, mounting datum, terminal coordinates, native or full acceptance.",
+      "ANA 703 TUTORIAL B62–B68 seven-commit exact A23 append; 1 specialist blob and 3 minimal ANA cache-chain/loader adaptations. 61/61 exact layer identities and real ordered 1 base + 60 lazy loads in V8 synthetic DOM. 216/216 source/record/loader/coach checks and 29/29 numerical analytic checks = 245/245. Exactly 18 existing byId lessons changed, only explanation, beginnerSteps and batch-specific metadata; all projects, steps, quizzes, prefixes and other 1638 byId lessons exact. 1655 array/1656 byId stable. Old B61 source and stale cache rejected. No new source-topology/textbook-page/native/physical acceptance. First comparison used stale bundle A23; 179/186 not credited, replaced with exact ANA 702 source comparison.",
+      "ANA 704 LAB cumulative exact intake: 8 exact LAB files, 12 reversible R12 HTML recipes and ANA index cache revision; 3 added/7 replaced/0 deleted. Six original suites, 67/67 cases, 1542/1542 assertions (37/927 R12 internal/launch + EDU11, 13/54 notebook/profile minimal host, 17/561 R7/R8). V8 synthetic DOM/CommonJS/fs/path/assert adapters; initial adapter missing URLSearchParams/model dependencies excluded. No native/full or runtime publication.",
+      "ANA 705 SEN V123–V127 five-commit cumulative intake: 7 exact paths (2 runtime replacements, 5 original tests added), zero conflicts. 34/34 original targeted suites, 94306/94306 assertions (5 new suites 1440/1440), including 22 R23 base synchronous callbacks; 49/49 bundle test/runtime input identities on final candidate. V8 CommonJS/assert/fs/path and synthetic DOM adapters. Initial two combined runs timed out; smaller groups completed; initial missing HTML and node:test adapter corrected, excluded failed attempts. No native/full or physical acceptance. A-anchor deadline, singleton-only later event visibility and original recovery remain open.",
+      "ANA 706 SEC six-commit cumulative intake: 14 exact source/test paths plus 1 ANA legacy test fixture adaptation (6 runtime replacements, 6 new tests, 3 changed tests), no source conflicts. 19 targeted suites, 148/148 callbacks, 1270/1270 assertions, 38/38 final input identities. Original pause-persistent fixture initially 4/5 (paletteSerial missing and obsolete single MIME write assumption); adapted only the fixture to initialize palette ownership state and verify both payloads and stale rejection; 5/5 PASS. Native/full physical gates and historical Atlas 9-case and late R27 recovery remain open.",
+      "ANA 707 SCALE B137–B141 five-commit cumulative intake: one exact runtime path, no conflicts/adaptations. Five original adjacent-source V8 replays 516/516 PASS (107+94+102+107+106); final cumulative preservation 97/97 PASS across five target fixtures, four scale factors and 13 registry records; 613/613 total. Five original source and five replay anchors independently matched on pinned main. Weidmüller WAZ5 module banks/strip length; Rittal 3241.xxx conditional opening; Siemens SENTRON 3P/2P/1P documentary geometry and distinct edition dimensions. No change to physical fit/binding/mounting datum/coordinate credit; no revalidation of manufacturer PDF image pages in ANA (specialist source evidence retained). Native/full, B15 original ZIP, direct STEP ZIP and physical acceptance open.",
+      "ANA 708 TUTORIAL B69–B71 exact cumulative A23 append; one specialist blob and three minimal ANA cache-chain/loader adaptations. 61/61 exact ordered layer identities; actual 60 lazy layers after base, V8 synthetic DOM. 47/47 structural/loader/coach checks and 79/79 analytical/suffix-stage checks = 126/126. Exactly six existing lessons changed, 1650 others unchanged; 1655 array/1656 byId unchanged, project/steps/quizzes preserved; six actual coach noteHtml checks. Old A23 and stale cache rejected; idempotent. No new final acceptance or physical/native/browser/full credit. Specialist reports 1212/1656 candidates, 444 remaining. First preparation H2 transport error retried successfully.",
+      "ANA 709 LAB five-commit cumulative intake: 2 exact test files, 1 reversible R12 HTML adaptation (65 ordered recipes, 159 occurrences; source reconstruction and reverse ANA equality exact). Two original suites 82/82 callbacks, 1444/1444 assertions including top-level assertions, V8 synthetic DOM/CommonJS/fs/path/assert/URLSearchParams adapter; 5617/5617 candidate blob entries equal expected SHA/mode, zero mismatches. No new native/full, storage export, or physical acceptance.",
+      "ANA 710 SEN V128–V131 four-commit cumulative exact intake: 6 runtime replacements, 4 new original tests, zero conflicts. 38/38 original targeted suites, 106468/106468 assertions: 4 new 12162, 34 prior rerun 94306, includes 22 base synchronous callbacks. 58/58 test/runtime input identities, 5621/5621 candidate blob SHA/mode/type equality. Canonical target schedule, missing/invalid anchor diagnostics, planned pauses, continuity gaps, replay ledger and partial overlap. V8 CommonJS/assert/fs/path synthetic DOM adapter only; initial combined regression timed out, split successfully; no native/full/physical credit.",
+      "ANA 711 SEC 11-commit cumulative intake: 26 exact paths (15 runtime replacements, 1 updated original test, 10 new original tests), no conflicts or adaptation. 33/33 targeted original suites, 335/335 callbacks, 5209/5209 assertions; 11 changed/new suites 90 callbacks 484 assertions; 22 prior suites 245 callbacks 4725 assertions. 54/54 exact test/runtime identities, 15 JS syntax checks, 5631/5631 expected tree blob SHA/mode/type equality. V8 CommonJS/assert/fs/path, synthetic DOM, plain-record structuredClone adapter and awaited async callbacks; no native/full/physical credit."
+    ],
+    "notPublished": true
+  },
+  "previousCandidate": "e7e955f81c0f1387ea432f39b2cc639a6965b280",
+  "base": {
+    "commit": "9aef4d18cc50658548844fa9416f73ebcba7d9e1",
+    "tree": "0c6eedd0e6071b2d24c53dcb88a58fb8b3614db5"
+  },
+  "received": {
+    "LAB": "74cc386ac80ca4034b94ead8d499b15c6b93c0e3",
+    "SEN": "b5ef001c367cb710b7b539d16250c00e7f562a7b",
+    "SEC": "86ab161fb34da18a9c621ffb6467e0ce1e14d421",
+    "SCALE": "e5fdd85d267979c84ade944dedaa495b60bd6bb2",
+    "TUTORIAL": "fc82dc761088c3a555dbf6abfa969da074cc0bb6"
+  },
+  "partialTUTORIAL": null,
+  "deltaCount": 502,
+  "overlayOperations": 916,
+  "changes": [
+    {
+      "lane": "SEC",
+      "path": "dist/security-comparison-lab.js",
+      "before": {
+        "sha": "d0cfcc4b2cc0e720e066e5e4614b32bccc50536d",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "87e542227ba0ca768051a046d1d181a17289ef46",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "lane": "SEC",
+      "path": "dist/security-comparison-ui.js",
+      "before": {
+        "sha": "bd85fef704f3ff6a02c93faad2131a09810d2c69",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "04242fe1714e110c5b59fd0c95cc4c190e61d215",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "lane": "SEC",
+      "path": "dist/security-diagnosis-lab.js",
+      "before": {
+        "sha": "bcaa257d0b70cc96b459ccc6aae0998a94e4cda3",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "48405464db601191dec5ff719f286aab15d1aab6",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "lane": "SEC",
+      "path": "dist/security-diagnosis-ui.js",
+      "before": {
+        "sha": "ece0a47f29482f0b3f069db4794e4a5b3f125016",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "9a83260eaf364a91a78a2c9904cb1861909727f4",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "lane": "SEC",
+      "path": "dist/security-fire-education.js",
+      "before": {
+        "sha": "c47a7ff2906af408f72c0bd8fb1f695dae60ac82",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "d6206497de8e8812c1638df416274244ec3a54e1",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "lane": "SEC",
+      "path": "dist/security-fire-live-art.js",
+      "before": {
+        "sha": "f251a64f1b86c376fcf62d9115e312bededd2cf6",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "9fe69040d44d5d82608a68ab4caef2906ca5c78a",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "lane": "SEC",
+      "path": "dist/security-independent-lab.js",
+      "before": {
+        "sha": "363533b48e72666427bd0ffad12b163d887f3d20",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "314600a1ebb79ab7882f5a7de6f82acfb6c9f2f0",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "lane": "SEC",
+      "path": "dist/security-independent-ui.js",
+      "before": {
+        "sha": "f53ff24dd6cf2659c6de96e531fe5eb9724f2fe5",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "81ef12a2159c508f9c77b8787546bf28525122af",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "lane": "SEC",
+      "path": "dist/security-observation-lab.js",
+      "before": {
+        "sha": "78f826b0db32ec3b8c2a5384be74978350e64d8f",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "811817d9f99ad01681f0b2775cdc140236139cde",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "lane": "SEC",
+      "path": "dist/security-observation-ui.js",
+      "before": {
+        "sha": "2ab0e41fdd41cdd50bbe26abc1eafc7b86889f6e",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "2a6edcb19e000676c62d1a0fa22c365cd2598a4e",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "lane": "SEC",
+      "path": "dist/security-studio-guided-ui.js",
+      "before": {
+        "sha": "afeedaa295ef53e37560f52d5a887acab433e1c4",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "518d7b2a2eeeb225948914e2bd38dc6ac4d3de64",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "lane": "SEC",
+      "path": "dist/security-studio-model.js",
+      "before": {
+        "sha": "a502db26dfecb796b3cb0eac7d28451f0767008a",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "781bdcec18dff5d9d971896fdc621087261bde5f",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "lane": "SEC",
+      "path": "dist/security-studio.js",
+      "before": {
+        "sha": "ae4f834ec7f88887abe10378eaf852a7c860b004",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "7f24d2b92354ee3ff9f501278101f98abde05151",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "lane": "SEC",
+      "path": "dist/security-transfer-lab.js",
+      "before": {
+        "sha": "258aa9b4203b7d166792f2d268f45826793f0785",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "a6d789654ed30b76bb2508ff3b3a2269f67b41f5",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "lane": "SEC",
+      "path": "dist/security-transfer-ui.js",
+      "before": {
+        "sha": "362fe8653d225bac2d08ea81a2b1bf11b1fb9a50",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "065a19d6b1b4a3996ceba86d47f590fd0d646ae5",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "lane": "SEC",
+      "path": "tests/security-fire-conventional-integrity.test.cjs",
+      "before": null,
+      "after": {
+        "sha": "de9aced9ebb2c7d3010cd0b59723ba0e6f647ccb",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "lane": "SEC",
+      "path": "tests/security-fire-journal-diagnostic-integrity.test.cjs",
+      "before": null,
+      "after": {
+        "sha": "12e2fdfadb9b8802511d9d219e83b23546923c4f",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "lane": "SEC",
+      "path": "tests/security-fire-live-art.test.cjs",
+      "before": {
+        "sha": "a3990fd318f93a4489c4fcc6bb108524062188a6",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "eb7acadb22feca9079372dd45c02f47cf69ea193",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "lane": "SEC",
+      "path": "tests/security-fire-persistence-fault-integrity.test.cjs",
+      "before": null,
+      "after": {
+        "sha": "63aafc9466d238af342a3799ae73034a7ab9b98b",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "lane": "SEC",
+      "path": "tests/security-fire-snapshot-generation.test.cjs",
+      "before": null,
+      "after": {
+        "sha": "905ad26af4d7653d45680ec391b46fc512a11f8a",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "lane": "SEC",
+      "path": "tests/security-fire-snapshot-live-identity.test.cjs",
+      "before": null,
+      "after": {
+        "sha": "28d932b3db99f31ea9c07e132997c2fc1a318503",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "lane": "SEC",
+      "path": "tests/security-fire-supervision-timing-integrity.test.cjs",
+      "before": null,
+      "after": {
+        "sha": "efa04ee2aa9ee8d3b9d98481aad57605205bf586",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "lane": "SEC",
+      "path": "tests/security-observation-submit-freshness.test.cjs",
+      "before": null,
+      "after": {
+        "sha": "fec5ca80d68c0da2df23fcffde7a74f26aee3aa9",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "lane": "SEC",
+      "path": "tests/security-workshop-evidence-ownership.test.cjs",
+      "before": null,
+      "after": {
+        "sha": "7ba3464c674091cf12671d7f25902f2766177595",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "lane": "SEC",
+      "path": "tests/security-workshop-failure-render.test.cjs",
+      "before": null,
+      "after": {
+        "sha": "1201b07683aba7dc76850a159dc85799d95d704c",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "lane": "SEC",
+      "path": "tests/security-workshop-model-evidence-integrity.test.cjs",
+      "before": null,
+      "after": {
+        "sha": "84f6d5799e277a277e5bb48e588bcd9c520257d2",
+        "mode": "100644",
+        "type": "blob"
+      }
+    }
+  ],
+  "evidence": {
+    "files": 5631,
+    "deltaCount": 502,
+    "deltaCountNote": "previous provisional distinct-path count + 10 additions; not independently reconstructed",
+    "overlayOperations": 916,
+    "changes": 26,
+    "added": 10,
+    "replaced": 16,
+    "deleted": 0,
+    "exact": 26,
+    "adapted": 0,
+    "treeMismatch": 0,
+    "treeScope": "all 5631 blob paths SHA/mode/type",
+    "targeted": {
+      "sec711": {
+        "source": "86ab161fb34da18a9c621ffb6467e0ce1e14d421",
+        "previousReceipt": "20f80c37d4882885c9f12392a51464b942db15ce",
+        "sourceTree": "592e68159b3f3fda64652289f555590116b74053",
+        "sourceParent": "85abce3184ed16c957d34cb9978747add39858ab",
+        "specialistLatestAtDelivery": "86ab161fb34da18a9c621ffb6467e0ce1e14d421",
+        "suites": 33,
+        "callbacks": 335,
+        "assertions": 5209,
+        "groups": [
+          {
+            "group": "changed/new",
+            "suites": 11,
+            "callbacks": 90,
+            "assertions": 484,
+            "counts": [
+              46,
+              68,
+              21,
+              66,
+              129,
+              21,
+              31,
+              8,
+              50,
+              8,
+              36
+            ]
+          },
+          {
+            "group": "prior model",
+            "suites": 15,
+            "callbacks": 136,
+            "assertions": 3708,
+            "counts": [
+              68,
+              45,
+              30,
+              42,
+              81,
+              23,
+              60,
+              107,
+              29,
+              53,
+              27,
+              75,
+              25,
+              3034,
+              9
+            ]
+          },
+          {
+            "group": "prior workshop and UI",
+            "suites": 7,
+            "callbacks": 109,
+            "assertions": 1017,
+            "counts": [
+              258,
+              294,
+              84,
+              245,
+              107,
+              14,
+              15
+            ]
+          }
+        ],
+        "inputs": 54,
+        "syntax": 15,
+        "optimization": {
+          "scope": "completed bundle construction, regression reads including adapter corrections, final identity read; excludes discovery, failed 20-read bundle build, governance/tree/metadata; actual decoded UTF16 characters, no estimated savings",
+          "sourceBuild": [
+            {
+              "reads": 11,
+              "chars": 37434,
+              "writes": 38687
+            },
+            {
+              "reads": 15,
+              "chars": 243497,
+              "writes": 245740
+            },
+            {
+              "reads": 2,
+              "chars": 38579,
+              "writes": 39265
+            },
+            {
+              "reads": 2,
+              "chars": 30595,
+              "writes": 31511
+            },
+            {
+              "reads": 15,
+              "chars": 66425,
+              "writes": 68043
+            },
+            {
+              "reads": 7,
+              "chars": 34098,
+              "writes": 34909
+            },
+            {
+              "reads": 2,
+              "chars": 26912,
+              "writes": 27167
+            }
+          ],
+          "regression": [
+            {
+              "reads": 4,
+              "chars": 355203
+            },
+            {
+              "reads": 4,
+              "chars": 384559
+            },
+            {
+              "reads": 4,
+              "chars": 384559
+            },
+            {
+              "reads": 5,
+              "chars": 378592
+            },
+            {
+              "reads": 2,
+              "chars": 280649
+            }
+          ],
+          "identity": {
+            "reads": 7,
+            "chars": 485322
+          },
+          "bundles": [
+            "fd42fb63fc8921abc19aa1339b831e95f0586684",
+            "28230bce49bc1e4bf09ace0bb24ae6b9775b1697",
+            "f13f5b034ddd9463d13ee675acecb5363441bd43",
+            "1d9f85e4930eac4f0a23d00f0bbf3903e4dd7b65",
+            "7f5e8871b4312a3d7d1517438cd6ce16157801ac",
+            "994d36eaf8c86316bc019a3b46f0ccf37dc9a81d",
+            "5161c926df37746e47a9222cf6c85bdea61cdb74"
+          ]
+        },
+        "open": [
+          "remaining direct mutation/render lifecycle, journal transactional failure, deferred selection and render batching",
+          "unrun original SEC suites, historical Atlas 9-case and late R27 recovery",
+          "native/full/check/lessonGate/package/CRC/CGI Q1–Q4 and physical acceptance"
+        ]
+      }
+    },
+    "native": "NOT_RUN",
+    "previousEvidence": "docs/dts-integration/ANA/history/e7e955f81c0f1387ea432f39b2cc639a6965b280.json"
+  },
+  "openGates": {
+    "fullRegression": "NOT_RUN",
+    "check": "NOT_RUN",
+    "lessonGate": "NOT_RUN",
+    "package": "NOT_RUN",
+    "crc": "NOT_RUN",
+    "windowsEdge": "NOT_RUN",
+    "publication": "NOT_DONE"
+  },
+  "next": "712 SCALE cumulative real intake, regression and permanent preservation; preserve pending LAB/SEN/SEC/TUTORIAL and full gates. LOCKED.",
+  "anchors": [
+    {
+      "path": "dist/security-comparison-lab.js",
+      "sha": "87e542227ba0ca768051a046d1d181a17289ef46",
+      "anchor": "docs/dts-integration/ANA/carriers/0ccb33787e269b4ae3753643adaf1f0ed3121afa/87e542227ba0ca768051a046d1d181a17289ef46.blob"
+    },
+    {
+      "path": "dist/security-comparison-ui.js",
+      "sha": "04242fe1714e110c5b59fd0c95cc4c190e61d215",
+      "anchor": "docs/dts-integration/ANA/carriers/0ccb33787e269b4ae3753643adaf1f0ed3121afa/04242fe1714e110c5b59fd0c95cc4c190e61d215.blob"
+    },
+    {
+      "path": "dist/security-diagnosis-lab.js",
+      "sha": "48405464db601191dec5ff719f286aab15d1aab6",
+      "anchor": "docs/dts-integration/ANA/carriers/0ccb33787e269b4ae3753643adaf1f0ed3121afa/48405464db601191dec5ff719f286aab15d1aab6.blob"
+    },
+    {
+      "path": "dist/security-diagnosis-ui.js",
+      "sha": "9a83260eaf364a91a78a2c9904cb1861909727f4",
+      "anchor": "docs/dts-integration/ANA/carriers/0ccb33787e269b4ae3753643adaf1f0ed3121afa/9a83260eaf364a91a78a2c9904cb1861909727f4.blob"
+    },
+    {
+      "path": "dist/security-fire-education.js",
+      "sha": "d6206497de8e8812c1638df416274244ec3a54e1",
+      "anchor": "docs/dts-integration/ANA/carriers/0ccb33787e269b4ae3753643adaf1f0ed3121afa/d6206497de8e8812c1638df416274244ec3a54e1.blob"
+    },
+    {
+      "path": "dist/security-fire-live-art.js",
+      "sha": "9fe69040d44d5d82608a68ab4caef2906ca5c78a",
+      "anchor": "docs/dts-integration/ANA/carriers/0ccb33787e269b4ae3753643adaf1f0ed3121afa/9fe69040d44d5d82608a68ab4caef2906ca5c78a.blob"
+    },
+    {
+      "path": "dist/security-independent-lab.js",
+      "sha": "314600a1ebb79ab7882f5a7de6f82acfb6c9f2f0",
+      "anchor": "docs/dts-integration/ANA/carriers/0ccb33787e269b4ae3753643adaf1f0ed3121afa/314600a1ebb79ab7882f5a7de6f82acfb6c9f2f0.blob"
+    },
+    {
+      "path": "dist/security-independent-ui.js",
+      "sha": "81ef12a2159c508f9c77b8787546bf28525122af",
+      "anchor": "docs/dts-integration/ANA/carriers/0ccb33787e269b4ae3753643adaf1f0ed3121afa/81ef12a2159c508f9c77b8787546bf28525122af.blob"
+    },
+    {
+      "path": "dist/security-observation-lab.js",
+      "sha": "811817d9f99ad01681f0b2775cdc140236139cde",
+      "anchor": "docs/dts-integration/ANA/carriers/0ccb33787e269b4ae3753643adaf1f0ed3121afa/811817d9f99ad01681f0b2775cdc140236139cde.blob"
+    },
+    {
+      "path": "dist/security-observation-ui.js",
+      "sha": "2a6edcb19e000676c62d1a0fa22c365cd2598a4e",
+      "anchor": "docs/dts-integration/ANA/carriers/0ccb33787e269b4ae3753643adaf1f0ed3121afa/2a6edcb19e000676c62d1a0fa22c365cd2598a4e.blob"
+    },
+    {
+      "path": "dist/security-studio-guided-ui.js",
+      "sha": "518d7b2a2eeeb225948914e2bd38dc6ac4d3de64",
+      "anchor": "docs/dts-integration/ANA/carriers/0ccb33787e269b4ae3753643adaf1f0ed3121afa/518d7b2a2eeeb225948914e2bd38dc6ac4d3de64.blob"
+    },
+    {
+      "path": "dist/security-studio-model.js",
+      "sha": "781bdcec18dff5d9d971896fdc621087261bde5f",
+      "anchor": "docs/dts-integration/ANA/carriers/0ccb33787e269b4ae3753643adaf1f0ed3121afa/781bdcec18dff5d9d971896fdc621087261bde5f.blob"
+    },
+    {
+      "path": "dist/security-studio.js",
+      "sha": "7f24d2b92354ee3ff9f501278101f98abde05151",
+      "anchor": "docs/dts-integration/ANA/carriers/0ccb33787e269b4ae3753643adaf1f0ed3121afa/7f24d2b92354ee3ff9f501278101f98abde05151.blob"
+    },
+    {
+      "path": "dist/security-transfer-lab.js",
+      "sha": "a6d789654ed30b76bb2508ff3b3a2269f67b41f5",
+      "anchor": "docs/dts-integration/ANA/carriers/0ccb33787e269b4ae3753643adaf1f0ed3121afa/a6d789654ed30b76bb2508ff3b3a2269f67b41f5.blob"
+    },
+    {
+      "path": "dist/security-transfer-ui.js",
+      "sha": "065a19d6b1b4a3996ceba86d47f590fd0d646ae5",
+      "anchor": "docs/dts-integration/ANA/carriers/0ccb33787e269b4ae3753643adaf1f0ed3121afa/065a19d6b1b4a3996ceba86d47f590fd0d646ae5.blob"
+    },
+    {
+      "path": "tests/security-fire-conventional-integrity.test.cjs",
+      "sha": "de9aced9ebb2c7d3010cd0b59723ba0e6f647ccb",
+      "anchor": "docs/dts-integration/ANA/carriers/0ccb33787e269b4ae3753643adaf1f0ed3121afa/de9aced9ebb2c7d3010cd0b59723ba0e6f647ccb.blob"
+    },
+    {
+      "path": "tests/security-fire-journal-diagnostic-integrity.test.cjs",
+      "sha": "12e2fdfadb9b8802511d9d219e83b23546923c4f",
+      "anchor": "docs/dts-integration/ANA/carriers/0ccb33787e269b4ae3753643adaf1f0ed3121afa/12e2fdfadb9b8802511d9d219e83b23546923c4f.blob"
+    },
+    {
+      "path": "tests/security-fire-live-art.test.cjs",
+      "sha": "eb7acadb22feca9079372dd45c02f47cf69ea193",
+      "anchor": "docs/dts-integration/ANA/carriers/0ccb33787e269b4ae3753643adaf1f0ed3121afa/eb7acadb22feca9079372dd45c02f47cf69ea193.blob"
+    },
+    {
+      "path": "tests/security-fire-persistence-fault-integrity.test.cjs",
+      "sha": "63aafc9466d238af342a3799ae73034a7ab9b98b",
+      "anchor": "docs/dts-integration/ANA/carriers/0ccb33787e269b4ae3753643adaf1f0ed3121afa/63aafc9466d238af342a3799ae73034a7ab9b98b.blob"
+    },
+    {
+      "path": "tests/security-fire-snapshot-generation.test.cjs",
+      "sha": "905ad26af4d7653d45680ec391b46fc512a11f8a",
+      "anchor": "docs/dts-integration/ANA/carriers/0ccb33787e269b4ae3753643adaf1f0ed3121afa/905ad26af4d7653d45680ec391b46fc512a11f8a.blob"
+    },
+    {
+      "path": "tests/security-fire-snapshot-live-identity.test.cjs",
+      "sha": "28d932b3db99f31ea9c07e132997c2fc1a318503",
+      "anchor": "docs/dts-integration/ANA/carriers/0ccb33787e269b4ae3753643adaf1f0ed3121afa/28d932b3db99f31ea9c07e132997c2fc1a318503.blob"
+    },
+    {
+      "path": "tests/security-fire-supervision-timing-integrity.test.cjs",
+      "sha": "efa04ee2aa9ee8d3b9d98481aad57605205bf586",
+      "anchor": "docs/dts-integration/ANA/carriers/0ccb33787e269b4ae3753643adaf1f0ed3121afa/efa04ee2aa9ee8d3b9d98481aad57605205bf586.blob"
+    },
+    {
+      "path": "tests/security-observation-submit-freshness.test.cjs",
+      "sha": "fec5ca80d68c0da2df23fcffde7a74f26aee3aa9",
+      "anchor": "docs/dts-integration/ANA/carriers/0ccb33787e269b4ae3753643adaf1f0ed3121afa/fec5ca80d68c0da2df23fcffde7a74f26aee3aa9.blob"
+    },
+    {
+      "path": "tests/security-workshop-evidence-ownership.test.cjs",
+      "sha": "7ba3464c674091cf12671d7f25902f2766177595",
+      "anchor": "docs/dts-integration/ANA/carriers/0ccb33787e269b4ae3753643adaf1f0ed3121afa/7ba3464c674091cf12671d7f25902f2766177595.blob"
+    },
+    {
+      "path": "tests/security-workshop-failure-render.test.cjs",
+      "sha": "1201b07683aba7dc76850a159dc85799d95d704c",
+      "anchor": "docs/dts-integration/ANA/carriers/0ccb33787e269b4ae3753643adaf1f0ed3121afa/1201b07683aba7dc76850a159dc85799d95d704c.blob"
+    },
+    {
+      "path": "tests/security-workshop-model-evidence-integrity.test.cjs",
+      "sha": "84f6d5799e277a277e5bb48e588bcd9c520257d2",
+      "anchor": "docs/dts-integration/ANA/carriers/0ccb33787e269b4ae3753643adaf1f0ed3121afa/84f6d5799e277a277e5bb48e588bcd9c520257d2.blob"
+    }
+  ],
+  "tutorialReceipt": {
+    "source": "fc82dc761088c3a555dbf6abfa969da074cc0bb6",
+    "scope": "ANA 708 TUTORIAL B69–B71 exact cumulative A23 append; one specialist blob and three minimal ANA cache-chain/loader adaptations. 61/61 exact ordered layer identities; actual 60 lazy layers after base, V8 synthetic DOM. 47/47 structural/loader/coach checks and 79/79 analytical/suffix-stage checks = 126/126. Exactly six existing lessons changed, 1650 others unchanged; 1655 array/1656 byId unchanged, project/steps/quizzes preserved; six actual coach noteHtml checks. Old A23 and stale cache rejected; idempotent. No new final acceptance or physical/native/browser/full credit. Specialist reports 1212/1656 candidates, 444 remaining. First preparation H2 transport error retried successfully.",
+    "conflicts": [],
+    "sharedOwnershipResolved": [
+      {
+        "path": "dist/app.js",
+        "base": "ab5de52067b28f1050a228709d9af0c5e20a694a",
+        "ana": "b92f0d228ed89fabd4221173f23f2c2980f08253",
+        "tutorial": "961b4b97a06f51938a07d5101649be1c537233a8",
+        "identicalHunks": 6,
+        "anaAdditionalHunks": 2
+      },
+      {
+        "path": "dist/arduino-library.js",
+        "base": "cda60d36b207d2b96f5fa2d190cc2545e239f7e6",
+        "ana": "42d5d95c283992b319e4e6e7dcea882e5ef1c802",
+        "tutorial": "946241822f515a112e77790925bbc23c3789b4b2",
+        "identicalHunks": 7,
+        "anaAdditionalHunks": 1
+      }
+    ],
+    "reportedSpecialistCandidates": 1212,
+    "sourceBasedAcceptedIncrement": 0,
+    "fullReceipt": false,
+    "sourceCoverage": "Exact B69–B71 cumulative A23 delta; six existing lessons improved and 1650 other records unchanged; 61/61 layer identity; no independent acceptance.",
+    "fullReceiptMeaning": "NOT full independent ANA curriculum or release acceptance.",
+    "reportedCountBasis": "Specialist B61 936+276=1212; 444 remaining; no independent topology credit.",
+    "previousReceipt": {
+      "source": "41b1430a7891d29b94216f3a0df3338a8ce1e209",
+      "history": "docs/dts-integration/ANA/history/ec790d1aca10941a68f982be5a71c4c3ade70533.json"
+    }
+  }
+}
