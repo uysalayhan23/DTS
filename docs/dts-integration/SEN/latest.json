@@ -4,26 +4,26 @@
   "owner": "Sensör mühendisliği, deneyler, modeller, CGI",
   "status": "ADAY",
   "candidate": {
-    "commit": "bcfe9be6f3f152077971317f04cabe389020f3a0",
-    "tree": "701cdeeb458baf817f0d9a3c3140d760e75754a7",
-    "parent": "a423c71076ec7659f7cc071076b1f64bc3fcbdf7"
+    "commit": "1e941efa74c97aaf8d20a2c7e772a60b3280c8c6",
+    "tree": "0cf571ade23b07cb38ac65ce0e217129d47054bf",
+    "parent": "bcfe9be6f3f152077971317f04cabe389020f3a0"
   },
   "base": {
-    "commit": "a423c71076ec7659f7cc071076b1f64bc3fcbdf7",
-    "tree": "804c7c363af139afa929de75329a4ee2369abcb3"
+    "commit": "bcfe9be6f3f152077971317f04cabe389020f3a0",
+    "tree": "701cdeeb458baf817f0d9a3c3140d760e75754a7"
   },
-  "previousCandidate": "a423c71076ec7659f7cc071076b1f64bc3fcbdf7",
-  "previousHistory": "docs/dts-integration/SEN/history/a423c71076ec7659f7cc071076b1f64bc3fcbdf7.json",
-  "history": "docs/dts-integration/SEN/history/bcfe9be6f3f152077971317f04cabe389020f3a0.json",
-  "historyBlob": "7191f3d585e7707ec014117c5273358ed6ff48b8",
-  "deltaCount": 21,
-  "deltaBlob": "2d70ca7a588fd10f3cd85c5e4f0a2d1a814c2216",
-  "cumulativePendingCount": 21,
+  "previousCandidate": "bcfe9be6f3f152077971317f04cabe389020f3a0",
+  "previousHistory": "docs/dts-integration/SEN/history/bcfe9be6f3f152077971317f04cabe389020f3a0.json",
+  "history": "docs/dts-integration/SEN/history/1e941efa74c97aaf8d20a2c7e772a60b3280c8c6.json",
+  "historyBlob": "22170602cde4199a565e90fa5fe49e5c75c05eb4",
+  "deltaCount": 22,
+  "deltaBlob": "d12ffd1d620b18ca08fe3be0a426bcf9cc51819e",
+  "cumulativePendingCount": 22,
   "receivedPreviousIn": null,
-  "scope": "V117 calibrated packet context mandatory independently of audit display; safe epoch/version and decision fields; 24 affected suites PASS",
+  "scope": "V118 mandatory cited-value and arithmetic replay for full calibrated measurements independent of optional audit; preserve legacy context-only fixtures; 25 affected suites PASS",
   "preservation": {
-    "manifest": "docs/dts-integration/SEN/carriers/bcfe9be6f3f152077971317f04cabe389020f3a0/manifest.json",
-    "manifestBlob": "2d70ca7a588fd10f3cd85c5e4f0a2d1a814c2216",
+    "manifest": "docs/dts-integration/SEN/carriers/1e941efa74c97aaf8d20a2c7e772a60b3280c8c6/manifest.json",
+    "manifestBlob": "d12ffd1d620b18ca08fe3be0a426bcf9cc51819e",
     "historicalCarrier": "docs/dts-integration/SEN/carriers/v48-original-html-recovery/manifest.json",
     "historicalCarrierBlob": "baed38b0a517acb1afc6141d3b612d599c551544",
     "v46Archive": "DTS-SEN-V46-Gecmis-Kazanimlar-Kurtarma.zip",
@@ -31,8 +31,8 @@
     "v46Readback": "NOT_VERIFIED",
     "sourceManifest": "docs/sen-recovery/candidates/r68-r16/manifest.json",
     "sourceManifestBlob": "4449627aedcd25db80687b264ee0ae2b1b5d48bc",
-    "previousManifest": "docs/dts-integration/SEN/carriers/a423c71076ec7659f7cc071076b1f64bc3fcbdf7/manifest.json",
-    "previousManifestBlob": "ec04a5e719182b614c7403d77d8229e48d1565ba"
+    "previousManifest": "docs/dts-integration/SEN/carriers/bcfe9be6f3f152077971317f04cabe389020f3a0/manifest.json",
+    "previousManifestBlob": "2d70ca7a588fd10f3cd85c5e4f0a2d1a814c2216"
   },
   "openGates": [
     "Original independent V44/V46 and full Studio archive bytes/inventory unavailable after targeted prior searches",
@@ -55,9 +55,10 @@
     "V114 91649 counted V8 adapter checks PASS, 21 suites, including R23 base 22 synchronous callbacks; actual native/full gates NOT_RUN.",
     "V115 91940 V8 adapter assertions PASS, 22 suites, including R23 base 22 synchronous callbacks; actual native/full gates NOT_RUN.",
     "V116 92009 V8 adapter assertions PASS, 23 suites, including R23 base 22 synchronous callbacks; actual native/full gates NOT_RUN.",
-    "V117 92085 V8 adapter assertions PASS, 24 suites; native/full gates NOT_RUN."
+    "V117 92085 V8 adapter assertions PASS, 24 suites; native/full gates NOT_RUN.",
+    "V118 92238 V8 adapter assertions PASS, 25 suites; native/full gates NOT_RUN."
   ],
-  "next": "Native Node/Windows/Edge/full gates, ANA receipt; original archive recovery remains open. Next engineering: require calibrated packet value and replay consistency independently of optional match audit, preserving legacy minimal fixture contracts and causal parity.",
+  "next": "Native Node/Windows/Edge/full gates, ANA receipt; original archive recovery remains open. Next engineering: validate source quality-block and asymmetry metadata integrity, preserve causal parity and avoid duplicate replay in reference-budget audit.",
   "incrementalDeltaCount": 2,
   "policy": {
     "path": "docs/dts-integration/SEN/CONTEXT_OPTIMIZATION_V1_1.md",
