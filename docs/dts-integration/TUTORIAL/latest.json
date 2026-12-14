@@ -4,18 +4,18 @@
   "owner": "1686 dersin kaynak temelli toplu geliştirilmesi",
   "status": "ADAY",
   "candidate": {
-    "commit": "6dbc236bf194d1b83aae931c194c83343418d813",
-    "tree": "e6eb0fd4671b8ec4cbe10f0f258572c1af4f4b7f",
-    "parent": "d8d9c13ea3613aef24f264c22adfad83fd28dab2"
+    "commit": "4c9e0488964210a21e0e109ce631b5189335fcb5",
+    "tree": "36c242bdf729f104b820b5c76259eef5309b63d1",
+    "parent": "6dbc236bf194d1b83aae931c194c83343418d813"
   },
-  "history": "docs/dts-integration/TUTORIAL/history/6dbc236bf194d1b83aae931c194c83343418d813.json",
-  "historyBlob": "2525fc9713782d5c7cb09b3a7013f7146814f673",
+  "history": "docs/dts-integration/TUTORIAL/history/4c9e0488964210a21e0e109ce631b5189335fcb5.json",
+  "historyBlob": "63320773327bdb579b29ac1b665f720181b432fc",
   "deltaCount": 80,
   "reportedUniqueDeveloped": 936,
   "actualSourceComparisonChangedCount": 936,
-  "previousCandidate": "d8d9c13ea3613aef24f264c22adfad83fd28dab2",
+  "previousCandidate": "6dbc236bf194d1b83aae931c194c83343418d813",
   "receivedIn": [],
-  "next": "B76: oscillator-filter-apps-src-19, high-pass active filter; actual source model with loaded reference, genuine development and regression, preserve open gates.",
+  "next": "B77: oscillator-filter-apps-src-20, Bant geçiren RC filtre (pasif örnek); exact source graph, genuine development and regression.",
   "incrementalDeltaCount": 1,
   "previousReceivedIn": [],
   "preservation": {
@@ -4823,5 +4823,56 @@
       }
     },
     "next": "B76: oscillator-filter-apps-src-19, high-pass active filter; actual source model with loaded reference, genuine development and regression, preserve open gates."
+  },
+  "batch76": {
+    "ids": [],
+    "changedIds": [
+      "oscillator-filter-apps-src-19"
+    ],
+    "improvedPreviouslyCountedIds": [
+      "oscillator-filter-apps-src-19"
+    ],
+    "supplementalCandidateCount": 0,
+    "cumulativeSupplementalCandidateCount": 276,
+    "combinedCandidateCount": 1212,
+    "remaining": 444,
+    "sourceBasedAcceptedIncrement": 0,
+    "carrier": "docs/dts-integration/TUTORIAL/carriers/4c9e0488964210a21e0e109ce631b5189335fcb5/b9f1f66e093de52caed0f7e61eaa71ade8114c00.blob",
+    "sourceBlob": "b9f1f66e093de52caed0f7e61eaa71ade8114c00",
+    "suffixBlob": "12ccb999cac76e383371ad8ea2377d065a1b06ae",
+    "suffixCarrier": "docs/dts-integration/TUTORIAL/carriers/4c9e0488964210a21e0e109ce631b5189335fcb5/12ccb999cac76e383371ad8ea2377d065a1b06ae.suffix.js",
+    "manifest": "docs/dts-integration/TUTORIAL/carriers/4c9e0488964210a21e0e109ce631b5189335fcb5/manifest.json",
+    "manifestBlob": "9a1a45f6dab794b48bb6b3c5ed88c17146921581",
+    "previousHistory": "docs/dts-integration/TUTORIAL/history/6dbc236bf194d1b83aae931c194c83343418d813.json",
+    "previousHistoryBlob": "2525fc9713782d5c7cb09b3a7013f7146814f673",
+    "orderedV8": "61/61 exact candidate path/blob identities",
+    "targetedTotal": "89/89 PASS",
+    "checks": "RED/GREEN, graph, neighbors, prior B75, reference DC and AC split, Rth, cutoff, gain, phase, dB, step, sine, sweep, negative input, idempotence and graph/dependency guards, exact tree",
+    "sourceReference": "8 components/13 wires unchanged. 12V, R1 10k, C1 100nF, divider 10k/10k, DC 6V, Rth 5k, fc 106.103295Hz; buffered comparison 159.154943Hz; Rs 1k fc 99.471839Hz and gain 0.9375. Ideal analytic only, textbook 741 topology not equivalent.",
+    "native": "NOT_RUN",
+    "physical": "NOT_RUN",
+    "browser": "NOT_RUN",
+    "userVisibleUI": "NOT_RUN",
+    "candidateTreeDiff": {
+      "before": 4928,
+      "after": 4928,
+      "nonTreeChanged": [
+        "dist/tutorial-a23-practice-repair.js"
+      ]
+    },
+    "toolEvidence": {
+      "discoveryReadCharacters": 7791200,
+      "buildReadCharacters": 7791200,
+      "firstBundleProbeCharacters": 2236423,
+      "combinedSourceCharacters": 3303040,
+      "suffixCharacters": 11909,
+      "deliveryBase": {
+        "commit": "aa31ee6db304616f03ace18d8fd3f379f8fbde1a",
+        "tree": "e706c3458066ea2669871eae49355e7e181ff875",
+        "parent": "9b136ebcf015de5ed116d25122779aa1dcc7dbb0"
+      },
+      "notes": "measured source characters only; previous metadata publication failed, no blind retry"
+    },
+    "next": "B77: oscillator-filter-apps-src-20, Bant geçiren RC filtre (pasif örnek); exact source graph, genuine development and regression."
   }
 }
