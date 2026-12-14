@@ -4,23 +4,23 @@
   "owner": "Güvenlik sistemleri akademisi ve runtime",
   "status": "ADAY",
   "candidate": {
-    "commit": "c31db4efc3f83e0809089d2b03f307e076cd794a",
-    "tree": "b981e2900f08520dac3a22d9f9ddca0f2c2311c2",
-    "parent": "a5ea6f6f9ff50e4f9127ddbd3af4c8964f2f674c"
+    "commit": "73c8a720a2304e73f2f2a130cf11b00943e440f1",
+    "tree": "265deb5fb8b40ed2c38a645fcb4aa5cd79d2f15d",
+    "parent": "c31db4efc3f83e0809089d2b03f307e076cd794a"
   },
-  "history": "docs/dts-integration/SEC/history/c31db4efc3f83e0809089d2b03f307e076cd794a.json",
-  "historyBlob": "c6d78b5953241cdd32a56033f894bd08dbc136c3",
-  "deltaCount": 83,
+  "history": "docs/dts-integration/SEC/history/73c8a720a2304e73f2f2a130cf11b00943e440f1.json",
+  "historyBlob": "84bfbaeed0585762ddc5796584ea5ca6f9324413",
+  "deltaCount": 84,
   "base": {
     "commit": "762ba4eb1320c2cb7872257cf711b033be85d235",
     "tree": "8b752f592dccf10530cbe4873db30c9eff61c26d"
   },
   "receivedIn": null,
-  "next": "Audit remaining access education atlas callbacks, persistent project import and navigation ownership; prioritize reproduced real defects; preserve historical resistor conflict, R27 recovery, native/full gates.",
+  "next": "Audit remaining fire studio persistent project import/navigation, stale detached controls and model lifecycle; prioritize reproduced real defects; preserve historical resistor conflict, R27 recovery, native/full gates.",
   "preservation": {
     "archive": null,
     "sha256": null,
-    "locator": "83 cumulative exact paths; 82 inherited anchors verified; four new carriers.",
+    "locator": "84 cumulative exact paths; 83 inherited anchors verified; two new carriers.",
     "manifest": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/manifest.json",
     "manifestBlob": "d0915979c471d95ef024dc52e68fe559a8bf1f06",
     "anchors": [
@@ -420,11 +420,6 @@
         "anchor": "docs/dts-integration/SEC/carriers/6491c742d84224ec05893d94312b53320a4acfa6/dd79f167a21880023f66221c41d98ab70995482e.blob"
       },
       {
-        "path": "dist/security-access.js",
-        "sha": "099f755e13f6def1b37345aac0bdde2fa38d6eac",
-        "anchor": "docs/dts-integration/SEC/carriers/c31db4efc3f83e0809089d2b03f307e076cd794a/099f755e13f6def1b37345aac0bdde2fa38d6eac.blob"
-      },
-      {
         "path": "dist/security-studio.js",
         "sha": "907fa0eac617278935092cbb942460d08fb53653",
         "anchor": "docs/dts-integration/SEC/carriers/c31db4efc3f83e0809089d2b03f307e076cd794a/907fa0eac617278935092cbb942460d08fb53653.blob"
@@ -438,34 +433,34 @@
         "path": "tests/security-access-fire-live-ownership.test.cjs",
         "sha": "bd62bd11eb159f7452cd7ecaf56d743a921c0855",
         "anchor": "docs/dts-integration/SEC/carriers/c31db4efc3f83e0809089d2b03f307e076cd794a/bd62bd11eb159f7452cd7ecaf56d743a921c0855.blob"
+      },
+      {
+        "path": "dist/security-access.js",
+        "sha": "63647850f127965cb9dcc000e1b065bdd3df2ab5",
+        "anchor": "docs/dts-integration/SEC/carriers/73c8a720a2304e73f2f2a130cf11b00943e440f1/63647850f127965cb9dcc000e1b065bdd3df2ab5.blob"
+      },
+      {
+        "path": "tests/security-access-atlas-import-ownership.test.cjs",
+        "sha": "9299598c9e06366916a38da8c7af7c96bf377133",
+        "anchor": "docs/dts-integration/SEC/carriers/73c8a720a2304e73f2f2a130cf11b00943e440f1/9299598c9e06366916a38da8c7af7c96bf377133.blob"
       }
     ],
-    "readback": "Inherited anchors verified on live main and prior candidate; candidate delta exact four files; new carrier readback required.",
+    "readback": "Inherited anchors verified on live main and prior candidate; candidate delta exact two files; new carrier readback required.",
     "retentionRisk": "Original dangling candidate and complete late R27 archive not guaranteed; reconstruct 68-path delta from pinned base and exact anchors.",
     "incrementalAnchors": [
       {
         "path": "dist/security-access.js",
-        "sha": "099f755e13f6def1b37345aac0bdde2fa38d6eac",
-        "anchor": "docs/dts-integration/SEC/carriers/c31db4efc3f83e0809089d2b03f307e076cd794a/099f755e13f6def1b37345aac0bdde2fa38d6eac.blob"
+        "sha": "63647850f127965cb9dcc000e1b065bdd3df2ab5",
+        "anchor": "docs/dts-integration/SEC/carriers/73c8a720a2304e73f2f2a130cf11b00943e440f1/63647850f127965cb9dcc000e1b065bdd3df2ab5.blob"
       },
       {
-        "path": "dist/security-studio.js",
-        "sha": "907fa0eac617278935092cbb942460d08fb53653",
-        "anchor": "docs/dts-integration/SEC/carriers/c31db4efc3f83e0809089d2b03f307e076cd794a/907fa0eac617278935092cbb942460d08fb53653.blob"
-      },
-      {
-        "path": "tests/security-pause-persistent-lifecycle.test.cjs",
-        "sha": "9e2e60c66f503c2d39988bced2e8042cdf532da5",
-        "anchor": "docs/dts-integration/SEC/carriers/c31db4efc3f83e0809089d2b03f307e076cd794a/9e2e60c66f503c2d39988bced2e8042cdf532da5.blob"
-      },
-      {
-        "path": "tests/security-access-fire-live-ownership.test.cjs",
-        "sha": "bd62bd11eb159f7452cd7ecaf56d743a921c0855",
-        "anchor": "docs/dts-integration/SEC/carriers/c31db4efc3f83e0809089d2b03f307e076cd794a/bd62bd11eb159f7452cd7ecaf56d743a921c0855.blob"
+        "path": "tests/security-access-atlas-import-ownership.test.cjs",
+        "sha": "9299598c9e06366916a38da8c7af7c96bf377133",
+        "anchor": "docs/dts-integration/SEC/carriers/73c8a720a2304e73f2f2a130cf11b00943e440f1/9299598c9e06366916a38da8c7af7c96bf377133.blob"
       }
     ]
   },
-  "incrementalDeltaCount": 4,
-  "previousCandidate": "a5ea6f6f9ff50e4f9127ddbd3af4c8964f2f674c",
+  "incrementalDeltaCount": 2,
+  "previousCandidate": "c31db4efc3f83e0809089d2b03f307e076cd794a",
   "previousReceivedIn": null
 }
