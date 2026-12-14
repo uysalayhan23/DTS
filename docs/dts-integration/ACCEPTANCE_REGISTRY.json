@@ -1,7 +1,7 @@
 {
   "schema": "dts-acceptance-v1",
   "owner": "ANA",
-  "candidate": "0811ae8c11f9ea74f60aed784968eed6988e843d",
+  "candidate": "806d84a1245ab49418658fb348caeba9ea6be6f7",
   "historical": {
     "R60": "isolated Windows 10/10; see qa/ana-r60-remote/R60-FINAL-ACCEPTANCE.md",
     "LAB": "13755 historical targeted"
@@ -954,6 +954,133 @@
           "dist/tutorial-labs-terminal-trace-model.js": "87734cdddb5c2a631d526a43e53c4d517b0ba40a"
         }
       }
+    },
+    "ana656": {
+      "SEN": {
+        "suites": 20,
+        "passedSuites": 20,
+        "assertions": 1621570,
+        "passedAssertions": 1621570,
+        "syntaxChanged": "32/32",
+        "suiteResults": [
+          {
+            "path": "tests/sensor-lab-sen14r18-confirmed-dwell.test.cjs",
+            "assertions": 128133,
+            "status": "PASS"
+          },
+          {
+            "path": "tests/sensor-lab-sen14r18-current-faults.test.cjs",
+            "assertions": 68598,
+            "status": "PASS"
+          },
+          {
+            "path": "tests/sensor-lab-sen14r18-live-quality-guard.test.cjs",
+            "assertions": 122440,
+            "status": "PASS"
+          },
+          {
+            "path": "tests/sensor-lab-sen14r18-readmission-conditions.test.cjs",
+            "assertions": 57650,
+            "status": "PASS"
+          },
+          {
+            "path": "tests/sensor-lab-sen14r18-volume-quality.test.cjs",
+            "assertions": 79072,
+            "status": "PASS"
+          },
+          {
+            "path": "tests/sensor-lab-sen14r19-bounded-buffer.test.cjs",
+            "assertions": 192202,
+            "status": "PASS"
+          },
+          {
+            "path": "tests/sensor-lab-sen14r19-live-current-evidence.test.cjs",
+            "assertions": 9367,
+            "status": "PASS"
+          },
+          {
+            "path": "tests/sensor-lab-sen14r19-naive-comparison.test.cjs",
+            "assertions": 11854,
+            "status": "PASS"
+          },
+          {
+            "path": "tests/sensor-lab-sen14r19-physical-evidence.test.cjs",
+            "assertions": 220589,
+            "status": "PASS"
+          },
+          {
+            "path": "tests/sensor-lab-sen14r19-quality-guard.test.cjs",
+            "assertions": 29710,
+            "status": "PASS"
+          },
+          {
+            "path": "tests/sensor-lab-sen14r19-single-journal.test.cjs",
+            "assertions": 119260,
+            "status": "PASS"
+          },
+          {
+            "path": "tests/sensor-lab-sen14r19-strict-bracket.test.cjs",
+            "assertions": 32200,
+            "status": "PASS"
+          },
+          {
+            "path": "tests/sensor-lab-sen14r19-volume-gate.test.cjs",
+            "assertions": 246884,
+            "status": "PASS"
+          },
+          {
+            "path": "tests/sensor-lab-sen14r20-quality-continuity.test.cjs",
+            "assertions": 2281,
+            "status": "PASS"
+          },
+          {
+            "path": "tests/sensor-lab-sen14r21-decision-packets.test.cjs",
+            "assertions": 4056,
+            "status": "PASS"
+          },
+          {
+            "path": "tests/sensor-lab-sen14r21-r23-quality-continuity.test.cjs",
+            "assertions": 2597,
+            "status": "PASS"
+          },
+          {
+            "path": "tests/sensor-lab-sen14r21-r23-reference-isolation.test.cjs",
+            "assertions": 1541,
+            "status": "PASS"
+          },
+          {
+            "path": "tests/sensor-lab-sen14r22-calibration-history.test.cjs",
+            "assertions": 285626,
+            "status": "PASS"
+          },
+          {
+            "path": "tests/sensor-lab-sen14r22-r23-asymmetry-audit.test.cjs",
+            "assertions": 3204,
+            "status": "PASS"
+          },
+          {
+            "path": "tests/sensor-lab-sen14r23-evidence-integrity.test.cjs",
+            "assertions": 4306,
+            "status": "PASS"
+          }
+        ],
+        "environment": "Actual original SEN source and unchanged ANA dependencies; V8 CommonJS/assert/fs/path adapters and original supplied synthetic DOM; not native Node or Windows/Edge. New 20 suites only; older affected suite regression NOT_RUN. Adapter counts include direct assertions outside specialist counters.",
+        "native": "NOT_RUN",
+        "sourceBundleBlobs": [
+          "62f81b55a77c13d56e9da1c7725bda73a3ca1e56",
+          "0fbf704bc4cdc52dc9b403d2a03f4580076b60d4"
+        ],
+        "dependencies": {
+          "dist/sensor-lab-sen14r17-model.js": "c9c5ee7ded6baf0158ab39ae13cd6759f4aba0b3",
+          "dist/sensor-lab-sen14r16-model.js": "4ff2553fb0a87420ab08ef6374190588713069f9",
+          "dist/sensor-lab-sen14r4-model.js": "968c0d02260ce4deb01117ae669c87cba74b8d48",
+          "dist/sensor-lab-sen14r15-model.js": "2bb3b0062150b249871f9baac3d38fd89b5609cb",
+          "dist/sensor-lab-sen14r11-model.js": "8b7c8743c6a19e7245b30c2c7e14d42b5c2ee521",
+          "dist/sensor-lab-sen04-models.js": "7fe4a6d223abbda94a3dde7542e231af13a77014",
+          "dist/sensor-lab-sen14r14-model.js": "bbaf3a7ea1db23df2c3e56de35fffc14cdecb630",
+          "dist/sensor-lab-sen14r13-model.js": "bdf4d6fd08c5e31026bf01e8e64b6dec5bfed747"
+        }
+      }
     }
   },
   "gates": {
@@ -965,5 +1092,5 @@
     "windowsEdge": "NOT_RUN",
     "publication": "NOT_DONE"
   },
-  "notes": "5523 files; 377 distinct paths; 550 operations; SCALE 1561/1561 targeted V8 checks, 173 definitions. Full/native gates NOT_RUN.\n571 candidate: 5535 files; 390 distinct paths; 571 operations; SEN 12/12 targeted suites, 530392 assertions PASS; full/native gates NOT_RUN.\n582 candidate: 5535 files; 394 distinct paths; 582 operations; SEC 74/74 targeted cases, 10468 assertions; full/native gates NOT_RUN.\n584 candidate: 5535 files; 394 distinct paths; 584 operations; SCALE 1598/1598 targeted V8 checks, 176 definitions; full/native gates NOT_RUN.\n595 candidate: 5537 files; 396 distinct paths; 595 operations; LAB 6/6 targeted V8 suites, 1692/1692 assertions; full/native gates NOT_RUN.\n598 candidate: 5537 files, 396 distinct paths, 598 operations; LAB 309/309 targeted V8 assertions, UI syntax only; native/full gates NOT_RUN.\n605 candidate: 5537 files, 402 distinct paths, 605 operations; TUTORIAL 71/71 limited fixture and guard checks, 6/6 syntax; full ordered loader/native NOT_RUN; shared app/Arduino conflicts open.\n609 candidate: 5537 files, 402 distinct paths, 609 operations; 88/88 limited fixture/guard/source checks. Full ordered loader blocked by tool-call limit. No native/full acceptance; shared ownership source coverage resolved.\n613 candidate: 5537 files, 402 distinct paths, 613 operations; 65/65 exact source identity, 60/60 dynamic curriculum layers, 181/181 actual registry checks; full TUTORIAL source receipt, native/full product acceptance NOT_RUN.\n618 candidate: 5537 files, 402 distinct paths, 618 operations; five exact LAB replacements, 473/473 targeted assertions, 6/6 synthetic DOM cases, native/full NOT_RUN."
+  "notes": "5523 files; 377 distinct paths; 550 operations; SCALE 1561/1561 targeted V8 checks, 173 definitions. Full/native gates NOT_RUN.\n571 candidate: 5535 files; 390 distinct paths; 571 operations; SEN 12/12 targeted suites, 530392 assertions PASS; full/native gates NOT_RUN.\n582 candidate: 5535 files; 394 distinct paths; 582 operations; SEC 74/74 targeted cases, 10468 assertions; full/native gates NOT_RUN.\n584 candidate: 5535 files; 394 distinct paths; 584 operations; SCALE 1598/1598 targeted V8 checks, 176 definitions; full/native gates NOT_RUN.\n595 candidate: 5537 files; 396 distinct paths; 595 operations; LAB 6/6 targeted V8 suites, 1692/1692 assertions; full/native gates NOT_RUN.\n598 candidate: 5537 files, 396 distinct paths, 598 operations; LAB 309/309 targeted V8 assertions, UI syntax only; native/full gates NOT_RUN.\n605 candidate: 5537 files, 402 distinct paths, 605 operations; TUTORIAL 71/71 limited fixture and guard checks, 6/6 syntax; full ordered loader/native NOT_RUN; shared app/Arduino conflicts open.\n609 candidate: 5537 files, 402 distinct paths, 609 operations; 88/88 limited fixture/guard/source checks. Full ordered loader blocked by tool-call limit. No native/full acceptance; shared ownership source coverage resolved.\n613 candidate: 5537 files, 402 distinct paths, 613 operations; 65/65 exact source identity, 60/60 dynamic curriculum layers, 181/181 actual registry checks; full TUTORIAL source receipt, native/full product acceptance NOT_RUN.\n618 candidate: 5537 files, 402 distinct paths, 618 operations; five exact LAB replacements, 473/473 targeted assertions, 6/6 synthetic DOM cases, native/full NOT_RUN.\n656 candidate: 5557 files, 425 distinct paths, 656 operations; 38 exact SEN changes, 20/20 new suites and 1621570/1621570 assertions; older affected regression and full/native gates NOT_RUN."
 }

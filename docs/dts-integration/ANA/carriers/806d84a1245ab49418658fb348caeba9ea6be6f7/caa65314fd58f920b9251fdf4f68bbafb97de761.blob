@@ -1,0 +1,11 @@
+'use strict';
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),M=require('../dist/sensor-lab-sen14r21-model.js');
+const s=fs.readFileSync(path.join(__dirname,'../dist/sensor-lab-sen14r21.js'),'utf8'),h=fs.readFileSync(path.join(__dirname,'../dist/sensor-lab-sen14r21.html'),'utf8');
+const evidence=new Function(s.slice(s.indexOf('function decisionPacketEvidence('),s.indexOf('function render(){'))+'return decisionPacketEvidence;')();
+const d={ids:[1],epoch:0,version:1,decision:5},q={id:1,epoch:0,arrival:4,drop:false,status:{version:1,accept:true,stamp:3,bt:.1}};
+assert.equal(evidence(null,[q]).length,0);assert.ok(evidence(d,[q])[0].verified);for(const bad of [{...q,arrival:6},{...q,epoch:1},{...q,drop:true},{...q,status:{...q.status,version:2}},{...q,status:{...q.status,accept:false}}])assert.equal(evidence(d,[bad])[0].verified,false);
+let used=0;for(const input of [{},{asymmetry:.6,asymBound:.1},{quantum:.5,refPeriod:.25},{glitch:true},{reorderEvery:2,extraDelay:4,policy:'retain'},{lossEvery:1},{resetClock:false}]){const sim=M.simulate(input);for(const d of sim.decisions){const proof=evidence(d,sim.packets);assert.equal(proof.length,d.ids.length);for(const e of proof){used++;assert.ok(e.verified);assert.ok(e.arrival<=d.decision+1e-8);assert.equal(e.epoch,d.epoch);assert.equal(e.version,d.version);assert.ok(e.bound<=d.bt+1e-8);}}}
+assert.ok(used>0);assert.ok(h.includes('id="decisionPackets"'));
+const nodes=new Map(),el=id=>{if(!nodes.has(id))nodes.set(id,{value:'',checked:false,innerHTML:'',textContent:'',addEventListener(){}});return nodes.get(id)};const buttons=['normal','reset','asym','late','glitch','collision','precise','loss'].map(preset=>({dataset:{preset}}));
+new Function('SEN14R21','document','setInterval','clearInterval',s)(M,{getElementById:el,querySelectorAll:()=>buttons},()=>1,()=>{});
+for(const b of buttons){b.onclick();for(const t of [0,25,45,65,80,0]){el('time').value=String(t);el('time').oninput();assert.ok(!el('decisionPackets').innerHTML.includes('Kanıt doğrulanamadı'));if(t===0)assert.ok(el('decisionPackets').innerHTML.includes('Kararda kullanılan paket yok'));}}
