@@ -1,0 +1,119 @@
+{
+  "schema": "dts-lane-handoff-v1",
+  "lane": "SCALE",
+  "status": "ADAY",
+  "base": {
+    "commit": "b2c7d6534a0427d99fafa1db155d1d89fbbb820f",
+    "tree": "076cd1de72c66111366f3b4627f65e412ffe80f4"
+  },
+  "candidate": {
+    "commit": "b530e2fc612a1c3bdde4a1e044a564155c926dc4",
+    "tree": "d96c9674a578a2643d7fe5620c051bf1c085b2ae",
+    "parent": "ce620ab3df0565980a56d4b4df37138695a57aff"
+  },
+  "previousCandidate": "ce620ab3df0565980a56d4b4df37138695a57aff",
+  "previousHistory": "docs/dts-integration/SCALE/history/ce620ab3df0565980a56d4b4df37138695a57aff.json",
+  "scope": "B139: Siemens SENTRON 5SL6316-7 exact model current manufacturer PDF printed 12/2/2026 pp2,3 and archived manufacturer drawing 25.08.2015 p4 visually reviewed. Current 90.1 mm drawing height versus 90 mm table, independent 6.2/68.3 mm side callouts; historical 6.3/68.2/63.8/45/50 mm callouts. Eight additive documentary metrics and nominal 54x90.1 mm front reference; existing 54x90x76 mm body, 70 mm installation depth and B126 modular reference retained. No absolute terminal or mounting datum, no physical credit. Historical height not transcribed. 102/102 targeted V8 PASS; native/full NOT_RUN.",
+  "features": [
+    {
+      "id": "SCALE-B139-5SL6316-DATED-DRAWING",
+      "count": 9
+    }
+  ],
+  "delta": {
+    "path": "docs/dts-integration/SCALE/carriers/b530e2fc612a1c3bdde4a1e044a564155c926dc4/manifest.json",
+    "blob": "8ecad622584b4320768d4256cbea9ba944f64cbe"
+  },
+  "incrementalDeltaCount": 1,
+  "preservation": {
+    "manifest": "docs/dts-integration/SCALE/carriers/b530e2fc612a1c3bdde4a1e044a564155c926dc4/manifest.json",
+    "previousManifest": "docs/dts-integration/SCALE/carriers/ce620ab3df0565980a56d4b4df37138695a57aff/manifest.json",
+    "scope": "14 cumulative exact carrier entries; B139 one physical-metadata update; previous anchors/history retained."
+  },
+  "tests": {
+    "targeted": {
+      "pass": 102,
+      "total": 102,
+      "replayPath": "docs/dts-integration/SCALE/carriers/b530e2fc612a1c3bdde4a1e044a564155c926dc4/B139-regression.js",
+      "replayBlob": "88f2daa0521617b5dd743aab5cf7b863eb893c0a",
+      "oldMetrics": 6,
+      "newMetrics": 14
+    },
+    "native": "NOT_RUN",
+    "full": "NOT_RUN"
+  },
+  "sources": [
+    {
+      "url": "https://apim.industry.siemens.cloud/ted/datasheet?caller=SIOS&format=pdf&language=en&mlfbs=5SL6316-7",
+      "editionPrinted": "12/2/2026",
+      "pages": [
+        2,
+        3
+      ],
+      "pageImageReviewed": true,
+      "kind": "official manufacturer exact-model datasheet"
+    },
+    {
+      "url": "https://asset.conrad.com/media10/add/160267/c1/-/en/000612732DS02/fiche-technique-612732-siemens-5sl63167-siemens-digindustr-disjoncteur-3-poles-16-a-400-v.pdf",
+      "editionPrinted": "25.08.2015",
+      "page": 4,
+      "pageImageReviewed": true,
+      "kind": "archived exact-model manufacturer drawing via distributor"
+    }
+  ],
+  "sourceReview": "Three page images visually reviewed; historical ambiguous height omitted; dates kept as printed. Independent length rulers and nominal front rectangle, not mounting approval.",
+  "toolEvidence": {
+    "developmentSourceReads": 2,
+    "developmentSourceCodeUnits": 763506,
+    "deltaCodeUnits": 4084,
+    "sourceBytes": 387440,
+    "notes": "one compact inventory and one exact transformation; no oversized binary retry"
+  },
+  "ANAComparison": {
+    "candidate": "d763a9e6c999548a57881ba784e2257a33c67761",
+    "source": "425a106d47a864587eff56a05eb5a0e499a8944a",
+    "B128": "exact",
+    "B123_DXF": "32e9d014134835c8896c8c489212f4062070bc31",
+    "B124_STEP": "401a902170b17e5c3c0e8195b6cfb3c67df29bbb",
+    "B125_gate": "b86b66cb4ee0d515ba699f931dd03b0f0f564e9f",
+    "B125_test": "241e2873f5da9f16a5e4decb4fb4a57d43bf12c6",
+    "B129": "not exact/unknown",
+    "packageAcceptance": "not established",
+    "B130": "not exact/unknown",
+    "B131": "not exact/unknown",
+    "B132": "not exact/unknown",
+    "B133": "not exact/unknown",
+    "B134": "not exact/unknown",
+    "B135": "not exact/unknown",
+    "B136": "exact",
+    "B137": "not exact/unknown",
+    "B138": "not exact/unknown",
+    "B139": "pending"
+  },
+  "recovery": {
+    "B15": "no new locator; not recovered",
+    "stepZip": "B125 deterministic staging retained; no direct transfer retry",
+    "B131": "prior exact carrier entries preserved; no newly located historical source",
+    "B132": "prior exact carrier entries retained; no newly located historical source",
+    "B133": "prior exact carrier entries retained; no newly located historical source",
+    "B134": "prior exact carrier entries retained; model diameter distinction recovered from manufacturer manuals; no newly located historical project archive",
+    "B135": "prior exact carrier entries retained; manufacturer drawing dimensions added; no newly located historical project archive",
+    "B136": "prior exact carrier entries retained; manufacturer historical dimension discrepancy recovered; no newly located historical project archive",
+    "B137": "prior exact carrier entries retained; new manufacturer stripping dimension and nominal group width reference; no newly located historical project archive",
+    "B138": "prior exact carrier entries retained; recovered thickness-dependent conditional dimension absent from B63; no newly located historical project archive",
+    "B139": "prior exact carrier entries retained; recovered historical drawing callouts; no newly located historical project archive"
+  },
+  "dashboard": "no change",
+  "storage": "no change",
+  "offline": "no new dependencies",
+  "package": "ANA owns integration",
+  "openGates": [
+    "native/full",
+    "B15 original ZIP",
+    "direct STEP ZIP transfer",
+    "ANA staging/package acceptance",
+    "physical mounting datum",
+    "independent remote tree/parent"
+  ],
+  "next": "B140: independent manufacturer-backed geometry or evidenced historical recovery; verify ANA reception and package acceptance. LOCKED."
+}
