@@ -1,0 +1,32 @@
+{
+  "schema": "dts-lab-targeted-evidence-v1",
+  "candidate": {
+    "commit": "c6f8ec5e0e5b050b26dcbc10930c9e37ea258da3",
+    "tree": "08aa7b6ec7b9793aa53f59fbba1178dd281ba4fd",
+    "parent": "9fe21078d14a01a889ae199352f3c2704ae657c0"
+  },
+  "base": {
+    "commit": "9fe21078d14a01a889ae199352f3c2704ae657c0",
+    "tree": "dd3c3c2ed619e0156304ca3a4f89f0ae1b933848"
+  },
+  "method": "actual candidate source in V8 CommonJS and synthetic DOM/VM adapter; not native Node or browser",
+  "baseline": {
+    "identificationPageCallbacksPassed": 1,
+    "newTestFailed": "missing ampere unit in observed value"
+  },
+  "patched": {
+    "currentPageTestsPassed": 8,
+    "modelTestsPassed": 15,
+    "hookPlacements": 5,
+    "newRegression": "units, unavailable versus zero, Turkish topology labels, detached measurement controls"
+  },
+  "ana": {
+    "candidate": "9e1cbb9a2a5662a90ef769b5929711d743cf454e",
+    "received": "3cab6f850c85b24c26bac3bf02a9ac26d227c708",
+    "pending": 12,
+    "baselineMatches": 11,
+    "newTestAbsent": true
+  },
+  "native": "NOT_RUN",
+  "fullProductRegression": "NOT_RUN"
+}
