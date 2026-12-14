@@ -4,23 +4,23 @@
   "owner": "1686 dersin kaynak temelli toplu geliştirilmesi",
   "status": "ADAY",
   "candidate": {
-    "commit": "3a633ddee2e4545b578e9da7d34f023fae9d6f2e",
-    "tree": "3dc5b6357c6a0aed94aadb7fe7ff57b0a3b841d2",
-    "parent": "79ab0a4f18102b88a20a27adf9ad95d800b25770"
+    "commit": "1e6a58b5eb9a2400d1d9be3b41bb473499aa74a1",
+    "tree": "57f66ebe4102e74247bb1f822f8b1bd7065a2f2a",
+    "parent": "3a633ddee2e4545b578e9da7d34f023fae9d6f2e"
   },
-  "history": "docs/dts-integration/TUTORIAL/history/3a633ddee2e4545b578e9da7d34f023fae9d6f2e.json",
-  "historyBlob": "75345b57e6f1556c3e6e2365d8c22cdde0bb1ba0",
+  "history": "docs/dts-integration/TUTORIAL/history/1e6a58b5eb9a2400d1d9be3b41bb473499aa74a1.json",
+  "historyBlob": "f159e7b49e34f10381811b31191aa51c60c754a4",
   "deltaCount": 80,
   "reportedUniqueDeveloped": 936,
   "actualSourceComparisonChangedCount": 936,
-  "previousCandidate": "79ab0a4f18102b88a20a27adf9ad95d800b25770",
+  "previousCandidate": "3a633ddee2e4545b578e9da7d34f023fae9d6f2e",
   "receivedIn": null,
-  "next": "BATCH49: continue textbook p.98 onward, LM35 assessment and magnetic sensors reed/Hall Temrin 25–26; compare actual registry graphs, preserve all gates; reconcile candidate count conservatively.",
+  "next": "BATCH50: textbook pp.105 onward pressure sensors, capacitive/resistive/piezoresistive/piezoelectric/strain gauge/load cell; inspect original figures and compare canonical graphs; preserve gates.",
   "incrementalDeltaCount": 1,
   "previousReceivedIn": "b64113077970214ac4bfa9dfee53cf796187c14e",
   "preservation": {
-    "previousHistory": "docs/dts-integration/TUTORIAL/history/79ab0a4f18102b88a20a27adf9ad95d800b25770.json",
-    "previousHistoryBlob": "1065427815d0bc4ab57b5f436c7d71766282b34a",
+    "previousHistory": "docs/dts-integration/TUTORIAL/history/3a633ddee2e4545b578e9da7d34f023fae9d6f2e.json",
+    "previousHistoryBlob": "75345b57e6f1556c3e6e2365d8c22cdde0bb1ba0",
     "priorRecovery": {
       "manifest": "docs/dts-integration/TUTORIAL/carriers/a65defa06b6e17502e3e13a9175a3ecf12bbfe4e/manifest.json",
       "manifestBlob": "12e7ec8e445dfc10c7791962bed891e0ca43e820",
@@ -2224,5 +2224,96 @@
     },
     "next": "BATCH49: continue textbook p.98 onward, LM35 assessment and magnetic sensors reed/Hall Temrin 25–26; compare actual registry graphs, preserve all gates; reconcile candidate count conservatively.",
     "manifestBlob": "0f7b6dead61e2672c698b155be82616b5c799d1f"
+  },
+  "batch49": {
+    "ids": [],
+    "changedIds": [
+      "sensor-analog-apps-src-03",
+      "sensor-analog-apps-src-04",
+      "sensor-analog-apps-src-05",
+      "sensor-analog-apps-outline-029",
+      "electronic-component-basics-outline-025",
+      "electronic-component-basics-outline-027",
+      "sensor-analog-apps-src-06",
+      "sensor-analog-apps-outline-036",
+      "sensor-analog-apps-outline-038",
+      "sensor-analog-apps-src-07",
+      "sensor-analog-apps-outline-037",
+      "sensor-analog-apps-outline-039"
+    ],
+    "improvedPreviouslyCountedIds": [
+      "sensor-analog-apps-src-03",
+      "sensor-analog-apps-src-04",
+      "sensor-analog-apps-src-05",
+      "sensor-analog-apps-outline-029",
+      "electronic-component-basics-outline-025",
+      "electronic-component-basics-outline-027",
+      "sensor-analog-apps-src-06",
+      "sensor-analog-apps-outline-036",
+      "sensor-analog-apps-outline-038",
+      "sensor-analog-apps-src-07",
+      "sensor-analog-apps-outline-037",
+      "sensor-analog-apps-outline-039"
+    ],
+    "supplementalCandidateCount": 0,
+    "cumulativeSupplementalCandidateCount": 271,
+    "combinedCandidateCount": 1207,
+    "remaining": 449,
+    "sourceBasedAcceptedIncrement": 0,
+    "carrier": "docs/dts-integration/TUTORIAL/carriers/1e6a58b5eb9a2400d1d9be3b41bb473499aa74a1/3bb4daa039d1c32dc77082cc9ab9eb1fcfba79af.blob",
+    "sourceBlob": "3bb4daa039d1c32dc77082cc9ab9eb1fcfba79af",
+    "manifest": "docs/dts-integration/TUTORIAL/carriers/1e6a58b5eb9a2400d1d9be3b41bb473499aa74a1/manifest.json",
+    "previousHistory": "docs/dts-integration/TUTORIAL/history/3a633ddee2e4545b578e9da7d34f023fae9d6f2e.json",
+    "previousHistoryBlob": "75345b57e6f1556c3e6e2365d8c22cdde0bb1ba0",
+    "orderedV8": "61/61 PASS both B48 exact tree layer identities, B49 replay and remote exact source",
+    "negativeGuards": "24/24 PASS invalid wire endpoint and component type rejected atomically",
+    "referenceMath": "12/12 PASS",
+    "idempotence": "PASS",
+    "registryArray": 1655,
+    "registryById": 1656,
+    "priorRegistryUnchangedExcept12": 1644,
+    "protectedFields": "All old fields except explanation/beginnerSteps unchanged; prefixes preserved",
+    "sourceTextChecked": 12,
+    "originalPagesRenderedAndInspected": [
+      98,
+      99,
+      100,
+      101,
+      102,
+      103,
+      104
+    ],
+    "sourceReference": "Analog-Dijital Elektronik Atölyesi 10 EET2024ADE1009 pp.93–104; pp.93–97 prior B48 evidence; pp.98–104 this turn inspected; Library file_00000000282882108a9d91d54bc9417d",
+    "reconciliation": {
+      "alternate": "909fa5a1274558d8f9a02573bc67e33043a674bb",
+      "alternateBlob": "427eaa5ee890aecc6499658dd641a168e60add1d",
+      "alternateManifestBlob": "f5f3ec4e4a1bb995668f08423b5393c1a5851698",
+      "diffIds": [
+        "sensor-analog-apps-src-03",
+        "sensor-analog-apps-src-04",
+        "sensor-analog-apps-src-05",
+        "sensor-analog-apps-outline-029",
+        "electronic-component-basics-outline-025",
+        "electronic-component-basics-outline-027"
+      ],
+      "policy": "Both full variants preserved; semantically distinct correct calculations integrated into canonical explanation; duplicate phrasing not copied. All original canonical fields/steps retained."
+    },
+    "findings": [
+      "TC ideal vs measured gain; PT100 linear vs IEC approximation; LM35 pot 77%, separate p98 Darlington/relay fan diagram",
+      "Reed textbook 12V inverted buzzer vs 5V Arduino D2; ideal base current ~2.4uA",
+      "Hall US1881 latch active-low vs PNP proximity; ideal LED 10mA+pullup1.2mA; RC47us; DRV5055 assessment separate"
+    ],
+    "sourceTopologyEquivalenceVerified": false,
+    "native": "NOT_RUN",
+    "physical": "NOT_RUN",
+    "activeInput": {
+      "file": "DTS_TUTORIAL_B48_AKTIF_DEVAM_UZLASIM.txt",
+      "fileId": "file_00000000dc0c82108d8540b2fe852f1c",
+      "bytes": 21911,
+      "sha256": "bd77ecfd916c198f156cea9bd7ec5c1d262c06c93a9797709b1e28bacf706c9e",
+      "currentRehash": "PASS"
+    },
+    "next": "BATCH50: textbook pp.105 onward pressure sensors, capacitive/resistive/piezoresistive/piezoelectric/strain gauge/load cell; inspect original figures and compare canonical graphs; preserve gates.",
+    "manifestBlob": "d799f2c471a9f22740c6baffb2f0bf4246f7c286"
   }
 }
