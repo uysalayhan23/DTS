@@ -1,0 +1,59 @@
+{
+  "schema": "dts-lab-targeted-evidence-v1",
+  "candidate": {
+    "commit": "2010b767b3f2b41ad6da4d2b1d403a47e0995021",
+    "tree": "7c15d1775a16fe2fdb552febdec968b63f1db178",
+    "parent": "b841222dfdbdc8b93b2fdb08687534bbbc9968a7"
+  },
+  "base": {
+    "commit": "b841222dfdbdc8b93b2fdb08687534bbbc9968a7",
+    "tree": "0370373552d37aedcad5f43b32a5217dd4e7ef44"
+  },
+  "method": "Actual source V8; repository offline-dom helper, minimal LAB host; original static integration references actual HTML/JS; CommonJS/fs/path/vm adapters",
+  "baseline": {
+    "passed": 0,
+    "total": 3,
+    "checks": 6
+  },
+  "patched": {
+    "newLifecyclePassed": 3,
+    "newLifecycleAssertions": 31,
+    "originalModelsPassed": 14,
+    "originalModelAssertions": 144,
+    "originalIntegrationPassed": 2,
+    "originalIntegrationAssertions": 19,
+    "totalDistinctPassed": 19,
+    "totalAssertions": 194
+  },
+  "ana": {
+    "candidate": "e4b5ec1078efb012dff73a77735baf212ccd796f",
+    "received": "b841222dfdbdc8b93b2fdb08687534bbbc9968a7",
+    "pending": 2,
+    "conflicts": 0,
+    "priorPendingCleared": 11
+  },
+  "optimization": {
+    "measuredBlocks": [
+      {
+        "name": "final patch and test",
+        "sourceFetchCalls": 3,
+        "baselineChecks": 6,
+        "patchedChecks": 31
+      },
+      {
+        "name": "original models",
+        "sourceFetchCalls": 14,
+        "sourceCharacters": 334553
+      },
+      {
+        "name": "original integration",
+        "sourceFetchCalls": 14,
+        "sourceCharacters": 412555
+      }
+    ],
+    "note": "Combined regression exceeded call limit; split into groups. Measurements are partial blocks, not session totals. Prior archive not duplicated."
+  },
+  "native": "NOT_RUN",
+  "fullProductRegression": "NOT_RUN",
+  "limitations": "Full dashboard, native file://, packaging, CGI open; minimal LAB host."
+}
