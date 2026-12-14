@@ -4,23 +4,23 @@
   "owner": "Güvenlik sistemleri akademisi ve runtime",
   "status": "ADAY",
   "candidate": {
-    "commit": "40dc3428686c2faac60d569f7be294ec37959cf9",
-    "tree": "2272c8c567d1f18e0f2140fecb638949e5fd0ded",
-    "parent": "270cb17222d92314af52a8a0de87d8650b070132"
+    "commit": "86ab161fb34da18a9c621ffb6467e0ce1e14d421",
+    "tree": "592e68159b3f3fda64652289f555590116b74053",
+    "parent": "85abce3184ed16c957d34cb9978747add39858ab"
   },
-  "history": "docs/dts-integration/SEC/history/40dc3428686c2faac60d569f7be294ec37959cf9.json",
-  "historyBlob": "d08a3832350aa03d415d928b1344d057415bc9f1",
-  "deltaCount": 112,
+  "history": "docs/dts-integration/SEC/history/86ab161fb34da18a9c621ffb6467e0ce1e14d421.json",
+  "historyBlob": "0f4d4eb33f1b8744845d2f229b1d8a3c614ebf21",
+  "deltaCount": 114,
   "base": {
     "commit": "762ba4eb1320c2cb7872257cf711b033be85d235",
     "tree": "8b752f592dccf10530cbe4873db30c9eff61c26d"
   },
   "receivedIn": null,
-  "next": "Fire snapshot core lifecycle and live-art consumer consistency: failed evaluation, clock/journal revision and reverted project changes; verify stale result rejection without excess serialization; preserve workshop evidence, original Atlas/R27 and native/ANA gates.",
+  "next": "Fire remaining direct-mutation and render lifecycle: audit raw project/result write sites, journal transactional failure behavior, stale deferred live-art selection and verified render batching/performance; preserve targeted acceptance and recover only new historical evidence.",
   "preservation": {
     "archive": null,
     "sha256": null,
-    "locator": "112 cumulative exact paths; 106 inherited anchors verified; 10 new exact carriers",
+    "locator": "114 cumulative exact paths; 112 historical anchors verified on pinned main; five new exact carriers",
     "manifest": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/manifest.json",
     "manifestBlob": "d0915979c471d95ef024dc52e68fe559a8bf1f06",
     "anchors": [
@@ -608,44 +608,10 @@
         "sha": "5c551350b577b9e55ca1edbd9554edd4c7a2dd5e",
         "anchor": "docs/dts-integration/SEC/carriers/122476046a86b5a951b60db498dcaca2c044022f/5c551350b577b9e55ca1edbd9554edd4c7a2dd5e.blob"
       }
-    ]
+    ],
+    "history": "docs/dts-integration/SEC/history/86ab161fb34da18a9c621ffb6467e0ce1e14d421.json"
   },
-  "incrementalDeltaCount": 10,
-  "previousCandidate": "439dfaee73296d1cb08ae8c22cf27d3d0dfb675d",
-  "previousReceivedIn": {
-    "candidate": "439dfaee73296d1cb08ae8c22cf27d3d0dfb675d",
-    "observedAna": "e7e955f81c0f1387ea432f39b2cc639a6965b280",
-    "receivedIn": null,
-    "verification": {
-      "previousExact": 88,
-      "currentExact": 88,
-      "pending": [
-        "dist/security-comparison-lab.js",
-        "dist/security-comparison-ui.js",
-        "dist/security-diagnosis-lab.js",
-        "dist/security-diagnosis-ui.js",
-        "dist/security-fire-education.js",
-        "dist/security-fire-live-art.js",
-        "dist/security-independent-lab.js",
-        "dist/security-independent-ui.js",
-        "dist/security-observation-lab.js",
-        "dist/security-observation-ui.js",
-        "dist/security-studio-guided-ui.js",
-        "dist/security-studio-model.js",
-        "dist/security-transfer-lab.js",
-        "dist/security-transfer-ui.js",
-        "tests/security-fire-conventional-integrity.test.cjs",
-        "tests/security-fire-journal-diagnostic-integrity.test.cjs",
-        "tests/security-fire-persistence-fault-integrity.test.cjs",
-        "tests/security-fire-snapshot-live-identity.test.cjs",
-        "tests/security-fire-supervision-timing-integrity.test.cjs",
-        "tests/security-observation-submit-freshness.test.cjs",
-        "tests/security-pause-persistent-lifecycle.test.cjs",
-        "tests/security-workshop-evidence-ownership.test.cjs",
-        "tests/security-workshop-failure-render.test.cjs",
-        "tests/security-workshop-model-evidence-integrity.test.cjs"
-      ],
-      "scope": "mode/type/blob exact compare; conflicts require ANA reconciliation"
-    }
-  }
+  "incrementalDeltaCount": 5,
+  "previousCandidate": "40dc3428686c2faac60d569f7be294ec37959cf9",
+  "previousReceivedIn": null
 }
