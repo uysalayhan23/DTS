@@ -1,0 +1,81 @@
+{
+  "schema": "dts-lab-targeted-evidence-v1",
+  "candidate": {
+    "commit": "3ca43a8056555aa2cab18b5081e2d11f59634820",
+    "tree": "b319a281164e1f591a0db3f6a2b0cfb044d3970c",
+    "parent": "cea8f60fa5846018c60a7f771c7b5012430e73f4"
+  },
+  "base": {
+    "commit": "cea8f60fa5846018c60a7f771c7b5012430e73f4",
+    "tree": "7eab53cb483741dc07aae30d103fec536132d871"
+  },
+  "method": "Actual five portable workshop scripts, three original CJS suites in V8 synthetic DOM; explicit scheduler doubles replay canceled callbacks, numeric validity adapter for causal panel, CommonJS/fs/path/assert adapters. No real browser timer execution.",
+  "baseline": {
+    "internalPassed": 32,
+    "internalTotal": 46,
+    "assertionAttempts": 950,
+    "newPassed": 0,
+    "newTotal": 14
+  },
+  "patched": {
+    "internalPassed": 46,
+    "internalAssertions": 1147,
+    "launchPassed": 24,
+    "launchAssertions": 235,
+    "r7r8Passed": 17,
+    "r7r8Assertions": 561,
+    "totalDistinctTests": 87,
+    "totalAssertions": 1943
+  },
+  "anaOverlay": {
+    "passed": 87,
+    "assertions": 1943,
+    "incrementalRecipes": 29,
+    "recipesSinceReceipt": 41,
+    "reverseExact": true,
+    "originalAnaBlob": "e688d15ddb1d41dcd4afcd4b2c1ac8d4b1f36cea",
+    "executedAgainst": "f77b82e3e695b67c509b9c6a108e0005a8c93f99",
+    "liveEquivalent": "cd81e108dee4d729dbaa809f46c0531ffc5f979c",
+    "dependencyBlobs": [
+      "9b52c97b2844e62a00306297aabf80225f063383",
+      "344ea0d698e68dc7d339e66b6f964609ed57968b"
+    ]
+  },
+  "ana": {
+    "commit": "cd81e108dee4d729dbaa809f46c0531ffc5f979c",
+    "tree": "8bc11afdc3526e763f195f73d49adb504ce174c8",
+    "received": "9cad82e374c343007173298a0bb110bfb6f8295b",
+    "pending": 3,
+    "conflicts": 0,
+    "mergeRequired": 1
+  },
+  "recovery": {
+    "originalR11Workshop": "de0317718d37b47bdc2969a8dd371fcdfb606d8e",
+    "newOriginalVariants": 0,
+    "originalVariantsPreserved": 89
+  },
+  "engineering": [
+    "Portable clock identity/epoch, native cancel plus guard, pause/close invalidation, owner stop hooks.",
+    "12 scheduling call sites in five pages; wiring 0, threephase 1, vector 2, dynamic 5, magnetics 4; includes dormant transformer helper copy in dynamic.",
+    "Immutable raw input/model measurement with lesson, index, stage, sequence, formatted view; clears on retry/change/fault/close; preserves zero/null/undefined/nonfinite without JSON coercion.",
+    "Raw causal sample and operating-point data; causal absence fails closed."
+  ],
+  "optimization": {
+    "measuredBlocks": [
+      {
+        "name": "initial patch and three LAB/ANA suites",
+        "sourceFetchCalls": 8,
+        "sourceCharacters": 2493647
+      },
+      {
+        "name": "final patch and three LAB/ANA suites",
+        "sourceFetchCalls": 7,
+        "sourceCharacters": 2473583
+      }
+    ],
+    "note": "Selected blocks only, not session total. Initial 85/86 (causal numeric test failed with missing validity), final 87/87 after numeric validity fixture and fail-closed adapter; excluded initial results from final total."
+  },
+  "native": "NOT_RUN",
+  "fullProductRegression": "NOT_RUN",
+  "limitations": "Direct real production callback replay tests on vector and dynamic main only; other owners audited and shared guard tested, not each individually exercised. Native numeric validation, BFCache, timers, browser focus and storage, actual iframe removal, CGI/package, broader R11/R12 parity open. Raw data in-memory not persistent/exported; not physical measurements. ANA runtime not published."
+}
