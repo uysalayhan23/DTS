@@ -1,0 +1,45 @@
+
+(function(root,signature){
+'use strict';
+const L=root.DTSTutorialLessons,l=L&&L.byId['oscillator-filter-apps-src-20'];
+if(!l||!L._batch76HighPass||L._batch77BandPass)return;
+const p=l.project;if(!p||JSON.stringify([p.components,p.wires,p.junctions])!==signature)return;
+const finite=(v,n)=>{if(typeof v!=='number'||!Number.isFinite(v))throw new RangeError(n);return v;};
+const pos=(v,n)=>{if(finite(v,n)<=0)throw new RangeError(n);return v;};
+const nn=(v,n)=>{if(finite(v,n)<0)throw new RangeError(n);return v;};
+function parameters({r1=10000,r2=10000,c1=1e-6,c2=1e-8,sourceResistance=0,loadResistance=null}={}){
+ const R=pos(r1,'R1'),T=pos(r2,'R2'),C=pos(c1,'C1'),D=pos(c2,'C2'),S=nn(sourceResistance,'Rs'),G=loadResistance===null?0:pos(1/pos(loadResistance,'RL'),'G');
+ const a0=pos(1+(R+T)*G,'a0'),a1=pos(C*(R+S)*(1+T*G)+(R+T)*D+R*C*S*G,'a1'),a2=pos(C*D*((R+S)*T+R*S),'a2'),numerator=pos(R*C,'numerator');
+ const centerRad=pos(Math.sqrt(a0)/Math.sqrt(a2),'omega0'),widthRad=pos(a1/a2,'bandwidth'),peakGain=pos(numerator/a1,'peak gain'),q=pos(centerRad/widthRad,'Q'),center=pos(centerRad/(2*Math.PI),'f0'),bandwidth=pos(widthRad/(2*Math.PI),'BW');
+ if(peakGain>1||q>0.5)throw new RangeError('passive RC coefficient range');
+ const high=pos(Math.hypot(center,bandwidth/2)+bandwidth/2,'fH'),low=pos(center*(center/high),'fL');
+ const d=Math.sqrt(Math.max(0,1-4*q*q)),fast=pos(widthRad*(1+d)/2,'fast pole'),slow=pos(centerRad*(centerRad/fast),'slow pole');
+ if(!(low<center&&center<high&&slow<=fast))throw new RangeError('unresolved poles or cutoffs');
+ return {a0,a1,a2,numerator,center,bandwidth,low,high,q,peakGain,slow,fast,sourceResistance:S,loadResistance,physicalAcceptance:false};
+}
+function response(options={},frequency=0){
+ const f=nn(frequency,'frequency'),p=parameters(options);
+ if(f===0)return {...p,frequency:f,magnitude:0,phaseDegrees:null,decibels:null,relativeDecibels:null};
+ const x=f/p.center,detune=x===0?-Infinity:p.q*(x-1/x),relative=1/Math.hypot(1,detune),magnitude=p.peakGain*relative;
+ return {...p,frequency:f,magnitude,phaseDegrees:magnitude===0?null:-Math.atan(detune)*180/Math.PI,decibels:magnitude===0?null:20*Math.log10(magnitude),relativeDecibels:relative===0?null:20*Math.log10(relative)};
+}
+function step(options={}, {initial=0,final=1,time=0}={}){
+ const p=parameters(options),delta=finite(finite(final,'final')-finite(initial,'initial'),'delta'),t=nn(time,'time'),gap=p.fast-p.slow;
+ const kernel=t===0?0:gap===0?t*Math.exp(-p.slow*t):Math.exp(-p.slow*t)*(-Math.expm1(-gap*t))/gap;
+ const output=finite(delta*(p.numerator/p.a2)*kernel,'output');
+ return {...p,time:t,output,initialSettled:true,physicalAcceptance:false};
+}
+function sine(options={}, {frequency=159,offset,peak,time=0}={}){
+ const f=pos(frequency,'frequency'),o=finite(offset,'offset'),a=nn(peak,'peak'),t=nn(time,'time'),h=response(options,f),angle=finite(2*Math.PI*finite(f*t,'cycles'),'phase'),outPeak=finite(a*h.magnitude,'output peak');
+ return {...h,inputOffset:o,outputOffset:0,inputPeak:a,outputPeak:outPeak,input:finite(o+a*Math.sin(angle),'input'),output:outPeak===0?0:finite(outPeak*Math.sin(angle+h.phaseDegrees*Math.PI/180),'output'),physicalAcceptance:false};
+}
+function sweep(options={}, {min=1,max=100000,count=81}={}){
+ pos(min,'min');pos(max,'max');if(max<=min||!Number.isInteger(count)||count<2||count>512)throw new RangeError('sweep limits');
+ const lo=Math.log(min),hi=Math.log(max);return Array.from({length:count},(_,i)=>response(options,i===0?min:i===count-1?max:Math.exp(lo+(hi-lo)*i/(count-1))));
+}
+const n=parameters(),at=response({},n.center),load=parameters({loadResistance:10000}),source=parameters({sourceResistance:1000});
+l.explanation+=' Yüklü iki RC kademesinin analitik modeli: H(s)=sN/(a0+a1s+a2s²). Özgün ideal kaynak/yüksüz çıkış için N=R1C1, a0=1, a1=R1C1+R1C2+R2C2, a2=R1R2C1C2. Tepe '+n.center.toFixed(2)+' Hz, genlik '+n.peakGain.toFixed(4)+', Q='+n.q.toFixed(4)+'. Tepeye göre −3 dB sınırları '+n.low.toFixed(2)+' ve '+n.high.toFixed(2)+' Hz, bant genişliği '+n.bandwidth.toFixed(2)+' Hz. Bunlar bağımsız RC kesimlerinin çarpımı değildir. Kaynak seri direnci ve çıkışa paralel sonlu yük varsayımsal seçeneklerdir; 10 kΩ yükte tepe '+load.center.toFixed(2)+' Hz, genlik '+load.peakGain.toFixed(4)+' olur. DC giriş ofseti kararlı çıkışta yoktur; basamakta iki gerçek RC kutbunun geçici yanıtı sıfıra döner. DC genliği sıfır, faz ve sonlu dB tanımsızdır. Tepeye göre dB ile girişe göre dB ayrıdır. Gerçek voltmetre giriş empedansı, AC ölçümü, kitap 741 topolojisi ve cihaz kabulü doğrulanmadı.';
+l.beginnerSteps=[...l.beginnerSteps,'Tepe frekansında ve tepeye göre iki −3 dB sınırında genlik ile fazı karşılaştır; girişe göre dB yi tepeye göre dB ile karıştırma.','Varsayımsal 10 kΩ çıkış yükü ve 1 kΩ kaynak seri direnci ekleyerek tepe frekansı ve kazanç değişimini ayrı incele.','Basamak ve sinüs yanıtında DC ofsetin çıkıştan ayrıldığını kontrol et; hesaplanan AC oranını voltmetre ölçümü sayma.'];
+l.batch77Analytic={model:'loaded-two-stage-passive-rc-bandpass',nominal:n,atPeak:at,loadExample:load,sourceResistanceExample:source,physicalAcceptance:false};
+L._batch77BandPass=Object.freeze({parameters,response,step,sine,sweep});
+})(typeof window==='undefined'?globalThis:window,"[[{\"id\":\"gen\",\"typeId\":\"arduino-signal-generator\",\"x\":100,\"y\":300,\"rotation\":0,\"ref\":\"FG1\",\"label\":\"Düşük gerilimli sanal işaret kaynağı\",\"state\":false,\"address\":\"\",\"note\":\"\",\"generatorFrequency\":159,\"generatorAmplitude\":2,\"tutorialPurpose\":\"FG1 OUT/GND sanal giriş kaynağıdır. Kaynak genliği veya çıkış frekansı gerçek ölçüm değildir.\"},{\"id\":\"c1\",\"typeId\":\"capacitor\",\"x\":330,\"y\":210,\"rotation\":0,\"ref\":\"C1\",\"label\":\"1 µF giriş seri\",\"state\":false,\"address\":\"\",\"note\":\"\",\"capacitance\":0.000001,\"tutorialPurpose\":\"İlk yüksek geçiren RC kolunun seri elemanıdır.\"},{\"id\":\"r1\",\"typeId\":\"resistor\",\"x\":530,\"y\":460,\"rotation\":0,\"ref\":\"R1\",\"label\":\"10 kΩ yüksek geçiş şönt\",\"state\":false,\"address\":\"\",\"note\":\"\",\"resistance\":10000,\"tutorialPurpose\":\"C1 çıkışından GND ye bağlanan ilk RC dönüşüdür.\"},{\"id\":\"r2\",\"typeId\":\"resistor\",\"x\":750,\"y\":210,\"rotation\":0,\"ref\":\"R2\",\"label\":\"10 kΩ alçak geçiş seri\",\"state\":false,\"address\":\"\",\"note\":\"\",\"resistance\":10000,\"tutorialPurpose\":\"İkinci RC kademesinin seri direncidir; yükleme etkisi ölçülmedi.\"},{\"id\":\"c2\",\"typeId\":\"capacitor\",\"x\":980,\"y\":460,\"rotation\":0,\"ref\":\"C2\",\"label\":\"10 nF alçak geçiş şönt\",\"state\":false,\"address\":\"\",\"note\":\"\",\"capacitance\":1e-8,\"tutorialPurpose\":\"İkinci RC katının çıkış şönt kondansatörüdür.\"},{\"id\":\"v1\",\"typeId\":\"meter-voltmeter\",\"x\":1190,\"y\":370,\"rotation\":0,\"ref\":\"V1\",\"label\":\"Sanal çıkış voltmetresi · AC kabul değil\",\"state\":false,\"address\":\"\",\"note\":\"\",\"tutorialPurpose\":\"Çıkışa paralel voltmetre uçları vardır; kalibre AC RMS, frekans taraması, kazanç ve kesim derinliği doğrulanmamıştır.\"}],[{\"id\":\"pgw44849\",\"from\":{\"c\":\"gen\",\"p\":\"OUT\"},\"to\":{\"c\":\"c1\",\"p\":\"1\"},\"color\":\"#43a047\",\"role\":\"SIGNAL\",\"size\":\"1.5\",\"points\":[],\"tutorialHint\":\"FG1 OUT → C1/1\",\"tutorialWhy\":\"Yüksek geçiş seri kondansatör.\"},{\"id\":\"pgw44850\",\"from\":{\"c\":\"c1\",\"p\":\"2\"},\"to\":{\"c\":\"r1\",\"p\":\"1\"},\"color\":\"#43a047\",\"role\":\"SIGNAL\",\"size\":\"1.5\",\"points\":[],\"tutorialHint\":\"C1/2 → R1/1\",\"tutorialWhy\":\"İlk RC çıkış düğümü.\"},{\"id\":\"pgw44851\",\"from\":{\"c\":\"r1\",\"p\":\"2\"},\"to\":{\"c\":\"gen\",\"p\":\"GND\"},\"color\":\"#43a047\",\"role\":\"SIGNAL\",\"size\":\"1.5\",\"points\":[],\"tutorialHint\":\"R1/2 → FG1 GND\",\"tutorialWhy\":\"İlk RC dönüşü.\"},{\"id\":\"pgw44852\",\"from\":{\"c\":\"c1\",\"p\":\"2\"},\"to\":{\"c\":\"r2\",\"p\":\"1\"},\"color\":\"#43a047\",\"role\":\"SIGNAL\",\"size\":\"1.5\",\"points\":[],\"tutorialHint\":\"C1/2 → R2/1\",\"tutorialWhy\":\"İkinci RC girişi.\"},{\"id\":\"pgw44853\",\"from\":{\"c\":\"r2\",\"p\":\"2\"},\"to\":{\"c\":\"c2\",\"p\":\"1\"},\"color\":\"#43a047\",\"role\":\"SIGNAL\",\"size\":\"1.5\",\"points\":[],\"tutorialHint\":\"R2/2 → C2/1\",\"tutorialWhy\":\"İkinci RC çıkış düğümü.\"},{\"id\":\"pgw44854\",\"from\":{\"c\":\"c2\",\"p\":\"2\"},\"to\":{\"c\":\"gen\",\"p\":\"GND\"},\"color\":\"#43a047\",\"role\":\"SIGNAL\",\"size\":\"1.5\",\"points\":[],\"tutorialHint\":\"C2/2 → FG1 GND\",\"tutorialWhy\":\"İkinci RC dönüşü.\"},{\"id\":\"pgw44855\",\"from\":{\"c\":\"v1\",\"p\":\"1\"},\"to\":{\"c\":\"r2\",\"p\":\"2\"},\"color\":\"#43a047\",\"role\":\"SIGNAL\",\"size\":\"1.5\",\"points\":[],\"tutorialHint\":\"V1/1 → RC çıkış\",\"tutorialWhy\":\"Çıkış referansı; ölçülen AC bant eğrisi iddia edilmez.\"},{\"id\":\"pgw44856\",\"from\":{\"c\":\"v1\",\"p\":\"2\"},\"to\":{\"c\":\"gen\",\"p\":\"GND\"},\"color\":\"#43a047\",\"role\":\"SIGNAL\",\"size\":\"1.5\",\"points\":[],\"tutorialHint\":\"V1/2 → FG1 GND\",\"tutorialWhy\":\"Çıkış ortak dönüşü.\"}],[]]");
