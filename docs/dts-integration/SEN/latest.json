@@ -4,26 +4,26 @@
   "owner": "Sensör mühendisliği, deneyler, modeller, CGI",
   "status": "ADAY",
   "candidate": {
-    "commit": "92bea8f5b9c208c14042d989fda8b8d6b98d01b9",
-    "tree": "d95412cd8c7e5793ca462af4807a67cd8f0baa14",
-    "parent": "1e941efa74c97aaf8d20a2c7e772a60b3280c8c6"
+    "commit": "4b80316217db80381cefc233f021c577dbfc0734",
+    "tree": "dd14c948c3f42fdb2d4046d6268295f2ebc4e0d1",
+    "parent": "92bea8f5b9c208c14042d989fda8b8d6b98d01b9"
   },
   "base": {
-    "commit": "1e941efa74c97aaf8d20a2c7e772a60b3280c8c6",
-    "tree": "0cf571ade23b07cb38ac65ce0e217129d47054bf"
+    "commit": "92bea8f5b9c208c14042d989fda8b8d6b98d01b9",
+    "tree": "d95412cd8c7e5793ca462af4807a67cd8f0baa14"
   },
-  "previousCandidate": "1e941efa74c97aaf8d20a2c7e772a60b3280c8c6",
-  "previousHistory": "docs/dts-integration/SEN/history/1e941efa74c97aaf8d20a2c7e772a60b3280c8c6.json",
-  "history": "docs/dts-integration/SEN/history/92bea8f5b9c208c14042d989fda8b8d6b98d01b9.json",
-  "historyBlob": "646e6b62b948248e9229afeb13e4eb57bbd44424",
-  "deltaCount": 11,
-  "deltaBlob": "7cbbcd38064e649e0dcf55a15d19a3aa7835d1e5",
-  "cumulativePendingCount": 11,
-  "receivedPreviousIn": null,
-  "scope": "V119 source quality and asymmetry metadata validation; reuse mandatory cited replay in reference budget; 10 targeted suites PASS, 2054 decisions exact parity",
+  "previousCandidate": "92bea8f5b9c208c14042d989fda8b8d6b98d01b9",
+  "previousHistory": "docs/dts-integration/SEN/history/92bea8f5b9c208c14042d989fda8b8d6b98d01b9.json",
+  "history": "docs/dts-integration/SEN/history/4b80316217db80381cefc233f021c577dbfc0734.json",
+  "historyBlob": "d1850dc23142b03e3098c722af03710305235bbc",
+  "deltaCount": 2,
+  "deltaBlob": "9cbc3fb0dbf064d419a8f28be80f44fd763ab5d1",
+  "cumulativePendingCount": 2,
+  "receivedPreviousIn": "83906780936d0348c450a0a5c400ad886e79f1b3",
+  "scope": "V120 fail-closed public match/reference-budget proof metadata validation; reject contradictory evidence before replay. V119 remaining 16 suites completed; final V120 27 suites 92690 assertions PASS, 2054 decisions exact parity",
   "preservation": {
-    "manifest": "docs/dts-integration/SEN/carriers/92bea8f5b9c208c14042d989fda8b8d6b98d01b9/manifest.json",
-    "manifestBlob": "7cbbcd38064e649e0dcf55a15d19a3aa7835d1e5",
+    "manifest": "docs/dts-integration/SEN/carriers/4b80316217db80381cefc233f021c577dbfc0734/manifest.json",
+    "manifestBlob": "9cbc3fb0dbf064d419a8f28be80f44fd763ab5d1",
     "historicalCarrier": "docs/dts-integration/SEN/carriers/v48-original-html-recovery/manifest.json",
     "historicalCarrierBlob": "baed38b0a517acb1afc6141d3b612d599c551544",
     "v46Archive": "DTS-SEN-V46-Gecmis-Kazanimlar-Kurtarma.zip",
@@ -31,15 +31,15 @@
     "v46Readback": "NOT_VERIFIED",
     "sourceManifest": "docs/sen-recovery/candidates/r68-r16/manifest.json",
     "sourceManifestBlob": "4449627aedcd25db80687b264ee0ae2b1b5d48bc",
-    "previousManifest": "docs/dts-integration/SEN/carriers/1e941efa74c97aaf8d20a2c7e772a60b3280c8c6/manifest.json",
-    "previousManifestBlob": "d12ffd1d620b18ca08fe3be0a426bcf9cc51819e"
+    "previousManifest": "docs/dts-integration/SEN/carriers/92bea8f5b9c208c14042d989fda8b8d6b98d01b9/manifest.json",
+    "previousManifestBlob": "7cbbcd38064e649e0dcf55a15d19a3aa7835d1e5"
   },
   "openGates": [
     "Original independent V44/V46 and full Studio archive bytes/inventory unavailable; 23+23 mapping incomplete, 240 catalog and 154 physical records open",
-    "Remaining 16 original affected suites, native Node, Windows/Edge, Q1–Q4, full regression/check/gate/package/CRC NOT_RUN",
+    "Native Node, Windows/Edge, Q1–Q4, full regression/check/gate/package/CRC NOT_RUN",
     "ANA intake and final publication open; prior evidence preserved through previousHistory"
   ],
-  "next": "Run remaining affected candidate suites, preserve candidate and check ANA receipt; continue source integrity development only after targeted regression; native and archive gates remain open.",
+  "next": "Check ANA receipt and independently validate shared quality-block selection and PLC budget source-evidence causality; preserve historical recovery and native/full gate boundaries.",
   "incrementalDeltaCount": 2,
   "policy": {
     "path": "docs/dts-integration/SEN/CONTEXT_OPTIMIZATION_V1_1.md",
