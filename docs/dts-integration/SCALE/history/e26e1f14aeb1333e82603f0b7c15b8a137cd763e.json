@@ -1,0 +1,121 @@
+{
+  "schema": "dts-lane-handoff-v1",
+  "lane": "SCALE",
+  "status": "ADAY",
+  "base": {
+    "commit": "b2c7d6534a0427d99fafa1db155d1d89fbbb820f",
+    "tree": "076cd1de72c66111366f3b4627f65e412ffe80f4"
+  },
+  "candidate": {
+    "commit": "e26e1f14aeb1333e82603f0b7c15b8a137cd763e",
+    "tree": "a10f91d833f15d3e2e2652d0ad191b7b6137c353",
+    "parent": "b530e2fc612a1c3bdde4a1e044a564155c926dc4"
+  },
+  "previousCandidate": "b530e2fc612a1c3bdde4a1e044a564155c926dc4",
+  "previousHistory": "docs/dts-integration/SCALE/history/b530e2fc612a1c3bdde4a1e044a564155c926dc4.json",
+  "scope": "B140: Siemens SENTRON 5SL6216-7 exact model manufacturer datasheets via distributor copies, 2023-12-12 pp2,3 and 2016-11-22 p4 visually reviewed. 2023 90.1 mm drawing height, 6.2/68.3 mm side callouts; 2016 89.8 mm height, 6.3/68.2/63.8/45/50 mm side callouts. Two nominal 36 mm front rectangles and nine additive independent rulers/metrics. Existing 36x90x76 mm body, 70 mm installation depth, B126 modular reference retained. No revision inference, terminal/mounting datum or physical credit. 107/107 targeted V8 PASS; native/full NOT_RUN.",
+  "features": [
+    {
+      "id": "SCALE-B140-5SL6216-DATED-DRAWING",
+      "count": 11
+    }
+  ],
+  "delta": {
+    "path": "docs/dts-integration/SCALE/carriers/e26e1f14aeb1333e82603f0b7c15b8a137cd763e/manifest.json",
+    "blob": "75ba9613fbd09a1ddbbbc43588ba8b3f79632206"
+  },
+  "incrementalDeltaCount": 1,
+  "preservation": {
+    "manifest": "docs/dts-integration/SCALE/carriers/e26e1f14aeb1333e82603f0b7c15b8a137cd763e/manifest.json",
+    "previousManifest": "docs/dts-integration/SCALE/carriers/b530e2fc612a1c3bdde4a1e044a564155c926dc4/manifest.json",
+    "scope": "14 cumulative exact carrier entries; B140 one physical-metadata update; previous anchors/history retained."
+  },
+  "tests": {
+    "targeted": {
+      "pass": 107,
+      "total": 107,
+      "replayPath": "docs/dts-integration/SCALE/carriers/e26e1f14aeb1333e82603f0b7c15b8a137cd763e/B140-regression.js",
+      "replayBlob": "d87a48e29477c63ded636b5022806c85b4d6d106",
+      "oldMetrics": 6,
+      "newMetrics": 15
+    },
+    "native": "NOT_RUN",
+    "full": "NOT_RUN"
+  },
+  "sources": [
+    {
+      "url": "https://files.kempstoncontrols.com/files/302245c4dd6728337380a73b93b1f0fe/5SL6216-7.pdf",
+      "edition": "2023-12-12",
+      "pages": [
+        2,
+        3
+      ],
+      "pageImageReviewed": true,
+      "kind": "manufacturer exact-model datasheet via distributor"
+    },
+    {
+      "url": "https://corp.vashiisl.com/wp-content/datasheet/Siemens/5SL62167RC.pdf",
+      "edition": "2016-11-22",
+      "page": 4,
+      "pageImageReviewed": true,
+      "kind": "archived exact-model manufacturer drawing via distributor"
+    }
+  ],
+  "sourceReview": "Three manufacturer PDF page images visually reviewed via distributor copies; independent lengths and front rectangles, no mounting approval.",
+  "toolEvidence": {
+    "developmentSourceReads": 1,
+    "developmentSourceCodeUnits": 385837,
+    "deltaCodeUnits": 4160,
+    "sourceBytes": 391635,
+    "notes": "one exact development read with identity fixture derived from live mapping; compact output; no oversized binary retry"
+  },
+  "ANAComparison": {
+    "candidate": "f77b82e3e695b67c509b9c6a108e0005a8c93f99",
+    "source": "425a106d47a864587eff56a05eb5a0e499a8944a",
+    "B128": "exact",
+    "B123_DXF": "32e9d014134835c8896c8c489212f4062070bc31",
+    "B124_STEP": "401a902170b17e5c3c0e8195b6cfb3c67df29bbb",
+    "B125_gate": "b86b66cb4ee0d515ba699f931dd03b0f0f564e9f",
+    "B125_test": "241e2873f5da9f16a5e4decb4fb4a57d43bf12c6",
+    "B129": "not exact/unknown",
+    "packageAcceptance": "not established",
+    "B130": "not exact/unknown",
+    "B131": "not exact/unknown",
+    "B132": "not exact/unknown",
+    "B133": "not exact/unknown",
+    "B134": "not exact/unknown",
+    "B135": "not exact/unknown",
+    "B136": "exact",
+    "B137": "pending",
+    "B138": "pending",
+    "B139": "pending",
+    "B140": "pending"
+  },
+  "recovery": {
+    "B15": "no new locator; not recovered",
+    "stepZip": "B125 deterministic staging retained; no direct transfer retry",
+    "B131": "prior exact carrier entries preserved; no newly located historical source",
+    "B132": "prior exact carrier entries retained; no newly located historical source",
+    "B133": "prior exact carrier entries retained; no newly located historical source",
+    "B134": "prior exact carrier entries retained; model diameter distinction recovered from manufacturer manuals; no newly located historical project archive",
+    "B135": "prior exact carrier entries retained; manufacturer drawing dimensions added; no newly located historical project archive",
+    "B136": "prior exact carrier entries retained; manufacturer historical dimension discrepancy recovered; no newly located historical project archive",
+    "B137": "prior exact carrier entries retained; new manufacturer stripping dimension and nominal group width reference; no newly located historical project archive",
+    "B138": "prior exact carrier entries retained; recovered thickness-dependent conditional dimension absent from B63; no newly located historical project archive",
+    "B139": "prior exact carrier entries retained; recovered historical drawing callouts; no newly located historical project archive",
+    "B140": "prior exact carrier entries retained; archived 2016 drawing height and callouts recovered from manufacturer document; no newly located historical project archive"
+  },
+  "dashboard": "no change",
+  "storage": "no change",
+  "offline": "no new dependencies",
+  "package": "ANA owns integration",
+  "openGates": [
+    "native/full",
+    "B15 original ZIP",
+    "direct STEP ZIP transfer",
+    "ANA staging/package acceptance",
+    "physical mounting datum",
+    "independent remote tree/parent"
+  ],
+  "next": "B141: independent manufacturer-backed geometry or evidenced historical recovery; verify ANA reception and package acceptance. LOCKED."
+}
