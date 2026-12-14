@@ -4,23 +4,23 @@
   "owner": "Güvenlik sistemleri akademisi ve runtime",
   "status": "ADAY",
   "candidate": {
-    "commit": "94d2cd2584bb8bea48f6e746d315f2bc08e3adb7",
-    "tree": "cea7fb5b5674193538d304393bb54e74f1da0b3e",
-    "parent": "8fe953d513245d2fb9b06c6b551dc1f67d7a7bd7"
+    "commit": "1fd72f2c73889bf8560a700537f5015261223ec7",
+    "tree": "c2e6f5341937524b8d5d64aa3b0a78255a76a459",
+    "parent": "94d2cd2584bb8bea48f6e746d315f2bc08e3adb7"
   },
-  "history": "docs/dts-integration/SEC/history/94d2cd2584bb8bea48f6e746d315f2bc08e3adb7.json",
-  "historyBlob": "fa33f0ba4320703083e475c827a76bf595fa18ab",
-  "deltaCount": 93,
+  "history": "docs/dts-integration/SEC/history/1fd72f2c73889bf8560a700537f5015261223ec7.json",
+  "historyBlob": "26b285d2ae0a2ef1f77a2ad11d03ef7e36951f15",
+  "deltaCount": 94,
   "base": {
     "commit": "762ba4eb1320c2cb7872257cf711b033be85d235",
     "tree": "8b752f592dccf10530cbe4873db30c9eff61c26d"
   },
   "receivedIn": null,
-  "next": "Audit Fire project persistence, panel/profile transition, fault lifecycle and remaining cable/terminal geometry regressions; investigate historical Atlas exact 9-case fixture only on new source evidence; retain R27/ANA/native gates.",
+  "next": "Audit remaining Fire guided/model diagnostics, monitoring and event journal regressions; prioritize new source defects and no repetitive passed tests without related change; investigate historical Atlas exact 9-case fixture only on new source evidence; retain R27/ANA/native gates.",
   "preservation": {
     "archive": null,
     "sha256": null,
-    "locator": "93 cumulative exact paths; 92 inherited anchors verified; 2 new carriers.",
+    "locator": "94 cumulative exact paths; 93 inherited anchors verified; 2 new carriers.",
     "manifest": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/manifest.json",
     "manifestBlob": "d0915979c471d95ef024dc52e68fe559a8bf1f06",
     "anchors": [
@@ -211,8 +211,8 @@
       },
       {
         "path": "dist/security-studio-model.js",
-        "sha": "0621ccd323086259771c2da997338f53e40b4b01",
-        "anchor": "docs/dts-integration/SEC/carriers/94d2cd2584bb8bea48f6e746d315f2bc08e3adb7/0621ccd323086259771c2da997338f53e40b4b01.blob"
+        "sha": "00b03ad5e6d3cd8f7c3474267ace5af0a238ef1c",
+        "anchor": "docs/dts-integration/SEC/carriers/1fd72f2c73889bf8560a700537f5015261223ec7/00b03ad5e6d3cd8f7c3474267ace5af0a238ef1c.blob"
       },
       {
         "path": "dist/security-studio.js",
@@ -440,6 +440,11 @@
         "anchor": "docs/dts-integration/SEC/carriers/20f80c37d4882885c9f12392a51464b942db15ce/2746e4d0278ed75126531019d9a6db2411e182b6.blob"
       },
       {
+        "path": "tests/security-fire-persistence-fault-integrity.test.cjs",
+        "sha": "63aafc9466d238af342a3799ae73034a7ab9b98b",
+        "anchor": "docs/dts-integration/SEC/carriers/1fd72f2c73889bf8560a700537f5015261223ec7/63aafc9466d238af342a3799ae73034a7ab9b98b.blob"
+      },
+      {
         "path": "tests/security-fire-pointer-guided-lifecycle.test.cjs",
         "sha": "65c6d6600b9aeb1f8e79ba161b5865e96cfcf2a6",
         "anchor": "docs/dts-integration/SEC/carriers/122476046a86b5a951b60db498dcaca2c044022f/65c6d6600b9aeb1f8e79ba161b5865e96cfcf2a6.blob"
@@ -516,6 +521,6 @@
     ]
   },
   "incrementalDeltaCount": 2,
-  "previousCandidate": "8fe953d513245d2fb9b06c6b551dc1f67d7a7bd7",
+  "previousCandidate": "94d2cd2584bb8bea48f6e746d315f2bc08e3adb7",
   "previousReceivedIn": null
 }
