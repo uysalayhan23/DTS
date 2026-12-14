@@ -1,0 +1,68 @@
+[
+  {
+    "anchor": "frame.srcdoc=pages[kind];let closed=false;back.onclick=()=>{if(closed)return;closed=true;section.remove();host.hidden=false;",
+    "replacement": "frame.srcdoc=pages[kind];const view=doc.defaultView,parent=host.parentNode;let closed=false,closing=false,timer=null,observer=null,child=null;function finish(focus=true){if(closed)return;closed=true;if(timer!==null)view?.clearTimeout?.(timer);observer?.disconnect();view?.removeEventListener?.('message',onMessage);view?.removeEventListener?.('pagehide',onPageHide);section.remove();if(host.parentNode!==parent)return;host.hidden=false;if(focus&&host.isConnected!==false){",
+    "occurrences": 1,
+    "reverseExact": true
+  },
+  {
+    "anchor": "?.focus?.()};section.appendChild(back);section.appendChild(frame);host.parentNode.insertBefore(section,host);host.hidden=true;back.focus?.();return true;}",
+    "replacement": "?.focus?.()}}function onMessage(e){if(closing&&e.source===child&&e.data?.type==='dts-r12:closed'&&typeof e.data.ok==='boolean')finish()}function onPageHide(){try{frame.contentWindow?.postMessage('dts-r12:close','*')}catch{}finish(false)}function request(){if(closed||closing)return;closing=true;back.disabled=true;child=frame.contentWindow;if(!view?.addEventListener||!view?.setTimeout||!child?.postMessage){finish();return}try{timer=view.setTimeout(()=>finish(),350);child.postMessage('dts-r12:close','*')}catch{finish()}}back.onclick=request;section.appendChild(back);section.appendChild(frame);parent.insertBefore(section,host);host.hidden=true;view?.addEventListener?.('message',onMessage);view?.addEventListener?.('pagehide',onPageHide);if(view?.MutationObserver&&doc.body){observer=new view.MutationObserver(()=>{if(section.parentNode!==parent||frame.parentNode!==section||host.parentNode!==parent||section.isConnected===false){try{frame.contentWindow?.postMessage('dts-r12:close','*')}catch{}finish(false)}});observer.observe(doc.body,{childList:true,subtree:true})}back.focus?.();return true;}",
+    "occurrences": 1,
+    "reverseExact": true
+  },
+  {
+    "anchor": "function restore(){for(const [node,placeholder,style,controls] of moved){placeholder.parentNode.insertBefore(node,placeholder);placeholder.remove();if(style===null)node.removeAttribute('style');else node.setAttribute('style',style);for(const [b,disabled,tab] of controls){if(disabled===undefined)delete b.disabled;else b.disabled=disabled;if(tab===null)b.removeAttribute('tabindex');else b.setAttribute('tabindex',tab)}}moved=[];}",
+    "replacement": "function restore(){const pending=moved;moved=[];const errors=[];for(const [node,placeholder,style,controls,parent,next] of pending){try{const anchor=placeholder.parentNode===parent?placeholder:next?.parentNode===parent?next:null;parent.insertBefore(node,anchor);if(!doc.body.contains(parent))errors.push('Özgün görsel yuvası ayrılmış: '+node.id);}catch(e){errors.push(String(e?.message||e))}try{placeholder.remove();if(style===null)node.removeAttribute('style');else node.setAttribute('style',style);for(const [b,disabled,tab] of controls){if(disabled===undefined)delete b.disabled;else b.disabled=disabled;if(tab===null)b.removeAttribute('tabindex');else b.setAttribute('tabindex',tab)}}catch(e){errors.push(String(e?.message||e))}}if(errors.length)throw Error(errors.join(' · '));}",
+    "occurrences": 5,
+    "reverseExact": true
+  },
+  {
+    "anchor": "const p=el('span');p.hidden=true;n.parentNode.insertBefore(p,n);",
+    "replacement": "const parent=n.parentNode,next=n.nextSibling??Array.from(parent.children)[Array.from(parent.children).indexOf(n)+1]??null;const p=el('span');p.hidden=true;parent.insertBefore(p,n);",
+    "occurrences": 5,
+    "reverseExact": true
+  },
+  {
+    "anchor": "moved.push([n,p,n.getAttribute('style'),controls]);",
+    "replacement": "moved.push([n,p,n.getAttribute('style'),controls,parent,next]);",
+    "occurrences": 5,
+    "reverseExact": true
+  },
+  {
+    "anchor": "render();return {get index(){return index},get phase(){return phase},get error(){return fault},close(){if(closed)return !fault;closed=true;revision++;phase='closed';first=after=null;fault='';try{restore()}catch(e){fault=String(e?.message||e)}try{adapter.stop?.()}catch(e){fault+=(fault?' · ':'')+String(e?.message||e)}finally{host.remove();main.hidden=mainWasHidden;if(header)header.hidden=headerWasHidden}return !fault}}}",
+    "replacement": "const view=doc.defaultView;function close(){if(closed)return !fault;closed=true;revision++;phase='closed';first=after=null;fault='';view?.removeEventListener?.('pagehide',onPageHide);view?.removeEventListener?.('message',onMessage);try{restore()}catch(e){fault=String(e?.message||e)}try{adapter.stop?.()}catch(e){fault+=(fault?' · ':'')+String(e?.message||e)}finally{host.remove();main.hidden=mainWasHidden;if(header)header.hidden=headerWasHidden}return !fault}function onPageHide(){close()}function onMessage(e){if(doc.body.getAttribute('data-r11-portable')===null||view.parent===view||e.source!==view.parent||e.data!=='dts-r12:close')return;const ok=close();try{e.source.postMessage({type:'dts-r12:closed',ok},'*')}catch{}}render();view?.addEventListener?.('pagehide',onPageHide);view?.addEventListener?.('message',onMessage);return {get index(){return index},get phase(){return phase},get error(){return fault},close}}",
+    "occurrences": 5,
+    "reverseExact": true
+  },
+  {
+    "anchor": "for(const [node,placeholder,style,controls,parent,next] of pending)",
+    "replacement": "for(const [node,placeholder,style,controls,parent,next] of pending.reverse())",
+    "occurrences": 5,
+    "reverseExact": true
+  },
+  {
+    "anchor": "function finish(focus=true){if(closed)return;",
+    "replacement": "function finish(focus=true,notice=''){if(closed)return;",
+    "occurrences": 1,
+    "reverseExact": true
+  },
+  {
+    "anchor": "host.hidden=false;if(focus&&host.isConnected!==false){",
+    "replacement": "host.hidden=false;const status=host.querySelector('[data-guide-workshop-status]');if(notice&&status)status.textContent=notice;if(focus&&host.isConnected!==false){",
+    "occurrences": 1,
+    "reverseExact": true
+  },
+  {
+    "anchor": "&&typeof e.data.ok==='boolean')finish()",
+    "replacement": "&&typeof e.data.ok==='boolean')finish(true,e.data.ok?'':'Atölye kapatıldı; iç temizlik hatası bildirildi.')",
+    "occurrences": 1,
+    "reverseExact": true
+  },
+  {
+    "anchor": "timer=view.setTimeout(()=>finish(),350);child.postMessage('dts-r12:close','*')}catch{finish()}",
+    "replacement": "timer=view.setTimeout(()=>finish(true,'Atölye kapatıldı; iç temizlik onayı alınamadı.'),350);child.postMessage('dts-r12:close','*')}catch{finish(true,'Atölye kapatıldı; iç temizlik isteği iletilemedi.')}",
+    "occurrences": 1,
+    "reverseExact": true
+  }
+]
