@@ -4,18 +4,18 @@
   "owner": "1686 dersin kaynak temelli toplu geliştirilmesi",
   "status": "ADAY",
   "candidate": {
-    "commit": "85d4277304810f0504a3fc2774d474b2552293d8",
-    "tree": "cc43ebe2113a1c71af5912eddd32d65884244ab9",
-    "parent": "4c9e0488964210a21e0e109ce631b5189335fcb5"
+    "commit": "c22366fb69efd687d09cb6d23d375b72451faced",
+    "tree": "eba63cb0d508f08043d18ffc87c4f753c538b9a4",
+    "parent": "85d4277304810f0504a3fc2774d474b2552293d8"
   },
-  "history": "docs/dts-integration/TUTORIAL/history/85d4277304810f0504a3fc2774d474b2552293d8.json",
-  "historyBlob": "2567452cfebf26838d93bc4b95b8eb9e54210150",
+  "history": "docs/dts-integration/TUTORIAL/history/c22366fb69efd687d09cb6d23d375b72451faced.json",
+  "historyBlob": "475833cdfbbdab0f8d1ff472005a4fa32eb8d0bd",
   "deltaCount": 80,
   "reportedUniqueDeveloped": 936,
   "actualSourceComparisonChangedCount": 936,
-  "previousCandidate": "4c9e0488964210a21e0e109ce631b5189335fcb5",
+  "previousCandidate": "85d4277304810f0504a3fc2774d474b2552293d8",
   "receivedIn": [],
-  "next": "B78: oscillator-filter-apps-src-21, Bant durduran twin-T filtre (pasif örnek); exact source graph, genuine development and regression.",
+  "next": "B79: oscillator-filter-apps-src-22, FM verici; exact source graph, genuine development and regression.",
   "incrementalDeltaCount": 1,
   "previousReceivedIn": [],
   "preservation": {
@@ -4924,5 +4924,55 @@
       "notes": "source characters only; separate discovery and build; initial build script duplicate declaration parse error, corrected before execution"
     },
     "next": "B78: oscillator-filter-apps-src-21, Bant durduran twin-T filtre (pasif örnek); exact source graph, genuine development and regression."
+  },
+  "batch78": {
+    "ids": [],
+    "changedIds": [
+      "oscillator-filter-apps-src-21"
+    ],
+    "improvedPreviouslyCountedIds": [
+      "oscillator-filter-apps-src-21"
+    ],
+    "supplementalCandidateCount": 0,
+    "cumulativeSupplementalCandidateCount": 276,
+    "combinedCandidateCount": 1212,
+    "remaining": 444,
+    "sourceBasedAcceptedIncrement": 0,
+    "carrier": "docs/dts-integration/TUTORIAL/carriers/c22366fb69efd687d09cb6d23d375b72451faced/0dfe81498d803f0fb538d39efbbb169853ef701e.blob",
+    "sourceBlob": "0dfe81498d803f0fb538d39efbbb169853ef701e",
+    "suffixBlob": "e58c8e9dac2da16d413559a86dc579e762572768",
+    "suffixCarrier": "docs/dts-integration/TUTORIAL/carriers/c22366fb69efd687d09cb6d23d375b72451faced/e58c8e9dac2da16d413559a86dc579e762572768.suffix.js",
+    "manifest": "docs/dts-integration/TUTORIAL/carriers/c22366fb69efd687d09cb6d23d375b72451faced/manifest.json",
+    "previousHistory": "docs/dts-integration/TUTORIAL/history/85d4277304810f0504a3fc2774d474b2552293d8.json",
+    "previousHistoryBlob": "2567452cfebf26838d93bc4b95b8eb9e54210150",
+    "orderedV8": "61/61 exact candidate path/blob identities and execution",
+    "targetedTotal": "192/192 PASS (190 targeted source/model checks + candidate tree and remote source readback)",
+    "checks": "RED/GREEN; exact graph; unchanged all other byId lessons, project/steps/quiz/practiceGuide and B77 API; ideal notch, Q and half-power edges; 4 balanced loading configurations; 70 independent real-stamped full nodal solutions, 140 real/imaginary comparisons; mismatch residual, DC/sine, sweep, 12 invalid inputs, idempotence, graph/dependency guards; exact candidate tree and source readback",
+    "sourceReference": "8 components/11 wires unchanged; R1=R2=10k, R3=5k, C1=C2=100nF, C3=200nF. Balanced unloaded f0=159.154943 Hz, Q=.25, fL=37.571386 Hz, fH=674.191158 Hz. Ideal balanced resistive loading preserves transmission zero; C3 +1% residual magnitude .0017567748346915435 at nominal frequency. Six independent R/C parameters, optional resistive source/load, complex nodal AC, sine and bounded log sweep. Ideal analysis only; not active 741 or instrument acceptance.",
+    "native": "NOT_RUN",
+    "physical": "NOT_RUN",
+    "browser": "NOT_RUN",
+    "userVisibleUI": "NOT_RUN",
+    "candidateTreeDiff": {
+      "before": 4928,
+      "after": 4928,
+      "nonTreeChanged": [
+        "dist/tutorial-a23-practice-repair.js"
+      ]
+    },
+    "toolEvidence": {
+      "discoveryReadCharacters": 7812124,
+      "buildReadCharacters": 7812124,
+      "combinedSourceCharacters": 3322850,
+      "suffixCharacters": 10795,
+      "deliveryBase": {
+        "commit": "ae938187bae6cf7a9bc08000795a55c3187deea2",
+        "tree": "2a299dd2d6ac407e9ab93deac132f108840707a3",
+        "parent": "fb4bbd8328496e95292659c677c9b3204356f40a"
+      },
+      "notes": "Four exact bundles, one A23 source, V8 direct execution; measured characters not bytes. Discovery read 7812124 characters (same five inputs as build); additional earlier bundle inspection not included in measured build total."
+    },
+    "next": "B79: oscillator-filter-apps-src-22, FM verici; exact source graph, genuine development and regression.",
+    "manifestBlob": "20d9f0fbe7bfb51201020c8ffaa509c373b216ac"
   }
 }

@@ -1,0 +1,32 @@
+{
+  "schema": "dts-tutorial-carrier-v1",
+  "candidate": {
+    "commit": "c22366fb69efd687d09cb6d23d375b72451faced",
+    "tree": "eba63cb0d508f08043d18ffc87c4f753c538b9a4",
+    "parent": "85d4277304810f0504a3fc2774d474b2552293d8"
+  },
+  "source": {
+    "path": "dist/tutorial-a23-practice-repair.js",
+    "before": "40c9d167a761c3b800a97cdf8b04604474ed53de",
+    "after": "0dfe81498d803f0fb538d39efbbb169853ef701e",
+    "carrier": "docs/dts-integration/TUTORIAL/carriers/c22366fb69efd687d09cb6d23d375b72451faced/0dfe81498d803f0fb538d39efbbb169853ef701e.blob"
+  },
+  "suffix": {
+    "path": "docs/dts-integration/TUTORIAL/carriers/c22366fb69efd687d09cb6d23d375b72451faced/e58c8e9dac2da16d413559a86dc579e762572768.suffix.js",
+    "blob": "e58c8e9dac2da16d413559a86dc579e762572768",
+    "characters": 10795
+  },
+  "baseExactBundles": [
+    "ff7f31f0e99b26d0857570fe7f8daa558e18295f",
+    "69a8c81745cb4b607c5c7b639f64780ce2322918",
+    "06d80b3d9ba77e4e39d48b7bc98f177cd437df7f",
+    "5b9101652d922859258637fe3f829ac30f2d7a52"
+  ],
+  "targeted": "192/192 PASS (190 targeted source/model checks + candidate tree and remote source readback)",
+  "checks": "RED/GREEN; exact graph; unchanged all other byId lessons, project/steps/quiz/practiceGuide and B77 API; ideal notch, Q and half-power edges; 4 balanced loading configurations; 70 independent real-stamped full nodal solutions, 140 real/imaginary comparisons; mismatch residual, DC/sine, sweep, 12 invalid inputs, idempotence, graph/dependency guards; exact candidate tree and source readback",
+  "reference": "8 components/11 wires unchanged; R1=R2=10k, R3=5k, C1=C2=100nF, C3=200nF. Balanced unloaded f0=159.154943 Hz, Q=.25, fL=37.571386 Hz, fH=674.191158 Hz. Ideal balanced resistive loading preserves transmission zero; C3 +1% residual magnitude .0017567748346915435 at nominal frequency. Six independent R/C parameters, optional resistive source/load, complex nodal AC, sine and bounded log sweep. Ideal analysis only; not active 741 or instrument acceptance.",
+  "native": "NOT_RUN",
+  "physical": "NOT_RUN",
+  "browser": "NOT_RUN",
+  "readback": "candidate exact source verified; metadata carrier readback follows ref update"
+}
