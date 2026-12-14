@@ -4,23 +4,23 @@
   "owner": "Güvenlik sistemleri akademisi ve runtime",
   "status": "ADAY",
   "candidate": {
-    "commit": "3bb433c6d93d6e947b8b82e7ff397cd0fcb69d3d",
-    "tree": "c0860e82a2391a20ca7288f4f6d0f66a945507c2",
-    "parent": "5205333b963e54e45d406ca7cb96c294d4478f95"
+    "commit": "e416d7b19a4eb6df22ff06f3d9191411fe0964f9",
+    "tree": "5fedecf9a45c317bebf075fb40dd3dceb8a769f0",
+    "parent": "3bb433c6d93d6e947b8b82e7ff397cd0fcb69d3d"
   },
-  "history": "docs/dts-integration/SEC/history/3bb433c6d93d6e947b8b82e7ff397cd0fcb69d3d.json",
-  "historyBlob": "38dc96ceee1313a0f019a59d13d36b23cddf9b9d",
-  "deltaCount": 69,
+  "history": "docs/dts-integration/SEC/history/e416d7b19a4eb6df22ff06f3d9191411fe0964f9.json",
+  "historyBlob": "2843e819680b68f429157896498227cf55125668",
+  "deltaCount": 70,
   "base": {
     "commit": "762ba4eb1320c2cb7872257cf711b033be85d235",
     "tree": "8b752f592dccf10530cbe4873db30c9eff61c26d"
   },
   "receivedIn": null,
-  "next": "ANA intake 69 cumulative paths; SEC next remaining teaching/guided exercise-local control lifecycle and relevant original regression; native/full/R27 remain open.",
+  "next": "ANA intake 70 cumulative paths. SEC next inspect remaining 3D academy and foundations/teaching local callback lifecycle and targeted regression; native/full/R27 gates remain open.",
   "preservation": {
     "archive": null,
     "sha256": null,
-    "locator": "69 cumulative exact path-to-anchor records; three new exact blobs; previous immutable history retained.",
+    "locator": "70 cumulative exact path-to-anchor records; three new exact blobs; prior immutable history retained.",
     "manifest": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/manifest.json",
     "manifestBlob": "d0915979c471d95ef024dc52e68fe559a8bf1f06",
     "anchors": [
@@ -140,11 +140,6 @@
         "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/3ca108f9bfdf3985b7c120f157264830d9d8ee02.blob"
       },
       {
-        "path": "dist/security-academy-teaching.js",
-        "sha": "a57a51c4ed2e2f1b06da4cb6aec7462b8d7089a2",
-        "anchor": "docs/dts-integration/SEC/carriers/ac843ca2abf0dada0b5ceb0add8548dfec4070da/a57a51c4ed2e2f1b06da4cb6aec7462b8d7089a2.blob"
-      },
-      {
         "path": "dist/security-academy-transducer-3d.js",
         "sha": "52d7987ffcd7c65ed6d300607eca52654ffd2495",
         "anchor": "docs/dts-integration/SEC/carriers/9a6e174816037f06d2ae59c2be5c69d1653cba5c/52d7987ffcd7c65ed6d300607eca52654ffd2495.blob"
@@ -153,11 +148,6 @@
         "path": "dist/security-academy.html",
         "sha": "93f8e574ae247e229dc1a0a2b2d076b3002ae78a",
         "anchor": "docs/dts-integration/SEC/carriers/2651ef47dcb8ca60442affb7bcea3c067e74f931/93f8e574ae247e229dc1a0a2b2d076b3002ae78a.blob"
-      },
-      {
-        "path": "dist/security-guided-experiment.js",
-        "sha": "6c2016b0670f9c77e2ead099a7eab71577e2183a",
-        "anchor": "docs/dts-integration/SEC/carriers/3c035f93314350e116188b51c774f0857550cb2a/6c2016b0670f9c77e2ead099a7eab71577e2183a.blob"
       },
       {
         "path": "dist/security-intrusion.html",
@@ -368,9 +358,24 @@
         "path": "tests/security-academy-control-lifecycle.test.cjs",
         "sha": "70d8e3420af0963c969cc42797107dcff3b0d39b",
         "anchor": "docs/dts-integration/SEC/carriers/3bb433c6d93d6e947b8b82e7ff397cd0fcb69d3d/70d8e3420af0963c969cc42797107dcff3b0d39b.blob"
+      },
+      {
+        "path": "dist/security-academy-teaching.js",
+        "sha": "ccb0055947dd2b6f3810066eadaaf359f56bb628",
+        "anchor": "docs/dts-integration/SEC/carriers/e416d7b19a4eb6df22ff06f3d9191411fe0964f9/ccb0055947dd2b6f3810066eadaaf359f56bb628.blob"
+      },
+      {
+        "path": "dist/security-guided-experiment.js",
+        "sha": "8441ce6190098ea69b7b17d937bd728bdd61b58f",
+        "anchor": "docs/dts-integration/SEC/carriers/e416d7b19a4eb6df22ff06f3d9191411fe0964f9/8441ce6190098ea69b7b17d937bd728bdd61b58f.blob"
+      },
+      {
+        "path": "tests/security-teaching-guided-lifecycle.test.cjs",
+        "sha": "c4d4ad0ebf0cd4216112db1da11f0e62ad6d8b39",
+        "anchor": "docs/dts-integration/SEC/carriers/e416d7b19a4eb6df22ff06f3d9191411fe0964f9/c4d4ad0ebf0cd4216112db1da11f0e62ad6d8b39.blob"
       }
     ],
-    "readback": "Candidate 69/69 mode/type/blob exact; preceding 68 anchors verified against live main tree; new carrier readback required after ref update.",
+    "readback": "Candidate 70/70 mode/type/blob exact; preceding 69 anchors verified against live main tree; new carrier readback required after ref update.",
     "retentionRisk": "Original dangling candidate and complete late R27 archive not guaranteed; reconstruct 68-path delta from pinned base and exact anchors.",
     "incrementalAnchors": [
       "docs/dts-integration/SEC/carriers/f28c572fd4b3bde3cfa8ea7dfa733af72dfcf6b2/0bef74b4ea721ddafe1b7853cdf14892be58df41.blob",
@@ -499,10 +504,13 @@
       "docs/dts-integration/SEC/carriers/5205333b963e54e45d406ca7cb96c294d4478f95/0a71ff29262566d8d8261acb9855ad98d46c1205.blob",
       "docs/dts-integration/SEC/carriers/3bb433c6d93d6e947b8b82e7ff397cd0fcb69d3d/47fe7298e7f403e7c5fa926e356b80c855c4c003.blob",
       "docs/dts-integration/SEC/carriers/3bb433c6d93d6e947b8b82e7ff397cd0fcb69d3d/51bdc0573520f1a7cc1cf08cf09be9864ec2b6cb.blob",
-      "docs/dts-integration/SEC/carriers/3bb433c6d93d6e947b8b82e7ff397cd0fcb69d3d/70d8e3420af0963c969cc42797107dcff3b0d39b.blob"
+      "docs/dts-integration/SEC/carriers/3bb433c6d93d6e947b8b82e7ff397cd0fcb69d3d/70d8e3420af0963c969cc42797107dcff3b0d39b.blob",
+      "docs/dts-integration/SEC/carriers/e416d7b19a4eb6df22ff06f3d9191411fe0964f9/ccb0055947dd2b6f3810066eadaaf359f56bb628.blob",
+      "docs/dts-integration/SEC/carriers/e416d7b19a4eb6df22ff06f3d9191411fe0964f9/8441ce6190098ea69b7b17d937bd728bdd61b58f.blob",
+      "docs/dts-integration/SEC/carriers/e416d7b19a4eb6df22ff06f3d9191411fe0964f9/c4d4ad0ebf0cd4216112db1da11f0e62ad6d8b39.blob"
     ]
   },
   "incrementalDeltaCount": 3,
-  "previousCandidate": "5205333b963e54e45d406ca7cb96c294d4478f95",
+  "previousCandidate": "3bb433c6d93d6e947b8b82e7ff397cd0fcb69d3d",
   "previousReceivedIn": null
 }
