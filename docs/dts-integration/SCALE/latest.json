@@ -4,28 +4,28 @@
   "owner": "Fiziksel ölçüler, terminal geometrisi, kütüphane ve çalışma uzayı oranları",
   "status": "ADAY",
   "candidate": {
-    "commit": "23c1ae02d31be82b5046b7106c64c5c472ee50c8",
-    "tree": "c65d85d7fbb66af4f2924d4fb726989d7cebe7f9",
-    "parent": "b19e8967d4f1c78cd666dc9efd78b332c2fd0fcd"
+    "commit": "2bfaa48db3520c985d3506c434d8d1587055a206",
+    "tree": "8e9ea55d5dc42d2d1bf149cdb5ce0d6110bd359c",
+    "parent": "23c1ae02d31be82b5046b7106c64c5c472ee50c8"
   },
   "base": {
     "commit": "b2c7d6534a0427d99fafa1db155d1d89fbbb820f",
     "tree": "076cd1de72c66111366f3b4627f65e412ffe80f4"
   },
-  "history": "docs/dts-integration/SCALE/history/23c1ae02d31be82b5046b7106c64c5c472ee50c8.json",
-  "historyBlob": "ea5d5f4e10b4709dc64e4fa833ad3e9f27919561",
-  "previousCandidate": "b19e8967d4f1c78cd666dc9efd78b332c2fd0fcd",
-  "previousHistory": "docs/dts-integration/SCALE/history/b19e8967d4f1c78cd666dc9efd78b332c2fd0fcd.json",
+  "history": "docs/dts-integration/SCALE/history/2bfaa48db3520c985d3506c434d8d1587055a206.json",
+  "historyBlob": "fed24318ee5951b56c4a88c98172ec1bba9c6536",
+  "previousCandidate": "23c1ae02d31be82b5046b7106c64c5c472ee50c8",
+  "previousHistory": "docs/dts-integration/SCALE/history/23c1ae02d31be82b5046b7106c64c5c472ee50c8.json",
   "deltaCount": 10,
   "delta": {
-    "path": "docs/dts-integration/SCALE/carriers/23c1ae02d31be82b5046b7106c64c5c472ee50c8/manifest.json",
-    "blob": "005cee5f8619e5f1e00064b848c4660132a66801"
+    "path": "docs/dts-integration/SCALE/carriers/2bfaa48db3520c985d3506c434d8d1587055a206/manifest.json",
+    "blob": "5134881f7a8f1015d7840d8d959273a746925e68"
   },
   "preservation": {
-    "manifest": "docs/dts-integration/SCALE/carriers/23c1ae02d31be82b5046b7106c64c5c472ee50c8/manifest.json",
-    "previousManifest": "docs/dts-integration/SCALE/carriers/b19e8967d4f1c78cd666dc9efd78b332c2fd0fcd/manifest.json",
-    "scope": "10 cumulative exact source carriers; B96 single incremental source; prior immutable records retained."
+    "manifest": "docs/dts-integration/SCALE/carriers/2bfaa48db3520c985d3506c434d8d1587055a206/manifest.json",
+    "previousManifest": "docs/dts-integration/SCALE/carriers/23c1ae02d31be82b5046b7106c64c5c472ee50c8/manifest.json",
+    "scope": "10 cumulative exact carriers; B97 single incremental source; previous records retained."
   },
-  "scope": "B96 exposes WAZ5 article 8540300000 adjacent circle centre column pitch 5.08 mm and row pitch 15.5 mm, only in complete recorded top/bottom 3x2 DXF reference grids. Derive from six unique centre pairs and equal adjacent column spacing, confirm against prior recorded pitches and 28 ordered adjacent point-distance checks. Four new metric instances, two routes, four bilingual states, exact member/archive hash provenance; view/axis-specific comparisons. All prior geometry, points, source index, diameters and legacy behavior preserved. No new raw CAD review or recovery, hole/terminal mapping, manufacturing, fit or physical/electrical acceptance.",
-  "next": "B97: check ANA actual cumulative receipt B85–B96; continue source-confirmed model or evidenced defect; B15/WAZ5 original recovery and native/full gates remain open."
+  "scope": "B97 adds 10.16 mm extreme circle centre column span on complete top/bottom DXF grids; separate measurement basis, bilingual report, inherited member/archive provenance, zero coordinate credit. 44/44 targeted V8 assertions including all six view regressions; full/native NOT_RUN.",
+  "next": "B98: check ANA receipt and continue source-confirmed model or evidenced defect; B15/WAZ5 original recovery and full/native gates remain open."
 }
