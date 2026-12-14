@@ -4,26 +4,26 @@
   "owner": "Sensör mühendisliği, deneyler, modeller, CGI",
   "status": "ADAY",
   "candidate": {
-    "commit": "7b30a0f414c0d0ccb237466a69cacdaf6271ad9a",
-    "tree": "4b52ab5022f8d55c2e21ec5dc1f37fe7d0341b44",
-    "parent": "78585db87ad3fcdea63f1dcd4b623e42c07b311f"
+    "commit": "4e598796a4e22234890396a47ffd9995b31e5c34",
+    "tree": "5561fcc6db37b350b7b362781721a81a1184a66b",
+    "parent": "7b30a0f414c0d0ccb237466a69cacdaf6271ad9a"
   },
   "base": {
-    "commit": "78585db87ad3fcdea63f1dcd4b623e42c07b311f",
-    "tree": "09c0c4101775ad8f21b2865830024a517ccd6e98"
+    "commit": "7b30a0f414c0d0ccb237466a69cacdaf6271ad9a",
+    "tree": "4b52ab5022f8d55c2e21ec5dc1f37fe7d0341b44"
   },
-  "previousCandidate": "78585db87ad3fcdea63f1dcd4b623e42c07b311f",
-  "previousHistory": "docs/dts-integration/SEN/history/78585db87ad3fcdea63f1dcd4b623e42c07b311f.json",
-  "history": "docs/dts-integration/SEN/history/7b30a0f414c0d0ccb237466a69cacdaf6271ad9a.json",
-  "historyBlob": "90ef4aba90852f4fe3866aae37df10c3325cc883",
-  "deltaCount": 36,
-  "deltaBlob": "e6c7a3bfb399583559d669078b759f6d062f07d6",
-  "cumulativePendingCount": 36,
+  "previousCandidate": "7b30a0f414c0d0ccb237466a69cacdaf6271ad9a",
+  "previousHistory": "docs/dts-integration/SEN/history/7b30a0f414c0d0ccb237466a69cacdaf6271ad9a.json",
+  "history": "docs/dts-integration/SEN/history/4e598796a4e22234890396a47ffd9995b31e5c34.json",
+  "historyBlob": "014a34a2b3751986d55ce24d559f2360071bd22c",
+  "deltaCount": 37,
+  "deltaBlob": "bbc9e7dd528e7939a1a8640f3898e7c253633b25",
+  "cumulativePendingCount": 37,
   "receivedPreviousIn": null,
-  "scope": "V95 R23 isolated reference loss and R21 causal cursor",
+  "scope": "V96 R22/R23 conditional clock bound integrity and independent source audit",
   "preservation": {
-    "manifest": "docs/dts-integration/SEN/carriers/7b30a0f414c0d0ccb237466a69cacdaf6271ad9a/manifest.json",
-    "manifestBlob": "e6c7a3bfb399583559d669078b759f6d062f07d6",
+    "manifest": "docs/dts-integration/SEN/carriers/4e598796a4e22234890396a47ffd9995b31e5c34/manifest.json",
+    "manifestBlob": "bbc9e7dd528e7939a1a8640f3898e7c253633b25",
     "historicalCarrier": "docs/dts-integration/SEN/carriers/v48-original-html-recovery/manifest.json",
     "historicalCarrierBlob": "baed38b0a517acb1afc6141d3b612d599c551544",
     "v46Archive": "DTS-SEN-V46-Gecmis-Kazanimlar-Kurtarma.zip",
@@ -31,18 +31,18 @@
     "v46Readback": "NOT_VERIFIED",
     "sourceManifest": "docs/sen-recovery/candidates/r68-r16/manifest.json",
     "sourceManifestBlob": "4449627aedcd25db80687b264ee0ae2b1b5d48bc",
-    "previousManifest": "docs/dts-integration/SEN/carriers/78585db87ad3fcdea63f1dcd4b623e42c07b311f/manifest.json",
-    "previousManifestBlob": "bf11616ce35d225c44cc33fd5672c2220a76a028"
+    "previousManifest": "docs/dts-integration/SEN/carriers/7b30a0f414c0d0ccb237466a69cacdaf6271ad9a/manifest.json",
+    "previousManifestBlob": "e6c7a3bfb399583559d669078b759f6d062f07d6"
   },
   "openGates": [
     "Original independent V44/V46 and full Studio archive bytes/inventory unavailable after targeted prior searches",
     "Original 23 labs/23 workshops mapping incomplete; 240 catalog records resolved; 154 physical records remain open",
     "Native Node, actual Windows/Edge, Q1–Q4, full regression/check/gate/package/CRC",
-    "ANA V95 36 pending paths and final publication",
-    "V95 targeted 1541 checks, 11 scenario parity, 23 UI adapter checks; V94 13/13 affected suites passed. V95 full affected regression pending."
+    "ANA V96 37 pending paths and final publication",
+    "V96 targeted 3203 checks, 16 parity, 6 UI adapter checks; V95 prior 13/13 regression files passed, prior V95 own targeted 1541 checks already passed; full V96 regression pending."
   ],
-  "next": "Run V95 affected regression and verify ANA receipt; continue historical engineering and independent inventory recovery; native/full product gates remain open.",
-  "incrementalDeltaCount": 5,
+  "next": "Run V96 affected regression and verify ANA receipt; continue historical engineering and independent inventory recovery; native/full product gates remain open.",
+  "incrementalDeltaCount": 7,
   "policy": {
     "path": "docs/dts-integration/SEN/CONTEXT_OPTIMIZATION_V1_1.md",
     "blob": "f9079803e9a37db5e86e68d9f54c0b3bf2bab81f"
