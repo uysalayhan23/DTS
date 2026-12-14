@@ -1,0 +1,104 @@
+{
+  "schema": "dts-lane-handoff-v1",
+  "lane": "SCALE",
+  "status": "ADAY",
+  "base": {
+    "commit": "b2c7d6534a0427d99fafa1db155d1d89fbbb820f",
+    "tree": "076cd1de72c66111366f3b4627f65e412ffe80f4"
+  },
+  "candidate": {
+    "commit": "d8d3131a8f7229c3f17af686d9dc258adb65acac",
+    "tree": "5880d0c86e00b22efa24b9256b7b64c15da6145a",
+    "parent": "ddebdaecc8a93bdefc43239d00c3978abdb7c168"
+  },
+  "previousCandidate": "ddebdaecc8a93bdefc43239d00c3978abdb7c168",
+  "previousHistory": "docs/dts-integration/SCALE/history/ddebdaecc8a93bdefc43239d00c3978abdb7c168.json",
+  "scope": "B134: ORDEL HMT-R and HMT-T independent nominal circular envelopes; manufacturer manuals KK_134_2_TR and KK_135_3_TR page 2 both visually reviewed. HMT-R diameter 45, HMT-T diameter 44, both axial height 20 mm; 1 mm documented model difference, radii 22.5/22 mm derived. Two nominal circles plus two axial rectangles, 7 additive metrics TR/EN. Shared 45x45x20 legacy runtime preserved; no physical variant selected, holes or terminal coordinates inferred. 92/92 targeted V8 PASS, other registered model references/SVG/metrics unchanged; native/full NOT_RUN.",
+  "features": [
+    {
+      "id": "SCALE-B134-ORDEL-HEAD-VARIANT-REFERENCES",
+      "count": 4
+    }
+  ],
+  "delta": {
+    "path": "docs/dts-integration/SCALE/carriers/d8d3131a8f7229c3f17af686d9dc258adb65acac/manifest.json",
+    "blob": "e213e287f39ff8bae59dd503e5057c3190a40bf9"
+  },
+  "incrementalDeltaCount": 1,
+  "preservation": {
+    "manifest": "docs/dts-integration/SCALE/carriers/d8d3131a8f7229c3f17af686d9dc258adb65acac/manifest.json",
+    "previousManifest": "docs/dts-integration/SCALE/carriers/ddebdaecc8a93bdefc43239d00c3978abdb7c168/manifest.json",
+    "scope": "14 cumulative exact carrier entries; B134 one physical-metadata update; previous anchors/history retained."
+  },
+  "tests": {
+    "targeted": {
+      "pass": 92,
+      "total": 92,
+      "replayPath": "docs/dts-integration/SCALE/carriers/d8d3131a8f7229c3f17af686d9dc258adb65acac/B134-regression.js",
+      "replayBlob": "d406188fc70669c35a4cc27543549b527840d615",
+      "oldMetrics": 3,
+      "newMetrics": 10
+    },
+    "native": "NOT_RUN",
+    "full": "NOT_RUN"
+  },
+  "sources": [
+    {
+      "url": "https://www.ordel.com.tr/upload/KK_134_3_TR_HMT-R.pdf",
+      "document": "KK_134_2_TR",
+      "page": 2,
+      "pageImageReviewed": true
+    },
+    {
+      "url": "https://ordel.com.tr/pdf/kilavuz/HMT-T%20Kullan%C4%B1m%20K%C4%B1lavuzu.pdf",
+      "document": "KK_135_3_TR",
+      "page": 2,
+      "pageImageReviewed": true
+    }
+  ],
+  "sourceReview": "Two official manual page-2 screenshots reviewed. Filename of HMT-R PDF differs from printed document code; printed KK_134_2_TR retained. No installation approval.",
+  "toolEvidence": {
+    "sourceReads": 2,
+    "sourceCodeUnits": 726330,
+    "deltaCodeUnits": 3712,
+    "sourceBytes": 368338,
+    "notes": "two development reads, inventory and exact transform; filtered outputs; no oversized binary retry"
+  },
+  "ANAComparison": {
+    "candidate": "7f38178e6cfc73d91a610526b75b503b66efa1e7",
+    "source": "cfebdddbe9aab6f41d1f805a8896dfc368da18e4",
+    "B128": "exact",
+    "B123_DXF": "32e9d014134835c8896c8c489212f4062070bc31",
+    "B124_STEP": "401a902170b17e5c3c0e8195b6cfb3c67df29bbb",
+    "B125_gate": "b86b66cb4ee0d515ba699f931dd03b0f0f564e9f",
+    "B125_test": "241e2873f5da9f16a5e4decb4fb4a57d43bf12c6",
+    "B129": "not exact/unknown",
+    "packageAcceptance": "not established",
+    "B130": "not exact/unknown",
+    "B131": "not exact/unknown",
+    "B132": "not exact/unknown",
+    "B133": "not exact/unknown",
+    "B134": "pending"
+  },
+  "recovery": {
+    "B15": "no new locator; not recovered",
+    "stepZip": "B125 deterministic staging retained; no direct transfer retry",
+    "B131": "prior exact carrier entries preserved; no newly located historical source",
+    "B132": "prior exact carrier entries retained; no newly located historical source",
+    "B133": "prior exact carrier entries retained; no newly located historical source",
+    "B134": "prior exact carrier entries retained; model diameter distinction recovered from manufacturer manuals; no newly located historical project archive"
+  },
+  "dashboard": "no change",
+  "storage": "no change",
+  "offline": "no new dependencies",
+  "package": "ANA owns integration",
+  "openGates": [
+    "native/full",
+    "B15 original ZIP",
+    "direct STEP ZIP transfer",
+    "ANA staging/package acceptance",
+    "physical mounting datum",
+    "independent remote tree/parent"
+  ],
+  "next": "B135: independent manufacturer-backed geometry or evidenced historical recovery; verify ANA reception and package acceptance. LOCKED."
+}
