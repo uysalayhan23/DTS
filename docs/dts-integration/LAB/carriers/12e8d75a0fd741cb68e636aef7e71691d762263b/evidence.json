@@ -1,0 +1,31 @@
+{
+  "schema": "dts-lab-targeted-evidence-v1",
+  "candidate": {
+    "commit": "12e8d75a0fd741cb68e636aef7e71691d762263b",
+    "tree": "d28784edcca614dcef73e8c477ebe10f03588633",
+    "parent": "7e5e5c6a5d872c71f7031996f1a24a3164dda541"
+  },
+  "base": {
+    "commit": "7e5e5c6a5d872c71f7031996f1a24a3164dda541",
+    "tree": "7d9f49febe233e4b7c9dd5109b3ccfc0f8b0f8b1"
+  },
+  "method": "actual source in V8 synthetic DOM/VM adapter; not native Node or browser",
+  "baseline": {
+    "measurementPageTestsPassed": 3,
+    "newTestFailed": "missing separate probe markers"
+  },
+  "patched": {
+    "measurementPageTestsPassed": 4,
+    "newRegression": "same terminal both rings in both diagrams, valid zero, undefined phase, isolated no wave, power off"
+  },
+  "ana": {
+    "candidate": "fe844a4f7f82b8f1ec68dcf22d7a1913c7f1ff66",
+    "received": "3cab6f850c85b24c26bac3bf02a9ac26d227c708",
+    "pending": 13,
+    "baselineMatches": 13,
+    "conflicts": 0
+  },
+  "priorEvidence": "15/15 model and 11/11 page tests in previous candidate; not full rerun this turn",
+  "native": "NOT_RUN",
+  "fullProductRegression": "NOT_RUN"
+}
