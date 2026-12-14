@@ -1,0 +1,130 @@
+{
+  "schema": "dts-source-carrier-v1",
+  "lane": "TUTORIAL",
+  "candidate": {
+    "commit": "5bcdd6ffac1ec2713691597c04c4ed45a8076a93",
+    "tree": "da3d1a2ec950563c9ab3341fbcf331c76ff46920",
+    "parent": "55f97f14cfdcdf7dddb446410d8b89990630e7ea"
+  },
+  "sources": [
+    {
+      "path": "dist/tutorial-a23-practice-repair.js",
+      "sha": "1254376fb5a7cd5976792d8e98e59860e2acf1a4",
+      "carrier": "docs/dts-integration/TUTORIAL/carriers/5bcdd6ffac1ec2713691597c04c4ed45a8076a93/1254376fb5a7cd5976792d8e98e59860e2acf1a4.blob"
+    }
+  ],
+  "delta": {
+    "path": "dist/tutorial-a23-practice-repair.js",
+    "before": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "73ad6ced55cc16e8424993d143bae64a090bfde4"
+    },
+    "after": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1254376fb5a7cd5976792d8e98e59860e2acf1a4"
+    },
+    "liveAtHandoff": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7b74e9151b03c339d6a4739a1ad1bdc10788afd5"
+    },
+    "mergeState": "REQUIRES_ANA_THREE_WAY",
+    "carrier": "docs/dts-integration/TUTORIAL/carriers/5bcdd6ffac1ec2713691597c04c4ed45a8076a93/1254376fb5a7cd5976792d8e98e59860e2acf1a4.blob"
+  },
+  "tests": {
+    "ids": [
+      "electronic-switching-outline-050",
+      "electronic-switching-outline-051",
+      "electronic-switching-outline-054",
+      "electronic-switching-outline-055"
+    ],
+    "changedIds": [
+      "electronic-switching-outline-050",
+      "electronic-switching-outline-051",
+      "electronic-switching-outline-054",
+      "electronic-switching-outline-055",
+      "electronic-switching-src-16",
+      "electronic-switching-src-17",
+      "electronic-switching-outline-048",
+      "electronic-switching-outline-049",
+      "electronic-switching-outline-052",
+      "electronic-switching-outline-053"
+    ],
+    "improvedPreviouslyCountedIds": [
+      "electronic-switching-src-16",
+      "electronic-switching-src-17",
+      "electronic-switching-outline-048",
+      "electronic-switching-outline-049",
+      "electronic-switching-outline-052",
+      "electronic-switching-outline-053"
+    ],
+    "supplementalCandidateCount": 4,
+    "cumulativeSupplementalCandidateCount": 265,
+    "combinedCandidateCount": 1201,
+    "remaining": 455,
+    "sourceBasedAcceptedIncrement": 0,
+    "carrier": "docs/dts-integration/TUTORIAL/carriers/5bcdd6ffac1ec2713691597c04c4ed45a8076a93/1254376fb5a7cd5976792d8e98e59860e2acf1a4.blob",
+    "sourceBlob": "1254376fb5a7cd5976792d8e98e59860e2acf1a4",
+    "manifest": "docs/dts-integration/TUTORIAL/carriers/5bcdd6ffac1ec2713691597c04c4ed45a8076a93/manifest.json",
+    "previousHistory": "docs/dts-integration/TUTORIAL/history/55f97f14cfdcdf7dddb446410d8b89990630e7ea.json",
+    "previousHistoryBlob": "be37d50a73177dc928a34f9bb7f7f1a6398d4073",
+    "orderedV8": "61/61 PASS; actual previous and final candidate tree layer identities matched; complete replay and candidate readback PASS",
+    "negativeGuards": "10/10 PASS against actual prior registry snapshots with mutated component type; no partial updates",
+    "referenceMath": "PASS monotonic full-wave RMS, endpoints, 90-degree power, complementary-angle identity; 45/135 degrees 11.442/3.617 V ideal",
+    "idempotence": "PASS",
+    "registryArray": 1655,
+    "registryById": 1656,
+    "priorRegistryUnchangedExcept10": 1646,
+    "protectedFieldsUnchangedFor10": [
+      "project",
+      "steps",
+      "quiz",
+      "pedagogyReview",
+      "practiceGuide",
+      "materials",
+      "summary",
+      "safety"
+    ],
+    "priorDetailedStepsPreserved": {
+      "electronic-switching-src-16": 18,
+      "electronic-switching-src-17": 19
+    },
+    "sourceTextChecked": 10,
+    "ownTextbookFigureReferencesInspected": 7,
+    "originalPagesRenderedAndInspected": [
+      66,
+      67,
+      68,
+      69,
+      70,
+      71
+    ],
+    "sourceReference": "Analog-Dijital Elektronik Atölyesi 10 EET2024ADE1009, pp.66–71; Library file_00000000282882108a9d91d54bc9417d",
+    "sourceTopologyEquivalenceVerified": false,
+    "native": "NOT_RUN",
+    "findings": [
+      "DIAC threshold is not confirmed by diode-test OL; 12 V RMS peak 16.97 V below cited general 24–36 V",
+      "TRIAC current rather than voltage zero determines commutation; gate pulse not continuous requirement",
+      "BT136 vs BTA16 model and measurement limitations; DC STOP vs reverse polarity and meters absent",
+      "Textbook fig.1.52 resistor/pot values differ from materials list; ready virtual trigger is not RC-DIAC circuit",
+      "Ideal full-wave RMS 45° 11.442 V/1.091 W; 90° 8.485 V/0.6 W; 135° 3.617 V/0.109 W; not native or physical measurement"
+    ],
+    "countReconciliation": {
+      "reportedBefore": 1197,
+      "reportedAfter": 1201,
+      "priorRecordedUnion": 1198,
+      "updatedRecordedUnion": 1202,
+      "policy": "Conservative prior reported count plus four IDs absent anywhere in prior history; prior historical discrepancy retained"
+    },
+    "activeInput": {
+      "file": "DTS_TUTORIAL_B43_AKTIF_DEVAM.txt",
+      "fileId": "file_000000003fbc8210a907d1e6b2ca0055",
+      "bytes": 21088,
+      "sha256": "8236ea115a54da81a801d272bcbab93a0b947599f9f2f3bc8f4580a54c34ee7d",
+      "currentRehash": "PASS"
+    },
+    "next": "BATCH45: continue textbook pp.72 onward, DIAC/TRIAC follow-up and optocoupler/opto-triac; compare exact registry and original source, preserve all gates and count only new IDs."
+  }
+}

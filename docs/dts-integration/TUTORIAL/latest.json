@@ -4,216 +4,185 @@
   "owner": "1686 dersin kaynak temelli toplu geliştirilmesi",
   "status": "ADAY",
   "candidate": {
-    "commit": "55f97f14cfdcdf7dddb446410d8b89990630e7ea",
-    "tree": "209ca20ea5fe15fac10445de4cfaea386c6e8419",
-    "parent": "e52742179e1a378230561eb7801f473e9b3f225b"
+    "commit": "5bcdd6ffac1ec2713691597c04c4ed45a8076a93",
+    "tree": "da3d1a2ec950563c9ab3341fbcf331c76ff46920",
+    "parent": "55f97f14cfdcdf7dddb446410d8b89990630e7ea"
   },
-  "history": "docs/dts-integration/TUTORIAL/history/55f97f14cfdcdf7dddb446410d8b89990630e7ea.json",
-  "historyBlob": "be37d50a73177dc928a34f9bb7f7f1a6398d4073",
+  "history": "docs/dts-integration/TUTORIAL/history/5bcdd6ffac1ec2713691597c04c4ed45a8076a93.json",
+  "historyBlob": "0d26f49a15a6989454750aeada56de8d0df14a47",
   "deltaCount": 80,
   "reportedUniqueDeveloped": 936,
   "actualSourceComparisonChangedCount": 936,
-  "previousCandidate": "e52742179e1a378230561eb7801f473e9b3f225b",
+  "previousCandidate": "55f97f14cfdcdf7dddb446410d8b89990630e7ea",
   "receivedIn": null,
-  "next": "BATCH44: inspect DIAC/TRIAC source outline and practical lessons in textbook pp.66–71; compare exact virtual graphs; preserve all gates.",
+  "next": "BATCH45: continue textbook pp.72 onward, DIAC/TRIAC follow-up and optocoupler/opto-triac; compare exact registry and original source, preserve all gates and count only new IDs.",
   "incrementalDeltaCount": 1,
   "previousReceivedIn": "b64113077970214ac4bfa9dfee53cf796187c14e",
   "preservation": {
-    "manifest": "docs/dts-integration/TUTORIAL/carriers/a65defa06b6e17502e3e13a9175a3ecf12bbfe4e/manifest.json",
-    "manifestBlob": "12e7ec8e445dfc10c7791962bed891e0ca43e820",
-    "scope": "64 exact final delta blobs (54 existing ANA anchors + 10 new), 5 original SEC runtime variants; readback required",
-    "previousIntake": "5de8cc3a8cb5bcd67655c6355e1d233b791126c9",
-    "historicalCheckpointManifest": "docs/dts-integration/TUTORIAL/carriers/a65defa06b6e17502e3e13a9175a3ecf12bbfe4e/historical/checkpoints-01.json",
-    "historicalCheckpointManifestBlob": "5088d005e5a1df987bddd42db71049a09e3dedeb",
-    "historicalCheckpointManifest02": "docs/dts-integration/TUTORIAL/carriers/a65defa06b6e17502e3e13a9175a3ecf12bbfe4e/historical/checkpoints-02.json",
-    "historicalCheckpointManifest02Blob": "72f5fbdd18e74089cdc3321e162822a842bd7de1",
-    "historicalUniqueAnchors": 131,
-    "historicalCheckpointManifest03": "docs/dts-integration/TUTORIAL/carriers/a65defa06b6e17502e3e13a9175a3ecf12bbfe4e/historical/checkpoints-03.json",
-    "historicalCheckpointManifest03Blob": "fb23d7aa838eec251b3688fd202b53711d2b767c",
-    "historicalCheckpointManifest04": "docs/dts-integration/TUTORIAL/carriers/a65defa06b6e17502e3e13a9175a3ecf12bbfe4e/historical/checkpoints-04.json",
-    "historicalCheckpointManifest04Blob": "99b7201e38ce63f5cb5134b58190fd6e4178f351",
-    "historicalCheckpointManifest05": "docs/dts-integration/TUTORIAL/carriers/a65defa06b6e17502e3e13a9175a3ecf12bbfe4e/historical/checkpoints-05.json",
-    "historicalCheckpointManifest05Blob": "fc4eb6050dc8e2cd15dee9afb7193092e8738fc9",
-    "historicalCheckpointManifest06": "docs/dts-integration/TUTORIAL/carriers/a65defa06b6e17502e3e13a9175a3ecf12bbfe4e/historical/checkpoints-06.json",
-    "historicalCheckpointManifest06Blob": "5f9da41698365363c9664e4c76d39b400a26deb7",
-    "ancestryChangedBlobScan": "46/46 commit changes inspected; all identified missing after blobs anchored; no full per-commit tree replay",
-    "historicalCheckpointManifest07": "docs/dts-integration/TUTORIAL/carriers/a65defa06b6e17502e3e13a9175a3ecf12bbfe4e/historical/checkpoints-07.json",
-    "historicalCheckpointManifest07Blob": "327a5eeaac5842e243626fd58329896f0ec5c4bc",
-    "historicalCheckpointManifest08": "docs/dts-integration/TUTORIAL/carriers/a65defa06b6e17502e3e13a9175a3ecf12bbfe4e/historical/checkpoints-08.json",
-    "historicalCheckpointManifest08Blob": "cad810035656601ceddaffa8c8e7a18031ff2547",
-    "exactArchiveRecoveredAdditional": 0,
-    "historicalUniqueRecoveredOrAnchored": 131,
-    "archiveRecoveryStatus": "SC146 original and 3 SC147 trees exact replay; all five previously archive-only missing blobs now anchored in Git",
-    "historicalCheckpointManifest09": "docs/dts-integration/TUTORIAL/carriers/a65defa06b6e17502e3e13a9175a3ecf12bbfe4e/historical/checkpoints-09.json",
-    "historicalCheckpointManifest09Blob": "b0c75c3e971021e62c1961677a96de8385ea73c9",
-    "nativeDependencySnapshot": {
-      "manifest": "docs/dts-integration/TUTORIAL/carriers/a65defa06b6e17502e3e13a9175a3ecf12bbfe4e/native-dependencies/manifest.json",
-      "manifestBlob": "79034bcfae98c487c1ba15ce96eebdad5783f5bd",
-      "tree": "0d4a6a4e7f7058fad039a8ed38ded499e6c309c5",
-      "paths": 116,
-      "identicalSC146": 64,
-      "changedOrNew": 52,
-      "newAnchor": 1,
-      "native": "NOT_RUN",
-      "localRecovery": {
-        "manifest": "docs/dts-integration/TUTORIAL/carriers/a65defa06b6e17502e3e13a9175a3ecf12bbfe4e/native-dependencies/local-recovery-27.json",
-        "manifestBlob": "2e31f36a3a391ffe7e8f2951061797abe6345920",
-        "verified": 100,
-        "missing": 16,
-        "package": {
-          "name": "DTS-TUTORIAL-HP27-Partial-Native-Snapshot.zip",
-          "conversationFileId": "file_00000000f2848210bc1e87276e94d8b2",
-          "bytes": 747445,
-          "sha256": "d2d7beea0cf19a2ca3fb5c11db93adfa5a0f2e127b7621570563e3dc90e21a13",
-          "crc": "PASS",
-          "extractedGitBlobCheck": "100/100 PASS",
-          "reportSha256": "b2e7e5dab3fc305eeabf2693b82af198854b6d2f7779283b0e7a40aeb5ed4796",
-          "libraryUpload": "NOT_ATTEMPTED_KNOWN_CAPACITY_BLOCKER"
+    "previousHistory": "docs/dts-integration/TUTORIAL/history/55f97f14cfdcdf7dddb446410d8b89990630e7ea.json",
+    "previousHistoryBlob": "be37d50a73177dc928a34f9bb7f7f1a6398d4073",
+    "priorRecovery": {
+      "manifest": "docs/dts-integration/TUTORIAL/carriers/a65defa06b6e17502e3e13a9175a3ecf12bbfe4e/manifest.json",
+      "manifestBlob": "12e7ec8e445dfc10c7791962bed891e0ca43e820",
+      "scope": "64 exact final delta blobs (54 existing ANA anchors + 10 new), 5 original SEC runtime variants; readback required",
+      "previousIntake": "5de8cc3a8cb5bcd67655c6355e1d233b791126c9",
+      "historicalCheckpointManifest": "docs/dts-integration/TUTORIAL/carriers/a65defa06b6e17502e3e13a9175a3ecf12bbfe4e/historical/checkpoints-01.json",
+      "historicalCheckpointManifestBlob": "5088d005e5a1df987bddd42db71049a09e3dedeb",
+      "historicalCheckpointManifest02": "docs/dts-integration/TUTORIAL/carriers/a65defa06b6e17502e3e13a9175a3ecf12bbfe4e/historical/checkpoints-02.json",
+      "historicalCheckpointManifest02Blob": "72f5fbdd18e74089cdc3321e162822a842bd7de1",
+      "historicalUniqueAnchors": 131,
+      "historicalCheckpointManifest03": "docs/dts-integration/TUTORIAL/carriers/a65defa06b6e17502e3e13a9175a3ecf12bbfe4e/historical/checkpoints-03.json",
+      "historicalCheckpointManifest03Blob": "fb23d7aa838eec251b3688fd202b53711d2b767c",
+      "historicalCheckpointManifest04": "docs/dts-integration/TUTORIAL/carriers/a65defa06b6e17502e3e13a9175a3ecf12bbfe4e/historical/checkpoints-04.json",
+      "historicalCheckpointManifest04Blob": "99b7201e38ce63f5cb5134b58190fd6e4178f351",
+      "historicalCheckpointManifest05": "docs/dts-integration/TUTORIAL/carriers/a65defa06b6e17502e3e13a9175a3ecf12bbfe4e/historical/checkpoints-05.json",
+      "historicalCheckpointManifest05Blob": "fc4eb6050dc8e2cd15dee9afb7193092e8738fc9",
+      "historicalCheckpointManifest06": "docs/dts-integration/TUTORIAL/carriers/a65defa06b6e17502e3e13a9175a3ecf12bbfe4e/historical/checkpoints-06.json",
+      "historicalCheckpointManifest06Blob": "5f9da41698365363c9664e4c76d39b400a26deb7",
+      "ancestryChangedBlobScan": "46/46 commit changes inspected; all identified missing after blobs anchored; no full per-commit tree replay",
+      "historicalCheckpointManifest07": "docs/dts-integration/TUTORIAL/carriers/a65defa06b6e17502e3e13a9175a3ecf12bbfe4e/historical/checkpoints-07.json",
+      "historicalCheckpointManifest07Blob": "327a5eeaac5842e243626fd58329896f0ec5c4bc",
+      "historicalCheckpointManifest08": "docs/dts-integration/TUTORIAL/carriers/a65defa06b6e17502e3e13a9175a3ecf12bbfe4e/historical/checkpoints-08.json",
+      "historicalCheckpointManifest08Blob": "cad810035656601ceddaffa8c8e7a18031ff2547",
+      "exactArchiveRecoveredAdditional": 0,
+      "historicalUniqueRecoveredOrAnchored": 131,
+      "archiveRecoveryStatus": "SC146 original and 3 SC147 trees exact replay; all five previously archive-only missing blobs now anchored in Git",
+      "historicalCheckpointManifest09": "docs/dts-integration/TUTORIAL/carriers/a65defa06b6e17502e3e13a9175a3ecf12bbfe4e/historical/checkpoints-09.json",
+      "historicalCheckpointManifest09Blob": "b0c75c3e971021e62c1961677a96de8385ea73c9",
+      "nativeDependencySnapshot": {
+        "manifest": "docs/dts-integration/TUTORIAL/carriers/a65defa06b6e17502e3e13a9175a3ecf12bbfe4e/native-dependencies/manifest.json",
+        "manifestBlob": "79034bcfae98c487c1ba15ce96eebdad5783f5bd",
+        "tree": "0d4a6a4e7f7058fad039a8ed38ded499e6c309c5",
+        "paths": 116,
+        "identicalSC146": 64,
+        "changedOrNew": 52,
+        "newAnchor": 1,
+        "native": "NOT_RUN",
+        "localRecovery": {
+          "manifest": "docs/dts-integration/TUTORIAL/carriers/a65defa06b6e17502e3e13a9175a3ecf12bbfe4e/native-dependencies/local-recovery-27.json",
+          "manifestBlob": "2e31f36a3a391ffe7e8f2951061797abe6345920",
+          "verified": 100,
+          "missing": 16,
+          "package": {
+            "name": "DTS-TUTORIAL-HP27-Partial-Native-Snapshot.zip",
+            "conversationFileId": "file_00000000f2848210bc1e87276e94d8b2",
+            "bytes": 747445,
+            "sha256": "d2d7beea0cf19a2ca3fb5c11db93adfa5a0f2e127b7621570563e3dc90e21a13",
+            "crc": "PASS",
+            "extractedGitBlobCheck": "100/100 PASS",
+            "reportSha256": "b2e7e5dab3fc305eeabf2693b82af198854b6d2f7779283b0e7a40aeb5ed4796",
+            "libraryUpload": "NOT_ATTEMPTED_KNOWN_CAPACITY_BLOCKER"
+          }
+        },
+        "localRecovery28": {
+          "manifest": "docs/dts-integration/TUTORIAL/carriers/a65defa06b6e17502e3e13a9175a3ecf12bbfe4e/native-dependencies/local-recovery-28.json",
+          "manifestBlob": "1433b916b2a604c5aa598ee91539f7747de2031a",
+          "previousVerified": 100,
+          "newVerified": 1,
+          "cumulativeHistoricalVerified": 101,
+          "missing": 15,
+          "previousPackageAccess": "BLOCKED_NOT_VISIBLE in this conversation; 100/100 prior proof retained, not revalidated",
+          "package": {
+            "name": "DTS-TUTORIAL-HP28-Exact-Recovery-Delta.zip",
+            "conversationFileId": "file_00000000ba808210a2b21c10ddb47a80",
+            "bytes": 7145,
+            "sha256": "4515625323dd6dbe4d48b6b9a5ecf3c650572c4e18b4826e763d9d856681793e",
+            "crc": "PASS",
+            "libraryUpload": "NOT_ATTEMPTED_KNOWN_CAPACITY_BLOCKER"
+          },
+          "native": "NOT_RUN"
+        },
+        "localRecovery29": {
+          "manifest": "docs/dts-integration/TUTORIAL/carriers/a65defa06b6e17502e3e13a9175a3ecf12bbfe4e/native-dependencies/local-recovery-29.json",
+          "manifestBlob": "724387064f91b88897e004de383132da6aeb0ded",
+          "newVerified": 9,
+          "cumulativeHistoricalVerified": 110,
+          "missing": 6,
+          "package": {
+            "name": "DTS-TUTORIAL-HP29-Exact-Recovery-10.zip",
+            "conversationFileId": "file_00000000a79481f48acb592201e74893",
+            "bytes": 304280,
+            "sha256": "02d6bad5ac8280083a0fc933e17049d2e955a737be9b0ecb65a9b61ff2da318e",
+            "crc": "PASS",
+            "extractedGitBlobCheck": "10/10 PASS",
+            "reportSha256": "b417d8b1bf073a3eb72457b3580e8040ef4bddbd88f28cbfc80433fed6756fa9",
+            "libraryUpload": "NOT_ATTEMPTED_KNOWN_CAPACITY_BLOCKER"
+          },
+          "native": "NOT_RUN"
+        },
+        "localRecovery30": {
+          "manifest": "docs/dts-integration/TUTORIAL/carriers/a65defa06b6e17502e3e13a9175a3ecf12bbfe4e/native-dependencies/local-recovery-30.json",
+          "manifestBlob": "d037e2490b02f8f7abe4ed299724998329515155",
+          "newVerified": 2,
+          "cumulativeHistoricalVerified": 112,
+          "missing": 4,
+          "package": {
+            "name": "DTS-TUTORIAL-HP30-Exact-Recovery-12.zip",
+            "conversationFileId": "file_0000000047c48210b36024acfb2f3ed7",
+            "bytes": 380857,
+            "sha256": "d2e668c91b7b92228ab5a7ace5236cc4c8e6e36ffd138d84cd635a92aa5f74e8",
+            "crc": "PASS",
+            "extractedGitBlobCheck": "12/12 PASS",
+            "libraryUpload": "NOT_ATTEMPTED_KNOWN_CAPACITY_BLOCKER"
+          },
+          "native": "NOT_RUN"
+        },
+        "localRecovery31": {
+          "manifest": "docs/dts-integration/TUTORIAL/carriers/a65defa06b6e17502e3e13a9175a3ecf12bbfe4e/native-dependencies/local-recovery-31.json",
+          "manifestBlob": "9d2e23e77df2d47f0b982993d652cb3e468431b8",
+          "newVerified": 1,
+          "cumulativeHistoricalVerified": 113,
+          "missing": 3,
+          "remoteContentVerification": "4/4 PASS",
+          "independentModuleTest": "9/9 PASS",
+          "package": {
+            "name": "DTS-TUTORIAL-HP31-Exact-Recovery-13.zip",
+            "conversationFileId": "file_00000000df6c81f4bafd79eb94dd95e7",
+            "bytes": 389865,
+            "sha256": "dbb330cdb531dfe172c0495a8c06c43cb39e8d20aeae0dc4f2a2eaa475205135",
+            "crc": "PASS",
+            "extractedGitBlobCheck": "13/13 PASS",
+            "reportSha256": "064c75f2916acaba998eaff7e11d4e2fdea5bd2e9be756c47942166879d890f6",
+            "libraryUpload": "NOT_ATTEMPTED_KNOWN_CAPACITY_BLOCKER"
+          },
+          "native": "NOT_RUN",
+          "gate": "BLOCKED_LOCAL_TRANSFER; independent source-based lessons may continue under acceptance protocol"
         }
       },
-      "localRecovery28": {
-        "manifest": "docs/dts-integration/TUTORIAL/carriers/a65defa06b6e17502e3e13a9175a3ecf12bbfe4e/native-dependencies/local-recovery-28.json",
-        "manifestBlob": "1433b916b2a604c5aa598ee91539f7747de2031a",
-        "previousVerified": 100,
-        "newVerified": 1,
-        "cumulativeHistoricalVerified": 101,
-        "missing": 15,
-        "previousPackageAccess": "BLOCKED_NOT_VISIBLE in this conversation; 100/100 prior proof retained, not revalidated",
-        "package": {
-          "name": "DTS-TUTORIAL-HP28-Exact-Recovery-Delta.zip",
-          "conversationFileId": "file_00000000ba808210a2b21c10ddb47a80",
-          "bytes": 7145,
-          "sha256": "4515625323dd6dbe4d48b6b9a5ecf3c650572c4e18b4826e763d9d856681793e",
-          "crc": "PASS",
-          "libraryUpload": "NOT_ATTEMPTED_KNOWN_CAPACITY_BLOCKER"
-        },
+      "batch01": {
+        "candidate": "5ea7a33674550a7e6683f959b75e0a573cf4c9ca",
+        "sourceCarrierRoot": "docs/dts-integration/TUTORIAL/carriers/5ea7a33674550a7e6683f959b75e0a573cf4c9ca/",
+        "tests": [
+          {
+            "id": "GROUNDING-LOADER-COMPAT",
+            "environment": "V8 JS isolate; actual first 19 curriculum source layers in loader order; no Node or browser",
+            "positive": "6 SC106–111 reference lessons byte-identical as serialized objects; entire lesson array unchanged at guard; exact historical graph accepted",
+            "negative": "mutated SC106 component type rejected by guard",
+            "result": "PASS"
+          },
+          {
+            "id": "HMT-WAZ-LOADER-COMPAT",
+            "environment": "same V8 source execution",
+            "positive": "10 existing PT100 project objects identical after layer; 2 WAZ input repairs each exactly one g2 and six wires",
+            "result": "PASS",
+            "negative": "NOT_RUN for PT100 malformed graph; no native simulation test"
+          }
+        ],
+        "priorHistory": "docs/dts-integration/TUTORIAL/history/a65defa06b6e17502e3e13a9175a3ecf12bbfe4e.json",
+        "priorHistoryBlob": "3e4a790669286b858b6a72e5b64ace80a883dfc7",
+        "fullLoader": "NOT_RUN",
         "native": "NOT_RUN"
-      },
-      "localRecovery29": {
-        "manifest": "docs/dts-integration/TUTORIAL/carriers/a65defa06b6e17502e3e13a9175a3ecf12bbfe4e/native-dependencies/local-recovery-29.json",
-        "manifestBlob": "724387064f91b88897e004de383132da6aeb0ded",
-        "newVerified": 9,
-        "cumulativeHistoricalVerified": 110,
-        "missing": 6,
-        "package": {
-          "name": "DTS-TUTORIAL-HP29-Exact-Recovery-10.zip",
-          "conversationFileId": "file_00000000a79481f48acb592201e74893",
-          "bytes": 304280,
-          "sha256": "02d6bad5ac8280083a0fc933e17049d2e955a737be9b0ecb65a9b61ff2da318e",
-          "crc": "PASS",
-          "extractedGitBlobCheck": "10/10 PASS",
-          "reportSha256": "b417d8b1bf073a3eb72457b3580e8040ef4bddbd88f28cbfc80433fed6756fa9",
-          "libraryUpload": "NOT_ATTEMPTED_KNOWN_CAPACITY_BLOCKER"
-        },
-        "native": "NOT_RUN"
-      },
-      "localRecovery30": {
-        "manifest": "docs/dts-integration/TUTORIAL/carriers/a65defa06b6e17502e3e13a9175a3ecf12bbfe4e/native-dependencies/local-recovery-30.json",
-        "manifestBlob": "d037e2490b02f8f7abe4ed299724998329515155",
-        "newVerified": 2,
-        "cumulativeHistoricalVerified": 112,
-        "missing": 4,
-        "package": {
-          "name": "DTS-TUTORIAL-HP30-Exact-Recovery-12.zip",
-          "conversationFileId": "file_0000000047c48210b36024acfb2f3ed7",
-          "bytes": 380857,
-          "sha256": "d2e668c91b7b92228ab5a7ace5236cc4c8e6e36ffd138d84cd635a92aa5f74e8",
-          "crc": "PASS",
-          "extractedGitBlobCheck": "12/12 PASS",
-          "libraryUpload": "NOT_ATTEMPTED_KNOWN_CAPACITY_BLOCKER"
-        },
-        "native": "NOT_RUN"
-      },
-      "localRecovery31": {
-        "manifest": "docs/dts-integration/TUTORIAL/carriers/a65defa06b6e17502e3e13a9175a3ecf12bbfe4e/native-dependencies/local-recovery-31.json",
-        "manifestBlob": "9d2e23e77df2d47f0b982993d652cb3e468431b8",
-        "newVerified": 1,
-        "cumulativeHistoricalVerified": 113,
-        "missing": 3,
-        "remoteContentVerification": "4/4 PASS",
-        "independentModuleTest": "9/9 PASS",
-        "package": {
-          "name": "DTS-TUTORIAL-HP31-Exact-Recovery-13.zip",
-          "conversationFileId": "file_00000000df6c81f4bafd79eb94dd95e7",
-          "bytes": 389865,
-          "sha256": "dbb330cdb531dfe172c0495a8c06c43cb39e8d20aeae0dc4f2a2eaa475205135",
-          "crc": "PASS",
-          "extractedGitBlobCheck": "13/13 PASS",
-          "reportSha256": "064c75f2916acaba998eaff7e11d4e2fdea5bd2e9be756c47942166879d890f6",
-          "libraryUpload": "NOT_ATTEMPTED_KNOWN_CAPACITY_BLOCKER"
-        },
-        "native": "NOT_RUN",
-        "gate": "BLOCKED_LOCAL_TRANSFER; independent source-based lessons may continue under acceptance protocol"
       }
     },
-    "batch01": {
-      "candidate": "5ea7a33674550a7e6683f959b75e0a573cf4c9ca",
-      "sourceCarrierRoot": "docs/dts-integration/TUTORIAL/carriers/5ea7a33674550a7e6683f959b75e0a573cf4c9ca/",
-      "tests": [
-        {
-          "id": "GROUNDING-LOADER-COMPAT",
-          "environment": "V8 JS isolate; actual first 19 curriculum source layers in loader order; no Node or browser",
-          "positive": "6 SC106–111 reference lessons byte-identical as serialized objects; entire lesson array unchanged at guard; exact historical graph accepted",
-          "negative": "mutated SC106 component type rejected by guard",
-          "result": "PASS"
-        },
-        {
-          "id": "HMT-WAZ-LOADER-COMPAT",
-          "environment": "same V8 source execution",
-          "positive": "10 existing PT100 project objects identical after layer; 2 WAZ input repairs each exactly one g2 and six wires",
-          "result": "PASS",
-          "negative": "NOT_RUN for PT100 malformed graph; no native simulation test"
-        }
-      ],
-      "priorHistory": "docs/dts-integration/TUTORIAL/history/a65defa06b6e17502e3e13a9175a3ecf12bbfe4e.json",
-      "priorHistoryBlob": "3e4a790669286b858b6a72e5b64ace80a883dfc7",
-      "fullLoader": "NOT_RUN",
-      "native": "NOT_RUN"
-    },
-    "batch02": {
-      "candidate": "a28ea1711c5cf269bf796ea4307f81d964a8f63a",
-      "sourceCarrierRoot": "docs/dts-integration/TUTORIAL/carriers/a28ea1711c5cf269bf796ea4307f81d964a8f63a/",
-      "tests": [
-        {
-          "id": "PROXIMITY-AUTHORED-COMPAT",
-          "result": "PASS",
-          "environment": "V8 actual ordered source execution",
-          "positive": "6 source-authored lesson objects exactly preserved; all project objects unchanged in sensor layer",
-          "negative": "Changed WH endpoint rejected"
-        },
-        {
-          "id": "OPTO-AUTHORED-COMPAT",
-          "result": "PASS",
-          "environment": "V8 actual ordered source execution",
-          "positive": "SC141 source-authored TLP521 lesson object exactly preserved; all project objects unchanged in semiconductor layer",
-          "negative": "NOT_RUN for opto-specific guard"
-        },
-        {
-          "id": "FULL-ORDERED-LAYER-PROBE",
-          "result": "PARTIAL_FAIL",
-          "environment": "V8; 61 actual candidate layer paths matched tree; 26 executed in sequence with two tested replacements",
-          "failedPath": "dist/tutorial-sensor-source-batch-w.js",
-          "error": "Specific source quiz already present sensor-analog-apps-src-11",
-          "native": "NOT_RUN"
-        }
-      ],
-      "priorHistory": "docs/dts-integration/TUTORIAL/history/5ea7a33674550a7e6683f959b75e0a573cf4c9ca.json",
-      "priorHistoryBlob": "19a3aad2bed0a693197744e227c0cecd5533c1fc",
-      "fullLoader": "FAIL_26_OF_61",
-      "native": "NOT_RUN",
-      "sourceSHA256": [
-        {
-          "path": "dist/tutorial-sensor-batch-j.js",
-          "sha256": "6cf6597c64c9662a69ca7f8910a2bbd03b241ec2e3474a8959f3a6ccc8650366",
-          "bytes": 22081
-        },
-        {
-          "path": "dist/tutorial-switching-semiconductors-batch-v.js",
-          "sha256": "25633618944aa700f9518c1f9950784396d8296c71db4c31e6ba679ea9864358",
-          "bytes": 9611
-        }
-      ]
-    },
+    "locator": "docs/dts-integration/TUTORIAL/carriers/21b2a420cb84cdc2c0499409169602def4b48fec/",
+    "sourceSHA256": [
+      {
+        "path": "dist/tutorial-modulation-concepts-batch-ad.js",
+        "sha256": "a6d851c064f789e1a5bea6f0dcb4c076576dc022e376ded2f8f012cfa8f05560",
+        "bytes": 47737
+      }
+    ],
+    "readback": "Exact candidate source readback PASS; carrier remote tree verification after ref.",
     "batch12": {
       "previousHistory": "docs/dts-integration/TUTORIAL/history/21b2a420cb84cdc2c0499409169602def4b48fec.json",
       "previousHistoryBlob": "0b5c7bad4f75d96252608b0525e63a6044b495d4",
@@ -233,6 +202,26 @@
       ],
       "carrierCommit": "3d2bac8bd5ebcd8a2bf4f383c45c7a872c06e6ab",
       "readback": "3/3 PASS"
+    },
+    "batch39": {
+      "carrier": "docs/dts-integration/TUTORIAL/carriers/c65d29b45c1acbb361819ed1da1f656e31175659/7dbe7b0867ef87bad5253e175876ba81f3da803f.blob",
+      "manifest": "docs/dts-integration/TUTORIAL/carriers/c65d29b45c1acbb361819ed1da1f656e31175659/manifest.json",
+      "blob": "7dbe7b0867ef87bad5253e175876ba81f3da803f",
+      "manifestBlob": "46a09389124c3a3bfba8c8eb750edc3d65b439ff"
+    },
+    "batch40": {
+      "carrier": "docs/dts-integration/TUTORIAL/carriers/769fc181f835e44cc0f8739b89161a799ef046f4/87fdba4b672cbc30f4705d95ebcb37a154bed54e.blob",
+      "manifest": "docs/dts-integration/TUTORIAL/carriers/769fc181f835e44cc0f8739b89161a799ef046f4/manifest.json",
+      "blob": "87fdba4b672cbc30f4705d95ebcb37a154bed54e",
+      "manifestBlob": "fb820f7c21c0afc988f5db81d52e4ee2507fd45a"
+    },
+    "batch44": {
+      "candidate": "5bcdd6ffac1ec2713691597c04c4ed45a8076a93",
+      "carrier": "docs/dts-integration/TUTORIAL/carriers/5bcdd6ffac1ec2713691597c04c4ed45a8076a93/1254376fb5a7cd5976792d8e98e59860e2acf1a4.blob",
+      "manifest": "docs/dts-integration/TUTORIAL/carriers/5bcdd6ffac1ec2713691597c04c4ed45a8076a93/manifest.json",
+      "manifestBlob": "c96d890c0ed27628184f26f1ddbe95a6d1385bee",
+      "sourceBlob": "1254376fb5a7cd5976792d8e98e59860e2acf1a4",
+      "readback": "candidate exact source PASS; permanent carrier to be read back"
     }
   },
   "batch03": {
@@ -1822,5 +1811,100 @@
     },
     "next": "BATCH44: inspect DIAC/TRIAC source outline and practical lessons in textbook pp.66–71; compare exact virtual graphs; preserve all gates.",
     "manifestBlob": "df0b732dfd12b375dec3cc5294e5a12c3563f76c"
+  },
+  "batch44": {
+    "ids": [
+      "electronic-switching-outline-050",
+      "electronic-switching-outline-051",
+      "electronic-switching-outline-054",
+      "electronic-switching-outline-055"
+    ],
+    "changedIds": [
+      "electronic-switching-outline-050",
+      "electronic-switching-outline-051",
+      "electronic-switching-outline-054",
+      "electronic-switching-outline-055",
+      "electronic-switching-src-16",
+      "electronic-switching-src-17",
+      "electronic-switching-outline-048",
+      "electronic-switching-outline-049",
+      "electronic-switching-outline-052",
+      "electronic-switching-outline-053"
+    ],
+    "improvedPreviouslyCountedIds": [
+      "electronic-switching-src-16",
+      "electronic-switching-src-17",
+      "electronic-switching-outline-048",
+      "electronic-switching-outline-049",
+      "electronic-switching-outline-052",
+      "electronic-switching-outline-053"
+    ],
+    "supplementalCandidateCount": 4,
+    "cumulativeSupplementalCandidateCount": 265,
+    "combinedCandidateCount": 1201,
+    "remaining": 455,
+    "sourceBasedAcceptedIncrement": 0,
+    "carrier": "docs/dts-integration/TUTORIAL/carriers/5bcdd6ffac1ec2713691597c04c4ed45a8076a93/1254376fb5a7cd5976792d8e98e59860e2acf1a4.blob",
+    "sourceBlob": "1254376fb5a7cd5976792d8e98e59860e2acf1a4",
+    "manifest": "docs/dts-integration/TUTORIAL/carriers/5bcdd6ffac1ec2713691597c04c4ed45a8076a93/manifest.json",
+    "previousHistory": "docs/dts-integration/TUTORIAL/history/55f97f14cfdcdf7dddb446410d8b89990630e7ea.json",
+    "previousHistoryBlob": "be37d50a73177dc928a34f9bb7f7f1a6398d4073",
+    "orderedV8": "61/61 PASS; actual previous and final candidate tree layer identities matched; complete replay and candidate readback PASS",
+    "negativeGuards": "10/10 PASS against actual prior registry snapshots with mutated component type; no partial updates",
+    "referenceMath": "PASS monotonic full-wave RMS, endpoints, 90-degree power, complementary-angle identity; 45/135 degrees 11.442/3.617 V ideal",
+    "idempotence": "PASS",
+    "registryArray": 1655,
+    "registryById": 1656,
+    "priorRegistryUnchangedExcept10": 1646,
+    "protectedFieldsUnchangedFor10": [
+      "project",
+      "steps",
+      "quiz",
+      "pedagogyReview",
+      "practiceGuide",
+      "materials",
+      "summary",
+      "safety"
+    ],
+    "priorDetailedStepsPreserved": {
+      "electronic-switching-src-16": 18,
+      "electronic-switching-src-17": 19
+    },
+    "sourceTextChecked": 10,
+    "ownTextbookFigureReferencesInspected": 7,
+    "originalPagesRenderedAndInspected": [
+      66,
+      67,
+      68,
+      69,
+      70,
+      71
+    ],
+    "sourceReference": "Analog-Dijital Elektronik Atölyesi 10 EET2024ADE1009, pp.66–71; Library file_00000000282882108a9d91d54bc9417d",
+    "sourceTopologyEquivalenceVerified": false,
+    "native": "NOT_RUN",
+    "findings": [
+      "DIAC threshold is not confirmed by diode-test OL; 12 V RMS peak 16.97 V below cited general 24–36 V",
+      "TRIAC current rather than voltage zero determines commutation; gate pulse not continuous requirement",
+      "BT136 vs BTA16 model and measurement limitations; DC STOP vs reverse polarity and meters absent",
+      "Textbook fig.1.52 resistor/pot values differ from materials list; ready virtual trigger is not RC-DIAC circuit",
+      "Ideal full-wave RMS 45° 11.442 V/1.091 W; 90° 8.485 V/0.6 W; 135° 3.617 V/0.109 W; not native or physical measurement"
+    ],
+    "countReconciliation": {
+      "reportedBefore": 1197,
+      "reportedAfter": 1201,
+      "priorRecordedUnion": 1198,
+      "updatedRecordedUnion": 1202,
+      "policy": "Conservative prior reported count plus four IDs absent anywhere in prior history; prior historical discrepancy retained"
+    },
+    "activeInput": {
+      "file": "DTS_TUTORIAL_B43_AKTIF_DEVAM.txt",
+      "fileId": "file_000000003fbc8210a907d1e6b2ca0055",
+      "bytes": 21088,
+      "sha256": "8236ea115a54da81a801d272bcbab93a0b947599f9f2f3bc8f4580a54c34ee7d",
+      "currentRehash": "PASS"
+    },
+    "next": "BATCH45: continue textbook pp.72 onward, DIAC/TRIAC follow-up and optocoupler/opto-triac; compare exact registry and original source, preserve all gates and count only new IDs.",
+    "manifestBlob": "c96d890c0ed27628184f26f1ddbe95a6d1385bee"
   }
 }
