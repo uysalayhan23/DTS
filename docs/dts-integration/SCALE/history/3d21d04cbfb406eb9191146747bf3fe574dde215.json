@@ -1,0 +1,117 @@
+{
+  "schema": "dts-lane-handoff-v1",
+  "lane": "SCALE",
+  "status": "ADAY",
+  "base": {
+    "commit": "b2c7d6534a0427d99fafa1db155d1d89fbbb820f",
+    "tree": "076cd1de72c66111366f3b4627f65e412ffe80f4"
+  },
+  "candidate": {
+    "commit": "3d21d04cbfb406eb9191146747bf3fe574dde215",
+    "tree": "c807e147e5265453717069181582ecde4d67435c",
+    "parent": "0327cfdf3d00afad0350c5638ade12ed31a93454"
+  },
+  "previousCandidate": "0327cfdf3d00afad0350c5638ade12ed31a93454",
+  "previousHistory": "docs/dts-integration/SCALE/history/0327cfdf3d00afad0350c5638ade12ed31a93454.json",
+  "scope": "B136: exact Siemens 3RV2011-1JA10 manufacturer drawing 2012-09-14 p5 and historical table p3, 2026-03-21 table p3, all visually reviewed via distributor copies. Independent drawing depth 96.9 mm, vertical 49 mm, horizontal 5 mm; historical table depth 91 vs current 97 mm. Five independent dimension rulers/metrics; preserve current registry and B129/B130 spacing including unknown values; no inferred datum, fit approval or physical credit. 132/132 targeted V8 PASS; native/full NOT_RUN.",
+  "features": [
+    {
+      "id": "SCALE-B136-3RV-HISTORICAL-DIMENSION-REFERENCES",
+      "count": 5
+    }
+  ],
+  "delta": {
+    "path": "docs/dts-integration/SCALE/carriers/3d21d04cbfb406eb9191146747bf3fe574dde215/manifest.json",
+    "blob": "57b95a4e9ce38193ce7b4bf29b0811f02a5862f5"
+  },
+  "incrementalDeltaCount": 1,
+  "preservation": {
+    "manifest": "docs/dts-integration/SCALE/carriers/3d21d04cbfb406eb9191146747bf3fe574dde215/manifest.json",
+    "previousManifest": "docs/dts-integration/SCALE/carriers/0327cfdf3d00afad0350c5638ade12ed31a93454/manifest.json",
+    "scope": "14 cumulative exact carrier entries; B136 one physical-metadata update; previous anchors/history retained."
+  },
+  "tests": {
+    "targeted": {
+      "pass": 132,
+      "total": 132,
+      "replayPath": "docs/dts-integration/SCALE/carriers/3d21d04cbfb406eb9191146747bf3fe574dde215/B136-regression.js",
+      "replayBlob": "d95efbba2ed665cb9b860ec2500d9cf10c9de0ce",
+      "oldMetrics": 46,
+      "newMetrics": 51
+    },
+    "native": "NOT_RUN",
+    "full": "NOT_RUN"
+  },
+  "sources": [
+    {
+      "url": "https://assets.rs-online.com/v1699019043/Datasheets/1d1f7d9d16d75b308f71660d0e097d57.pdf",
+      "edition": "2012-09-14",
+      "page": 5,
+      "pageImageReviewed": true,
+      "kind": "manufacturer exact model drawing via distributor mirror"
+    },
+    {
+      "url": "https://assets.rs-online.com/v1699019043/Datasheets/1d1f7d9d16d75b308f71660d0e097d57.pdf",
+      "edition": "2012-09-14",
+      "page": 3,
+      "pageImageReviewed": true,
+      "kind": "historical manufacturer dimension table"
+    },
+    {
+      "url": "https://www.mouser.com/datasheet/3/5917/6/3RV20111JA10_datasheet_en.pdf",
+      "edition": "2026-03-21",
+      "page": 3,
+      "pageImageReviewed": true,
+      "kind": "current manufacturer dimension table"
+    }
+  ],
+  "sourceReview": "Three manufacturer PDF page images reviewed, distributor mirrors; no common datum assumed.",
+  "toolEvidence": {
+    "developmentSourceReads": 1,
+    "developmentSourceCodeUnits": 370332,
+    "deltaCodeUnits": 3569,
+    "sourceBytes": 375417,
+    "notes": "one exact development read; compact output; no oversized binary retry"
+  },
+  "ANAComparison": {
+    "candidate": "a54e8b27e50af782dec6f8efe4bd6cd972885db1",
+    "source": "cfebdddbe9aab6f41d1f805a8896dfc368da18e4",
+    "B128": "exact",
+    "B123_DXF": "32e9d014134835c8896c8c489212f4062070bc31",
+    "B124_STEP": "401a902170b17e5c3c0e8195b6cfb3c67df29bbb",
+    "B125_gate": "b86b66cb4ee0d515ba699f931dd03b0f0f564e9f",
+    "B125_test": "241e2873f5da9f16a5e4decb4fb4a57d43bf12c6",
+    "B129": "not exact/unknown",
+    "packageAcceptance": "not established",
+    "B130": "not exact/unknown",
+    "B131": "not exact/unknown",
+    "B132": "not exact/unknown",
+    "B133": "not exact/unknown",
+    "B134": "not exact/unknown",
+    "B135": "not exact/unknown",
+    "B136": "pending"
+  },
+  "recovery": {
+    "B15": "no new locator; not recovered",
+    "stepZip": "B125 deterministic staging retained; no direct transfer retry",
+    "B131": "prior exact carrier entries preserved; no newly located historical source",
+    "B132": "prior exact carrier entries retained; no newly located historical source",
+    "B133": "prior exact carrier entries retained; no newly located historical source",
+    "B134": "prior exact carrier entries retained; model diameter distinction recovered from manufacturer manuals; no newly located historical project archive",
+    "B135": "prior exact carrier entries retained; manufacturer drawing dimensions added; no newly located historical project archive",
+    "B136": "prior exact carrier entries retained; manufacturer historical dimension discrepancy recovered; no newly located historical project archive"
+  },
+  "dashboard": "no change",
+  "storage": "no change",
+  "offline": "no new dependencies",
+  "package": "ANA owns integration",
+  "openGates": [
+    "native/full",
+    "B15 original ZIP",
+    "direct STEP ZIP transfer",
+    "ANA staging/package acceptance",
+    "physical mounting datum",
+    "independent remote tree/parent"
+  ],
+  "next": "B137: independent manufacturer-backed geometry or evidenced historical recovery; verify ANA reception and package acceptance. LOCKED."
+}
