@@ -1,0 +1,36 @@
+{
+  "schema": "dts-lab-targeted-evidence-v1",
+  "candidate": {
+    "commit": "9fe21078d14a01a889ae199352f3c2704ae657c0",
+    "tree": "dd3c3c2ed619e0156304ca3a4f89f0ae1b933848",
+    "parent": "4e8485a56b6eb5f0518a9483bff012489d7c3377"
+  },
+  "base": {
+    "commit": "4e8485a56b6eb5f0518a9483bff012489d7c3377",
+    "tree": "32ea23518f9fc852c1887a569701cff6d8a3c660"
+  },
+  "method": "actual source in V8 CommonJS and synthetic DOM/VM adapter; not native Node or browser",
+  "baseline": {
+    "transformerPageCallbacksPassed": 1,
+    "newTestFailed": "missing pending measurement explanation; initial test fixture corrected to explicitly select polarity via onchange"
+  },
+  "patched": {
+    "transformerPageCallbacksPassed": 2,
+    "modelTestsPassed": 15,
+    "newRegression": "pending, stop before measure, recorded, historical, new start, interlock before/after record, reset"
+  },
+  "sourceReadback": {
+    "passed": 2,
+    "total": 2,
+    "kind": "blob SHA"
+  },
+  "ana": {
+    "candidate": "9e1cbb9a2a5662a90ef769b5929711d743cf454e",
+    "received": "3cab6f850c85b24c26bac3bf02a9ac26d227c708",
+    "pending": 11,
+    "baselineMatches": 10,
+    "newTestAbsent": true
+  },
+  "native": "NOT_RUN",
+  "fullRegression": "NOT_RUN"
+}
