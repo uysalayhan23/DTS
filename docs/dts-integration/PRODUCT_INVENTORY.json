@@ -461,6 +461,77 @@
     }
   ],
   "latestLaneIntake": {
+    "candidate": "d763a9e6c999548a57881ba784e2257a33c67761",
+    "history": "docs/dts-integration/ANA/history/d763a9e6c999548a57881ba784e2257a33c67761.json",
+    "received": {
+      "LAB": "c080637ae2b7339f3b347b0b741eb0149a8f4935",
+      "SEN": "cfef832f7cf7add9a82dc7966260fad6ae4983f7",
+      "SEC": "c31db4efc3f83e0809089d2b03f307e076cd794a",
+      "SCALE": "3d21d04cbfb406eb9191146747bf3fe574dde215",
+      "TUTORIAL": "41b1430a7891d29b94216f3a0df3338a8ce1e209"
+    },
+    "partialTUTORIAL": null,
+    "tutorialReceipt": {
+      "source": "41b1430a7891d29b94216f3a0df3338a8ce1e209",
+      "scope": "ANA 703 TUTORIAL B62–B68 seven-commit exact A23 append; 1 specialist blob and 3 minimal ANA cache-chain/loader adaptations. 61/61 exact layer identities and real ordered 1 base + 60 lazy loads in V8 synthetic DOM. 216/216 source/record/loader/coach checks and 29/29 numerical analytic checks = 245/245. Exactly 18 existing byId lessons changed, only explanation, beginnerSteps and batch-specific metadata; all projects, steps, quizzes, prefixes and other 1638 byId lessons exact. 1655 array/1656 byId stable. Old B61 source and stale cache rejected. No new source-topology/textbook-page/native/physical acceptance. First comparison used stale bundle A23; 179/186 not credited, replaced with exact ANA 702 source comparison.",
+      "conflicts": [],
+      "sharedOwnershipResolved": [
+        {
+          "path": "dist/app.js",
+          "base": "ab5de52067b28f1050a228709d9af0c5e20a694a",
+          "ana": "b92f0d228ed89fabd4221173f23f2c2980f08253",
+          "tutorial": "961b4b97a06f51938a07d5101649be1c537233a8",
+          "identicalHunks": 6,
+          "anaAdditionalHunks": 2
+        },
+        {
+          "path": "dist/arduino-library.js",
+          "base": "cda60d36b207d2b96f5fa2d190cc2545e239f7e6",
+          "ana": "42d5d95c283992b319e4e6e7dcea882e5ef1c802",
+          "tutorial": "946241822f515a112e77790925bbc23c3789b4b2",
+          "identicalHunks": 7,
+          "anaAdditionalHunks": 1
+        }
+      ],
+      "reportedSpecialistCandidates": 1212,
+      "sourceBasedAcceptedIncrement": 0,
+      "fullReceipt": false,
+      "sourceCoverage": "Exact B62–B68 A23 delta and 61/61 final integrated layer identities, 18 unchanged-topology existing IDs; independent curriculum/source acceptance open.",
+      "fullReceiptMeaning": "NOT full independent ANA curriculum or release acceptance.",
+      "reportedCountBasis": "Specialist B61 936+276=1212; 444 remaining; no independent topology credit.",
+      "previousReceipt": {
+        "source": "a949bf8827a4c1be0d5730b776419da875f2c93a",
+        "history": "docs/dts-integration/ANA/history/75544687c3213ccf43ba3e0d06f91ae628bca2cf.json"
+      }
+    },
+    "scope": "ANA 703 TUTORIAL B62–B68 seven-commit exact A23 append; 1 specialist blob and 3 minimal ANA cache-chain/loader adaptations. 61/61 exact layer identities and real ordered 1 base + 60 lazy loads in V8 synthetic DOM. 216/216 source/record/loader/coach checks and 29/29 numerical analytic checks = 245/245. Exactly 18 existing byId lessons changed, only explanation, beginnerSteps and batch-specific metadata; all projects, steps, quizzes, prefixes and other 1638 byId lessons exact. 1655 array/1656 byId stable. Old B61 source and stale cache rejected. No new source-topology/textbook-page/native/physical acceptance. First comparison used stale bundle A23; 179/186 not credited, replaced with exact ANA 702 source comparison.",
+    "exact": 1,
+    "adapted": 3,
+    "native": "NOT_RUN",
+    "anchors": [
+      {
+        "path": "dist/tutorial-a23-practice-repair.js",
+        "sha": "d2a9357e026a0aea34201614833a6194ebbe9766",
+        "anchor": "docs/dts-integration/ANA/carriers/d763a9e6c999548a57881ba784e2257a33c67761/d2a9357e026a0aea34201614833a6194ebbe9766.blob"
+      },
+      {
+        "path": "dist/tutorial-mode.js",
+        "sha": "7a5922aadc3b416bcc37acd207cc250ace8a2ba4",
+        "anchor": "docs/dts-integration/ANA/carriers/d763a9e6c999548a57881ba784e2257a33c67761/7a5922aadc3b416bcc37acd207cc250ace8a2ba4.blob"
+      },
+      {
+        "path": "dist/tutorial-bootstrap.js",
+        "sha": "594e6e90c1e333e9db8b8b2a53ca1d8c65be83d9",
+        "anchor": "docs/dts-integration/ANA/carriers/d763a9e6c999548a57881ba784e2257a33c67761/594e6e90c1e333e9db8b8b2a53ca1d8c65be83d9.blob"
+      },
+      {
+        "path": "dist/index.html",
+        "sha": "096cc48db63e890a87e5f887579961e8362d8baf",
+        "anchor": "docs/dts-integration/ANA/carriers/d763a9e6c999548a57881ba784e2257a33c67761/096cc48db63e890a87e5f887579961e8362d8baf.blob"
+      }
+    ]
+  },
+  "previousLaneIntake": {
     "candidate": "d7ce4f8451cb34d4ef05e35652f29ba8d8f5f68c",
     "history": "docs/dts-integration/ANA/history/d7ce4f8451cb34d4ef05e35652f29ba8d8f5f68c.json",
     "received": {
@@ -513,97 +584,6 @@
         "path": "dist/physical-metadata.js",
         "sha": "425a106d47a864587eff56a05eb5a0e499a8944a",
         "anchor": "docs/dts-integration/ANA/carriers/d7ce4f8451cb34d4ef05e35652f29ba8d8f5f68c/425a106d47a864587eff56a05eb5a0e499a8944a.blob"
-      }
-    ]
-  },
-  "previousLaneIntake": {
-    "candidate": "a54e8b27e50af782dec6f8efe4bd6cd972885db1",
-    "history": "docs/dts-integration/ANA/history/a54e8b27e50af782dec6f8efe4bd6cd972885db1.json",
-    "received": {
-      "LAB": "c080637ae2b7339f3b347b0b741eb0149a8f4935",
-      "SEN": "cfef832f7cf7add9a82dc7966260fad6ae4983f7",
-      "SEC": "c31db4efc3f83e0809089d2b03f307e076cd794a",
-      "SCALE": "46fa3acdd8748a775d0723286a3649dbcf583990",
-      "TUTORIAL": "a949bf8827a4c1be0d5730b776419da875f2c93a"
-    },
-    "partialTUTORIAL": null,
-    "tutorialReceipt": {
-      "source": "a949bf8827a4c1be0d5730b776419da875f2c93a",
-      "scope": "TUTORIAL B59–B61 three-commit exact A23 append; 1 specialist blob and 3 minimal ANA cache-chain/loader adaptations. 61/61 exact source identities and actual lazy load in V8 DOM adapter, 107/107 accepted targeted checks (81 staged analytic/record checks + 26 actual loader/render/cache checks). Seven previously counted opamp lessons improved, all other records unchanged, protected project fields intact, 1655 array/1656 byId stable. B61 absence and old cache token rejected. Initial HTML direct-script expectation wrong; actual lazy loader order verified. No new textbook-page, source-topology or native/physical acceptance credit.",
-      "conflicts": [],
-      "sharedOwnershipResolved": [
-        {
-          "path": "dist/app.js",
-          "base": "ab5de52067b28f1050a228709d9af0c5e20a694a",
-          "ana": "b92f0d228ed89fabd4221173f23f2c2980f08253",
-          "tutorial": "961b4b97a06f51938a07d5101649be1c537233a8",
-          "identicalHunks": 6,
-          "anaAdditionalHunks": 2
-        },
-        {
-          "path": "dist/arduino-library.js",
-          "base": "cda60d36b207d2b96f5fa2d190cc2545e239f7e6",
-          "ana": "42d5d95c283992b319e4e6e7dcea882e5ef1c802",
-          "tutorial": "946241822f515a112e77790925bbc23c3789b4b2",
-          "identicalHunks": 7,
-          "anaAdditionalHunks": 1
-        }
-      ],
-      "reportedSpecialistCandidates": 1212,
-      "sourceBasedAcceptedIncrement": 0,
-      "fullReceipt": false,
-      "sourceCoverage": "Exact B59–B61 A23 delta, 61/61 final integrated layer identities and actual ordered lazy execution; 7 unchanged-topology existing IDs. Independent curriculum/source acceptance remains open.",
-      "fullReceiptMeaning": "NOT full independent ANA curriculum or release acceptance.",
-      "reportedCountBasis": "Specialist B61 936+276=1212; 444 remaining; no independent topology credit.",
-      "previousReceipt": {
-        "source": "1b91d5fffd3243ac61b760df344d13007dde023f",
-        "history": "docs/dts-integration/ANA/history/9d238d4216b1816c9b2facd31591e55bd765e570.json"
-      }
-    },
-    "scope": "ANA 701 SEC four-commit cumulative exact intake: 8 paths (5 runtime replacements, 3 new original tests), 16/16 original targeted suites, 190/190 cases, 935/935 assertions, 59/59 local script references across access/intrusion/studio. 18 new cases/61 checks. V8 actual integrated sources with CommonJS/assert/fs/path and original synthetic DOM fixtures; JSON-only structuredClone adapter for exported project fixture. No native/full or physical acceptance. Historical R27 and older affected regression remain open.",
-    "exact": 8,
-    "adapted": 0,
-    "native": "NOT_RUN",
-    "anchors": [
-      {
-        "path": "dist/security-access.js",
-        "sha": "099f755e13f6def1b37345aac0bdde2fa38d6eac",
-        "anchor": "docs/dts-integration/ANA/carriers/a54e8b27e50af782dec6f8efe4bd6cd972885db1/099f755e13f6def1b37345aac0bdde2fa38d6eac.blob"
-      },
-      {
-        "path": "dist/security-animation-teaching.js",
-        "sha": "af7fb1cb7345b49b574b904f60ddb953cb2e954b",
-        "anchor": "docs/dts-integration/ANA/carriers/a54e8b27e50af782dec6f8efe4bd6cd972885db1/af7fb1cb7345b49b574b904f60ddb953cb2e954b.blob"
-      },
-      {
-        "path": "dist/security-intrusion-atlas.js",
-        "sha": "b9d18458d556b02e73c29bb1a5878dc60ff91380",
-        "anchor": "docs/dts-integration/ANA/carriers/a54e8b27e50af782dec6f8efe4bd6cd972885db1/b9d18458d556b02e73c29bb1a5878dc60ff91380.blob"
-      },
-      {
-        "path": "dist/security-intrusion.js",
-        "sha": "c5c91e5f26425038de5a03038e025d96dce71887",
-        "anchor": "docs/dts-integration/ANA/carriers/a54e8b27e50af782dec6f8efe4bd6cd972885db1/c5c91e5f26425038de5a03038e025d96dce71887.blob"
-      },
-      {
-        "path": "dist/security-studio.js",
-        "sha": "907fa0eac617278935092cbb942460d08fb53653",
-        "anchor": "docs/dts-integration/ANA/carriers/a54e8b27e50af782dec6f8efe4bd6cd972885db1/907fa0eac617278935092cbb942460d08fb53653.blob"
-      },
-      {
-        "path": "tests/security-access-fire-live-ownership.test.cjs",
-        "sha": "bd62bd11eb159f7452cd7ecaf56d743a921c0855",
-        "anchor": "docs/dts-integration/ANA/carriers/a54e8b27e50af782dec6f8efe4bd6cd972885db1/bd62bd11eb159f7452cd7ecaf56d743a921c0855.blob"
-      },
-      {
-        "path": "tests/security-measurement-animation-ownership.test.cjs",
-        "sha": "dd79f167a21880023f66221c41d98ab70995482e",
-        "anchor": "docs/dts-integration/ANA/carriers/a54e8b27e50af782dec6f8efe4bd6cd972885db1/dd79f167a21880023f66221c41d98ab70995482e.blob"
-      },
-      {
-        "path": "tests/security-pause-persistent-lifecycle.test.cjs",
-        "sha": "9e2e60c66f503c2d39988bced2e8042cdf532da5",
-        "anchor": "docs/dts-integration/ANA/carriers/a54e8b27e50af782dec6f8efe4bd6cd972885db1/9e2e60c66f503c2d39988bced2e8042cdf532da5.blob"
       }
     ]
   }
