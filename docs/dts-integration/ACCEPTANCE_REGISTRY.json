@@ -1,7 +1,7 @@
 {
   "schema": "dts-acceptance-v1",
   "owner": "ANA",
-  "candidate": "e4b5ec1078efb012dff73a77735baf212ccd796f",
+  "candidate": "83906780936d0348c450a0a5c400ad886e79f1b3",
   "historical": {
     "R60": "isolated Windows 10/10; see qa/ana-r60-remote/R60-FINAL-ACCEPTANCE.md",
     "LAB": "13755 historical targeted"
@@ -1600,6 +1600,100 @@
       },
       "native": "NOT_RUN",
       "full": "NOT_RUN"
+    },
+    "ana695SEN": {
+      "source": "92bea8f5b9c208c14042d989fda8b8d6b98d01b9",
+      "sourceTree": "d95412cd8c7e5793ca462af4807a67cd8f0baa14",
+      "sourceParent": "1e941efa74c97aaf8d20a2c7e772a60b3280c8c6",
+      "sourceManifest": "7cbbcd38064e649e0dcf55a15d19a3aa7835d1e5",
+      "previousReceived": "ec74022d2cb25f49cc4336eab4450b85943dcd84",
+      "sourceLatestAtWrite": "92bea8f5b9c208c14042d989fda8b8d6b98d01b9",
+      "suites": {
+        "pass": 19,
+        "totalExecuted": 19,
+        "newPass": 9,
+        "newTotal": 9,
+        "relatedRemaining": 16
+      },
+      "assertions": {
+        "pass": 70754,
+        "total": 70754,
+        "new": 3243
+      },
+      "details": {
+        "calibrationGuard": 76,
+        "fusionFinite": 84,
+        "matchInput": 2234,
+        "qualifyFinite": 27,
+        "structureGuard": 290,
+        "contextGuard": 69,
+        "referenceBudgetInput": 64,
+        "requiredReplay": 153,
+        "sourceMetadata": 246,
+        "budgetProof": 10056,
+        "matchReplay": 9554,
+        "packetProof": 17863,
+        "referenceBudget": 13853,
+        "qualityContinuity": 2597,
+        "consensusInput": 2786,
+        "packetInput": 2237,
+        "asymmetryAudit": 3204,
+        "majorityProof": 3426,
+        "consensusBoundNegative": 1935
+      },
+      "method": "Actual final candidate source and original test suites; V8 CommonJS/assert/fs/path adapters. First dependency closure omitted R17 and lower chain: zero checks, recovered. Asymmetry first group passed 3198 checks before missing R22 UI adapter dependency, full rerun 3204 passed; incomplete run excluded from accepted totals. Source metadata replay call count 1. No new native or full acceptance.",
+      "treeProof": {
+        "rootChanged": [
+          "dist",
+          "tests"
+        ],
+        "distEntries": [
+          662,
+          662
+        ],
+        "testEntries": [
+          1229,
+          1238
+        ],
+        "expectedActualPaths": 11,
+        "modeTypeShaMismatch": 0,
+        "baseDeltaIncrease": 9
+      },
+      "optimization": {
+        "testFetchGroups": [
+          {
+            "reads": 19,
+            "utf16": 108384
+          },
+          {
+            "reads": 19,
+            "utf16": 123746
+          },
+          {
+            "reads": 19,
+            "utf16": 126520
+          },
+          {
+            "reads": 19,
+            "utf16": 122027
+          },
+          {
+            "reads": 19,
+            "utf16": 133142
+          }
+        ],
+        "testFetchSubtotal": {
+          "reads": 95,
+          "utf16": 613819
+        },
+        "initialFailedGroup": {
+          "reads": 16,
+          "utf16": 101562
+        },
+        "note": "Fourth group includes incomplete asymmetry attempt. Discovery, metadata, tree verification, and readback are outside these measured subsets. No fabricated savings claim."
+      },
+      "native": "NOT_RUN",
+      "full": "NOT_RUN"
     }
   },
   "gates": {
@@ -1611,5 +1705,5 @@
     "windowsEdge": "NOT_RUN",
     "publication": "NOT_DONE"
   },
-  "notes": "5523 files; 377 distinct paths; 550 operations; SCALE 1561/1561 targeted V8 checks, 173 definitions. Full/native gates NOT_RUN.\n571 candidate: 5535 files; 390 distinct paths; 571 operations; SEN 12/12 targeted suites, 530392 assertions PASS; full/native gates NOT_RUN.\n582 candidate: 5535 files; 394 distinct paths; 582 operations; SEC 74/74 targeted cases, 10468 assertions; full/native gates NOT_RUN.\n584 candidate: 5535 files; 394 distinct paths; 584 operations; SCALE 1598/1598 targeted V8 checks, 176 definitions; full/native gates NOT_RUN.\n595 candidate: 5537 files; 396 distinct paths; 595 operations; LAB 6/6 targeted V8 suites, 1692/1692 assertions; full/native gates NOT_RUN.\n598 candidate: 5537 files, 396 distinct paths, 598 operations; LAB 309/309 targeted V8 assertions, UI syntax only; native/full gates NOT_RUN.\n605 candidate: 5537 files, 402 distinct paths, 605 operations; TUTORIAL 71/71 limited fixture and guard checks, 6/6 syntax; full ordered loader/native NOT_RUN; shared app/Arduino conflicts open.\n609 candidate: 5537 files, 402 distinct paths, 609 operations; 88/88 limited fixture/guard/source checks. Full ordered loader blocked by tool-call limit. No native/full acceptance; shared ownership source coverage resolved.\n613 candidate: 5537 files, 402 distinct paths, 613 operations; 65/65 exact source identity, 60/60 dynamic curriculum layers, 181/181 actual registry checks; full TUTORIAL source receipt, native/full product acceptance NOT_RUN.\n618 candidate: 5537 files, 402 distinct paths, 618 operations; five exact LAB replacements, 473/473 targeted assertions, 6/6 synthetic DOM cases, native/full NOT_RUN.\n656 candidate: 5557 files, 425 distinct paths, 656 operations; 38 exact SEN changes, 20/20 new suites and 1621570/1621570 assertions; older affected regression and full/native gates NOT_RUN.\n677 candidate: 5559 files, 427 distinct paths, 677 operations; 21 exact SEC changes, 11/11 suites, 47/47 cases, 8357/8357 assertions; older affected regression and full/native gates NOT_RUN.\n679 candidate: 5559 files, 427 distinct paths, 679 operations; one exact SCALE source plus ANA cache token, 6026/6026 targeted checks, 2 original suites PASS; terminal scale consistency dependency closure and native/full acceptance NOT_RUN.\nTUTORIAL B37–B40: 5559 files, 427 distinct paths, 683 cumulative operations; 62/62 hashes, 61/61 ordered V8, 20 new layer record applications. Native/full and original suites NOT_RUN.\n681 candidate: 5560 files, 428 distinct paths, 696 cumulative operations; LAB 13 exact paths, 29/29 cases and 293/293 targeted checks in V8 synthetic DOM; native/full gates NOT_RUN.\n682 candidate: 5564 files, 432 distinct paths, 704 cumulative operations; SEN V103 8 exact paths, four new suites 51326/51326, four older R23 suites 13663/13663, 92/92 display checks and 6831/6831 consensus proof checks on unchanged V102/V103 model. Remaining affected regression/native/full NOT_RUN.\n683 candidate: 5564 files, 432 distinct paths, 712 cumulative operations; SEC 8 exact replacements, four suites, 36/36 cases, 1323/1323 checks; 8/8 syntax and 29/29 local script paths. Other affected SEC regression/native/full NOT_RUN.\n684 candidate: 5564 files, 432 distinct paths, 714 cumulative operations; SCALE B99–B110 exact physical metadata plus ANA cache revision: DXF centre diagonal, finite geometry guards, archived member/archive provenance, validated source index, reference comparison and point-pair provenance. V8: 318 B109 independent, 54 original inspector assertions (window adapter), 632 B110 independent; 1004 checks total across intermediate and final source. No new CAD review, zero physical/coordinate credit, full/native NOT_RUN.\n685 candidate: 5564 files, 432 distinct paths, 718 cumulative operations; TUTORIAL B41–B48 exact cumulative A23 source plus 3 ANA loader/cache adaptations; 60 unchanged curriculum layer identities against B47 (B48 diff only A23), 56 record applications across 54 distinct IDs; 580 B41–B47 and 82 B48 embedded expected-snapshot fixture checks, 19 final production loader synthetic marker checks, 681 total. All 4 candidate paths read back, 3 cache links and previous SCALE token preserved. Specialist B48 reports 61/61 ordered V8 and 1207/1656 candidates; not independently replayed full registry here. Source topology equivalence, independent full ordered replay, original suites and full/native gates remain open.\n686 candidate: 5567 files, 435 distinct paths, 724 cumulative operations; LAB latest equals ANA receipt 12e8d75a0fd741cb68e636aef7e71691d762263b; no repeated intake. SEN V104–V107 exact six paths, three added and three replaced; majority proof, persistent group UI, invalid input/decision guards. Seven original suites on final V107: 61278/61278 assertions using V8 with real ANA model dependencies and synthetic DOM/fs/path/assert adapters; majority proof 3426, UI 6087 (1027 decisions, 2227 groups, 13 scenarios), negative 439 (32 cases), budget 10056, match replay 9554, packet proof 17863, reference budget 13853. Five JS syntax checks and six exact candidate blobs. Native and remaining affected regression NOT_RUN.\n689: 1 exact replacement, 713/713 targeted V8 fixture assertions; independent ordered and native acceptance NOT_RUN.\n690: 4 replacements, 2 additions; 5163/5163 targeted checks (SEN 5023 previous turn, LAB 140 this turn); full/native NOT_RUN.\n691: 14 exact replacements; 31/31 targeted V8 cases, 6588/6588 checks; full/native NOT_RUN.\n692: 153/153 independent targeted V8 checks, original inspector adapter window.DTSArduinoLibrary corrected; full/native NOT_RUN.\n693: 585/585 targeted V8 checks; source fixture guard tests, not independent ordered registry execution; full/native NOT_RUN.\n694: LAB five-commit cumulative EDU13 lifecycle intake: 11 exact paths (6 runtime, 2 updated and 3 added tests), 23/23 targeted cases, 289/289 assertions including 10 hook checks; V8 synthetic DOM/CommonJS/fs/path/vm/assert adapter; full/native NOT_RUN."
+  "notes": "5523 files; 377 distinct paths; 550 operations; SCALE 1561/1561 targeted V8 checks, 173 definitions. Full/native gates NOT_RUN.\n571 candidate: 5535 files; 390 distinct paths; 571 operations; SEN 12/12 targeted suites, 530392 assertions PASS; full/native gates NOT_RUN.\n582 candidate: 5535 files; 394 distinct paths; 582 operations; SEC 74/74 targeted cases, 10468 assertions; full/native gates NOT_RUN.\n584 candidate: 5535 files; 394 distinct paths; 584 operations; SCALE 1598/1598 targeted V8 checks, 176 definitions; full/native gates NOT_RUN.\n595 candidate: 5537 files; 396 distinct paths; 595 operations; LAB 6/6 targeted V8 suites, 1692/1692 assertions; full/native gates NOT_RUN.\n598 candidate: 5537 files, 396 distinct paths, 598 operations; LAB 309/309 targeted V8 assertions, UI syntax only; native/full gates NOT_RUN.\n605 candidate: 5537 files, 402 distinct paths, 605 operations; TUTORIAL 71/71 limited fixture and guard checks, 6/6 syntax; full ordered loader/native NOT_RUN; shared app/Arduino conflicts open.\n609 candidate: 5537 files, 402 distinct paths, 609 operations; 88/88 limited fixture/guard/source checks. Full ordered loader blocked by tool-call limit. No native/full acceptance; shared ownership source coverage resolved.\n613 candidate: 5537 files, 402 distinct paths, 613 operations; 65/65 exact source identity, 60/60 dynamic curriculum layers, 181/181 actual registry checks; full TUTORIAL source receipt, native/full product acceptance NOT_RUN.\n618 candidate: 5537 files, 402 distinct paths, 618 operations; five exact LAB replacements, 473/473 targeted assertions, 6/6 synthetic DOM cases, native/full NOT_RUN.\n656 candidate: 5557 files, 425 distinct paths, 656 operations; 38 exact SEN changes, 20/20 new suites and 1621570/1621570 assertions; older affected regression and full/native gates NOT_RUN.\n677 candidate: 5559 files, 427 distinct paths, 677 operations; 21 exact SEC changes, 11/11 suites, 47/47 cases, 8357/8357 assertions; older affected regression and full/native gates NOT_RUN.\n679 candidate: 5559 files, 427 distinct paths, 679 operations; one exact SCALE source plus ANA cache token, 6026/6026 targeted checks, 2 original suites PASS; terminal scale consistency dependency closure and native/full acceptance NOT_RUN.\nTUTORIAL B37–B40: 5559 files, 427 distinct paths, 683 cumulative operations; 62/62 hashes, 61/61 ordered V8, 20 new layer record applications. Native/full and original suites NOT_RUN.\n681 candidate: 5560 files, 428 distinct paths, 696 cumulative operations; LAB 13 exact paths, 29/29 cases and 293/293 targeted checks in V8 synthetic DOM; native/full gates NOT_RUN.\n682 candidate: 5564 files, 432 distinct paths, 704 cumulative operations; SEN V103 8 exact paths, four new suites 51326/51326, four older R23 suites 13663/13663, 92/92 display checks and 6831/6831 consensus proof checks on unchanged V102/V103 model. Remaining affected regression/native/full NOT_RUN.\n683 candidate: 5564 files, 432 distinct paths, 712 cumulative operations; SEC 8 exact replacements, four suites, 36/36 cases, 1323/1323 checks; 8/8 syntax and 29/29 local script paths. Other affected SEC regression/native/full NOT_RUN.\n684 candidate: 5564 files, 432 distinct paths, 714 cumulative operations; SCALE B99–B110 exact physical metadata plus ANA cache revision: DXF centre diagonal, finite geometry guards, archived member/archive provenance, validated source index, reference comparison and point-pair provenance. V8: 318 B109 independent, 54 original inspector assertions (window adapter), 632 B110 independent; 1004 checks total across intermediate and final source. No new CAD review, zero physical/coordinate credit, full/native NOT_RUN.\n685 candidate: 5564 files, 432 distinct paths, 718 cumulative operations; TUTORIAL B41–B48 exact cumulative A23 source plus 3 ANA loader/cache adaptations; 60 unchanged curriculum layer identities against B47 (B48 diff only A23), 56 record applications across 54 distinct IDs; 580 B41–B47 and 82 B48 embedded expected-snapshot fixture checks, 19 final production loader synthetic marker checks, 681 total. All 4 candidate paths read back, 3 cache links and previous SCALE token preserved. Specialist B48 reports 61/61 ordered V8 and 1207/1656 candidates; not independently replayed full registry here. Source topology equivalence, independent full ordered replay, original suites and full/native gates remain open.\n686 candidate: 5567 files, 435 distinct paths, 724 cumulative operations; LAB latest equals ANA receipt 12e8d75a0fd741cb68e636aef7e71691d762263b; no repeated intake. SEN V104–V107 exact six paths, three added and three replaced; majority proof, persistent group UI, invalid input/decision guards. Seven original suites on final V107: 61278/61278 assertions using V8 with real ANA model dependencies and synthetic DOM/fs/path/assert adapters; majority proof 3426, UI 6087 (1027 decisions, 2227 groups, 13 scenarios), negative 439 (32 cases), budget 10056, match replay 9554, packet proof 17863, reference budget 13853. Five JS syntax checks and six exact candidate blobs. Native and remaining affected regression NOT_RUN.\n689: 1 exact replacement, 713/713 targeted V8 fixture assertions; independent ordered and native acceptance NOT_RUN.\n690: 4 replacements, 2 additions; 5163/5163 targeted checks (SEN 5023 previous turn, LAB 140 this turn); full/native NOT_RUN.\n691: 14 exact replacements; 31/31 targeted V8 cases, 6588/6588 checks; full/native NOT_RUN.\n692: 153/153 independent targeted V8 checks, original inspector adapter window.DTSArduinoLibrary corrected; full/native NOT_RUN.\n693: 585/585 targeted V8 checks; source fixture guard tests, not independent ordered registry execution; full/native NOT_RUN.\n694: LAB five-commit cumulative EDU13 lifecycle intake: 11 exact paths (6 runtime, 2 updated and 3 added tests), 23/23 targeted cases, 289/289 assertions including 10 hook checks; V8 synthetic DOM/CommonJS/fs/path/vm/assert adapter; full/native NOT_RUN.\n695: SEN V111–V119 nine-commit cumulative intake: 11 exact paths, 2 runtime replacements and 9 new original tests. All 19 executed original targeted suites PASS, 70754 assertions; nine new 3243; reference/match/packet/budget 51326; quality continuity 2597; consensus input 2786; packet input 2237; asymmetry 3204; majority proof 3426; consensus bound 1935. V8 CommonJS/assert/fs/path adapters, no native claim. 16 remaining related R21–R23 suites and full/native gates open."
 }
