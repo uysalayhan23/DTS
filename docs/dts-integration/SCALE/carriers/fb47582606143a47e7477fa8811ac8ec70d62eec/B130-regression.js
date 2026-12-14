@@ -1,0 +1,18 @@
+// B130 replay: invoke exported function with exact B129 and B130 source strings.
+module.exports=(function(oldSource,newSource){
+function load(src){const m={exports:{}};new Function('module',src)(m);return m.exports}
+const before=load(oldSource),after=load(newSource),space={version:'workspace-space-v1',sceneUnitsPerMm:2,widthScene:6400,heightScene:4200,widthMm:3200,heightMm:2100},d={id:'thermal-magnetic',siemensPhoto:'3RV2011-1JA10'},opts={mode:'registered-product-envelope-v1'},sel={mode:'registered-product-envelope'},eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+let pass=0,fail=[];function check(x,label){if(x)pass++;else fail.push(label)}
+const a=before.registeredProductEnvelopeReference(d,space,opts),b=after.registeredProductEnvelopeReference(d,space,opts);
+check(!!a&&!!b,'reference');check(b?.motorSpacing?.contexts?.length===6,'six contexts');
+for(let i=0;i<6;i++){const o=a.motorSpacing.contexts[i],v=b.motorSpacing.contexts[i],{depthViews,...rest}=v;check(eq(o,rest),'B129 context '+i);check(i<4?depthViews===null:!!depthViews,'depth availability '+i);if(depthViews){check(eq(depthViews.side,{widthMm:97,heightMm:197,axes:['depth','height']}),'side '+i);check(eq(depthViews.top,{widthMm:105,heightMm:97,axes:['width','depth']}),'top '+i);check(Object.isFrozen(depthViews)&&Object.isFrozen(depthViews.side)&&Object.isFrozen(depthViews.top.axes),'frozen '+i);check(depthViews.referenceOnly&&!depthViews.physicalBindingAllowed&&depthViews.coordinateCredit===0,'credit '+i)}}
+const ma=before.materialInspectionMetrics(d,space,sel),mb=after.materialInspectionMetrics(d,space,sel);
+check(ma.status==='reference'&&mb.status==='reference','metric status');check(mb.metrics.length===ma.metrics.length+8,'eight metrics');
+for(const v of ma.metrics)check(eq(v,mb.metrics.find(q=>q.id===v.id)),'old metric '+v.id);
+for(const ctx of b.motorSpacing.contexts){for(const [k,n] of [['side-depth',97],['side-height',197],['top-width',105],['top-depth',97]]){const id='3rv-'+ctx.id+'-'+k,v=mb.metrics.find(q=>q.id===id);check(ctx.voltage===690?!!v&&v.valueMm===n&&v.valueScene===2*n&&v.referenceOnly===true&&v.documentarySources?.[0]?.page===3:v===undefined,id)}}
+const svg=after.registeredProductEnvelopeMarkup(d,space,opts);check((svg.match(/data-3rv-depth-context=/g)||[]).length===4,'four rectangles');check((svg.match(/data-3rv-context=/g)||[]).length===6,'six old rectangles');check(!/data-3rv-depth-context="(?:400|500)/.test(svg),'no unknown rectangles');check(!/NaN|Infinity|undefined/.test(svg),'finite markup');
+for(const locale of ['tr','en']){const report=after.materialInspectionReport(d,space,sel,{locale});check(report.status==='reference',locale+' report');const state=after.materialInspectorState(d,space,{key:'registered:body',locale});check(state.status==='preview'&&state.previewMarkup===svg,locale+' inspector')}
+check(after.registeredProductEnvelopeReference({...d,siemensPhoto:'wrong'},space,opts)===null,'wrong article');check(after.registeredProductEnvelopeReference(d,{...space,sceneUnitsPerMm:3},opts)===null,'wrong scale');
+for(const [id,m] of Object.entries(before.componentMap)){const f={id,[m.assetIdentityField||'materialAsset']:m.assetIdentityValue||m.assetKey};check(eq(before.get(f),after.get(f)),'record '+id);if(id!==d.id){check(eq(before.registeredProductEnvelopeReference(f,space,opts),after.registeredProductEnvelopeReference(f,space,opts)),'reference '+id);check(before.registeredProductEnvelopeMarkup(f,space,opts)===after.registeredProductEnvelopeMarkup(f,space,opts),'SVG '+id)}}
+return {pass,total:pass+fail.length,fail,oldMetrics:ma.metrics.length,newMetrics:mb.metrics.length}
+});
