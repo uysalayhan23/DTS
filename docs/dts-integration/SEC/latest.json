@@ -4,23 +4,23 @@
   "owner": "Güvenlik sistemleri akademisi ve runtime",
   "status": "ADAY",
   "candidate": {
-    "commit": "8fe953d513245d2fb9b06c6b551dc1f67d7a7bd7",
-    "tree": "c1f71150de66e263a96ba7a7c0f67596d5881e66",
-    "parent": "20f80c37d4882885c9f12392a51464b942db15ce"
+    "commit": "94d2cd2584bb8bea48f6e746d315f2bc08e3adb7",
+    "tree": "cea7fb5b5674193538d304393bb54e74f1da0b3e",
+    "parent": "8fe953d513245d2fb9b06c6b551dc1f67d7a7bd7"
   },
-  "history": "docs/dts-integration/SEC/history/8fe953d513245d2fb9b06c6b551dc1f67d7a7bd7.json",
-  "historyBlob": "223da2dfa06db6262d37225837e01e2b68d5c136",
-  "deltaCount": 92,
+  "history": "docs/dts-integration/SEC/history/94d2cd2584bb8bea48f6e746d315f2bc08e3adb7.json",
+  "historyBlob": "fa33f0ba4320703083e475c827a76bf595fa18ab",
+  "deltaCount": 93,
   "base": {
     "commit": "762ba4eb1320c2cb7872257cf711b033be85d235",
     "tree": "8b752f592dccf10530cbe4873db30c9eff61c26d"
   },
   "receivedIn": null,
-  "next": "Audit Fire conventional multi-zone, diode/remote indicator, zone/notification and cable-terminal model original regressions; preserve supervision timing, historical Atlas exact fixture and R27/ANA/native gates.",
+  "next": "Audit Fire project persistence, panel/profile transition, fault lifecycle and remaining cable/terminal geometry regressions; investigate historical Atlas exact 9-case fixture only on new source evidence; retain R27/ANA/native gates.",
   "preservation": {
     "archive": null,
     "sha256": null,
-    "locator": "92 cumulative exact paths; 91 inherited anchors verified; 2 new carriers.",
+    "locator": "93 cumulative exact paths; 92 inherited anchors verified; 2 new carriers.",
     "manifest": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/manifest.json",
     "manifestBlob": "d0915979c471d95ef024dc52e68fe559a8bf1f06",
     "anchors": [
@@ -211,8 +211,8 @@
       },
       {
         "path": "dist/security-studio-model.js",
-        "sha": "6c632bbc5fd890e7596ff784437f7bc7e7c54a9c",
-        "anchor": "docs/dts-integration/SEC/carriers/8fe953d513245d2fb9b06c6b551dc1f67d7a7bd7/6c632bbc5fd890e7596ff784437f7bc7e7c54a9c.blob"
+        "sha": "0621ccd323086259771c2da997338f53e40b4b01",
+        "anchor": "docs/dts-integration/SEC/carriers/94d2cd2584bb8bea48f6e746d315f2bc08e3adb7/0621ccd323086259771c2da997338f53e40b4b01.blob"
       },
       {
         "path": "dist/security-studio.js",
@@ -430,6 +430,11 @@
         "anchor": "docs/dts-integration/SEC/carriers/958140d9a0629f4f2ef02fd807e0b44783bc3261/11353fdb7263cafeb60d85c3198849461847b898.blob"
       },
       {
+        "path": "tests/security-fire-conventional-integrity.test.cjs",
+        "sha": "de9aced9ebb2c7d3010cd0b59723ba0e6f647ccb",
+        "anchor": "docs/dts-integration/SEC/carriers/94d2cd2584bb8bea48f6e746d315f2bc08e3adb7/de9aced9ebb2c7d3010cd0b59723ba0e6f647ccb.blob"
+      },
+      {
         "path": "tests/security-fire-loop-integrity.test.cjs",
         "sha": "2746e4d0278ed75126531019d9a6db2411e182b6",
         "anchor": "docs/dts-integration/SEC/carriers/20f80c37d4882885c9f12392a51464b942db15ce/2746e4d0278ed75126531019d9a6db2411e182b6.blob"
@@ -511,6 +516,6 @@
     ]
   },
   "incrementalDeltaCount": 2,
-  "previousCandidate": "20f80c37d4882885c9f12392a51464b942db15ce",
+  "previousCandidate": "8fe953d513245d2fb9b06c6b551dc1f67d7a7bd7",
   "previousReceivedIn": null
 }
