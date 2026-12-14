@@ -4,26 +4,26 @@
   "owner": "Sensör mühendisliği, deneyler, modeller, CGI",
   "status": "ADAY",
   "candidate": {
-    "commit": "b8e20548c758b4163e7714907392db2801c95802",
-    "tree": "61fe4a9bac700812016014a6d0f273bb8bed1f10",
-    "parent": "b3828a218b090ff38c73ceacee8691670e15b3e7"
+    "commit": "ab512d10e4826950d99d948cc57c437ea7f055d7",
+    "tree": "e17e7e5f804c63899aac18a9182894019d193d47",
+    "parent": "b8e20548c758b4163e7714907392db2801c95802"
   },
   "base": {
-    "commit": "b3828a218b090ff38c73ceacee8691670e15b3e7",
-    "tree": "1775052cde58383c50ee26507b8b6a7f8c1cb31a"
+    "commit": "b8e20548c758b4163e7714907392db2801c95802",
+    "tree": "61fe4a9bac700812016014a6d0f273bb8bed1f10"
   },
-  "previousCandidate": "b3828a218b090ff38c73ceacee8691670e15b3e7",
-  "previousHistory": "docs/dts-integration/SEN/history/b3828a218b090ff38c73ceacee8691670e15b3e7.json",
-  "history": "docs/dts-integration/SEN/history/b8e20548c758b4163e7714907392db2801c95802.json",
-  "historyBlob": "7613c12cc9267b5b6fdd491c459d8c82243080a0",
-  "deltaCount": 9,
-  "deltaBlob": "30909241036fa7654eb93a71bd39be1fb11a3570",
-  "cumulativePendingCount": 9,
+  "previousCandidate": "b8e20548c758b4163e7714907392db2801c95802",
+  "previousHistory": "docs/dts-integration/SEN/history/b8e20548c758b4163e7714907392db2801c95802.json",
+  "history": "docs/dts-integration/SEN/history/ab512d10e4826950d99d948cc57c437ea7f055d7.json",
+  "historyBlob": "8458ec1f5ad4a5e964c1a4e0837779f7c776198c",
+  "deltaCount": 5,
+  "deltaBlob": "8af8a95970b65b845c0727eabbb0fa0970dd5837",
+  "cumulativePendingCount": 5,
   "receivedPreviousIn": null,
-  "scope": "V128 anchor inventory, unobserved vs malformed quality evidence, singleton later event visibility; 35 suites 94635 assertions PASS, 2054 decision parity",
+  "scope": "V129 canonical target schedule, missing/invalid target inventory and gap-safe consecutive evidence; 36 suites 95053 assertions PASS, 2054 decision parity",
   "preservation": {
-    "manifest": "docs/dts-integration/SEN/carriers/b8e20548c758b4163e7714907392db2801c95802/manifest.json",
-    "manifestBlob": "30909241036fa7654eb93a71bd39be1fb11a3570",
+    "manifest": "docs/dts-integration/SEN/carriers/ab512d10e4826950d99d948cc57c437ea7f055d7/manifest.json",
+    "manifestBlob": "8af8a95970b65b845c0727eabbb0fa0970dd5837",
     "historicalCarrier": "docs/dts-integration/SEN/carriers/v48-original-html-recovery/manifest.json",
     "historicalCarrierBlob": "baed38b0a517acb1afc6141d3b612d599c551544",
     "v46Archive": "DTS-SEN-V46-Gecmis-Kazanimlar-Kurtarma.zip",
@@ -31,16 +31,16 @@
     "v46Readback": "NOT_VERIFIED",
     "sourceManifest": "docs/sen-recovery/candidates/r68-r16/manifest.json",
     "sourceManifestBlob": "4449627aedcd25db80687b264ee0ae2b1b5d48bc",
-    "previousManifest": "docs/dts-integration/SEN/carriers/b3828a218b090ff38c73ceacee8691670e15b3e7/manifest.json",
-    "previousManifestBlob": "108abb8a79d6b3c7a172681e9551874ad5da1a82"
+    "previousManifest": "docs/dts-integration/SEN/carriers/b8e20548c758b4163e7714907392db2801c95802/manifest.json",
+    "previousManifestBlob": "30909241036fa7654eb93a71bd39be1fb11a3570"
   },
   "openGates": [
     "Original independent V44/V46 and full Studio archive bytes/inventory unavailable; 23+23 mapping incomplete, 240 catalog and 154 physical records open",
     "Native Node, Windows/Edge, Q1–Q4, full regression/check/gate/package/CRC NOT_RUN",
     "ANA intake and final publication open; prior evidence preserved through previousHistory"
   ],
-  "next": "Check ANA receipt; canonical scheduled-target inventory and completely missing targets, malformed raw target metadata, consecutive evidence streak continuity across unobservable gaps; do not fabricate deadlines or state transitions. Keep native/full gates open.",
-  "incrementalDeltaCount": 4,
+  "next": "Check ANA receipt; canonical schedule source ownership, parameter bounds and invalid raw schedule inputs; deliberate stale hold vs missing scheduled target, repeated packet identity across gaps; no fabricated deadline or transitions. Keep native/full gates open.",
+  "incrementalDeltaCount": 3,
   "policy": {
     "path": "docs/dts-integration/SEN/CONTEXT_OPTIMIZATION_V1_1.md",
     "blob": "f9079803e9a37db5e86e68d9f54c0b3bf2bab81f"
