@@ -1,0 +1,72 @@
+{
+  "schema": "dts-lab-targeted-evidence-v1",
+  "candidate": {
+    "commit": "3e85d2040b1d8d96641be628ebd492d61ecc3d8d",
+    "tree": "b4d806a2984c2e1d1bba9e78f701ade3ae92ff3e",
+    "parent": "9cad82e374c343007173298a0bb110bfb6f8295b"
+  },
+  "base": {
+    "commit": "9cad82e374c343007173298a0bb110bfb6f8295b",
+    "tree": "600f1bccdc1c733df7433a37117243d128e2350e"
+  },
+  "method": "Actual embedded five portable workshop scripts and three CJS suites, V8 synthetic DOM and non-running timer adapters. Original R11 guide inspected.",
+  "baseline": {
+    "internalPassed": 12,
+    "total": 17,
+    "assertionAttempts": 686,
+    "newPassed": 0,
+    "newTotal": 5
+  },
+  "patched": {
+    "internalPassed": 17,
+    "internalAssertions": 776,
+    "launchPassed": 20,
+    "launchAssertions": 200,
+    "r7r8Passed": 17,
+    "r7r8Assertions": 561,
+    "totalDistinctTests": 54,
+    "totalAssertions": 1537
+  },
+  "anaOverlay": {
+    "passed": 54,
+    "assertions": 1537,
+    "recipes": 13,
+    "reverseExact": true,
+    "originalAnaBlob": "f25b42be7cbdb9e00d1f3fd4636c2b65fe03f438"
+  },
+  "ana": {
+    "commit": "d763a9e6c999548a57881ba784e2257a33c67761",
+    "tree": "757ce8f5087368ce9ea2cde80c7b346f39c305b9",
+    "received": "c080637ae2b7339f3b347b0b741eb0149a8f4935",
+    "pending": 9,
+    "conflicts": 0,
+    "mergeRequired": 1,
+    "preimagesVerified": 9
+  },
+  "originals": {
+    "guide": "de0317718d37b47bdc2969a8dd371fcdfb606d8e",
+    "previewHtml": [
+      "16e2dd23871817559c7c0aa43b844e08f2ad7971",
+      "7817984f70f21acd9adc3e2875531e28ae03ef86"
+    ],
+    "newOriginalVariants": 0
+  },
+  "optimization": {
+    "measuredBlocks": [
+      {
+        "name": "patch and internal LAB/ANA",
+        "sourceFetchCalls": 7,
+        "sourceCharacters": 2452656
+      },
+      {
+        "name": "launch and R7/R8 LAB/ANA",
+        "sourceFetchCalls": 6,
+        "sourceCharacters": 3622572
+      }
+    ],
+    "note": "Selected blocks only; not session total. Tool-side transformations and assertions; repeat source reads across fresh isolates; initial metadata batch validation failed and corrected; carrier call limit reached and split."
+  },
+  "native": "NOT_RUN",
+  "fullProductRegression": "NOT_RUN",
+  "limitations": "Formatted measurement snapshot only, not raw telemetry; actual browser pagehide/iframe removal, real timers, focus, cross-window storage, complete R11/R12 parity, full package/CGI open. Direct close API tested with throwing stop; no native publication. Prior EDU11/14 historical."
+}

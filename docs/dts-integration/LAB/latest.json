@@ -4,33 +4,33 @@
   "owner": "Motorlar ve transformatörler: deney, model, CGI ve pedagojik kaynaklar",
   "status": "ADAY",
   "candidate": {
-    "commit": "9cad82e374c343007173298a0bb110bfb6f8295b",
-    "tree": "600f1bccdc1c733df7433a37117243d128e2350e",
-    "parent": "a0e214c985e1bbaf6895a3e862f252b536c5cd8b"
+    "commit": "3e85d2040b1d8d96641be628ebd492d61ecc3d8d",
+    "tree": "b4d806a2984c2e1d1bba9e78f701ade3ae92ff3e",
+    "parent": "9cad82e374c343007173298a0bb110bfb6f8295b"
   },
-  "history": "docs/dts-integration/LAB/history/9cad82e374c343007173298a0bb110bfb6f8295b.json",
-  "previousCandidate": "a0e214c985e1bbaf6895a3e862f252b536c5cd8b",
+  "history": "docs/dts-integration/LAB/history/3e85d2040b1d8d96641be628ebd492d61ecc3d8d.json",
+  "previousCandidate": "9cad82e374c343007173298a0bb110bfb6f8295b",
   "previousReceivedIn": "c080637ae2b7339f3b347b0b741eb0149a8f4935",
   "previousK4DeltaCount": 62,
   "incrementalDeltaCount": 2,
   "deltaCount": 9,
   "delta": {
-    "path": "docs/dts-integration/LAB/carriers/9cad82e374c343007173298a0bb110bfb6f8295b/delta.json",
-    "blob": "8a2b9e5d1946ef745fc4e518b0c47d3310eb5901",
+    "path": "docs/dts-integration/LAB/carriers/3e85d2040b1d8d96641be628ebd492d61ecc3d8d/delta.json",
+    "blob": "b868a443c601c1e2764a7de81d47910b235490c1",
     "count": 2,
     "pendingCount": 9
   },
   "preservation": {
     "archive": "DTS-LAB-Gecmis-Kazanimlar-R11-R12-Kurtarma.zip",
     "sha256": "532d25e3ab08e7cf0362cd51b4ac1546aabc4402c21d619b1e06fe525194fde8",
-    "locator": "docs/dts-integration/LAB/carriers/9cad82e374c343007173298a0bb110bfb6f8295b/manifest.json",
-    "manifestBlob": "93dfe2b305fe079d7c1adc69f4bc17ff37b7f3d2",
+    "locator": "docs/dts-integration/LAB/carriers/3e85d2040b1d8d96641be628ebd492d61ecc3d8d/manifest.json",
+    "manifestBlob": "75e4d3475f4b4ee4ceced5269fd17b5285fada8d",
     "individualOriginalVariants": 89,
-    "previousManifest": "docs/dts-integration/LAB/carriers/a0e214c985e1bbaf6895a3e862f252b536c5cd8b/manifest.json",
+    "previousManifest": "docs/dts-integration/LAB/carriers/9cad82e374c343007173298a0bb110bfb6f8295b/manifest.json",
     "readback": "Verify remote after expected-HEAD update"
   },
   "receivedIn": null,
-  "next": "Recover remaining embedded workshop measurement snapshot and fault/close lifecycle; check exact original R11/R12 source, prioritize engineering, verify ANA receipt. R13–R54 only on new original source evidence.",
+  "next": "Recover actual iframe/pagehide shutdown and cleanup when visual placeholders are detached; remaining R11/R12 original parity and R13–R54 only with new exact evidence.",
   "openGates": [
     "Native Node, browser DOM, file://, iframe, focus, storage, CGI Q1–Q4, full regression/check/gate/package/CRC NOT_RUN",
     "R13–R54 and RECOVERY R19/R20 only on new original access evidence",
@@ -64,12 +64,19 @@
     "EDU11 current ANA overlay: 5 new + 15 original model + 4 page tests 24/24, 108 assertions; five hook placements verified separately; actual ANA publication of new adapter and native/full gates open.",
     "EDU14 main/standalone factory parity, 17 profiles and 44 topics preserved; 71/71 tests, 1462 assertions. Native/full and broader R11/R12 parity open.",
     "R12 preparation and course ownership 44/44 tests, 1367 assertions; ANA merge overlay 20/20, 200 assertions; seven reversible recipes required, native/full and broader parity open.",
-    "R12 five embedded workshop control ownership 49/49 tests, 1437 assertions; ANA cumulative merge overlay 49/49, 1437 assertions; native/full, close/range direct tests and wider parity open."
+    "R12 five embedded workshop control ownership 49/49 tests, 1437 assertions; ANA cumulative merge overlay 49/49, 1437 assertions; native/full, close/range direct tests and wider parity open.",
+    "R12 five shared measurement snapshots/fault/close API 54/54 (1537 assertions) and separate ANA overlay 54/54; raw telemetry, actual iframe/pagehide, real timers/native/full NOT_RUN"
   ],
   "pendingCount": 9,
   "evidence": {
-    "path": "docs/dts-integration/LAB/carriers/9cad82e374c343007173298a0bb110bfb6f8295b/evidence.json",
-    "blob": "33355a518dae32383b7a0509cb65c20d9f14f208"
+    "path": "docs/dts-integration/LAB/carriers/3e85d2040b1d8d96641be628ebd492d61ecc3d8d/evidence.json",
+    "blob": "6ab57918d4d764f16bad164e95ff81fe9f44be28"
   },
-  "historyBlob": "01af820ea00fa6c6cca6ceb8e7e2bca1bb975c19"
+  "historyBlob": "01af820ea00fa6c6cca6ceb8e7e2bca1bb975c19",
+  "delivery": {
+    "expectedMain": "575aae8eb66db28f5e83f4013059e908400cea4b",
+    "expectedMainTree": "62413621caf42ff923f69a93d19d9a618e2ae688",
+    "mode": "metadata-only",
+    "force": false
+  }
 }
