@@ -43,9 +43,9 @@
     }
   ],
   "candidate": {
-    "commit": "f77b82e3e695b67c509b9c6a108e0005a8c93f99",
-    "tree": "6b6deb49047dd36a0bb5b1ecf513d4cf33e0f1cd",
-    "parent": "d763a9e6c999548a57881ba784e2257a33c67761",
+    "commit": "cd81e108dee4d729dbaa809f46c0531ffc5f979c",
+    "tree": "8bc11afdc3526e763f195f73d49adb504ce174c8",
+    "parent": "f77b82e3e695b67c509b9c6a108e0005a8c93f99",
     "status": "BUTUNLESIK_ADAY",
     "included": [
       "ANA R60 8-path overlay",
@@ -131,11 +131,12 @@
       "ANA 701 SEC four-commit cumulative exact intake: 8 paths (5 runtime replacements, 3 new original tests), 16/16 original targeted suites, 190/190 cases, 935/935 assertions, 59/59 local script references across access/intrusion/studio. 18 new cases/61 checks. V8 actual integrated sources with CommonJS/assert/fs/path and original synthetic DOM fixtures; JSON-only structuredClone adapter for exported project fixture. No native/full or physical acceptance. Historical R27 and older affected regression remain open.",
       "ANA 702 SCALE B129–B136 eight-commit cumulative exact intake: one physical-metadata.js replacement, zero conflicts, all other paths exact. Original B130–B135 sequential source-pair replay 570/570; B136 actual ANA candidate 132/132; final cumulative 363/363 checks; 1065/1065 total distinct executed checks, 495 on final candidate. Six model definitions, 79 added documentary metrics; 13 componentMap legacy records preserved. B129 original replay file absent (404); historical 285/285 not counted, B129 contexts and metrics tested on final. CAD DXF/STEP and B125 gate identities unchanged. Manufacturer source reviews inherited from specialist, not newly inspected. No fit, physical, mounting datum, terminal coordinates, native or full acceptance.",
       "ANA 703 TUTORIAL B62–B68 seven-commit exact A23 append; 1 specialist blob and 3 minimal ANA cache-chain/loader adaptations. 61/61 exact layer identities and real ordered 1 base + 60 lazy loads in V8 synthetic DOM. 216/216 source/record/loader/coach checks and 29/29 numerical analytic checks = 245/245. Exactly 18 existing byId lessons changed, only explanation, beginnerSteps and batch-specific metadata; all projects, steps, quizzes, prefixes and other 1638 byId lessons exact. 1655 array/1656 byId stable. Old B61 source and stale cache rejected. No new source-topology/textbook-page/native/physical acceptance. First comparison used stale bundle A23; 179/186 not credited, replaced with exact ANA 702 source comparison.",
-      "ANA 704 LAB cumulative exact intake: 8 exact LAB files, 12 reversible R12 HTML recipes and ANA index cache revision; 3 added/7 replaced/0 deleted. Six original suites, 67/67 cases, 1542/1542 assertions (37/927 R12 internal/launch + EDU11, 13/54 notebook/profile minimal host, 17/561 R7/R8). V8 synthetic DOM/CommonJS/fs/path/assert adapters; initial adapter missing URLSearchParams/model dependencies excluded. No native/full or runtime publication."
+      "ANA 704 LAB cumulative exact intake: 8 exact LAB files, 12 reversible R12 HTML recipes and ANA index cache revision; 3 added/7 replaced/0 deleted. Six original suites, 67/67 cases, 1542/1542 assertions (37/927 R12 internal/launch + EDU11, 13/54 notebook/profile minimal host, 17/561 R7/R8). V8 synthetic DOM/CommonJS/fs/path/assert adapters; initial adapter missing URLSearchParams/model dependencies excluded. No native/full or runtime publication.",
+      "ANA 705 SEN V123–V127 five-commit cumulative intake: 7 exact paths (2 runtime replacements, 5 original tests added), zero conflicts. 34/34 original targeted suites, 94306/94306 assertions (5 new suites 1440/1440), including 22 R23 base synchronous callbacks; 49/49 bundle test/runtime input identities on final candidate. V8 CommonJS/assert/fs/path and synthetic DOM adapters. Initial two combined runs timed out; smaller groups completed; initial missing HTML and node:test adapter corrected, excluded failed attempts. No native/full or physical acceptance. A-anchor deadline, singleton-only later event visibility and original recovery remain open."
     ],
     "notPublished": true
   },
-  "next": "705 SEN cumulative real intake, regression and permanent candidate preservation; keep pending LAB successor 3e85d2040b1d8d96641be628ebd492d61ecc3d8d and SEC/SCALE/TUTORIAL and all open native/full gates. LOCKED.",
+  "next": "706 SEC cumulative real intake, regression and permanent candidate preservation; keep pending LAB/SCALE/TUTORIAL/SEN successors and all open native/full gates. LOCKED.",
   "preservation": {
     "manifest": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/manifest.json",
     "manifestBlob": "d0915979c471d95ef024dc52e68fe559a8bf1f06",
@@ -319,6 +320,50 @@
       "scope": "10 changes, 1 addition, 9 replacements; 5478 files, 295 distinct source paths, 320 overlay operations; 6/6 V8 syntax readback; 206 static local references 0 missing; native NOT_RUN"
     },
     "latestIntake": {
+      "source": "b3828a218b090ff38c73ceacee8691670e15b3e7",
+      "candidate": "cd81e108dee4d729dbaa809f46c0531ffc5f979c",
+      "history": "docs/dts-integration/ANA/history/cd81e108dee4d729dbaa809f46c0531ffc5f979c.json",
+      "exact": 7,
+      "adapted": 0,
+      "anchors": [
+        {
+          "path": "dist/sensor-lab-sen14r23-model.js",
+          "sha": "5a77216d6c6a2585cba09c5edc81bff233adf322",
+          "anchor": "docs/dts-integration/ANA/carriers/cd81e108dee4d729dbaa809f46c0531ffc5f979c/5a77216d6c6a2585cba09c5edc81bff233adf322.blob"
+        },
+        {
+          "path": "dist/sensor-lab-sen14r23.js",
+          "sha": "d02d073afeedd7f83d930621c75877a6a74f99bd",
+          "anchor": "docs/dts-integration/ANA/carriers/cd81e108dee4d729dbaa809f46c0531ffc5f979c/d02d073afeedd7f83d930621c75877a6a74f99bd.blob"
+        },
+        {
+          "path": "tests/sensor-lab-sen14r23-plc-numerical.test.cjs",
+          "sha": "e0e3734a5dd2b4878c11085adaaebfebd519a303",
+          "anchor": "docs/dts-integration/ANA/carriers/cd81e108dee4d729dbaa809f46c0531ffc5f979c/e0e3734a5dd2b4878c11085adaaebfebd519a303.blob"
+        },
+        {
+          "path": "tests/sensor-lab-sen14r23-provenance.test.cjs",
+          "sha": "54f089dfdd7c39a5b76384a94f8b97ea5a925cbd",
+          "anchor": "docs/dts-integration/ANA/carriers/cd81e108dee4d729dbaa809f46c0531ffc5f979c/54f089dfdd7c39a5b76384a94f8b97ea5a925cbd.blob"
+        },
+        {
+          "path": "tests/sensor-lab-sen14r23-quality-chronology.test.cjs",
+          "sha": "d5ebcd8dea6596e6fa286d38aab37a0ead3c68ea",
+          "anchor": "docs/dts-integration/ANA/carriers/cd81e108dee4d729dbaa809f46c0531ffc5f979c/d5ebcd8dea6596e6fa286d38aab37a0ead3c68ea.blob"
+        },
+        {
+          "path": "tests/sensor-lab-sen14r23-quality-diagnostics.test.cjs",
+          "sha": "c5dc0699315da56aa00275cc7b536f01262091a9",
+          "anchor": "docs/dts-integration/ANA/carriers/cd81e108dee4d729dbaa809f46c0531ffc5f979c/c5dc0699315da56aa00275cc7b536f01262091a9.blob"
+        },
+        {
+          "path": "tests/sensor-lab-sen14r23-shared-provenance.test.cjs",
+          "sha": "c8ceecad23e5b8d3cef43768bdac31ad6943cc84",
+          "anchor": "docs/dts-integration/ANA/carriers/cd81e108dee4d729dbaa809f46c0531ffc5f979c/c8ceecad23e5b8d3cef43768bdac31ad6943cc84.blob"
+        }
+      ]
+    },
+    "previousIntake": {
       "source": "9cad82e374c343007173298a0bb110bfb6f8295b",
       "candidate": "f77b82e3e695b67c509b9c6a108e0005a8c93f99",
       "history": "docs/dts-integration/ANA/history/f77b82e3e695b67c509b9c6a108e0005a8c93f99.json",
@@ -376,39 +421,11 @@
           "anchor": "docs/dts-integration/ANA/carriers/f77b82e3e695b67c509b9c6a108e0005a8c93f99/fbd974ea13708eb34cda37cc0070ae16ebc39b04.blob"
         }
       ]
-    },
-    "previousIntake": {
-      "candidate": "d763a9e6c999548a57881ba784e2257a33c67761",
-      "history": "docs/dts-integration/ANA/history/d763a9e6c999548a57881ba784e2257a33c67761.json",
-      "source": "41b1430a7891d29b94216f3a0df3338a8ce1e209",
-      "anchors": [
-        {
-          "path": "dist/tutorial-a23-practice-repair.js",
-          "sha": "d2a9357e026a0aea34201614833a6194ebbe9766",
-          "anchor": "docs/dts-integration/ANA/carriers/d763a9e6c999548a57881ba784e2257a33c67761/d2a9357e026a0aea34201614833a6194ebbe9766.blob"
-        },
-        {
-          "path": "dist/tutorial-mode.js",
-          "sha": "7a5922aadc3b416bcc37acd207cc250ace8a2ba4",
-          "anchor": "docs/dts-integration/ANA/carriers/d763a9e6c999548a57881ba784e2257a33c67761/7a5922aadc3b416bcc37acd207cc250ace8a2ba4.blob"
-        },
-        {
-          "path": "dist/tutorial-bootstrap.js",
-          "sha": "594e6e90c1e333e9db8b8b2a53ca1d8c65be83d9",
-          "anchor": "docs/dts-integration/ANA/carriers/d763a9e6c999548a57881ba784e2257a33c67761/594e6e90c1e333e9db8b8b2a53ca1d8c65be83d9.blob"
-        },
-        {
-          "path": "dist/index.html",
-          "sha": "096cc48db63e890a87e5f887579961e8362d8baf",
-          "anchor": "docs/dts-integration/ANA/carriers/d763a9e6c999548a57881ba784e2257a33c67761/096cc48db63e890a87e5f887579961e8362d8baf.blob"
-        }
-      ],
-      "scope": "ANA 703 TUTORIAL B62–B68 seven-commit exact A23 append; 1 specialist blob and 3 minimal ANA cache-chain/loader adaptations. 61/61 exact layer identities and real ordered 1 base + 60 lazy loads in V8 synthetic DOM. 216/216 source/record/loader/coach checks and 29/29 numerical analytic checks = 245/245. Exactly 18 existing byId lessons changed, only explanation, beginnerSteps and batch-specific metadata; all projects, steps, quizzes, prefixes and other 1638 byId lessons exact. 1655 array/1656 byId stable. Old B61 source and stale cache rejected. No new source-topology/textbook-page/native/physical acceptance. First comparison used stale bundle A23; 179/186 not credited, replaced with exact ANA 702 source comparison."
     }
   },
   "received": {
     "LAB": "9cad82e374c343007173298a0bb110bfb6f8295b",
-    "SEN": "cfef832f7cf7add9a82dc7966260fad6ae4983f7",
+    "SEN": "b3828a218b090ff38c73ceacee8691670e15b3e7",
     "SEC": "c31db4efc3f83e0809089d2b03f307e076cd794a",
     "SCALE": "3d21d04cbfb406eb9191146747bf3fe574dde215",
     "TUTORIAL": "41b1430a7891d29b94216f3a0df3338a8ce1e209"
