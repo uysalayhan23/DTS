@@ -4,18 +4,18 @@
   "owner": "1686 dersin kaynak temelli toplu geliştirilmesi",
   "status": "ADAY",
   "candidate": {
-    "commit": "766344b0a41612e86797068c927c0445ff500205",
-    "tree": "3c29e938e0bd37a7d332729118151d1e56f3deb8",
-    "parent": "13c9af3649da1b934588a9888871c93fa9ecb23e"
+    "commit": "6fac8c161ad14dbf3321863f67fa3efe88ee7bb7",
+    "tree": "a43664a96e3ebf6d89fe79980b9fc70a83d36bff",
+    "parent": "766344b0a41612e86797068c927c0445ff500205"
   },
-  "history": "docs/dts-integration/TUTORIAL/history/766344b0a41612e86797068c927c0445ff500205.json",
-  "historyBlob": "27f1eb0f14400b670606fbae54fea017de4a5569",
+  "history": "docs/dts-integration/TUTORIAL/history/6fac8c161ad14dbf3321863f67fa3efe88ee7bb7.json",
+  "historyBlob": "1e2f90f6e61501f233f240edadc127e57a02c375",
   "deltaCount": 80,
   "reportedUniqueDeveloped": 936,
   "actualSourceComparisonChangedCount": 936,
-  "previousCandidate": "13c9af3649da1b934588a9888871c93fa9ecb23e",
+  "previousCandidate": "766344b0a41612e86797068c927c0445ff500205",
   "receivedIn": null,
-  "next": "BATCH38: relay terminal identification, RC time constant and turn-on/turn-off original source and actual graph review; preserve gates.",
+  "next": "BATCH39: inspect next FET/MOSFET and transistor-related lessons against source pages and actual graph; preserve gates.",
   "incrementalDeltaCount": 1,
   "previousReceivedIn": "b64113077970214ac4bfa9dfee53cf796187c14e",
   "preservation": {
@@ -1394,5 +1394,75 @@
       "modified": false
     },
     "next": "BATCH38: relay terminal identification, RC time constant and turn-on/turn-off original source and actual graph review; preserve gates."
+  },
+  "batch38": {
+    "ids": [
+      "electronic-component-basics-outline-011",
+      "electronic-component-basics-outline-012",
+      "electronic-component-basics-outline-013",
+      "electronic-component-basics-outline-014",
+      "electronic-component-basics-outline-016",
+      "electronic-component-basics-outline-017"
+    ],
+    "changedIds": [
+      "electronic-component-basics-outline-011",
+      "electronic-component-basics-outline-012",
+      "electronic-component-basics-outline-013",
+      "electronic-component-basics-outline-014",
+      "electronic-component-basics-outline-016",
+      "electronic-component-basics-outline-017"
+    ],
+    "supplementalCandidateCount": 6,
+    "cumulativeSupplementalCandidateCount": 239,
+    "combinedCandidateCount": 1175,
+    "remaining": 481,
+    "sourceBasedAcceptedIncrement": 0,
+    "carrier": "docs/dts-integration/TUTORIAL/carriers/6fac8c161ad14dbf3321863f67fa3efe88ee7bb7/679ec7e3e017f4d74a9d5dcc7985f6c6ab0d5701.blob",
+    "sourceBlob": "679ec7e3e017f4d74a9d5dcc7985f6c6ab0d5701",
+    "previousHistory": "docs/dts-integration/TUTORIAL/history/766344b0a41612e86797068c927c0445ff500205.json",
+    "previousHistoryBlob": "27f1eb0f14400b670606fbae54fea017de4a5569",
+    "orderedV8": "61/61 PASS actual B37 source layers plus B38 delta executed on actual registry; exact remote readback",
+    "negativeGuards": "6/6 PASS",
+    "referenceMath": "9/9 PASS ideal reference only",
+    "idempotence": "PASS",
+    "registryArray": 1655,
+    "registryById": 1656,
+    "priorRegistryUnchangedExcept6": 1650,
+    "protectedFieldsUnchangedFor6": [
+      "project",
+      "steps",
+      "quiz",
+      "pedagogyReview",
+      "practiceGuide",
+      "materials",
+      "summary",
+      "safety"
+    ],
+    "sourceTextChecked": 6,
+    "ownTextbookFiguresInspected": 6,
+    "sourceReference": "Analog-Dijital Elektronik Atölyesi 10, pp.24–25,31–33,39–42; figures 1.5–1.7,1.13–1.15 inspected; 1.20–1.21 text only",
+    "sourceTopologyEquivalenceVerified": false,
+    "native": "NOT_RUN",
+    "findings": [
+      "24 V virtual relay pin labels not manufacturer pinout; no ohmmeter or adjustable coil supply",
+      "Loaded RC charge tau 0.909 s, discharge 10 s, final 21.818 V",
+      "Source transistor turn-on/off versus virtual timer relays; 2/3/4 s are model settings, not RC equivalence",
+      "Ideal 510 s tau and 30.65 s threshold are different quantities"
+    ],
+    "countReconciliation": {
+      "reportedBefore": 1169,
+      "actualUnionBefore": 1171,
+      "reportedAfter": 1175,
+      "actualUnionAfter": 1177,
+      "unresolvedDifference": 2,
+      "policy": "Conservative count"
+    },
+    "archive": {
+      "bytes": 123431,
+      "sha256": "3dbad103ec6bf2c570d14094d69c7849bdb2eb886c576e893bb8102fc384cc55",
+      "currentRehash": "PASS",
+      "modified": false
+    },
+    "next": "BATCH39: inspect next FET/MOSFET and transistor-related lessons against source pages and actual graph; preserve gates."
   }
 }
