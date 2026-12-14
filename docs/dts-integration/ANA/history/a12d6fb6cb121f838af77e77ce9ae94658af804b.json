@@ -1,0 +1,793 @@
+{
+  "schema": "dts-ana-integration-history-v1",
+  "candidate": {
+    "commit": "a12d6fb6cb121f838af77e77ce9ae94658af804b",
+    "tree": "ade73e68360f28b3ce33feb3ccade4bcb45fab2e",
+    "parent": "83906780936d0348c450a0a5c400ad886e79f1b3",
+    "status": "BUTUNLESIK_ADAY",
+    "included": [
+      "ANA R60 8-path overlay",
+      "LAB K4 62-path overlay",
+      "SEC academy 57-path overlay",
+      "TUTORIAL 59-path overlay for shared ownership review",
+      "SEN R21 3-path overlay",
+      "SCALE B23 exact six-path overlay",
+      "SEN 52 historical tests/docs",
+      "SEC R27 3 resistor runtime paths",
+      "SCALE B24 5 incremental paths",
+      "TUTORIAL 10 incremental paths (5 shared runtime, 5 tests)",
+      "SCALE B25 3 superseding source paths",
+      "ANA 12 script revision alignment, unchanged dashboard",
+      "Native62 five exact source restorations and R21 chronological + current bound-guard merge",
+      "LAB original EDU15 R12 exact course and ANA LAB sub-menu navigation",
+      "SCALE B27 exact ANA merged Arduino reference API; revision token aligned",
+      "LAB VISUAL17 3 original models and 3 original tests; no UI activation",
+      "LAB VISUAL17 16 paths (13 exact, 3 navigation-adapted), three LAB menu links",
+      "SEN V49 calibration/reference loss, 4 exact paths",
+      "SCALE B28 merged reference API 11 models/160 pins; index revision",
+      "LAB historical EDU01/EDU11 motor and transformer diagnostics explanations; live evidence hooks restored; preserved newer K4 evidence comparison and wave scaling",
+      "SEN V50 R19 optional three-channel causal matching four exact paths; V49 four paths not repeated",
+      "SCALE B29 reference-only datum API 11 models/160 markers; Arduino revision aligned",
+      "LAB EDU14 standalone profile activation 12 HTML (10 exact, 2 reversible additive merges) and 1 test; SEN V51 3 exact paths / four recovered lessons; V50 4 exact already integrated",
+      "LAB 22 exact EDU08/09/12 and VISUAL15/16 recovery paths, prior EDU14 retained; SEN V52 3 exact R20 UI paths; SCALE B33 compatible ANA reference-only merge + index revision",
+      "SCALE B34 exact physical metadata plus ANA opt-in DIP body/nominal PCB grid and six WAZ5 view-local reference inspector; no physical anchors or scene mutation",
+      "LAB 17 exact incremental paths: EDU08 main transformer, EDU10 live explanations, EDU13 prediction, EDU14 main profiles and tests; SEC academy study mapping fail-closed; SCALE B35 rail terminal envelope API; ANA revision alignment",
+      "LAB EDU01–07 2 exact paths; SEN V53 3; SEC V8 7 across two candidates; SCALE B36 exact API + ANA B35/B36 read-only inspector and revision alignment",
+      "ANA EDU15 navigation: five direct original R12 guided workshops and five current free experiment links; original R12 source anchored; 3 paths",
+      "ANA EDU15 free workspace separate tabs + explicit return links on five existing screens; 7 paths",
+      "LAB 12, SEN V54 3, SEC V8 10, SCALE B37/B38 1; 21 exact + 5 reversible LAB/ANA merges",
+      "LAB six exact original EDU01–07 tests; two exact diagnostic blocks already present; SEN V55 four exact causal UI/lesson/test paths",
+      "LAB EDU11 exact original test; existing four diagnostic sources preserved; SEN V56 four exact experiment/UI/test paths; SCALE B39 exact read-only metrics API",
+      "LAB 2 original/current fixture tests; SEN V57 4 paths; SCALE B40 1 path; TUTORIAL 2 teaching sources; ANA index revision alignment",
+      "LAB R7/R8 original test, SCALE B41 exact, ANA six-mode opt-in report/isolated annotation and library API correction",
+      "LAB 2, SEN V58/V59 7, SEC precision 1, SCALE B42/B43 1, TUTORIAL BATCH02–04 4 exact, ANA seventh registered reference route and index revision",
+      "LAB launch test 1, SEN V60 4, SEC inspector 4, SCALE B44 1, TUTORIAL Y/Z 2 exact; ANA index scale revision",
+      "LAB guided-main/internal tests 2, SEN V61 4, TUTORIAL AA 1 exact; ANA state-aware local point pair selector and app revision",
+      "SEN V62 4, SCALE B45 1, TUTORIAL AB 1 exact; ANA index metadata revision",
+      "LAB EDU11 corrected test, SEN V63 4, SEC academy 2, SCALE B46-B47 1, TUTORIAL AC/AG 2 exact; ANA index revision",
+      "SEC academy HTML/test 2, SCALE B48-B49 1, TUTORIAL AD 1 exact; ANA physical metadata revision",
+      "SCALE B50-B52 cumulative exact metadata; ANA index revision",
+      "SCALE B53 exact metadata; ANA index revision; EDU11 model tests verified",
+      "SEN V64 two exact files; SCALE B54 exact metadata; ANA index revision",
+      "SEN V65 4 exact paths; SCALE B55 1 exact metadata; ANA index revision",
+      "LAB R12 launch safety and accessible failure; SCALE B59 physical metadata; ANA index revision",
+      "SCALE B60–61 exact metadata and ANA index revision",
+      "SEN exact 21 R18 R19 R20 R23 sources, 12 original targeted suites",
+      "SEC 11 exact academy and guided experiment sources; 74 targeted cases",
+      "SCALE B62–B84 exact physical metadata and ANA cache revision",
+      "LAB 10 exact sources plus reversible ANA R12 workshop HTML merge; 6 original targeted suites",
+      "LAB 3 exact report-export handoff paths; original 309 assertions",
+      "TUTORIAL B33 partial four exact layers and three ANA loader/cache adaptations",
+      "TUTORIAL B34 exact audio teaching source; ANA loader guard/cache chain; shared app and Arduino all specialist hunks already present",
+      "TUTORIAL B35/B36 exact source and cache/guard chain; full ordered V8 curriculum and source receipt",
+      "LAB five exact cumulative wiring and revision-bound evidence paths; original model and stale-control suites",
+      "SEN R18–R23 38 exact cumulative paths: 18 source replacements and 20 new original tests; quality and timing evidence",
+      "SEC academy 21 exact source/test changes: nine exhibits, navigation and asynchronous progress import",
+      "SCALE B85–B98 exact physical metadata, ANA index cache revision; 6026 targeted V8 checks",
+      "TUTORIAL B37–B40 exact A23 and three ANA loader/cache adaptations; ordered V8 PASS",
+      "LAB 13 exact source/test paths: wiring and scope lifecycle, meter, terminal trace, three-phase and EDU11/VISUAL17 evidence; 4 original suites, 29/29 cases, 293/293 checks; native/full gates open.",
+      "SEN V103: 8 exact source/test paths, R22/R23 measurement proof, reference/PLC budget, matching and packet replay, consensus interval display; 4 new original suites 51326/51326, 4 existing R23 suites 13663/13663, 6831/6831 independent model checks on identical V102/V103 blob, 92/92 V103 display checks. Other affected regression/native/full open.",
+      "SEC 8 exact source/test replacements: anonymous passage-count bounds, ideal charge balance, group membership/identity, wire selection, unit progress/next unstudied navigation, progress import/export and learning tab; four original suites, 36/36 cases, 1323/1323 assertions; eight syntax checks, 29 local script references. Native/full open.",
+      "SCALE B99–B110 exact physical metadata plus ANA cache revision: DXF centre diagonal, finite geometry guards, archived member/archive provenance, validated source index, reference comparison and point-pair provenance. V8: 318 B109 independent, 54 original inspector assertions (window adapter), 632 B110 independent; 1004 checks total across intermediate and final source. No new CAD review, zero physical/coordinate credit, full/native NOT_RUN.",
+      "TUTORIAL B41–B48 exact cumulative A23 source plus 3 ANA loader/cache adaptations; 60 unchanged curriculum layer identities against B47 (B48 diff only A23), 56 record applications across 54 distinct IDs; 580 B41–B47 and 82 B48 embedded expected-snapshot fixture checks, 19 final production loader synthetic marker checks, 681 total. All 4 candidate paths read back, 3 cache links and previous SCALE token preserved. Specialist B48 reports 61/61 ordered V8 and 1207/1656 candidates; not independently replayed full registry here. Source topology equivalence, independent full ordered replay, original suites and full/native gates remain open.",
+      "LAB latest equals ANA receipt 12e8d75a0fd741cb68e636aef7e71691d762263b; no repeated intake. SEN V104–V107 exact six paths, three added and three replaced; majority proof, persistent group UI, invalid input/decision guards. Seven original suites on final V107: 61278/61278 assertions using V8 with real ANA model dependencies and synthetic DOM/fs/path/assert adapters; majority proof 3426, UI 6087 (1027 decisions, 2227 groups, 13 scenarios), negative 439 (32 cases), budget 10056, match replay 9554, packet proof 17863, reference budget 13853. Five JS syntax checks and six exact candidate blobs. Native and remaining affected regression NOT_RUN.",
+      "SEN V107 final consensus-bound negative validation, 1 exact model replacement and 1 exact new test atop parallel six-path receipt. Final cumulative seven paths, 12 R23 original suites 76876 assertions (22 node:test cases), 1029 independent checks, 55 negative cases, 26 HTML local references, 28 test-input identities, 6 syntax checks; V8 adapter only.",
+      "SEC six-commit cumulative intake: five exact replacements, fictional record completeness, dry contact concept, monitor label comparison, shared-time-base signed stamps, independent inventory evidence and persistent exhibit navigation. Three original suites 15/15 cases, 5476/5476 assertions (534 basics,399 project,4543 navigation); actual ANA sources with V8 CommonJS/DOM/fs/path/assert/vm adapters, 49 lessons forward/reverse. Five syntax checks and exact candidate path readback. Parallel SEN latest preserved (two disjoint paths). Native and older affected regression NOT_RUN.",
+      "SCALE B111–B116 cumulative exact physical metadata and reversible ANA index cache token. DXF recorded centre/provenance, finite geometry, source-bound annotation, localized marker classes, raw up-axis vs local down-axis. 54 original inspector assertions and 1824 independent final-source checks (28 localized points, 180 point pair/locale/zoom cases), 1878/1878 final pass in V8 with synthetic DOM/window adapter. Earlier adapter failures not native/product acceptance. No original CAD recheck, physical binding or coordinate credit; native/full/terminal consistency open.",
+      "ANA 689 TUTORIAL B49–B51 exact A23 append; 713 targeted fixture assertions; native/full open",
+      "ANA 690 LAB/SEN six exact sources/tests; 5163 targeted assertions",
+      "ANA 691 SEC seven commits, fourteen exact source/test replacements; 6588 targeted checks",
+      "ANA 692 SCALE B117–B121 exact metadata and reversible cache token; 153 targeted checks",
+      "ANA 693 TUTORIAL B52–B58 exact append; 16 record applications; 585 targeted checks",
+      "ANA 694 LAB five-commit cumulative EDU13 lifecycle intake: 11 exact paths (6 runtime, 2 updated and 3 added tests), 23/23 targeted cases, 289/289 assertions including 10 hook checks; V8 synthetic DOM/CommonJS/fs/path/vm/assert adapter; full/native NOT_RUN.",
+      "ANA 695 SEN V111–V119 nine-commit cumulative intake: 11 exact paths, 2 runtime replacements and 9 new original tests. All 19 executed original targeted suites PASS, 70754 assertions; nine new 3243; reference/match/packet/budget 51326; quality continuity 2597; consensus input 2786; packet input 2237; asymmetry 3204; majority proof 3426; consensus bound 1935. V8 CommonJS/assert/fs/path adapters, no native claim. 16 remaining related R21–R23 suites and full/native gates open.",
+      "ANA 696 SEC cumulative exact intake: 28 paths (20 runtime replacements, 1 test replacement, 7 new original tests); 13 original targeted suites, 114/114 cases, 36984/36984 checks on final candidate using V8 CommonJS/assert/fs/path/vm and synthetic DOM adapters. Includes 49 lessons forward/reverse across 13 exhibits and real resistor raster geometry. Prior SEC receipt commit 404; immutable 68-path history compared with final 78-path history, current ANA and actual SEC source tree; zero conflicts. Older affected regression and native/full gates open."
+    ],
+    "notPublished": true
+  },
+  "previousCandidate": "83906780936d0348c450a0a5c400ad886e79f1b3",
+  "base": {
+    "commit": "9aef4d18cc50658548844fa9416f73ebcba7d9e1",
+    "tree": "0c6eedd0e6071b2d24c53dcb88a58fb8b3614db5"
+  },
+  "received": {
+    "LAB": "b841222dfdbdc8b93b2fdb08687534bbbc9968a7",
+    "SEN": "92bea8f5b9c208c14042d989fda8b8d6b98d01b9",
+    "SEC": "436c03df9a4d1b69cd9f59b599019e17e292a55c",
+    "SCALE": "ca3afcc051fa2ca7d32ea7755dbff72db5b11316",
+    "TUTORIAL": "1b91d5fffd3243ac61b760df344d13007dde023f"
+  },
+  "partialTUTORIAL": null,
+  "deltaCount": 460,
+  "overlayOperations": 807,
+  "changes": [
+    {
+      "lane": "SEC",
+      "path": "dist/security-academy-access-3d.js",
+      "before": {
+        "sha": "52b0504d3552c1745cd7378396d598af319729ff",
+        "type": "blob",
+        "mode": "100644"
+      },
+      "after": {
+        "sha": "d69d235023fc4e42b8ceb85cbd9270e5831a0930",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "lane": "SEC",
+      "path": "dist/security-academy-basics-3d.js",
+      "before": {
+        "sha": "ae36c0044a2c5e8382ec47d438a2a53ea543658d",
+        "type": "blob",
+        "mode": "100644"
+      },
+      "after": {
+        "sha": "639985d7ad91a9c619f7262b6abef9408cd7731d",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "lane": "SEC",
+      "path": "dist/security-academy-contact-3d.js",
+      "before": {
+        "sha": "2d5abbc99e13d1ae2caf7685a7a0efcb35e5867a",
+        "type": "blob",
+        "mode": "100644"
+      },
+      "after": {
+        "sha": "f9e34b20202eaf4a505712f53b418db551259118",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "lane": "SEC",
+      "path": "dist/security-academy-device-3d.js",
+      "before": {
+        "sha": "e6aaf84e4c2ed16f9cfc9ca6287ec5af205377b4",
+        "type": "blob",
+        "mode": "100644"
+      },
+      "after": {
+        "sha": "8588f344db006339b50d19a20ef091cebadc27b9",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "lane": "SEC",
+      "path": "dist/security-academy-fire-3d.js",
+      "before": {
+        "sha": "2f096c9e1a7a07c36f82a68ee79feb7bb8f3a401",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "cbf0f26da2ed41430143d4f75dce1ddff0f1b661",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "lane": "SEC",
+      "path": "dist/security-academy-foundations.js",
+      "before": {
+        "sha": "7f70d5ba7e998c2937b320beb71cee483e17462b",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "f6156b200cea3556df39f7bae50bb9dae3d5739a",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "lane": "SEC",
+      "path": "dist/security-academy-inspector-3d.js",
+      "before": {
+        "sha": "174dc31b67b08175c53be7acf1fff6dfc7690a7d",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "4f63ab4f076ab1f44b269a18f3f09279759d0d35",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "lane": "SEC",
+      "path": "dist/security-academy-panel-exhibit.js",
+      "before": {
+        "sha": "d269b1f3219137a70f560f73b87cfe3629687e34",
+        "type": "blob",
+        "mode": "100644"
+      },
+      "after": {
+        "sha": "47fe7298e7f403e7c5fa926e356b80c855c4c003",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "lane": "SEC",
+      "path": "dist/security-academy-panel-modules-3d.js",
+      "before": {
+        "sha": "c8964542155ab447de41154dd3960692416010de",
+        "type": "blob",
+        "mode": "100644"
+      },
+      "after": {
+        "sha": "8c005c08117f9d30fbbf0a3e959446afc23f2caf",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "lane": "SEC",
+      "path": "dist/security-academy-project-3d.js",
+      "before": {
+        "sha": "0946404cff5afffceaba40d6912f68df1ce60cb0",
+        "type": "blob",
+        "mode": "100644"
+      },
+      "after": {
+        "sha": "e57be9865723accf19ef87240ea0c72e26d3f0ea",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "lane": "SEC",
+      "path": "dist/security-academy-sensor-3d.js",
+      "before": {
+        "sha": "3ca108f9bfdf3985b7c120f157264830d9d8ee02",
+        "type": "blob",
+        "mode": "100644"
+      },
+      "after": {
+        "sha": "23f917faa41095d6bf62dc8c85c57bf915d91b74",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "lane": "SEC",
+      "path": "dist/security-academy-teaching.js",
+      "before": {
+        "sha": "a57a51c4ed2e2f1b06da4cb6aec7462b8d7089a2",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "ccb0055947dd2b6f3810066eadaaf359f56bb628",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "lane": "SEC",
+      "path": "dist/security-academy-transducer-3d.js",
+      "before": {
+        "sha": "52d7987ffcd7c65ed6d300607eca52654ffd2495",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "ff948c41508f78c99b2ef5deae406d81e00b7e37",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "lane": "SEC",
+      "path": "dist/security-academy.js",
+      "before": {
+        "sha": "145d63be12b6b56d32d805190638d10b86f5b4c6",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "51bdc0573520f1a7cc1cf08cf09be9864ec2b6cb",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "lane": "SEC",
+      "path": "dist/security-guided-experiment.js",
+      "before": {
+        "sha": "6c2016b0670f9c77e2ead099a7eab71577e2183a",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "8441ce6190098ea69b7b17d937bd728bdd61b58f",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "lane": "SEC",
+      "path": "dist/security-intrusion.js",
+      "before": {
+        "sha": "08900ccab8738367ee88db2ad8ebcb12ee1cfea7",
+        "type": "blob",
+        "mode": "100644"
+      },
+      "after": {
+        "sha": "1b7ed225e422370c3fb002c6a8e2362e89b55c9c",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "lane": "SEC",
+      "path": "dist/security-resistor-inspection.js",
+      "before": {
+        "sha": "587e1435ee1b9f362f826c686e6c08f2099199cf",
+        "type": "blob",
+        "mode": "100644"
+      },
+      "after": {
+        "sha": "716d995f52aba7b5a68afdbf4fb3cb252111331c",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "lane": "SEC",
+      "path": "tests/security-academy-exhibit-navigation.test.cjs",
+      "before": {
+        "sha": "faa642c5af7acd4a35b0147968eb3fb24ae1d2d7",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "4354ccb14b427e2105e1fb408d893afc4064f907",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "lane": "SEC",
+      "path": "tests/security-academy-control-lifecycle.test.cjs",
+      "before": null,
+      "after": {
+        "sha": "70d8e3420af0963c969cc42797107dcff3b0d39b",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "lane": "SEC",
+      "path": "tests/security-teaching-guided-lifecycle.test.cjs",
+      "before": null,
+      "after": {
+        "sha": "c4d4ad0ebf0cd4216112db1da11f0e62ad6d8b39",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "lane": "SEC",
+      "path": "tests/security-academy-3d-foundations-lifecycle.test.cjs",
+      "before": null,
+      "after": {
+        "sha": "b97fa6d02fca2beaab49f8942d38171dee0e73ec",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "lane": "SEC",
+      "path": "tests/security-academy-inspector-lifecycle.test.cjs",
+      "before": null,
+      "after": {
+        "sha": "624e9673e945c7d6ce47058290259c4f3a2e67af",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "lane": "SEC",
+      "path": "dist/security-access.js",
+      "before": {
+        "sha": "2a59d3d572b418bcf12a8789b90d6617cb2d24f0",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "b9ee8ccc794650e708f811a0f76f92d4dc0588e1",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "lane": "SEC",
+      "path": "tests/security-runtime-callback-lifecycle.test.cjs",
+      "before": null,
+      "after": {
+        "sha": "10bded881dc052aa9d97e23f28c8815ad17bfec8",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "lane": "SEC",
+      "path": "dist/security-studio.js",
+      "before": {
+        "sha": "ac185355ab55dac2dddca653941c0e9165d5400e",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "d46790362c9cddab82a225fa05bfc4fb73d718b1",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "lane": "SEC",
+      "path": "tests/security-studio-resistor-lifecycle.test.cjs",
+      "before": null,
+      "after": {
+        "sha": "454078647356d56e2ebd597638cafe26634f12c5",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "lane": "SEC",
+      "path": "dist/security-intrusion-layout.js",
+      "before": {
+        "sha": "b071470840b98e93402e457e0001d784335b978d",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "3a6f6fc668e998c2fcdf66be84ea0160b7f47f7c",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "lane": "SEC",
+      "path": "tests/security-layout-resistor-geometry.test.cjs",
+      "before": null,
+      "after": {
+        "sha": "062124695c31a96cf45657b86fbb976ced42e447",
+        "mode": "100644",
+        "type": "blob"
+      }
+    }
+  ],
+  "evidence": {
+    "files": 5589,
+    "deltaCount": 460,
+    "overlayOperations": 807,
+    "changes": 28,
+    "added": 7,
+    "replaced": 21,
+    "deleted": 0,
+    "exact": 28,
+    "adapted": 0,
+    "treeMismatch": 0,
+    "treeScope": "Complete root entries and changed direct subtrees checked SHA/mode/type; unchanged subtree identities retained; no recursive replay of unchanged subtrees",
+    "targeted": {
+      "sec696": {
+        "source": "436c03df9a4d1b69cd9f59b599019e17e292a55c",
+        "sourceTree": "bef0e8282c073e1677624deec91aa271c97f3829",
+        "sourceParent": "08db65503cd5985a6579f5c231ff09fdcae73222",
+        "sourceHistory": "a3571eda97e771fdc8c5c6c88d003e7a520fe2f1",
+        "previousReceived": "5205333b963e54e45d406ca7cb96c294d4478f95",
+        "previousSourceHistory": "0d8e88564f2544f36dd23d9b01cd9c828d2e8e59",
+        "sourceLatestAtWrite": "436c03df9a4d1b69cd9f59b599019e17e292a55c",
+        "suites": {
+          "pass": 13,
+          "totalExecuted": 13
+        },
+        "cases": {
+          "pass": 114,
+          "total": 114
+        },
+        "assertions": {
+          "pass": 36984,
+          "total": 36984
+        },
+        "details": {
+          "lifecycle3dFoundations": {
+            "cases": 10,
+            "checks": 149
+          },
+          "inspectorLifecycle": {
+            "cases": 1,
+            "checks": 19
+          },
+          "academyControl": {
+            "cases": 2,
+            "checks": 26
+          },
+          "teachingGuidedLifecycle": {
+            "cases": 3,
+            "checks": 19
+          },
+          "runtimeCallback": {
+            "cases": 3,
+            "checks": 10
+          },
+          "studioResistorLifecycle": {
+            "cases": 4,
+            "checks": 18
+          },
+          "layoutResistorGeometry": {
+            "cases": 2,
+            "checks": 20550
+          },
+          "exhibitNavigation": {
+            "cases": 14,
+            "checks": 5719
+          },
+          "teaching": {
+            "cases": 16,
+            "checks": 1756
+          },
+          "guidedExperiment": {
+            "cases": 13,
+            "checks": 692
+          },
+          "foundations": {
+            "cases": 22,
+            "checks": 6839
+          },
+          "inspector3d": {
+            "cases": 8,
+            "checks": 311
+          },
+          "academy": {
+            "cases": 16,
+            "checks": 876
+          }
+        },
+        "method": "Executed exact original suites and actual integrated candidate sources in V8 CommonJS/assert/fs/path/vm/synthetic DOM adapters; asynchronous callbacks awaited; real resistor geometry/raster test; no native Node/browser claim.",
+        "recovery": "Previous SEC commit and compare API 404; pinned old 68-path and current 78-path histories, actual SEC and ANA trees verified. Not a restoration of missing commit itself.",
+        "treeProof": {
+          "rootChanged": [
+            "dist",
+            "tests"
+          ],
+          "distEntries": [
+            662,
+            662
+          ],
+          "testEntries": [
+            1238,
+            1245
+          ],
+          "expectedActualPaths": 28,
+          "modeTypeShaMismatch": 0,
+          "baseDeltaIncrease": 10,
+          "incrementNote": "7 added tests plus 3 existing paths newly different from initial base; corrected earlier expected +7 assumption."
+        },
+        "optimization": {
+          "executedTestFetchGroups": [
+            {
+              "reads": 19,
+              "utf16": 238609
+            },
+            {
+              "reads": 9,
+              "utf16": 156434
+            },
+            {
+              "reads": 16,
+              "utf16": 227234
+            },
+            {
+              "reads": 17,
+              "utf16": 359396
+            }
+          ],
+          "subtotal": {
+            "reads": 61,
+            "utf16": 981673
+          },
+          "note": "Discovery/metadata/readbacks outside measured subset; historical output truncation and initial compare 404 noted. No fabricated savings claim."
+        },
+        "native": "NOT_RUN",
+        "full": "NOT_RUN"
+      }
+    },
+    "native": "NOT_RUN",
+    "previousEvidence": "docs/dts-integration/ANA/history/83906780936d0348c450a0a5c400ad886e79f1b3.json"
+  },
+  "openGates": {
+    "fullRegression": "NOT_RUN",
+    "check": "NOT_RUN",
+    "lessonGate": "NOT_RUN",
+    "package": "NOT_RUN",
+    "crc": "NOT_RUN",
+    "windowsEdge": "NOT_RUN",
+    "publication": "NOT_DONE"
+  },
+  "next": "697 SCALE live cumulative comparison, real integration, regression and permanent preservation. Retain SEC older affected suites, SEN remaining suites, historic recovery and all LOCKED gates.",
+  "anchors": [
+    {
+      "path": "dist/security-academy-access-3d.js",
+      "sha": "d69d235023fc4e42b8ceb85cbd9270e5831a0930",
+      "anchor": "docs/dts-integration/ANA/carriers/a12d6fb6cb121f838af77e77ce9ae94658af804b/d69d235023fc4e42b8ceb85cbd9270e5831a0930.blob"
+    },
+    {
+      "path": "dist/security-academy-basics-3d.js",
+      "sha": "639985d7ad91a9c619f7262b6abef9408cd7731d",
+      "anchor": "docs/dts-integration/ANA/carriers/a12d6fb6cb121f838af77e77ce9ae94658af804b/639985d7ad91a9c619f7262b6abef9408cd7731d.blob"
+    },
+    {
+      "path": "dist/security-academy-contact-3d.js",
+      "sha": "f9e34b20202eaf4a505712f53b418db551259118",
+      "anchor": "docs/dts-integration/ANA/carriers/a12d6fb6cb121f838af77e77ce9ae94658af804b/f9e34b20202eaf4a505712f53b418db551259118.blob"
+    },
+    {
+      "path": "dist/security-academy-device-3d.js",
+      "sha": "8588f344db006339b50d19a20ef091cebadc27b9",
+      "anchor": "docs/dts-integration/ANA/carriers/a12d6fb6cb121f838af77e77ce9ae94658af804b/8588f344db006339b50d19a20ef091cebadc27b9.blob"
+    },
+    {
+      "path": "dist/security-academy-fire-3d.js",
+      "sha": "cbf0f26da2ed41430143d4f75dce1ddff0f1b661",
+      "anchor": "docs/dts-integration/ANA/carriers/a12d6fb6cb121f838af77e77ce9ae94658af804b/cbf0f26da2ed41430143d4f75dce1ddff0f1b661.blob"
+    },
+    {
+      "path": "dist/security-academy-foundations.js",
+      "sha": "f6156b200cea3556df39f7bae50bb9dae3d5739a",
+      "anchor": "docs/dts-integration/ANA/carriers/a12d6fb6cb121f838af77e77ce9ae94658af804b/f6156b200cea3556df39f7bae50bb9dae3d5739a.blob"
+    },
+    {
+      "path": "dist/security-academy-inspector-3d.js",
+      "sha": "4f63ab4f076ab1f44b269a18f3f09279759d0d35",
+      "anchor": "docs/dts-integration/ANA/carriers/a12d6fb6cb121f838af77e77ce9ae94658af804b/4f63ab4f076ab1f44b269a18f3f09279759d0d35.blob"
+    },
+    {
+      "path": "dist/security-academy-panel-exhibit.js",
+      "sha": "47fe7298e7f403e7c5fa926e356b80c855c4c003",
+      "anchor": "docs/dts-integration/ANA/carriers/a12d6fb6cb121f838af77e77ce9ae94658af804b/47fe7298e7f403e7c5fa926e356b80c855c4c003.blob"
+    },
+    {
+      "path": "dist/security-academy-panel-modules-3d.js",
+      "sha": "8c005c08117f9d30fbbf0a3e959446afc23f2caf",
+      "anchor": "docs/dts-integration/ANA/carriers/a12d6fb6cb121f838af77e77ce9ae94658af804b/8c005c08117f9d30fbbf0a3e959446afc23f2caf.blob"
+    },
+    {
+      "path": "dist/security-academy-project-3d.js",
+      "sha": "e57be9865723accf19ef87240ea0c72e26d3f0ea",
+      "anchor": "docs/dts-integration/ANA/carriers/a12d6fb6cb121f838af77e77ce9ae94658af804b/e57be9865723accf19ef87240ea0c72e26d3f0ea.blob"
+    },
+    {
+      "path": "dist/security-academy-sensor-3d.js",
+      "sha": "23f917faa41095d6bf62dc8c85c57bf915d91b74",
+      "anchor": "docs/dts-integration/ANA/carriers/a12d6fb6cb121f838af77e77ce9ae94658af804b/23f917faa41095d6bf62dc8c85c57bf915d91b74.blob"
+    },
+    {
+      "path": "dist/security-academy-teaching.js",
+      "sha": "ccb0055947dd2b6f3810066eadaaf359f56bb628",
+      "anchor": "docs/dts-integration/ANA/carriers/a12d6fb6cb121f838af77e77ce9ae94658af804b/ccb0055947dd2b6f3810066eadaaf359f56bb628.blob"
+    },
+    {
+      "path": "dist/security-academy-transducer-3d.js",
+      "sha": "ff948c41508f78c99b2ef5deae406d81e00b7e37",
+      "anchor": "docs/dts-integration/ANA/carriers/a12d6fb6cb121f838af77e77ce9ae94658af804b/ff948c41508f78c99b2ef5deae406d81e00b7e37.blob"
+    },
+    {
+      "path": "dist/security-academy.js",
+      "sha": "51bdc0573520f1a7cc1cf08cf09be9864ec2b6cb",
+      "anchor": "docs/dts-integration/ANA/carriers/a12d6fb6cb121f838af77e77ce9ae94658af804b/51bdc0573520f1a7cc1cf08cf09be9864ec2b6cb.blob"
+    },
+    {
+      "path": "dist/security-guided-experiment.js",
+      "sha": "8441ce6190098ea69b7b17d937bd728bdd61b58f",
+      "anchor": "docs/dts-integration/ANA/carriers/a12d6fb6cb121f838af77e77ce9ae94658af804b/8441ce6190098ea69b7b17d937bd728bdd61b58f.blob"
+    },
+    {
+      "path": "dist/security-intrusion.js",
+      "sha": "1b7ed225e422370c3fb002c6a8e2362e89b55c9c",
+      "anchor": "docs/dts-integration/ANA/carriers/a12d6fb6cb121f838af77e77ce9ae94658af804b/1b7ed225e422370c3fb002c6a8e2362e89b55c9c.blob"
+    },
+    {
+      "path": "dist/security-resistor-inspection.js",
+      "sha": "716d995f52aba7b5a68afdbf4fb3cb252111331c",
+      "anchor": "docs/dts-integration/ANA/carriers/a12d6fb6cb121f838af77e77ce9ae94658af804b/716d995f52aba7b5a68afdbf4fb3cb252111331c.blob"
+    },
+    {
+      "path": "tests/security-academy-exhibit-navigation.test.cjs",
+      "sha": "4354ccb14b427e2105e1fb408d893afc4064f907",
+      "anchor": "docs/dts-integration/ANA/carriers/a12d6fb6cb121f838af77e77ce9ae94658af804b/4354ccb14b427e2105e1fb408d893afc4064f907.blob"
+    },
+    {
+      "path": "tests/security-academy-control-lifecycle.test.cjs",
+      "sha": "70d8e3420af0963c969cc42797107dcff3b0d39b",
+      "anchor": "docs/dts-integration/ANA/carriers/a12d6fb6cb121f838af77e77ce9ae94658af804b/70d8e3420af0963c969cc42797107dcff3b0d39b.blob"
+    },
+    {
+      "path": "tests/security-teaching-guided-lifecycle.test.cjs",
+      "sha": "c4d4ad0ebf0cd4216112db1da11f0e62ad6d8b39",
+      "anchor": "docs/dts-integration/ANA/carriers/a12d6fb6cb121f838af77e77ce9ae94658af804b/c4d4ad0ebf0cd4216112db1da11f0e62ad6d8b39.blob"
+    },
+    {
+      "path": "tests/security-academy-3d-foundations-lifecycle.test.cjs",
+      "sha": "b97fa6d02fca2beaab49f8942d38171dee0e73ec",
+      "anchor": "docs/dts-integration/ANA/carriers/a12d6fb6cb121f838af77e77ce9ae94658af804b/b97fa6d02fca2beaab49f8942d38171dee0e73ec.blob"
+    },
+    {
+      "path": "tests/security-academy-inspector-lifecycle.test.cjs",
+      "sha": "624e9673e945c7d6ce47058290259c4f3a2e67af",
+      "anchor": "docs/dts-integration/ANA/carriers/a12d6fb6cb121f838af77e77ce9ae94658af804b/624e9673e945c7d6ce47058290259c4f3a2e67af.blob"
+    },
+    {
+      "path": "dist/security-access.js",
+      "sha": "b9ee8ccc794650e708f811a0f76f92d4dc0588e1",
+      "anchor": "docs/dts-integration/ANA/carriers/a12d6fb6cb121f838af77e77ce9ae94658af804b/b9ee8ccc794650e708f811a0f76f92d4dc0588e1.blob"
+    },
+    {
+      "path": "tests/security-runtime-callback-lifecycle.test.cjs",
+      "sha": "10bded881dc052aa9d97e23f28c8815ad17bfec8",
+      "anchor": "docs/dts-integration/ANA/carriers/a12d6fb6cb121f838af77e77ce9ae94658af804b/10bded881dc052aa9d97e23f28c8815ad17bfec8.blob"
+    },
+    {
+      "path": "dist/security-studio.js",
+      "sha": "d46790362c9cddab82a225fa05bfc4fb73d718b1",
+      "anchor": "docs/dts-integration/ANA/carriers/a12d6fb6cb121f838af77e77ce9ae94658af804b/d46790362c9cddab82a225fa05bfc4fb73d718b1.blob"
+    },
+    {
+      "path": "tests/security-studio-resistor-lifecycle.test.cjs",
+      "sha": "454078647356d56e2ebd597638cafe26634f12c5",
+      "anchor": "docs/dts-integration/ANA/carriers/a12d6fb6cb121f838af77e77ce9ae94658af804b/454078647356d56e2ebd597638cafe26634f12c5.blob"
+    },
+    {
+      "path": "dist/security-intrusion-layout.js",
+      "sha": "3a6f6fc668e998c2fcdf66be84ea0160b7f47f7c",
+      "anchor": "docs/dts-integration/ANA/carriers/a12d6fb6cb121f838af77e77ce9ae94658af804b/3a6f6fc668e998c2fcdf66be84ea0160b7f47f7c.blob"
+    },
+    {
+      "path": "tests/security-layout-resistor-geometry.test.cjs",
+      "sha": "062124695c31a96cf45657b86fbb976ced42e447",
+      "anchor": "docs/dts-integration/ANA/carriers/a12d6fb6cb121f838af77e77ce9ae94658af804b/062124695c31a96cf45657b86fbb976ced42e447.blob"
+    }
+  ],
+  "tutorialReceipt": {
+    "source": "71a15dbb9ce8379eeb58ff0955396213c86f9231",
+    "scope": "TUTORIAL B49–B51 exact A23 append, 22 record applications; 713 targeted V8 fixture assertions including syntax, prefix preservation, positive/negative guards, idempotence and protected fields. Specialist count 1212/1656, not independent curriculum acceptance. Full ordered replay and native NOT_RUN.",
+    "conflicts": [],
+    "sharedOwnershipResolved": [
+      {
+        "path": "dist/app.js",
+        "base": "ab5de52067b28f1050a228709d9af0c5e20a694a",
+        "ana": "b92f0d228ed89fabd4221173f23f2c2980f08253",
+        "tutorial": "961b4b97a06f51938a07d5101649be1c537233a8",
+        "identicalHunks": 6,
+        "anaAdditionalHunks": 2
+      },
+      {
+        "path": "dist/arduino-library.js",
+        "base": "cda60d36b207d2b96f5fa2d190cc2545e239f7e6",
+        "ana": "42d5d95c283992b319e4e6e7dcea882e5ef1c802",
+        "tutorial": "946241822f515a112e77790925bbc23c3789b4b2",
+        "identicalHunks": 7,
+        "anaAdditionalHunks": 1
+      }
+    ],
+    "reportedSpecialistCandidates": 1212,
+    "sourceBasedAcceptedIncrement": 0,
+    "fullReceipt": false,
+    "sourceCoverage": "Exact changed expert path received; full independent ordered execution not rerun.",
+    "fullReceiptMeaning": "NOT full independent ANA registry or release acceptance.",
+    "reportedCountBasis": "Specialist B51 936+276=1212; no independent topology credit.",
+    "previousReceipt": {
+      "source": "3a633ddee2e4545b578e9da7d34f023fae9d6f2e",
+      "history": "docs/dts-integration/ANA/history/a24508024e65bfb14b18b43d3013d94417000d75.json"
+    }
+  }
+}
