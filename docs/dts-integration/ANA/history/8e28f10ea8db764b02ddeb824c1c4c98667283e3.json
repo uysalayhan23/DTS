@@ -1,0 +1,215 @@
+{
+  "schema": "dts-ana-history-v1",
+  "candidate": {
+    "commit": "8e28f10ea8db764b02ddeb824c1c4c98667283e3",
+    "tree": "41e133818faf2235e7d40fc454bd3c9c1d7a9ea7",
+    "parent": "fb571e13060e28e85d2ce65a9a0b2a484138734c"
+  },
+  "previousCandidate": "fb571e13060e28e85d2ce65a9a0b2a484138734c",
+  "base": {
+    "commit": "9aef4d18cc50658548844fa9416f73ebcba7d9e1",
+    "tree": "0c6eedd0e6071b2d24c53dcb88a58fb8b3614db5"
+  },
+  "received": {
+    "LAB": "e1931106b0030c894d6ade01c96cf0f054e591bb",
+    "SEN": "bac22b1cb2e7d31458e53f134ee0a11ac3eaa55f",
+    "SEC": "ba5b7d9c7426fe8414aa52c3a5c206523310bf07",
+    "SCALE": "4a89ef176cbfe8f9aabcc38d92467168ead2b6fa",
+    "TUTORIAL": "13c9af3649da1b934588a9888871c93fa9ecb23e"
+  },
+  "partialTUTORIAL": null,
+  "deltaCount": 402,
+  "overlayOperations": 613,
+  "changes": [
+    {
+      "lane": "ANA",
+      "path": "dist/index.html",
+      "before": {
+        "sha": "fd9fefc8c40d8b326bcfb92e9dc12c2973cbe89a",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "67e6372e576dcc7f3de0ad914197e5b67a6ecb4f",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "lane": "TUTORIAL",
+      "path": "dist/tutorial-a23-practice-repair.js",
+      "before": {
+        "sha": "2a19684cc6475233936512a56b14c6a82d52a061",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "000070e5aeb6ac79c676ab0db7afedbe6af960ee",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "sourceCarrier": "docs/dts-integration/TUTORIAL/carriers/13c9af3649da1b934588a9888871c93fa9ecb23e/000070e5aeb6ac79c676ab0db7afedbe6af960ee.blob"
+    },
+    {
+      "lane": "ANA",
+      "path": "dist/tutorial-bootstrap.js",
+      "before": {
+        "sha": "ddbdfb0931163650dac3ade32e1e88845d5080c9",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "a8d589f4d1b9c443fa0cea7ed47ae5c8022f7c85",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "lane": "ANA",
+      "path": "dist/tutorial-mode.js",
+      "before": {
+        "sha": "c0916f059df00e0c612cee869646c92a5297892d",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "aae291cfbc208549242cccfeedcc50a4f6b8ea73",
+        "mode": "100644",
+        "type": "blob"
+      }
+    }
+  ],
+  "evidence": {
+    "files": 5537,
+    "deltaCount": 402,
+    "overlayOperations": 613,
+    "changes": 4,
+    "added": 0,
+    "replaced": 4,
+    "deleted": 0,
+    "exact": 1,
+    "adapted": 3,
+    "treeMismatch": 0,
+    "treeVerification": "Non-truncated recursive tree comparison 5537 files, exactly four replacements, 0 additions/deletions; 78/80 expert paths exact, two verified shared files unchanged.",
+    "targeted": {
+      "TUTORIAL": {
+        "checks": 181,
+        "pass": 181,
+        "sourceBlobIdentity": "65/65 independent Git SHA1 from UTF-8 bytes matches candidate tree",
+        "ordered": "60/60 dynamic curriculum layers, 5 bootstrap/initial files, exact actual sources executed",
+        "registry": {
+          "array": 1655,
+          "uniqueArray": 1655,
+          "byId": 1656,
+          "topics": 43
+        },
+        "markers": "B13–B36",
+        "applied": "B16–B36",
+        "B35": {
+          "changed": 8,
+          "unchanged": 1648,
+          "protectedFields": 6
+        },
+        "B36": {
+          "changed": 3,
+          "unchanged": 1653,
+          "protectedFields": 8
+        },
+        "fullVersusSegmented": true,
+        "idempotence": true,
+        "environment": "V8, synthetic script element load events and minimal DOM/storage adapter, actual full registry; not native browser",
+        "fullOrderedLoader": "PASS",
+        "native": "NOT_RUN",
+        "reportedSpecialistCandidates": 1164,
+        "remaining": 492,
+        "sourceBasedAcceptedIncrement": 0,
+        "countDifference": 2,
+        "prior609Ordered": "65/65 source identity and 60/60 ordered execution PASS, B13–34",
+        "sourceBundleBlobs": [
+          "483ae989d81e80f7bf47e4b9581a5c5769aeb31f",
+          "56ced344ca5b48aba90a88ee4062bc8e9ea7ea70",
+          "2d65d436a2ccd1403542ccbc131cacde1348eb41",
+          "5f2d15861b10ac1225c13342505ecb91977d1bb1",
+          "84b42d56ec45af3f742c2ab07ca48be00a3d9856"
+        ],
+        "adapterCorrection": "First differential test wrongly assumed B36 comment delimiter; full execution passed. Corrected using exact prior blob prefix boundaries. Both whole and segmented execution passed; product source unchanged."
+      }
+    },
+    "laneIntake": {
+      "LAB": "3 exact incremental source replacements: immutable unsaved JSON export handoff, new-file-only policy, issued-record provenance, bounded count/filter. 309/309 original assertions, UI parse only; actual native file save and storage NOT_RUN.",
+      "SEN": "21 exact R18/R19/R20/R23 sources, 12 added/9 replaced; 12 original suites, 530392 assertions executed in V8 with recursive module loading and assertion/fs/path/console adapters and synthetic DOM as supplied by tests; no source edits. Native actual DOM not run.",
+      "SEC": "11 exact replacements (6 runtime, 5 original tests) academy foundation, inspector, teaching, guided experiments; 74/74 cases, 10468 assertions. V8 original test source with local adapters for node:test/assert/fs/path/vm (Function context, not actual Node VM) and synthetic DOM. Native and full gates NOT_RUN.",
+      "SCALE": "B62–B84 cumulative exact physical metadata, ANA cache revision alignment; 176 definitions, 1585+13=1598 targeted actual-source V8 assertions. Wenglor U1KT003 housing 12×32×16 mm, documentary cable 200 mm, front diameter 11.4, hole diameter 3.2, pitch 26.8 mm; specialist B84 PDF review provenance retained, no independent PDF or native acceptance. Eight other cumulative SCALE paths already present; historical ANA Arduino adaptation retained (42d5d95c283992b319e4e6e7dcea882e5ef1c802 vs specialist b2fd610018bb1ac37467687f5d0b72755b8bd392), no new specialist Arduino delta since B61. No coordinate, machining, fit or electrical credit.",
+      "TUTORIAL": "B35/B36 exact cumulative source and 3 ANA cache/guard changes; 181/181 actual full-registry V8 checks; 80/80 source coverage; source receipt complete, native/full product gates open."
+    },
+    "native": "NOT_RUN",
+    "sourceCandidates": {
+      "LAB": "e1931106b0030c894d6ade01c96cf0f054e591bb",
+      "SEN": "bac22b1cb2e7d31458e53f134ee0a11ac3eaa55f",
+      "SEC": "ba5b7d9c7426fe8414aa52c3a5c206523310bf07",
+      "SCALE": "4a89ef176cbfe8f9aabcc38d92467168ead2b6fa",
+      "TUTORIAL": "13c9af3649da1b934588a9888871c93fa9ecb23e",
+      "TUTORIAL_PARTIAL": null
+    }
+  },
+  "openGates": {
+    "fullRegression": "NOT_RUN",
+    "check": "NOT_RUN",
+    "lessonGate": "NOT_RUN",
+    "package": "NOT_RUN",
+    "crc": "NOT_RUN",
+    "windowsEdge": "NOT_RUN",
+    "publication": "NOT_DONE"
+  },
+  "next": "Compare latest LAB cumulative delta against received e1931106 and actual ANA candidate; intake exact/verified shared changes and run original affected suites. Then SEN, SEC, SCALE and newer TUTORIAL. All native/full/package/CRC/CGI gates stay open; no runtime publication.",
+  "anchors": [
+    {
+      "path": "dist/index.html",
+      "sha": "67e6372e576dcc7f3de0ad914197e5b67a6ecb4f",
+      "anchor": "docs/dts-integration/ANA/carriers/8e28f10ea8db764b02ddeb824c1c4c98667283e3/67e6372e576dcc7f3de0ad914197e5b67a6ecb4f.blob"
+    },
+    {
+      "path": "dist/tutorial-a23-practice-repair.js",
+      "sha": "000070e5aeb6ac79c676ab0db7afedbe6af960ee",
+      "anchor": "docs/dts-integration/ANA/carriers/8e28f10ea8db764b02ddeb824c1c4c98667283e3/000070e5aeb6ac79c676ab0db7afedbe6af960ee.blob"
+    },
+    {
+      "path": "dist/tutorial-bootstrap.js",
+      "sha": "a8d589f4d1b9c443fa0cea7ed47ae5c8022f7c85",
+      "anchor": "docs/dts-integration/ANA/carriers/8e28f10ea8db764b02ddeb824c1c4c98667283e3/a8d589f4d1b9c443fa0cea7ed47ae5c8022f7c85.blob"
+    },
+    {
+      "path": "dist/tutorial-mode.js",
+      "sha": "aae291cfbc208549242cccfeedcc50a4f6b8ea73",
+      "anchor": "docs/dts-integration/ANA/carriers/8e28f10ea8db764b02ddeb824c1c4c98667283e3/aae291cfbc208549242cccfeedcc50a4f6b8ea73.blob"
+    }
+  ],
+  "tutorialReceipt": {
+    "source": "13c9af3649da1b934588a9888871c93fa9ecb23e",
+    "scope": "B35/B36 exact cumulative append; three ANA guard/cache updates. 78/80 exact expert paths plus 2 preserved shared paths (all 13 identical expert hunks). Actual ordered V8 curriculum passes.",
+    "conflicts": [],
+    "sharedOwnershipResolved": [
+      {
+        "path": "dist/app.js",
+        "base": "ab5de52067b28f1050a228709d9af0c5e20a694a",
+        "ana": "b92f0d228ed89fabd4221173f23f2c2980f08253",
+        "tutorial": "961b4b97a06f51938a07d5101649be1c537233a8",
+        "identicalHunks": 6,
+        "anaAdditionalHunks": 2
+      },
+      {
+        "path": "dist/arduino-library.js",
+        "base": "cda60d36b207d2b96f5fa2d190cc2545e239f7e6",
+        "ana": "42d5d95c283992b319e4e6e7dcea882e5ef1c802",
+        "tutorial": "946241822f515a112e77790925bbc23c3789b4b2",
+        "identicalHunks": 7,
+        "anaAdditionalHunks": 1
+      }
+    ],
+    "reportedSpecialistCandidates": 1164,
+    "sourceBasedAcceptedIncrement": 0,
+    "fullReceipt": true,
+    "sourceCoverage": "80/80 accounted; ordered V8 PASS; native/physical acceptance remains open",
+    "fullReceiptMeaning": "Source integration and ordered curriculum only, not native or release acceptance"
+  }
+}
