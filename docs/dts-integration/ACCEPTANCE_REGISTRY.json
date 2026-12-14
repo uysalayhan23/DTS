@@ -1,7 +1,7 @@
 {
   "schema": "dts-acceptance-v1",
   "owner": "ANA",
-  "candidate": "806d84a1245ab49418658fb348caeba9ea6be6f7",
+  "candidate": "362924362d51290631043b6cbc08dff684f88748",
   "historical": {
     "R60": "isolated Windows 10/10; see qa/ana-r60-remote/R60-FINAL-ACCEPTANCE.md",
     "LAB": "13755 historical targeted"
@@ -1081,6 +1081,91 @@
           "dist/sensor-lab-sen14r13-model.js": "bdf4d6fd08c5e31026bf01e8e64b6dec5bfed747"
         }
       }
+    },
+    "ana677": {
+      "SEC": {
+        "suites": 11,
+        "passedSuites": 11,
+        "cases": 47,
+        "passedCases": 47,
+        "assertions": 8357,
+        "passedAssertions": 8357,
+        "syntaxChanged": "20/20",
+        "suiteResults": [
+          {
+            "path": "tests/security-academy-acoustic-cutaway.test.cjs",
+            "cases": 4,
+            "assertions": 403,
+            "status": "PASS"
+          },
+          {
+            "path": "tests/security-academy-exhibit-navigation.test.cjs",
+            "cases": 2,
+            "assertions": 3720,
+            "status": "PASS"
+          },
+          {
+            "path": "tests/security-academy-heat-cutaway.test.cjs",
+            "cases": 7,
+            "assertions": 808,
+            "status": "PASS"
+          },
+          {
+            "path": "tests/security-academy-io-cutaway.test.cjs",
+            "cases": 4,
+            "assertions": 1042,
+            "status": "PASS"
+          },
+          {
+            "path": "tests/security-academy-loop-exhibit.test.cjs",
+            "cases": 4,
+            "assertions": 132,
+            "status": "PASS"
+          },
+          {
+            "path": "tests/security-academy-mcp-cutaway.test.cjs",
+            "cases": 4,
+            "assertions": 128,
+            "status": "PASS"
+          },
+          {
+            "path": "tests/security-academy-notify-cutaway.test.cjs",
+            "cases": 4,
+            "assertions": 1516,
+            "status": "PASS"
+          },
+          {
+            "path": "tests/security-academy-optical-cutaway.test.cjs",
+            "cases": 4,
+            "assertions": 78,
+            "status": "PASS"
+          },
+          {
+            "path": "tests/security-academy-pir-cutaway.test.cjs",
+            "cases": 4,
+            "assertions": 431,
+            "status": "PASS"
+          },
+          {
+            "path": "tests/security-academy-progress-import.test.cjs",
+            "cases": 6,
+            "assertions": 29,
+            "status": "PASS"
+          },
+          {
+            "path": "tests/security-academy-reed-cutaway.test.cjs",
+            "cases": 4,
+            "assertions": 70,
+            "status": "PASS"
+          }
+        ],
+        "environment": "Exact specialist sources and unchanged ANA academy JS, V8 CommonJS/node:test/assert/fs/path/vm adapters, original synthetic DOM, sequential awaited asynchronous tests. Not native Node/Windows/Edge. Older affected regression not rerun.",
+        "native": "NOT_RUN",
+        "dependency": {
+          "dist/security-academy.js": "469ceed32ffad96eed996def64b1acc2b23a1f2a"
+        },
+        "testSourceBundleBlob": "cd3dfe4676ad414d77ff937ec08d3f6a373c7079"
+      }
     }
   },
   "gates": {
@@ -1092,5 +1177,5 @@
     "windowsEdge": "NOT_RUN",
     "publication": "NOT_DONE"
   },
-  "notes": "5523 files; 377 distinct paths; 550 operations; SCALE 1561/1561 targeted V8 checks, 173 definitions. Full/native gates NOT_RUN.\n571 candidate: 5535 files; 390 distinct paths; 571 operations; SEN 12/12 targeted suites, 530392 assertions PASS; full/native gates NOT_RUN.\n582 candidate: 5535 files; 394 distinct paths; 582 operations; SEC 74/74 targeted cases, 10468 assertions; full/native gates NOT_RUN.\n584 candidate: 5535 files; 394 distinct paths; 584 operations; SCALE 1598/1598 targeted V8 checks, 176 definitions; full/native gates NOT_RUN.\n595 candidate: 5537 files; 396 distinct paths; 595 operations; LAB 6/6 targeted V8 suites, 1692/1692 assertions; full/native gates NOT_RUN.\n598 candidate: 5537 files, 396 distinct paths, 598 operations; LAB 309/309 targeted V8 assertions, UI syntax only; native/full gates NOT_RUN.\n605 candidate: 5537 files, 402 distinct paths, 605 operations; TUTORIAL 71/71 limited fixture and guard checks, 6/6 syntax; full ordered loader/native NOT_RUN; shared app/Arduino conflicts open.\n609 candidate: 5537 files, 402 distinct paths, 609 operations; 88/88 limited fixture/guard/source checks. Full ordered loader blocked by tool-call limit. No native/full acceptance; shared ownership source coverage resolved.\n613 candidate: 5537 files, 402 distinct paths, 613 operations; 65/65 exact source identity, 60/60 dynamic curriculum layers, 181/181 actual registry checks; full TUTORIAL source receipt, native/full product acceptance NOT_RUN.\n618 candidate: 5537 files, 402 distinct paths, 618 operations; five exact LAB replacements, 473/473 targeted assertions, 6/6 synthetic DOM cases, native/full NOT_RUN.\n656 candidate: 5557 files, 425 distinct paths, 656 operations; 38 exact SEN changes, 20/20 new suites and 1621570/1621570 assertions; older affected regression and full/native gates NOT_RUN."
+  "notes": "5523 files; 377 distinct paths; 550 operations; SCALE 1561/1561 targeted V8 checks, 173 definitions. Full/native gates NOT_RUN.\n571 candidate: 5535 files; 390 distinct paths; 571 operations; SEN 12/12 targeted suites, 530392 assertions PASS; full/native gates NOT_RUN.\n582 candidate: 5535 files; 394 distinct paths; 582 operations; SEC 74/74 targeted cases, 10468 assertions; full/native gates NOT_RUN.\n584 candidate: 5535 files; 394 distinct paths; 584 operations; SCALE 1598/1598 targeted V8 checks, 176 definitions; full/native gates NOT_RUN.\n595 candidate: 5537 files; 396 distinct paths; 595 operations; LAB 6/6 targeted V8 suites, 1692/1692 assertions; full/native gates NOT_RUN.\n598 candidate: 5537 files, 396 distinct paths, 598 operations; LAB 309/309 targeted V8 assertions, UI syntax only; native/full gates NOT_RUN.\n605 candidate: 5537 files, 402 distinct paths, 605 operations; TUTORIAL 71/71 limited fixture and guard checks, 6/6 syntax; full ordered loader/native NOT_RUN; shared app/Arduino conflicts open.\n609 candidate: 5537 files, 402 distinct paths, 609 operations; 88/88 limited fixture/guard/source checks. Full ordered loader blocked by tool-call limit. No native/full acceptance; shared ownership source coverage resolved.\n613 candidate: 5537 files, 402 distinct paths, 613 operations; 65/65 exact source identity, 60/60 dynamic curriculum layers, 181/181 actual registry checks; full TUTORIAL source receipt, native/full product acceptance NOT_RUN.\n618 candidate: 5537 files, 402 distinct paths, 618 operations; five exact LAB replacements, 473/473 targeted assertions, 6/6 synthetic DOM cases, native/full NOT_RUN.\n656 candidate: 5557 files, 425 distinct paths, 656 operations; 38 exact SEN changes, 20/20 new suites and 1621570/1621570 assertions; older affected regression and full/native gates NOT_RUN.\n677 candidate: 5559 files, 427 distinct paths, 677 operations; 21 exact SEC changes, 11/11 suites, 47/47 cases, 8357/8357 assertions; older affected regression and full/native gates NOT_RUN."
 }

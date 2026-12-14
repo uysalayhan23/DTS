@@ -445,6 +445,163 @@
     }
   ],
   "latestLaneIntake": {
+    "candidate": "362924362d51290631043b6cbc08dff684f88748",
+    "history": "docs/dts-integration/ANA/history/362924362d51290631043b6cbc08dff684f88748.json",
+    "received": {
+      "LAB": "3cab6f850c85b24c26bac3bf02a9ac26d227c708",
+      "SEN": "dd10fe6e61e822c541061fa9da38429c648b9eaa",
+      "SEC": "5bc85f593e1852b6194b475bc9fc5dcef1de7b73",
+      "SCALE": "4a89ef176cbfe8f9aabcc38d92467168ead2b6fa",
+      "TUTORIAL": "13c9af3649da1b934588a9888871c93fa9ecb23e"
+    },
+    "partialTUTORIAL": null,
+    "tutorialReceipt": {
+      "source": "13c9af3649da1b934588a9888871c93fa9ecb23e",
+      "scope": "B35/B36 exact cumulative append; three ANA guard/cache updates. 78/80 exact expert paths plus 2 preserved shared paths (all 13 identical expert hunks). Actual ordered V8 curriculum passes.",
+      "conflicts": [],
+      "sharedOwnershipResolved": [
+        {
+          "path": "dist/app.js",
+          "base": "ab5de52067b28f1050a228709d9af0c5e20a694a",
+          "ana": "b92f0d228ed89fabd4221173f23f2c2980f08253",
+          "tutorial": "961b4b97a06f51938a07d5101649be1c537233a8",
+          "identicalHunks": 6,
+          "anaAdditionalHunks": 2
+        },
+        {
+          "path": "dist/arduino-library.js",
+          "base": "cda60d36b207d2b96f5fa2d190cc2545e239f7e6",
+          "ana": "42d5d95c283992b319e4e6e7dcea882e5ef1c802",
+          "tutorial": "946241822f515a112e77790925bbc23c3789b4b2",
+          "identicalHunks": 7,
+          "anaAdditionalHunks": 1
+        }
+      ],
+      "reportedSpecialistCandidates": 1164,
+      "sourceBasedAcceptedIncrement": 0,
+      "fullReceipt": true,
+      "sourceCoverage": "80/80 accounted; ordered V8 PASS; native/physical acceptance remains open",
+      "fullReceiptMeaning": "Source integration and ordered curriculum only, not native or release acceptance"
+    },
+    "scope": {
+      "LAB": "Five exact LAB replacements: revision-bound evidence, power-cycle/reset invalidation, detached controls and guided task UI; 423 model and 50 synthetic DOM assertions across six cases; 8 syntax checks. Native/full acceptance remains open.",
+      "SEN": "SEN R18–R23 cumulative exact source integration: 18 runtime/lesson replacements, 20 original test additions; current AI quality, readmission, confirmed dwell, bounded causal buffer, quality propagation, decision evidence, calibration history and reference/asymmetry isolation. 20/20 new suites, 1621570/1621570 assertions, 32/32 changed JS/CJS syntax. Existing affected regression/native/full NOT_RUN.",
+      "SEC": "SEC academy 21 exact paths: nine exhibit JS, academy HTML, nine updated original tests and two new original tests. Nine exhibits across 49 lessons in both directions; interval/reference comparisons and progress file import stale-read/manual navigation protection. 11/11 suites, 47/47 cases, 8357/8357 assertions; 20/20 changed JS/CJS syntax. Older affected regression/native/full NOT_RUN.",
+      "SCALE": "B62–B84 cumulative exact physical metadata, ANA cache revision alignment; 176 definitions, 1585+13=1598 targeted actual-source V8 assertions. Wenglor U1KT003 housing 12×32×16 mm, documentary cable 200 mm, front diameter 11.4, hole diameter 3.2, pitch 26.8 mm; specialist B84 PDF review provenance retained, no independent PDF or native acceptance. Eight other cumulative SCALE paths already present; historical ANA Arduino adaptation retained (42d5d95c283992b319e4e6e7dcea882e5ef1c802 vs specialist b2fd610018bb1ac37467687f5d0b72755b8bd392), no new specialist Arduino delta since B61. No coordinate, machining, fit or electrical credit.",
+      "TUTORIAL": "B35/B36 exact cumulative source and 3 ANA cache/guard changes; 181/181 actual full-registry V8 checks; 80/80 source coverage; source receipt complete, native/full product gates open."
+    },
+    "exact": 21,
+    "adapted": 0,
+    "native": "NOT_RUN",
+    "anchors": [
+      {
+        "path": "dist/security-academy-acoustic-cutaway.js",
+        "sha": "bdd0d0db8c7f0d14e5e4b32daedbc1f5ee29cae8",
+        "anchor": "docs/dts-integration/ANA/carriers/362924362d51290631043b6cbc08dff684f88748/bdd0d0db8c7f0d14e5e4b32daedbc1f5ee29cae8.blob"
+      },
+      {
+        "path": "dist/security-academy-heat-cutaway.js",
+        "sha": "b18f0ac014990f2b2cacc52892526c784cd8c053",
+        "anchor": "docs/dts-integration/ANA/carriers/362924362d51290631043b6cbc08dff684f88748/b18f0ac014990f2b2cacc52892526c784cd8c053.blob"
+      },
+      {
+        "path": "dist/security-academy-io-cutaway.js",
+        "sha": "6762e752be47e23d1e6b4153591201c0905fbf89",
+        "anchor": "docs/dts-integration/ANA/carriers/362924362d51290631043b6cbc08dff684f88748/6762e752be47e23d1e6b4153591201c0905fbf89.blob"
+      },
+      {
+        "path": "dist/security-academy-loop-exhibit.js",
+        "sha": "bd8272cec4632f2412c5eadf4f0be9b2ea295be7",
+        "anchor": "docs/dts-integration/ANA/carriers/362924362d51290631043b6cbc08dff684f88748/bd8272cec4632f2412c5eadf4f0be9b2ea295be7.blob"
+      },
+      {
+        "path": "dist/security-academy-mcp-cutaway.js",
+        "sha": "d821e8bdf5e5af11560253be4011fb676f086ea6",
+        "anchor": "docs/dts-integration/ANA/carriers/362924362d51290631043b6cbc08dff684f88748/d821e8bdf5e5af11560253be4011fb676f086ea6.blob"
+      },
+      {
+        "path": "dist/security-academy-notify-cutaway.js",
+        "sha": "8a0af162cfe544cef60973508f2ab2d309c5ee42",
+        "anchor": "docs/dts-integration/ANA/carriers/362924362d51290631043b6cbc08dff684f88748/8a0af162cfe544cef60973508f2ab2d309c5ee42.blob"
+      },
+      {
+        "path": "dist/security-academy-optical-cutaway.js",
+        "sha": "af6d02ec1c2bf665de2125eedc7dff1f8f64150c",
+        "anchor": "docs/dts-integration/ANA/carriers/362924362d51290631043b6cbc08dff684f88748/af6d02ec1c2bf665de2125eedc7dff1f8f64150c.blob"
+      },
+      {
+        "path": "dist/security-academy-pir-cutaway.js",
+        "sha": "7cdee4417a742c292389212c7a2f6f60b2a6a738",
+        "anchor": "docs/dts-integration/ANA/carriers/362924362d51290631043b6cbc08dff684f88748/7cdee4417a742c292389212c7a2f6f60b2a6a738.blob"
+      },
+      {
+        "path": "dist/security-academy-reed-cutaway.js",
+        "sha": "29f2ece050bf416fef4acc91970947789661cf03",
+        "anchor": "docs/dts-integration/ANA/carriers/362924362d51290631043b6cbc08dff684f88748/29f2ece050bf416fef4acc91970947789661cf03.blob"
+      },
+      {
+        "path": "dist/security-academy.html",
+        "sha": "44596fe2500de88e61cfd3abd2740bb92c19626e",
+        "anchor": "docs/dts-integration/ANA/carriers/362924362d51290631043b6cbc08dff684f88748/44596fe2500de88e61cfd3abd2740bb92c19626e.blob"
+      },
+      {
+        "path": "tests/security-academy-acoustic-cutaway.test.cjs",
+        "sha": "ee0b4a078e4652fa577df375b14adca6440abed2",
+        "anchor": "docs/dts-integration/ANA/carriers/362924362d51290631043b6cbc08dff684f88748/ee0b4a078e4652fa577df375b14adca6440abed2.blob"
+      },
+      {
+        "path": "tests/security-academy-heat-cutaway.test.cjs",
+        "sha": "ae663242384540b8b652170e3d03a49404c95a73",
+        "anchor": "docs/dts-integration/ANA/carriers/362924362d51290631043b6cbc08dff684f88748/ae663242384540b8b652170e3d03a49404c95a73.blob"
+      },
+      {
+        "path": "tests/security-academy-io-cutaway.test.cjs",
+        "sha": "896c88cdf0edb18b698e781c04133e05569b87d6",
+        "anchor": "docs/dts-integration/ANA/carriers/362924362d51290631043b6cbc08dff684f88748/896c88cdf0edb18b698e781c04133e05569b87d6.blob"
+      },
+      {
+        "path": "tests/security-academy-loop-exhibit.test.cjs",
+        "sha": "1d58a33fbcfbc582eaa01338b806655919c307b7",
+        "anchor": "docs/dts-integration/ANA/carriers/362924362d51290631043b6cbc08dff684f88748/1d58a33fbcfbc582eaa01338b806655919c307b7.blob"
+      },
+      {
+        "path": "tests/security-academy-mcp-cutaway.test.cjs",
+        "sha": "ec1df6658367cd719e3052eae546dfc72cc07a73",
+        "anchor": "docs/dts-integration/ANA/carriers/362924362d51290631043b6cbc08dff684f88748/ec1df6658367cd719e3052eae546dfc72cc07a73.blob"
+      },
+      {
+        "path": "tests/security-academy-notify-cutaway.test.cjs",
+        "sha": "41348d945498a31ddd3f6be16f06c743d9ef84fe",
+        "anchor": "docs/dts-integration/ANA/carriers/362924362d51290631043b6cbc08dff684f88748/41348d945498a31ddd3f6be16f06c743d9ef84fe.blob"
+      },
+      {
+        "path": "tests/security-academy-optical-cutaway.test.cjs",
+        "sha": "74b767fd659c30076674cf7c5c2e47d761d64a44",
+        "anchor": "docs/dts-integration/ANA/carriers/362924362d51290631043b6cbc08dff684f88748/74b767fd659c30076674cf7c5c2e47d761d64a44.blob"
+      },
+      {
+        "path": "tests/security-academy-pir-cutaway.test.cjs",
+        "sha": "674690f0a4a075067a76038146e435ea60739b58",
+        "anchor": "docs/dts-integration/ANA/carriers/362924362d51290631043b6cbc08dff684f88748/674690f0a4a075067a76038146e435ea60739b58.blob"
+      },
+      {
+        "path": "tests/security-academy-reed-cutaway.test.cjs",
+        "sha": "a371caca6b6bda7cac3a7a400564ccf542401da0",
+        "anchor": "docs/dts-integration/ANA/carriers/362924362d51290631043b6cbc08dff684f88748/a371caca6b6bda7cac3a7a400564ccf542401da0.blob"
+      },
+      {
+        "path": "tests/security-academy-exhibit-navigation.test.cjs",
+        "sha": "b6d893093905eccbeb46ee5534e7bad1db38c2c4",
+        "anchor": "docs/dts-integration/ANA/carriers/362924362d51290631043b6cbc08dff684f88748/b6d893093905eccbeb46ee5534e7bad1db38c2c4.blob"
+      },
+      {
+        "path": "tests/security-academy-progress-import.test.cjs",
+        "sha": "a68fbbb0745a9d10fbaaf8f7749519b4c3e0b545",
+        "anchor": "docs/dts-integration/ANA/carriers/362924362d51290631043b6cbc08dff684f88748/a68fbbb0745a9d10fbaaf8f7749519b4c3e0b545.blob"
+      }
+    ]
+  },
+  "previousLaneIntake": {
     "candidate": "806d84a1245ab49418658fb348caeba9ea6be6f7",
     "history": "docs/dts-integration/ANA/history/806d84a1245ab49418658fb348caeba9ea6be6f7.json",
     "received": {
@@ -683,83 +840,6 @@
         "path": "tests/sensor-lab-sen14r23-evidence-integrity.test.cjs",
         "sha": "8aa4a3aefca43e2c8f823877a52c6761eaf01526",
         "anchor": "docs/dts-integration/ANA/carriers/806d84a1245ab49418658fb348caeba9ea6be6f7/8aa4a3aefca43e2c8f823877a52c6761eaf01526.blob"
-      }
-    ]
-  },
-  "previousLaneIntake": {
-    "candidate": "0811ae8c11f9ea74f60aed784968eed6988e843d",
-    "history": "docs/dts-integration/ANA/history/0811ae8c11f9ea74f60aed784968eed6988e843d.json",
-    "received": {
-      "LAB": "3cab6f850c85b24c26bac3bf02a9ac26d227c708",
-      "SEN": "bac22b1cb2e7d31458e53f134ee0a11ac3eaa55f",
-      "SEC": "ba5b7d9c7426fe8414aa52c3a5c206523310bf07",
-      "SCALE": "4a89ef176cbfe8f9aabcc38d92467168ead2b6fa",
-      "TUTORIAL": "13c9af3649da1b934588a9888871c93fa9ecb23e"
-    },
-    "partialTUTORIAL": null,
-    "tutorialReceipt": {
-      "source": "13c9af3649da1b934588a9888871c93fa9ecb23e",
-      "scope": "B35/B36 exact cumulative append; three ANA guard/cache updates. 78/80 exact expert paths plus 2 preserved shared paths (all 13 identical expert hunks). Actual ordered V8 curriculum passes.",
-      "conflicts": [],
-      "sharedOwnershipResolved": [
-        {
-          "path": "dist/app.js",
-          "base": "ab5de52067b28f1050a228709d9af0c5e20a694a",
-          "ana": "b92f0d228ed89fabd4221173f23f2c2980f08253",
-          "tutorial": "961b4b97a06f51938a07d5101649be1c537233a8",
-          "identicalHunks": 6,
-          "anaAdditionalHunks": 2
-        },
-        {
-          "path": "dist/arduino-library.js",
-          "base": "cda60d36b207d2b96f5fa2d190cc2545e239f7e6",
-          "ana": "42d5d95c283992b319e4e6e7dcea882e5ef1c802",
-          "tutorial": "946241822f515a112e77790925bbc23c3789b4b2",
-          "identicalHunks": 7,
-          "anaAdditionalHunks": 1
-        }
-      ],
-      "reportedSpecialistCandidates": 1164,
-      "sourceBasedAcceptedIncrement": 0,
-      "fullReceipt": true,
-      "sourceCoverage": "80/80 accounted; ordered V8 PASS; native/physical acceptance remains open",
-      "fullReceiptMeaning": "Source integration and ordered curriculum only, not native or release acceptance"
-    },
-    "scope": {
-      "LAB": "Five exact LAB replacements: revision-bound evidence, power-cycle/reset invalidation, detached controls and guided task UI; 423 model and 50 synthetic DOM assertions across six cases; 8 syntax checks. Native/full acceptance remains open.",
-      "SEN": "21 exact R18/R19/R20/R23 sources, 12 added/9 replaced; 12 original suites, 530392 assertions executed in V8 with recursive module loading and assertion/fs/path/console adapters and synthetic DOM as supplied by tests; no source edits. Native actual DOM not run.",
-      "SEC": "11 exact replacements (6 runtime, 5 original tests) academy foundation, inspector, teaching, guided experiments; 74/74 cases, 10468 assertions. V8 original test source with local adapters for node:test/assert/fs/path/vm (Function context, not actual Node VM) and synthetic DOM. Native and full gates NOT_RUN.",
-      "SCALE": "B62–B84 cumulative exact physical metadata, ANA cache revision alignment; 176 definitions, 1585+13=1598 targeted actual-source V8 assertions. Wenglor U1KT003 housing 12×32×16 mm, documentary cable 200 mm, front diameter 11.4, hole diameter 3.2, pitch 26.8 mm; specialist B84 PDF review provenance retained, no independent PDF or native acceptance. Eight other cumulative SCALE paths already present; historical ANA Arduino adaptation retained (42d5d95c283992b319e4e6e7dcea882e5ef1c802 vs specialist b2fd610018bb1ac37467687f5d0b72755b8bd392), no new specialist Arduino delta since B61. No coordinate, machining, fit or electrical credit.",
-      "TUTORIAL": "B35/B36 exact cumulative source and 3 ANA cache/guard changes; 181/181 actual full-registry V8 checks; 80/80 source coverage; source receipt complete, native/full product gates open."
-    },
-    "exact": 5,
-    "adapted": 0,
-    "native": "NOT_RUN",
-    "anchors": [
-      {
-        "path": "dist/tutorial-labs-wiring-model.js",
-        "sha": "3e1dc565191657a84fc040074eebb467b4eb43da",
-        "anchor": "docs/dts-integration/ANA/carriers/0811ae8c11f9ea74f60aed784968eed6988e843d/3e1dc565191657a84fc040074eebb467b4eb43da.blob"
-      },
-      {
-        "path": "dist/tutorial-labs-wiring-tasks-model.js",
-        "sha": "f778d6db864a706aa9993c0e901cbd9c0067ac6d",
-        "anchor": "docs/dts-integration/ANA/carriers/0811ae8c11f9ea74f60aed784968eed6988e843d/f778d6db864a706aa9993c0e901cbd9c0067ac6d.blob"
-      },
-      {
-        "path": "dist/tutorial-labs-wiring-tasks.js",
-        "sha": "9d18bb6bbbf07fe0cba21e5a33cf77bcc490e163",
-        "anchor": "docs/dts-integration/ANA/carriers/0811ae8c11f9ea74f60aed784968eed6988e843d/9d18bb6bbbf07fe0cba21e5a33cf77bcc490e163.blob"
-      },
-      {
-        "path": "tests/tutorial-labs-wiring-stale-controls.test.cjs",
-        "sha": "46a6341e316ea37951f26072d9d4d3e86e66d3e8",
-        "anchor": "docs/dts-integration/ANA/carriers/0811ae8c11f9ea74f60aed784968eed6988e843d/46a6341e316ea37951f26072d9d4d3e86e66d3e8.blob"
-      },
-      {
-        "path": "tests/tutorial-labs-wiring-tasks.test.cjs",
-        "sha": "753838acc67b0384200e0af093ef69376256f9bc",
-        "anchor": "docs/dts-integration/ANA/carriers/0811ae8c11f9ea74f60aed784968eed6988e843d/753838acc67b0384200e0af093ef69376256f9bc.blob"
       }
     ]
   }

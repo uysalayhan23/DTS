@@ -1,0 +1,61 @@
+'use strict';
+const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
+const html=fs.readFileSync(path.join(__dirname,'../dist/security-academy.html'),'utf8'),code=html.slice(html.lastIndexOf('<script>')+8,html.lastIndexOf('</script>'));
+function harness(source=code){
+ const make=()=>({children:[],attrs:{},dataset:{},textContent:'',value:'',files:[],append(...v){this.children.push(...v)},setAttribute(k,v){this.attrs[k]=v},getAttribute(k){return this.attrs[k]},addEventListener(k,f){this[k]=f}});
+ const nodes=new Map(),doc={readyState:'complete',createElement:make,getElementById(id){if(!nodes.has(id))nodes.set(id,make());return nodes.get(id)}},n=id=>doc.getElementById(id);
+ const counts=[5,7,7,15,6,4,5];let t=0,l=0,observe;
+ function render(){
+  n('tracks').children=counts.map((_,i)=>Object.assign(make(),{textContent:(i+1)+'. Unit',attrs:{'aria-pressed':String(i===t)},click(){t=i;l=0;render();}}));
+  n('lessons').children=Array.from({length:counts[t]},(_,i)=>Object.assign(make(),{textContent:'SEC-'+(t+1)+'-'+String(i+1).padStart(2,'0')+' · Lesson',attrs:{'aria-pressed':String(i===l)},click(){l=i;render();}}));
+ }
+ render();vm.runInNewContext(source,{document:doc,MutationObserver:class{constructor(f){observe=f}observe(){}}});
+ const deferred=()=>{let resolve,reject;const promise=new Promise((a,b)=>{resolve=a;reject=b});return {resolve,reject,promise};};
+ const file=()=>{const task=deferred();n('academy-file').files=[{size:128,text:()=>task.promise}];n('academy-file').value='chosen';const done=n('academy-file').change();return {...task,done};};
+ const payload=(studied,last)=>JSON.stringify({format:'DTS-SEC-study-v1',studied,last});
+ return {n,file,payload,flush:()=>observe(),count:()=>n('academy-count').textContent,status:()=>n('academy-save-status').textContent,lesson:()=>n('lessons').children[l].textContent.split(' · ')[0]};
+}
+test('most recently selected progress file wins even if an older read finishes last',async()=>{
+ const h=harness(),a=h.file(),b=h.file();
+ assert.equal(h.n('academy-file').value,'');
+ b.resolve(h.payload(['SEC-2-01','SEC-2-02'],'SEC-2-02'));await b.done;h.flush();
+ assert.ok(h.count().startsWith('2 / 49'));assert.equal(h.lesson(),'SEC-2-02');
+ a.resolve(h.payload(['SEC-1-01'],'SEC-1-01'));await a.done;h.flush();
+ assert.ok(h.count().startsWith('2 / 49'));assert.equal(h.lesson(),'SEC-2-02');
+ assert.equal(h.status(),'İlerleme dosyası açıldı.');
+});
+test('stale read failures cannot overwrite newer status, and invalid latest file preserves progress',async()=>{
+ const h=harness(),a=h.file(),b=h.file();
+ b.resolve(h.payload(['SEC-1-01'],'SEC-1-01'));await b.done;
+ a.reject(Error('old read'));await a.done;assert.equal(h.status(),'İlerleme dosyası açıldı.');
+ const c=h.file();c.resolve('{broken');await c.done;assert.ok(h.status().startsWith('Dosya açılmadı:'));assert.ok(h.count().startsWith('1 / 49'));
+});
+test('manual progress edit after read starts is not overwritten by that read',async()=>{
+ const h=harness(),a=h.file();h.n('academy-mark').click();assert.ok(h.count().startsWith('1 / 49'));
+ a.resolve(h.payload(['SEC-2-01','SEC-2-02'],'SEC-2-02'));await a.done;
+ assert.ok(h.count().startsWith('1 / 49'));assert.equal(h.lesson(),'SEC-1-01');assert.ok(h.status().startsWith('İlerleme değişti.'));
+ const b=h.file();b.resolve(h.payload(['SEC-2-01','SEC-2-02'],'SEC-2-02'));await b.done;
+ assert.ok(h.count().startsWith('2 / 49'));assert.equal(h.lesson(),'SEC-2-02');
+});
+
+test('manual navigation cancels a pending read but permits a later explicit import',async()=>{
+ const h=harness(),a=h.file();h.n('lessons').children[1].click();h.flush();
+ assert.equal(h.lesson(),'SEC-1-02');assert.ok(h.status().includes('iptal edildi'));
+ a.resolve(h.payload(['SEC-2-01'],'SEC-2-01'));await a.done;h.flush();
+ assert.equal(h.lesson(),'SEC-1-02');assert.ok(h.count().startsWith('0 / 49'));
+ const b=h.file();b.resolve(h.payload(['SEC-2-01'],'SEC-2-01'));await b.done;h.flush();
+ assert.equal(h.lesson(),'SEC-2-01');assert.ok(h.count().startsWith('1 / 49'));assert.equal(h.status(),'İlerleme dosyası açıldı.');
+});
+test('unchanged lesson synchronization preserves active learning tab',()=>{
+ const h=harness();h.n('academy-tabs').children[2].click();
+ assert.equal(h.n('academy-practice').hidden,false);h.flush();
+ assert.equal(h.n('academy-practice').hidden,false);
+ h.n('lessons').children[1].click();h.flush();
+ assert.equal(h.n('academy-learn').hidden,false);assert.equal(h.n('academy-practice').hidden,true);
+});
+test('invalid mapping during pending read prevents stale import even after recovery',async()=>{
+ const h=harness(),a=h.file();const b=h.n('lessons').children[0],saved=b.textContent;
+ b.textContent='BROKEN';h.flush();assert.equal(h.n('academy-import').disabled,true);
+ b.textContent=saved;h.flush();a.resolve(h.payload(['SEC-2-01'],'SEC-2-01'));await a.done;
+ assert.equal(h.lesson(),'SEC-1-01');assert.ok(h.count().startsWith('0 / 49'));
+});
