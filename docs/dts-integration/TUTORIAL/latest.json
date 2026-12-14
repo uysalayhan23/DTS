@@ -4,18 +4,18 @@
   "owner": "1686 dersin kaynak temelli toplu geliştirilmesi",
   "status": "ADAY",
   "candidate": {
-    "commit": "e1e6913a60c6c20af8229655187dca064016e3c4",
-    "tree": "62fdd12e064c45121bce3a989e920d6f2113dc5d",
-    "parent": "f7c3610494dd7d4ae6c04e3548e89878f2dff30a"
+    "commit": "918dce1c199ffd639150bf15681fc615e6524397",
+    "tree": "b3882ca48ce876de90cfc0843a583518bc021ee7",
+    "parent": "e1e6913a60c6c20af8229655187dca064016e3c4"
   },
-  "history": "docs/dts-integration/TUTORIAL/history/e1e6913a60c6c20af8229655187dca064016e3c4.json",
-  "historyBlob": "facabb39a44b61aee28a84675f7445004955c3ee",
+  "history": "docs/dts-integration/TUTORIAL/history/918dce1c199ffd639150bf15681fc615e6524397.json",
+  "historyBlob": "cc4ac32888824f36c8e1391ccefb26f632fdb5b1",
   "deltaCount": 80,
   "reportedUniqueDeveloped": 936,
   "actualSourceComparisonChangedCount": 936,
-  "previousCandidate": "f7c3610494dd7d4ae6c04e3548e89878f2dff30a",
+  "previousCandidate": "e1e6913a60c6c20af8229655187dca064016e3c4",
   "receivedIn": null,
-  "next": "BATCH35: inspect uncounted multivibrator outline 040–044 and 065–067, compare actual distinct model graphs with original textbook and preserve gates.",
+  "next": "BATCH36: select remaining uncounted source-based lessons using actual registry and historical union; inspect original textbook and graph; preserve acceptance gates.",
   "incrementalDeltaCount": 1,
   "previousReceivedIn": "b64113077970214ac4bfa9dfee53cf796187c14e",
   "preservation": {
@@ -1188,5 +1188,81 @@
       "modified": false
     },
     "next": "BATCH35: inspect uncounted multivibrator outline 040–044 and 065–067, compare actual distinct model graphs with original textbook and preserve gates."
+  },
+  "batch35": {
+    "ids": [
+      "oscillator-filter-apps-outline-040",
+      "oscillator-filter-apps-outline-041",
+      "oscillator-filter-apps-outline-042",
+      "oscillator-filter-apps-outline-043",
+      "oscillator-filter-apps-outline-044",
+      "oscillator-filter-apps-outline-065",
+      "oscillator-filter-apps-outline-066",
+      "oscillator-filter-apps-outline-067"
+    ],
+    "changedIds": [
+      "oscillator-filter-apps-outline-040",
+      "oscillator-filter-apps-outline-041",
+      "oscillator-filter-apps-outline-042",
+      "oscillator-filter-apps-outline-043",
+      "oscillator-filter-apps-outline-044",
+      "oscillator-filter-apps-outline-065",
+      "oscillator-filter-apps-outline-066",
+      "oscillator-filter-apps-outline-067"
+    ],
+    "supplementalCandidateCount": 8,
+    "cumulativeSupplementalCandidateCount": 225,
+    "combinedCandidateCount": 1161,
+    "remaining": 495,
+    "sourceBasedAcceptedIncrement": 0,
+    "carrier": "docs/dts-integration/TUTORIAL/carriers/918dce1c199ffd639150bf15681fc615e6524397/3d77ef493ef9319ceccdc694d2da2cc8fc3da82d.blob",
+    "sourceBlob": "3d77ef493ef9319ceccdc694d2da2cc8fc3da82d",
+    "previousHistory": "docs/dts-integration/TUTORIAL/history/e1e6913a60c6c20af8229655187dca064016e3c4.json",
+    "previousHistoryBlob": "facabb39a44b61aee28a84675f7445004955c3ee",
+    "orderedV8": "61/61 PASS exact B34 tree identities; B35 delta executed on actual registry; candidate remote file readback",
+    "negativeGuards": "8/8 PASS",
+    "referenceArithmetic": "14/14 PASS ideal reference only",
+    "idempotence": "PASS",
+    "registryArray": 1655,
+    "registryById": 1656,
+    "priorRegistryUnchangedExcept8": 1648,
+    "protectedFieldsUnchangedFor8": [
+      "project",
+      "steps",
+      "quiz",
+      "pedagogyReview",
+      "practiceGuide",
+      "materials"
+    ],
+    "sourceTextChecked": 8,
+    "ownTextbookFiguresInspected": 0,
+    "sourceReference": "Analog-Dijital Elektronik Atölyesi 10 pp.205–210,235–238; Elektronik Atölyesi 10 pp.207–212; Temrin 58–60,66–67",
+    "sourceTopologyEquivalenceVerified": false,
+    "native": "NOT_RUN this batch; prior evidence preserved",
+    "findings": [
+      "Stale 24 V single transistor narrative in outlines 065–067 corrected to actual 5 V two BD139 graph",
+      "Mono variants different feedback and trigger resistors",
+      "Bistable positive base drive differs from source pull-down command; simultaneous commands invalid",
+      "Astable half/full period distinction",
+      "Standard NE555 astable differs from diode-separated source",
+      "PWM LED example differs from motor driver"
+    ],
+    "countReconciliation": {
+      "reportedBefore": 1153,
+      "actualUnionBefore": 1155,
+      "reportedAfter": 1161,
+      "actualUnionAfter": 1163,
+      "unresolvedDifference": 2,
+      "policy": "Conservative reported count; eight additions outside prior union."
+    },
+    "archive": {
+      "priorEvidence": {
+        "bytes": 123431,
+        "sha256": "3dbad103ec6bf2c570d14094d69c7849bdb2eb886c576e893bb8102fc384cc55"
+      },
+      "currentRehash": "NOT_RUN",
+      "modified": false
+    },
+    "next": "BATCH36: select remaining uncounted source-based lessons using actual registry and historical union; inspect original textbook and graph; preserve acceptance gates."
   }
 }
