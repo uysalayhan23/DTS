@@ -4,33 +4,33 @@
   "owner": "Motorlar ve transformatörler: deney, model, CGI ve pedagojik kaynaklar",
   "status": "ADAY",
   "candidate": {
-    "commit": "2010b767b3f2b41ad6da4d2b1d403a47e0995021",
-    "tree": "7c15d1775a16fe2fdb552febdec968b63f1db178",
-    "parent": "b841222dfdbdc8b93b2fdb08687534bbbc9968a7"
+    "commit": "35942529654b9a0ca26dfe622a8cc9f139d5eb3a",
+    "tree": "9bd047e0105e4c41b274b58916263c35cf0a6787",
+    "parent": "2010b767b3f2b41ad6da4d2b1d403a47e0995021"
   },
-  "history": "docs/dts-integration/LAB/history/2010b767b3f2b41ad6da4d2b1d403a47e0995021.json",
-  "previousCandidate": "b841222dfdbdc8b93b2fdb08687534bbbc9968a7",
+  "history": "docs/dts-integration/LAB/history/35942529654b9a0ca26dfe622a8cc9f139d5eb3a.json",
+  "previousCandidate": "2010b767b3f2b41ad6da4d2b1d403a47e0995021",
   "previousReceivedIn": "b841222dfdbdc8b93b2fdb08687534bbbc9968a7",
   "previousK4DeltaCount": 62,
   "incrementalDeltaCount": 2,
-  "deltaCount": 2,
+  "deltaCount": 3,
   "delta": {
-    "path": "docs/dts-integration/LAB/carriers/2010b767b3f2b41ad6da4d2b1d403a47e0995021/delta.json",
-    "blob": "e35de7b7a678b51a3229793b42315cfc14fed495",
+    "path": "docs/dts-integration/LAB/carriers/35942529654b9a0ca26dfe622a8cc9f139d5eb3a/delta.json",
+    "blob": "a90d88c055502713bf41e56178661290364c4bf6",
     "count": 2,
-    "pendingCount": 2
+    "pendingCount": 3
   },
   "preservation": {
     "archive": "DTS-LAB-Gecmis-Kazanimlar-R11-R12-Kurtarma.zip",
     "sha256": "532d25e3ab08e7cf0362cd51b4ac1546aabc4402c21d619b1e06fe525194fde8",
-    "locator": "docs/dts-integration/LAB/carriers/2010b767b3f2b41ad6da4d2b1d403a47e0995021/manifest.json",
-    "manifestBlob": "1001aa5cb810cd65b430771e5f656a402deb778b",
+    "locator": "docs/dts-integration/LAB/carriers/35942529654b9a0ca26dfe622a8cc9f139d5eb3a/manifest.json",
+    "manifestBlob": "fdad3deec6b25cf9707acea46a45701bea3740c4",
     "individualOriginalVariants": 89,
-    "previousManifest": "docs/dts-integration/LAB/carriers/b841222dfdbdc8b93b2fdb08687534bbbc9968a7/manifest.json",
+    "previousManifest": "docs/dts-integration/LAB/carriers/2010b767b3f2b41ad6da4d2b1d403a47e0995021/manifest.json",
     "readback": "Verify remote after expected-HEAD update"
   },
   "receivedIn": null,
-  "next": "Review remaining EDU13 main invalid operating-point and all-task controls; preserve ANA intake and remaining acceptance gates.",
+  "next": "Continue uncovered EDU13 main animation lifecycle and retired RAF callbacks; preserve 11-task evidence and ANA pending intake; then remaining LAB acceptance gates.",
   "openGates": [
     "ANA seven ordered recipes (first two present on checked ANA) and three final test intakes; direct shortcut feedback belongs to ANA",
     "Native Node, browser DOM, file://, iframe, focus, storage, CGI Q1–Q4, full regression/check/gate/package/CRC NOT_RUN",
@@ -57,12 +57,13 @@
     "EDU13 dynamic lifecycle 3/3, model 14/14, VISUAL17 9/9, threephase 2/2 V8 synthetic PASS; historical main integration/offline-dom, native and full product regression NOT_RUN",
     "EDU13 preclose lifecycle 2/2 and model 12/12 V8 synthetic PASS; native/full product regression NOT_RUN",
     "EDU13 causal lifecycle 2/2, EDU13 models 14/14, neighboring lifecycle 7/7, VISUAL17 pages 9/9 V8 PASS; historical main integration/offline-dom and native/full product regression NOT_RUN",
-    "EDU13 main 19 targeted tests, 194 assertions V8 minimal LAB host; native/full NOT_RUN."
+    "EDU13 main 19 targeted tests, 194 assertions V8 minimal LAB host; native/full NOT_RUN.",
+    "EDU13 all 11 main tasks, 3 negative, 3 prior lifecycle, 16 original = 33/33 (274 assertions) V8 minimal host; native/full NOT_RUN."
   ],
-  "pendingCount": 2,
+  "pendingCount": 3,
   "evidence": {
-    "path": "docs/dts-integration/LAB/carriers/2010b767b3f2b41ad6da4d2b1d403a47e0995021/evidence.json",
-    "blob": "98de6dcad645cf697d022fbf28590fd19fbd58e2"
+    "path": "docs/dts-integration/LAB/carriers/35942529654b9a0ca26dfe622a8cc9f139d5eb3a/evidence.json",
+    "blob": "28985bcfbcff882b42bfc644080bde11ce2f98d9"
   },
-  "historyBlob": "e3bec63106a516874c5b4e4492a0e648cd8e6869"
+  "historyBlob": "1deb51b3429225bc66d801e17563f4882acfa5c0"
 }
