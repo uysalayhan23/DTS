@@ -1,0 +1,87 @@
+{
+  "schema": "dts-lab-targeted-evidence-v1",
+  "candidate": {
+    "commit": "198b29cde0109804df64c3013f8114c25bfa227c",
+    "tree": "f0286e9c07abd4f64efd222a830a668c5b0b1ff7",
+    "parent": "29206f08bbb733b149034bf07346fe0ddd861b5a"
+  },
+  "base": {
+    "commit": "29206f08bbb733b149034bf07346fe0ddd861b5a",
+    "tree": "3806b2c4817f6dc4998a78964b154f27cf7d043d"
+  },
+  "method": "Actual source in V8 CommonJS and synthetic DOM; not native Node/browser",
+  "baseline": {
+    "newPrecloseTestsPassed": 0,
+    "total": 2,
+    "failures": [
+      "phase change leaves old prediction locked",
+      "paused callback advances time cursor"
+    ]
+  },
+  "patched": {
+    "precloseGuidedLifecyclePassed": 2,
+    "precloseModelPassed": 12,
+    "totalDistinctPassed": 14
+  },
+  "scopeNotes": "Only preclose UI changed; authoritative physics and common EDU13 unchanged. Previous dynamic candidate 28/28 targeted historical evidence not rerun. Model adapter initially used wrong node:test export form; corrected test harness and reran 12/12. Presets intentionally invalidate prior prediction; observation cursor does not. PhysicalPermission remains false.",
+  "ana": {
+    "candidate": "84c285d565f7323c6a58ccf8d85f710fbc1bed13",
+    "received": "50b3897b86956ce5bde8eec2c75e046bc765839e",
+    "receiptDelta": "b060efef180244d3e656408f7a3eba4832e65537",
+    "priorExact": 0,
+    "rebased": [],
+    "pending": 9,
+    "conflicts": 0
+  },
+  "optimization": {
+    "method": "Patch, negative/positive tests, tree comparisons and JSON creation tool-side; compact archive and historical locators only. Initial single-line source inspection truncated relevant tail, additional narrow read required.",
+    "measuredBlocks": [
+      {
+        "name": "registry and LOCKED",
+        "calls": 18,
+        "sourceCharacters": 433261,
+        "summaryCharacters": 972
+      },
+      {
+        "name": "initial source inspection",
+        "calls": 4,
+        "sourceCharacters": 40851,
+        "summaryCharacters": 6810
+      },
+      {
+        "name": "control and model inspection",
+        "calls": 2,
+        "sourceCharacters": 10669
+      },
+      {
+        "name": "patch and negative/positive tests",
+        "calls": 8,
+        "sourceCharacters": 34789,
+        "testExecutions": 4
+      },
+      {
+        "name": "test inventory",
+        "calls": 2
+      },
+      {
+        "name": "model test inventory",
+        "calls": 1,
+        "sourceCharacters": 3385
+      },
+      {
+        "name": "corrected model regression",
+        "calls": 3,
+        "sourceCharacters": 12072,
+        "summaryCharacters": 78
+      },
+      {
+        "name": "fresh delivery precheck",
+        "calls": 10,
+        "sourceCharacters": 636886
+      }
+    ],
+    "limitations": "Selected measured blocks; character counts not tokens/bytes. Repeated narrow source reads and failed loader attempt not fully counted. Final delivery and archive validation recorded separately."
+  },
+  "native": "NOT_RUN",
+  "fullProductRegression": "NOT_RUN"
+}
