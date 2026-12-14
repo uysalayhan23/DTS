@@ -4,18 +4,18 @@
   "owner": "1686 dersin kaynak temelli toplu geliştirilmesi",
   "status": "ADAY",
   "candidate": {
-    "commit": "54c82da1fa7a1541fd22d319bfb0c318b4eb9ba9",
-    "tree": "e79ab74b8542b04d37e9dab7ca22db7cc666a3a6",
-    "parent": "38444004ec1f80f573bfc1035debc2d25f41a1b4"
+    "commit": "d0193df8716a2cc255c3924fbccc48e7a1c37133",
+    "tree": "91d669bb4a68bff007cfddf94747650350a7e30c",
+    "parent": "54c82da1fa7a1541fd22d319bfb0c318b4eb9ba9"
   },
-  "history": "docs/dts-integration/TUTORIAL/history/54c82da1fa7a1541fd22d319bfb0c318b4eb9ba9.json",
-  "historyBlob": "701b4a05b2593eae288eb80a72c39fd9897400c9",
+  "history": "docs/dts-integration/TUTORIAL/history/d0193df8716a2cc255c3924fbccc48e7a1c37133.json",
+  "historyBlob": "3fc1460ceaa174fc5196b0c69bb48fef83b100f5",
   "deltaCount": 80,
   "reportedUniqueDeveloped": 936,
   "actualSourceComparisonChangedCount": 936,
-  "previousCandidate": "38444004ec1f80f573bfc1035debc2d25f41a1b4",
+  "previousCandidate": "54c82da1fa7a1541fd22d319bfb0c318b4eb9ba9",
   "receivedIn": null,
-  "next": "B54: EET2024ADE1009 s.121–124 IR alıcı-verici ve izleyen uygulama; özgün kaynak ve grafik karşılaştırması; açık kapıları koru.",
+  "next": "B55: EET2024ADE1009 Temrin 33 s.125–126 IR alıcıyla yük kontrolü; devamındaki konu kaynak sırasına göre; digital-logic-apps-outline-044 özgün kaynak eşlemesi açık.",
   "incrementalDeltaCount": 1,
   "previousReceivedIn": "b64113077970214ac4bfa9dfee53cf796187c14e",
   "preservation": {
@@ -2545,5 +2545,74 @@
       "rehash": "PASS"
     },
     "manifestBlob": "4ec1616c29544b33e73d8b4efc4d244f307306ae"
+  },
+  "batch54": {
+    "ids": [],
+    "changedIds": [
+      "sensor-analog-apps-src-12",
+      "electronic-component-basics-outline-029",
+      "sensor-analog-apps-src-13",
+      "digital-logic-apps-outline-016"
+    ],
+    "improvedPreviouslyCountedIds": [
+      "sensor-analog-apps-src-12",
+      "electronic-component-basics-outline-029",
+      "sensor-analog-apps-src-13",
+      "digital-logic-apps-outline-016"
+    ],
+    "supplementalCandidateCount": 0,
+    "cumulativeSupplementalCandidateCount": 276,
+    "combinedCandidateCount": 1212,
+    "remaining": 444,
+    "sourceBasedAcceptedIncrement": 0,
+    "carrier": "docs/dts-integration/TUTORIAL/carriers/d0193df8716a2cc255c3924fbccc48e7a1c37133/ad06102d6f6de74c931b3581c4bf71fc587916d2.blob",
+    "sourceBlob": "ad06102d6f6de74c931b3581c4bf71fc587916d2",
+    "manifest": "docs/dts-integration/TUTORIAL/carriers/d0193df8716a2cc255c3924fbccc48e7a1c37133/manifest.json",
+    "previousHistory": "docs/dts-integration/TUTORIAL/history/54c82da1fa7a1541fd22d319bfb0c318b4eb9ba9.json",
+    "previousHistoryBlob": "701b4a05b2593eae288eb80a72c39fd9897400c9",
+    "orderedV8": "61/61 exact prior layer SHA and execution; B54 suffix on exact registry; new whole blob local Git SHA and remote candidate readback match",
+    "positive": "4/4 PASS",
+    "negativeGuards": "6/6 PASS (actual full registry clones, 4 component identity/label changes, registry size and preceding status)",
+    "referenceMath": "6/6 PASS",
+    "idempotence": "PASS",
+    "protectedFields": "PASS entire registry restored excluding intended fields",
+    "sourceReference": "EET2024ADE1009 pp.121–124, figures 2.41/2.42 inspected; source topology differs; no new IR hardware or native model",
+    "native": "NOT_RUN",
+    "physical": "NOT_RUN",
+    "deferred": "digital-logic-apps-outline-044 own source match not independently established; unchanged",
+    "next": "B55: EET2024ADE1009 Temrin 33 s.125–126 IR alıcıyla yük kontrolü; devamındaki konu kaynak sırasına göre; digital-logic-apps-outline-044 özgün kaynak eşlemesi açık.",
+    "toolEvidence": {
+      "preflight": {
+        "calls": 18,
+        "receivedJSONCharacters": 420266,
+        "head": "492af79482fc7edf2d666b669d266e84873b0691",
+        "tree": "8fedb72e8ca923ce7ded1e565f326d320c6fc359",
+        "parent": "ddc6f06e075c5df38d76652a5ab6567fb60ae248"
+      },
+      "discovery": {
+        "calls": 10,
+        "firstReceivedJSONCharacters": 9939552,
+        "reason": "cross-category lesson IDs; second discovery needed"
+      },
+      "build": {
+        "calls": 10,
+        "receivedJSONCharacters": 10188375,
+        "sourceCharacters": 3007992,
+        "patchCharacters": 58494
+      },
+      "deliveryPreparation": {
+        "calls": 8,
+        "receivedJSONCharacters": 3805221
+      },
+      "application": "Tool-side hashes, tests and JSON diff; source bundles reread in isolated calls; no token savings asserted"
+    },
+    "activeInput": {
+      "file": "DTS_TUTORIAL_B53_AKTIF_DEVAM.txt",
+      "fileId": "file_00000000f83c81f49429be873b737e38",
+      "bytes": 23201,
+      "sha256": "0d771c5cd877456e483d9d6862960cd0bc7bea31c25492da521f541b813695e9",
+      "rehash": "PASS"
+    },
+    "manifestBlob": "47c14c2aae0d3edf433fc1f23783a139a4f70a28"
   }
 }
