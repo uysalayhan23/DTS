@@ -4,18 +4,18 @@
   "owner": "1686 dersin kaynak temelli toplu geliştirilmesi",
   "status": "ADAY",
   "candidate": {
-    "commit": "c1e95bf16c3c954faadef4ba5ba04818199f32f8",
-    "tree": "e6e71dd92d2cfd0e1d6eda6734ecd2e63974700b",
-    "parent": "63b84392d3e4d6f7e85d24593903fc744ae35d39"
+    "commit": "d8d9c13ea3613aef24f264c22adfad83fd28dab2",
+    "tree": "1ec94dedc0bf9714cdf6a9f1ac9f59f166209f45",
+    "parent": "c1e95bf16c3c954faadef4ba5ba04818199f32f8"
   },
-  "history": "docs/dts-integration/TUTORIAL/history/c1e95bf16c3c954faadef4ba5ba04818199f32f8.json",
-  "historyBlob": "5de5e471dd33c9dcd47e20bad97d1d8c7513295d",
+  "history": "docs/dts-integration/TUTORIAL/history/d8d9c13ea3613aef24f264c22adfad83fd28dab2.json",
+  "historyBlob": "7952db5e86c1690de96165ad977a287f713e0316",
   "deltaCount": 80,
   "reportedUniqueDeveloped": 936,
   "actualSourceComparisonChangedCount": 936,
-  "previousCandidate": "63b84392d3e4d6f7e85d24593903fc744ae35d39",
+  "previousCandidate": "c1e95bf16c3c954faadef4ba5ba04818199f32f8",
   "receivedIn": [],
-  "next": "B74: following actual source order after oscillator-filter-apps-src-16; genuine source development and regression, preserve all open native/physical gates.",
+  "next": "B75: oscillator-filter-apps-src-18, verify actual source title/order and graph; genuine source development and regression, preserve open gates.",
   "incrementalDeltaCount": 1,
   "previousReceivedIn": [],
   "preservation": {
@@ -4585,5 +4585,116 @@
       }
     },
     "next": "B74: following actual source order after oscillator-filter-apps-src-16; genuine source development and regression, preserve all open native/physical gates."
+  },
+  "batch74": {
+    "ids": [],
+    "changedIds": [
+      "oscillator-filter-apps-src-17"
+    ],
+    "improvedPreviouslyCountedIds": [
+      "oscillator-filter-apps-src-17"
+    ],
+    "supplementalCandidateCount": 0,
+    "cumulativeSupplementalCandidateCount": 276,
+    "combinedCandidateCount": 1212,
+    "remaining": 444,
+    "sourceBasedAcceptedIncrement": 0,
+    "carrier": "docs/dts-integration/TUTORIAL/carriers/d8d9c13ea3613aef24f264c22adfad83fd28dab2/30010094f7eb0b26c4cc3749b5ed487895a5478f.blob",
+    "sourceBlob": "30010094f7eb0b26c4cc3749b5ed487895a5478f",
+    "suffixBlob": "2dee9566c6a72e937ee87a0f727573ade8c038d2",
+    "suffixCarrier": "docs/dts-integration/TUTORIAL/carriers/d8d9c13ea3613aef24f264c22adfad83fd28dab2/2dee9566c6a72e937ee87a0f727573ade8c038d2.suffix.js",
+    "manifest": "docs/dts-integration/TUTORIAL/carriers/d8d9c13ea3613aef24f264c22adfad83fd28dab2/manifest.json",
+    "manifestBlob": "433e932d9fbe69e53be1a30194538351288961c7",
+    "previousHistory": "docs/dts-integration/TUTORIAL/history/c1e95bf16c3c954faadef4ba5ba04818199f32f8.json",
+    "previousHistoryBlob": "5de5e471dd33c9dcd47e20bad97d1d8c7513295d",
+    "orderedV8": "61/61 exact candidate path/blob identities; ordered replay",
+    "targetedTotal": "48/48 PASS",
+    "checks": [
+      "RED",
+      "GREEN",
+      "B73",
+      "graph",
+      "explanation prefix",
+      "steps prefix",
+      "array order",
+      "byId order",
+      "neighbors",
+      "other fields",
+      "normal",
+      "reset-first release",
+      "set-first release",
+      "simultaneous release",
+      "power loss",
+      "power return set",
+      "power return reset",
+      "truth null/false/false",
+      "truth null/false/true",
+      "truth null/true/false",
+      "truth null/true/true",
+      "truth 0/false/false",
+      "truth 0/false/true",
+      "truth 0/true/false",
+      "truth 0/true/true",
+      "truth 1/false/false",
+      "truth 1/false/true",
+      "truth 1/true/false",
+      "truth 1/true/true",
+      "invalid bool",
+      "invalid prior",
+      "invalid prior reset",
+      "empty",
+      "null",
+      "duplicate",
+      "reverse",
+      "negative",
+      "NaN",
+      "infinite",
+      "cap",
+      "missing input",
+      "max length",
+      "immutable",
+      "idempotence",
+      "second ordered replay",
+      "graph guard",
+      "dependency guard",
+      "exact candidate tree"
+    ],
+    "candidateTreeDiff": {
+      "before": 4928,
+      "after": 4928,
+      "nonTreeChanged": [
+        "dist/tutorial-a23-practice-repair.js"
+      ],
+      "nonTruncated": true
+    },
+    "sourceReference": "Original 9 components and 16 wires unchanged; 5V active-low SET/RESET, THRES grounded, DISCH unconnected; ideal reset priority; unknown startup, ordered release and simultaneous release uncertainty, power loss, bounded immutable event trace; no physical or native claims.",
+    "native": "NOT_RUN",
+    "physical": "NOT_RUN",
+    "browser": "NOT_RUN",
+    "userVisibleUI": "NOT_RUN",
+    "toolEvidence": {
+      "preflight": {
+        "head": "529cc63ad5bdb56713d196aabd23e4def877de77",
+        "tree": "ea4cacc5edd23c72ff9791baf8b6643cfa8d4398",
+        "parent": "5e49a7f6994d4ddb0f1b6715245d9f9823d96dd2",
+        "governanceOtherRecords": 14,
+        "characters": 324942
+      },
+      "build": {
+        "firstBundleProbeCharacters": 2236423,
+        "discoveryReadCharacters": 7771022,
+        "buildReadCharacters": 7771022,
+        "combinedSourceCharacters": 3282071,
+        "suffixCharacters": 11118,
+        "method": "four exact bundles; actual B73 A23; separate graph inspection disclosed; exact candidate non-tree diff; replay repeated for negative guards"
+      },
+      "delivery": {
+        "baseHead": "529cc63ad5bdb56713d196aabd23e4def877de77",
+        "baseTree": "ea4cacc5edd23c72ff9791baf8b6643cfa8d4398",
+        "sourceSuffixReadbackCharacters": 3293189,
+        "notes": "initial readback call succeeded retrieval but summary failed due to delta object shape; repeated source/suffix read disclosed; counts partial, not total."
+      }
+    },
+    "next": "B75: oscillator-filter-apps-src-18, verify actual source title/order and graph; genuine source development and regression, preserve open gates."
   }
 }
