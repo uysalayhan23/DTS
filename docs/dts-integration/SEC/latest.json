@@ -4,23 +4,23 @@
   "owner": "Güvenlik sistemleri akademisi ve runtime",
   "status": "ADAY",
   "candidate": {
-    "commit": "a47d795e1512446d082eb64000d57304031d1e84",
-    "tree": "0d182b069d34b7c11b95447391651a38d73bdb71",
-    "parent": "436c03df9a4d1b69cd9f59b599019e17e292a55c"
+    "commit": "6491c742d84224ec05893d94312b53320a4acfa6",
+    "tree": "ef803fc35529f29b5b026234251ec2ff56f223a7",
+    "parent": "a47d795e1512446d082eb64000d57304031d1e84"
   },
-  "history": "docs/dts-integration/SEC/history/a47d795e1512446d082eb64000d57304031d1e84.json",
-  "historyBlob": "c298bddabdb6098dc9b3330208b3fa7314a9db08",
-  "deltaCount": 79,
+  "history": "docs/dts-integration/SEC/history/6491c742d84224ec05893d94312b53320a4acfa6.json",
+  "historyBlob": "eeab1c51fb1dc886f4934500c3d3b24b137aae94",
+  "deltaCount": 81,
   "base": {
     "commit": "762ba4eb1320c2cb7872257cf711b033be85d235",
     "tree": "8b752f592dccf10530cbe4873db30c9eff61c26d"
   },
   "receivedIn": null,
-  "next": "Audit measurement and animation-teaching caller/panel lifecycle; reproduce defects before fixing; keep historical resistor conflict record and unresolved R27 recovery; ANA intake and native/full gates remain open.",
+  "next": "Audit access and fire live-animation callback ownership and run remaining intrusion runtime/nav regression; preserve resistor historical conflict, R27 recovery, native/full gates.",
   "preservation": {
     "archive": null,
     "sha256": null,
-    "locator": "79 cumulative exact paths; one new atlas anchor; immutable history retained.",
+    "locator": "81 cumulative exact paths; 79 inherited anchors verified; three new exact carriers, including one superseding prior anchor.",
     "manifest": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/manifest.json",
     "manifestBlob": "d0915979c471d95ef024dc52e68fe559a8bf1f06",
     "anchors": [
@@ -375,11 +375,6 @@
         "anchor": "docs/dts-integration/SEC/carriers/4dc162ccd8d3606a09ba0e3e704531923c93a722/b9ee8ccc794650e708f811a0f76f92d4dc0588e1.blob"
       },
       {
-        "path": "dist/security-intrusion.js",
-        "sha": "1b7ed225e422370c3fb002c6a8e2362e89b55c9c",
-        "anchor": "docs/dts-integration/SEC/carriers/4dc162ccd8d3606a09ba0e3e704531923c93a722/1b7ed225e422370c3fb002c6a8e2362e89b55c9c.blob"
-      },
-      {
         "path": "tests/security-runtime-callback-lifecycle.test.cjs",
         "sha": "10bded881dc052aa9d97e23f28c8815ad17bfec8",
         "anchor": "docs/dts-integration/SEC/carriers/4dc162ccd8d3606a09ba0e3e704531923c93a722/10bded881dc052aa9d97e23f28c8815ad17bfec8.blob"
@@ -418,19 +413,44 @@
         "path": "dist/security-intrusion-atlas.js",
         "sha": "b9d18458d556b02e73c29bb1a5878dc60ff91380",
         "anchor": "docs/dts-integration/SEC/carriers/a47d795e1512446d082eb64000d57304031d1e84/b9d18458d556b02e73c29bb1a5878dc60ff91380.blob"
+      },
+      {
+        "path": "dist/security-intrusion.js",
+        "sha": "c5c91e5f26425038de5a03038e025d96dce71887",
+        "anchor": "docs/dts-integration/SEC/carriers/6491c742d84224ec05893d94312b53320a4acfa6/c5c91e5f26425038de5a03038e025d96dce71887.blob"
+      },
+      {
+        "path": "dist/security-animation-teaching.js",
+        "sha": "af7fb1cb7345b49b574b904f60ddb953cb2e954b",
+        "anchor": "docs/dts-integration/SEC/carriers/6491c742d84224ec05893d94312b53320a4acfa6/af7fb1cb7345b49b574b904f60ddb953cb2e954b.blob"
+      },
+      {
+        "path": "tests/security-measurement-animation-ownership.test.cjs",
+        "sha": "dd79f167a21880023f66221c41d98ab70995482e",
+        "anchor": "docs/dts-integration/SEC/carriers/6491c742d84224ec05893d94312b53320a4acfa6/dd79f167a21880023f66221c41d98ab70995482e.blob"
       }
     ],
-    "readback": "78 inherited anchors verified against live main and final source tree; new exact atlas carrier readback required after handoff.",
+    "readback": "79 inherited anchors verified on live main and prior candidate; candidate delta exact three files; new carrier readback required.",
     "retentionRisk": "Original dangling candidate and complete late R27 archive not guaranteed; reconstruct 68-path delta from pinned base and exact anchors.",
     "incrementalAnchors": [
       {
-        "path": "dist/security-intrusion-atlas.js",
-        "sha": "b9d18458d556b02e73c29bb1a5878dc60ff91380",
-        "anchor": "docs/dts-integration/SEC/carriers/a47d795e1512446d082eb64000d57304031d1e84/b9d18458d556b02e73c29bb1a5878dc60ff91380.blob"
+        "path": "dist/security-intrusion.js",
+        "sha": "c5c91e5f26425038de5a03038e025d96dce71887",
+        "anchor": "docs/dts-integration/SEC/carriers/6491c742d84224ec05893d94312b53320a4acfa6/c5c91e5f26425038de5a03038e025d96dce71887.blob"
+      },
+      {
+        "path": "dist/security-animation-teaching.js",
+        "sha": "af7fb1cb7345b49b574b904f60ddb953cb2e954b",
+        "anchor": "docs/dts-integration/SEC/carriers/6491c742d84224ec05893d94312b53320a4acfa6/af7fb1cb7345b49b574b904f60ddb953cb2e954b.blob"
+      },
+      {
+        "path": "tests/security-measurement-animation-ownership.test.cjs",
+        "sha": "dd79f167a21880023f66221c41d98ab70995482e",
+        "anchor": "docs/dts-integration/SEC/carriers/6491c742d84224ec05893d94312b53320a4acfa6/dd79f167a21880023f66221c41d98ab70995482e.blob"
       }
     ]
   },
-  "incrementalDeltaCount": 1,
-  "previousCandidate": "436c03df9a4d1b69cd9f59b599019e17e292a55c",
+  "incrementalDeltaCount": 3,
+  "previousCandidate": "a47d795e1512446d082eb64000d57304031d1e84",
   "previousReceivedIn": null
 }
