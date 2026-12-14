@@ -4,28 +4,28 @@
   "owner": "Fiziksel ölçüler, terminal geometrisi, kütüphane ve çalışma uzayı oranları",
   "status": "ADAY",
   "candidate": {
-    "commit": "d8d3131a8f7229c3f17af686d9dc258adb65acac",
-    "tree": "5880d0c86e00b22efa24b9256b7b64c15da6145a",
-    "parent": "ddebdaecc8a93bdefc43239d00c3978abdb7c168"
+    "commit": "0327cfdf3d00afad0350c5638ade12ed31a93454",
+    "tree": "f12e86894a62521b53b9f43d719ef8b7924f61ac",
+    "parent": "d8d3131a8f7229c3f17af686d9dc258adb65acac"
   },
   "base": {
     "commit": "b2c7d6534a0427d99fafa1db155d1d89fbbb820f",
     "tree": "076cd1de72c66111366f3b4627f65e412ffe80f4"
   },
-  "history": "docs/dts-integration/SCALE/history/d8d3131a8f7229c3f17af686d9dc258adb65acac.json",
-  "historyBlob": "d2770c97d590dbb1a2ed1ffcc8468b48c72a2350",
-  "previousCandidate": "ddebdaecc8a93bdefc43239d00c3978abdb7c168",
-  "previousHistory": "docs/dts-integration/SCALE/history/ddebdaecc8a93bdefc43239d00c3978abdb7c168.json",
+  "history": "docs/dts-integration/SCALE/history/0327cfdf3d00afad0350c5638ade12ed31a93454.json",
+  "historyBlob": "a6f71848a64c1c37b699c4240d96b06328cec81a",
+  "previousCandidate": "d8d3131a8f7229c3f17af686d9dc258adb65acac",
+  "previousHistory": "docs/dts-integration/SCALE/history/d8d3131a8f7229c3f17af686d9dc258adb65acac.json",
   "deltaCount": 14,
   "delta": {
-    "path": "docs/dts-integration/SCALE/carriers/d8d3131a8f7229c3f17af686d9dc258adb65acac/manifest.json",
-    "blob": "e213e287f39ff8bae59dd503e5057c3190a40bf9"
+    "path": "docs/dts-integration/SCALE/carriers/0327cfdf3d00afad0350c5638ade12ed31a93454/manifest.json",
+    "blob": "9c6dbb6d3c9a2e024172e29e9bf78010316ddc74"
   },
   "preservation": {
-    "manifest": "docs/dts-integration/SCALE/carriers/d8d3131a8f7229c3f17af686d9dc258adb65acac/manifest.json",
-    "previousManifest": "docs/dts-integration/SCALE/carriers/ddebdaecc8a93bdefc43239d00c3978abdb7c168/manifest.json",
-    "scope": "14 cumulative exact carrier entries; B134 one physical-metadata update; previous anchors/history retained."
+    "manifest": "docs/dts-integration/SCALE/carriers/0327cfdf3d00afad0350c5638ade12ed31a93454/manifest.json",
+    "previousManifest": "docs/dts-integration/SCALE/carriers/d8d3131a8f7229c3f17af686d9dc258adb65acac/manifest.json",
+    "scope": "14 cumulative exact carrier entries; B135 one physical-metadata update; previous anchors/history retained."
   },
-  "scope": "B134: ORDEL HMT-R and HMT-T independent nominal circular envelopes; manufacturer manuals KK_134_2_TR and KK_135_3_TR page 2 both visually reviewed. HMT-R diameter 45, HMT-T diameter 44, both axial height 20 mm; 1 mm documented model difference, radii 22.5/22 mm derived. Two nominal circles plus two axial rectangles, 7 additive metrics TR/EN. Shared 45x45x20 legacy runtime preserved; no physical variant selected, holes or terminal coordinates inferred. 92/92 targeted V8 PASS, other registered model references/SVG/metrics unchanged; native/full NOT_RUN.",
-  "next": "B135: independent manufacturer-backed geometry or evidenced historical recovery; verify ANA reception and package acceptance. LOCKED."
+  "scope": "B135: exact Siemens 3RT2016-1BB41 manufacturer drawing 2019-10-17 p9, distributor PDF visually reviewed. Relative rear-centre pitch 35 x 50 mm, diameter callout 5 mm, drawing height 57.5 vs existing 58 mm registry, side vertical callout 29.8 mm. Four relative centre marks and five additive documentary metrics; existing B128 spacing retained, no inferred slot contour, absolute drilling datum, mounting approval or physical credit. 112/112 targeted V8 PASS, native/full NOT_RUN.",
+  "next": "B136: independent manufacturer-backed geometry or evidenced historical recovery; verify ANA reception and package acceptance. LOCKED."
 }
