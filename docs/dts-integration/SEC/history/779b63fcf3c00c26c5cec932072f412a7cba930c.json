@@ -1,0 +1,2612 @@
+{
+  "schema": "dts-lane-handoff-v1",
+  "lane": "SEC",
+  "id": "779b63fcf3c00c26c5cec932072f412a7cba930c",
+  "status": "ADAY",
+  "base": {
+    "commit": "762ba4eb1320c2cb7872257cf711b033be85d235",
+    "tree": "8b752f592dccf10530cbe4873db30c9eff61c26d"
+  },
+  "candidate": {
+    "commit": "779b63fcf3c00c26c5cec932072f412a7cba930c",
+    "tree": "f2ddd5bf3269b2873f67cf4c6821e06d2622288a",
+    "parent": "9fc1011aa6478090a50074b944d2311ae97a9756"
+  },
+  "previousCandidate": "9fc1011aa6478090a50074b944d2311ae97a9756",
+  "liveAtHandoff": {
+    "commit": "11fba6e208ad13c8c137eac2527439b01798b603",
+    "tree": "51e3fad995b53e719581d66dd9fbbe80c68e59ca",
+    "parent": "964a82c6996003f7bb5735c461bacf5734161027"
+  },
+  "delta": {
+    "path": "docs/dts-integration/SEC/history/779b63fcf3c00c26c5cec932072f412a7cba930c.json",
+    "blob": null,
+    "format": "path/before/after mode/type/sha; inline changes; history self-blob recorded in latest",
+    "count": 68,
+    "changes": [
+      {
+        "path": "dist/security-academy-access-3d.js",
+        "before": null,
+        "after": {
+          "sha": "52b0504d3552c1745cd7378396d598af319729ff",
+          "type": "blob",
+          "mode": "100644"
+        },
+        "liveAtHandoff": null,
+        "conflict": false
+      },
+      {
+        "path": "dist/security-academy-access-exhibit.js",
+        "before": null,
+        "after": {
+          "sha": "79b34713176c781fd460a37c4bf27d51b1132767",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "liveAtHandoff": null,
+        "conflict": false
+      },
+      {
+        "path": "dist/security-academy-acoustic-cutaway.js",
+        "before": null,
+        "after": {
+          "sha": "bdd0d0db8c7f0d14e5e4b32daedbc1f5ee29cae8",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "liveAtHandoff": null,
+        "conflict": false
+      },
+      {
+        "path": "dist/security-academy-basics-3d.js",
+        "before": null,
+        "after": {
+          "sha": "ae36c0044a2c5e8382ec47d438a2a53ea543658d",
+          "type": "blob",
+          "mode": "100644"
+        },
+        "liveAtHandoff": null,
+        "conflict": false
+      },
+      {
+        "path": "dist/security-academy-basics-exhibit.js",
+        "before": null,
+        "after": {
+          "sha": "ee8583bef449ebf2132b5d4c268718d843e99f51",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "liveAtHandoff": null,
+        "conflict": false
+      },
+      {
+        "path": "dist/security-academy-contact-3d.js",
+        "before": null,
+        "after": {
+          "sha": "2d5abbc99e13d1ae2caf7685a7a0efcb35e5867a",
+          "type": "blob",
+          "mode": "100644"
+        },
+        "liveAtHandoff": null,
+        "conflict": false
+      },
+      {
+        "path": "dist/security-academy-device-3d.js",
+        "before": null,
+        "after": {
+          "sha": "e6aaf84e4c2ed16f9cfc9ca6287ec5af205377b4",
+          "type": "blob",
+          "mode": "100644"
+        },
+        "liveAtHandoff": null,
+        "conflict": false
+      },
+      {
+        "path": "dist/security-academy-fire-3d.js",
+        "before": null,
+        "after": {
+          "sha": "2f096c9e1a7a07c36f82a68ee79feb7bb8f3a401",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "liveAtHandoff": null,
+        "conflict": false
+      },
+      {
+        "path": "dist/security-academy-foundations.js",
+        "before": null,
+        "after": {
+          "sha": "7f70d5ba7e998c2937b320beb71cee483e17462b",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "liveAtHandoff": null,
+        "conflict": false
+      },
+      {
+        "path": "dist/security-academy-heat-cutaway.js",
+        "before": null,
+        "after": {
+          "sha": "b18f0ac014990f2b2cacc52892526c784cd8c053",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "liveAtHandoff": null,
+        "conflict": false
+      },
+      {
+        "path": "dist/security-academy-inspector-3d.js",
+        "before": null,
+        "after": {
+          "sha": "174dc31b67b08175c53be7acf1fff6dfc7690a7d",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "liveAtHandoff": null,
+        "conflict": false
+      },
+      {
+        "path": "dist/security-academy-io-cutaway.js",
+        "before": null,
+        "after": {
+          "sha": "6762e752be47e23d1e6b4153591201c0905fbf89",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "liveAtHandoff": null,
+        "conflict": false
+      },
+      {
+        "path": "dist/security-academy-loop-exhibit.js",
+        "before": null,
+        "after": {
+          "sha": "bd8272cec4632f2412c5eadf4f0be9b2ea295be7",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "liveAtHandoff": null,
+        "conflict": false
+      },
+      {
+        "path": "dist/security-academy-mcp-cutaway.js",
+        "before": null,
+        "after": {
+          "sha": "d821e8bdf5e5af11560253be4011fb676f086ea6",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "liveAtHandoff": null,
+        "conflict": false
+      },
+      {
+        "path": "dist/security-academy-notify-cutaway.js",
+        "before": null,
+        "after": {
+          "sha": "8a0af162cfe544cef60973508f2ab2d309c5ee42",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "liveAtHandoff": null,
+        "conflict": false
+      },
+      {
+        "path": "dist/security-academy-optical-cutaway.js",
+        "before": null,
+        "after": {
+          "sha": "af6d02ec1c2bf665de2125eedc7dff1f8f64150c",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "liveAtHandoff": null,
+        "conflict": false
+      },
+      {
+        "path": "dist/security-academy-panel-exhibit.js",
+        "before": null,
+        "after": {
+          "sha": "d269b1f3219137a70f560f73b87cfe3629687e34",
+          "type": "blob",
+          "mode": "100644"
+        },
+        "liveAtHandoff": null,
+        "conflict": false
+      },
+      {
+        "path": "dist/security-academy-panel-modules-3d.js",
+        "before": null,
+        "after": {
+          "sha": "c8964542155ab447de41154dd3960692416010de",
+          "type": "blob",
+          "mode": "100644"
+        },
+        "liveAtHandoff": null,
+        "conflict": false
+      },
+      {
+        "path": "dist/security-academy-pir-cutaway.js",
+        "before": null,
+        "after": {
+          "sha": "7cdee4417a742c292389212c7a2f6f60b2a6a738",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "liveAtHandoff": null,
+        "conflict": false
+      },
+      {
+        "path": "dist/security-academy-project-3d.js",
+        "before": null,
+        "after": {
+          "sha": "0946404cff5afffceaba40d6912f68df1ce60cb0",
+          "type": "blob",
+          "mode": "100644"
+        },
+        "liveAtHandoff": null,
+        "conflict": false
+      },
+      {
+        "path": "dist/security-academy-project-exhibit.js",
+        "before": null,
+        "after": {
+          "sha": "7fe791c4bc952293d5912fa7f4e35da04ec925c9",
+          "type": "blob",
+          "mode": "100644"
+        },
+        "liveAtHandoff": null,
+        "conflict": false
+      },
+      {
+        "path": "dist/security-academy-ray-3d.js",
+        "before": null,
+        "after": {
+          "sha": "0876f20e211eb74343b8cff4633c98ec80a97fd4",
+          "type": "blob",
+          "mode": "100644"
+        },
+        "liveAtHandoff": null,
+        "conflict": false
+      },
+      {
+        "path": "dist/security-academy-reed-cutaway.js",
+        "before": null,
+        "after": {
+          "sha": "29f2ece050bf416fef4acc91970947789661cf03",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "liveAtHandoff": null,
+        "conflict": false
+      },
+      {
+        "path": "dist/security-academy-sensor-3d.js",
+        "before": null,
+        "after": {
+          "sha": "3ca108f9bfdf3985b7c120f157264830d9d8ee02",
+          "type": "blob",
+          "mode": "100644"
+        },
+        "liveAtHandoff": null,
+        "conflict": false
+      },
+      {
+        "path": "dist/security-academy-teaching.js",
+        "before": {
+          "sha": "0a60864b0e1ba899ab3d72a5e039047a2b6a4455",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "after": {
+          "sha": "a57a51c4ed2e2f1b06da4cb6aec7462b8d7089a2",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "liveAtHandoff": {
+          "sha": "0a60864b0e1ba899ab3d72a5e039047a2b6a4455",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "conflict": false
+      },
+      {
+        "path": "dist/security-academy-transducer-3d.js",
+        "before": null,
+        "after": {
+          "sha": "52d7987ffcd7c65ed6d300607eca52654ffd2495",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "liveAtHandoff": null,
+        "conflict": false
+      },
+      {
+        "path": "dist/security-academy.html",
+        "before": {
+          "sha": "e558e41aed49538806be3bf5f731932006e914e4",
+          "type": "blob",
+          "mode": "100644"
+        },
+        "after": {
+          "sha": "93f8e574ae247e229dc1a0a2b2d076b3002ae78a",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "liveAtHandoff": {
+          "sha": "e558e41aed49538806be3bf5f731932006e914e4",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "conflict": false
+      },
+      {
+        "path": "dist/security-academy.js",
+        "before": {
+          "sha": "b302f5d6fffa93abb979ed25c623685f5d1cecb8",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "after": {
+          "sha": "145d63be12b6b56d32d805190638d10b86f5b4c6",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "liveAtHandoff": {
+          "sha": "b302f5d6fffa93abb979ed25c623685f5d1cecb8",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "conflict": false
+      },
+      {
+        "path": "dist/security-guided-experiment.js",
+        "before": {
+          "sha": "7b9bae4f1019716601b130e13ff2667e1754fbe8",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "after": {
+          "sha": "6c2016b0670f9c77e2ead099a7eab71577e2183a",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "liveAtHandoff": {
+          "sha": "7b9bae4f1019716601b130e13ff2667e1754fbe8",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "conflict": false
+      },
+      {
+        "path": "dist/security-intrusion.html",
+        "before": {
+          "sha": "94b9c78418d8cdf75e3ec5160b07cc881190bcb9",
+          "type": "blob",
+          "mode": "100644"
+        },
+        "after": {
+          "sha": "3a1454eb656f41df3533f383b625789bc4684a96",
+          "type": "blob",
+          "mode": "100644"
+        },
+        "liveAtHandoff": {
+          "sha": "94b9c78418d8cdf75e3ec5160b07cc881190bcb9",
+          "type": "blob",
+          "mode": "100644"
+        },
+        "conflict": false
+      },
+      {
+        "path": "dist/security-intrusion.js",
+        "before": {
+          "sha": "bdf51fcdc5630b4170fa0b68fcaac5b4222dc218",
+          "type": "blob",
+          "mode": "100644"
+        },
+        "after": {
+          "sha": "08900ccab8738367ee88db2ad8ebcb12ee1cfea7",
+          "type": "blob",
+          "mode": "100644"
+        },
+        "liveAtHandoff": {
+          "sha": "bdf51fcdc5630b4170fa0b68fcaac5b4222dc218",
+          "type": "blob",
+          "mode": "100644"
+        },
+        "conflict": false
+      },
+      {
+        "path": "dist/security-resistor-inspection.js",
+        "before": null,
+        "after": {
+          "sha": "587e1435ee1b9f362f826c686e6c08f2099199cf",
+          "type": "blob",
+          "mode": "100644"
+        },
+        "liveAtHandoff": null,
+        "conflict": false
+      },
+      {
+        "path": "tests/security-academy-access-3d.test.cjs",
+        "before": null,
+        "after": {
+          "sha": "d34cb8501f1b9fa4a46e837250d0d603e3906cb0",
+          "type": "blob",
+          "mode": "100644"
+        },
+        "liveAtHandoff": null,
+        "conflict": false
+      },
+      {
+        "path": "tests/security-academy-access-exhibit.test.cjs",
+        "before": null,
+        "after": {
+          "sha": "d1cc92ea8b5e1feaadd5a5101be11fe6004b1893",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "liveAtHandoff": null,
+        "conflict": false
+      },
+      {
+        "path": "tests/security-academy-acoustic-cutaway.test.cjs",
+        "before": null,
+        "after": {
+          "sha": "ee0b4a078e4652fa577df375b14adca6440abed2",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "liveAtHandoff": null,
+        "conflict": false
+      },
+      {
+        "path": "tests/security-academy-assembly-3d.test.cjs",
+        "before": null,
+        "after": {
+          "sha": "be74aafee274f3be80b8842f29846817dbcc1577",
+          "type": "blob",
+          "mode": "100644"
+        },
+        "liveAtHandoff": null,
+        "conflict": false
+      },
+      {
+        "path": "tests/security-academy-basics-3d.test.cjs",
+        "before": null,
+        "after": {
+          "sha": "ded0f077cf3e368f2f11b8b53ec21a8bc6178950",
+          "type": "blob",
+          "mode": "100644"
+        },
+        "liveAtHandoff": null,
+        "conflict": false
+      },
+      {
+        "path": "tests/security-academy-basics-exhibit.test.cjs",
+        "before": null,
+        "after": {
+          "sha": "9f8a05c22d5598f62dbd3ea65dbc877bd67fb87c",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "liveAtHandoff": null,
+        "conflict": false
+      },
+      {
+        "path": "tests/security-academy-contact-3d.test.cjs",
+        "before": null,
+        "after": {
+          "sha": "0676388390a77c26b775d99d92cbb9061364538d",
+          "type": "blob",
+          "mode": "100644"
+        },
+        "liveAtHandoff": null,
+        "conflict": false
+      },
+      {
+        "path": "tests/security-academy-device-3d.test.cjs",
+        "before": null,
+        "after": {
+          "sha": "75317dcc439272bf747786f2d8a050800d9c1fd9",
+          "type": "blob",
+          "mode": "100644"
+        },
+        "liveAtHandoff": null,
+        "conflict": false
+      },
+      {
+        "path": "tests/security-academy-fire-3d.test.cjs",
+        "before": null,
+        "after": {
+          "sha": "60a096937dc088ccad55bd850360ebbf2a916196",
+          "type": "blob",
+          "mode": "100644"
+        },
+        "liveAtHandoff": null,
+        "conflict": false
+      },
+      {
+        "path": "tests/security-academy-foundations.test.cjs",
+        "before": null,
+        "after": {
+          "sha": "98861ee841e62f03c410032d187bbcea76600123",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "liveAtHandoff": null,
+        "conflict": false
+      },
+      {
+        "path": "tests/security-academy-heat-cutaway.test.cjs",
+        "before": null,
+        "after": {
+          "sha": "ae663242384540b8b652170e3d03a49404c95a73",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "liveAtHandoff": null,
+        "conflict": false
+      },
+      {
+        "path": "tests/security-academy-inspector-3d.test.cjs",
+        "before": null,
+        "after": {
+          "sha": "a06f06a9a1846e9e20a5eba70470bb9538da4409",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "liveAtHandoff": null,
+        "conflict": false
+      },
+      {
+        "path": "tests/security-academy-io-cutaway.test.cjs",
+        "before": null,
+        "after": {
+          "sha": "896c88cdf0edb18b698e781c04133e05569b87d6",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "liveAtHandoff": null,
+        "conflict": false
+      },
+      {
+        "path": "tests/security-academy-loop-exhibit.test.cjs",
+        "before": null,
+        "after": {
+          "sha": "1d58a33fbcfbc582eaa01338b806655919c307b7",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "liveAtHandoff": null,
+        "conflict": false
+      },
+      {
+        "path": "tests/security-academy-mcp-cutaway.test.cjs",
+        "before": null,
+        "after": {
+          "sha": "ec1df6658367cd719e3052eae546dfc72cc07a73",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "liveAtHandoff": null,
+        "conflict": false
+      },
+      {
+        "path": "tests/security-academy-notify-cutaway.test.cjs",
+        "before": null,
+        "after": {
+          "sha": "41348d945498a31ddd3f6be16f06c743d9ef84fe",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "liveAtHandoff": null,
+        "conflict": false
+      },
+      {
+        "path": "tests/security-academy-optical-cutaway.test.cjs",
+        "before": null,
+        "after": {
+          "sha": "74b767fd659c30076674cf7c5c2e47d761d64a44",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "liveAtHandoff": null,
+        "conflict": false
+      },
+      {
+        "path": "tests/security-academy-panel-exhibit.test.cjs",
+        "before": null,
+        "after": {
+          "sha": "ba88df95a49e8b5462ce281b87ec652fb7577a34",
+          "type": "blob",
+          "mode": "100644"
+        },
+        "liveAtHandoff": null,
+        "conflict": false
+      },
+      {
+        "path": "tests/security-academy-panel-modules-3d.test.cjs",
+        "before": null,
+        "after": {
+          "sha": "66fd7f78a4c00ab2c09aa6e52aed15748a8962c6",
+          "type": "blob",
+          "mode": "100644"
+        },
+        "liveAtHandoff": null,
+        "conflict": false
+      },
+      {
+        "path": "tests/security-academy-pir-cutaway.test.cjs",
+        "before": null,
+        "after": {
+          "sha": "674690f0a4a075067a76038146e435ea60739b58",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "liveAtHandoff": null,
+        "conflict": false
+      },
+      {
+        "path": "tests/security-academy-precision-3d.test.cjs",
+        "before": null,
+        "after": {
+          "sha": "f9399b5260c6fdcf8037e834fe6b4308cddad784",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "liveAtHandoff": null,
+        "conflict": false
+      },
+      {
+        "path": "tests/security-academy-progressive-3d.test.cjs",
+        "before": null,
+        "after": {
+          "sha": "d29646c7c2384ce9a6c2e134a5a068bf50b84e3b",
+          "type": "blob",
+          "mode": "100644"
+        },
+        "liveAtHandoff": null,
+        "conflict": false
+      },
+      {
+        "path": "tests/security-academy-project-3d.test.cjs",
+        "before": null,
+        "after": {
+          "sha": "0ec3d7eebcfeb42568197312cfccbc70e8aefd35",
+          "type": "blob",
+          "mode": "100644"
+        },
+        "liveAtHandoff": null,
+        "conflict": false
+      },
+      {
+        "path": "tests/security-academy-project-exhibit.test.cjs",
+        "before": null,
+        "after": {
+          "sha": "6c1a7a5b46f775e0f7a5c7a3b7d2657a47154957",
+          "type": "blob",
+          "mode": "100644"
+        },
+        "liveAtHandoff": null,
+        "conflict": false
+      },
+      {
+        "path": "tests/security-academy-reed-cutaway.test.cjs",
+        "before": null,
+        "after": {
+          "sha": "a371caca6b6bda7cac3a7a400564ccf542401da0",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "liveAtHandoff": null,
+        "conflict": false
+      },
+      {
+        "path": "tests/security-academy-section-3d.test.cjs",
+        "before": null,
+        "after": {
+          "sha": "8b97580aaece124753a3c26d7a40d78ce0ba0620",
+          "type": "blob",
+          "mode": "100644"
+        },
+        "liveAtHandoff": null,
+        "conflict": false
+      },
+      {
+        "path": "tests/security-academy-sensor-3d.test.cjs",
+        "before": null,
+        "after": {
+          "sha": "28bc5a0fbc8ba4b1f3000349b826be3e1989d3fd",
+          "type": "blob",
+          "mode": "100644"
+        },
+        "liveAtHandoff": null,
+        "conflict": false
+      },
+      {
+        "path": "tests/security-academy-sensor-detail-3d.test.cjs",
+        "before": null,
+        "after": {
+          "sha": "66175138c0b289512e693f8b22815d2a63e2d106",
+          "type": "blob",
+          "mode": "100644"
+        },
+        "liveAtHandoff": null,
+        "conflict": false
+      },
+      {
+        "path": "tests/security-academy-studio-3d.test.cjs",
+        "before": null,
+        "after": {
+          "sha": "4253432fb4134d48907ea3e5c73829883ad5c4ea",
+          "type": "blob",
+          "mode": "100644"
+        },
+        "liveAtHandoff": null,
+        "conflict": false
+      },
+      {
+        "path": "tests/security-academy-studio-finish-3d.test.cjs",
+        "before": null,
+        "after": {
+          "sha": "8a8b87c126a13fd7f9986b254b6eba93290a4b48",
+          "type": "blob",
+          "mode": "100644"
+        },
+        "liveAtHandoff": null,
+        "conflict": false
+      },
+      {
+        "path": "tests/security-academy-teaching.test.cjs",
+        "before": {
+          "sha": "3b0bff4e71549caf33cdc8c31396c21933c0394d",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "after": {
+          "sha": "7f326da5c206c28bb1c6a72eefc5199934c90560",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "liveAtHandoff": {
+          "sha": "3b0bff4e71549caf33cdc8c31396c21933c0394d",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "conflict": false
+      },
+      {
+        "path": "tests/security-academy-transducer-3d.test.cjs",
+        "before": null,
+        "after": {
+          "sha": "5e4d1f4020e409aa9b985d10add3ed9c0251249e",
+          "type": "blob",
+          "mode": "100644"
+        },
+        "liveAtHandoff": null,
+        "conflict": false
+      },
+      {
+        "path": "tests/security-academy.test.cjs",
+        "before": {
+          "sha": "78d42bfebaf0c913b878e4b5ffeb851174725336",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "after": {
+          "sha": "9a0ec63fef267c33e0cd6b673a45131908d4b17b",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "liveAtHandoff": {
+          "sha": "78d42bfebaf0c913b878e4b5ffeb851174725336",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "conflict": false
+      },
+      {
+        "path": "tests/security-guided-experiment.test.cjs",
+        "before": {
+          "sha": "793352932b86e43ea22394e26ce2bd4c79c9f03d",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "after": {
+          "sha": "8dfc165709f2dd11f8163f34892c27fc47999917",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "liveAtHandoff": {
+          "sha": "793352932b86e43ea22394e26ce2bd4c79c9f03d",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "conflict": false
+      },
+      {
+        "path": "tests/security-academy-exhibit-navigation.test.cjs",
+        "before": null,
+        "after": {
+          "sha": "b6d893093905eccbeb46ee5534e7bad1db38c2c4",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "liveAtHandoff": null,
+        "conflict": false
+      },
+      {
+        "path": "tests/security-academy-progress-import.test.cjs",
+        "before": null,
+        "after": {
+          "sha": "bf4a7a4709b28926cfc344df018696b10a9b8c97",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "liveAtHandoff": null,
+        "conflict": false
+      }
+    ],
+    "added": [
+      "dist/security-academy-access-3d.js",
+      "dist/security-academy-access-exhibit.js",
+      "dist/security-academy-acoustic-cutaway.js",
+      "dist/security-academy-basics-3d.js",
+      "dist/security-academy-basics-exhibit.js",
+      "dist/security-academy-contact-3d.js",
+      "dist/security-academy-device-3d.js",
+      "dist/security-academy-fire-3d.js",
+      "dist/security-academy-foundations.js",
+      "dist/security-academy-heat-cutaway.js",
+      "dist/security-academy-inspector-3d.js",
+      "dist/security-academy-io-cutaway.js",
+      "dist/security-academy-loop-exhibit.js",
+      "dist/security-academy-mcp-cutaway.js",
+      "dist/security-academy-notify-cutaway.js",
+      "dist/security-academy-optical-cutaway.js",
+      "dist/security-academy-panel-exhibit.js",
+      "dist/security-academy-panel-modules-3d.js",
+      "dist/security-academy-pir-cutaway.js",
+      "dist/security-academy-project-3d.js",
+      "dist/security-academy-project-exhibit.js",
+      "dist/security-academy-ray-3d.js",
+      "dist/security-academy-reed-cutaway.js",
+      "dist/security-academy-sensor-3d.js",
+      "dist/security-academy-transducer-3d.js",
+      "dist/security-resistor-inspection.js",
+      "tests/security-academy-access-3d.test.cjs",
+      "tests/security-academy-access-exhibit.test.cjs",
+      "tests/security-academy-acoustic-cutaway.test.cjs",
+      "tests/security-academy-assembly-3d.test.cjs",
+      "tests/security-academy-basics-3d.test.cjs",
+      "tests/security-academy-basics-exhibit.test.cjs",
+      "tests/security-academy-contact-3d.test.cjs",
+      "tests/security-academy-device-3d.test.cjs",
+      "tests/security-academy-fire-3d.test.cjs",
+      "tests/security-academy-foundations.test.cjs",
+      "tests/security-academy-heat-cutaway.test.cjs",
+      "tests/security-academy-inspector-3d.test.cjs",
+      "tests/security-academy-io-cutaway.test.cjs",
+      "tests/security-academy-loop-exhibit.test.cjs",
+      "tests/security-academy-mcp-cutaway.test.cjs",
+      "tests/security-academy-notify-cutaway.test.cjs",
+      "tests/security-academy-optical-cutaway.test.cjs",
+      "tests/security-academy-panel-exhibit.test.cjs",
+      "tests/security-academy-panel-modules-3d.test.cjs",
+      "tests/security-academy-pir-cutaway.test.cjs",
+      "tests/security-academy-precision-3d.test.cjs",
+      "tests/security-academy-progressive-3d.test.cjs",
+      "tests/security-academy-project-3d.test.cjs",
+      "tests/security-academy-project-exhibit.test.cjs",
+      "tests/security-academy-reed-cutaway.test.cjs",
+      "tests/security-academy-section-3d.test.cjs",
+      "tests/security-academy-sensor-3d.test.cjs",
+      "tests/security-academy-sensor-detail-3d.test.cjs",
+      "tests/security-academy-studio-3d.test.cjs",
+      "tests/security-academy-studio-finish-3d.test.cjs",
+      "tests/security-academy-transducer-3d.test.cjs",
+      "tests/security-academy-exhibit-navigation.test.cjs",
+      "tests/security-academy-progress-import.test.cjs"
+    ],
+    "deleted": []
+  },
+  "preservation": {
+    "archive": null,
+    "sha256": null,
+    "locator": "68 cumulative path-to-anchor records; two new exact blobs; prior history unchanged.",
+    "manifest": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/manifest.json",
+    "manifestBlob": "d0915979c471d95ef024dc52e68fe559a8bf1f06",
+    "anchors": [
+      {
+        "path": "dist/security-academy-access-3d.js",
+        "sha": "52b0504d3552c1745cd7378396d598af319729ff",
+        "anchor": "docs/dts-integration/SEC/carriers/3135c9bae902df756e2646332940bab6d7540f74/52b0504d3552c1745cd7378396d598af319729ff.blob"
+      },
+      {
+        "path": "dist/security-academy-access-exhibit.js",
+        "sha": "79b34713176c781fd460a37c4bf27d51b1132767",
+        "anchor": "docs/dts-integration/SEC/carriers/00f7ba54235820945f57aebb25c35c2633c3ee3b/79b34713176c781fd460a37c4bf27d51b1132767.blob"
+      },
+      {
+        "path": "dist/security-academy-acoustic-cutaway.js",
+        "sha": "bdd0d0db8c7f0d14e5e4b32daedbc1f5ee29cae8",
+        "anchor": "docs/dts-integration/SEC/carriers/ed67e74df49a4f68900d8750fbc0353c884b0d12/bdd0d0db8c7f0d14e5e4b32daedbc1f5ee29cae8.blob"
+      },
+      {
+        "path": "dist/security-academy-basics-3d.js",
+        "sha": "ae36c0044a2c5e8382ec47d438a2a53ea543658d",
+        "anchor": "docs/dts-integration/SEC/carriers/d64b0a33eca0211672e2f2078cb7f81ec59e49b9/ae36c0044a2c5e8382ec47d438a2a53ea543658d.blob"
+      },
+      {
+        "path": "dist/security-academy-basics-exhibit.js",
+        "sha": "ee8583bef449ebf2132b5d4c268718d843e99f51",
+        "anchor": "docs/dts-integration/SEC/carriers/779b63fcf3c00c26c5cec932072f412a7cba930c/ee8583bef449ebf2132b5d4c268718d843e99f51.blob"
+      },
+      {
+        "path": "dist/security-academy-contact-3d.js",
+        "sha": "2d5abbc99e13d1ae2caf7685a7a0efcb35e5867a",
+        "anchor": "docs/dts-integration/SEC/carriers/1c0ee9d6625a94dab3f63c7d1bad02c30f4abb5c/2d5abbc99e13d1ae2caf7685a7a0efcb35e5867a.blob"
+      },
+      {
+        "path": "dist/security-academy-device-3d.js",
+        "sha": "e6aaf84e4c2ed16f9cfc9ca6287ec5af205377b4",
+        "anchor": "docs/dts-integration/SEC/carriers/d64b0a33eca0211672e2f2078cb7f81ec59e49b9/e6aaf84e4c2ed16f9cfc9ca6287ec5af205377b4.blob"
+      },
+      {
+        "path": "dist/security-academy-fire-3d.js",
+        "sha": "2f096c9e1a7a07c36f82a68ee79feb7bb8f3a401",
+        "anchor": "docs/dts-integration/SEC/carriers/9a6e174816037f06d2ae59c2be5c69d1653cba5c/2f096c9e1a7a07c36f82a68ee79feb7bb8f3a401.blob"
+      },
+      {
+        "path": "dist/security-academy-foundations.js",
+        "sha": "7f70d5ba7e998c2937b320beb71cee483e17462b",
+        "anchor": "docs/dts-integration/SEC/carriers/ba5b7d9c7426fe8414aa52c3a5c206523310bf07/7f70d5ba7e998c2937b320beb71cee483e17462b.blob"
+      },
+      {
+        "path": "dist/security-academy-heat-cutaway.js",
+        "sha": "b18f0ac014990f2b2cacc52892526c784cd8c053",
+        "anchor": "docs/dts-integration/SEC/carriers/49dd7cbc3e54d98ef533c0d4a83cf7e4d810f7d6/b18f0ac014990f2b2cacc52892526c784cd8c053.blob"
+      },
+      {
+        "path": "dist/security-academy-inspector-3d.js",
+        "sha": "174dc31b67b08175c53be7acf1fff6dfc7690a7d",
+        "anchor": "docs/dts-integration/SEC/carriers/afcd7f462476948b74a2e46197ae0573ae50640a/174dc31b67b08175c53be7acf1fff6dfc7690a7d.blob"
+      },
+      {
+        "path": "dist/security-academy-io-cutaway.js",
+        "sha": "6762e752be47e23d1e6b4153591201c0905fbf89",
+        "anchor": "docs/dts-integration/SEC/carriers/a56c469f3007b718f622d1f5a94c608b2d4918e0/6762e752be47e23d1e6b4153591201c0905fbf89.blob"
+      },
+      {
+        "path": "dist/security-academy-loop-exhibit.js",
+        "sha": "bd8272cec4632f2412c5eadf4f0be9b2ea295be7",
+        "anchor": "docs/dts-integration/SEC/carriers/17041692d7c91ca4ddd23f0f7ed7586e9ede8c89/bd8272cec4632f2412c5eadf4f0be9b2ea295be7.blob"
+      },
+      {
+        "path": "dist/security-academy-mcp-cutaway.js",
+        "sha": "d821e8bdf5e5af11560253be4011fb676f086ea6",
+        "anchor": "docs/dts-integration/SEC/carriers/d5332543fc0011ff26f529bdd5180dbe74639d2a/d821e8bdf5e5af11560253be4011fb676f086ea6.blob"
+      },
+      {
+        "path": "dist/security-academy-notify-cutaway.js",
+        "sha": "8a0af162cfe544cef60973508f2ab2d309c5ee42",
+        "anchor": "docs/dts-integration/SEC/carriers/d7b11a67cec7890445be4fa16ec96d65e8efb33f/8a0af162cfe544cef60973508f2ab2d309c5ee42.blob"
+      },
+      {
+        "path": "dist/security-academy-optical-cutaway.js",
+        "sha": "af6d02ec1c2bf665de2125eedc7dff1f8f64150c",
+        "anchor": "docs/dts-integration/SEC/carriers/2859e76ca45776a970d446985cb10c610473e85e/af6d02ec1c2bf665de2125eedc7dff1f8f64150c.blob"
+      },
+      {
+        "path": "dist/security-academy-panel-exhibit.js",
+        "sha": "d269b1f3219137a70f560f73b87cfe3629687e34",
+        "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/d269b1f3219137a70f560f73b87cfe3629687e34.blob"
+      },
+      {
+        "path": "dist/security-academy-panel-modules-3d.js",
+        "sha": "c8964542155ab447de41154dd3960692416010de",
+        "anchor": "docs/dts-integration/SEC/carriers/3135c9bae902df756e2646332940bab6d7540f74/c8964542155ab447de41154dd3960692416010de.blob"
+      },
+      {
+        "path": "dist/security-academy-pir-cutaway.js",
+        "sha": "7cdee4417a742c292389212c7a2f6f60b2a6a738",
+        "anchor": "docs/dts-integration/SEC/carriers/b0faf2095f3df503edde4ec7f11c545da0350ba4/7cdee4417a742c292389212c7a2f6f60b2a6a738.blob"
+      },
+      {
+        "path": "dist/security-academy-project-3d.js",
+        "sha": "0946404cff5afffceaba40d6912f68df1ce60cb0",
+        "anchor": "docs/dts-integration/SEC/carriers/d64b0a33eca0211672e2f2078cb7f81ec59e49b9/0946404cff5afffceaba40d6912f68df1ce60cb0.blob"
+      },
+      {
+        "path": "dist/security-academy-project-exhibit.js",
+        "sha": "7fe791c4bc952293d5912fa7f4e35da04ec925c9",
+        "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/7fe791c4bc952293d5912fa7f4e35da04ec925c9.blob"
+      },
+      {
+        "path": "dist/security-academy-ray-3d.js",
+        "sha": "0876f20e211eb74343b8cff4633c98ec80a97fd4",
+        "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/0876f20e211eb74343b8cff4633c98ec80a97fd4.blob"
+      },
+      {
+        "path": "dist/security-academy-reed-cutaway.js",
+        "sha": "29f2ece050bf416fef4acc91970947789661cf03",
+        "anchor": "docs/dts-integration/SEC/carriers/6cc9dd4232e4d8895872c959e622341385949143/29f2ece050bf416fef4acc91970947789661cf03.blob"
+      },
+      {
+        "path": "dist/security-academy-sensor-3d.js",
+        "sha": "3ca108f9bfdf3985b7c120f157264830d9d8ee02",
+        "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/3ca108f9bfdf3985b7c120f157264830d9d8ee02.blob"
+      },
+      {
+        "path": "dist/security-academy-teaching.js",
+        "sha": "a57a51c4ed2e2f1b06da4cb6aec7462b8d7089a2",
+        "anchor": "docs/dts-integration/SEC/carriers/ac843ca2abf0dada0b5ceb0add8548dfec4070da/a57a51c4ed2e2f1b06da4cb6aec7462b8d7089a2.blob"
+      },
+      {
+        "path": "dist/security-academy-transducer-3d.js",
+        "sha": "52d7987ffcd7c65ed6d300607eca52654ffd2495",
+        "anchor": "docs/dts-integration/SEC/carriers/9a6e174816037f06d2ae59c2be5c69d1653cba5c/52d7987ffcd7c65ed6d300607eca52654ffd2495.blob"
+      },
+      {
+        "path": "dist/security-academy.html",
+        "sha": "93f8e574ae247e229dc1a0a2b2d076b3002ae78a",
+        "anchor": "docs/dts-integration/SEC/carriers/2651ef47dcb8ca60442affb7bcea3c067e74f931/93f8e574ae247e229dc1a0a2b2d076b3002ae78a.blob"
+      },
+      {
+        "path": "dist/security-academy.js",
+        "sha": "145d63be12b6b56d32d805190638d10b86f5b4c6",
+        "anchor": "docs/dts-integration/SEC/carriers/23da4901c32ad08dd6695912f34c4fa8a454809a/145d63be12b6b56d32d805190638d10b86f5b4c6.blob"
+      },
+      {
+        "path": "dist/security-guided-experiment.js",
+        "sha": "6c2016b0670f9c77e2ead099a7eab71577e2183a",
+        "anchor": "docs/dts-integration/SEC/carriers/3c035f93314350e116188b51c774f0857550cb2a/6c2016b0670f9c77e2ead099a7eab71577e2183a.blob"
+      },
+      {
+        "path": "dist/security-intrusion.html",
+        "sha": "3a1454eb656f41df3533f383b625789bc4684a96",
+        "anchor": "qa/sec-remote/candidate/dist/security-intrusion.html"
+      },
+      {
+        "path": "dist/security-intrusion.js",
+        "sha": "08900ccab8738367ee88db2ad8ebcb12ee1cfea7",
+        "anchor": "docs/dts-integration/SEC/carriers/4534aa742779fd30de35ed0bd061f5e08eec9f4b/08900ccab8738367ee88db2ad8ebcb12ee1cfea7.blob"
+      },
+      {
+        "path": "dist/security-resistor-inspection.js",
+        "sha": "587e1435ee1b9f362f826c686e6c08f2099199cf",
+        "anchor": "qa/sec-remote/candidate/dist/security-resistor-inspection.js"
+      },
+      {
+        "path": "tests/security-academy-access-3d.test.cjs",
+        "sha": "d34cb8501f1b9fa4a46e837250d0d603e3906cb0",
+        "anchor": "docs/dts-integration/SEC/carriers/3135c9bae902df756e2646332940bab6d7540f74/d34cb8501f1b9fa4a46e837250d0d603e3906cb0.blob"
+      },
+      {
+        "path": "tests/security-academy-access-exhibit.test.cjs",
+        "sha": "d1cc92ea8b5e1feaadd5a5101be11fe6004b1893",
+        "anchor": "docs/dts-integration/SEC/carriers/00f7ba54235820945f57aebb25c35c2633c3ee3b/d1cc92ea8b5e1feaadd5a5101be11fe6004b1893.blob"
+      },
+      {
+        "path": "tests/security-academy-acoustic-cutaway.test.cjs",
+        "sha": "ee0b4a078e4652fa577df375b14adca6440abed2",
+        "anchor": "docs/dts-integration/SEC/carriers/ed67e74df49a4f68900d8750fbc0353c884b0d12/ee0b4a078e4652fa577df375b14adca6440abed2.blob"
+      },
+      {
+        "path": "tests/security-academy-assembly-3d.test.cjs",
+        "sha": "be74aafee274f3be80b8842f29846817dbcc1577",
+        "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/be74aafee274f3be80b8842f29846817dbcc1577.blob"
+      },
+      {
+        "path": "tests/security-academy-basics-3d.test.cjs",
+        "sha": "ded0f077cf3e368f2f11b8b53ec21a8bc6178950",
+        "anchor": "docs/dts-integration/SEC/carriers/d64b0a33eca0211672e2f2078cb7f81ec59e49b9/ded0f077cf3e368f2f11b8b53ec21a8bc6178950.blob"
+      },
+      {
+        "path": "tests/security-academy-basics-exhibit.test.cjs",
+        "sha": "9f8a05c22d5598f62dbd3ea65dbc877bd67fb87c",
+        "anchor": "docs/dts-integration/SEC/carriers/779b63fcf3c00c26c5cec932072f412a7cba930c/9f8a05c22d5598f62dbd3ea65dbc877bd67fb87c.blob"
+      },
+      {
+        "path": "tests/security-academy-contact-3d.test.cjs",
+        "sha": "0676388390a77c26b775d99d92cbb9061364538d",
+        "anchor": "docs/dts-integration/SEC/carriers/1c0ee9d6625a94dab3f63c7d1bad02c30f4abb5c/0676388390a77c26b775d99d92cbb9061364538d.blob"
+      },
+      {
+        "path": "tests/security-academy-device-3d.test.cjs",
+        "sha": "75317dcc439272bf747786f2d8a050800d9c1fd9",
+        "anchor": "docs/dts-integration/SEC/carriers/d64b0a33eca0211672e2f2078cb7f81ec59e49b9/75317dcc439272bf747786f2d8a050800d9c1fd9.blob"
+      },
+      {
+        "path": "tests/security-academy-fire-3d.test.cjs",
+        "sha": "60a096937dc088ccad55bd850360ebbf2a916196",
+        "anchor": "docs/dts-integration/SEC/carriers/1c0ee9d6625a94dab3f63c7d1bad02c30f4abb5c/60a096937dc088ccad55bd850360ebbf2a916196.blob"
+      },
+      {
+        "path": "tests/security-academy-foundations.test.cjs",
+        "sha": "98861ee841e62f03c410032d187bbcea76600123",
+        "anchor": "docs/dts-integration/SEC/carriers/ba5b7d9c7426fe8414aa52c3a5c206523310bf07/98861ee841e62f03c410032d187bbcea76600123.blob"
+      },
+      {
+        "path": "tests/security-academy-heat-cutaway.test.cjs",
+        "sha": "ae663242384540b8b652170e3d03a49404c95a73",
+        "anchor": "docs/dts-integration/SEC/carriers/49dd7cbc3e54d98ef533c0d4a83cf7e4d810f7d6/ae663242384540b8b652170e3d03a49404c95a73.blob"
+      },
+      {
+        "path": "tests/security-academy-inspector-3d.test.cjs",
+        "sha": "a06f06a9a1846e9e20a5eba70470bb9538da4409",
+        "anchor": "docs/dts-integration/SEC/carriers/afcd7f462476948b74a2e46197ae0573ae50640a/a06f06a9a1846e9e20a5eba70470bb9538da4409.blob"
+      },
+      {
+        "path": "tests/security-academy-io-cutaway.test.cjs",
+        "sha": "896c88cdf0edb18b698e781c04133e05569b87d6",
+        "anchor": "docs/dts-integration/SEC/carriers/a56c469f3007b718f622d1f5a94c608b2d4918e0/896c88cdf0edb18b698e781c04133e05569b87d6.blob"
+      },
+      {
+        "path": "tests/security-academy-loop-exhibit.test.cjs",
+        "sha": "1d58a33fbcfbc582eaa01338b806655919c307b7",
+        "anchor": "docs/dts-integration/SEC/carriers/17041692d7c91ca4ddd23f0f7ed7586e9ede8c89/1d58a33fbcfbc582eaa01338b806655919c307b7.blob"
+      },
+      {
+        "path": "tests/security-academy-mcp-cutaway.test.cjs",
+        "sha": "ec1df6658367cd719e3052eae546dfc72cc07a73",
+        "anchor": "docs/dts-integration/SEC/carriers/d5332543fc0011ff26f529bdd5180dbe74639d2a/ec1df6658367cd719e3052eae546dfc72cc07a73.blob"
+      },
+      {
+        "path": "tests/security-academy-notify-cutaway.test.cjs",
+        "sha": "41348d945498a31ddd3f6be16f06c743d9ef84fe",
+        "anchor": "docs/dts-integration/SEC/carriers/d7b11a67cec7890445be4fa16ec96d65e8efb33f/41348d945498a31ddd3f6be16f06c743d9ef84fe.blob"
+      },
+      {
+        "path": "tests/security-academy-optical-cutaway.test.cjs",
+        "sha": "74b767fd659c30076674cf7c5c2e47d761d64a44",
+        "anchor": "docs/dts-integration/SEC/carriers/2859e76ca45776a970d446985cb10c610473e85e/74b767fd659c30076674cf7c5c2e47d761d64a44.blob"
+      },
+      {
+        "path": "tests/security-academy-panel-exhibit.test.cjs",
+        "sha": "ba88df95a49e8b5462ce281b87ec652fb7577a34",
+        "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/ba88df95a49e8b5462ce281b87ec652fb7577a34.blob"
+      },
+      {
+        "path": "tests/security-academy-panel-modules-3d.test.cjs",
+        "sha": "66fd7f78a4c00ab2c09aa6e52aed15748a8962c6",
+        "anchor": "docs/dts-integration/SEC/carriers/3135c9bae902df756e2646332940bab6d7540f74/66fd7f78a4c00ab2c09aa6e52aed15748a8962c6.blob"
+      },
+      {
+        "path": "tests/security-academy-pir-cutaway.test.cjs",
+        "sha": "674690f0a4a075067a76038146e435ea60739b58",
+        "anchor": "docs/dts-integration/SEC/carriers/b0faf2095f3df503edde4ec7f11c545da0350ba4/674690f0a4a075067a76038146e435ea60739b58.blob"
+      },
+      {
+        "path": "tests/security-academy-precision-3d.test.cjs",
+        "sha": "f9399b5260c6fdcf8037e834fe6b4308cddad784",
+        "anchor": "docs/dts-integration/SEC/carriers/9365f18c00ead2b1a3d8709e9128c3e4ee9560fe/f9399b5260c6fdcf8037e834fe6b4308cddad784.blob"
+      },
+      {
+        "path": "tests/security-academy-progressive-3d.test.cjs",
+        "sha": "d29646c7c2384ce9a6c2e134a5a068bf50b84e3b",
+        "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/d29646c7c2384ce9a6c2e134a5a068bf50b84e3b.blob"
+      },
+      {
+        "path": "tests/security-academy-project-3d.test.cjs",
+        "sha": "0ec3d7eebcfeb42568197312cfccbc70e8aefd35",
+        "anchor": "docs/dts-integration/SEC/carriers/d64b0a33eca0211672e2f2078cb7f81ec59e49b9/0ec3d7eebcfeb42568197312cfccbc70e8aefd35.blob"
+      },
+      {
+        "path": "tests/security-academy-project-exhibit.test.cjs",
+        "sha": "6c1a7a5b46f775e0f7a5c7a3b7d2657a47154957",
+        "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/6c1a7a5b46f775e0f7a5c7a3b7d2657a47154957.blob"
+      },
+      {
+        "path": "tests/security-academy-reed-cutaway.test.cjs",
+        "sha": "a371caca6b6bda7cac3a7a400564ccf542401da0",
+        "anchor": "docs/dts-integration/SEC/carriers/6cc9dd4232e4d8895872c959e622341385949143/a371caca6b6bda7cac3a7a400564ccf542401da0.blob"
+      },
+      {
+        "path": "tests/security-academy-section-3d.test.cjs",
+        "sha": "8b97580aaece124753a3c26d7a40d78ce0ba0620",
+        "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/8b97580aaece124753a3c26d7a40d78ce0ba0620.blob"
+      },
+      {
+        "path": "tests/security-academy-sensor-3d.test.cjs",
+        "sha": "28bc5a0fbc8ba4b1f3000349b826be3e1989d3fd",
+        "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/28bc5a0fbc8ba4b1f3000349b826be3e1989d3fd.blob"
+      },
+      {
+        "path": "tests/security-academy-sensor-detail-3d.test.cjs",
+        "sha": "66175138c0b289512e693f8b22815d2a63e2d106",
+        "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/66175138c0b289512e693f8b22815d2a63e2d106.blob"
+      },
+      {
+        "path": "tests/security-academy-studio-3d.test.cjs",
+        "sha": "4253432fb4134d48907ea3e5c73829883ad5c4ea",
+        "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/4253432fb4134d48907ea3e5c73829883ad5c4ea.blob"
+      },
+      {
+        "path": "tests/security-academy-studio-finish-3d.test.cjs",
+        "sha": "8a8b87c126a13fd7f9986b254b6eba93290a4b48",
+        "anchor": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/8a8b87c126a13fd7f9986b254b6eba93290a4b48.blob"
+      },
+      {
+        "path": "tests/security-academy-teaching.test.cjs",
+        "sha": "7f326da5c206c28bb1c6a72eefc5199934c90560",
+        "anchor": "docs/dts-integration/SEC/carriers/ac843ca2abf0dada0b5ceb0add8548dfec4070da/7f326da5c206c28bb1c6a72eefc5199934c90560.blob"
+      },
+      {
+        "path": "tests/security-academy-transducer-3d.test.cjs",
+        "sha": "5e4d1f4020e409aa9b985d10add3ed9c0251249e",
+        "anchor": "docs/dts-integration/SEC/carriers/4534aa742779fd30de35ed0bd061f5e08eec9f4b/5e4d1f4020e409aa9b985d10add3ed9c0251249e.blob"
+      },
+      {
+        "path": "tests/security-academy.test.cjs",
+        "sha": "9a0ec63fef267c33e0cd6b673a45131908d4b17b",
+        "anchor": "docs/dts-integration/SEC/carriers/23da4901c32ad08dd6695912f34c4fa8a454809a/9a0ec63fef267c33e0cd6b673a45131908d4b17b.blob"
+      },
+      {
+        "path": "tests/security-guided-experiment.test.cjs",
+        "sha": "8dfc165709f2dd11f8163f34892c27fc47999917",
+        "anchor": "docs/dts-integration/SEC/carriers/3c035f93314350e116188b51c774f0857550cb2a/8dfc165709f2dd11f8163f34892c27fc47999917.blob"
+      },
+      {
+        "path": "tests/security-academy-exhibit-navigation.test.cjs",
+        "sha": "b6d893093905eccbeb46ee5534e7bad1db38c2c4",
+        "anchor": "docs/dts-integration/SEC/carriers/ac50af0740b110eccc23d56af6b2ab41a5176224/b6d893093905eccbeb46ee5534e7bad1db38c2c4.blob"
+      },
+      {
+        "path": "tests/security-academy-progress-import.test.cjs",
+        "sha": "bf4a7a4709b28926cfc344df018696b10a9b8c97",
+        "anchor": "docs/dts-integration/SEC/carriers/2651ef47dcb8ca60442affb7bcea3c067e74f931/bf4a7a4709b28926cfc344df018696b10a9b8c97.blob"
+      }
+    ],
+    "readback": "New carriers and candidate subject to remote readback after metadata-only publication.",
+    "retentionRisk": "Original candidate and complete late R27 archive still not guaranteed; reconstruct 66-path delta from pinned base and anchors.",
+    "incrementalAnchors": [
+      "docs/dts-integration/SEC/carriers/f28c572fd4b3bde3cfa8ea7dfa733af72dfcf6b2/0bef74b4ea721ddafe1b7853cdf14892be58df41.blob",
+      "docs/dts-integration/SEC/carriers/f28c572fd4b3bde3cfa8ea7dfa733af72dfcf6b2/375bb884c54999560aa6a4a6a7177eed39ec0377.blob",
+      "docs/dts-integration/SEC/carriers/f28c572fd4b3bde3cfa8ea7dfa733af72dfcf6b2/2ef6b01eb1b665598349477e7c93c99f39234fbd.blob",
+      "docs/dts-integration/SEC/carriers/f2f61415a4a5ff900e7a5aadf0418ebed43351df/d00f9548456c351a3a8289e4a84fb72ace689025.blob",
+      "docs/dts-integration/SEC/carriers/f2f61415a4a5ff900e7a5aadf0418ebed43351df/c6950dc5af3acb922ecbbaaa9a8796bb32c233a5.blob",
+      "docs/dts-integration/SEC/carriers/4caf56e588c127752ba22953221e04644561ddbe/ba5e16a017bf11b63fc25d3b1d61503f22131960.blob",
+      "docs/dts-integration/SEC/carriers/4caf56e588c127752ba22953221e04644561ddbe/180e69cda307c326f75a6bf5125bbb444d46d033.blob",
+      "docs/dts-integration/SEC/carriers/c52c8651afb2cd2fa28089ddf8cea9bd1b178ce1/a36eb6f3f1d7c3e57476d7b8fb3785fa25cf1dac.blob",
+      "docs/dts-integration/SEC/carriers/c52c8651afb2cd2fa28089ddf8cea9bd1b178ce1/35be66983b12da32065dede5d1671e1872f5c5eb.blob",
+      "docs/dts-integration/SEC/carriers/d2a6ca39a566aafb676c2c9c1547bd99472ae3ad/90ba36346ed4cef1e7b199df0196f17e5c3ecb93.blob",
+      "docs/dts-integration/SEC/carriers/d2a6ca39a566aafb676c2c9c1547bd99472ae3ad/227fb78ecaf96940fbfe1fbda9251e877d2e92ba.blob",
+      "docs/dts-integration/SEC/carriers/d2a6ca39a566aafb676c2c9c1547bd99472ae3ad/804e1ea0b11548a99d10942094eafbdf6c8c3219.blob",
+      "docs/dts-integration/SEC/carriers/715cb38b4419fbe1dd2889973188b17da6f1166d/30662cbf89b777be200244ae455a2d31e83d3617.blob",
+      "docs/dts-integration/SEC/carriers/715cb38b4419fbe1dd2889973188b17da6f1166d/4e0baee40d28c83afd6218bb81f3f8122cb888dc.blob",
+      "docs/dts-integration/SEC/carriers/e683dbffc67ce0926286babe0793ec4bddd616b2/0562201966d1a92f3276181af121de50f8fd51dd.blob",
+      "docs/dts-integration/SEC/carriers/e683dbffc67ce0926286babe0793ec4bddd616b2/09abfbd72c211b85470466c223b74525e028d67d.blob",
+      "docs/dts-integration/SEC/carriers/c92f60436d984745422ad76f4b99a91b717d23e6/76d1b40e7a00f57a695d2eada6919628cda497a8.blob",
+      "docs/dts-integration/SEC/carriers/c92f60436d984745422ad76f4b99a91b717d23e6/97e94650fe4a573ae371e68e28d308eb135c3071.blob",
+      "docs/dts-integration/SEC/carriers/2f287c0504d96d634b5c6dbe7649dbb854f99b01/21627cf39bb467178f7f362ba3340696206f6d75.blob",
+      "docs/dts-integration/SEC/carriers/2f287c0504d96d634b5c6dbe7649dbb854f99b01/ea8d152af55a2f0ce35a5b160f8961f4642fb227.blob",
+      "docs/dts-integration/SEC/carriers/fd01a993dd34f7240f127648df7c0c707522735f/b313540044a0349a6f08ac5ff0b9cc3e10cad7f1.blob",
+      "docs/dts-integration/SEC/carriers/fd01a993dd34f7240f127648df7c0c707522735f/5232a87b15265d09cecad68bf9922a5fe0675fb3.blob",
+      "docs/dts-integration/SEC/carriers/3c035f93314350e116188b51c774f0857550cb2a/6c2016b0670f9c77e2ead099a7eab71577e2183a.blob",
+      "docs/dts-integration/SEC/carriers/3c035f93314350e116188b51c774f0857550cb2a/8dfc165709f2dd11f8163f34892c27fc47999917.blob",
+      "docs/dts-integration/SEC/carriers/f25c9c027d9e5a173a2e918c92ae6449a4663589/ea10345ee2e3413320069226e92eb2f5fa96d451.blob",
+      "docs/dts-integration/SEC/carriers/f25c9c027d9e5a173a2e918c92ae6449a4663589/1226d519ab327bda755a6b56c2d193261b246769.blob",
+      "docs/dts-integration/SEC/carriers/b6e0ad780760f1f36be4ddebb547462637a51a96/1b2cccec16fb13e784527eb04c984a62350a6de3.blob",
+      "docs/dts-integration/SEC/carriers/b6e0ad780760f1f36be4ddebb547462637a51a96/ab3ac546ed405965b3586e0252b4a58191c6baca.blob",
+      "docs/dts-integration/SEC/carriers/0687b701eecb2eadda75cbd147f34934ab14e365/3e06c41801235ef956c108ee454aa02d0b22248f.blob",
+      "docs/dts-integration/SEC/carriers/0687b701eecb2eadda75cbd147f34934ab14e365/78a69465177d57e87a65f8841c32459e30793b2e.blob",
+      "docs/dts-integration/SEC/carriers/afcd7f462476948b74a2e46197ae0573ae50640a/174dc31b67b08175c53be7acf1fff6dfc7690a7d.blob",
+      "docs/dts-integration/SEC/carriers/afcd7f462476948b74a2e46197ae0573ae50640a/a06f06a9a1846e9e20a5eba70470bb9538da4409.blob",
+      "docs/dts-integration/SEC/carriers/41e161d6e2d21499c25cd3ae2de159ca160130b2/1ba065217121309f71d4f4ac00cf653e7559e12c.blob",
+      "docs/dts-integration/SEC/carriers/41e161d6e2d21499c25cd3ae2de159ca160130b2/0ccb001c0fad8b3fb43d85624fbcf3293184387e.blob",
+      "docs/dts-integration/SEC/carriers/1383766f7c71879934bb491ea601cfbcf4788eb6/469ceed32ffad96eed996def64b1acc2b23a1f2a.blob",
+      "docs/dts-integration/SEC/carriers/1383766f7c71879934bb491ea601cfbcf4788eb6/05b3b3cff39edd2777e028dd9cb682f676e920c8.blob",
+      "docs/dts-integration/SEC/carriers/ec64a803c563fb614bae95f187890378a1b573dc/db65198cf7919a6e5ed13b65d499b8a754605576.blob",
+      "docs/dts-integration/SEC/carriers/ec64a803c563fb614bae95f187890378a1b573dc/12cf3e42d9f0a9ebce4b672d2e36a9d4f5653780.blob",
+      "docs/dts-integration/SEC/carriers/ec64a803c563fb614bae95f187890378a1b573dc/6fcee3af14e0d82a422e0b5393731420588c1ed4.blob",
+      "docs/dts-integration/SEC/carriers/ac843ca2abf0dada0b5ceb0add8548dfec4070da/a57a51c4ed2e2f1b06da4cb6aec7462b8d7089a2.blob",
+      "docs/dts-integration/SEC/carriers/ac843ca2abf0dada0b5ceb0add8548dfec4070da/1dab40d3393914805433081386c5feee531a5526.blob",
+      "docs/dts-integration/SEC/carriers/ac843ca2abf0dada0b5ceb0add8548dfec4070da/7f326da5c206c28bb1c6a72eefc5199934c90560.blob",
+      "docs/dts-integration/SEC/carriers/82135ae2c8436f2d15b5fbc3ba09debfecdffa91/8330ce53b2f269a2e3d95c56aeb06396e44df410.blob",
+      "docs/dts-integration/SEC/carriers/82135ae2c8436f2d15b5fbc3ba09debfecdffa91/c0e34d720400ac21f7157a98844dac226e723c5a.blob",
+      "docs/dts-integration/SEC/carriers/6ce69e179abc358a8a504248397f85badefc4daa/71bc36e3f8bf3de46adc77ecce39f2a39ad4ea4e.blob",
+      "docs/dts-integration/SEC/carriers/6ce69e179abc358a8a504248397f85badefc4daa/23eee079b700854e4b003090470da507fbae9836.blob",
+      "docs/dts-integration/SEC/carriers/dbb35d7802e15a128ceb0d4cc145bab13c23de1d/23ea139b812a96ef649a857279f0122381e0ec51.blob",
+      "docs/dts-integration/SEC/carriers/dbb35d7802e15a128ceb0d4cc145bab13c23de1d/04c902f1157c509214b878935843235cdcde89f2.blob",
+      "docs/dts-integration/SEC/carriers/de8bd016c9b991b17cdfdefb4963eb51c9dc9897/692f81acd41694102571280185ca0d51a1441293.blob",
+      "docs/dts-integration/SEC/carriers/de8bd016c9b991b17cdfdefb4963eb51c9dc9897/a89daf043e4472131dcb5198200282df5044ae8f.blob",
+      "docs/dts-integration/SEC/carriers/ba5b7d9c7426fe8414aa52c3a5c206523310bf07/7f70d5ba7e998c2937b320beb71cee483e17462b.blob",
+      "docs/dts-integration/SEC/carriers/ba5b7d9c7426fe8414aa52c3a5c206523310bf07/98861ee841e62f03c410032d187bbcea76600123.blob",
+      "docs/dts-integration/SEC/carriers/d237b817a0c8b45dcbb6084c348a4dc74d2780e4/0ec8b3c7fa37ba11f89c6ee0b3a80423b9801b06.blob",
+      "docs/dts-integration/SEC/carriers/d237b817a0c8b45dcbb6084c348a4dc74d2780e4/f47b6b155453adea1c2fca8dd7c07112ba4ba2fc.blob",
+      "docs/dts-integration/SEC/carriers/49dd7cbc3e54d98ef533c0d4a83cf7e4d810f7d6/b18f0ac014990f2b2cacc52892526c784cd8c053.blob",
+      "docs/dts-integration/SEC/carriers/49dd7cbc3e54d98ef533c0d4a83cf7e4d810f7d6/ae663242384540b8b652170e3d03a49404c95a73.blob",
+      "docs/dts-integration/SEC/carriers/ed67e74df49a4f68900d8750fbc0353c884b0d12/bdd0d0db8c7f0d14e5e4b32daedbc1f5ee29cae8.blob",
+      "docs/dts-integration/SEC/carriers/ed67e74df49a4f68900d8750fbc0353c884b0d12/ee0b4a078e4652fa577df375b14adca6440abed2.blob",
+      "docs/dts-integration/SEC/carriers/2859e76ca45776a970d446985cb10c610473e85e/af6d02ec1c2bf665de2125eedc7dff1f8f64150c.blob",
+      "docs/dts-integration/SEC/carriers/2859e76ca45776a970d446985cb10c610473e85e/74b767fd659c30076674cf7c5c2e47d761d64a44.blob",
+      "docs/dts-integration/SEC/carriers/a56c469f3007b718f622d1f5a94c608b2d4918e0/6762e752be47e23d1e6b4153591201c0905fbf89.blob",
+      "docs/dts-integration/SEC/carriers/a56c469f3007b718f622d1f5a94c608b2d4918e0/896c88cdf0edb18b698e781c04133e05569b87d6.blob",
+      "docs/dts-integration/SEC/carriers/d7b11a67cec7890445be4fa16ec96d65e8efb33f/8a0af162cfe544cef60973508f2ab2d309c5ee42.blob",
+      "docs/dts-integration/SEC/carriers/d7b11a67cec7890445be4fa16ec96d65e8efb33f/41348d945498a31ddd3f6be16f06c743d9ef84fe.blob",
+      "docs/dts-integration/SEC/carriers/d5332543fc0011ff26f529bdd5180dbe74639d2a/d821e8bdf5e5af11560253be4011fb676f086ea6.blob",
+      "docs/dts-integration/SEC/carriers/d5332543fc0011ff26f529bdd5180dbe74639d2a/ec1df6658367cd719e3052eae546dfc72cc07a73.blob",
+      "docs/dts-integration/SEC/carriers/6cc9dd4232e4d8895872c959e622341385949143/29f2ece050bf416fef4acc91970947789661cf03.blob",
+      "docs/dts-integration/SEC/carriers/6cc9dd4232e4d8895872c959e622341385949143/a371caca6b6bda7cac3a7a400564ccf542401da0.blob",
+      "docs/dts-integration/SEC/carriers/17041692d7c91ca4ddd23f0f7ed7586e9ede8c89/bd8272cec4632f2412c5eadf4f0be9b2ea295be7.blob",
+      "docs/dts-integration/SEC/carriers/17041692d7c91ca4ddd23f0f7ed7586e9ede8c89/1d58a33fbcfbc582eaa01338b806655919c307b7.blob",
+      "docs/dts-integration/SEC/carriers/b0faf2095f3df503edde4ec7f11c545da0350ba4/7cdee4417a742c292389212c7a2f6f60b2a6a738.blob",
+      "docs/dts-integration/SEC/carriers/b0faf2095f3df503edde4ec7f11c545da0350ba4/674690f0a4a075067a76038146e435ea60739b58.blob",
+      "docs/dts-integration/SEC/carriers/ac50af0740b110eccc23d56af6b2ab41a5176224/b6d893093905eccbeb46ee5534e7bad1db38c2c4.blob",
+      "docs/dts-integration/SEC/carriers/4bcb7af7b05d23fa05fe4835c14b4783d2b90c57/aecd02ecf90a284a92c6f059136b29ea04bb5fba.blob",
+      "docs/dts-integration/SEC/carriers/4bcb7af7b05d23fa05fe4835c14b4783d2b90c57/c1b50057cefeac192c5d57a803e955be8aaa64b4.blob",
+      "docs/dts-integration/SEC/carriers/5bc85f593e1852b6194b475bc9fc5dcef1de7b73/44596fe2500de88e61cfd3abd2740bb92c19626e.blob",
+      "docs/dts-integration/SEC/carriers/5bc85f593e1852b6194b475bc9fc5dcef1de7b73/a68fbbb0745a9d10fbaaf8f7749519b4c3e0b545.blob",
+      "docs/dts-integration/SEC/carriers/1e6838be6a6b8ae78d55e3f5224aa1c0f614ef28/f1dfdf8d6571d40927d948401ecd2caf6562c4c6.blob",
+      "docs/dts-integration/SEC/carriers/1e6838be6a6b8ae78d55e3f5224aa1c0f614ef28/da3b5325a3a5a4362818b62c4e3fea069169fc67.blob",
+      "docs/dts-integration/SEC/carriers/23da4901c32ad08dd6695912f34c4fa8a454809a/145d63be12b6b56d32d805190638d10b86f5b4c6.blob",
+      "docs/dts-integration/SEC/carriers/23da4901c32ad08dd6695912f34c4fa8a454809a/9a0ec63fef267c33e0cd6b673a45131908d4b17b.blob",
+      "docs/dts-integration/SEC/carriers/00f7ba54235820945f57aebb25c35c2633c3ee3b/79b34713176c781fd460a37c4bf27d51b1132767.blob",
+      "docs/dts-integration/SEC/carriers/00f7ba54235820945f57aebb25c35c2633c3ee3b/d1cc92ea8b5e1feaadd5a5101be11fe6004b1893.blob",
+      "docs/dts-integration/SEC/carriers/2651ef47dcb8ca60442affb7bcea3c067e74f931/93f8e574ae247e229dc1a0a2b2d076b3002ae78a.blob",
+      "docs/dts-integration/SEC/carriers/2651ef47dcb8ca60442affb7bcea3c067e74f931/bf4a7a4709b28926cfc344df018696b10a9b8c97.blob",
+      "docs/dts-integration/SEC/carriers/9fc1011aa6478090a50074b944d2311ae97a9756/472d6f6639509d3147e04162009cecdfc7aec837.blob",
+      "docs/dts-integration/SEC/carriers/9fc1011aa6478090a50074b944d2311ae97a9756/1fed663b80807194f77188092ab6e77411461163.blob",
+      "docs/dts-integration/SEC/carriers/779b63fcf3c00c26c5cec932072f412a7cba930c/ee8583bef449ebf2132b5d4c268718d843e99f51.blob",
+      "docs/dts-integration/SEC/carriers/779b63fcf3c00c26c5cec932072f412a7cba930c/9f8a05c22d5598f62dbd3ea65dbc877bd67fb87c.blob"
+    ]
+  },
+  "features": [
+    {
+      "id": "SEC-ACADEMY-49",
+      "description": "7 units, 49 lessons; tabbed teaching, mini experiments, visual models and progress manual JSON; historic cumulative source coverage, not new native acceptance"
+    },
+    {
+      "id": "SEC-CGI-V1-V8.2-SENSOR",
+      "description": "49 source-level 3D coverage, shared inspection and studio renderer; 40 historical rigid-translation lesson candidates, 12/49 geometry-detail scope; newest three sensor lessons gain supports, rims and generic parts. Dimensions and components illustrative."
+    },
+    {
+      "id": "SEC-R27-RUNTIME",
+      "description": "Separate runtime carrier/recovery track; R27 and post-R27 full source delta not newly verified in this turn. Preserve live runtime; do not infer completeness or replace it with academy delta.",
+      "status": "REVIEW"
+    },
+    {
+      "id": "SEC-R27-RESISTOR-RECOVERY",
+      "description": "Exact historic 3-file resistor inspection recovery: 5 material layers, four sections, guarded mount and correct script order. Controlled illustrative reconstruction, not original CGI-13 or manufacturer-certified geometry."
+    },
+    {
+      "id": "SEC-STUDY-MAPPING-GUARD",
+      "description": "Fail-closed academy progress for mismatched units, lesson order or active selection; resume current lesson without resetting live exercise; preserve DTS-SEC-study-v1 manual JSON."
+    },
+    {
+      "id": "SEC-CGI-V8-TRANSDUCER",
+      "description": "Four lesson geometry instances: microphone and piezo support/terminal/rim detail; speaker surround and basket rim; LED board supports, cover rim and pads. Old objects exact, no inferred measurements. Unique V8 total pending overlap check."
+    },
+    {
+      "id": "SEC-INTRUSION-TASK-RESET",
+      "description": "Clear retired training completion and hidden measurement records, flags and record button on new project. No storage schema changes."
+    },
+    {
+      "id": "SEC-CGI-V8-ACCESS-PANEL",
+      "description": "15 lesson instances, six access and nine panel: generic PCB supports, mechanical spacers, cover annular retaining details and external demonstration supports. All previous objects exact in both positions; no real credential, lock mechanism, field pinout or physical measurements. 22 distinct detailed IDs evidenced by available history (3 sensor + 4 transducer + 15 this turn); earlier unnamed 12/49 claim not added arithmetically."
+    },
+    {
+      "id": "SEC-CGI-V8-BASICS-PROJECT-DEVICE",
+      "description": "23 distinct lessons, generic board supports, insulating collars, retaining rings, motor mounting washers, cover and record-frame details. Old components exact both positions. 45/49 distinct evidence IDs. No actual field control or physical measurements."
+    },
+    {
+      "id": "SEC-CGI-V8-CONTACT-FIRE",
+      "description": "Five geometry instances (four newly evidenced lesson IDs and one additional SEC-4-05 manual exhibit); contact support plates and fasteners, optical and manual exhibit PCB supports, generic package legs and seating details. Previous parts exact both positions. 49/49 unique named lesson IDs now evidenced for V8 source detail; not native or photorealism acceptance."
+    },
+    {
+      "id": "SEC-V8-PRECISION-REGRESSION",
+      "description": "Old test expected exactly five optical annular components; V8 adds a sixth. Corrected assertion now verifies exact six names and actual open bores/rim intersections, preserving previous five and unknown observation. No runtime changes."
+    },
+    {
+      "id": "SEC-INSPECTOR-MULTI-MODEL",
+      "description": "SEC-4-05 has two real geometry providers; old first-wins registry masked sounder beacon from advanced inspector. Multiple-model registry preserves both, labelled selector switches model with independent camera/parts/cut state, generation guards discard stale render callbacks. Other single-model lessons retain existing view. No geometry or physical claims changed."
+    },
+    {
+      "id": "SEC-ACADEMY-NAVIGATION-STATE",
+      "description": "Clicking the active lesson or active unit formerly reset links, answers and simulation even without navigation. Now redundant selection is a no-op; final Next is also a no-op. Actual lesson changes still reset and crossing unit boundaries remains functional."
+    },
+    {
+      "id": "SEC-ACADEMY-PREVIOUS-MAPPING-GUARD",
+      "description": "Previous lesson now uses the same validated curriculum mapping and go() path as resume; disabled on invalid mapping, reports error instead of navigating, retains cross-unit navigation."
+    },
+    {
+      "id": "SEC-ACADEMY-INDIVIDUAL-WIRE-EDIT",
+      "description": "Cancel active block selection; remove an individual logical wire without clearing remaining wires, alarm state or answer feedback."
+    },
+    {
+      "id": "SEC-ACADEMY-WIRE-KEYBOARD-FOCUS",
+      "description": "Restore keyboard focus to recreated block button after select/cancel/connect; after removing a wire focus next surviving removal control or endpoint. No automatic focus during lesson initialization/navigation."
+    },
+    {
+      "id": "SEC-ACADEMY-TOPOLOGY-DIAGNOSTIC-COUNTS",
+      "description": "Incorrect nonempty logical wiring now reports separate missing and unexpected connection counts, including complete required topology with extra links; retains empty/success status and does not reveal correct endpoints. Training only."
+    },
+    {
+      "id": "SEC-ACADEMY-QUIZ-BALANCE",
+      "description": "48/49 authored correct answers were originally displayed first and one second. Stable lesson-ID-ranked correct answer positions now distribute 17/16/16 across the three slots. Preserves authored choices and correct/incorrect feedback; not randomization per attempt."
+    },
+    {
+      "id": "SEC-ACADEMY-INDEPENDENT-EVENT-RESTART",
+      "description": "Dedicated educational experiment restart returns all six conceptual event booleans to initial and restarts trace at index zero; preserves active lesson, wiring and quiz. Separate from panel Reset, no real control."
+    },
+    {
+      "id": "SEC-ACADEMY-SIX-STATE-TEXT",
+      "description": "Text status now exposes all six conceptual state flags including raw detection input separately from latched alarm and card authorization separately from conceptual release; no change to simulation logic."
+    },
+    {
+      "id": "SEC-ACADEMY-WIRING-TEACHING-GUIDANCE",
+      "description": "Teaching feedback for incomplete/incorrect logical wiring matches existing individual wire removal and diagnostic counts. Advises preserving correct links and completing missing adjacent pairs; retains explicit no physical proof warning."
+    },
+    {
+      "id": "SEC-GUIDED-EXPERIMENT-COMPLETION-REVIEW",
+      "description": "Six existing guided experiments, all 26 steps, retain each executed prediction, observed actual model outcome, correctness and explanation in per-session defensive snapshots; completion renders every step; restart clears review. Locked prediction, real engine and score unchanged."
+    },
+    {
+      "id": "SEC-GUIDED-KEYBOARD-FOCUS",
+      "description": "Keyboard focus advances to execute after prediction, next after observation, first prediction on next step and review heading on completion. Initial mount, select and restart do not steal focus. Existing prediction lock and state engine retained."
+    },
+    {
+      "id": "SEC-GUIDED-REVIEW-STATE-CHANGES",
+      "description": "All 26 guided steps retain defensive six-flag before/after snapshots of actual engine execution. Completion review shows changed signals as 0→1 or 1→0 and explicitly identifies no-op events. Prior score, explanations, keyboard focus and prediction lock preserved."
+    },
+    {
+      "id": "SEC-GUIDED-PREEXECUTION-CORRECTION",
+      "description": "Explicit reconsider action before model execution clears only the unexecuted prediction; returns to prediction phase and restores keyboard focus. No state transition, attempts, score or review change; executed predictions cannot be modified. Existing direct prediction lock preserved."
+    },
+    {
+      "id": "SEC-3D-INSPECTOR-ISOLATE",
+      "description": "New isolate selected part action hides other parts only in inspector visibility mask, allows hidden selected part to be shown alone, and existing show-all restores visibility. No source geometry, camera, cut plane or electrical state change."
+    },
+    {
+      "id": "SEC-3D-INSPECTOR-STALE-PICK-GUARD",
+      "description": "Invalidate displayed pick snapshot when redraw begins or inspector closes. Pending raster and closed panel reject stale canvas picks; current completed raster enables selection again. Geometry and model state unchanged."
+    },
+    {
+      "id": "SEC-3D-INSPECTOR-VISIBILITY-RENDER-STATUS",
+      "description": "Expose visible/total part count, immediate visibility update, accessible aria-busy during raster computation and explicit stale-pick/failure/recovery message; keep geometry and model state unchanged."
+    },
+    {
+      "id": "SEC-3D-INSPECTOR-FULL-RESTART",
+      "description": "Independent inspection restart restores initial camera, model position, separation, visibility, selection, section and standard raster quality; cancels animation and stale raster without changing lesson or electrical model."
+    },
+    {
+      "id": "SEC-ACADEMY-CURRICULUM-KEYBOARD-FOCUS",
+      "description": "Restore keyboard focus to selected track or lesson after rebuilding navigation. Final next action moves focus to current lesson instead of leaving a disabled button. Existing wiring focus retained."
+    },
+    {
+      "id": "SEC-ACADEMY-QUIZ-SELECTION",
+      "description": "Visible and accessible single selected quiz response across all 49 lessons; incorrect/correct selection switches, same-lesson click and event restart preserve it, actual lesson change clears it. Balanced options and feedback unchanged."
+    },
+    {
+      "id": "SEC-EVENT-TRACE-ENDPOINT-COMPARISON",
+      "description": "Compare any two ordered retained actual event records across all six Boolean signals; show unchanged/changed endpoints, reject invalid/reversed/expired records, default to latest two on next event and reset to initial on restart. Explicitly distinguish endpoint comparison from intermediate transitions or physical measurement."
+    },
+    {
+      "id": "SEC-EVENT-TRACE-INTERMEDIATE-TRANSITIONS",
+      "description": "List actual recorded intermediate transitions of all six logical signals between selected retained event records, including toggles returning to initial value; reject missing or duplicate interval rows, clear invalid selection results, retain endpoint comparison and physical measurement disclaimer."
+    },
+    {
+      "id": "SEC-FOUNDATIONS-PRACTICE-COVERAGE",
+      "description": "Track distinct practiced scenarios, most recent correctness and attempts per scenario in each of 49 topic-specific mini experiments (155 scenarios total). Explicit independent reset; lesson change starts a fresh local session. No persisted study progress, professional qualification or field acceptance implication."
+    },
+    {
+      "id": "SEC-FOUNDATIONS-FIRST-PREDICTION",
+      "description": "Distinguish first and latest prediction correctness for 155 scenarios across 49 lessons, preserve first result through retries, expose both totals and per-scenario labels. Generation guard rejects callbacks from earlier mounts even after returning to the same lesson. Explicit local reset and prior session boundaries unchanged."
+    },
+    {
+      "id": "SEC-FOUNDATIONS-TARGETED-PRACTICE",
+      "description": "Jump cyclically to untried scenarios or scenarios with latest incorrect predictions, without scoring or modifying records. Disable unavailable actions, restore keyboard focus to first answer, preserve first/latest prediction and independent reset across all 49 lessons and 155 scenarios."
+    },
+    {
+      "id": "SEC-FOUNDATIONS-ANSWER-EVIDENCE",
+      "description": "For all 155 mini-experiment scenarios, retain actual first and latest submitted answer text plus observed model result, revealing expected answer only after submission; reset clears evidence; prior scoring and targeted practice retained."
+    },
+    {
+      "id": "SEC-FOUNDATIONS-RECORDED-RESULT-REVIEW",
+      "description": "Review last recorded model evidence and explanation for all 155 mini-experiment scenarios without evaluating or scoring a new prediction. Defensive node copies, review unavailable before submission or after reset; no prior scoring or navigation changes."
+    },
+    {
+      "id": "SEC-HEAT-INTERVAL-ANALYSIS",
+      "description": "SEC-3-03 and SEC-4-04: two time markers on existing analytic thermal graph; calculate ambient and sensor temperature differences, interval average rates and initial/final thermal lag, reject reversed/zero duration; unavailable sensor remains unknown. Fixed educational thermal constant and safety limits unchanged."
+    },
+    {
+      "id": "SEC-HEAT-SAME-TIME-COMPARISON",
+      "description": "SEC-3-03 and SEC-4-04: optional second thermal condition overlays same-time ambient and sensor traces and displays second-minus-first temperature and instantaneous sensor rate differences; unknown channel not plotted or assigned numeric differences. Prior interval markers and analytical model preserved."
+    },
+    {
+      "id": "SEC-2-04-INTERVAL-RMS",
+      "description": "Two marked times, shaded interval, independent discrete 121-sample dimensionless RMS, unknown and zero-span handling, reset and mode-change clearing. No classification, physical units or safety threshold."
+    },
+    {
+      "id": "SEC-3-02-4-03-OPTICAL-REFERENCE",
+      "description": "Reference observation comparison, ordinal scatter change, fail-closed invalid observations; per-lesson reset; no quantitative smoke or alarm inference."
+    },
+    {
+      "id": "SEC-IO-INDEPENDENT-REFERENCE",
+      "description": "Six lessons, pairwise comparison table for independent input, coil, contact and feedback observations; unknown values remain incomparable; reference cleared between lessons."
+    },
+    {
+      "id": "SEC-NOTIFY-SNAPSHOT-EVIDENCE",
+      "description": "SEC-2-07/3-05/4-05: time-stamped reference observation, independent local/remote or sound/light comparison, dimensionless instantaneous motion difference, unknown observations remain incomparable. Reset and lesson changes clear reference."
+    },
+    {
+      "id": "SEC-MCP-EVIDENCE-REASONING",
+      "description": "SEC-3-04/4-05: four synthetic evidence reasoning questions in each lesson, three choices, explicit submission and explanatory feedback, retry, keyboard focus restoration and scenario/lesson reset. No field acceptance or real panel control."
+    },
+    {
+      "id": "SEC-REED-PREDICT-REVEAL",
+      "description": "SEC-2-02 ideal bench reed lesson: separate exploration and predict-before-reveal modes, explicit submission, retry, focus restoration and scenario reset; unknown evidence remains distinct. No alarm installation model."
+    },
+    {
+      "id": "SEC-ZONE-OBSERVATION-BOUNDS",
+      "description": "SEC-4-12: bounds for two independent synthetic three-state group observations, both unknown and second unknown cases, exact and possible counts distinguished. SEC-4-06 system acceptance drawing label aligned with table. Educational information only."
+    },
+    {
+      "id": "SEC-PIR-QUANTITY-INTERPRETATION",
+      "description": "SEC-2-03 accessible instantaneous educational value table, selectable explanations for mathematical quantities and independent evidence, unknown values preserved. No detection performance model."
+    },
+    {
+      "id": "SEC-CROSS-EXHIBIT-NAVIGATION-CONTRACT",
+      "description": "New offline integration regression test using real academy navigation source and nine exhibit scripts: unique local HTML references, initially hidden hosts, all 49 lessons traversed forward and reverse, active exhibit state preserved on repeated selection. Mock DOM, not browser acceptance. No runtime modification."
+    },
+    {
+      "id": "SEC-PROGRESS-IMPORT-RACE",
+      "description": "Manual offline progress import now ignores stale asynchronous file results/errors; manual progress edit supersedes pending read; latest invalid import leaves progress unchanged. Existing DTS-SEC-study-v1 schema and navigation preserved."
+    },
+    {
+      "id": "SEC-STUDY-NAVIGATION-CONSISTENCY",
+      "description": "Pending progress import canceled on observed manual navigation or invalid curriculum mapping; same lesson synchronization retains active tab; export reads current validated lesson ID. Existing study schema preserved."
+    },
+    {
+      "id": "SEC-STUDY-EXPORT-ROUNDTRIP",
+      "description": "Progress export failure cleans temporary anchor and object URL; import to different lesson resets learning tab, same-lesson preserves it. Current validated lesson export and JSON roundtrip verified; study schema unchanged."
+    },
+    {
+      "id": "SEC-WIRE-EDIT-PENDING-SELECTION",
+      "description": "Conceptual link removal no longer clears a separate pending block selection. Explicit clear still resets selection; no real wiring or field design changes."
+    },
+    {
+      "id": "SEC-ACCESS-COUNTER-UNKNOWN-EVIDENCE",
+      "description": "SEC-5-05 adds two synthetic unreadable-record cases, confirmed count distinct from unknown count and possible count bounds; captioned observation table; no actual device control, person count or security performance."
+    },
+    {
+      "id": "SEC-ACADEMY-UNIT-PROGRESS",
+      "description": "Unit-specific studied and remaining counts and next unstudied lesson navigation, wraparound, all-complete and invalid mapping handling. Existing progress schema preserved."
+    },
+    {
+      "id": "SEC-GROUP-RENAME-MEMBERSHIP",
+      "description": "SEC-1-05 corrects misleading synthetic shared-group rename: membership and group count preserved; separate reassignment scenario changes membership while identities stay stable. Table and SVG show group relation. No real system configuration."
+    },
+    {
+      "id": "SEC-IDEAL-CHARGE-BALANCE",
+      "description": "SEC-1-03 ideal classroom charge accounting: supplied and remaining Ah sum to fixed ideal capacity; after depletion supplied charge is capped, remaining duration zero. Explicit unit distinction from energy; accessible time text and table caption. No real battery selection or runtime prediction."
+    }
+  ],
+  "dashboard": {
+    "requests": [
+      "Keep existing SEC entries and navigation; compare latest ANA candidate with cumulative delta, apply only pending paths."
+    ],
+    "entry": "dist/security-academy.html",
+    "return": "index.html",
+    "entryLinks": [
+      "security-academy-teaching.css",
+      "index.html",
+      "security-studio.html",
+      "security-intrusion.html",
+      "security-access.html",
+      "security-studio.html"
+    ],
+    "dependencies": [
+      "dist/security-academy-teaching.js",
+      "dist/security-guided-experiment.js",
+      "dist/security-academy.js",
+      "dist/security-terminal-model.js",
+      "dist/security-academy-foundations.js",
+      "dist/security-academy-optical-cutaway.js",
+      "dist/security-academy-heat-cutaway.js",
+      "dist/security-academy-pir-cutaway.js",
+      "dist/security-academy-reed-cutaway.js",
+      "dist/security-academy-acoustic-cutaway.js",
+      "dist/security-academy-mcp-cutaway.js",
+      "dist/security-academy-notify-cutaway.js",
+      "dist/security-academy-io-cutaway.js",
+      "dist/security-academy-loop-exhibit.js",
+      "dist/security-academy-access-exhibit.js",
+      "dist/security-academy-basics-exhibit.js",
+      "dist/security-academy-panel-exhibit.js",
+      "dist/security-academy-project-exhibit.js",
+      "dist/security-academy-ray-3d.js",
+      "dist/security-academy-inspector-3d.js",
+      "dist/security-academy-contact-3d.js",
+      "dist/security-academy-device-3d.js",
+      "dist/security-academy-fire-3d.js",
+      "dist/security-academy-sensor-3d.js",
+      "dist/security-academy-transducer-3d.js",
+      "dist/security-academy-access-3d.js",
+      "dist/security-academy-panel-modules-3d.js",
+      "dist/security-academy-basics-3d.js",
+      "dist/security-academy-project-3d.js",
+      "dist/security-resistor-inspection.js"
+    ],
+    "storageSchema": "Existing DTS-SEC-study-v1 manual JSON progress; no new common storage migration; ANA owns integration",
+    "offline": "Local script references, no server added; file:// native NOT_RUN",
+    "packagePaths": [
+      "dist/security-academy-access-3d.js",
+      "dist/security-academy-access-exhibit.js",
+      "dist/security-academy-acoustic-cutaway.js",
+      "dist/security-academy-basics-3d.js",
+      "dist/security-academy-basics-exhibit.js",
+      "dist/security-academy-contact-3d.js",
+      "dist/security-academy-device-3d.js",
+      "dist/security-academy-fire-3d.js",
+      "dist/security-academy-foundations.js",
+      "dist/security-academy-heat-cutaway.js",
+      "dist/security-academy-inspector-3d.js",
+      "dist/security-academy-io-cutaway.js",
+      "dist/security-academy-loop-exhibit.js",
+      "dist/security-academy-mcp-cutaway.js",
+      "dist/security-academy-notify-cutaway.js",
+      "dist/security-academy-optical-cutaway.js",
+      "dist/security-academy-panel-exhibit.js",
+      "dist/security-academy-panel-modules-3d.js",
+      "dist/security-academy-pir-cutaway.js",
+      "dist/security-academy-project-3d.js",
+      "dist/security-academy-project-exhibit.js",
+      "dist/security-academy-ray-3d.js",
+      "dist/security-academy-reed-cutaway.js",
+      "dist/security-academy-sensor-3d.js",
+      "dist/security-academy-transducer-3d.js",
+      "dist/security-academy.html",
+      "dist/security-intrusion.html",
+      "dist/security-intrusion.js",
+      "dist/security-resistor-inspection.js"
+    ]
+  },
+  "tests": [
+    {
+      "candidate": "9099c09752688b0ec4a2bfc2687b5721aff14570",
+      "environment": "Code Mode V8 JS isolate with adapted node:test/assert callbacks; not native Node or Windows",
+      "checks": 34,
+      "callbacks": 2,
+      "result": "PASS",
+      "evidence": "tests/security-academy-sensor-detail-3d.test.cjs",
+      "stats": [
+        {
+          "id": "SEC-3-03",
+          "old": 19,
+          "new": 27,
+          "changedPixels": 1203
+        },
+        {
+          "id": "SEC-4-04",
+          "old": 27,
+          "new": 35,
+          "changedPixels": 1173
+        },
+        {
+          "id": "SEC-2-03",
+          "old": 38,
+          "new": 46,
+          "changedPixels": 507
+        }
+      ],
+      "scope": "Historical candidate evidence only"
+    },
+    {
+      "candidate": "dc8c67d7d34aa5129b0243c96a0729b41d569384",
+      "environment": "historical V8.1 adapted JS isolate",
+      "checks": 95,
+      "callbacks": 3,
+      "result": "HISTORICAL_PASS",
+      "scope": "Historical candidate evidence only"
+    },
+    {
+      "candidate": "9099c09752688b0ec4a2bfc2687b5721aff14570",
+      "environment": "GitHub tree",
+      "result": "57 cumulative delta path identities, 0 three-way conflicts against live main; 2 new paths readback",
+      "scope": "Historical candidate evidence only"
+    },
+    {
+      "candidate": "1b9657cd17f5947cf6b76ef7bca087c369203c86",
+      "environment": "Code Mode JS isolate, not native Node/Windows",
+      "checks": 24,
+      "result": "PASS",
+      "evidence": "Exact historical source comparisons: only script insertion and guarded mount insertion; order and host; JS syntax; 5 layers, 4 profiles; finite mesh and nonempty raster; negative invalid width/profile/selection; mode pixel difference and same ID buffer."
+    },
+    {
+      "candidate": "1b9657cd17f5947cf6b76ef7bca087c369203c86",
+      "environment": "GitHub recursive tree",
+      "result": "PASS",
+      "scope": "60/60 cumulative source identity, 57/57 previous preserved, 3 incremental exact QA blobs, 0 conflicts, 0 deletion"
+    },
+    {
+      "candidate": "0e2c2329b92d7241f355856a1dd584d784ab4be5",
+      "environment": "V8 JavaScript isolate, simulated DOM and MutationObserver, exact old and new inline scripts; not native Windows/Edge",
+      "result": "PASS",
+      "oldDefectReproduced": true,
+      "checks": 10,
+      "evidence": [
+        "valid initial mapping",
+        "mark valid",
+        "resume current keeps live exercise",
+        "wrong unit count closes all progress controls",
+        "direct invalid actions blocked",
+        "mapping recovery preserves study",
+        "reordered lesson IDs rejected",
+        "duplicate active selection rejected",
+        "valid export enabled",
+        "cross-unit import preserves schema and lesson"
+      ]
+    },
+    {
+      "candidate": "4534aa742779fd30de35ed0bd061f5e08eec9f4b",
+      "environment": "V8 JS isolate; actual ray renderer, adapted node:test/assert callbacks; extracted actual UI task functions with mock DOM; not native",
+      "result": "PASS",
+      "callbacks": 4,
+      "assertions": 56,
+      "taskResetReproductions": 2,
+      "geometry": [
+        [
+          "SEC-2-04",
+          20,
+          34,
+          74
+        ],
+        [
+          "SEC-2-07",
+          26,
+          30,
+          203
+        ],
+        [
+          "SEC-3-05",
+          37,
+          48,
+          215
+        ],
+        [
+          "SEC-4-05",
+          37,
+          48,
+          215
+        ]
+      ],
+      "evidence": "tests/security-academy-transducer-3d.test.cjs; retired state reset reproduced on previous source and cleared on candidate"
+    },
+    {
+      "candidate": "3135c9bae902df756e2646332940bab6d7540f74",
+      "environment": "V8 JS isolate; actual ray renderer and adapted node:test/assert callbacks, not native browser",
+      "result": "PASS",
+      "callbacks": 8,
+      "assertions": 252,
+      "geometry": [
+        [
+          "SEC-5-01",
+          14,
+          24,
+          7
+        ],
+        [
+          "SEC-5-02",
+          13,
+          28,
+          7
+        ],
+        [
+          "SEC-5-03",
+          6,
+          10,
+          12
+        ],
+        [
+          "SEC-5-04",
+          26,
+          32,
+          8
+        ],
+        [
+          "SEC-5-05",
+          8,
+          12,
+          57
+        ],
+        [
+          "SEC-5-06",
+          14,
+          24,
+          7
+        ],
+        [
+          "SEC-4-01",
+          48,
+          60,
+          24
+        ],
+        [
+          "SEC-4-02",
+          9,
+          19,
+          112
+        ],
+        [
+          "SEC-4-06",
+          28,
+          34,
+          12
+        ],
+        [
+          "SEC-4-07",
+          28,
+          34,
+          12
+        ],
+        [
+          "SEC-4-08",
+          35,
+          41,
+          12
+        ],
+        [
+          "SEC-4-09",
+          28,
+          34,
+          10
+        ],
+        [
+          "SEC-4-12",
+          28,
+          34,
+          12
+        ],
+        [
+          "SEC-4-14",
+          30,
+          46,
+          11
+        ],
+        [
+          "SEC-4-15",
+          9,
+          19,
+          112
+        ]
+      ],
+      "evidence": "tests/security-academy-access-3d.test.cjs and tests/security-academy-panel-modules-3d.test.cjs; prior parts exact both positions; 15/15 raster delta; no native acceptance."
+    },
+    {
+      "candidate": "d64b0a33eca0211672e2f2078cb7f81ec59e49b9",
+      "environment": "V8 JS isolate; actual ray renderer and adapted node:test/assert callbacks, not native browser",
+      "result": "PASS",
+      "callbacks": 12,
+      "assertions": 352,
+      "geometry": [
+        [
+          "SEC-1-01",
+          13,
+          23,
+          87
+        ],
+        [
+          "SEC-1-03",
+          13,
+          23,
+          23
+        ],
+        [
+          "SEC-1-04",
+          13,
+          23,
+          22
+        ],
+        [
+          "SEC-1-05",
+          10,
+          13,
+          83
+        ],
+        [
+          "SEC-2-01",
+          20,
+          30,
+          26
+        ],
+        [
+          "SEC-2-05",
+          10,
+          13,
+          83
+        ],
+        [
+          "SEC-2-06",
+          5,
+          9,
+          11
+        ],
+        [
+          "SEC-3-01",
+          12,
+          20,
+          16
+        ],
+        [
+          "SEC-3-06",
+          10,
+          13,
+          83
+        ],
+        [
+          "SEC-3-07",
+          12,
+          20,
+          16
+        ],
+        [
+          "SEC-6-01",
+          19,
+          25,
+          157
+        ],
+        [
+          "SEC-6-02",
+          19,
+          26,
+          118
+        ],
+        [
+          "SEC-6-03",
+          16,
+          25,
+          70
+        ],
+        [
+          "SEC-6-04",
+          11,
+          17,
+          126
+        ],
+        [
+          "SEC-7-01",
+          9,
+          19,
+          99
+        ],
+        [
+          "SEC-7-02",
+          7,
+          13,
+          137
+        ],
+        [
+          "SEC-7-03",
+          10,
+          13,
+          114
+        ],
+        [
+          "SEC-7-04",
+          13,
+          17,
+          128
+        ],
+        [
+          "SEC-7-05",
+          19,
+          25,
+          157
+        ],
+        [
+          "SEC-2-02",
+          11,
+          17,
+          7
+        ],
+        [
+          "SEC-4-10",
+          49,
+          55,
+          25
+        ],
+        [
+          "SEC-4-11",
+          49,
+          55,
+          25
+        ],
+        [
+          "SEC-4-13",
+          49,
+          55,
+          25
+        ]
+      ],
+      "evidence": "Three existing family test files extended; previous objects exact both positions; 23/23 raster delta; no native acceptance."
+    },
+    {
+      "candidate": "1c0ee9d6625a94dab3f63c7d1bad02c30f4abb5c",
+      "environment": "V8 JS isolate; actual ray renderer and adapted node:test/assert callbacks, not native browser",
+      "result": "PASS",
+      "callbacks": 8,
+      "assertions": 114,
+      "geometry": [
+        [
+          "SEC-1-02",
+          18,
+          32,
+          91
+        ],
+        [
+          "SEC-3-02",
+          23,
+          36,
+          85
+        ],
+        [
+          "SEC-4-03",
+          23,
+          36,
+          85
+        ],
+        [
+          "SEC-3-04",
+          12,
+          24,
+          26
+        ],
+        [
+          "SEC-4-05",
+          12,
+          24,
+          26
+        ]
+      ],
+      "evidence": "Contact and fire family tests extended; previous objects exact both positions; 5/5 raster delta; no native acceptance."
+    },
+    {
+      "candidate": "9365f18c00ead2b1a3d8709e9128c3e4ee9560fe",
+      "environment": "Adapted V8 JS callback runner",
+      "result": "PASS",
+      "callbacks": 3,
+      "assertions": 49,
+      "evidence": "tests/security-academy-precision-3d.test.cjs"
+    },
+    {
+      "candidate": "9a6e174816037f06d2ae59c2be5c69d1653cba5c",
+      "environment": "V8 JS callback runner with actual sources; minimal mock DOM and queued render callback, not native browser",
+      "result": "PASS",
+      "callbacks": 4,
+      "assertions": 26,
+      "domChecks": 9,
+      "evidence": "tests/security-academy-inspector-3d.test.cjs; actual init/selector/switch and stale queue guard exercised"
+    },
+    {
+      "candidate": "b07f6559fa589419a3d8393f93b907f77e8b44e7",
+      "environment": "V8 actual source plus adapted Node test/assert/fs/path/vm interfaces and mock DOM",
+      "result": "PASS",
+      "callbacks": 6,
+      "assertions": 141,
+      "oldFailure": "New regression reproduced original state loss at assertion 4; corrected callback passed",
+      "evidence": "tests/security-academy.test.cjs"
+    },
+    {
+      "candidate": "b07f6559fa589419a3d8393f93b907f77e8b44e7",
+      "environment": "Actual SEC candidate with observed ANA index; adapted V8 source tests",
+      "result": "PASS",
+      "suites": 5,
+      "callbacks": 48,
+      "assertions": 1333,
+      "scope": "academy, teaching, foundations, guided, SEC02; not integrated receipt"
+    },
+    {
+      "candidate": "3e8c606141f7b195f4b8231908be4f67f75a1c9d",
+      "environment": "Adapted V8 source callbacks and minimal mock DOM",
+      "result": "PASS",
+      "callbacks": 7,
+      "assertions": 150,
+      "oldFailure": "Previous-button mapping test failed at assertion 4 on old source; new callback 9/9; full academy test 7/7 after fix",
+      "evidence": "tests/security-academy.test.cjs"
+    },
+    {
+      "candidate": "f28c572fd4b3bde3cfa8ea7dfa733af72dfcf6b2",
+      "environment": "Adapted V8 source callbacks and mock DOM; ANA index fixture",
+      "result": "PASS",
+      "callbacks": 8,
+      "assertions": 162,
+      "oldFailure": "New callback failed at assertion 2 before fix; passes 12/12 after fix",
+      "evidence": "tests/security-academy.test.cjs"
+    },
+    {
+      "candidate": "f2f61415a4a5ff900e7a5aadf0418ebed43351df",
+      "environment": "Adapted V8 source callbacks and mock DOM focus model; ANA index fixture",
+      "result": "PASS",
+      "callbacks": 9,
+      "assertions": 172,
+      "oldFailure": "New callback failed at assertion 2 before fix; passes 10/10 after fix",
+      "evidence": "tests/security-academy.test.cjs"
+    },
+    {
+      "candidate": "f28c572fd4b3bde3cfa8ea7dfa733af72dfcf6b2",
+      "environment": "Adapted V8 teaching callbacks",
+      "result": "PASS",
+      "callbacks": 11,
+      "assertions": 441,
+      "evidence": "tests/security-academy-teaching.test.cjs",
+      "scope": "Previous candidate, not rerun after focus edit"
+    },
+    {
+      "candidate": "4caf56e588c127752ba22953221e04644561ddbe",
+      "environment": "Adapted V8 source callbacks and mock DOM; ANA index fixture",
+      "result": "PASS",
+      "callbacks": 10,
+      "assertions": 179,
+      "oldFailure": "New callback failed at first assertion before fix; passes 7/7 after fix",
+      "evidence": "tests/security-academy.test.cjs"
+    },
+    {
+      "candidate": "c52c8651afb2cd2fa28089ddf8cea9bd1b178ce1",
+      "environment": "Adapted V8 source callbacks and mock DOM; ANA index fixture",
+      "result": "PASS",
+      "callbacks": 11,
+      "assertions": 425,
+      "oldFailure": "New callback failed on distribution [0,1,48] before fix; after fix 246/246 including two full curriculum traversals",
+      "evidence": "tests/security-academy.test.cjs"
+    },
+    {
+      "candidate": "d2a6ca39a566aafb676c2c9c1547bd99472ae3ad",
+      "environment": "Adapted V8 callbacks, mock DOM, real teaching trace function with stub presentation; ANA index fixture",
+      "result": "PASS",
+      "callbacks": 12,
+      "assertions": 441,
+      "oldFailure": "New callback failed at assertion 5 before fix; after fix 16/16",
+      "evidence": "tests/security-academy.test.cjs"
+    },
+    {
+      "candidate": "715cb38b4419fbe1dd2889973188b17da6f1166d",
+      "environment": "Adapted V8 source callbacks and mock DOM; ANA index fixture; previous teaching trace test retained",
+      "result": "PASS",
+      "callbacks": 13,
+      "assertions": 460,
+      "oldFailure": "New callback failed at assertion 1 on predecessor; after fix 19/19",
+      "evidence": "tests/security-academy.test.cjs"
+    },
+    {
+      "candidate": "e683dbffc67ce0926286babe0793ec4bddd616b2",
+      "environment": "Adapted V8 source callbacks; actual academy/teaching/HTML",
+      "result": "PASS",
+      "callbacks": 12,
+      "assertions": 447,
+      "oldFailure": "New callback failed at assertion 1 on predecessor; after fix 6/6",
+      "evidence": "tests/security-academy-teaching.test.cjs"
+    },
+    {
+      "candidate": "c92f60436d984745422ad76f4b99a91b717d23e6",
+      "environment": "Adapted V8 source callbacks and mock DOM; object-key-order-independent structural comparison for plain test data",
+      "result": "PASS",
+      "callbacks": 9,
+      "assertions": 544,
+      "oldFailure": "Two new callbacks failed at first assertion on predecessor; existing seven passed; new tests 264+7/271 after fix",
+      "evidence": "tests/security-guided-experiment.test.cjs"
+    },
+    {
+      "candidate": "2f287c0504d96d634b5c6dbe7649dbb854f99b01",
+      "environment": "Adapted V8 callbacks and mock DOM focus model, key-order independent plain data comparison",
+      "result": "PASS",
+      "callbacks": 10,
+      "assertions": 560,
+      "oldFailure": "New callback fails at assertion 2 on predecessor; existing nine pass; new 16/16",
+      "evidence": "tests/security-guided-experiment.test.cjs"
+    },
+    {
+      "candidate": "fd01a993dd34f7240f127648df7c0c707522735f",
+      "environment": "Adapted V8 callbacks and mock DOM, key-order independent plain data comparison",
+      "result": "PASS",
+      "callbacks": 11,
+      "assertions": 670,
+      "oldFailure": "New callback fails at first assertion on predecessor; existing ten pass; new 110/110",
+      "evidence": "tests/security-guided-experiment.test.cjs"
+    },
+    {
+      "candidate": "3c035f93314350e116188b51c774f0857550cb2a",
+      "environment": "Adapted V8 callbacks and mock DOM, key-order independent plain data comparison",
+      "result": "PASS",
+      "callbacks": 13,
+      "assertions": 692,
+      "oldFailure": "Both new callbacks fail on predecessor; existing eleven pass; new 22/22",
+      "evidence": "tests/security-guided-experiment.test.cjs"
+    },
+    {
+      "candidate": "f25c9c027d9e5a173a2e918c92ae6449a4663589",
+      "environment": "Adapted V8 source callback runner, real geometry and ray renderer; no native UI acceptance",
+      "result": "PASS",
+      "callbacks": 5,
+      "assertions": 279,
+      "oldFailure": "New callback fails because isolation API absent on predecessor; existing four pass; new 262/262",
+      "evidence": "tests/security-academy-inspector-3d.test.cjs"
+    },
+    {
+      "candidate": "b6e0ad780760f1f36be4ddebb547462637a51a96",
+      "environment": "Adapted V8 callbacks, real geometry and ray renderer existing tests; new mock DOM and scheduled raster/pick stub",
+      "result": "PASS",
+      "callbacks": 6,
+      "assertions": 284,
+      "oldFailure": "Existing five pass; new callback fails at assertion 2 on predecessor, passes 5/5 after fix",
+      "evidence": "tests/security-academy-inspector-3d.test.cjs"
+    },
+    {
+      "candidate": "0687b701eecb2eadda75cbd147f34934ab14e365",
+      "environment": "Adapted V8 callbacks, real geometry and ray renderer existing tests; new mock DOM and raster failure stub",
+      "result": "PASS",
+      "callbacks": 7,
+      "assertions": 296,
+      "oldFailure": "Existing six pass; new callback fails at assertion 1 on predecessor, passes 12/12 after fix",
+      "evidence": "tests/security-academy-inspector-3d.test.cjs"
+    },
+    {
+      "candidate": "afcd7f462476948b74a2e46197ae0573ae50640a",
+      "environment": "Adapted V8 callbacks, existing real geometry and ray renderer tests, new mock DOM/raster",
+      "result": "PASS",
+      "callbacks": 8,
+      "assertions": 311,
+      "oldFailure": "Existing seven pass; new callback fails at assertion 5 on predecessor, passes 15/15 after fix",
+      "evidence": "tests/security-academy-inspector-3d.test.cjs"
+    },
+    {
+      "candidate": "41e161d6e2d21499c25cd3ae2de159ca160130b2",
+      "environment": "Adapted V8 callbacks, mocked DOM; no real browser acceptance",
+      "result": "PASS",
+      "callbacks": 14,
+      "assertions": 625,
+      "oldFailure": "New curriculum callback fails at assertion 7 on predecessor, passes 165/165 after fix; existing focus assertion updated for intended lesson focus.",
+      "evidence": "tests/security-academy.test.cjs"
+    },
+    {
+      "candidate": "1383766f7c71879934bb491ea601cfbcf4788eb6",
+      "environment": "Adapted V8 callbacks, mocked DOM; no real browser acceptance",
+      "result": "PASS",
+      "callbacks": 15,
+      "assertions": 870,
+      "oldFailure": "Existing fourteen pass; new quiz selection callback fails at first assertion on predecessor; passes 245/245 after fix.",
+      "evidence": "tests/security-academy.test.cjs"
+    },
+    {
+      "candidate": "ec64a803c563fb614bae95f187890378a1b573dc",
+      "environment": "Adapted V8 callbacks, actual common event engine and mock DOM; no native browser acceptance",
+      "result": "PASS",
+      "callbacks": 14,
+      "assertions": 1414,
+      "oldFailure": "Existing twelve pass; both new callbacks fail on predecessor; new 967/967.",
+      "evidence": "tests/security-academy-teaching.test.cjs"
+    },
+    {
+      "candidate": "ac843ca2abf0dada0b5ceb0add8548dfec4070da",
+      "environment": "Adapted V8 callbacks, actual event engine and mock DOM; native browser acceptance open",
+      "result": "PASS",
+      "callbacks": 16,
+      "assertions": 1756,
+      "oldFailure": "Existing fourteen pass; both new callbacks fail on predecessor; new 342/342.",
+      "evidence": "tests/security-academy-teaching.test.cjs"
+    },
+    {
+      "candidate": "82135ae2c8436f2d15b5fbc3ba09debfecdffa91",
+      "environment": "Adapted V8 callbacks, actual foundations model and mock DOM; native browser acceptance open",
+      "result": "PASS",
+      "callbacks": 15,
+      "assertions": 1888,
+      "oldFailure": "Existing thirteen pass; both new callbacks fail on predecessor; new 1437/1437.",
+      "evidence": "tests/security-academy-foundations.test.cjs"
+    },
+    {
+      "candidate": "6ce69e179abc358a8a504248397f85badefc4daa",
+      "environment": "Adapted V8 callbacks, actual foundations model and mock DOM; native acceptance open",
+      "result": "PASS",
+      "callbacks": 16,
+      "assertions": 2814,
+      "oldFailure": "Existing fourteen pass; expanded UI callback and new first-prediction callback fail on predecessor; 926 additional checks.",
+      "evidence": "tests/security-academy-foundations.test.cjs"
+    },
+    {
+      "candidate": "dbb35d7802e15a128ceb0d4cc145bab13c23de1d",
+      "environment": "Adapted V8 callbacks, actual foundations model and mock DOM; native acceptance open",
+      "result": "PASS",
+      "callbacks": 18,
+      "assertions": 3734,
+      "oldFailure": "Existing sixteen pass; both new callbacks fail on predecessor; 920 additional assertions (906+14).",
+      "evidence": "tests/security-academy-foundations.test.cjs"
+    },
+    {
+      "candidate": "de8bd016c9b991b17cdfdefb4963eb51c9dc9897",
+      "environment": "Adapted V8 callbacks, actual foundations model and mock DOM; native acceptance open",
+      "result": "PASS",
+      "callbacks": 20,
+      "assertions": 5338,
+      "oldFailure": "Existing eighteen pass; both new callbacks fail on predecessor; 1604 additional assertions (1599+5).",
+      "evidence": "tests/security-academy-foundations.test.cjs"
+    },
+    {
+      "candidate": "ba5b7d9c7426fe8414aa52c3a5c206523310bf07",
+      "environment": "Adapted V8 callbacks, actual foundations model and mock DOM; native acceptance open",
+      "result": "PASS",
+      "callbacks": 22,
+      "assertions": 6839,
+      "oldFailure": "Existing twenty pass; both new callbacks fail on predecessor; 1501 additional assertions (1493+8).",
+      "evidence": "tests/security-academy-foundations.test.cjs"
+    },
+    {
+      "candidate": "d237b817a0c8b45dcbb6084c348a4dc74d2780e4",
+      "environment": "Adapted V8 callbacks, actual analytical model and mock DOM; native acceptance open",
+      "result": "PASS",
+      "callbacks": 5,
+      "assertions": 317,
+      "oldFailure": "Existing three pass; both new callbacks fail on predecessor; 189 additional assertions (179+10).",
+      "evidence": "tests/security-academy-heat-cutaway.test.cjs"
+    },
+    {
+      "candidate": "49dd7cbc3e54d98ef533c0d4a83cf7e4d810f7d6",
+      "environment": "Adapted V8 callbacks, actual analytical model and mock DOM; native acceptance open",
+      "result": "PASS",
+      "callbacks": 7,
+      "assertions": 808,
+      "oldFailure": "Existing five pass; both new callbacks fail on predecessor; 491 additional assertions (485+6).",
+      "evidence": "tests/security-academy-heat-cutaway.test.cjs"
+    },
+    {
+      "candidate": "ed67e74df49a4f68900d8750fbc0353c884b0d12",
+      "environment": "V8 adapted node:test/assert and separate mock DOM; not native Node or Edge",
+      "checks": 418,
+      "callbacks": 4,
+      "result": "PASS",
+      "evidence": "tests/security-academy-acoustic-cutaway.test.cjs",
+      "scope": "403 model/SVG regression and new checks; 15 mock DOM; new interval case fails previous source."
+    },
+    {
+      "candidate": "2859e76ca45776a970d446985cb10c610473e85e",
+      "environment": "V8 adapted node:test/assert and mock DOM; not native Node or Edge",
+      "checks": 88,
+      "callbacks": 4,
+      "result": "PASS",
+      "evidence": "tests/security-academy-optical-cutaway.test.cjs",
+      "scope": "78 model/SVG checks; 10 mock DOM checks."
+    },
+    {
+      "candidate": "a56c469f3007b718f622d1f5a94c608b2d4918e0",
+      "environment": "V8 adapted node:test/assert and mock DOM; not native Node or Edge",
+      "checks": 1053,
+      "callbacks": 4,
+      "result": "PASS",
+      "evidence": "tests/security-academy-io-cutaway.test.cjs",
+      "scope": "1042 model/SVG checks; 11 mock DOM checks."
+    },
+    {
+      "candidate": "d7b11a67cec7890445be4fa16ec96d65e8efb33f",
+      "environment": "V8 adapted node:test/assert and mock DOM; not native Node or Edge",
+      "checks": 1528,
+      "callbacks": 4,
+      "result": "PASS",
+      "evidence": "tests/security-academy-notify-cutaway.test.cjs",
+      "scope": "1516 model/SVG checks; 12 mock DOM checks."
+    },
+    {
+      "candidate": "d5332543fc0011ff26f529bdd5180dbe74639d2a",
+      "environment": "V8 adapted node:test/assert and mock DOM; not native Node or Edge",
+      "checks": 147,
+      "callbacks": 4,
+      "result": "PASS",
+      "evidence": "tests/security-academy-mcp-cutaway.test.cjs",
+      "scope": "128 model/SVG checks; 19 mock DOM checks."
+    },
+    {
+      "candidate": "6cc9dd4232e4d8895872c959e622341385949143",
+      "environment": "V8 adapted node:test/assert and mock DOM; not native Node or Edge",
+      "checks": 90,
+      "callbacks": 4,
+      "result": "PASS",
+      "evidence": "tests/security-academy-reed-cutaway.test.cjs",
+      "scope": "70 model/SVG checks; 20 mock DOM checks."
+    },
+    {
+      "candidate": "17041692d7c91ca4ddd23f0f7ed7586e9ede8c89",
+      "environment": "V8 adapted node:test/assert and mock DOM; not native Node or Edge",
+      "checks": 145,
+      "callbacks": 4,
+      "result": "PASS",
+      "evidence": "tests/security-academy-loop-exhibit.test.cjs",
+      "scope": "132 model/SVG checks; 13 mock DOM checks."
+    },
+    {
+      "candidate": "b0faf2095f3df503edde4ec7f11c545da0350ba4",
+      "environment": "V8 adapted node:test/assert and mock DOM; not native Node or Edge",
+      "checks": 443,
+      "callbacks": 4,
+      "result": "PASS",
+      "evidence": "tests/security-academy-pir-cutaway.test.cjs",
+      "scope": "431 model/SVG checks; 12 mock DOM checks."
+    },
+    {
+      "candidate": "ac50af0740b110eccc23d56af6b2ab41a5176224",
+      "environment": "V8 adapted node:test/assert/fs/vm with actual fetched sources and mock DOM",
+      "checks": 3720,
+      "callbacks": 2,
+      "result": "PASS",
+      "evidence": "tests/security-academy-exhibit-navigation.test.cjs",
+      "scope": "98 lesson visits plus repeated selection; nine exhibits; no native Node/Edge/full regression claim"
+    },
+    {
+      "candidate": "4bcb7af7b05d23fa05fe4835c14b4783d2b90c57",
+      "environment": "V8 adapted node:test/assert/fs/vm and mock DOM with deferred promises",
+      "checks": 15,
+      "callbacks": 3,
+      "result": "PASS",
+      "evidence": "tests/security-academy-progress-import.test.cjs",
+      "scope": "3/3 old-source regressions fail; 3/3 fixed-source cases pass. Native/full not run."
+    },
+    {
+      "candidate": "5bc85f593e1852b6194b475bc9fc5dcef1de7b73",
+      "environment": "V8 adapted node:test/assert/fs/vm and mock DOM",
+      "checks": 29,
+      "callbacks": 6,
+      "result": "PASS",
+      "evidence": "tests/security-academy-progress-import.test.cjs",
+      "scope": "Previous 3/3 cases pass on old and new; three new cases fail on old, pass on new. Native/full not run. Export current-ID change inspected but not separately exercised."
+    },
+    {
+      "candidate": "1e6838be6a6b8ae78d55e3f5224aa1c0f614ef28",
+      "environment": "V8 adapted node:test/assert/fs/vm and mock DOM/Blob/URL/timer",
+      "checks": 56,
+      "callbacks": 10,
+      "result": "PASS",
+      "evidence": "tests/security-academy-progress-import.test.cjs",
+      "scope": "8/10 old-source cases pass; two demonstrated failures fixed; 10/10 new-source cases pass. Includes export/import roundtrip, invalid mapping, download failure cleanup. Native browser/file IO and full regression not run."
+    },
+    {
+      "candidate": "23da4901c32ad08dd6695912f34c4fa8a454809a",
+      "environment": "V8 adapted node:test/assert/fs/vm and mock DOM",
+      "checks": 35,
+      "callbacks": 4,
+      "result": "PASS",
+      "evidence": "tests/security-academy.test.cjs",
+      "scope": "New six-check regression fails on prior source and passes on fixed source; three existing wire editor regressions pass. Native/full not run."
+    },
+    {
+      "candidate": "00f7ba54235820945f57aebb25c35c2633c3ee3b",
+      "environment": "V8 adapted node:test/assert and mock DOM",
+      "checks": 126,
+      "callbacks": 4,
+      "result": "PASS",
+      "evidence": "tests/security-academy-access-exhibit.test.cjs",
+      "scope": "117 source assertions and 9 mock DOM assertions. Native/full not run."
+    },
+    {
+      "candidate": "2651ef47dcb8ca60442affb7bcea3c067e74f931",
+      "environment": "V8 adapted node:test/assert/fs/vm and mock DOM",
+      "checks": 69,
+      "callbacks": 11,
+      "result": "PASS",
+      "evidence": "tests/security-academy-progress-import.test.cjs",
+      "scope": "Previous 10 and new unit progress/navigation case pass. Native/full not run."
+    },
+    {
+      "candidate": "9fc1011aa6478090a50074b944d2311ae97a9756",
+      "environment": "V8 adapted node:test/assert and mock DOM",
+      "checks": 116,
+      "callbacks": 4,
+      "result": "PASS",
+      "evidence": "tests/security-academy-basics-exhibit.test.cjs",
+      "scope": "108 source assertions and 8 mock DOM assertions; prior rename case returned two groups, corrected returns one. Native/full not run."
+    },
+    {
+      "candidate": "779b63fcf3c00c26c5cec932072f412a7cba930c",
+      "environment": "V8 adapted node:test/assert and mock DOM",
+      "checks": 273,
+      "callbacks": 5,
+      "result": "PASS",
+      "evidence": "tests/security-academy-basics-exhibit.test.cjs",
+      "scope": "261 source assertions, 12 mock DOM assertions, all five callbacks. Native/full not run."
+    }
+  ],
+  "openGates": [
+    "full regression",
+    "check/gate/package/CRC",
+    "Windows/Edge native",
+    "Q1–Q4 physical/visual acceptance",
+    "late R27 original 444-source manifest / carrier reconciliation",
+    "ANA integration and publication"
+  ],
+  "blockers": [
+    "Late R27 443/444 checkpoint historical only; index/groups not located in Library search; voice-speaker expected SHA 0fa7b81701d3caf2f47c58a7d0158e307872119b fetch_blob 404; no claim of loss or completeness.",
+    "Shared historical R27 conductors/probe-leads and 5 SEC variants anchored under TUTORIAL require ANA semantic comparison; standalone SEC-BASLAT is not production route."
+  ],
+  "next": "ANA intake latest SEC sources and tests using live three-way checks; SEC next improve independently verified educational or usability deficiency; original R27 evidence remains unavailable. Archive optimization unchanged.",
+  "previousIntake": {
+    "candidate": "ac50af0740b110eccc23d56af6b2ab41a5176224",
+    "observedAna": "0811ae8c11f9ea74f60aed784968eed6988e843d",
+    "receivedIn": null,
+    "verification": "Observed ANA pointer unchanged at start; previous 48/67 exact and 19 pending. Current candidate updates academy HTML and adds progress import test; recompute intake on current ANA."
+  },
+  "incrementalDelta": [
+    {
+      "path": "dist/security-academy-basics-exhibit.js",
+      "before": {
+        "sha": "472d6f6639509d3147e04162009cecdfc7aec837",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "ee8583bef449ebf2132b5d4c268718d843e99f51",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "liveAtHandoff": null,
+      "conflict": false
+    },
+    {
+      "path": "tests/security-academy-basics-exhibit.test.cjs",
+      "before": {
+        "sha": "1fed663b80807194f77188092ab6e77411461163",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "9f8a05c22d5598f62dbd3ea65dbc877bd67fb87c",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "liveAtHandoff": null,
+      "conflict": false
+    }
+  ],
+  "v8Coverage": {
+    "evidencedIds": [
+      "SEC-1-01",
+      "SEC-1-02",
+      "SEC-1-03",
+      "SEC-1-04",
+      "SEC-1-05",
+      "SEC-2-01",
+      "SEC-2-02",
+      "SEC-2-03",
+      "SEC-2-04",
+      "SEC-2-05",
+      "SEC-2-06",
+      "SEC-2-07",
+      "SEC-3-01",
+      "SEC-3-02",
+      "SEC-3-03",
+      "SEC-3-04",
+      "SEC-3-05",
+      "SEC-3-06",
+      "SEC-3-07",
+      "SEC-4-01",
+      "SEC-4-02",
+      "SEC-4-03",
+      "SEC-4-04",
+      "SEC-4-05",
+      "SEC-4-06",
+      "SEC-4-07",
+      "SEC-4-08",
+      "SEC-4-09",
+      "SEC-4-10",
+      "SEC-4-11",
+      "SEC-4-12",
+      "SEC-4-13",
+      "SEC-4-14",
+      "SEC-4-15",
+      "SEC-5-01",
+      "SEC-5-02",
+      "SEC-5-03",
+      "SEC-5-04",
+      "SEC-5-05",
+      "SEC-5-06",
+      "SEC-6-01",
+      "SEC-6-02",
+      "SEC-6-03",
+      "SEC-6-04",
+      "SEC-7-01",
+      "SEC-7-02",
+      "SEC-7-03",
+      "SEC-7-04",
+      "SEC-7-05"
+    ],
+    "count": 49,
+    "total": 49,
+    "remaining": [],
+    "scope": "Named lesson IDs from actual geometry evidence; not visual/native acceptance."
+  }
+}
