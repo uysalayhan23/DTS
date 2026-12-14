@@ -1,0 +1,62 @@
+{
+  "schema": "dts-lane-handoff-v1",
+  "lane": "SCALE",
+  "status": "ADAY",
+  "base": {
+    "commit": "b2c7d6534a0427d99fafa1db155d1d89fbbb820f",
+    "tree": "076cd1de72c66111366f3b4627f65e412ffe80f4"
+  },
+  "candidate": {
+    "commit": "14e070539475c5fdebd21e6059cf35fb5e3a993f",
+    "tree": "b795002d60824cb6b31e3c81f33df24476e0f9f3",
+    "parent": "7b66d7e9e2a902d9f83f1d8ea856cacba2e7e19c"
+  },
+  "previousCandidate": "7b66d7e9e2a902d9f83f1d8ea856cacba2e7e19c",
+  "previousHistory": "docs/dts-integration/SCALE/history/7b66d7e9e2a902d9f83f1d8ea856cacba2e7e19c.json",
+  "scope": "B117 shared fail-closed DXF centre gate across metrics, measurement, annotation and inspector. 190 actual-source + 11 isolated assertions PASS; six views, 30 pairs, 60 localized cases. ANA B116 exact blob confirmed. Native/full NOT_RUN; no new raw CAD read or coordinate credit.",
+  "features": [
+    {
+      "id": "SCALE-B117-DXF-CENTRE-GATE",
+      "count": 1
+    }
+  ],
+  "delta": {
+    "path": "docs/dts-integration/SCALE/carriers/14e070539475c5fdebd21e6059cf35fb5e3a993f/manifest.json",
+    "blob": "85a023a8c1cd09dc4a2580e604b1784aeb0fc2c2"
+  },
+  "incrementalDeltaCount": 1,
+  "preservation": {
+    "manifest": "docs/dts-integration/SCALE/carriers/14e070539475c5fdebd21e6059cf35fb5e3a993f/manifest.json",
+    "previousManifest": "docs/dts-integration/SCALE/carriers/7b66d7e9e2a902d9f83f1d8ea856cacba2e7e19c/manifest.json",
+    "scope": "10 cumulative exact carriers; B117 one incremental source; previous records retained."
+  },
+  "tests": {
+    "actualSource": {
+      "pass": 190,
+      "total": 190
+    },
+    "isolated": {
+      "pass": 11,
+      "total": 11
+    },
+    "views": 6,
+    "pairs": 30,
+    "localizedCases": 60,
+    "native": "NOT_RUN",
+    "full": "NOT_RUN"
+  },
+  "ANAComparison": {
+    "B116": "exact blob 6597adb8538d9b7e5963ad52efb9b33dc02f9e9d",
+    "B117": "pending"
+  },
+  "dashboard": "no change",
+  "storage": "no change; read-only",
+  "offline": "no new dependency",
+  "package": "existing dist/physical-metadata.js",
+  "openGates": [
+    "native/full",
+    "original CAD binary transfer",
+    "physical binding"
+  ],
+  "next": "B118: source-confirmed inspector geometry regression or evidenced defect; preserve LOCKED, prior carriers, tool-level processing and short Library archive. Native/full and original CAD gates remain open."
+}
