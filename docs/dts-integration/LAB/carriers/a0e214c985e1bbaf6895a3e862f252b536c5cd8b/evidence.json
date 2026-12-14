@@ -1,0 +1,74 @@
+{
+  "schema": "dts-lab-targeted-evidence-v1",
+  "candidate": {
+    "commit": "a0e214c985e1bbaf6895a3e862f252b536c5cd8b",
+    "tree": "2214fc782b530014ab95a68cd59847ece6ff02a4",
+    "parent": "5dd035d28fde82c7ccb96be47974c569c56a59b6"
+  },
+  "base": {
+    "commit": "5dd035d28fde82c7ccb96be47974c569c56a59b6",
+    "tree": "a15042815d3777f27dddb1882d0c9007fe1454b4"
+  },
+  "method": "Actual R12 HTML and existing launch fixture, V8 with CommonJS/fs/path; retained old event callbacks invoked directly. Existing R7/R8 and five embedded workshop internal tests using repository synthetic DOM and URLSearchParams adapter. ANA current HTML overlay tested independently; reverse exact.",
+  "baseline": {
+    "passed": 15,
+    "total": 20,
+    "assertionAttempts": 189,
+    "newPassed": 0,
+    "newTotal": 5
+  },
+  "patched": {
+    "launchPassed": 20,
+    "launchAssertions": 200,
+    "r7r8Passed": 17,
+    "r7r8Assertions": 561,
+    "internalPassed": 7,
+    "internalAssertions": 606,
+    "totalDistinctTests": 44,
+    "totalAssertions": 1367
+  },
+  "anaOverlay": {
+    "passed": 20,
+    "assertions": 200,
+    "recipes": 7,
+    "reverseExact": true,
+    "originalAnaBlob": "f25b42be7cbdb9e00d1f3fd4636c2b65fe03f438"
+  },
+  "previous": {
+    "EDU14": "71/71 and 1462 assertions historical; affected main/standalone profile sources unchanged; not rerun",
+    "EDU11": "24/24 historical; not rerun"
+  },
+  "ana": {
+    "commit": "23793c6789ccbf66becb97a3f0cf8e48cbf386bf",
+    "tree": "252e8b8d252e46f83b8a662d5fae18e299b8c713",
+    "received": "c080637ae2b7339f3b347b0b741eb0149a8f4935",
+    "pending": 8,
+    "conflicts": 0,
+    "mergeRequired": 1
+  },
+  "optimization": {
+    "measuredBlocks": [
+      {
+        "name": "patch and LAB/ANA launch suites",
+        "sourceFetchCalls": 3,
+        "sourceCharacters": 2401482
+      },
+      {
+        "name": "neighboring R7/R8 and internal suites",
+        "sourceFetchCalls": 4,
+        "sourceCharacters": 1220898
+      }
+    ],
+    "note": "Selected blocks, not session totals; original artifacts preserved by locator; full HTML transformed and tested tool-side; only concise results returned."
+  },
+  "native": "NOT_RUN",
+  "fullProductRegression": "NOT_RUN",
+  "limitations": "Native browser file://, iframe focus and full dashboard/CGI/package/CRC open; original broader R11/R12 behavior parity not complete. ANA direct shortcut feedback belongs to ANA; merge overlay not published.",
+  "anaRecheck": {
+    "commit": "a54e8b27e50af782dec6f8efe4bd6cd972885db1",
+    "tree": "a352bd5411a2c342f6bd741009450faf15d1798c",
+    "sourceIdentityReadback": "8/8 unchanged",
+    "received": "c080637ae2b7339f3b347b0b741eb0149a8f4935",
+    "previousChecked": "23793c6789ccbf66becb97a3f0cf8e48cbf386bf"
+  }
+}
