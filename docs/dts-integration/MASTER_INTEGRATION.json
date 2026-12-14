@@ -43,9 +43,9 @@
     }
   ],
   "candidate": {
-    "commit": "976f34235d028010469852cdde72c24ee0a22096",
-    "tree": "c49a74a0e077a035111e25eba8e5747fffc075d0",
-    "parent": "0ccb33787e269b4ae3753643adaf1f0ed3121afa",
+    "commit": "12502370bb926054f5447835bc8be8d5a1a42546",
+    "tree": "0609f8a58c4dd4760b5a1762e6eeb8cd732e7d3e",
+    "parent": "976f34235d028010469852cdde72c24ee0a22096",
     "status": "BUTUNLESIK_ADAY",
     "included": [
       "ANA R60 8-path overlay",
@@ -139,11 +139,12 @@
       "ANA 709 LAB five-commit cumulative intake: 2 exact test files, 1 reversible R12 HTML adaptation (65 ordered recipes, 159 occurrences; source reconstruction and reverse ANA equality exact). Two original suites 82/82 callbacks, 1444/1444 assertions including top-level assertions, V8 synthetic DOM/CommonJS/fs/path/assert/URLSearchParams adapter; 5617/5617 candidate blob entries equal expected SHA/mode, zero mismatches. No new native/full, storage export, or physical acceptance.",
       "ANA 710 SEN V128–V131 four-commit cumulative exact intake: 6 runtime replacements, 4 new original tests, zero conflicts. 38/38 original targeted suites, 106468/106468 assertions: 4 new 12162, 34 prior rerun 94306, includes 22 base synchronous callbacks. 58/58 test/runtime input identities, 5621/5621 candidate blob SHA/mode/type equality. Canonical target schedule, missing/invalid anchor diagnostics, planned pauses, continuity gaps, replay ledger and partial overlap. V8 CommonJS/assert/fs/path synthetic DOM adapter only; initial combined regression timed out, split successfully; no native/full/physical credit.",
       "ANA 711 SEC 11-commit cumulative intake: 26 exact paths (15 runtime replacements, 1 updated original test, 10 new original tests), no conflicts or adaptation. 33/33 targeted original suites, 335/335 callbacks, 5209/5209 assertions; 11 changed/new suites 90 callbacks 484 assertions; 22 prior suites 245 callbacks 4725 assertions. 54/54 exact test/runtime identities, 15 JS syntax checks, 5631/5631 expected tree blob SHA/mode/type equality. V8 CommonJS/assert/fs/path, synthetic DOM, plain-record structuredClone adapter and awaited async callbacks; no native/full/physical credit.",
-      "ANA 712 SCALE B142–B152 eleven-commit cumulative intake: one exact physical-metadata replacement plus one reversible ANA index cache revision, no conflicts. 11 original staged V8 replay suites 1250/1250 assertions; final ANA original inspector 54/54, 1304/1304 total across stages. 5631/5631 final blob identities expected; two changed paths only. Documentary reference geometry only; no coordinate, mounting, fit, physical, native/full or package credit."
+      "ANA 712 SCALE B142–B152 eleven-commit cumulative intake: one exact physical-metadata replacement plus one reversible ANA index cache revision, no conflicts. 11 original staged V8 replay suites 1250/1250 assertions; final ANA original inspector 54/54, 1304/1304 total across stages. 5631/5631 final blob identities expected; two changed paths only. Documentary reference geometry only; no coordinate, mounting, fit, physical, native/full or package credit.",
+      "ANA 713 TUTORIAL B72–B80 nine-commit cumulative exact A23 append, one source and three reversible loader/cache adaptations. 462/462 independent targeted V8 checks (398 source identity/loader/model/cache checks and 64 final-source analytic/negative checks), 61/61 layers, 9 existing lessons improved and 1647 unchanged, 1655 array/1656 byId, six protected fields unchanged per improved lesson. Missing B80 API and stale cache rejected. No native/full/source-topology or physical acceptance; specialist test totals separate, 1212/1656 reported candidates, 444 remaining."
     ],
     "notPublished": true
   },
-  "next": "713 TUTORIAL cumulative real intake, regression and permanent preservation; keep pending LAB/SEN/SEC and open full gates. LOCKED.",
+  "next": "714 LAB cumulative real intake, regression and permanent preservation; preserve pending SEN/SEC/SCALE/TUTORIAL and all gates. LOCKED.",
   "preservation": {
     "manifest": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/manifest.json",
     "manifestBlob": "d0915979c471d95ef024dc52e68fe559a8bf1f06",
@@ -327,24 +328,34 @@
       "scope": "10 changes, 1 addition, 9 replacements; 5478 files, 295 distinct source paths, 320 overlay operations; 6/6 V8 syntax readback; 206 static local references 0 missing; native NOT_RUN"
     },
     "latestIntake": {
-      "source": "e377c18c59e25320704f67b5e515ed0b084db135",
-      "candidate": "976f34235d028010469852cdde72c24ee0a22096",
-      "history": "docs/dts-integration/ANA/history/976f34235d028010469852cdde72c24ee0a22096.json",
+      "source": "7c97166843369c36d3560383ffbae5cb0bb906e4",
+      "candidate": "12502370bb926054f5447835bc8be8d5a1a42546",
+      "history": "docs/dts-integration/ANA/history/12502370bb926054f5447835bc8be8d5a1a42546.json",
       "exact": 1,
-      "adapted": 1,
+      "adapted": 3,
       "anchors": [
         {
-          "path": "dist/physical-metadata.js",
-          "sha": "221f98b513f78cf0fbe20163a3ce7b229b14e5c2",
-          "anchor": "docs/dts-integration/ANA/carriers/976f34235d028010469852cdde72c24ee0a22096/221f98b513f78cf0fbe20163a3ce7b229b14e5c2.blob"
+          "path": "dist/tutorial-a23-practice-repair.js",
+          "sha": "63f83af03b5e8d5202ce013206c9b7278034250a",
+          "anchor": "docs/dts-integration/ANA/carriers/12502370bb926054f5447835bc8be8d5a1a42546/63f83af03b5e8d5202ce013206c9b7278034250a.blob"
+        },
+        {
+          "path": "dist/tutorial-mode.js",
+          "sha": "a8fe63608ef52a9ad8ee0db5f7f402ef1d50412d",
+          "anchor": "docs/dts-integration/ANA/carriers/12502370bb926054f5447835bc8be8d5a1a42546/a8fe63608ef52a9ad8ee0db5f7f402ef1d50412d.blob"
+        },
+        {
+          "path": "dist/tutorial-bootstrap.js",
+          "sha": "13b1f8996c9eb4a798b293fd7f17a365f1bc7f03",
+          "anchor": "docs/dts-integration/ANA/carriers/12502370bb926054f5447835bc8be8d5a1a42546/13b1f8996c9eb4a798b293fd7f17a365f1bc7f03.blob"
         },
         {
           "path": "dist/index.html",
-          "sha": "8093f01087ca3b5417553e2ea463ddec604b10ea",
-          "anchor": "docs/dts-integration/ANA/carriers/976f34235d028010469852cdde72c24ee0a22096/8093f01087ca3b5417553e2ea463ddec604b10ea.blob"
+          "sha": "3a2ec10d2c85ea046dd74c4001539bb1f52149b1",
+          "anchor": "docs/dts-integration/ANA/carriers/12502370bb926054f5447835bc8be8d5a1a42546/3a2ec10d2c85ea046dd74c4001539bb1f52149b1.blob"
         }
       ],
-      "scope": "ANA 712 SCALE B142–B152 eleven-commit cumulative intake: one exact physical-metadata replacement plus one reversible ANA index cache revision, no conflicts. 11 original staged V8 replay suites 1250/1250 assertions; final ANA original inspector 54/54, 1304/1304 total across stages. 5631/5631 final blob identities expected; two changed paths only. Documentary reference geometry only; no coordinate, mounting, fit, physical, native/full or package credit."
+      "scope": "ANA 713 TUTORIAL B72–B80 nine-commit cumulative exact A23 append, one source and three reversible loader/cache adaptations. 462/462 independent targeted V8 checks (398 source identity/loader/model/cache checks and 64 final-source analytic/negative checks), 61/61 layers, 9 existing lessons improved and 1647 unchanged, 1655 array/1656 byId, six protected fields unchanged per improved lesson. Missing B80 API and stale cache rejected. No native/full/source-topology or physical acceptance; specialist test totals separate, 1212/1656 reported candidates, 444 remaining."
     },
     "previousIntake": {
       "source": "b5ef001c367cb710b7b539d16250c00e7f562a7b",
@@ -411,12 +422,12 @@
     "SEN": "b5ef001c367cb710b7b539d16250c00e7f562a7b",
     "SEC": "86ab161fb34da18a9c621ffb6467e0ce1e14d421",
     "SCALE": "e377c18c59e25320704f67b5e515ed0b084db135",
-    "TUTORIAL": "fc82dc761088c3a555dbf6abfa969da074cc0bb6"
+    "TUTORIAL": "7c97166843369c36d3560383ffbae5cb0bb906e4"
   },
   "partialTUTORIAL": null,
   "tutorialReceipt": {
-    "source": "fc82dc761088c3a555dbf6abfa969da074cc0bb6",
-    "scope": "ANA 708 TUTORIAL B69–B71 exact cumulative A23 append; one specialist blob and three minimal ANA cache-chain/loader adaptations. 61/61 exact ordered layer identities; actual 60 lazy layers after base, V8 synthetic DOM. 47/47 structural/loader/coach checks and 79/79 analytical/suffix-stage checks = 126/126. Exactly six existing lessons changed, 1650 others unchanged; 1655 array/1656 byId unchanged, project/steps/quizzes preserved; six actual coach noteHtml checks. Old A23 and stale cache rejected; idempotent. No new final acceptance or physical/native/browser/full credit. Specialist reports 1212/1656 candidates, 444 remaining. First preparation H2 transport error retried successfully.",
+    "source": "7c97166843369c36d3560383ffbae5cb0bb906e4",
+    "scope": "ANA 713 TUTORIAL B72–B80 nine-commit cumulative exact A23 append, one source and three reversible loader/cache adaptations. 462/462 independent targeted V8 checks (398 source identity/loader/model/cache checks and 64 final-source analytic/negative checks), 61/61 layers, 9 existing lessons improved and 1647 unchanged, 1655 array/1656 byId, six protected fields unchanged per improved lesson. Missing B80 API and stale cache rejected. No native/full/source-topology or physical acceptance; specialist test totals separate, 1212/1656 reported candidates, 444 remaining.",
     "conflicts": [],
     "sharedOwnershipResolved": [
       {
@@ -439,12 +450,12 @@
     "reportedSpecialistCandidates": 1212,
     "sourceBasedAcceptedIncrement": 0,
     "fullReceipt": false,
-    "sourceCoverage": "Exact B69–B71 cumulative A23 delta; six existing lessons improved and 1650 other records unchanged; 61/61 layer identity; no independent acceptance.",
+    "sourceCoverage": "Exact B72–B80 cumulative A23 delta; nine existing lessons improved; 1647 unchanged; 61/61 layer identity; no independent curriculum acceptance.",
     "fullReceiptMeaning": "NOT full independent ANA curriculum or release acceptance.",
     "reportedCountBasis": "Specialist B61 936+276=1212; 444 remaining; no independent topology credit.",
     "previousReceipt": {
-      "source": "41b1430a7891d29b94216f3a0df3338a8ce1e209",
-      "history": "docs/dts-integration/ANA/history/ec790d1aca10941a68f982be5a71c4c3ade70533.json"
+      "source": "fc82dc761088c3a555dbf6abfa969da074cc0bb6",
+      "history": "docs/dts-integration/ANA/history/31b93839e798570d1222f0a25fa2549321565e0b.json"
     }
   }
 }

@@ -1,7 +1,7 @@
 {
   "schema": "dts-acceptance-v1",
   "owner": "ANA",
-  "candidate": "976f34235d028010469852cdde72c24ee0a22096",
+  "candidate": "12502370bb926054f5447835bc8be8d5a1a42546",
   "historical": {
     "R60": "isolated Windows 10/10; see qa/ana-r60-remote/R60-FINAL-ACCEPTANCE.md",
     "LAB": "13755 historical targeted"
@@ -2654,6 +2654,91 @@
         "physical mounting datum",
         "final cumulative broader original tests",
         "full/native"
+      ]
+    },
+    "ana713TUTORIAL": {
+      "source": "7c97166843369c36d3560383ffbae5cb0bb906e4",
+      "sourceTree": "e14aa279e088047f12860ae9c5ff8c309ecbe68d",
+      "sourceParent": "bb62546a32f2d85fc7c2c50e904f80f809750b3d",
+      "sourceHistory": "docs/dts-integration/TUTORIAL/history/7c97166843369c36d3560383ffbae5cb0bb906e4.json",
+      "sourceManifest": "docs/dts-integration/TUTORIAL/carriers/7c97166843369c36d3560383ffbae5cb0bb906e4/manifest.json",
+      "previousReceived": "fc82dc761088c3a555dbf6abfa969da074cc0bb6",
+      "sourceLatestAtWrite": "485b706b05d1d854d95fb85cc3cf3070745426ad",
+      "compare": {
+        "ahead": 9,
+        "behind": 0,
+        "exact": 1,
+        "adapted": 3,
+        "conflicts": 0
+      },
+      "assertions": {
+        "pass": 462,
+        "total": 462,
+        "firstBlock": 398,
+        "secondBlock": 64
+      },
+      "layerIdentity": {
+        "pass": 61,
+        "total": 61
+      },
+      "actualLazyLoad": {
+        "base": 1,
+        "lazy": 60
+      },
+      "registry": {
+        "array": 1655,
+        "byId": 1656,
+        "changedIds": [
+          "oscillator-filter-apps-src-15",
+          "oscillator-filter-apps-src-16",
+          "oscillator-filter-apps-src-17",
+          "oscillator-filter-apps-src-18",
+          "oscillator-filter-apps-src-19",
+          "oscillator-filter-apps-src-20",
+          "oscillator-filter-apps-src-21",
+          "oscillator-filter-apps-src-22",
+          "oscillator-filter-apps-src-23"
+        ],
+        "unchanged": 1647,
+        "reportedCandidates": 1212,
+        "remaining": 444,
+        "independentAcceptedIncrement": 0
+      },
+      "treeProof": {
+        "expectedBlobs": 5631,
+        "actualBlobs": 5631,
+        "mismatches": 0
+      },
+      "method": "Exact 60 unchanged layers from four prior bundles plus independently fetched current B71/B80 A23; actual production mode lazy loader in V8 synthetic DOM. Independent timing/latch/transfer/spectrum/FM interval equations and fail-closed tests; not original specialist test replay, not native. Initial bundle contained older A23 identity 1541c15592f28d87aa97384cd0e404dfa8ceafea; stopped before tests, replaced with exact B71 source, excluded attempt.",
+      "adaptations": {
+        "mode": "new A23 token and complete B72–B80 public API guard",
+        "bootstrap": "mode token",
+        "index": "bootstrap token; prior SCALE token preserved"
+      },
+      "optimization": {
+        "bundles": [
+          "ff7f31f0e99b26d0857570fe7f8daa558e18295f",
+          "69a8c81745cb4b607c5c7b639f64780ce2322918",
+          "06d80b3d9ba77e4e39d48b7bc98f177cd437df7f",
+          "5b9101652d922859258637fe3f829ac30f2d7a52"
+        ],
+        "completedReads": 15,
+        "completedUTF16Chars": 19839973,
+        "adaptationWriteChars": 501222,
+        "excludesDiscoveryAndFailedAttempt": true
+      },
+      "native": "NOT_RUN",
+      "full": "NOT_RUN",
+      "physical": "NOT_RUN",
+      "sourceTopology": "NOT_RUN",
+      "originalSpecialistTests": "not independently replayed; independent tests on actual source",
+      "open": [
+        "remaining original suites",
+        "full/native",
+        "source topology",
+        "textbook equivalence",
+        "user-visible coach UI acceptance",
+        "historical native snapshot recovery"
       ]
     }
   },
