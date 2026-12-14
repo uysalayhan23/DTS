@@ -4,23 +4,23 @@
   "owner": "Güvenlik sistemleri akademisi ve runtime",
   "status": "ADAY",
   "candidate": {
-    "commit": "467fda33005e117fffe251d2f384b62c1a47fcc0",
-    "tree": "29a7ff1a78e73ae16175a634338e9f528e7b2b0b",
-    "parent": "b900cdc1201cbeb487b13e4b19b54721818955c8"
+    "commit": "f81516f9deae97f0648ac8ba874b02240a9285fa",
+    "tree": "8f368bf06f7e635baabd3d5bff4255658903b7ab",
+    "parent": "467fda33005e117fffe251d2f384b62c1a47fcc0"
   },
-  "history": "docs/dts-integration/SEC/history/467fda33005e117fffe251d2f384b62c1a47fcc0.json",
-  "historyBlob": "747c1ff9cf14196e12f31d18c260411f4127f015",
+  "history": "docs/dts-integration/SEC/history/f81516f9deae97f0648ac8ba874b02240a9285fa.json",
+  "historyBlob": "b67d1a4d5d7da31ef78fcc6d6b01a5261a65618e",
   "deltaCount": 68,
   "base": {
     "commit": "762ba4eb1320c2cb7872257cf711b033be85d235",
     "tree": "8b752f592dccf10530cbe4873db30c9eff61c26d"
   },
   "receivedIn": null,
-  "next": "ANA intake cumulative SEC delta; SEC next independently verify another exhibit selection issue or teaching issue and affected regression. Full/native/R27 gates open.",
+  "next": "ANA intake cumulative SEC delta. SEC next four animated exhibits (acoustic, heat, notify, PIR): reproduce stale selection, delayed animation/frame callbacks and stop/restart defects; narrow source fixes and actual affected regression. Full/native/R27 gates open.",
   "preservation": {
     "archive": null,
     "sha256": null,
-    "locator": "68 cumulative exact path-to-anchor records; three new exact blobs; prior history retained.",
+    "locator": "68 cumulative exact path-to-anchor records; eight new exact blobs; prior history retained.",
     "manifest": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/manifest.json",
     "manifestBlob": "d0915979c471d95ef024dc52e68fe559a8bf1f06",
     "anchors": [
@@ -31,8 +31,8 @@
       },
       {
         "path": "dist/security-academy-access-exhibit.js",
-        "sha": "79b34713176c781fd460a37c4bf27d51b1132767",
-        "anchor": "docs/dts-integration/SEC/carriers/00f7ba54235820945f57aebb25c35c2633c3ee3b/79b34713176c781fd460a37c4bf27d51b1132767.blob"
+        "sha": "86cb97ed316ee614d3c4088a7f49080e255bf9e3",
+        "anchor": "docs/dts-integration/SEC/carriers/f81516f9deae97f0648ac8ba874b02240a9285fa/86cb97ed316ee614d3c4088a7f49080e255bf9e3.blob"
       },
       {
         "path": "dist/security-academy-acoustic-cutaway.js",
@@ -46,8 +46,8 @@
       },
       {
         "path": "dist/security-academy-basics-exhibit.js",
-        "sha": "cda0d818b2450eba584cb7d1ecefc2b0bb0d1fcf",
-        "anchor": "docs/dts-integration/SEC/carriers/817be7974b89117defd5caf1bce09239865fd29b/cda0d818b2450eba584cb7d1ecefc2b0bb0d1fcf.blob"
+        "sha": "c5d0a656842ba70285c1d12cceec4f2b6b98f13e",
+        "anchor": "docs/dts-integration/SEC/carriers/f81516f9deae97f0648ac8ba874b02240a9285fa/c5d0a656842ba70285c1d12cceec4f2b6b98f13e.blob"
       },
       {
         "path": "dist/security-academy-contact-3d.js",
@@ -81,18 +81,18 @@
       },
       {
         "path": "dist/security-academy-io-cutaway.js",
-        "sha": "6762e752be47e23d1e6b4153591201c0905fbf89",
-        "anchor": "docs/dts-integration/SEC/carriers/a56c469f3007b718f622d1f5a94c608b2d4918e0/6762e752be47e23d1e6b4153591201c0905fbf89.blob"
+        "sha": "c2a1f150117fb7ba5d5ff4e54c0c43e2e3f90444",
+        "anchor": "docs/dts-integration/SEC/carriers/f81516f9deae97f0648ac8ba874b02240a9285fa/c2a1f150117fb7ba5d5ff4e54c0c43e2e3f90444.blob"
       },
       {
         "path": "dist/security-academy-loop-exhibit.js",
-        "sha": "bd8272cec4632f2412c5eadf4f0be9b2ea295be7",
-        "anchor": "docs/dts-integration/SEC/carriers/17041692d7c91ca4ddd23f0f7ed7586e9ede8c89/bd8272cec4632f2412c5eadf4f0be9b2ea295be7.blob"
+        "sha": "0c6979d0c149db3c6ed31ca36c5b8943da8d8a3c",
+        "anchor": "docs/dts-integration/SEC/carriers/f81516f9deae97f0648ac8ba874b02240a9285fa/0c6979d0c149db3c6ed31ca36c5b8943da8d8a3c.blob"
       },
       {
         "path": "dist/security-academy-mcp-cutaway.js",
-        "sha": "d821e8bdf5e5af11560253be4011fb676f086ea6",
-        "anchor": "docs/dts-integration/SEC/carriers/d5332543fc0011ff26f529bdd5180dbe74639d2a/d821e8bdf5e5af11560253be4011fb676f086ea6.blob"
+        "sha": "56f56f879477d492863b882bd3eadc32ebf4cfcf",
+        "anchor": "docs/dts-integration/SEC/carriers/f81516f9deae97f0648ac8ba874b02240a9285fa/56f56f879477d492863b882bd3eadc32ebf4cfcf.blob"
       },
       {
         "path": "dist/security-academy-notify-cutaway.js",
@@ -101,8 +101,8 @@
       },
       {
         "path": "dist/security-academy-optical-cutaway.js",
-        "sha": "af6d02ec1c2bf665de2125eedc7dff1f8f64150c",
-        "anchor": "docs/dts-integration/SEC/carriers/2859e76ca45776a970d446985cb10c610473e85e/af6d02ec1c2bf665de2125eedc7dff1f8f64150c.blob"
+        "sha": "7c1672e5ed28fb02941907772a3cbd9e3e3d6a29",
+        "anchor": "docs/dts-integration/SEC/carriers/f81516f9deae97f0648ac8ba874b02240a9285fa/7c1672e5ed28fb02941907772a3cbd9e3e3d6a29.blob"
       },
       {
         "path": "dist/security-academy-panel-exhibit.js",
@@ -136,8 +136,8 @@
       },
       {
         "path": "dist/security-academy-reed-cutaway.js",
-        "sha": "29f2ece050bf416fef4acc91970947789661cf03",
-        "anchor": "docs/dts-integration/SEC/carriers/6cc9dd4232e4d8895872c959e622341385949143/29f2ece050bf416fef4acc91970947789661cf03.blob"
+        "sha": "75328f57a647bb439926bd5ce3e38b93924084a5",
+        "anchor": "docs/dts-integration/SEC/carriers/f81516f9deae97f0648ac8ba874b02240a9285fa/75328f57a647bb439926bd5ce3e38b93924084a5.blob"
       },
       {
         "path": "dist/security-academy-sensor-3d.js",
@@ -356,8 +356,8 @@
       },
       {
         "path": "tests/security-academy-exhibit-navigation.test.cjs",
-        "sha": "c2ba34e1973c5133a2d0c99277b66cf4fe4aaaf8",
-        "anchor": "docs/dts-integration/SEC/carriers/467fda33005e117fffe251d2f384b62c1a47fcc0/c2ba34e1973c5133a2d0c99277b66cf4fe4aaaf8.blob"
+        "sha": "652b2e9dafcbf2b4c3662ff18ba0182f3f0abd3f",
+        "anchor": "docs/dts-integration/SEC/carriers/f81516f9deae97f0648ac8ba874b02240a9285fa/652b2e9dafcbf2b4c3662ff18ba0182f3f0abd3f.blob"
       },
       {
         "path": "tests/security-academy-progress-import.test.cjs",
@@ -365,7 +365,7 @@
         "anchor": "docs/dts-integration/SEC/carriers/2651ef47dcb8ca60442affb7bcea3c067e74f931/bf4a7a4709b28926cfc344df018696b10a9b8c97.blob"
       }
     ],
-    "readback": "Exact candidate and 5735 adapted assertions rechecked; remote main carrier readback pending.",
+    "readback": "Exact candidate and 7218 adapted assertions rechecked; remote main carrier readback pending.",
     "retentionRisk": "Original dangling candidate and complete late R27 archive not guaranteed; reconstruct 68-path delta from pinned base and exact anchors.",
     "incrementalAnchors": [
       "docs/dts-integration/SEC/carriers/f28c572fd4b3bde3cfa8ea7dfa733af72dfcf6b2/0bef74b4ea721ddafe1b7853cdf14892be58df41.blob",
@@ -432,10 +432,18 @@
       "docs/dts-integration/SEC/carriers/b900cdc1201cbeb487b13e4b19b54721818955c8/e297b7a6593623ec9fb482688fb5c94e9abe2d5e.blob",
       "docs/dts-integration/SEC/carriers/467fda33005e117fffe251d2f384b62c1a47fcc0/5b308d52d2f7c72e0d6fa1d37d339faf4a2a87d7.blob",
       "docs/dts-integration/SEC/carriers/467fda33005e117fffe251d2f384b62c1a47fcc0/9fbe49c0750c63850f8a89ecfa2a84308f364ff6.blob",
-      "docs/dts-integration/SEC/carriers/467fda33005e117fffe251d2f384b62c1a47fcc0/c2ba34e1973c5133a2d0c99277b66cf4fe4aaaf8.blob"
+      "docs/dts-integration/SEC/carriers/467fda33005e117fffe251d2f384b62c1a47fcc0/c2ba34e1973c5133a2d0c99277b66cf4fe4aaaf8.blob",
+      "docs/dts-integration/SEC/carriers/f81516f9deae97f0648ac8ba874b02240a9285fa/652b2e9dafcbf2b4c3662ff18ba0182f3f0abd3f.blob",
+      "docs/dts-integration/SEC/carriers/f81516f9deae97f0648ac8ba874b02240a9285fa/c5d0a656842ba70285c1d12cceec4f2b6b98f13e.blob",
+      "docs/dts-integration/SEC/carriers/f81516f9deae97f0648ac8ba874b02240a9285fa/86cb97ed316ee614d3c4088a7f49080e255bf9e3.blob",
+      "docs/dts-integration/SEC/carriers/f81516f9deae97f0648ac8ba874b02240a9285fa/c2a1f150117fb7ba5d5ff4e54c0c43e2e3f90444.blob",
+      "docs/dts-integration/SEC/carriers/f81516f9deae97f0648ac8ba874b02240a9285fa/0c6979d0c149db3c6ed31ca36c5b8943da8d8a3c.blob",
+      "docs/dts-integration/SEC/carriers/f81516f9deae97f0648ac8ba874b02240a9285fa/56f56f879477d492863b882bd3eadc32ebf4cfcf.blob",
+      "docs/dts-integration/SEC/carriers/f81516f9deae97f0648ac8ba874b02240a9285fa/7c1672e5ed28fb02941907772a3cbd9e3e3d6a29.blob",
+      "docs/dts-integration/SEC/carriers/f81516f9deae97f0648ac8ba874b02240a9285fa/75328f57a647bb439926bd5ce3e38b93924084a5.blob"
     ]
   },
-  "incrementalDeltaCount": 3,
-  "previousCandidate": "b900cdc1201cbeb487b13e4b19b54721818955c8",
+  "incrementalDeltaCount": 8,
+  "previousCandidate": "467fda33005e117fffe251d2f384b62c1a47fcc0",
   "previousReceivedIn": null
 }
