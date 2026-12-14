@@ -1,0 +1,45 @@
+{
+  "schema": "dts-tutorial-candidate-carrier-v1",
+  "candidate": {
+    "commit": "55f97f14cfdcdf7dddb446410d8b89990630e7ea",
+    "tree": "209ca20ea5fe15fac10445de4cfaea386c6e8419",
+    "parent": "e52742179e1a378230561eb7801f473e9b3f225b"
+  },
+  "previousCandidate": {
+    "commit": "e52742179e1a378230561eb7801f473e9b3f225b",
+    "tree": "eb4d8f90e7511847e0a4ef00ea19aeb1a66a1674",
+    "parent": "e28eaf343297cfce7d67ed52f812404ac672d14d"
+  },
+  "incrementalDelta": [
+    {
+      "path": "dist/tutorial-a23-practice-repair.js",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "cd33b92b07db0e5f4af02bb2fd8f9a1892c98cf8"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "73ad6ced55cc16e8424993d143bae64a090bfde4"
+      },
+      "liveAtHandoff": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "7b74e9151b03c339d6a4739a1ad1bdc10788afd5"
+      },
+      "mergeState": "REQUIRES_ANA_THREE_WAY",
+      "carrier": "docs/dts-integration/TUTORIAL/carriers/55f97f14cfdcdf7dddb446410d8b89990630e7ea/73ad6ced55cc16e8424993d143bae64a090bfde4.blob"
+    }
+  ],
+  "carrier": "docs/dts-integration/TUTORIAL/carriers/55f97f14cfdcdf7dddb446410d8b89990630e7ea/73ad6ced55cc16e8424993d143bae64a090bfde4.blob",
+  "verification": "Candidate exact source readback PASS",
+  "native": "NOT_RUN",
+  "activeInput": {
+    "file": "DTS_TUTORIAL_B42_AKTIF_DEVAM.txt",
+    "fileId": "file_00000000caa881f4a1c9aff70b1be762",
+    "bytes": 21383,
+    "sha256": "d181a1b82a9bc9778983ce2ba4e7353ad721e59a866e0a5f40f9673dc3fd073c",
+    "currentRehash": "PASS"
+  }
+}

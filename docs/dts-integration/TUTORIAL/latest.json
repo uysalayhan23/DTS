@@ -4,18 +4,18 @@
   "owner": "1686 dersin kaynak temelli toplu geliştirilmesi",
   "status": "ADAY",
   "candidate": {
-    "commit": "e52742179e1a378230561eb7801f473e9b3f225b",
-    "tree": "eb4d8f90e7511847e0a4ef00ea19aeb1a66a1674",
-    "parent": "e28eaf343297cfce7d67ed52f812404ac672d14d"
+    "commit": "55f97f14cfdcdf7dddb446410d8b89990630e7ea",
+    "tree": "209ca20ea5fe15fac10445de4cfaea386c6e8419",
+    "parent": "e52742179e1a378230561eb7801f473e9b3f225b"
   },
-  "history": "docs/dts-integration/TUTORIAL/history/e52742179e1a378230561eb7801f473e9b3f225b.json",
-  "historyBlob": "b8e64d81ffadd79d2dc75f2b3364117f0f9c20b0",
+  "history": "docs/dts-integration/TUTORIAL/history/55f97f14cfdcdf7dddb446410d8b89990630e7ea.json",
+  "historyBlob": "be37d50a73177dc928a34f9bb7f7f1a6398d4073",
   "deltaCount": 80,
   "reportedUniqueDeveloped": 936,
   "actualSourceComparisonChangedCount": 936,
-  "previousCandidate": "e28eaf343297cfce7d67ed52f812404ac672d14d",
+  "previousCandidate": "e52742179e1a378230561eb7801f473e9b3f225b",
   "receivedIn": null,
-  "next": "BATCH43: inspect Temrin 13–15 SCR DC triggering, commutation and AC half-wave lessons against source pp.60–65; preserve acceptance gates.",
+  "next": "BATCH44: inspect DIAC/TRIAC source outline and practical lessons in textbook pp.66–71; compare exact virtual graphs; preserve all gates.",
   "incrementalDeltaCount": 1,
   "previousReceivedIn": "b64113077970214ac4bfa9dfee53cf796187c14e",
   "preservation": {
@@ -1749,5 +1749,78 @@
     },
     "next": "BATCH43: inspect Temrin 13–15 SCR DC triggering, commutation and AC half-wave lessons against source pp.60–65; preserve acceptance gates.",
     "manifestBlob": "7e9aa14607491b8c5e745a9761f6d3c82ac2c535"
+  },
+  "batch43": {
+    "ids": [
+      "electronic-switching-outline-044",
+      "electronic-switching-outline-045",
+      "electronic-switching-outline-046"
+    ],
+    "changedIds": [
+      "electronic-switching-src-13",
+      "electronic-switching-src-14",
+      "electronic-switching-src-15",
+      "electronic-switching-outline-044",
+      "electronic-switching-outline-045",
+      "electronic-switching-outline-046"
+    ],
+    "improvedPreviouslyCountedIds": [
+      "electronic-switching-src-13",
+      "electronic-switching-src-14",
+      "electronic-switching-src-15"
+    ],
+    "supplementalCandidateCount": 3,
+    "cumulativeSupplementalCandidateCount": 261,
+    "combinedCandidateCount": 1197,
+    "remaining": 459,
+    "sourceBasedAcceptedIncrement": 0,
+    "carrier": "docs/dts-integration/TUTORIAL/carriers/55f97f14cfdcdf7dddb446410d8b89990630e7ea/73ad6ced55cc16e8424993d143bae64a090bfde4.blob",
+    "sourceBlob": "73ad6ced55cc16e8424993d143bae64a090bfde4",
+    "manifest": "docs/dts-integration/TUTORIAL/carriers/55f97f14cfdcdf7dddb446410d8b89990630e7ea/manifest.json",
+    "previousHistory": "docs/dts-integration/TUTORIAL/history/e52742179e1a378230561eb7801f473e9b3f225b.json",
+    "previousHistoryBlob": "b8e64d81ffadd79d2dc75f2b3364117f0f9c20b0",
+    "orderedV8": "61/61 PASS; candidate tree exact source identity; full replay and remote candidate source readback PASS",
+    "negativeGuards": "6/6 PASS actual source-derived registry; mutated wire endpoints fail closed",
+    "referenceMath": "9/9 PASS ideal arithmetic only",
+    "idempotence": "PASS",
+    "registryArray": 1655,
+    "registryById": 1656,
+    "priorRegistryUnchangedExcept6": 1650,
+    "protectedFieldsUnchangedFor6": [
+      "project",
+      "steps",
+      "quiz",
+      "pedagogyReview",
+      "practiceGuide",
+      "materials",
+      "summary",
+      "safety"
+    ],
+    "sourceTextChecked": 6,
+    "ownTextbookFiguresInspected": 0,
+    "sourceReference": "Analog-Dijital Elektronik Atölyesi 10 pp.60–65, Temrin 13–15; Library file_00000000282882108a9d91d54bc9417d; text only",
+    "sourceTopologyEquivalenceVerified": false,
+    "native": "NOT_RUN",
+    "findings": [
+      "BT151 source vs TYN612RG virtual model; gate-only card has no independent supply switch or voltmeters",
+      "Series STOP distinct from bypass and capacitive commutation; 47 ms ideal RC not recovery time",
+      "Ideal 12 V RMS half-wave: 0 degrees 8.485 V RMS/0.6 W; 90 degrees 6 V RMS/0.3 W; not physical measurement"
+    ],
+    "countReconciliation": {
+      "reportedBefore": 1194,
+      "actualUnionBefore": 1196,
+      "reportedAfter": 1197,
+      "actualUnionAfter": 1199,
+      "policy": "Full historical feature and batch ID union; conservative reported count; previous B42 partial 1015/1020 is not full union"
+    },
+    "activeInput": {
+      "file": "DTS_TUTORIAL_B42_AKTIF_DEVAM.txt",
+      "fileId": "file_00000000caa881f4a1c9aff70b1be762",
+      "bytes": 21383,
+      "sha256": "d181a1b82a9bc9778983ce2ba4e7353ad721e59a866e0a5f40f9673dc3fd073c",
+      "currentRehash": "PASS"
+    },
+    "next": "BATCH44: inspect DIAC/TRIAC source outline and practical lessons in textbook pp.66–71; compare exact virtual graphs; preserve all gates.",
+    "manifestBlob": "df0b732dfd12b375dec3cc5294e5a12c3563f76c"
   }
 }
