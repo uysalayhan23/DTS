@@ -1,0 +1,36 @@
+{
+  "schema": "dts-lab-targeted-evidence-v1",
+  "candidate": {
+    "commit": "6c892e1e10c0817cba4d7b90899961364eff9f31",
+    "tree": "7f78847ce024c77d5006ab813cd5f08fa5bae92b",
+    "parent": "560cfcc5add3fc130c2d321d31e40fc2f86de780"
+  },
+  "base": {
+    "commit": "560cfcc5add3fc130c2d321d31e40fc2f86de780",
+    "tree": "5ce4cdcc0fdd522368fb0813d0542b9b99955cd8"
+  },
+  "method": "actual threephase, terminal trace and meter sources in V8 with CommonJS adapter and synthetic DOM",
+  "baseline": {
+    "newTestFailed": "wire count 0 != 1 after invoking detached w1 callback"
+  },
+  "patched": {
+    "newDOMTestsPassed": 1,
+    "traceModelAssertions": 40,
+    "checks": "reset reused wire identity, stale redraw callback, current removal, live neutral path, energized guard, 40 V Yyn0 measurement, power-off clearing"
+  },
+  "sourceReadback": {
+    "passed": 2,
+    "total": 2,
+    "kind": "blob SHA"
+  },
+  "ana": {
+    "candidate": "362924362d51290631043b6cbc08dff684f88748",
+    "received": "3cab6f850c85b24c26bac3bf02a9ac26d227c708",
+    "pending": 9,
+    "baselineMatches": 8,
+    "newTestAbsent": true
+  },
+  "edu11": "existing five callbacks inspected, not rerun; central gate remains open",
+  "native": "NOT_RUN",
+  "fullRegression": "NOT_RUN"
+}

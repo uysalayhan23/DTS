@@ -1,0 +1,53 @@
+{
+  "schema": "dts-lane-pointer-v1",
+  "lane": "LAB",
+  "owner": "Motorlar ve transformatörler: deney, model, CGI ve pedagojik kaynaklar",
+  "status": "ADAY",
+  "candidate": {
+    "commit": "6c892e1e10c0817cba4d7b90899961364eff9f31",
+    "tree": "7f78847ce024c77d5006ab813cd5f08fa5bae92b",
+    "parent": "560cfcc5add3fc130c2d321d31e40fc2f86de780"
+  },
+  "history": "docs/dts-integration/LAB/history/6c892e1e10c0817cba4d7b90899961364eff9f31.json",
+  "previousCandidate": "560cfcc5add3fc130c2d321d31e40fc2f86de780",
+  "previousReceivedIn": "3cab6f850c85b24c26bac3bf02a9ac26d227c708",
+  "previousK4DeltaCount": 62,
+  "incrementalDeltaCount": 2,
+  "deltaCount": 2,
+  "delta": {
+    "path": "docs/dts-integration/LAB/carriers/6c892e1e10c0817cba4d7b90899961364eff9f31/delta.json",
+    "blob": "3a0b4e57f3dc564fd14054bef0a2909591c01854",
+    "count": 2,
+    "pendingCount": 9
+  },
+  "preservation": {
+    "archive": "DTS-LAB-Gecmis-Kazanimlar-R11-R12-Kurtarma.zip",
+    "sha256": "532d25e3ab08e7cf0362cd51b4ac1546aabc4402c21d619b1e06fe525194fde8",
+    "locator": "docs/dts-integration/LAB/carriers/6c892e1e10c0817cba4d7b90899961364eff9f31/manifest.json",
+    "manifestBlob": "0a2195ebfbd026b03d1b6d58862ead13195372b3",
+    "individualOriginalVariants": 89,
+    "previousManifest": "docs/dts-integration/LAB/carriers/560cfcc5add3fc130c2d321d31e40fc2f86de780/manifest.json",
+    "readback": "verify remote after expected-HEAD update"
+  },
+  "receivedIn": null,
+  "next": "Execute EDU11 current-page callbacks against ANA candidate, recover missing hooks or fix actual failing callback; preserve source and native gates.",
+  "openGates": [
+    "ANA seven ordered recipes (first two present on checked ANA) and three final test intakes; direct shortcut feedback belongs to ANA",
+    "Native Node, browser DOM, file://, iframe, focus, storage, CGI Q1–Q4, full regression/check/gate/package/CRC NOT_RUN",
+    "EDU11 central remaining hook/page evidence open",
+    "R13–R54 and RECOVERY R19/R20 only on new original access evidence",
+    "Expert wiring two exact paths; native DOM and stale callback lifecycle acceptance open",
+    "Scope detached lifecycle two exact paths; native browser and record controls acceptance open",
+    "New revision-bound model 423 assertions PASS; targeted DOM, full and native acceptance NOT_RUN",
+    "Guided UI 8/8 synthetic DOM and 1502/1502 model assertions PASS; scope lifecycle this turn and native/full acceptance NOT_RUN",
+    "Scope lifecycle 6/6 V8 synthetic DOM PASS; native/full acceptance NOT_RUN",
+    "Independent voltmeter 9/9 synthetic DOM and 717/717 model assertions PASS; native/full NOT_RUN",
+    "Terminal trace 10/10 synthetic DOM and 40/40 model assertions PASS; native/full NOT_RUN",
+    "Three-phase lifecycle 1/1 synthetic DOM and 40/40 trace model PASS; EDU11 actual page callbacks and native/full NOT_RUN"
+  ],
+  "pendingCount": 9,
+  "evidence": {
+    "path": "docs/dts-integration/LAB/carriers/6c892e1e10c0817cba4d7b90899961364eff9f31/evidence.json",
+    "blob": "b237ecc6b35f4326ee4f1e4a205a3315a5cb0ace"
+  }
+}
