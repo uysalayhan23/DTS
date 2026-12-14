@@ -4,28 +4,28 @@
   "owner": "Fiziksel ölçüler, terminal geometrisi, kütüphane ve çalışma uzayı oranları",
   "status": "ADAY",
   "candidate": {
-    "commit": "3d21d04cbfb406eb9191146747bf3fe574dde215",
-    "tree": "c807e147e5265453717069181582ecde4d67435c",
-    "parent": "0327cfdf3d00afad0350c5638ade12ed31a93454"
+    "commit": "2680e8ec55e1dea9591842037d0243c6bcda668d",
+    "tree": "b68ac453415d6a8b69f9792ed7b41681f4f580fb",
+    "parent": "3d21d04cbfb406eb9191146747bf3fe574dde215"
   },
   "base": {
     "commit": "b2c7d6534a0427d99fafa1db155d1d89fbbb820f",
     "tree": "076cd1de72c66111366f3b4627f65e412ffe80f4"
   },
-  "history": "docs/dts-integration/SCALE/history/3d21d04cbfb406eb9191146747bf3fe574dde215.json",
-  "historyBlob": "5cf81a357636817ee25ed96d56931bbe2b69da94",
-  "previousCandidate": "0327cfdf3d00afad0350c5638ade12ed31a93454",
-  "previousHistory": "docs/dts-integration/SCALE/history/0327cfdf3d00afad0350c5638ade12ed31a93454.json",
+  "history": "docs/dts-integration/SCALE/history/2680e8ec55e1dea9591842037d0243c6bcda668d.json",
+  "historyBlob": "adc0bb5dbdef0e09a875b24a1b98c32f82a59358",
+  "previousCandidate": "3d21d04cbfb406eb9191146747bf3fe574dde215",
+  "previousHistory": "docs/dts-integration/SCALE/history/3d21d04cbfb406eb9191146747bf3fe574dde215.json",
   "deltaCount": 14,
   "delta": {
-    "path": "docs/dts-integration/SCALE/carriers/3d21d04cbfb406eb9191146747bf3fe574dde215/manifest.json",
-    "blob": "57b95a4e9ce38193ce7b4bf29b0811f02a5862f5"
+    "path": "docs/dts-integration/SCALE/carriers/2680e8ec55e1dea9591842037d0243c6bcda668d/manifest.json",
+    "blob": "e4e12ad9432efe5bc21b464872e3e16da1732db2"
   },
   "preservation": {
-    "manifest": "docs/dts-integration/SCALE/carriers/3d21d04cbfb406eb9191146747bf3fe574dde215/manifest.json",
-    "previousManifest": "docs/dts-integration/SCALE/carriers/0327cfdf3d00afad0350c5638ade12ed31a93454/manifest.json",
-    "scope": "14 cumulative exact carrier entries; B136 one physical-metadata update; previous anchors/history retained."
+    "manifest": "docs/dts-integration/SCALE/carriers/2680e8ec55e1dea9591842037d0243c6bcda668d/manifest.json",
+    "previousManifest": "docs/dts-integration/SCALE/carriers/3d21d04cbfb406eb9191146747bf3fe574dde215/manifest.json",
+    "scope": "14 cumulative exact carrier entries; B137 one physical-metadata update; previous anchors/history retained."
   },
-  "scope": "B136: exact Siemens 3RV2011-1JA10 manufacturer drawing 2012-09-14 p5 and historical table p3, 2026-03-21 table p3, all visually reviewed via distributor copies. Independent drawing depth 96.9 mm, vertical 49 mm, horizontal 5 mm; historical table depth 91 vs current 97 mm. Five independent dimension rulers/metrics; preserve current registry and B129/B130 spacing including unknown values; no inferred datum, fit approval or physical credit. 132/132 targeted V8 PASS; native/full NOT_RUN.",
-  "next": "B137: independent manufacturer-backed geometry or evidenced historical recovery; verify ANA reception and package acceptance. LOCKED."
+  "scope": "B137: exact Weidmüller WAZ5 8540300000 official datasheet p2/3 image edition 2026-12-10 (extracted text dated 2026-02-19). TS35, 17.5 mm module width and 7 mm rated stripping length. Four nominal width sums 17.5/35/70/105 mm (1/2/4/6 modules), independent 7 mm stripping ruler; exclude gaps/accessories, insertion depth unknown. Manufacturer advises against new systems. Five additive metrics; original CAD and terminal identity/coordinate gates unchanged. 107/107 targeted V8 PASS; native/full NOT_RUN.",
+  "next": "B138: independent manufacturer-backed geometry or evidenced historical recovery; verify ANA reception and package acceptance. LOCKED."
 }
