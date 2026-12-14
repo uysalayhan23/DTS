@@ -4,26 +4,26 @@
   "owner": "Sensör mühendisliği, deneyler, modeller, CGI",
   "status": "ADAY",
   "candidate": {
-    "commit": "088d87c92f54c48ae95939a26e327474496e0e96",
-    "tree": "b725061f3012f258de628c40457dc10397dc52b3",
-    "parent": "6939ec8c3f8b164a0e3621d5b913364d06e43dd8"
+    "commit": "97c7ac7ddefe9354dc498bcd65c352940286d465",
+    "tree": "ba4362058316c8b8e5f7e71ace4ba88c70e5c7f3",
+    "parent": "088d87c92f54c48ae95939a26e327474496e0e96"
   },
   "base": {
-    "commit": "6939ec8c3f8b164a0e3621d5b913364d06e43dd8",
-    "tree": "4b7b8932b24246d2e17fa66496d723c83d526416"
+    "commit": "088d87c92f54c48ae95939a26e327474496e0e96",
+    "tree": "b725061f3012f258de628c40457dc10397dc52b3"
   },
-  "previousCandidate": "6939ec8c3f8b164a0e3621d5b913364d06e43dd8",
-  "previousHistory": "docs/dts-integration/SEN/history/6939ec8c3f8b164a0e3621d5b913364d06e43dd8.json",
-  "history": "docs/dts-integration/SEN/history/088d87c92f54c48ae95939a26e327474496e0e96.json",
-  "historyBlob": "2199e57978e5ebdd679aa4d79d564b9ae18daa85",
-  "deltaCount": 8,
-  "deltaBlob": "44e7f8b243166353c292b0d5a28c6808bdec4f74",
-  "cumulativePendingCount": 8,
+  "previousCandidate": "088d87c92f54c48ae95939a26e327474496e0e96",
+  "previousHistory": "docs/dts-integration/SEN/history/088d87c92f54c48ae95939a26e327474496e0e96.json",
+  "history": "docs/dts-integration/SEN/history/97c7ac7ddefe9354dc498bcd65c352940286d465.json",
+  "historyBlob": "dc6211f0c721637e298cb2e72344a35630c082c1",
+  "deltaCount": 9,
+  "deltaBlob": "affe0ab07c19185f66a415ae029b1f2b4f9f4b4e",
+  "cumulativePendingCount": 9,
   "receivedPreviousIn": null,
-  "scope": "V103 R23 interval evidence UI",
+  "scope": "V104 R23 majority selection evidence",
   "preservation": {
-    "manifest": "docs/dts-integration/SEN/carriers/088d87c92f54c48ae95939a26e327474496e0e96/manifest.json",
-    "manifestBlob": "44e7f8b243166353c292b0d5a28c6808bdec4f74",
+    "manifest": "docs/dts-integration/SEN/carriers/97c7ac7ddefe9354dc498bcd65c352940286d465/manifest.json",
+    "manifestBlob": "affe0ab07c19185f66a415ae029b1f2b4f9f4b4e",
     "historicalCarrier": "docs/dts-integration/SEN/carriers/v48-original-html-recovery/manifest.json",
     "historicalCarrierBlob": "baed38b0a517acb1afc6141d3b612d599c551544",
     "v46Archive": "DTS-SEN-V46-Gecmis-Kazanimlar-Kurtarma.zip",
@@ -31,8 +31,8 @@
     "v46Readback": "NOT_VERIFIED",
     "sourceManifest": "docs/sen-recovery/candidates/r68-r16/manifest.json",
     "sourceManifestBlob": "4449627aedcd25db80687b264ee0ae2b1b5d48bc",
-    "previousManifest": "docs/dts-integration/SEN/carriers/6939ec8c3f8b164a0e3621d5b913364d06e43dd8/manifest.json",
-    "previousManifestBlob": "52582c73bfa5a01b104baf7143f6d2461007cc8a"
+    "previousManifest": "docs/dts-integration/SEN/carriers/088d87c92f54c48ae95939a26e327474496e0e96/manifest.json",
+    "previousManifestBlob": "44e7f8b243166353c292b0d5a28c6808bdec4f74"
   },
   "openGates": [
     "Original independent V44/V46 and full Studio archive bytes/inventory unavailable after targeted prior searches",
@@ -41,10 +41,11 @@
     "ANA V101 8 pending paths and final publication",
     "V101 targeted 13852 checks, 2216 verified source budgets, 865 unavailable, 13 parity, 3 DOM adapter cases; V98/V99/V100 regression 3/3 (37470 checks); remaining affected regression and native gates open.",
     "V102 full regression and native NOT_RUN; actual dependency 1027 decision checks, 750 verified; 988 isolated checks.",
-    "V103 1028 DOM adapter checks; original regression and native NOT_RUN."
+    "V103 1028 DOM adapter checks; original regression and native NOT_RUN.",
+    "V104 majority and reference budget suites 17278 checks PASS; remaining regression/native NOT_RUN."
   ],
-  "next": "Run original affected R21–R23 regression; verify ANA receipt and remaining native/full gates.",
-  "incrementalDeltaCount": 3,
+  "next": "Expose majority evidence in UI; finish affected regression and ANA receipt; native/full gates remain open.",
+  "incrementalDeltaCount": 2,
   "policy": {
     "path": "docs/dts-integration/SEN/CONTEXT_OPTIMIZATION_V1_1.md",
     "blob": "f9079803e9a37db5e86e68d9f54c0b3bf2bab81f"
