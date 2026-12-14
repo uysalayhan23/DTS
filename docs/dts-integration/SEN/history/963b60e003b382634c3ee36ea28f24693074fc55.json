@@ -1,0 +1,204 @@
+{
+  "schema": "dts-lane-history-v1",
+  "lane": "SEN",
+  "status": "ADAY",
+  "id": "963b60e003b382634c3ee36ea28f24693074fc55",
+  "candidate": {
+    "commit": "963b60e003b382634c3ee36ea28f24693074fc55",
+    "tree": "0c5b7f55e24f9828a52f726bb1f0805930de468d",
+    "parent": "867905403c228a365feca4a92435a069d056259f"
+  },
+  "base": {
+    "commit": "867905403c228a365feca4a92435a069d056259f",
+    "tree": "7e3543d7dc8c99149867f44ea632908cc4b48ab6"
+  },
+  "previousCandidate": "867905403c228a365feca4a92435a069d056259f",
+  "previousHistory": "docs/dts-integration/SEN/history/867905403c228a365feca4a92435a069d056259f.json",
+  "cumulativePendingCount": 7,
+  "scope": "V100 direct shared PLC sample uncertainty verification",
+  "delta": {
+    "path": "docs/dts-integration/SEN/carriers/963b60e003b382634c3ee36ea28f24693074fc55/manifest.json",
+    "blob": "6a17201235de6a3f69da0c2f8bfe2b544f9ee77b",
+    "count": 7,
+    "incrementalCount": 5,
+    "entries": [
+      {
+        "path": "dist/sensor-lab-sen14r22-model.js",
+        "before": {
+          "sha": "3fff0848a7228ab185bf0f9a48f7685842080994",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "after": {
+          "sha": "0b986a0be59b9dddd2d8afae1c60afe13265cd19",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "sha256": "763f0250df181570b3e88b01cff338433d4b0e40449a1712c167ac5f0c7069fb",
+        "anchor": "docs/dts-integration/SEN/carriers/963b60e003b382634c3ee36ea28f24693074fc55/0b986a0be59b9dddd2d8afae1c60afe13265cd19.blob"
+      },
+      {
+        "path": "dist/sensor-lab-sen14r23-model.js",
+        "before": {
+          "sha": "b1f259908c78fb29a0b836f1e54888b12bf4173a",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "after": {
+          "sha": "03d2d37858d96dc8be97288e554ca442465f36cf",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "sha256": "a1f9c2236c773e6303eb54b65811148a1f6743b6972b64f7eb723cc1496ce7b0",
+        "anchor": "docs/dts-integration/SEN/carriers/963b60e003b382634c3ee36ea28f24693074fc55/03d2d37858d96dc8be97288e554ca442465f36cf.blob"
+      },
+      {
+        "path": "dist/sensor-lab-sen14r23.js",
+        "before": {
+          "sha": "62b76c8b57a5a975a805dba30601d16db3271708",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "after": {
+          "sha": "6a49e9d4e4513a2b3151964093ad13b4f76d9256",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "sha256": "b0f3cbb42521cb01a966b97df1109f6e6e78fb50f3acac8047b8f8cdd630e691",
+        "anchor": "docs/dts-integration/SEN/carriers/963b60e003b382634c3ee36ea28f24693074fc55/6a49e9d4e4513a2b3151964093ad13b4f76d9256.blob"
+      },
+      {
+        "path": "dist/sensor-lab-sen14r23.html",
+        "before": {
+          "sha": "f7ae9ffe4e290b36e1dd77f484bd2589804b9303",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "after": {
+          "sha": "38fcd4de4522c737d8a951eb11a66f9eb72cf227",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "sha256": "ca6dec0a9d6fabbbe84483ca9d720aba52cd7bcc0cbb7e4a753a492eaeebf215",
+        "anchor": "docs/dts-integration/SEN/carriers/963b60e003b382634c3ee36ea28f24693074fc55/38fcd4de4522c737d8a951eb11a66f9eb72cf227.blob"
+      },
+      {
+        "path": "tests/sensor-lab-sen14r23-budget-proof.test.cjs",
+        "before": null,
+        "after": {
+          "sha": "f44cb55a1d3d784261fde5fee4c4b812b9c496db",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "sha256": "71eebcce513037765f1f8e32e2829fc7c00749d7a43cf2668b73f9f37f3bc5dd",
+        "anchor": "docs/dts-integration/SEN/carriers/963b60e003b382634c3ee36ea28f24693074fc55/f44cb55a1d3d784261fde5fee4c4b812b9c496db.blob"
+      },
+      {
+        "path": "tests/sensor-lab-sen14r23-match-replay.test.cjs",
+        "before": null,
+        "after": {
+          "sha": "13f73389ccda68a3534cc56527a3980055ace06c",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "sha256": "402ed69b5aeb5ef7a179de61dcd27b57b48cde1f5ad9a53e45cf9fed0236dfa7",
+        "anchor": "docs/dts-integration/SEN/carriers/867905403c228a365feca4a92435a069d056259f/13f73389ccda68a3534cc56527a3980055ace06c.blob"
+      },
+      {
+        "path": "tests/sensor-lab-sen14r23-packet-proof.test.cjs",
+        "before": null,
+        "after": {
+          "sha": "27cc8c86f409f16709fe5c69ac91e5a70bbdc237",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "sha256": "e3d10cedcd31f5dcc599d327d8caba2d52e59c4c8551c5b727553490c4cce22f",
+        "anchor": "docs/dts-integration/SEN/carriers/99c5ebe22110194cc3227d71a7b56bf08bb06b34/27cc8c86f409f16709fe5c69ac91e5a70bbdc237.blob"
+      }
+    ]
+  },
+  "features": [
+    "Opt-in auditUncertainty enabled in R23 UI. Expose R19 captured sample standard uncertainty through R22, refU=0 in R23 source models. Forward reconstruct each available source u with alignment term and verify common PLC component agrees; no reverse subtraction in audited mode; invalid budget suppresses uncertainty/confidence, quality veto retained. Display per-source budget table. Conditional educational model, not physical validation."
+  ],
+  "evidence": {
+    "targeted": {
+      "assertions": 10055,
+      "verified": 863,
+      "blocked": 52,
+      "unavailable": 112,
+      "scenarioParity": 13,
+      "uiAdapterCases": 3,
+      "environment": "V8 repository sources, assert/fs/path/DOM adapters"
+    },
+    "regression": {
+      "files": 3,
+      "passed": 3,
+      "assertions": 31721,
+      "details": {
+        "V97": 4306,
+        "V98": 17862,
+        "V99": 9553
+      }
+    },
+    "remaining": "V100 full affected regression not completed",
+    "previousV99": {
+      "history": "docs/dts-integration/SEN/history/867905403c228a365feca4a92435a069d056259f.json",
+      "blob": "bac8278ff9a8d2e68fa3d3bcd5618276cf0a00e9"
+    },
+    "priorReceipt": {
+      "candidate": "867905403c228a365feca4a92435a069d056259f",
+      "checkedIn": "9e1cbb9a2a5662a90ef769b5929711d743cf454e",
+      "exact": 0,
+      "total": 5,
+      "entries": [
+        {
+          "path": "dist/sensor-lab-sen14r23-model.js",
+          "received": false,
+          "pending": true
+        },
+        {
+          "path": "dist/sensor-lab-sen14r23.js",
+          "received": false,
+          "pending": true
+        },
+        {
+          "path": "dist/sensor-lab-sen14r23.html",
+          "received": false,
+          "pending": true
+        },
+        {
+          "path": "tests/sensor-lab-sen14r23-match-replay.test.cjs",
+          "received": false,
+          "pending": true
+        },
+        {
+          "path": "tests/sensor-lab-sen14r23-packet-proof.test.cjs",
+          "received": false,
+          "pending": true
+        }
+      ]
+    },
+    "native": "NOT_RUN"
+  },
+  "preservation": {
+    "manifest": "docs/dts-integration/SEN/carriers/963b60e003b382634c3ee36ea28f24693074fc55/manifest.json",
+    "manifestBlob": "6a17201235de6a3f69da0c2f8bfe2b544f9ee77b",
+    "historicalCarrier": "docs/dts-integration/SEN/carriers/v48-original-html-recovery/manifest.json",
+    "historicalCarrierBlob": "baed38b0a517acb1afc6141d3b612d599c551544",
+    "v46Archive": "DTS-SEN-V46-Gecmis-Kazanimlar-Kurtarma.zip",
+    "v46Sha256": "9adc53f03e1993a5e9f1865d1a0db24f595bf796b7dd11b0b886ffc04c3d7e21",
+    "v46Readback": "NOT_VERIFIED",
+    "sourceManifest": "docs/sen-recovery/candidates/r68-r16/manifest.json",
+    "sourceManifestBlob": "4449627aedcd25db80687b264ee0ae2b1b5d48bc",
+    "previousManifest": "docs/dts-integration/SEN/carriers/867905403c228a365feca4a92435a069d056259f/manifest.json",
+    "previousManifestBlob": "0e9beb066701d51d765b1356761d478407064e6a"
+  },
+  "openGates": [
+    "Original independent V44/V46 and full Studio archive bytes/inventory unavailable after targeted prior searches",
+    "Original 23 labs/23 workshops mapping incomplete; 240 catalog records resolved; 154 physical records remain open",
+    "Native Node, actual Windows/Edge, Q1–Q4, full regression/check/gate/package/CRC",
+    "ANA V100 7 pending paths and final publication",
+    "V100 targeted 10055 checks, 863 verified budgets, 52 quality vetoes, 112 unavailable budgets, 13 scenario parity, 3 UI adapter cases; V97/V98/V99 regression 3/3 (31721 checks); remaining R21/R22/R23 affected regression and native gates open."
+  ],
+  "next": "V101: complete R21/R22/R23 affected regression and verify ANA receipt; extend reference-side uncertainty evidence; preserve historical inventory recovery and native/full gates."
+}

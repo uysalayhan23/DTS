@@ -4,26 +4,26 @@
   "owner": "Sensör mühendisliği, deneyler, modeller, CGI",
   "status": "ADAY",
   "candidate": {
-    "commit": "867905403c228a365feca4a92435a069d056259f",
-    "tree": "7e3543d7dc8c99149867f44ea632908cc4b48ab6",
-    "parent": "99c5ebe22110194cc3227d71a7b56bf08bb06b34"
+    "commit": "963b60e003b382634c3ee36ea28f24693074fc55",
+    "tree": "0c5b7f55e24f9828a52f726bb1f0805930de468d",
+    "parent": "867905403c228a365feca4a92435a069d056259f"
   },
   "base": {
-    "commit": "99c5ebe22110194cc3227d71a7b56bf08bb06b34",
-    "tree": "63b671a3a275d00d632d554d67e29431ba234d1b"
+    "commit": "867905403c228a365feca4a92435a069d056259f",
+    "tree": "7e3543d7dc8c99149867f44ea632908cc4b48ab6"
   },
-  "previousCandidate": "99c5ebe22110194cc3227d71a7b56bf08bb06b34",
-  "previousHistory": "docs/dts-integration/SEN/history/99c5ebe22110194cc3227d71a7b56bf08bb06b34.json",
-  "history": "docs/dts-integration/SEN/history/867905403c228a365feca4a92435a069d056259f.json",
-  "historyBlob": "bac8278ff9a8d2e68fa3d3bcd5618276cf0a00e9",
-  "deltaCount": 5,
-  "deltaBlob": "0e9beb066701d51d765b1356761d478407064e6a",
-  "cumulativePendingCount": 5,
+  "previousCandidate": "867905403c228a365feca4a92435a069d056259f",
+  "previousHistory": "docs/dts-integration/SEN/history/867905403c228a365feca4a92435a069d056259f.json",
+  "history": "docs/dts-integration/SEN/history/963b60e003b382634c3ee36ea28f24693074fc55.json",
+  "historyBlob": "8001439af1858aa1d7dffb5035c5e4ff9d09da48",
+  "deltaCount": 7,
+  "deltaBlob": "6a17201235de6a3f69da0c2f8bfe2b544f9ee77b",
+  "cumulativePendingCount": 7,
   "receivedPreviousIn": null,
-  "scope": "V99 R23 cited-packet arithmetic replay",
+  "scope": "V100 direct shared PLC sample uncertainty verification",
   "preservation": {
-    "manifest": "docs/dts-integration/SEN/carriers/867905403c228a365feca4a92435a069d056259f/manifest.json",
-    "manifestBlob": "0e9beb066701d51d765b1356761d478407064e6a",
+    "manifest": "docs/dts-integration/SEN/carriers/963b60e003b382634c3ee36ea28f24693074fc55/manifest.json",
+    "manifestBlob": "6a17201235de6a3f69da0c2f8bfe2b544f9ee77b",
     "historicalCarrier": "docs/dts-integration/SEN/carriers/v48-original-html-recovery/manifest.json",
     "historicalCarrierBlob": "baed38b0a517acb1afc6141d3b612d599c551544",
     "v46Archive": "DTS-SEN-V46-Gecmis-Kazanimlar-Kurtarma.zip",
@@ -31,18 +31,18 @@
     "v46Readback": "NOT_VERIFIED",
     "sourceManifest": "docs/sen-recovery/candidates/r68-r16/manifest.json",
     "sourceManifestBlob": "4449627aedcd25db80687b264ee0ae2b1b5d48bc",
-    "previousManifest": "docs/dts-integration/SEN/carriers/99c5ebe22110194cc3227d71a7b56bf08bb06b34/manifest.json",
-    "previousManifestBlob": "96d8ebaface457eedb9e78380c1ee47559b36e9b"
+    "previousManifest": "docs/dts-integration/SEN/carriers/867905403c228a365feca4a92435a069d056259f/manifest.json",
+    "previousManifestBlob": "0e9beb066701d51d765b1356761d478407064e6a"
   },
   "openGates": [
     "Original independent V44/V46 and full Studio archive bytes/inventory unavailable after targeted prior searches",
     "Original 23 labs/23 workshops mapping incomplete; 240 catalog records resolved; 154 physical records remain open",
     "Native Node, actual Windows/Edge, Q1–Q4, full regression/check/gate/package/CRC",
-    "ANA V99 5 pending paths and final publication",
-    "V99 targeted 9553 checks, 2289 arithmetic replays, 31 tampered cases rejected, 13 scenario parity and 3 UI adapter cases; V95/V96/V98 targeted regression 3/3 (22606 checks); remaining affected regression and native gates open."
+    "ANA V100 7 pending paths and final publication",
+    "V100 targeted 10055 checks, 863 verified budgets, 52 quality vetoes, 112 unavailable budgets, 13 scenario parity, 3 UI adapter cases; V97/V98/V99 regression 3/3 (31721 checks); remaining R21/R22/R23 affected regression and native gates open."
   ],
-  "next": "Complete V99 affected regression and verify ANA receipt; continue historical engineering and independent inventory recovery; native/full product gates remain open.",
-  "incrementalDeltaCount": 4,
+  "next": "V101: complete R21/R22/R23 affected regression and verify ANA receipt; extend reference-side uncertainty evidence; preserve historical inventory recovery and native/full gates.",
+  "incrementalDeltaCount": 5,
   "policy": {
     "path": "docs/dts-integration/SEN/CONTEXT_OPTIMIZATION_V1_1.md",
     "blob": "f9079803e9a37db5e86e68d9f54c0b3bf2bab81f"
