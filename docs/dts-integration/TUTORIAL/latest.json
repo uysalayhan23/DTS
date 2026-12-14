@@ -4,23 +4,23 @@
   "owner": "1686 dersin kaynak temelli toplu geliştirilmesi",
   "status": "ADAY",
   "candidate": {
-    "commit": "7a2262e42c3a3a0d663f32eaead5fa6a5b76c73f",
-    "tree": "32565a2155e4107fc2d1af3f75919aaf3042b23f",
-    "parent": "aeda527748acbca7688bcf324eace07766ee21e5"
+    "commit": "efe1b6b0a59541b99e0f14e52f6e46d8acaecbf2",
+    "tree": "b2882e7362e7e81a77f28d64ea1d9798cbfeb3e0",
+    "parent": "7a2262e42c3a3a0d663f32eaead5fa6a5b76c73f"
   },
-  "history": "docs/dts-integration/TUTORIAL/history/7a2262e42c3a3a0d663f32eaead5fa6a5b76c73f.json",
-  "historyBlob": "77e1a33fdb5d164c75deb9b558df638c22cc0e18",
+  "history": "docs/dts-integration/TUTORIAL/history/efe1b6b0a59541b99e0f14e52f6e46d8acaecbf2.json",
+  "historyBlob": "d138b522ecaf967ec1452ac3fede8dd8ab17c05f",
   "deltaCount": 80,
   "reportedUniqueDeveloped": 936,
   "actualSourceComparisonChangedCount": 936,
-  "previousCandidate": "aeda527748acbca7688bcf324eace07766ee21e5",
+  "previousCandidate": "7a2262e42c3a3a0d663f32eaead5fa6a5b76c73f",
   "receivedIn": null,
-  "next": "B57: EET2024ADE1009 s.129 ve devamı, 2.6 ses sensör uygulamaları, mikrofon çeşitleri ve izleyen ilk temrin; gerçek kaynak/model ayrımı; digital-logic-apps-outline-044 özgün kaynak eşlemesi açık.",
+  "next": "B58: EET2024ADE1009 s.134 ve devamındaki sonraki ses sensörü temrini; gerçek kaynak/model karşılaştırması; digital-logic-apps-outline-044 özgün kaynak eşlemesi açık.",
   "incrementalDeltaCount": 1,
   "previousReceivedIn": "b64113077970214ac4bfa9dfee53cf796187c14e",
   "preservation": {
-    "previousHistory": "docs/dts-integration/TUTORIAL/history/aeda527748acbca7688bcf324eace07766ee21e5.json",
-    "previousHistoryBlob": "c56669c6e6b0d9f24e57cbcb4a774dc7cdac4caa",
+    "previousHistory": "docs/dts-integration/TUTORIAL/history/7a2262e42c3a3a0d663f32eaead5fa6a5b76c73f.json",
+    "previousHistoryBlob": "77e1a33fdb5d164c75deb9b558df638c22cc0e18",
     "priorRecovery": {
       "manifest": "docs/dts-integration/TUTORIAL/carriers/a65defa06b6e17502e3e13a9175a3ecf12bbfe4e/manifest.json",
       "manifestBlob": "12e7ec8e445dfc10c7791962bed891e0ca43e820",
@@ -2755,5 +2755,85 @@
       "rehash": "PASS"
     },
     "manifestBlob": "6d4d13355962ff0ba406d24dce0de8bdbaeed13a"
+  },
+  "batch57": {
+    "ids": [],
+    "changedIds": [
+      "sensor-analog-apps-src-16"
+    ],
+    "supplementalCandidateCount": 0,
+    "cumulativeSupplementalCandidateCount": 276,
+    "combinedCandidateCount": 1212,
+    "remaining": 444,
+    "sourceBasedAcceptedIncrement": 0,
+    "countNote": "Existing batch20Supplement; unique count not increased without explicit prior ID reconciliation.",
+    "carrier": "docs/dts-integration/TUTORIAL/carriers/efe1b6b0a59541b99e0f14e52f6e46d8acaecbf2/c438838ae117020c828b659de568068e296aba30.blob",
+    "sourceBlob": "c438838ae117020c828b659de568068e296aba30",
+    "manifest": "docs/dts-integration/TUTORIAL/carriers/efe1b6b0a59541b99e0f14e52f6e46d8acaecbf2/manifest.json",
+    "previousHistory": "docs/dts-integration/TUTORIAL/history/7a2262e42c3a3a0d663f32eaead5fa6a5b76c73f.json",
+    "previousHistoryBlob": "77e1a33fdb5d164c75deb9b558df638c22cc0e18",
+    "orderedV8": "61/61 exact prior path/blob and JS execution; B57 suffix executed on actual registry",
+    "targetedTotal": "17/17 PASS",
+    "checks": [
+      "four negative guards",
+      "applied",
+      "five steps",
+      "explanation exact",
+      "idempotence",
+      "protected registry",
+      "wavelength",
+      "ideal LED current",
+      "ideal counter sequence",
+      "DTS threshold sequence",
+      "original program retained",
+      "no native claims",
+      "exact source readback",
+      "single changed path"
+    ],
+    "candidateTreeDiff": {
+      "before": 4928,
+      "after": 4928,
+      "nonTreeChanged": [
+        "dist/tutorial-a23-practice-repair.js"
+      ],
+      "nonTruncated": true
+    },
+    "sourceReference": "EET2024ADE1009 pp.129–133 text, p.132 figure render inspected; 4017 toggle != Arduino threshold buzzer",
+    "native": "NOT_RUN",
+    "physical": "NOT_RUN",
+    "next": "B58: EET2024ADE1009 s.134 ve devamındaki sonraki ses sensörü temrini; gerçek kaynak/model karşılaştırması; digital-logic-apps-outline-044 özgün kaynak eşlemesi açık.",
+    "toolEvidence": {
+      "preflight": {
+        "head": "7f56487793cece05823ec757999046d0ca10689f",
+        "tree": "3bb93782feeea815ef17f0e1f8d89eefe0196431",
+        "parent": "5f7b8193164e5ab1c2367f68d1964aa91d7b7a13",
+        "documentCalls": 16,
+        "receivedDocumentJSONCharacters": 429145,
+        "treeCharacters": 2465504
+      },
+      "discovery": {
+        "calls": 5,
+        "receivedJSONCharacters": 10062657
+      },
+      "build": {
+        "calls": 11,
+        "receivedJSONCharacters": 19442324,
+        "sourceCharacters": 3080331,
+        "patchCharacters": 18300
+      },
+      "deliveryPreparation": {
+        "calls": 6,
+        "receivedJSONCharacters": 5761088
+      },
+      "application": "Filtered outputs; source bundle repeated for isolated execution, no unmeasured savings claim."
+    },
+    "activeInput": {
+      "file": "DTS_TUTORIAL_B56_AKTIF_DEVAM.txt",
+      "fileId": "file_0000000019388210b423a3f05f8588e5",
+      "bytes": 21653,
+      "sha256": "bfe3083fd330f1bb6445f53799a66ca674ab687489c93b62eef1edcc7ae1d419",
+      "rehash": "PASS"
+    },
+    "manifestBlob": "09daea431146ff77d41d2a90546874b6ed9d4d5a"
   }
 }
