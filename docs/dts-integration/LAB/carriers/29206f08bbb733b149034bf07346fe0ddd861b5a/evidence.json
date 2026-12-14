@@ -1,0 +1,92 @@
+{
+  "schema": "dts-lab-targeted-evidence-v1",
+  "candidate": {
+    "commit": "29206f08bbb733b149034bf07346fe0ddd861b5a",
+    "tree": "3806b2c4817f6dc4998a78964b154f27cf7d043d",
+    "parent": "074eb36e9d2dc54dc41f4c11474b0c9a21be75b8"
+  },
+  "base": {
+    "commit": "074eb36e9d2dc54dc41f4c11474b0c9a21be75b8",
+    "tree": "faa905101c08d087c651dd1d220e9f8b2ebfe41b"
+  },
+  "method": "Actual source in V8 CommonJS and synthetic DOM; not native Node/browser",
+  "baseline": {
+    "dynamicLifecyclePassed": 0,
+    "total": 3,
+    "failures": [
+      "power change leaves prediction locked",
+      "cancelled playback advances reset experiment",
+      "same run accepted for inertia comparison"
+    ]
+  },
+  "patched": {
+    "dynamicLifecyclePassed": 3,
+    "edu13ModelPassed": 14,
+    "visual17PagePassed": 9,
+    "threephaseLifecyclePassed": 2,
+    "totalDistinctPassed": 28
+  },
+  "limitations": "Page supplies trial identity/powered elapsed time; historical pure-model snapshots without these optional fields retain backward compatibility. Synthetic cancelled callback injection, not a native browser reproduction. Historical main static integration and main offline-dom tests not run. Full product/native acceptance NOT_RUN.",
+  "ana": {
+    "candidate": "00b84266ced835997528243f70636e2c7898ea4f",
+    "received": "50b3897b86956ce5bde8eec2c75e046bc765839e",
+    "receiptDelta": "b060efef180244d3e656408f7a3eba4832e65537",
+    "priorExact": 0,
+    "rebased": [],
+    "pending": 7,
+    "conflicts": 0
+  },
+  "optimization": {
+    "method": "Source patch, negative/positive tests, common regression, tree comparisons and JSON construction inside tool; retain compact active archive and historical archive links. Initial dynamic source inspection returned full source; narrow future inspection. Preserve all LOCKED conditions.",
+    "measuredBlocks": [
+      {
+        "name": "registry and LOCKED",
+        "calls": 18,
+        "sourceCharacters": 412690,
+        "summaryCharacters": 950
+      },
+      {
+        "name": "dynamic source inspection",
+        "calls": 3,
+        "sourceCharacters": 33392
+      },
+      {
+        "name": "HTML and helper inspection",
+        "calls": 2,
+        "sourceCharacters": 23472
+      },
+      {
+        "name": "patch and negative/positive regression",
+        "calls": 8,
+        "sourceCharacters": 30975,
+        "testExecutions": 6
+      },
+      {
+        "name": "EDU13 model regression",
+        "calls": 16,
+        "sourceCharacters": 339690,
+        "summaryCharacters": 188
+      },
+      {
+        "name": "VISUAL17 page regression",
+        "calls": 15,
+        "sourceCharacters": 129596,
+        "summaryCharacters": 80
+      },
+      {
+        "name": "threephase regression",
+        "calls": 7,
+        "sourceCharacters": 47798,
+        "summaryCharacters": 76
+      },
+      {
+        "name": "fresh delivery precheck",
+        "calls": 10,
+        "sourceCharacters": 631746
+      }
+    ],
+    "limitations": "Character counts not tokens or bytes; selected measured blocks, final delivery and archive readback recorded separately."
+  },
+  "native": "NOT_RUN",
+  "fullProductRegression": "NOT_RUN"
+}

@@ -4,33 +4,33 @@
   "owner": "Motorlar ve transformatörler: deney, model, CGI ve pedagojik kaynaklar",
   "status": "ADAY",
   "candidate": {
-    "commit": "074eb36e9d2dc54dc41f4c11474b0c9a21be75b8",
-    "tree": "faa905101c08d087c651dd1d220e9f8b2ebfe41b",
-    "parent": "b1cc67f5060066f7eaf3f63f0888e73a464a07d2"
+    "commit": "29206f08bbb733b149034bf07346fe0ddd861b5a",
+    "tree": "3806b2c4817f6dc4998a78964b154f27cf7d043d",
+    "parent": "074eb36e9d2dc54dc41f4c11474b0c9a21be75b8"
   },
-  "history": "docs/dts-integration/LAB/history/074eb36e9d2dc54dc41f4c11474b0c9a21be75b8.json",
-  "previousCandidate": "b1cc67f5060066f7eaf3f63f0888e73a464a07d2",
+  "history": "docs/dts-integration/LAB/history/29206f08bbb733b149034bf07346fe0ddd861b5a.json",
+  "previousCandidate": "074eb36e9d2dc54dc41f4c11474b0c9a21be75b8",
   "previousReceivedIn": "50b3897b86956ce5bde8eec2c75e046bc765839e",
   "previousK4DeltaCount": 62,
-  "incrementalDeltaCount": 2,
-  "deltaCount": 2,
+  "incrementalDeltaCount": 3,
+  "deltaCount": 3,
   "delta": {
-    "path": "docs/dts-integration/LAB/carriers/074eb36e9d2dc54dc41f4c11474b0c9a21be75b8/delta.json",
-    "blob": "2b07aa1b847911f55abfd78481e4227fb0c1f026",
-    "count": 2,
-    "pendingCount": 5
+    "path": "docs/dts-integration/LAB/carriers/29206f08bbb733b149034bf07346fe0ddd861b5a/delta.json",
+    "blob": "e67fda9e96f9566218c944ccae53cee005e45d97",
+    "count": 3,
+    "pendingCount": 7
   },
   "preservation": {
     "archive": "DTS-LAB-Gecmis-Kazanimlar-R11-R12-Kurtarma.zip",
     "sha256": "532d25e3ab08e7cf0362cd51b4ac1546aabc4402c21d619b1e06fe525194fde8",
-    "locator": "docs/dts-integration/LAB/carriers/074eb36e9d2dc54dc41f4c11474b0c9a21be75b8/manifest.json",
-    "manifestBlob": "9aeaf864e32ba373790095491fd44708bd1c11ef",
+    "locator": "docs/dts-integration/LAB/carriers/29206f08bbb733b149034bf07346fe0ddd861b5a/manifest.json",
+    "manifestBlob": "85486455f4eeab6eb4d7a8798434b31f68ebd730",
     "individualOriginalVariants": 89,
-    "previousManifest": "docs/dts-integration/LAB/carriers/b1cc67f5060066f7eaf3f63f0888e73a464a07d2/manifest.json",
+    "previousManifest": "docs/dts-integration/LAB/carriers/074eb36e9d2dc54dc41f4c11474b0c9a21be75b8/manifest.json",
     "readback": "verify remote after expected-HEAD update"
   },
   "receivedIn": null,
-  "next": "Review EDU13 dynamic motor evidence lifecycle on reset, config and power changes; fix demonstrated defects, regressions and ANA intake; keep native/recovery gates and compact archive.",
+  "next": "Review EDU13 preclose transformer experiment evidence lifecycle and phase/probe/config changes; fix demonstrated defects, regressions and ANA intake. Preserve all native/recovery gates and compact archive.",
   "openGates": [
     "ANA seven ordered recipes (first two present on checked ANA) and three final test intakes; direct shortcut feedback belongs to ANA",
     "Native Node, browser DOM, file://, iframe, focus, storage, CGI Q1–Q4, full regression/check/gate/package/CRC NOT_RUN",
@@ -53,12 +53,13 @@
     "VISUAL17 probe display: 4/4 targeted synthetic page tests PASS; native/full product regression NOT_RUN",
     "EDU13 measurement evidence lifecycle: 5/5 targeted synthetic page tests PASS; native/full product regression NOT_RUN",
     "EDU13 identification lifecycle: 9/9 VISUAL17 synthetic page and 14/14 EDU13 model tests PASS; historical main integration/offline-dom and native/full product acceptance NOT_RUN",
-    "EDU13 three-phase lifecycle 2/2 synthetic tests PASS; native and full product regression NOT_RUN"
+    "EDU13 three-phase lifecycle 2/2 synthetic tests PASS; native and full product regression NOT_RUN",
+    "EDU13 dynamic lifecycle 3/3, model 14/14, VISUAL17 9/9, threephase 2/2 V8 synthetic PASS; historical main integration/offline-dom, native and full product regression NOT_RUN"
   ],
-  "pendingCount": 5,
+  "pendingCount": 7,
   "evidence": {
-    "path": "docs/dts-integration/LAB/carriers/074eb36e9d2dc54dc41f4c11474b0c9a21be75b8/evidence.json",
-    "blob": "0bb0c9ce92c37cba93dd4f911c1a1dd30d040f93"
+    "path": "docs/dts-integration/LAB/carriers/29206f08bbb733b149034bf07346fe0ddd861b5a/evidence.json",
+    "blob": "b350d13a803b8b4f2c4a1a52566df0d139d902f7"
   },
-  "historyBlob": "5ee797798ac9461320649418123a92e5f9da796e"
+  "historyBlob": "abf28dc3ec9b305221ab1be8ccbf95d3a18840ae"
 }
