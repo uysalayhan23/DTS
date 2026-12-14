@@ -4,9 +4,9 @@
   "owner": "Ana dashboard, alt menü bütünleşmesi, navigasyon, ortak depolama, paketleme ve yayın",
   "status": "BUTUNLESIK_ADAY",
   "candidate": {
-    "commit": "12c4a514be0a2b983e055979c5b4c622780a58ba",
-    "tree": "7a03721d68dee7ce48f9f340a698977232b3e7a3",
-    "parent": "d8940706fe671823c05d9eb1a9992d5a4f1b38e3",
+    "commit": "72d6cb9fa1e7f42b83c1d69319c77f956e9cea1c",
+    "tree": "c067591b8d30d0e542b230375059aee2baf3dfab",
+    "parent": "12c4a514be0a2b983e055979c5b4c622780a58ba",
     "status": "BUTUNLESIK_ADAY",
     "included": [
       "ANA R60 8-path overlay",
@@ -72,13 +72,14 @@
       "SEN V103: 8 exact source/test paths, R22/R23 measurement proof, reference/PLC budget, matching and packet replay, consensus interval display; 4 new original suites 51326/51326, 4 existing R23 suites 13663/13663, 6831/6831 independent model checks on identical V102/V103 blob, 92/92 V103 display checks. Other affected regression/native/full open.",
       "SEC 8 exact source/test replacements: anonymous passage-count bounds, ideal charge balance, group membership/identity, wire selection, unit progress/next unstudied navigation, progress import/export and learning tab; four original suites, 36/36 cases, 1323/1323 assertions; eight syntax checks, 29 local script references. Native/full open.",
       "SCALE B99–B110 exact physical metadata plus ANA cache revision: DXF centre diagonal, finite geometry guards, archived member/archive provenance, validated source index, reference comparison and point-pair provenance. V8: 318 B109 independent, 54 original inspector assertions (window adapter), 632 B110 independent; 1004 checks total across intermediate and final source. No new CAD review, zero physical/coordinate credit, full/native NOT_RUN.",
-      "TUTORIAL B41–B48 exact cumulative A23 source plus 3 ANA loader/cache adaptations; 60 unchanged curriculum layer identities against B47 (B48 diff only A23), 56 record applications across 54 distinct IDs; 580 B41–B47 and 82 B48 embedded expected-snapshot fixture checks, 19 final production loader synthetic marker checks, 681 total. All 4 candidate paths read back, 3 cache links and previous SCALE token preserved. Specialist B48 reports 61/61 ordered V8 and 1207/1656 candidates; not independently replayed full registry here. Source topology equivalence, independent full ordered replay, original suites and full/native gates remain open."
+      "TUTORIAL B41–B48 exact cumulative A23 source plus 3 ANA loader/cache adaptations; 60 unchanged curriculum layer identities against B47 (B48 diff only A23), 56 record applications across 54 distinct IDs; 580 B41–B47 and 82 B48 embedded expected-snapshot fixture checks, 19 final production loader synthetic marker checks, 681 total. All 4 candidate paths read back, 3 cache links and previous SCALE token preserved. Specialist B48 reports 61/61 ordered V8 and 1207/1656 candidates; not independently replayed full registry here. Source topology equivalence, independent full ordered replay, original suites and full/native gates remain open.",
+      "LAB latest equals ANA receipt 12e8d75a0fd741cb68e636aef7e71691d762263b; no repeated intake. SEN V104–V107 exact six paths, three added and three replaced; majority proof, persistent group UI, invalid input/decision guards. Seven original suites on final V107: 61278/61278 assertions using V8 with real ANA model dependencies and synthetic DOM/fs/path/assert adapters; majority proof 3426, UI 6087 (1027 decisions, 2227 groups, 13 scenarios), negative 439 (32 cases), budget 10056, match replay 9554, packet proof 17863, reference budget 13853. Five JS syntax checks and six exact candidate blobs. Native and remaining affected regression NOT_RUN."
     ],
     "notPublished": true
   },
-  "history": "docs/dts-integration/ANA/history/12c4a514be0a2b983e055979c5b4c622780a58ba.json",
-  "next": "Compare newest LAB candidate with received source and integrate verified exact changes; then SEN/SEC/SCALE/TUTORIAL. Retain TUTORIAL independent full ordered registry replay, historical count discrepancy, source-topology equivalence, older affected regression, terminal scale consistency, full/check/gate/package/CRC/CGI/Windows gates; no runtime publication.",
-  "deltaCount": 432,
+  "history": "docs/dts-integration/ANA/history/72d6cb9fa1e7f42b83c1d69319c77f956e9cea1c.json",
+  "next": "Compare newest SEC candidate with receipt and integrate verified exact changes; then SCALE/TUTORIAL and newer LAB/SEN. Preserve TUTORIAL independent full ordered registry replay, count discrepancy and topology equivalence, remaining SEN/SEC regression, terminal scale consistency and full/check/lessonGate/package/CRC/CGI/Windows gates; no runtime publication.",
+  "deltaCount": 435,
   "base": {
     "commit": "9aef4d18cc50658548844fa9416f73ebcba7d9e1",
     "tree": "0c6eedd0e6071b2d24c53dcb88a58fb8b3614db5"
@@ -266,6 +267,43 @@
       "scope": "10 changes, 1 addition, 9 replacements; 5478 files, 295 distinct source paths, 320 overlay operations; 6/6 V8 syntax readback; 206 static local references 0 missing; native NOT_RUN"
     },
     "latestIntake": {
+      "candidate": "72d6cb9fa1e7f42b83c1d69319c77f956e9cea1c",
+      "history": "docs/dts-integration/ANA/history/72d6cb9fa1e7f42b83c1d69319c77f956e9cea1c.json",
+      "anchors": [
+        {
+          "path": "dist/sensor-lab-sen14r23-model.js",
+          "sha": "8c1016c16663b3ec247825f669e8be66b9968e0d",
+          "anchor": "docs/dts-integration/ANA/carriers/72d6cb9fa1e7f42b83c1d69319c77f956e9cea1c/8c1016c16663b3ec247825f669e8be66b9968e0d.blob"
+        },
+        {
+          "path": "dist/sensor-lab-sen14r23.html",
+          "sha": "f27199a9d0de878a1fb14e1e350a1033a83268a8",
+          "anchor": "docs/dts-integration/ANA/carriers/72d6cb9fa1e7f42b83c1d69319c77f956e9cea1c/f27199a9d0de878a1fb14e1e350a1033a83268a8.blob"
+        },
+        {
+          "path": "dist/sensor-lab-sen14r23.js",
+          "sha": "d650853b4dc41845a10040ae7d5a0d2b6f506ca2",
+          "anchor": "docs/dts-integration/ANA/carriers/72d6cb9fa1e7f42b83c1d69319c77f956e9cea1c/d650853b4dc41845a10040ae7d5a0d2b6f506ca2.blob"
+        },
+        {
+          "path": "tests/sensor-lab-sen14r23-majority-proof.test.cjs",
+          "sha": "a35969bb627bb7dffb720b8c6fa06f011185792a",
+          "anchor": "docs/dts-integration/ANA/carriers/72d6cb9fa1e7f42b83c1d69319c77f956e9cea1c/a35969bb627bb7dffb720b8c6fa06f011185792a.blob"
+        },
+        {
+          "path": "tests/sensor-lab-sen14r23-majority-ui.test.cjs",
+          "sha": "218299e787329ed9b19a188ae935a063b656b8fd",
+          "anchor": "docs/dts-integration/ANA/carriers/72d6cb9fa1e7f42b83c1d69319c77f956e9cea1c/218299e787329ed9b19a188ae935a063b656b8fd.blob"
+        },
+        {
+          "path": "tests/sensor-lab-sen14r23-majority-negative.test.cjs",
+          "sha": "8de6a0d41e044fc2f24c7a55d87e554fa53eefbc",
+          "anchor": "docs/dts-integration/ANA/carriers/72d6cb9fa1e7f42b83c1d69319c77f956e9cea1c/8de6a0d41e044fc2f24c7a55d87e554fa53eefbc.blob"
+        }
+      ],
+      "scope": "LAB latest equals ANA receipt 12e8d75a0fd741cb68e636aef7e71691d762263b; no repeated intake. SEN V104–V107 exact six paths, three added and three replaced; majority proof, persistent group UI, invalid input/decision guards. Seven original suites on final V107: 61278/61278 assertions using V8 with real ANA model dependencies and synthetic DOM/fs/path/assert adapters; majority proof 3426, UI 6087 (1027 decisions, 2227 groups, 13 scenarios), negative 439 (32 cases), budget 10056, match replay 9554, packet proof 17863, reference budget 13853. Five JS syntax checks and six exact candidate blobs. Native and remaining affected regression NOT_RUN."
+    },
+    "previousIntake": {
       "candidate": "12c4a514be0a2b983e055979c5b4c622780a58ba",
       "history": "docs/dts-integration/ANA/history/12c4a514be0a2b983e055979c5b4c622780a58ba.json",
       "anchors": [
@@ -291,34 +329,17 @@
         }
       ],
       "scope": "TUTORIAL B41–B48 exact cumulative A23 source plus 3 ANA loader/cache adaptations; 60 unchanged curriculum layer identities against B47 (B48 diff only A23), 56 record applications across 54 distinct IDs; 580 B41–B47 and 82 B48 embedded expected-snapshot fixture checks, 19 final production loader synthetic marker checks, 681 total. All 4 candidate paths read back, 3 cache links and previous SCALE token preserved. Specialist B48 reports 61/61 ordered V8 and 1207/1656 candidates; not independently replayed full registry here. Source topology equivalence, independent full ordered replay, original suites and full/native gates remain open."
-    },
-    "previousIntake": {
-      "candidate": "d8940706fe671823c05d9eb1a9992d5a4f1b38e3",
-      "history": "docs/dts-integration/ANA/history/d8940706fe671823c05d9eb1a9992d5a4f1b38e3.json",
-      "anchors": [
-        {
-          "path": "dist/physical-metadata.js",
-          "sha": "eb46e5bfab32d851bf3ea0650e20efd9dfdea609",
-          "anchor": "docs/dts-integration/ANA/carriers/d8940706fe671823c05d9eb1a9992d5a4f1b38e3/eb46e5bfab32d851bf3ea0650e20efd9dfdea609.blob"
-        },
-        {
-          "path": "dist/index.html",
-          "sha": "3d0515a7e093e570e06c5bebb5f64530c4cb4cb1",
-          "anchor": "docs/dts-integration/ANA/carriers/d8940706fe671823c05d9eb1a9992d5a4f1b38e3/3d0515a7e093e570e06c5bebb5f64530c4cb4cb1.blob"
-        }
-      ],
-      "scope": "SCALE B99–B110 exact physical metadata plus ANA cache revision: DXF centre diagonal, finite geometry guards, archived member/archive provenance, validated source index, reference comparison and point-pair provenance. V8: 318 B109 independent, 54 original inspector assertions (window adapter), 632 B110 independent; 1004 checks total across intermediate and final source. No new CAD review, zero physical/coordinate credit, full/native NOT_RUN."
     }
   },
   "received": {
     "LAB": "12e8d75a0fd741cb68e636aef7e71691d762263b",
-    "SEN": "088d87c92f54c48ae95939a26e327474496e0e96",
+    "SEN": "7e755efabe97a24fb9f1bae434e6683b04c78a93",
     "SEC": "779b63fcf3c00c26c5cec932072f412a7cba930c",
     "SCALE": "3fadb5b7ec67ac8d380b7f47288e8ec4fb6c975f",
     "TUTORIAL": "3a633ddee2e4545b578e9da7d34f023fae9d6f2e"
   },
-  "previousCandidate": "d8940706fe671823c05d9eb1a9992d5a4f1b38e3",
-  "overlayOperations": 718,
+  "previousCandidate": "12c4a514be0a2b983e055979c5b4c622780a58ba",
+  "overlayOperations": 724,
   "partialTUTORIAL": null,
   "tutorialReceipt": {
     "source": "3a633ddee2e4545b578e9da7d34f023fae9d6f2e",
