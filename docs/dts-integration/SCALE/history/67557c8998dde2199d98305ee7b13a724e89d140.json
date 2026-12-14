@@ -1,0 +1,102 @@
+{
+  "schema": "dts-lane-handoff-v1",
+  "lane": "SCALE",
+  "status": "ADAY",
+  "base": {
+    "commit": "b2c7d6534a0427d99fafa1db155d1d89fbbb820f",
+    "tree": "076cd1de72c66111366f3b4627f65e412ffe80f4"
+  },
+  "candidate": {
+    "commit": "67557c8998dde2199d98305ee7b13a724e89d140",
+    "tree": "731cdd903ebf63570ce2b0d5d097014211ca872e",
+    "parent": "705fc2c883a0a147f7b9fd7372e1c3974debde5e"
+  },
+  "previousCandidate": "705fc2c883a0a147f7b9fd7372e1c3974debde5e",
+  "previousHistory": "docs/dts-integration/SCALE/history/705fc2c883a0a147f7b9fd7372e1c3974debde5e.json",
+  "scope": "B132: SICK WTB4-3P2161 article 1028099, WTx4-3 potentiometer family drawing in exact model 2024-10-07 manufacturer datasheet mirror p6 visually reviewed; official 2026-07-28 model table p3 visually corroborates 16x39.5x12 mm envelope. Independent documentary rulers 9,28.5,11,11,7.5 mm, M3 designation not drill diameter, no absolute hole coordinates. 5 additive TR/EN metrics and 5 rulers, 74/74 targeted V8 PASS. Other registered records and SVGs preserved; native/full NOT_RUN.",
+  "features": [
+    {
+      "id": "SCALE-B132-SICK-WTB-DOCUMENTARY-RULERS",
+      "count": 5
+    }
+  ],
+  "delta": {
+    "path": "docs/dts-integration/SCALE/carriers/67557c8998dde2199d98305ee7b13a724e89d140/manifest.json",
+    "blob": "bbc856ee1ccd8f12b0f3842aaaa05183481b7fb3"
+  },
+  "incrementalDeltaCount": 1,
+  "preservation": {
+    "manifest": "docs/dts-integration/SCALE/carriers/67557c8998dde2199d98305ee7b13a724e89d140/manifest.json",
+    "previousManifest": "docs/dts-integration/SCALE/carriers/705fc2c883a0a147f7b9fd7372e1c3974debde5e/manifest.json",
+    "scope": "14 cumulative exact carrier entries; B132 one physical-metadata update; previous anchors/history retained."
+  },
+  "tests": {
+    "targeted": {
+      "pass": 74,
+      "total": 74,
+      "replayPath": "docs/dts-integration/SCALE/carriers/67557c8998dde2199d98305ee7b13a724e89d140/B132-regression.js",
+      "replayBlob": "e5a6cf3277ec882ee699b7509de4076eabdc5e40",
+      "oldMetrics": 3,
+      "newMetrics": 8
+    },
+    "native": "NOT_RUN",
+    "full": "NOT_RUN"
+  },
+  "sources": [
+    {
+      "url": "https://cdn.lsicloud.net/kendall/Resources/SICK/SICK_dataSheet_WTB4-3P2161_1028099_en.pdf",
+      "edition": "2024-10-07",
+      "page": 6,
+      "pageImageReviewed": true,
+      "kind": "manufacturer drawing via distributor mirror"
+    },
+    {
+      "url": "https://www.sick.com/media/pdf/6/76/976/dataSheet_WTB4-3P2161_1028099_en.pdf",
+      "edition": "2026-07-28",
+      "page": 3,
+      "pageImageReviewed": true,
+      "kind": "official model envelope corroboration"
+    }
+  ],
+  "sourceReview": "2024 mirror p6 visually reviewed; official 2026 model table p3 visually reviewed; official drawing screenshot inconsistent with extracted page, so only mirror drawing used. No drilling datum.",
+  "toolEvidence": {
+    "sourceReads": 2,
+    "sourceCodeUnits": 710844,
+    "deltaCodeUnits": 3113,
+    "sourceBytes": 359942,
+    "notes": "two development reads, one inventory and one exact transform; filtered outputs; no oversized binary retry"
+  },
+  "ANAComparison": {
+    "candidate": "7f38178e6cfc73d91a610526b75b503b66efa1e7",
+    "source": "cfebdddbe9aab6f41d1f805a8896dfc368da18e4",
+    "B128": "exact",
+    "B123_DXF": "32e9d014134835c8896c8c489212f4062070bc31",
+    "B124_STEP": "401a902170b17e5c3c0e8195b6cfb3c67df29bbb",
+    "B125_gate": "b86b66cb4ee0d515ba699f931dd03b0f0f564e9f",
+    "B125_test": "241e2873f5da9f16a5e4decb4fb4a57d43bf12c6",
+    "B129": "not exact/unknown",
+    "packageAcceptance": "not established",
+    "B130": "not exact/unknown",
+    "B131": "not exact/unknown",
+    "B132": "pending"
+  },
+  "recovery": {
+    "B15": "no new locator; not recovered",
+    "stepZip": "B125 deterministic staging retained; no direct transfer retry",
+    "B131": "prior exact carrier entries preserved; no newly located historical source",
+    "B132": "prior exact carrier entries retained; no newly located historical source"
+  },
+  "dashboard": "no change",
+  "storage": "no change",
+  "offline": "no new dependencies",
+  "package": "ANA owns integration",
+  "openGates": [
+    "native/full",
+    "B15 original ZIP",
+    "direct STEP ZIP transfer",
+    "ANA staging/package acceptance",
+    "physical mounting datum",
+    "independent remote tree/parent"
+  ],
+  "next": "B133: independent manufacturer-backed geometry or evidenced historical recovery; verify ANA reception and package acceptance. LOCKED."
+}
