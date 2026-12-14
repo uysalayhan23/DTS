@@ -4,18 +4,18 @@
   "owner": "1686 dersin kaynak temelli toplu geliştirilmesi",
   "status": "ADAY",
   "candidate": {
-    "commit": "e28eaf343297cfce7d67ed52f812404ac672d14d",
-    "tree": "ac01d474f3368d151a7928461ade5c421ebd079b",
-    "parent": "769fc181f835e44cc0f8739b89161a799ef046f4"
+    "commit": "e52742179e1a378230561eb7801f473e9b3f225b",
+    "tree": "eb4d8f90e7511847e0a4ef00ea19aeb1a66a1674",
+    "parent": "e28eaf343297cfce7d67ed52f812404ac672d14d"
   },
-  "history": "docs/dts-integration/TUTORIAL/history/e28eaf343297cfce7d67ed52f812404ac672d14d.json",
-  "historyBlob": "b4b0283ddd25f800711a06218576b6c7437b4ba9",
+  "history": "docs/dts-integration/TUTORIAL/history/e52742179e1a378230561eb7801f473e9b3f225b.json",
+  "historyBlob": "b8e64d81ffadd79d2dc75f2b3364117f0f9c20b0",
   "deltaCount": 80,
   "reportedUniqueDeveloped": 936,
   "actualSourceComparisonChangedCount": 936,
-  "previousCandidate": "769fc181f835e44cc0f8739b89161a799ef046f4",
+  "previousCandidate": "e28eaf343297cfce7d67ed52f812404ac672d14d",
   "receivedIn": null,
-  "next": "BATCH42: inspect uncounted switching lessons after IGBT, then transducer/sensor lessons in textbook sequence; preserve all gates.",
+  "next": "BATCH43: inspect Temrin 13–15 SCR DC triggering, commutation and AC half-wave lessons against source pp.60–65; preserve acceptance gates.",
   "incrementalDeltaCount": 1,
   "previousReceivedIn": "b64113077970214ac4bfa9dfee53cf796187c14e",
   "preservation": {
@@ -1675,5 +1675,79 @@
       "currentRehash": "PASS"
     },
     "next": "BATCH42: inspect uncounted switching lessons after IGBT, then transducer/sensor lessons in textbook sequence; preserve all gates."
+  },
+  "batch42": {
+    "ids": [
+      "electronic-switching-outline-038",
+      "electronic-switching-outline-039",
+      "electronic-switching-outline-040",
+      "electronic-switching-outline-042",
+      "electronic-switching-outline-043"
+    ],
+    "changedIds": [
+      "electronic-switching-outline-038",
+      "electronic-switching-outline-039",
+      "electronic-switching-outline-040",
+      "electronic-switching-outline-042",
+      "electronic-switching-outline-043"
+    ],
+    "improvedPreviouslyCountedIds": [],
+    "supplementalCandidateCount": 5,
+    "cumulativeSupplementalCandidateCount": 258,
+    "combinedCandidateCount": 1194,
+    "remaining": 462,
+    "sourceBasedAcceptedIncrement": 0,
+    "carrier": "docs/dts-integration/TUTORIAL/carriers/e52742179e1a378230561eb7801f473e9b3f225b/cd33b92b07db0e5f4af02bb2fd8f9a1892c98cf8.blob",
+    "sourceBlob": "cd33b92b07db0e5f4af02bb2fd8f9a1892c98cf8",
+    "manifest": "docs/dts-integration/TUTORIAL/carriers/e52742179e1a378230561eb7801f473e9b3f225b/manifest.json",
+    "previousHistory": "docs/dts-integration/TUTORIAL/history/e28eaf343297cfce7d67ed52f812404ac672d14d.json",
+    "previousHistoryBlob": "b4b0283ddd25f800711a06218576b6c7437b4ba9",
+    "orderedV8": "61/61 PASS; candidate tree exact source identity; full replay and remote candidate source readback PASS",
+    "negativeGuards": "5/5 PASS actual source-derived registry; mutated wire endpoints fail closed",
+    "referenceMath": "3/3 PASS ideal arithmetic only",
+    "idempotence": "PASS",
+    "registryArray": 1655,
+    "registryById": 1656,
+    "priorRegistryUnchangedExcept5": 1651,
+    "protectedFieldsUnchangedFor5": [
+      "project",
+      "steps",
+      "quiz",
+      "pedagogyReview",
+      "practiceGuide",
+      "materials",
+      "summary",
+      "safety"
+    ],
+    "sourceTextChecked": 5,
+    "ownTextbookFiguresInspected": 0,
+    "sourceReference": "Analog-Dijital Elektronik Atölyesi 10 pp.58–59; Library file_00000000282882108a9d91d54bc9417d; text only",
+    "sourceTopologyEquivalenceVerified": false,
+    "native": "NOT_RUN",
+    "findings": [
+      "PNPN and A/K/G distinction",
+      "IL and IH differ; AC commutation requires current below holding threshold and recovery",
+      "Ideal 12 V/120 ohm = 100 mA; 12 V/1 kohm gate upper bound 12 mA, not verified IGT",
+      "Series STOP only; parallel/capacitive/AC methods not modelled",
+      "No ohmmeter; terminal voltage is not pin identification or physical device acceptance"
+    ],
+    "countReconciliation": {
+      "reportedBefore": 1189,
+      "actualUnionBefore": 1015,
+      "reportedAfter": 1194,
+      "actualUnionAfter": 1020,
+      "policy": "Count only IDs outside historical 936 and prior batch IDs; conservative reported count"
+    },
+    "archive": {
+      "file": "DTS_TUTORIAL_ARCHIVE_B12_20261213.txt",
+      "fileId": "file_00000000fc6c81f4be3d882fdd6c941e",
+      "libraryId": "libfile_fde3_f-d31d3e21d38c8191aacd8ad861e85192_117a67bf416081918132743e36ed614d",
+      "bytes": 123431,
+      "sha256": "3dbad103ec6bf2c570d14094d69c7849bdb2eb886c576e893bb8102fc384cc55",
+      "currentRehash": "PASS",
+      "modified": false
+    },
+    "next": "BATCH43: inspect Temrin 13–15 SCR DC triggering, commutation and AC half-wave lessons against source pp.60–65; preserve acceptance gates.",
+    "manifestBlob": "7e9aa14607491b8c5e745a9761f6d3c82ac2c535"
   }
 }
