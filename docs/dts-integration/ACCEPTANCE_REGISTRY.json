@@ -1,7 +1,7 @@
 {
   "schema": "dts-acceptance-v1",
   "owner": "ANA",
-  "candidate": "8e28f10ea8db764b02ddeb824c1c4c98667283e3",
+  "candidate": "0811ae8c11f9ea74f60aed784968eed6988e843d",
   "historical": {
     "R60": "isolated Windows 10/10; see qa/ana-r60-remote/R60-FINAL-ACCEPTANCE.md",
     "LAB": "13755 historical targeted"
@@ -934,6 +934,26 @@
         ],
         "adapterCorrection": "First differential test wrongly assumed B36 comment delimiter; full execution passed. Corrected using exact prior blob prefix boundaries. Both whole and segmented execution passed; product source unchanged."
       }
+    },
+    "ana618": {
+      "LAB": {
+        "suites": 2,
+        "passedSuites": 2,
+        "modelAssertions": 423,
+        "domCases": 6,
+        "passedDomCases": 6,
+        "domAssertions": 50,
+        "assertions": 473,
+        "passedAssertions": 473,
+        "syntax": "8/8",
+        "environment": "Actual original sources in V8 with CommonJS/test/assert/fs/path adapters and original synthetic DOM; not native Node or Windows/Edge.",
+        "native": "NOT_RUN",
+        "dependencies": {
+          "dist/tutorial-labs-wiring.js": "283cd622a2548fa906f442307c6275b4ff58e8ba",
+          "dist/tutorial-labs-wiring-meter-model.js": "d627bdbbee6c690e9f648f976aadc15a15c00a10",
+          "dist/tutorial-labs-terminal-trace-model.js": "87734cdddb5c2a631d526a43e53c4d517b0ba40a"
+        }
+      }
     }
   },
   "gates": {
@@ -945,5 +965,5 @@
     "windowsEdge": "NOT_RUN",
     "publication": "NOT_DONE"
   },
-  "notes": "5523 files; 377 distinct paths; 550 operations; SCALE 1561/1561 targeted V8 checks, 173 definitions. Full/native gates NOT_RUN.\n571 candidate: 5535 files; 390 distinct paths; 571 operations; SEN 12/12 targeted suites, 530392 assertions PASS; full/native gates NOT_RUN.\n582 candidate: 5535 files; 394 distinct paths; 582 operations; SEC 74/74 targeted cases, 10468 assertions; full/native gates NOT_RUN.\n584 candidate: 5535 files; 394 distinct paths; 584 operations; SCALE 1598/1598 targeted V8 checks, 176 definitions; full/native gates NOT_RUN.\n595 candidate: 5537 files; 396 distinct paths; 595 operations; LAB 6/6 targeted V8 suites, 1692/1692 assertions; full/native gates NOT_RUN.\n598 candidate: 5537 files, 396 distinct paths, 598 operations; LAB 309/309 targeted V8 assertions, UI syntax only; native/full gates NOT_RUN.\n605 candidate: 5537 files, 402 distinct paths, 605 operations; TUTORIAL 71/71 limited fixture and guard checks, 6/6 syntax; full ordered loader/native NOT_RUN; shared app/Arduino conflicts open.\n609 candidate: 5537 files, 402 distinct paths, 609 operations; 88/88 limited fixture/guard/source checks. Full ordered loader blocked by tool-call limit. No native/full acceptance; shared ownership source coverage resolved.\n613 candidate: 5537 files, 402 distinct paths, 613 operations; 65/65 exact source identity, 60/60 dynamic curriculum layers, 181/181 actual registry checks; full TUTORIAL source receipt, native/full product acceptance NOT_RUN."
+  "notes": "5523 files; 377 distinct paths; 550 operations; SCALE 1561/1561 targeted V8 checks, 173 definitions. Full/native gates NOT_RUN.\n571 candidate: 5535 files; 390 distinct paths; 571 operations; SEN 12/12 targeted suites, 530392 assertions PASS; full/native gates NOT_RUN.\n582 candidate: 5535 files; 394 distinct paths; 582 operations; SEC 74/74 targeted cases, 10468 assertions; full/native gates NOT_RUN.\n584 candidate: 5535 files; 394 distinct paths; 584 operations; SCALE 1598/1598 targeted V8 checks, 176 definitions; full/native gates NOT_RUN.\n595 candidate: 5537 files; 396 distinct paths; 595 operations; LAB 6/6 targeted V8 suites, 1692/1692 assertions; full/native gates NOT_RUN.\n598 candidate: 5537 files, 396 distinct paths, 598 operations; LAB 309/309 targeted V8 assertions, UI syntax only; native/full gates NOT_RUN.\n605 candidate: 5537 files, 402 distinct paths, 605 operations; TUTORIAL 71/71 limited fixture and guard checks, 6/6 syntax; full ordered loader/native NOT_RUN; shared app/Arduino conflicts open.\n609 candidate: 5537 files, 402 distinct paths, 609 operations; 88/88 limited fixture/guard/source checks. Full ordered loader blocked by tool-call limit. No native/full acceptance; shared ownership source coverage resolved.\n613 candidate: 5537 files, 402 distinct paths, 613 operations; 65/65 exact source identity, 60/60 dynamic curriculum layers, 181/181 actual registry checks; full TUTORIAL source receipt, native/full product acceptance NOT_RUN.\n618 candidate: 5537 files, 402 distinct paths, 618 operations; five exact LAB replacements, 473/473 targeted assertions, 6/6 synthetic DOM cases, native/full NOT_RUN."
 }

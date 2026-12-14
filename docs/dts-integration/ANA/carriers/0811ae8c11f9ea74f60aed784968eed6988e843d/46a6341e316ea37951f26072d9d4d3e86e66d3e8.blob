@@ -1,0 +1,67 @@
+'use strict';
+const {test}=require('node:test'),a=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
+const M=require('../dist/tutorial-labs-wiring-model.js');
+const source=fs.readFileSync(path.join(__dirname,'../dist/tutorial-labs-wiring.js'),'utf8');
+test('Detached motor wire callback cannot remove transformer wire with same id',()=>{
+ class N{constructor(tag){this.tag=tag;this.children=[];this.dataset={};this.style={};this.classList={toggle(){}};this.attrs={};}append(...nodes){this.children.push(...nodes)}replaceChildren(...nodes){this.children=nodes}setAttribute(k,v){this.attrs[k]=v}querySelectorAll(tag){return this.children.flatMap(n=>[...(n.tag===tag?[n]:[]),...n.querySelectorAll(tag)])}}
+ const nodes=new Map(),doc={getElementById(id){if(!nodes.has(id))nodes.set(id,new N('div'));return nodes.get(id)},createElement:t=>new N(t),createElementNS:(_,t)=>new N(t),addEventListener(){}};
+ const w={DTSLabWiring:M};new Function('window','document',source)(w,doc);const q=id=>doc.getElementById(id),pin=id=>q('terminals').querySelectorAll('button').find(b=>b.dataset.terminal===id).onclick();
+ pin('L1');pin('U1');const stale=q('wires').querySelectorAll('button')[0];a.ok(stale);q('transformer-tab').onclick();pin('L');pin('P1');a.equal(q('wire-count').textContent,1);stale.onclick();a.equal(q('wire-count').textContent,1);q('wires').querySelectorAll('button')[0].onclick();a.equal(q('wire-count').textContent,0);q('motor-tab').onclick();a.equal(q('wire-count').textContent,1);
+});
+
+test('Detached terminal callback cannot select a terminal in another or reopened workspace',()=>{
+ class N{constructor(tag){this.tag=tag;this.children=[];this.dataset={};this.style={};this.classList={toggle(){}};this.attrs={};}append(...nodes){this.children.push(...nodes)}replaceChildren(...nodes){this.children=nodes}setAttribute(k,v){this.attrs[k]=v}querySelectorAll(tag){return this.children.flatMap(n=>[...(n.tag===tag?[n]:[]),...n.querySelectorAll(tag)])}}
+ const nodes=new Map(),doc={getElementById(id){if(!nodes.has(id))nodes.set(id,new N('div'));return nodes.get(id)},createElement:t=>new N(t),createElementNS:(_,t)=>new N(t),addEventListener(){}};
+ const w={DTSLabWiring:M};new Function('window','document',source)(w,doc);const q=id=>doc.getElementById(id),pin=id=>q('terminals').querySelectorAll('button').find(b=>b.dataset.terminal===id).onclick();
+
+ const stale=q('terminals').querySelectorAll('button').find(b=>b.dataset.terminal==='L1');q('transformer-tab').onclick();stale.onclick();a.equal(q('selection').textContent,'İlk terminali seç.');pin('L');pin('P1');a.equal(q('wire-count').textContent,1);q('motor-tab').onclick();stale.onclick();a.equal(q('selection').textContent,'İlk terminali seç.');pin('L1');pin('U1');a.equal(q('wire-count').textContent,1);
+});
+
+test('Diagnostic teaching feedback follows actual topology and blocks unsafe virtual circuits',()=>{
+ class N{constructor(tag){this.tag=tag;this.children=[];this.dataset={};this.style={};this.classList={toggle(){}};this.attrs={};}append(...nodes){this.children.push(...nodes)}replaceChildren(...nodes){this.children=nodes}setAttribute(k,v){this.attrs[k]=v}querySelectorAll(tag){return this.children.flatMap(n=>[...(n.tag===tag?[n]:[]),...n.querySelectorAll(tag)])}}
+ const nodes=new Map(),doc={getElementById(id){if(!nodes.has(id))nodes.set(id,new N('div'));return nodes.get(id)},createElement:t=>new N(t),createElementNS:(_,t)=>new N(t),addEventListener(){}};
+ const w={DTSLabWiring:M};new Function('window','document',source)(w,doc);const q=id=>doc.getElementById(id),pin=id=>q('terminals').querySelectorAll('button').find(b=>b.dataset.terminal===id).onclick();
+ const diag=()=>q('diagnostic').textContent,wire=(a,b)=>{pin(a);pin(b)},reset=()=>{q('stop').onclick();q('reset').onclick()};
+ wire('L1','L2');a.ok(diag().includes('farklı kaynak uçları'));a.equal(q('start').disabled,true);
+ reset();for(const [a,b] of [['L1','U1'],['L2','V1'],['L3','W1'],['U2','V2'],['V2','W2']])wire(a,b);a.ok(diag().includes('U_hat / √3'));a.equal(q('start').disabled,false);
+ reset();for(const [a,b] of [['L1','U1'],['L2','V1'],['L3','W1'],['U1','W2'],['V1','U2'],['W1','V2']])wire(a,b);a.ok(diag().includes('anma değerini aşıyor'));a.ok(diag().includes('Yıldızda hat gerilimi / √3'));a.equal(q('start').disabled,true);
+ q('transformer-tab').onclick();wire('L','X1');a.ok(diag().includes('galvanik olarak ayrı'));a.equal(q('start').disabled,true);
+ reset();for(const [a,b] of [['L','P1'],['N','P2'],['A','X1'],['A','Y2'],['B','X2'],['B','Y1']])wire(a,b);a.ok(diag().includes('Nokta polaritelerini karşılaştır'));a.equal(q('start').disabled,true);
+ reset();for(const [a,b] of [['L','P1'],['N','P2'],['A','X1'],['X2','Y2'],['Y1','B']])wire(a,b);a.ok(diag().includes('0 V'));a.equal(q('start').disabled,false);
+});
+
+
+test('Guided RMS prediction cannot be entered live or overwritten after locking',()=>{
+ class N{constructor(tag){this.tag=tag;this.children=[];this.dataset={};this.style={};this.classList={toggle(){}};this.attrs={};this.value='';this.textContent='';}get valueAsNumber(){return this.value===''?NaN:Number(this.value)}append(...nodes){this.children.push(...nodes)}replaceChildren(...nodes){this.children=nodes}setAttribute(k,v){this.attrs[k]=v}querySelectorAll(tag){return this.children.flatMap(n=>[...(n.tag===tag?[n]:[]),...n.querySelectorAll(tag)])}}
+ const nodes=new Map(),doc={getElementById(id){if(!nodes.has(id))nodes.set(id,new N('div'));return nodes.get(id)},createElement:t=>new N(t),createElementNS:(_,t)=>new N(t),addEventListener(){}};
+ const A=require('../dist/tutorial-labs-wiring-tasks-model.js'),w={DTSLabWiring:M,DTSLabWiringTasks:A};new Function('window','document',fs.readFileSync(path.join(__dirname,'../dist/tutorial-labs-wiring-tasks.js'),'utf8'))(w,doc);new Function('window','document',source)(w,doc);
+ const q=id=>doc.getElementById(id),pin=id=>q('terminals').querySelectorAll('button').find(b=>b.dataset.terminal===id).onclick();
+ for(const pair of [['L1','U1'],['L2','V1'],['L3','W1'],['U2','V2'],['V2','W2']])for(const p of pair)pin(p);
+ q('start').onclick();a.equal(q('wt-predict').disabled,true);q('wt-prediction').value='230.94';q('wt-predict').onclick();a.equal(q('wt-capture').disabled,true);
+ q('stop').onclick();a.equal(q('wt-predict').disabled,false);q('wt-prediction').value='230.94';q('wt-predict').onclick();q('wt-prediction').value='400';q('wt-predict').onclick();
+ q('start').onclick();a.equal(q('wt-reset').disabled,true);q('wt-reset').onclick();q('wm-red').value='U1';q('wm-black').value='U2';q('wt-capture').onclick();q('wt-grade').onclick();a.ok(q('wt-state').textContent.includes('Görev başarılı'));
+ q('stop').onclick();q('wt-reset').onclick();a.equal(q('wt-predict').disabled,false);a.equal(q('wt-prediction').value,'');
+});
+
+
+test('Failed recapture and probe changes revoke current repair confirmation without deleting history',()=>{
+ class N{constructor(tag){this.tag=tag;this.children=[];this.dataset={};this.style={};this.classList={toggle(){}};this.attrs={};this.value='';this.textContent='';}get valueAsNumber(){return this.value===''?NaN:Number(this.value)}append(...nodes){this.children.push(...nodes)}replaceChildren(...nodes){this.children=nodes}setAttribute(k,v){this.attrs[k]=v}querySelectorAll(tag){return this.children.flatMap(n=>[...(n.tag===tag?[n]:[]),...n.querySelectorAll(tag)])}}
+ const nodes=new Map(),doc={getElementById(id){if(!nodes.has(id))nodes.set(id,new N('div'));return nodes.get(id)},createElement:t=>new N(t),createElementNS:(_,t)=>new N(t),addEventListener(){}};
+ const A=require('../dist/tutorial-labs-wiring-tasks-model.js'),w={DTSLabWiring:M,DTSLabWiringTasks:A};new Function('window','document',fs.readFileSync(path.join(__dirname,'../dist/tutorial-labs-wiring-tasks.js'),'utf8'))(w,doc);new Function('window','document',source)(w,doc);
+ const q=id=>doc.getElementById(id),pin=id=>q('terminals').querySelectorAll('button').find(b=>b.dataset.terminal===id).onclick();q('wt-fault').value='missing-phase';q('wt-load-fault').onclick();pin('L3');pin('W1');q('wt-diagnosis').value='incomplete';q('wt-diagnose').onclick();q('wt-prediction').value='230.94';q('wt-predict').onclick();q('start').onclick();q('wm-red').value='U1';q('wm-black').value='U2';q('wt-capture').onclick();q('wt-grade').onclick();a.ok(q('wt-fault-state').textContent.includes('Arıza giderildi'));a.equal(q('wt-history').children.length,1);
+ q('wm-black').value='V2';q('wt-capture').onclick();a.equal(q('wt-grade').disabled,true);a.ok(!q('wt-fault-state').textContent.includes('Arıza giderildi'));a.equal(q('wt-history').children.length,1);
+ q('wm-black').value='U2';q('wt-capture').onclick();q('wt-grade').onclick();a.ok(q('wt-fault-state').textContent.includes('Arıza giderildi'));w.DTSLabWiringTasksUI.probesChanged('U1','V2');a.equal(q('wt-grade').disabled,true);a.ok(!q('wt-fault-state').textContent.includes('Arıza giderildi'));a.equal(q('wt-history').children.length,1);
+ q('wm-black').value='U2';q('wt-capture').onclick();q('wt-task').value='aiding';q('wt-grade').onclick();a.equal(q('wt-grade').disabled,true);a.ok(q('wt-state').textContent.includes('geçersiz'));a.equal(q('wt-history').children.length,1);
+});
+
+
+test('Diagnosis alone cannot record an ungraded reading; late diagnosis needs current graded probes',()=>{
+ class N{constructor(tag){this.tag=tag;this.children=[];this.dataset={};this.style={};this.classList={toggle(){}};this.attrs={};this.value='';this.textContent='';}get valueAsNumber(){return this.value===''?NaN:Number(this.value)}append(...nodes){this.children.push(...nodes)}replaceChildren(...nodes){this.children=nodes}setAttribute(k,v){this.attrs[k]=v}querySelectorAll(tag){return this.children.flatMap(n=>[...(n.tag===tag?[n]:[]),...n.querySelectorAll(tag)])}}
+ const nodes=new Map(),doc={getElementById(id){if(!nodes.has(id))nodes.set(id,new N('div'));return nodes.get(id)},createElement:t=>new N(t),createElementNS:(_,t)=>new N(t),addEventListener(){}};
+ const A=require('../dist/tutorial-labs-wiring-tasks-model.js'),w={DTSLabWiring:M,DTSLabWiringTasks:A};new Function('window','document',fs.readFileSync(path.join(__dirname,'../dist/tutorial-labs-wiring-tasks.js'),'utf8'))(w,doc);new Function('window','document',source)(w,doc);
+ const q=id=>doc.getElementById(id),pin=id=>q('terminals').querySelectorAll('button').find(b=>b.dataset.terminal===id).onclick();
+ function begin(){q('stop').onclick();q('wt-fault').value='missing-phase';q('wt-load-fault').onclick();pin('L3');pin('W1');q('wt-prediction').value='230.94';q('wt-predict').onclick();q('start').onclick();q('wm-red').value='U1';q('wm-black').value='U2';q('wt-capture').onclick();}
+ function diagnose(){q('wt-diagnosis').value='incomplete';q('wt-diagnose').onclick();}
+ begin();diagnose();a.equal(q('wt-history').children.length,0);q('wt-grade').onclick();a.equal(q('wt-history').children.length,1);a.ok(q('wt-progress').textContent.includes('Geçmiş rapor'));
+ begin();q('wt-grade').onclick();a.equal(q('wt-hint').disabled,false);q('wt-hint').onclick();a.ok(q('wt-progress').textContent.includes('İpucu: 1/3'));q('wm-black').value='V2';diagnose();a.equal(q('wt-history').children.length,1);a.equal(q('wt-grade').disabled,true);q('wm-black').value='U2';q('wt-capture').onclick();q('wt-grade').onclick();a.equal(q('wt-history').children.length,2);a.equal(q('wt-hint').disabled,true);
+});
