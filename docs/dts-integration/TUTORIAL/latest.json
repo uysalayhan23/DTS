@@ -4,18 +4,18 @@
   "owner": "1686 dersin kaynak temelli toplu geliştirilmesi",
   "status": "ADAY",
   "candidate": {
-    "commit": "918dce1c199ffd639150bf15681fc615e6524397",
-    "tree": "b3882ca48ce876de90cfc0843a583518bc021ee7",
-    "parent": "e1e6913a60c6c20af8229655187dca064016e3c4"
+    "commit": "13c9af3649da1b934588a9888871c93fa9ecb23e",
+    "tree": "4bb619d727e98e661473cd4e1702b29900af6a7a",
+    "parent": "918dce1c199ffd639150bf15681fc615e6524397"
   },
-  "history": "docs/dts-integration/TUTORIAL/history/918dce1c199ffd639150bf15681fc615e6524397.json",
-  "historyBlob": "cc4ac32888824f36c8e1391ccefb26f632fdb5b1",
+  "history": "docs/dts-integration/TUTORIAL/history/13c9af3649da1b934588a9888871c93fa9ecb23e.json",
+  "historyBlob": "14c3ee27044f9ddcf326d9e39cc1be523350eac2",
   "deltaCount": 80,
   "reportedUniqueDeveloped": 936,
   "actualSourceComparisonChangedCount": 936,
-  "previousCandidate": "e1e6913a60c6c20af8229655187dca064016e3c4",
+  "previousCandidate": "918dce1c199ffd639150bf15681fc615e6524397",
   "receivedIn": null,
-  "next": "BATCH36: select remaining uncounted source-based lessons using actual registry and historical union; inspect original textbook and graph; preserve acceptance gates.",
+  "next": "BATCH37: inspect remaining uncounted electronic-component basics and switching outline lessons, original source and actual graphs; preserve all gates.",
   "incrementalDeltaCount": 1,
   "previousReceivedIn": "b64113077970214ac4bfa9dfee53cf796187c14e",
   "preservation": {
@@ -1264,5 +1264,67 @@
       "modified": false
     },
     "next": "BATCH36: select remaining uncounted source-based lessons using actual registry and historical union; inspect original textbook and graph; preserve acceptance gates."
+  },
+  "batch36": {
+    "ids": [
+      "electronic-component-basics-outline-008",
+      "electronic-component-basics-outline-009",
+      "electronic-component-basics-outline-010"
+    ],
+    "changedIds": [
+      "electronic-component-basics-outline-008",
+      "electronic-component-basics-outline-009",
+      "electronic-component-basics-outline-010"
+    ],
+    "supplementalCandidateCount": 3,
+    "cumulativeSupplementalCandidateCount": 228,
+    "combinedCandidateCount": 1164,
+    "remaining": 492,
+    "sourceBasedAcceptedIncrement": 0,
+    "carrier": "docs/dts-integration/TUTORIAL/carriers/13c9af3649da1b934588a9888871c93fa9ecb23e/000070e5aeb6ac79c676ab0db7afedbe6af960ee.blob",
+    "sourceBlob": "000070e5aeb6ac79c676ab0db7afedbe6af960ee",
+    "previousHistory": "docs/dts-integration/TUTORIAL/history/918dce1c199ffd639150bf15681fc615e6524397.json",
+    "previousHistoryBlob": "cc4ac32888824f36c8e1391ccefb26f632fdb5b1",
+    "orderedV8": "61/61 PASS B35 actual ordered source bundles; B36 appended delta executed on actual registry; candidate exact remote readback",
+    "negativeGuards": "3/3 PASS",
+    "idempotence": "PASS",
+    "registryArray": 1655,
+    "registryById": 1656,
+    "priorRegistryUnchangedExcept3": 1653,
+    "protectedFieldsUnchangedFor3": [
+      "project",
+      "steps",
+      "quiz",
+      "pedagogyReview",
+      "practiceGuide",
+      "materials",
+      "summary",
+      "safety"
+    ],
+    "sourceTextChecked": 3,
+    "ownTextbookFiguresInspected": 1,
+    "sourceReference": "Analog-Dijital Elektronik Atölyesi 10, p.23 sections 1.2.3–1.2.5, figure 1.4 inspected",
+    "sourceTopologyEquivalenceVerified": false,
+    "native": "NOT_RUN",
+    "findings": [
+      "SPDT virtual pin labels not universal",
+      "12 V NPN flyback source vs 24 V selector model; static voltmeter cannot measure transient",
+      "F1/F2 both open ambiguity; no contact welding or coil short model"
+    ],
+    "countReconciliation": {
+      "reportedBefore": 1161,
+      "actualUnionBefore": 1163,
+      "reportedAfter": 1164,
+      "actualUnionAfter": 1166,
+      "unresolvedDifference": 2,
+      "policy": "Conservative reported count; three IDs outside prior union"
+    },
+    "archive": {
+      "bytes": 123431,
+      "sha256": "3dbad103ec6bf2c570d14094d69c7849bdb2eb886c576e893bb8102fc384cc55",
+      "currentRehash": "PASS",
+      "modified": false
+    },
+    "next": "BATCH37: inspect remaining uncounted electronic-component basics and switching outline lessons, original source and actual graphs; preserve all gates."
   }
 }
