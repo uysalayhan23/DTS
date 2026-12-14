@@ -1,0 +1,36 @@
+{
+  "schema": "dts-tutorial-carrier-v1",
+  "candidate": {
+    "commit": "769fc181f835e44cc0f8739b89161a799ef046f4",
+    "tree": "41850f6156c42ae778fa528329230de5262a42aa",
+    "parent": "c65d29b45c1acbb361819ed1da1f656e31175659"
+  },
+  "path": "dist/tutorial-a23-practice-repair.js",
+  "previousBlob": "7dbe7b0867ef87bad5253e175876ba81f3da803f",
+  "sourceBlob": "87fdba4b672cbc30f4705d95ebcb37a154bed54e",
+  "carrier": "docs/dts-integration/TUTORIAL/carriers/769fc181f835e44cc0f8739b89161a799ef046f4/87fdba4b672cbc30f4705d95ebcb37a154bed54e.blob",
+  "sourceReadback": "PASS",
+  "comparison": {
+    "ahead": 1,
+    "behind": 0,
+    "changedPaths": [
+      "dist/tutorial-a23-practice-repair.js"
+    ],
+    "additions": 3,
+    "deletions": 0
+  },
+  "tests": {
+    "orderedV8": 61,
+    "treeMatches": 61,
+    "negative": 3,
+    "idempotence": "PASS",
+    "native": "NOT_RUN"
+  },
+  "sourceBundles": [
+    "11e220c034d24ab0786453b8c78735d9c176624e",
+    "bcc41e354c29689f162cb81ddb3159b954a682c3",
+    "2a6260236c82733351423c6ba77d6f70f780d911",
+    "95c1da8b7302489586d19e0c722d41d34ffd8519"
+  ],
+  "bundleNote": "Temporary exact-source staging blobs; reconstruct from candidate tree if unavailable."
+}

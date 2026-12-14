@@ -4,18 +4,18 @@
   "owner": "1686 dersin kaynak temelli toplu geliştirilmesi",
   "status": "ADAY",
   "candidate": {
-    "commit": "c65d29b45c1acbb361819ed1da1f656e31175659",
-    "tree": "fb64f45e3186d6b3ef79a2d9133df39660a8b59c",
-    "parent": "6fac8c161ad14dbf3321863f67fa3efe88ee7bb7"
+    "commit": "769fc181f835e44cc0f8739b89161a799ef046f4",
+    "tree": "41850f6156c42ae778fa528329230de5262a42aa",
+    "parent": "c65d29b45c1acbb361819ed1da1f656e31175659"
   },
-  "history": "docs/dts-integration/TUTORIAL/history/c65d29b45c1acbb361819ed1da1f656e31175659.json",
-  "historyBlob": "fced460c2f4d0c3a402a258a60719f98435e39ff",
+  "history": "docs/dts-integration/TUTORIAL/history/769fc181f835e44cc0f8739b89161a799ef046f4.json",
+  "historyBlob": "763cf37f637619f69510a9b484238828617a2c78",
   "deltaCount": 80,
   "reportedUniqueDeveloped": 936,
   "actualSourceComparisonChangedCount": 936,
-  "previousCandidate": "6fac8c161ad14dbf3321863f67fa3efe88ee7bb7",
+  "previousCandidate": "c65d29b45c1acbb361819ed1da1f656e31175659",
   "receivedIn": null,
-  "next": "BATCH40: source-based FET practical exercises 9–11 (uncounted IDs only), compare actual graph and textbook pages 49–54; preserve gates.",
+  "next": "BATCH41: inspect uncounted electronic-switching IGBT and adjacent switching lessons against textbook pp.55–57 and actual graph; preserve acceptance gates.",
   "incrementalDeltaCount": 1,
   "previousReceivedIn": "b64113077970214ac4bfa9dfee53cf796187c14e",
   "preservation": {
@@ -1537,5 +1537,70 @@
     "next": "BATCH40: source-based FET practical exercises 9–11 (uncounted IDs only), compare actual graph and textbook pages 49–54; preserve gates.",
     "manifest": "docs/dts-integration/TUTORIAL/carriers/c65d29b45c1acbb361819ed1da1f656e31175659/manifest.json",
     "manifestBlob": "46a09389124c3a3bfba8c8eb750edc3d65b439ff"
+  },
+  "batch40": {
+    "ids": [
+      "electronic-switching-outline-034",
+      "electronic-switching-outline-035",
+      "motor-direct-power-outline-021"
+    ],
+    "changedIds": [
+      "electronic-switching-outline-034",
+      "electronic-switching-outline-035",
+      "motor-direct-power-outline-021"
+    ],
+    "supplementalCandidateCount": 3,
+    "cumulativeSupplementalCandidateCount": 248,
+    "combinedCandidateCount": 1184,
+    "remaining": 472,
+    "sourceBasedAcceptedIncrement": 0,
+    "carrier": "docs/dts-integration/TUTORIAL/carriers/769fc181f835e44cc0f8739b89161a799ef046f4/87fdba4b672cbc30f4705d95ebcb37a154bed54e.blob",
+    "sourceBlob": "87fdba4b672cbc30f4705d95ebcb37a154bed54e",
+    "previousHistory": "docs/dts-integration/TUTORIAL/history/c65d29b45c1acbb361819ed1da1f656e31175659.json",
+    "previousHistoryBlob": "fced460c2f4d0c3a402a258a60719f98435e39ff",
+    "orderedV8": "61/61 PASS exact candidate tree identities; B39 baseline and full B40 candidate replay, registry equal to targeted result",
+    "negativeGuards": "3/3 PASS actual prior registry mutated wire endpoint; no partial updates",
+    "referenceMath": "11 ideal reference calculations evaluated; no native measurement",
+    "idempotence": "PASS",
+    "registryArray": 1655,
+    "registryById": 1656,
+    "priorRegistryUnchangedExcept3": 1653,
+    "protectedFieldsUnchangedFor3": [
+      "project",
+      "steps",
+      "quiz",
+      "pedagogyReview",
+      "practiceGuide",
+      "materials",
+      "summary",
+      "safety"
+    ],
+    "sourceTextChecked": 3,
+    "ownTextbookFiguresInspected": 3,
+    "sourceReference": "Analog-Dijital Elektronik Atölyesi 10 pp.49–54, Temrin 9–11; figures 1.29–1.33 inspected on pages 49,51,53; Library file_00000000282882108a9d91d54bc9417d",
+    "sourceTopologyEquivalenceVerified": false,
+    "native": "NOT_RUN",
+    "findings": [
+      "P-JFET/BJT source and N-MOS virtual RC differ; source 1–501 s tau vs model 2 s; ideal threshold delay 2.10 s, not measured",
+      "Source N/P channel continuity test not equivalent to virtual N-channel IRF540N two-voltmeter model; body diode and gate charge diagnostic caveat",
+      "Source analog gate potentiometer and motor flyback diode vs PWM alternative; virtual model lacks separate freewheel diode, motor current/RPM/torsion measurement"
+    ],
+    "countReconciliation": {
+      "reportedBefore": 1181,
+      "actualUnionBefore": 1183,
+      "reportedAfter": 1184,
+      "actualUnionAfter": 1186,
+      "unresolvedDifference": 2,
+      "policy": "Conservative count; three verified IDs outside prior union."
+    },
+    "archive": {
+      "bytes": 123431,
+      "sha256": "3dbad103ec6bf2c570d14094d69c7849bdb2eb886c576e893bb8102fc384cc55",
+      "currentRehash": "PASS",
+      "modified": false
+    },
+    "next": "BATCH41: inspect uncounted electronic-switching IGBT and adjacent switching lessons against textbook pp.55–57 and actual graph; preserve acceptance gates.",
+    "manifest": "docs/dts-integration/TUTORIAL/carriers/769fc181f835e44cc0f8739b89161a799ef046f4/manifest.json",
+    "manifestBlob": "fb820f7c21c0afc988f5db81d52e4ee2507fd45a"
   }
 }
