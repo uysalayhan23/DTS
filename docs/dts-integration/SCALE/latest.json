@@ -4,28 +4,28 @@
   "owner": "Fiziksel ölçüler, terminal geometrisi, kütüphane ve çalışma uzayı oranları",
   "status": "ADAY",
   "candidate": {
-    "commit": "301482c13a1ca67b1b2da911bb5c14c1663805dc",
-    "tree": "c3bdc875d175bd918f32c6be19cb9939491082db",
-    "parent": "c5c2b47171709d622b66e873f17edfdef36f426d"
+    "commit": "8db424237ebfb4f28fb74b0e412d9cf32c8cfee7",
+    "tree": "c08ed495737213d55b2ca4170906f4daf947846b",
+    "parent": "301482c13a1ca67b1b2da911bb5c14c1663805dc"
   },
   "base": {
     "commit": "b2c7d6534a0427d99fafa1db155d1d89fbbb820f",
     "tree": "076cd1de72c66111366f3b4627f65e412ffe80f4"
   },
-  "history": "docs/dts-integration/SCALE/history/301482c13a1ca67b1b2da911bb5c14c1663805dc.json",
-  "historyBlob": "a9713bf3af85f6752f89d3819ffefa6ce352ef0e",
-  "previousCandidate": "c5c2b47171709d622b66e873f17edfdef36f426d",
-  "previousHistory": "docs/dts-integration/SCALE/history/c5c2b47171709d622b66e873f17edfdef36f426d.json",
+  "history": "docs/dts-integration/SCALE/history/8db424237ebfb4f28fb74b0e412d9cf32c8cfee7.json",
+  "historyBlob": "f502086bd481825e520d69098d9388286afdc7a5",
+  "previousCandidate": "301482c13a1ca67b1b2da911bb5c14c1663805dc",
+  "previousHistory": "docs/dts-integration/SCALE/history/301482c13a1ca67b1b2da911bb5c14c1663805dc.json",
   "deltaCount": 10,
   "delta": {
-    "path": "docs/dts-integration/SCALE/carriers/301482c13a1ca67b1b2da911bb5c14c1663805dc/manifest.json",
-    "blob": "f0bca8ed340bc4d03b4f14e099a71dc48ac90407"
+    "path": "docs/dts-integration/SCALE/carriers/8db424237ebfb4f28fb74b0e412d9cf32c8cfee7/manifest.json",
+    "blob": "58fc1cf8214ca41cabbacfedff46041f75c6d8e6"
   },
   "preservation": {
-    "manifest": "docs/dts-integration/SCALE/carriers/301482c13a1ca67b1b2da911bb5c14c1663805dc/manifest.json",
-    "previousManifest": "docs/dts-integration/SCALE/carriers/c5c2b47171709d622b66e873f17edfdef36f426d/manifest.json",
-    "scope": "10 cumulative exact carriers; B101 single incremental source; previous records retained."
+    "manifest": "docs/dts-integration/SCALE/carriers/8db424237ebfb4f28fb74b0e412d9cf32c8cfee7/manifest.json",
+    "previousManifest": "docs/dts-integration/SCALE/carriers/301482c13a1ca67b1b2da911bb5c14c1663805dc/manifest.json",
+    "scope": "10 cumulative exact carriers; B102 single incremental source; previous records retained."
   },
-  "scope": "B101 validates finite numeric DXF raw centre pairs before grid derivation. 18 unchanged actual-source metric/report checks across six views and two locales, 10 isolated actual grid-block cases including missing, duplicate, malformed and nonfinite coordinates, 28/28 PASS. Native/full NOT_RUN; no physical or coordinate credit.",
-  "next": "B102: check actual ANA receipt and continue source-confirmed model or evidenced defect; B15/WAZ5 recovery and full/native gates open."
+  "scope": "B102 validates all five rounded DXF centre grid derived measurements as finite and strictly positive before emission. 18 unchanged actual-source metric/report checks across six views and two locales; 14 isolated actual grid-block assertions including underflow to zero, overflow and degenerate grids; 32/32 PASS. Native/full NOT_RUN; no physical or coordinate credit.",
+  "next": "B103: check actual ANA receipt and continue source-confirmed model or evidenced defect; B15/WAZ5 recovery and full/native gates open."
 }
