@@ -1,0 +1,111 @@
+{
+  "schema": "dts-lane-handoff-v1",
+  "lane": "SCALE",
+  "status": "ADAY",
+  "base": {
+    "commit": "b2c7d6534a0427d99fafa1db155d1d89fbbb820f",
+    "tree": "076cd1de72c66111366f3b4627f65e412ffe80f4"
+  },
+  "candidate": {
+    "commit": "cd0380a05bbe9727b78a335ce22cac334b700207",
+    "tree": "db5c75bbeaf63ab1fc5a0196b8f63954650c4a14",
+    "parent": "169f6f9d33b9bc4cd289366e94919024bbd67363"
+  },
+  "previousCandidate": "169f6f9d33b9bc4cd289366e94919024bbd67363",
+  "previousHistory": "docs/dts-integration/SCALE/history/169f6f9d33b9bc4cd289366e94919024bbd67363.json",
+  "scope": "B147: Siemens 3RV2011-1JA10 main contacts, manufacturer 2026-03-21 p3 visually reviewed. Solid/stranded paired 2×(0.75–2.5), 2×4 mm²; fine stranded end processing 2×(0.5–1.5), 2×(0.75–2.5) mm²; paired AWG 18–14 and 12, M3, PZ2, 0.8–1.2 Nm, shaft diameters 5–6 mm. Five mathematical equivalent circle diameters and two independent tool shaft circles (12× detail). No single limits inferred, pair arrangement, opening or tool clearance; B129/B130/B136 and B146 retained; 149/149 targeted V8 PASS, native/full NOT_RUN.",
+  "features": [
+    {
+      "id": "SCALE-B147-3RV-CONNECTION-REFERENCES",
+      "count": 7
+    }
+  ],
+  "delta": {
+    "path": "docs/dts-integration/SCALE/carriers/cd0380a05bbe9727b78a335ce22cac334b700207/manifest.json",
+    "blob": "eea4f787fd2db17dc2e5b0d3229b580305522c7d"
+  },
+  "incrementalDeltaCount": 1,
+  "preservation": {
+    "manifest": "docs/dts-integration/SCALE/carriers/cd0380a05bbe9727b78a335ce22cac334b700207/manifest.json",
+    "previousManifest": "docs/dts-integration/SCALE/carriers/169f6f9d33b9bc4cd289366e94919024bbd67363/manifest.json",
+    "scope": "14 cumulative exact carrier entries; B147 one physical-metadata update; previous anchors/history retained."
+  },
+  "tests": {
+    "targeted": {
+      "pass": 149,
+      "total": 149,
+      "replayPath": "docs/dts-integration/SCALE/carriers/cd0380a05bbe9727b78a335ce22cac334b700207/B147-regression.js",
+      "replayBlob": "91de2d0642af1eb03914bf87ab9be1397df9c884",
+      "oldMetrics": 51,
+      "newMetrics": 58
+    },
+    "native": "NOT_RUN",
+    "full": "NOT_RUN",
+    "initialFailure": "wrong component id; repaired to thermal-magnetic before candidate"
+  },
+  "sources": [
+    {
+      "url": "https://www.mouser.com/datasheet/3/5917/6/3RV20111JA10_datasheet_en.pdf",
+      "article": "3RV2011-1JA10",
+      "edition": "2026-03-21",
+      "page": 3,
+      "pageImageReviewed": true,
+      "kind": "manufacturer exact article connection table via distributor"
+    }
+  ],
+  "sourceReview": "Page image reviewed. Mathematical equivalents and nominal tool shaft diameters only.",
+  "toolEvidence": {
+    "developmentSourceReads": 6,
+    "deltaCodeUnits": 4690,
+    "sourceBytes": 422695,
+    "notes": "first candidate id failed locally; corrected; no oversized binary retry; source reads filtered"
+  },
+  "ANAComparison": {
+    "candidate": "e7e955f81c0f1387ea432f39b2cc639a6965b280",
+    "source": "83cae654804972ced05b1ebec1a10acf8df6cc7d",
+    "packageAcceptance": "not established",
+    "B147": "not exact; no integration claim",
+    "markers": {
+      "B142": false,
+      "B143": false,
+      "B144": false,
+      "B145": false,
+      "B146": false,
+      "B147": false
+    }
+  },
+  "recovery": {
+    "B15": "no new locator; not recovered",
+    "stepZip": "B125 deterministic staging retained; no direct transfer retry",
+    "B131": "prior exact carrier entries preserved; no newly located historical source",
+    "B132": "prior exact carrier entries retained; no newly located historical source",
+    "B133": "prior exact carrier entries retained; no newly located historical source",
+    "B134": "prior exact carrier entries retained; model diameter distinction recovered from manufacturer manuals; no newly located historical project archive",
+    "B135": "prior exact carrier entries retained; manufacturer drawing dimensions added; no newly located historical project archive",
+    "B136": "prior exact carrier entries retained; manufacturer historical dimension discrepancy recovered; no newly located historical project archive",
+    "B137": "prior exact carrier entries retained; new manufacturer stripping dimension and nominal group width reference; no newly located historical project archive",
+    "B138": "prior exact carrier entries retained; recovered thickness-dependent conditional dimension absent from B63; no newly located historical project archive",
+    "B139": "prior exact carrier entries retained; recovered historical drawing callouts; no newly located historical project archive",
+    "B140": "prior exact carrier entries retained; archived 2016 drawing height and callouts recovered from manufacturer document; no newly located historical project archive",
+    "B141": "prior exact carrier entries retained; archived 17.6 mm drawing width recovered from manufacturer document; no newly located historical project archive",
+    "B142": "prior exact carrier entries retained; archived exact drawing values recovered; no newly located historical project archive",
+    "B143": "prior exact carrier entries retained; independent optical dimensional evidence added; no newly located historical project archive",
+    "B144": "prior exact carrier entries retained; independent manufacturer connection dimension evidence added; no newly located historical project archive",
+    "B145": "prior exact carrier entries retained; independent accessory article evidence added; no newly located historical project archive",
+    "B146": "prior exact carrier entries retained; independent manufacturer paired-conductor group evidence added; no newly located historical project archive",
+    "B147": "14 prior exact carrier entries retained; new source geometry; no newly located historical project archive"
+  },
+  "dashboard": "no change",
+  "storage": "no change",
+  "offline": "no new dependencies",
+  "package": "ANA owns integration",
+  "openGates": [
+    "native/full",
+    "B15 original ZIP",
+    "direct STEP ZIP transfer",
+    "ANA staging/package acceptance",
+    "physical mounting datum",
+    "independent remote tree/parent"
+  ],
+  "next": "B148: independent manufacturer-backed geometry or evidenced historical recovery; ANA package acceptance open. LOCKED."
+}
