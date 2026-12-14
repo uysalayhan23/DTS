@@ -1,0 +1,26 @@
+{
+  "schema": "dts-lab-targeted-evidence-v1",
+  "candidate": {
+    "commit": "e1cbfcbf91e5a6d6bd5be3fe4b174c28f07cf9d0",
+    "tree": "ec93f5fc6cd1223c57b84e1be034755fa35ec5fa",
+    "parent": "2e9e007f489fe4303b831fe21910af4916e722d5"
+  },
+  "base": {
+    "commit": "2e9e007f489fe4303b831fe21910af4916e722d5",
+    "tree": "3b591519af748b41ee59b990a394567156fd0852"
+  },
+  "method": "Actual wiring, meter and task models; synthetic DOM in V8",
+  "baseline": {
+    "failed": "prior attempt rejected"
+  },
+  "patched": {
+    "modelAssertionsPassed": 357,
+    "domTestsPassed": 6,
+    "checks": "old attempt, prior inspection, prior live capture, prior comparison, cross-bench identity and current evidence accepted"
+  },
+  "sourceReadback": {
+    "passed": 2,
+    "total": 2
+  },
+  "native": "NOT_RUN"
+}
