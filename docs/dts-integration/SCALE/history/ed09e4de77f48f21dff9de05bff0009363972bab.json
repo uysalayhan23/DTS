@@ -1,0 +1,96 @@
+{
+  "schema": "dts-lane-handoff-v1",
+  "lane": "SCALE",
+  "status": "ADAY",
+  "base": {
+    "commit": "b2c7d6534a0427d99fafa1db155d1d89fbbb820f",
+    "tree": "076cd1de72c66111366f3b4627f65e412ffe80f4"
+  },
+  "candidate": {
+    "commit": "ed09e4de77f48f21dff9de05bff0009363972bab",
+    "tree": "b03de55407020c5eedd6f00b3177c2713fbaa3fd",
+    "parent": "46fa3acdd8748a775d0723286a3649dbcf583990"
+  },
+  "previousCandidate": "46fa3acdd8748a775d0723286a3649dbcf583990",
+  "previousHistory": "docs/dts-integration/SCALE/history/46fa3acdd8748a775d0723286a3649dbcf583990.json",
+  "scope": "B129 exact-model Siemens 3RV2011-1JA10 datasheet 2026-03-21 p3: six voltage/adjacent-part spacing contexts, 400/500 V 9 mm side and 30 mm up/down; 690 V 30 mm side and 50 mm up/down; only 690 V documents zero forward/backward, lower voltage values unspecified. Side-by-side lateral-only zero separately. 35 metrics including derived front reference 63x157 and 105x197 mm. Existing 45x97x97 envelope and electrical behaviour preserved. 254 feature +31 parity =285/285 JS PASS. No fit or mounting certification; page screenshot unavailable, table text only. ANA B128 exact physical source plus B123/B124 CAD and two B125 staging files received.",
+  "features": [
+    {
+      "id": "SCALE-B129-3RV-VOLTAGE-SPACING-REFERENCE",
+      "count": 6
+    }
+  ],
+  "delta": {
+    "path": "docs/dts-integration/SCALE/carriers/ed09e4de77f48f21dff9de05bff0009363972bab/manifest.json",
+    "blob": "a6b7555aaec8075357ef7fa50775944000d83636"
+  },
+  "incrementalDeltaCount": 1,
+  "preservation": {
+    "manifest": "docs/dts-integration/SCALE/carriers/ed09e4de77f48f21dff9de05bff0009363972bab/manifest.json",
+    "previousManifest": "docs/dts-integration/SCALE/carriers/46fa3acdd8748a775d0723286a3649dbcf583990/manifest.json",
+    "scope": "14 cumulative entries, one updated physical-metadata source; prior anchors/history retained"
+  },
+  "tests": {
+    "newChecks": {
+      "pass": 254,
+      "total": 254
+    },
+    "parity": {
+      "pass": 31,
+      "total": 31
+    },
+    "native": "NOT_RUN",
+    "full": "NOT_RUN"
+  },
+  "sources": [
+    {
+      "url": "https://www.mouser.com/datasheet/3/5917/6/3RV20111JA10_datasheet_en.pdf",
+      "page": 3,
+      "edition": "2026-03-21"
+    },
+    {
+      "url": "https://simplicityhub.siemens.com/my/en/products/sirius-circuit-breaker-size-s00-for-motor-protection-class-10-a-release-710-a-n-prod0000101718",
+      "kind": "manufacturer corroboration"
+    }
+  ],
+  "sourceReview": "manufacturer table text retrieved through distributor mirror; screenshot failed; no visual contour review",
+  "toolEvidence": {
+    "startupReads": 16,
+    "startupCodeUnits": 463767,
+    "developmentReads": 3,
+    "developmentCodeUnits": 1033395,
+    "anaAssetReads": 4,
+    "anaAssetCodeUnits": 3806477,
+    "deltaCodeUnits": 4618,
+    "sourceBytes": 350431,
+    "notes": "one repeated source read; separate delivery readback; no oversized binary retry"
+  },
+  "ANAComparison": {
+    "candidate": "9d238d4216b1816c9b2facd31591e55bd765e570",
+    "source": "cfebdddbe9aab6f41d1f805a8896dfc368da18e4",
+    "B128": "exact",
+    "B123_DXF": "32e9d014134835c8896c8c489212f4062070bc31",
+    "B124_STEP": "401a902170b17e5c3c0e8195b6cfb3c67df29bbb",
+    "B125_gate": "b86b66cb4ee0d515ba699f931dd03b0f0f564e9f",
+    "B125_test": "241e2873f5da9f16a5e4decb4fb4a57d43bf12c6",
+    "B129": "pending",
+    "packageAcceptance": "not established"
+  },
+  "recovery": {
+    "B15": "no new locator; not recovered",
+    "stepZip": "B125 deterministic staging retained; no direct transfer retry"
+  },
+  "dashboard": "no change",
+  "storage": "no change",
+  "offline": "no new dependencies",
+  "package": "ANA owns integration",
+  "openGates": [
+    "native/full",
+    "B15 original ZIP",
+    "direct STEP ZIP transfer",
+    "ANA staging/package acceptance",
+    "physical mounting datum",
+    "independent remote tree/parent"
+  ],
+  "next": "B130: independent source-backed new material geometry or evidenced historical recovery; verify ANA B129 receipt and package acceptance without repeating oversized transfer. LOCKED."
+}

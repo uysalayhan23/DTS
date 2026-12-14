@@ -4,28 +4,28 @@
   "owner": "Fiziksel ölçüler, terminal geometrisi, kütüphane ve çalışma uzayı oranları",
   "status": "ADAY",
   "candidate": {
-    "commit": "46fa3acdd8748a775d0723286a3649dbcf583990",
-    "tree": "f2f2ab2bcbfda838dac6ddb738d61a8c072e5c9f",
-    "parent": "5098c4d2eb792d5b07b6568a3b2d0eddd61c3098"
+    "commit": "ed09e4de77f48f21dff9de05bff0009363972bab",
+    "tree": "b03de55407020c5eedd6f00b3177c2713fbaa3fd",
+    "parent": "46fa3acdd8748a775d0723286a3649dbcf583990"
   },
   "base": {
     "commit": "b2c7d6534a0427d99fafa1db155d1d89fbbb820f",
     "tree": "076cd1de72c66111366f3b4627f65e412ffe80f4"
   },
-  "history": "docs/dts-integration/SCALE/history/46fa3acdd8748a775d0723286a3649dbcf583990.json",
-  "historyBlob": "be827941196baa5bd13004b80e7f7e7b193873e3",
-  "previousCandidate": "5098c4d2eb792d5b07b6568a3b2d0eddd61c3098",
-  "previousHistory": "docs/dts-integration/SCALE/history/5098c4d2eb792d5b07b6568a3b2d0eddd61c3098.json",
+  "history": "docs/dts-integration/SCALE/history/ed09e4de77f48f21dff9de05bff0009363972bab.json",
+  "historyBlob": "dcff931f94688dcebf8406e175f84bc7d193534a",
+  "previousCandidate": "46fa3acdd8748a775d0723286a3649dbcf583990",
+  "previousHistory": "docs/dts-integration/SCALE/history/46fa3acdd8748a775d0723286a3649dbcf583990.json",
   "deltaCount": 14,
   "delta": {
-    "path": "docs/dts-integration/SCALE/carriers/46fa3acdd8748a775d0723286a3649dbcf583990/manifest.json",
-    "blob": "91d5ab04ccd86b73b305183db7c4475470f14ec4"
+    "path": "docs/dts-integration/SCALE/carriers/ed09e4de77f48f21dff9de05bff0009363972bab/manifest.json",
+    "blob": "a6b7555aaec8075357ef7fa50775944000d83636"
   },
   "preservation": {
-    "manifest": "docs/dts-integration/SCALE/carriers/46fa3acdd8748a775d0723286a3649dbcf583990/manifest.json",
-    "previousManifest": "docs/dts-integration/SCALE/carriers/5098c4d2eb792d5b07b6568a3b2d0eddd61c3098/manifest.json",
-    "scope": "14 cumulative entries, one updated physical-metadata source; previous anchors/history retained"
+    "manifest": "docs/dts-integration/SCALE/carriers/ed09e4de77f48f21dff9de05bff0009363972bab/manifest.json",
+    "previousManifest": "docs/dts-integration/SCALE/carriers/46fa3acdd8748a775d0723286a3649dbcf583990/manifest.json",
+    "scope": "14 cumulative entries, one updated physical-metadata source; prior anchors/history retained"
   },
-  "scope": "B128 exact-model Siemens 3RT2016-1BB41 manufacturer spacing table p5 (2025-10-31): distinct side-by-side, grounded and live-part spacing contexts, three front diagrams, independent forward spacing, 18 metrics including derived 45/57/57 mm widths and 78 mm height; no fit/collision certification or physical binding. 126 feature + 31 parity = 157/157 JS PASS. Screenshot unavailable; table text only. ANA B121 exact physical source; later intake pending.",
-  "next": "B129: source-backed new material geometry or evidenced historical recovery; verify ANA receipt; preserve B128 contexts and LOCKED. No repeat oversized transfer."
+  "scope": "B129 exact-model Siemens 3RV2011-1JA10 datasheet 2026-03-21 p3: six voltage/adjacent-part spacing contexts, 400/500 V 9 mm side and 30 mm up/down; 690 V 30 mm side and 50 mm up/down; only 690 V documents zero forward/backward, lower voltage values unspecified. Side-by-side lateral-only zero separately. 35 metrics including derived front reference 63x157 and 105x197 mm. Existing 45x97x97 envelope and electrical behaviour preserved. 254 feature +31 parity =285/285 JS PASS. No fit or mounting certification; page screenshot unavailable, table text only. ANA B128 exact physical source plus B123/B124 CAD and two B125 staging files received.",
+  "next": "B130: independent source-backed new material geometry or evidenced historical recovery; verify ANA B129 receipt and package acceptance without repeating oversized transfer. LOCKED."
 }
