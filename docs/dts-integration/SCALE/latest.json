@@ -4,28 +4,28 @@
   "owner": "Fiziksel ölçüler, terminal geometrisi, kütüphane ve çalışma uzayı oranları",
   "status": "ADAY",
   "candidate": {
-    "commit": "9bb68aeb558eab3c2f474b6de97352075a040102",
-    "tree": "8ae6c18f42a93ed6afbfcf818e7c3121af33766b",
-    "parent": "fe8cb70765f6d8d3c680ed795f9b400c5a3de697"
+    "commit": "3610c8a2cbdf957c28a37f8393a3c8646aee2955",
+    "tree": "b6acfc9de847fa1a0f7d9edd2b8b434a00154607",
+    "parent": "9bb68aeb558eab3c2f474b6de97352075a040102"
   },
   "base": {
     "commit": "b2c7d6534a0427d99fafa1db155d1d89fbbb820f",
     "tree": "076cd1de72c66111366f3b4627f65e412ffe80f4"
   },
-  "history": "docs/dts-integration/SCALE/history/9bb68aeb558eab3c2f474b6de97352075a040102.json",
-  "historyBlob": "3310d6547b23fcbd75971a88753a11b01457acb0",
-  "previousCandidate": "fe8cb70765f6d8d3c680ed795f9b400c5a3de697",
-  "previousHistory": "docs/dts-integration/SCALE/history/fe8cb70765f6d8d3c680ed795f9b400c5a3de697.json",
-  "deltaCount": 12,
+  "history": "docs/dts-integration/SCALE/history/3610c8a2cbdf957c28a37f8393a3c8646aee2955.json",
+  "historyBlob": "1475128836dc88a67bb008735d5d1ee12996eba9",
+  "previousCandidate": "9bb68aeb558eab3c2f474b6de97352075a040102",
+  "previousHistory": "docs/dts-integration/SCALE/history/9bb68aeb558eab3c2f474b6de97352075a040102.json",
+  "deltaCount": 14,
   "delta": {
-    "path": "docs/dts-integration/SCALE/carriers/9bb68aeb558eab3c2f474b6de97352075a040102/manifest.json",
-    "blob": "0b6a55e4c7b76c1b92047db3c22215dafb6d3ee3"
+    "path": "docs/dts-integration/SCALE/carriers/3610c8a2cbdf957c28a37f8393a3c8646aee2955/manifest.json",
+    "blob": "a0489c6124266b96fdc3cc4687d2ebd8392972c4"
   },
   "preservation": {
-    "manifest": "docs/dts-integration/SCALE/carriers/9bb68aeb558eab3c2f474b6de97352075a040102/manifest.json",
-    "previousManifest": "docs/dts-integration/SCALE/carriers/fe8cb70765f6d8d3c680ed795f9b400c5a3de697/manifest.json",
-    "scope": "12 cumulative exact carriers; B124 adds original STEP, preserving B123 DXF, compressed archive and restoration script."
+    "manifest": "docs/dts-integration/SCALE/carriers/3610c8a2cbdf957c28a37f8393a3c8646aee2955/manifest.json",
+    "previousManifest": "docs/dts-integration/SCALE/carriers/9bb68aeb558eab3c2f474b6de97352075a040102/manifest.json",
+    "scope": "14 cumulative exact carriers; B125 two standalone QA/pre-package proposal scripts, no shared package integration or runtime changes."
   },
-  "scope": "B124 restores exact original 3,701,014-byte WAZ5 STEP at candidate runtime path via ASCII-preserving UTF-8 Git blob. CRC32, exact historical Git SHA, candidate path readback verified. B123 DXF and compressed archive retained. Deterministic STEP ZIP locally recoverable; direct 4,934,856-character Base64 request failed HTTP/2 body error. ANA B121 exact source confirmed; B122–B124 pending. Native/full NOT_RUN; no new physical credit.",
-  "next": "B125: prioritize remaining B15 historical source recovery or package-ready deterministic STEP ZIP delivery with a genuinely different supported transport; avoid repeating failed oversized requests. Verify ANA receipt; preserve LOCKED."
+  "scope": "B125 adds standalone offline staging pre-package gate using recovered B123 DXF and B124 STEP; verifies exact identities and all six DXF member hashes, generates historical byte-exact STEP ZIP only with --prepare, no overwrite, no symlink redirects, same-directory atomic no-replace link, deterministic JSON receipt. 18/18 local Linux unittest PASS. Native Windows/full NOT_RUN; unsupported hard-link filesystem fails closed. B15 original archive still unavailable; new Git commit-name search returned zero. No oversized upload retry. ANA B121 exact source confirmed; B122–B125 pending; raw STEP/DXF absent from checked ANA candidate. Direct STEP ZIP Git blob remains blocked. No product activation or coordinate credit.",
+  "next": "B126: investigate open historical B15 evidence with a different grounded route, or develop next independently sourced material geometry; coordinate actual ANA staging acceptance of B125 gate. Do not repeat oversized ZIP upload or unchanged tests. LOCKED."
 }

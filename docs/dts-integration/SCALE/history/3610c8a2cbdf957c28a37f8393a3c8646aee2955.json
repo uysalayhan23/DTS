@@ -1,0 +1,73 @@
+{
+  "schema": "dts-lane-handoff-v1",
+  "lane": "SCALE",
+  "status": "ADAY",
+  "base": {
+    "commit": "b2c7d6534a0427d99fafa1db155d1d89fbbb820f",
+    "tree": "076cd1de72c66111366f3b4627f65e412ffe80f4"
+  },
+  "candidate": {
+    "commit": "3610c8a2cbdf957c28a37f8393a3c8646aee2955",
+    "tree": "b6acfc9de847fa1a0f7d9edd2b8b434a00154607",
+    "parent": "9bb68aeb558eab3c2f474b6de97352075a040102"
+  },
+  "previousCandidate": "9bb68aeb558eab3c2f474b6de97352075a040102",
+  "previousHistory": "docs/dts-integration/SCALE/history/9bb68aeb558eab3c2f474b6de97352075a040102.json",
+  "scope": "B125 adds standalone offline staging pre-package gate using recovered B123 DXF and B124 STEP; verifies exact identities and all six DXF member hashes, generates historical byte-exact STEP ZIP only with --prepare, no overwrite, no symlink redirects, same-directory atomic no-replace link, deterministic JSON receipt. 18/18 local Linux unittest PASS. Native Windows/full NOT_RUN; unsupported hard-link filesystem fails closed. B15 original archive still unavailable; new Git commit-name search returned zero. No oversized upload retry. ANA B121 exact source confirmed; B122–B125 pending; raw STEP/DXF absent from checked ANA candidate. Direct STEP ZIP Git blob remains blocked. No product activation or coordinate credit.",
+  "features": [
+    {
+      "id": "SCALE-B125-WAZ5-PACKAGE-PREFLIGHT",
+      "count": 1
+    }
+  ],
+  "delta": {
+    "path": "docs/dts-integration/SCALE/carriers/3610c8a2cbdf957c28a37f8393a3c8646aee2955/manifest.json",
+    "blob": "a0489c6124266b96fdc3cc4687d2ebd8392972c4"
+  },
+  "incrementalDeltaCount": 2,
+  "preservation": {
+    "manifest": "docs/dts-integration/SCALE/carriers/3610c8a2cbdf957c28a37f8393a3c8646aee2955/manifest.json",
+    "previousManifest": "docs/dts-integration/SCALE/carriers/9bb68aeb558eab3c2f474b6de97352075a040102/manifest.json",
+    "scope": "14 cumulative exact carriers; B125 two standalone QA/pre-package proposal scripts, no shared package integration or runtime changes."
+  },
+  "tests": {
+    "localLinuxUnittest": {
+      "pass": 18,
+      "total": 18
+    },
+    "candidateScriptReadback": "2/2 PASS",
+    "nativeWindows": "NOT_RUN",
+    "full": "NOT_RUN"
+  },
+  "toolEvidence": {
+    "startupReads": 16,
+    "startupCodeUnits": 417543,
+    "sourceBytes": 10461,
+    "binaryOversizeRetries": 0,
+    "notes": "candidate scripts locally generated and tested against exact archived CAD; transfer compact source; no repeated large binary transfer"
+  },
+  "ANAComparison": {
+    "candidate": "ee6fe21237d112047fe9d02263eb9b0345eb10e8",
+    "source": "5d7d19c06168f0c4b09f0595ab45bd64f6de4af9",
+    "B121": "exact source received",
+    "B122_B125": "pending",
+    "rawCadPaths": "both 404"
+  },
+  "recovery": {
+    "historicalB15": "commit search \"Butunlesme-15\" returned 0; original archive not recovered",
+    "stepZip": "deterministic local materialization only; no direct remote blob"
+  },
+  "dashboard": "no change",
+  "storage": "no change",
+  "offline": "stdlib gate, explicit --prepare, staging only",
+  "package": "ANA owns integration; no shared packager or links changed",
+  "openGates": [
+    "native/full",
+    "original B15 ZIP",
+    "direct STEP ZIP Git transfer",
+    "ANA staging integration and package/links",
+    "physical binding",
+    "independent remote tree/parent"
+  ],
+  "next": "B126: investigate open historical B15 evidence with a different grounded route, or develop next independently sourced material geometry; coordinate actual ANA staging acceptance of B125 gate. Do not repeat oversized ZIP upload or unchanged tests. LOCKED."
+}
