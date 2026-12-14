@@ -4,23 +4,23 @@
   "owner": "1686 dersin kaynak temelli toplu geliştirilmesi",
   "status": "ADAY",
   "candidate": {
-    "commit": "b4c765b19cd26fe5e3eed13620c357f66afa002f",
-    "tree": "4b307120f2b486f59d621652f25d9268b5d0ed64",
-    "parent": "1b91d5fffd3243ac61b760df344d13007dde023f"
+    "commit": "0aef738e5590c2fbce0dc6962f8ae7db16398d49",
+    "tree": "da589f9fd7455032d555bcdf36441853887220d9",
+    "parent": "b4c765b19cd26fe5e3eed13620c357f66afa002f"
   },
-  "history": "docs/dts-integration/TUTORIAL/history/b4c765b19cd26fe5e3eed13620c357f66afa002f.json",
-  "historyBlob": "866a199f0b3a16596247007be506d55eaac4df19",
+  "history": "docs/dts-integration/TUTORIAL/history/0aef738e5590c2fbce0dc6962f8ae7db16398d49.json",
+  "historyBlob": "d7bd41e41cb67480286f6b2c4cf60e19dd4a71dc",
   "deltaCount": 80,
   "reportedUniqueDeveloped": 936,
   "actualSourceComparisonChangedCount": 936,
-  "previousCandidate": "1b91d5fffd3243ac61b760df344d13007dde023f",
+  "previousCandidate": "b4c765b19cd26fe5e3eed13620c357f66afa002f",
   "receivedIn": null,
-  "next": "B60: işlemsel yükselteç öğretici analitik API'sinin kullanıcıya görünür güvenli kullanımını ve evirmeyen yükselteç/gerilim izleyici kaynak-model ayrımını geliştir; digital-logic-apps-outline-044 özgün kaynak eşlemesi ve tüm açık kabul kapıları korunur.",
+  "next": "B61: karşılaştırıcı dersinin gerçek kaynak-model ayrımı ve eşik/polarite analitik örnekleri; açık digital-logic-apps-outline-044 özgün kaynak eşlemesi korunur.",
   "incrementalDeltaCount": 1,
   "previousReceivedIn": "b64113077970214ac4bfa9dfee53cf796187c14e",
   "preservation": {
-    "previousHistory": "docs/dts-integration/TUTORIAL/history/1b91d5fffd3243ac61b760df344d13007dde023f.json",
-    "previousHistoryBlob": "b31c9ebdba87fd29cb878791d6a06403f1c63970",
+    "previousHistory": "docs/dts-integration/TUTORIAL/history/b4c765b19cd26fe5e3eed13620c357f66afa002f.json",
+    "previousHistoryBlob": "866a199f0b3a16596247007be506d55eaac4df19",
     "priorRecovery": {
       "manifest": "docs/dts-integration/TUTORIAL/carriers/a65defa06b6e17502e3e13a9175a3ecf12bbfe4e/manifest.json",
       "manifestBlob": "12e7ec8e445dfc10c7791962bed891e0ca43e820",
@@ -236,6 +236,12 @@
       "manifest": "docs/dts-integration/TUTORIAL/carriers/b4c765b19cd26fe5e3eed13620c357f66afa002f/manifest.json",
       "sourceBlob": "0fda8fb31b35a17b0b4bc4fc89f0aa0c91079121",
       "manifestBlob": "a2e32e9a53ab1732f90e0cfdf5d969090220059d"
+    },
+    "batch60": {
+      "carrier": "docs/dts-integration/TUTORIAL/carriers/0aef738e5590c2fbce0dc6962f8ae7db16398d49/479f07bedcf7b0d0abd8b10fb4d43bbfb6360c62.blob",
+      "manifest": "docs/dts-integration/TUTORIAL/carriers/0aef738e5590c2fbce0dc6962f8ae7db16398d49/manifest.json",
+      "sourceBlob": "479f07bedcf7b0d0abd8b10fb4d43bbfb6360c62",
+      "manifestBlob": "8d294e4ad85650b11f277f119f307f92f6bbf10b"
     }
   },
   "batch03": {
@@ -2992,5 +2998,99 @@
     },
     "next": "B60: işlemsel yükselteç öğretici analitik API'sinin kullanıcıya görünür güvenli kullanımını ve evirmeyen yükselteç/gerilim izleyici kaynak-model ayrımını geliştir; digital-logic-apps-outline-044 özgün kaynak eşlemesi ve tüm açık kabul kapıları korunur.",
     "manifestBlob": "a2e32e9a53ab1732f90e0cfdf5d969090220059d"
+  },
+  "batch60": {
+    "ids": [],
+    "changedIds": [
+      "opamp-apps-src-01",
+      "opamp-apps-src-02",
+      "opamp-apps-src-03",
+      "opamp-apps-src-04",
+      "opamp-apps-src-05"
+    ],
+    "improvedPreviouslyCountedIds": [
+      "opamp-apps-src-01",
+      "opamp-apps-src-02",
+      "opamp-apps-src-03",
+      "opamp-apps-src-04",
+      "opamp-apps-src-05"
+    ],
+    "supplementalCandidateCount": 0,
+    "cumulativeSupplementalCandidateCount": 276,
+    "combinedCandidateCount": 1212,
+    "remaining": 444,
+    "sourceBasedAcceptedIncrement": 0,
+    "countNote": "Five existing IDs improved; no duplicate count or final source acceptance.",
+    "carrier": "docs/dts-integration/TUTORIAL/carriers/0aef738e5590c2fbce0dc6962f8ae7db16398d49/479f07bedcf7b0d0abd8b10fb4d43bbfb6360c62.blob",
+    "sourceBlob": "479f07bedcf7b0d0abd8b10fb4d43bbfb6360c62",
+    "manifest": "docs/dts-integration/TUTORIAL/carriers/0aef738e5590c2fbce0dc6962f8ae7db16398d49/manifest.json",
+    "previousHistory": "docs/dts-integration/TUTORIAL/history/b4c765b19cd26fe5e3eed13620c357f66afa002f.json",
+    "previousHistoryBlob": "866a199f0b3a16596247007be506d55eaac4df19",
+    "orderedV8": "61/61 exact B59 path/blob identities and 61/61 B60 ordered source execution",
+    "targetedTotal": "26/26 PASS",
+    "checks": [
+      "61 ordered layers",
+      "B58/B59 retained",
+      "registry counts",
+      "B60 applied",
+      "five lesson source fields protected",
+      "all other records identical",
+      "array IDs unchanged",
+      "B21 B22 evidence preserved",
+      "no native claims",
+      "noninverting gain and DC",
+      "noninverting clipping",
+      "AC centered above ground",
+      "zero offset clips",
+      "follower unity",
+      "headroom explicitly applied",
+      "zero R rejected",
+      "negative Vpp rejected",
+      "invalid rails rejected",
+      "invalid kind rejected",
+      "idempotent",
+      "guard wire",
+      "guard resistance",
+      "guard count",
+      "guard B59",
+      "five existing coach HTML outputs show examples",
+      "neighbor comparator has no B60 text"
+    ],
+    "candidateTreeDiff": {
+      "before": 4928,
+      "after": 4928,
+      "nonTreeChanged": [
+        "dist/tutorial-a23-practice-repair.js"
+      ],
+      "nonTruncated": true
+    },
+    "suffixBlob": "3f1df9f5fe11fec41242071ce6ffbc55d32585cf",
+    "rendererBlob": "e646b041fd10ed77969b2259ec463255abb8c9ae",
+    "sourceReference": "Existing B21/B22 textbook-reference evidence retained, actual LM358P project values and pin topology checked. Calculated hypothetical examples, not actual generator settings; no new textbook page verification.",
+    "native": "NOT_RUN",
+    "physical": "NOT_RUN",
+    "browser": "NOT_RUN",
+    "userVisibleUI": "PASS in actual coach noteHtml source harness; test-only export and document-ready stub; real Windows/Edge rendering NOT_RUN",
+    "toolEvidence": {
+      "preflight": {
+        "calls": 18,
+        "receivedContentCharacters": 425430,
+        "head": "f0ef7bbab232f056c76b44ad65c73ad863b549c4",
+        "tree": "c616016dee3e00a76087dfb71a63f6d15bbb2175"
+      },
+      "build": {
+        "sourceReadContentCharacters": 9462681,
+        "combinedSourceCharacters": 3115475,
+        "suffixCharacters": 10611,
+        "method": "four exact-source bundles + actual current A23 and existing coach renderer; 61 source layers twice and targeted checks; candidate exact readback PASS"
+      },
+      "delivery": {
+        "head": "b6939fac62c40f9808527417da74c52cfd57effb",
+        "tree": "ec928410b3840924f503594059c4f15c10188f82",
+        "parent": "f0ef7bbab232f056c76b44ad65c73ad863b549c4"
+      }
+    },
+    "next": "B61: karşılaştırıcı dersinin gerçek kaynak-model ayrımı ve eşik/polarite analitik örnekleri; açık digital-logic-apps-outline-044 özgün kaynak eşlemesi korunur.",
+    "manifestBlob": "8d294e4ad85650b11f277f119f307f92f6bbf10b"
   }
 }
