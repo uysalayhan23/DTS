@@ -4,28 +4,28 @@
   "owner": "Fiziksel ölçüler, terminal geometrisi, kütüphane ve çalışma uzayı oranları",
   "status": "ADAY",
   "candidate": {
-    "commit": "17c03b32982a858b1beeb4cbfbfeed6f0e6509b0",
-    "tree": "1abc5759e4ff50f54605ffbf8f639740530193ee",
-    "parent": "7bc83fd8060c2e327dc607888e9d3e40cd6183ee"
+    "commit": "30940aa4055a6111a8311ae367c9a8909dde330e",
+    "tree": "b59d9b48a91da9242c513b66d501456da8510ed0",
+    "parent": "17c03b32982a858b1beeb4cbfbfeed6f0e6509b0"
   },
   "base": {
     "commit": "b2c7d6534a0427d99fafa1db155d1d89fbbb820f",
     "tree": "076cd1de72c66111366f3b4627f65e412ffe80f4"
   },
-  "history": "docs/dts-integration/SCALE/history/17c03b32982a858b1beeb4cbfbfeed6f0e6509b0.json",
-  "historyBlob": "639ee274f98f2be785c239e46373ec8d80bc8733",
-  "previousCandidate": "7bc83fd8060c2e327dc607888e9d3e40cd6183ee",
-  "previousHistory": "docs/dts-integration/SCALE/history/7bc83fd8060c2e327dc607888e9d3e40cd6183ee.json",
+  "history": "docs/dts-integration/SCALE/history/30940aa4055a6111a8311ae367c9a8909dde330e.json",
+  "historyBlob": "32ae0f98e4c6338e2d11e41d2b292968ac61bb1e",
+  "previousCandidate": "17c03b32982a858b1beeb4cbfbfeed6f0e6509b0",
+  "previousHistory": "docs/dts-integration/SCALE/history/17c03b32982a858b1beeb4cbfbfeed6f0e6509b0.json",
   "deltaCount": 10,
   "delta": {
-    "path": "docs/dts-integration/SCALE/carriers/17c03b32982a858b1beeb4cbfbfeed6f0e6509b0/manifest.json",
-    "blob": "9ccb784b674e5fe223c403553f6eef56006f6812"
+    "path": "docs/dts-integration/SCALE/carriers/30940aa4055a6111a8311ae367c9a8909dde330e/manifest.json",
+    "blob": "0740d31e07a13cc7b659749835f16eda8c7f6a4d"
   },
   "preservation": {
-    "manifest": "docs/dts-integration/SCALE/carriers/17c03b32982a858b1beeb4cbfbfeed6f0e6509b0/manifest.json",
-    "previousManifest": "docs/dts-integration/SCALE/carriers/7bc83fd8060c2e327dc607888e9d3e40cd6183ee/manifest.json",
-    "scope": "10 cumulative exact carriers; B104 single incremental source; previous records retained."
+    "manifest": "docs/dts-integration/SCALE/carriers/30940aa4055a6111a8311ae367c9a8909dde330e/manifest.json",
+    "previousManifest": "docs/dts-integration/SCALE/carriers/17c03b32982a858b1beeb4cbfbfeed6f0e6509b0/manifest.json",
+    "scope": "10 cumulative exact carriers; B105 single incremental source; previous records retained."
   },
-  "scope": "B104 requires recorded mm units, raw-cad-verified status, exact view member name and SHA256, and matching DXF ZIP path/archive digest before derived grid metrics. 18 actual-source unchanged metric/report assertions across six views and two locales; 22 isolated actual grid-block assertions, 40/40 PASS. No new original CAD read, no physical/coordinate credit; native/full NOT_RUN.",
-  "next": "B105: check actual ANA receipt and continue source-confirmed model or evidenced defect; B15/WAZ5 recovery and full/native gates open. Keep historical archive by verified reference, do not concatenate into active transfer."
+  "scope": "B105 extends exact archived DXF source identity checks to the circle/diameter and grid metric documentary-source resolver. Wrong article, units, status, view/member/hash, DXF archive path/hash and malformed files fail provenance attachment. 18 actual-source unchanged metric/report assertions across six views and two locales, 13 isolated real resolver assertions, 31/31 PASS. No raw CAD re-read; native/full NOT_RUN; no physical or coordinate credit.",
+  "next": "B106: verify actual ANA receipt and continue a source-confirmed model or evidenced defect; B15/WAZ5 recovery and full/native gates remain open. Keep verified archive references, no concatenation into active transfer."
 }
