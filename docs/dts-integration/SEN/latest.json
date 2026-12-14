@@ -4,26 +4,26 @@
   "owner": "Sensör mühendisliği, deneyler, modeller, CGI",
   "status": "ADAY",
   "candidate": {
-    "commit": "c5d403d01baa234f84c10fde62ddd2c41eb89f16",
-    "tree": "6b6d2242c175347fb7423525e79803627482b13f",
-    "parent": "963b60e003b382634c3ee36ea28f24693074fc55"
+    "commit": "6939ec8c3f8b164a0e3621d5b913364d06e43dd8",
+    "tree": "4b7b8932b24246d2e17fa66496d723c83d526416",
+    "parent": "c5d403d01baa234f84c10fde62ddd2c41eb89f16"
   },
   "base": {
-    "commit": "963b60e003b382634c3ee36ea28f24693074fc55",
-    "tree": "0c5b7f55e24f9828a52f726bb1f0805930de468d"
+    "commit": "c5d403d01baa234f84c10fde62ddd2c41eb89f16",
+    "tree": "6b6d2242c175347fb7423525e79803627482b13f"
   },
-  "previousCandidate": "963b60e003b382634c3ee36ea28f24693074fc55",
-  "previousHistory": "docs/dts-integration/SEN/history/963b60e003b382634c3ee36ea28f24693074fc55.json",
-  "history": "docs/dts-integration/SEN/history/c5d403d01baa234f84c10fde62ddd2c41eb89f16.json",
-  "historyBlob": "756cb334f5fa32751ec07a639a2225eed7a07fa6",
+  "previousCandidate": "c5d403d01baa234f84c10fde62ddd2c41eb89f16",
+  "previousHistory": "docs/dts-integration/SEN/history/c5d403d01baa234f84c10fde62ddd2c41eb89f16.json",
+  "history": "docs/dts-integration/SEN/history/6939ec8c3f8b164a0e3621d5b913364d06e43dd8.json",
+  "historyBlob": "61d72e966992a5907982cafd1b1964bbcb5209fd",
   "deltaCount": 8,
-  "deltaBlob": "7644892f7827e5061797b2b5e416111b3f1b22c9",
+  "deltaBlob": "52582c73bfa5a01b104baf7143f6d2461007cc8a",
   "cumulativePendingCount": 8,
   "receivedPreviousIn": null,
-  "scope": "V101 independent reference bound decomposition",
+  "scope": "V102 R23 consensus interval bound evidence",
   "preservation": {
-    "manifest": "docs/dts-integration/SEN/carriers/c5d403d01baa234f84c10fde62ddd2c41eb89f16/manifest.json",
-    "manifestBlob": "7644892f7827e5061797b2b5e416111b3f1b22c9",
+    "manifest": "docs/dts-integration/SEN/carriers/6939ec8c3f8b164a0e3621d5b913364d06e43dd8/manifest.json",
+    "manifestBlob": "52582c73bfa5a01b104baf7143f6d2461007cc8a",
     "historicalCarrier": "docs/dts-integration/SEN/carriers/v48-original-html-recovery/manifest.json",
     "historicalCarrierBlob": "baed38b0a517acb1afc6141d3b612d599c551544",
     "v46Archive": "DTS-SEN-V46-Gecmis-Kazanimlar-Kurtarma.zip",
@@ -31,18 +31,19 @@
     "v46Readback": "NOT_VERIFIED",
     "sourceManifest": "docs/sen-recovery/candidates/r68-r16/manifest.json",
     "sourceManifestBlob": "4449627aedcd25db80687b264ee0ae2b1b5d48bc",
-    "previousManifest": "docs/dts-integration/SEN/carriers/963b60e003b382634c3ee36ea28f24693074fc55/manifest.json",
-    "previousManifestBlob": "6a17201235de6a3f69da0c2f8bfe2b544f9ee77b"
+    "previousManifest": "docs/dts-integration/SEN/carriers/c5d403d01baa234f84c10fde62ddd2c41eb89f16/manifest.json",
+    "previousManifestBlob": "7644892f7827e5061797b2b5e416111b3f1b22c9"
   },
   "openGates": [
     "Original independent V44/V46 and full Studio archive bytes/inventory unavailable after targeted prior searches",
     "Original 23 labs/23 workshops mapping incomplete; 240 catalog records resolved; 154 physical records remain open",
     "Native Node, actual Windows/Edge, Q1–Q4, full regression/check/gate/package/CRC",
     "ANA V101 8 pending paths and final publication",
-    "V101 targeted 13852 checks, 2216 verified source budgets, 865 unavailable, 13 parity, 3 DOM adapter cases; V98/V99/V100 regression 3/3 (37470 checks); remaining affected regression and native gates open."
+    "V101 targeted 13852 checks, 2216 verified source budgets, 865 unavailable, 13 parity, 3 DOM adapter cases; V98/V99/V100 regression 3/3 (37470 checks); remaining affected regression and native gates open.",
+    "V102 full regression and native NOT_RUN; actual dependency 1027 decision checks, 750 verified; 988 isolated checks."
   ],
-  "next": "V102: finish affected R21–R23 regression, verify ANA receipt, improve consensus bound evidence; preserve historical recovery and native/full gates.",
-  "incrementalDeltaCount": 4,
+  "next": "Complete R21–R23 regression, ANA receipt, native and full gates.",
+  "incrementalDeltaCount": 1,
   "policy": {
     "path": "docs/dts-integration/SEN/CONTEXT_OPTIMIZATION_V1_1.md",
     "blob": "f9079803e9a37db5e86e68d9f54c0b3bf2bab81f"
