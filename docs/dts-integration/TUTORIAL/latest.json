@@ -4,23 +4,23 @@
   "owner": "1686 dersin kaynak temelli toplu geliştirilmesi",
   "status": "ADAY",
   "candidate": {
-    "commit": "1b91d5fffd3243ac61b760df344d13007dde023f",
-    "tree": "4b4d8709e37547d3a440a3d07b8b6e06585bc23f",
-    "parent": "efe1b6b0a59541b99e0f14e52f6e46d8acaecbf2"
+    "commit": "b4c765b19cd26fe5e3eed13620c357f66afa002f",
+    "tree": "4b307120f2b486f59d621652f25d9268b5d0ed64",
+    "parent": "1b91d5fffd3243ac61b760df344d13007dde023f"
   },
-  "history": "docs/dts-integration/TUTORIAL/history/1b91d5fffd3243ac61b760df344d13007dde023f.json",
-  "historyBlob": "b31c9ebdba87fd29cb878791d6a06403f1c63970",
+  "history": "docs/dts-integration/TUTORIAL/history/b4c765b19cd26fe5e3eed13620c357f66afa002f.json",
+  "historyBlob": "866a199f0b3a16596247007be506d55eaac4df19",
   "deltaCount": 80,
   "reportedUniqueDeveloped": 936,
   "actualSourceComparisonChangedCount": 936,
-  "previousCandidate": "efe1b6b0a59541b99e0f14e52f6e46d8acaecbf2",
+  "previousCandidate": "1b91d5fffd3243ac61b760df344d13007dde023f",
   "receivedIn": null,
-  "next": "B59: EET2024ADE1009 s.135 ve devamı, 3.1 işlemsel yükselteç özellikleri ve ilk uygulama; gerçek kaynak/model karşılaştırması; digital-logic-apps-outline-044 özgün kaynak eşlemesi açık.",
+  "next": "B60: işlemsel yükselteç öğretici analitik API'sinin kullanıcıya görünür güvenli kullanımını ve evirmeyen yükselteç/gerilim izleyici kaynak-model ayrımını geliştir; digital-logic-apps-outline-044 özgün kaynak eşlemesi ve tüm açık kabul kapıları korunur.",
   "incrementalDeltaCount": 1,
   "previousReceivedIn": "b64113077970214ac4bfa9dfee53cf796187c14e",
   "preservation": {
-    "previousHistory": "docs/dts-integration/TUTORIAL/history/efe1b6b0a59541b99e0f14e52f6e46d8acaecbf2.json",
-    "previousHistoryBlob": "d138b522ecaf967ec1452ac3fede8dd8ab17c05f",
+    "previousHistory": "docs/dts-integration/TUTORIAL/history/1b91d5fffd3243ac61b760df344d13007dde023f.json",
+    "previousHistoryBlob": "b31c9ebdba87fd29cb878791d6a06403f1c63970",
     "priorRecovery": {
       "manifest": "docs/dts-integration/TUTORIAL/carriers/a65defa06b6e17502e3e13a9175a3ecf12bbfe4e/manifest.json",
       "manifestBlob": "12e7ec8e445dfc10c7791962bed891e0ca43e820",
@@ -230,6 +230,12 @@
       "manifestBlob": "edb6f8cd1a0a1ecf15bd86d64b8d10a5e6100d98",
       "sourceBlob": "f3392fcfedcd8ed7f1715d7602a95a7215b99658",
       "readback": "candidate exact source PASS; permanent carrier to be read back"
+    },
+    "batch59": {
+      "carrier": "docs/dts-integration/TUTORIAL/carriers/b4c765b19cd26fe5e3eed13620c357f66afa002f/0fda8fb31b35a17b0b4bc4fc89f0aa0c91079121.blob",
+      "manifest": "docs/dts-integration/TUTORIAL/carriers/b4c765b19cd26fe5e3eed13620c357f66afa002f/manifest.json",
+      "sourceBlob": "0fda8fb31b35a17b0b4bc4fc89f0aa0c91079121",
+      "manifestBlob": "a2e32e9a53ab1732f90e0cfdf5d969090220059d"
     }
   },
   "batch03": {
@@ -2914,5 +2920,77 @@
       "rehash": "PASS"
     },
     "manifestBlob": "f640a65656fbb91757bac36b0b11f301a2b4d9e7"
+  },
+  "batch59": {
+    "ids": [],
+    "changedIds": [],
+    "improvedPreviouslyCountedIds": [],
+    "analyticLessonId": "opamp-apps-src-01",
+    "supplementalCandidateCount": 0,
+    "cumulativeSupplementalCandidateCount": 276,
+    "combinedCandidateCount": 1212,
+    "remaining": 444,
+    "sourceBasedAcceptedIncrement": 0,
+    "countNote": "Additive registry API only; existing lessons serialized identically; no duplicate count, no learner UI acceptance.",
+    "carrier": "docs/dts-integration/TUTORIAL/carriers/b4c765b19cd26fe5e3eed13620c357f66afa002f/0fda8fb31b35a17b0b4bc4fc89f0aa0c91079121.blob",
+    "sourceBlob": "0fda8fb31b35a17b0b4bc4fc89f0aa0c91079121",
+    "manifest": "docs/dts-integration/TUTORIAL/carriers/b4c765b19cd26fe5e3eed13620c357f66afa002f/manifest.json",
+    "previousHistory": "docs/dts-integration/TUTORIAL/history/1b91d5fffd3243ac61b760df344d13007dde023f.json",
+    "previousHistoryBlob": "b31c9ebdba87fd29cb878791d6a06403f1c63970",
+    "orderedV8": "61/61 exact path/blob identities at B58 base; 61/61 executed with combined B59 actual source",
+    "targetedTotal": "15/15 PASS",
+    "checks": [
+      "61 layers executed",
+      "B58 remains APPLIED",
+      "registry counts",
+      "registry identical except B59",
+      "actual target linked",
+      "explicit no native or physical claim",
+      "frozen API",
+      "actual model 12 V reference",
+      "inversion lower input",
+      "actual model 1 Vpp",
+      "explicit headroom clipping",
+      "textbook ideal -2.2",
+      "invalid R rejected",
+      "idempotence",
+      "B58 negative guard"
+    ],
+    "candidateTreeDiff": {
+      "before": 4928,
+      "after": 4928,
+      "nonTreeChanged": [
+        "dist/tutorial-a23-practice-repair.js"
+      ],
+      "nonTruncated": true
+    },
+    "suffixBlob": "98978e9898bfcdd63a117ccde703e72d3374f60f",
+    "suffixLibrary": "file_00000000fa4881f48755096eedee2efa",
+    "previousIndependentLibrary": "file_00000000fbd48210afa19129c9832f3e",
+    "sourceReference": "EET2024ADE1009 pp.136–142, ideal static inverting analytic API, explicit output limits. Actual registry LM358P 24V/12V midpoint 10k/47k vs textbook ±12V/10k/22k. No native equivalence.",
+    "native": "NOT_RUN",
+    "physical": "NOT_RUN",
+    "browser": "NOT_RUN",
+    "userVisibleUI": "NOT_RUN; API only",
+    "toolEvidence": {
+      "preflight": {
+        "calls": 18,
+        "receivedContentCharacters": 420543,
+        "head": "bd305634859ee31148e1f175ed4d68b17cdf7f65",
+        "tree": "247dd2f90f016b968b5337d3366ce0cda7b1aacb"
+      },
+      "build": {
+        "sourceReadContentCharacters": 9046996,
+        "combinedSourceCharacters": 3104863,
+        "method": "four existing source bundles; direct 61 individual fetch attempt exceeded maximum tool calls; recovered via bundle; baseline and combined ordered execution; exact suffix blob and candidate readback PASS"
+      },
+      "delivery": {
+        "head": "bd305634859ee31148e1f175ed4d68b17cdf7f65",
+        "tree": "247dd2f90f016b968b5337d3366ce0cda7b1aacb",
+        "parent": "40e3da56008e902f7ec9c5970a810035f594e507"
+      }
+    },
+    "next": "B60: işlemsel yükselteç öğretici analitik API'sinin kullanıcıya görünür güvenli kullanımını ve evirmeyen yükselteç/gerilim izleyici kaynak-model ayrımını geliştir; digital-logic-apps-outline-044 özgün kaynak eşlemesi ve tüm açık kabul kapıları korunur.",
+    "manifestBlob": "a2e32e9a53ab1732f90e0cfdf5d969090220059d"
   }
 }

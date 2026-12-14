@@ -1,0 +1,86 @@
+{
+  "schema": "dts-tutorial-carrier-v1",
+  "candidate": {
+    "commit": "b4c765b19cd26fe5e3eed13620c357f66afa002f",
+    "tree": "4b307120f2b486f59d621652f25d9268b5d0ed64",
+    "parent": "1b91d5fffd3243ac61b760df344d13007dde023f"
+  },
+  "previousCandidate": "1b91d5fffd3243ac61b760df344d13007dde023f",
+  "source": {
+    "path": "dist/tutorial-a23-practice-repair.js",
+    "blob": "0fda8fb31b35a17b0b4bc4fc89f0aa0c91079121",
+    "carrier": "docs/dts-integration/TUTORIAL/carriers/b4c765b19cd26fe5e3eed13620c357f66afa002f/0fda8fb31b35a17b0b4bc4fc89f0aa0c91079121.blob",
+    "previousBlob": "17b317c7d59ece7d4eb1c9c3a823b86f613677ce"
+  },
+  "tests": {
+    "ids": [],
+    "changedIds": [],
+    "improvedPreviouslyCountedIds": [],
+    "analyticLessonId": "opamp-apps-src-01",
+    "supplementalCandidateCount": 0,
+    "cumulativeSupplementalCandidateCount": 276,
+    "combinedCandidateCount": 1212,
+    "remaining": 444,
+    "sourceBasedAcceptedIncrement": 0,
+    "countNote": "Additive registry API only; existing lessons serialized identically; no duplicate count, no learner UI acceptance.",
+    "carrier": "docs/dts-integration/TUTORIAL/carriers/b4c765b19cd26fe5e3eed13620c357f66afa002f/0fda8fb31b35a17b0b4bc4fc89f0aa0c91079121.blob",
+    "sourceBlob": "0fda8fb31b35a17b0b4bc4fc89f0aa0c91079121",
+    "manifest": "docs/dts-integration/TUTORIAL/carriers/b4c765b19cd26fe5e3eed13620c357f66afa002f/manifest.json",
+    "previousHistory": "docs/dts-integration/TUTORIAL/history/1b91d5fffd3243ac61b760df344d13007dde023f.json",
+    "previousHistoryBlob": "b31c9ebdba87fd29cb878791d6a06403f1c63970",
+    "orderedV8": "61/61 exact path/blob identities at B58 base; 61/61 executed with combined B59 actual source",
+    "targetedTotal": "15/15 PASS",
+    "checks": [
+      "61 layers executed",
+      "B58 remains APPLIED",
+      "registry counts",
+      "registry identical except B59",
+      "actual target linked",
+      "explicit no native or physical claim",
+      "frozen API",
+      "actual model 12 V reference",
+      "inversion lower input",
+      "actual model 1 Vpp",
+      "explicit headroom clipping",
+      "textbook ideal -2.2",
+      "invalid R rejected",
+      "idempotence",
+      "B58 negative guard"
+    ],
+    "candidateTreeDiff": {
+      "before": 4928,
+      "after": 4928,
+      "nonTreeChanged": [
+        "dist/tutorial-a23-practice-repair.js"
+      ],
+      "nonTruncated": true
+    },
+    "suffixBlob": "98978e9898bfcdd63a117ccde703e72d3374f60f",
+    "suffixLibrary": "file_00000000fa4881f48755096eedee2efa",
+    "previousIndependentLibrary": "file_00000000fbd48210afa19129c9832f3e",
+    "sourceReference": "EET2024ADE1009 pp.136–142, ideal static inverting analytic API, explicit output limits. Actual registry LM358P 24V/12V midpoint 10k/47k vs textbook ±12V/10k/22k. No native equivalence.",
+    "native": "NOT_RUN",
+    "physical": "NOT_RUN",
+    "browser": "NOT_RUN",
+    "userVisibleUI": "NOT_RUN; API only",
+    "toolEvidence": {
+      "preflight": {
+        "calls": 18,
+        "receivedContentCharacters": 420543,
+        "head": "bd305634859ee31148e1f175ed4d68b17cdf7f65",
+        "tree": "247dd2f90f016b968b5337d3366ce0cda7b1aacb"
+      },
+      "build": {
+        "sourceReadContentCharacters": 9046996,
+        "combinedSourceCharacters": 3104863,
+        "method": "four existing source bundles; direct 61 individual fetch attempt exceeded maximum tool calls; recovered via bundle; baseline and combined ordered execution; exact suffix blob and candidate readback PASS"
+      },
+      "delivery": {
+        "head": "bd305634859ee31148e1f175ed4d68b17cdf7f65",
+        "tree": "247dd2f90f016b968b5337d3366ce0cda7b1aacb",
+        "parent": "40e3da56008e902f7ec9c5970a810035f594e507"
+      }
+    },
+    "next": "B60: işlemsel yükselteç öğretici analitik API'sinin kullanıcıya görünür güvenli kullanımını ve evirmeyen yükselteç/gerilim izleyici kaynak-model ayrımını geliştir; digital-logic-apps-outline-044 özgün kaynak eşlemesi ve tüm açık kabul kapıları korunur."
+  }
+}
