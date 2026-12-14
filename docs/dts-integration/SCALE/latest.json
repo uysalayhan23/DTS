@@ -4,28 +4,28 @@
   "owner": "Fiziksel ölçüler, terminal geometrisi, kütüphane ve çalışma uzayı oranları",
   "status": "ADAY",
   "candidate": {
-    "commit": "64b29b16cde99dde1812e80b292f0d01d2ded77e",
-    "tree": "19e1cbb1007efebab3ed652183a4601dc993999d",
-    "parent": "e377c18c59e25320704f67b5e515ed0b084db135"
+    "commit": "38c1d2c42e1986480916af4fcde5addf1a747b88",
+    "tree": "2288f2a6616c59a07ff06bbb48b7bf62a61d02a3",
+    "parent": "64b29b16cde99dde1812e80b292f0d01d2ded77e"
   },
   "base": {
     "commit": "b2c7d6534a0427d99fafa1db155d1d89fbbb820f",
     "tree": "076cd1de72c66111366f3b4627f65e412ffe80f4"
   },
-  "history": "docs/dts-integration/SCALE/history/64b29b16cde99dde1812e80b292f0d01d2ded77e.json",
-  "historyBlob": "a98b0dbcad6e0cf56872b1daa328562135455149",
-  "previousCandidate": "e377c18c59e25320704f67b5e515ed0b084db135",
-  "previousHistory": "docs/dts-integration/SCALE/history/e377c18c59e25320704f67b5e515ed0b084db135.json",
+  "history": "docs/dts-integration/SCALE/history/38c1d2c42e1986480916af4fcde5addf1a747b88.json",
+  "historyBlob": "52b2f57c34f93da02d29c0cad706270ad47c6f45",
+  "previousCandidate": "64b29b16cde99dde1812e80b292f0d01d2ded77e",
+  "previousHistory": "docs/dts-integration/SCALE/history/64b29b16cde99dde1812e80b292f0d01d2ded77e.json",
   "deltaCount": 14,
   "delta": {
-    "path": "docs/dts-integration/SCALE/carriers/64b29b16cde99dde1812e80b292f0d01d2ded77e/manifest.json",
-    "blob": "fa754e2384080d1eab187a123e2a63c3d0b0266c"
+    "path": "docs/dts-integration/SCALE/carriers/38c1d2c42e1986480916af4fcde5addf1a747b88/manifest.json",
+    "blob": "e26d53ac7eca0659c172a6c15c8647e8533011b1"
   },
   "preservation": {
-    "manifest": "docs/dts-integration/SCALE/carriers/64b29b16cde99dde1812e80b292f0d01d2ded77e/manifest.json",
-    "previousManifest": "docs/dts-integration/SCALE/carriers/e377c18c59e25320704f67b5e515ed0b084db135/manifest.json",
-    "scope": "14 cumulative exact carrier entries; B153 one physical-metadata update; previous anchors/history retained."
+    "manifest": "docs/dts-integration/SCALE/carriers/38c1d2c42e1986480916af4fcde5addf1a747b88/manifest.json",
+    "previousManifest": "docs/dts-integration/SCALE/carriers/64b29b16cde99dde1812e80b292f0d01d2ded77e/manifest.json",
+    "scope": "14 cumulative exact carrier entries; B154 one physical-metadata update; previous anchors/history retained."
   },
-  "scope": "B153: SICK optional 2095884 YF8U13-050VA1XLEAX; historical 1028099 recommendation 2020 p6; matching 2023 and 2026 tables/drawings pp2-3 visually reviewed. Cable diameter 4.5 mm, head length 32 mm, diameter 10 mm, tail callout 20 mm, across flats 9 mm, conductor area 0.25 mm² and equivalent circle diameter; strict bend thresholds >22.5 mm stationary and >45 mm flexible. Eight independent rulers and two boundary arcs at 2 scene units/mm. No installed route, terminal binding, fit or inferred connector position. 98/98 targeted V8 PASS, native/full NOT_RUN.",
-  "next": "B154: independent manufacturer-backed geometry or evidenced historical recovery; ANA package acceptance open. LOCKED."
+  "scope": "B154: Rittal SK 3172.100 exact replacement filter mat 221×221×17 mm nominal dimensions from manufacturer PDF p2 visually reviewed, Catalogue 33 pp396/483 HTML exact/family association to SK 3241.100. Independent front 442×442 and side 34×442 scene units, 2 scene units/mm; G3 / ISO Coarse 50%, non-EMC, pack 5. No installation, compression, fabrication, cutout change or physical coordinate credit. 95/95 targeted V8 PASS; first test rejected incomplete fan identity before candidate creation; native/full NOT_RUN.",
+  "next": "B155: independent manufacturer-backed geometry or evidenced historical recovery; ANA package acceptance open. LOCKED."
 }

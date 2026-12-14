@@ -1,0 +1,140 @@
+{
+  "schema": "dts-lane-handoff-v1",
+  "lane": "SCALE",
+  "status": "ADAY",
+  "base": {
+    "commit": "b2c7d6534a0427d99fafa1db155d1d89fbbb820f",
+    "tree": "076cd1de72c66111366f3b4627f65e412ffe80f4"
+  },
+  "candidate": {
+    "commit": "38c1d2c42e1986480916af4fcde5addf1a747b88",
+    "tree": "2288f2a6616c59a07ff06bbb48b7bf62a61d02a3",
+    "parent": "64b29b16cde99dde1812e80b292f0d01d2ded77e"
+  },
+  "previousCandidate": "64b29b16cde99dde1812e80b292f0d01d2ded77e",
+  "previousHistory": "docs/dts-integration/SCALE/history/64b29b16cde99dde1812e80b292f0d01d2ded77e.json",
+  "scope": "B154: Rittal SK 3172.100 exact replacement filter mat 221×221×17 mm nominal dimensions from manufacturer PDF p2 visually reviewed, Catalogue 33 pp396/483 HTML exact/family association to SK 3241.100. Independent front 442×442 and side 34×442 scene units, 2 scene units/mm; G3 / ISO Coarse 50%, non-EMC, pack 5. No installation, compression, fabrication, cutout change or physical coordinate credit. 95/95 targeted V8 PASS; first test rejected incomplete fan identity before candidate creation; native/full NOT_RUN.",
+  "features": [
+    {
+      "id": "SCALE-B154-RITTAL-REPLACEMENT-MAT-REFERENCES",
+      "count": 3
+    }
+  ],
+  "delta": {
+    "path": "docs/dts-integration/SCALE/carriers/38c1d2c42e1986480916af4fcde5addf1a747b88/manifest.json",
+    "blob": "e26d53ac7eca0659c172a6c15c8647e8533011b1"
+  },
+  "incrementalDeltaCount": 1,
+  "preservation": {
+    "manifest": "docs/dts-integration/SCALE/carriers/38c1d2c42e1986480916af4fcde5addf1a747b88/manifest.json",
+    "previousManifest": "docs/dts-integration/SCALE/carriers/64b29b16cde99dde1812e80b292f0d01d2ded77e/manifest.json",
+    "scope": "14 cumulative exact carrier entries; B154 one physical-metadata update; previous anchors/history retained."
+  },
+  "tests": {
+    "targeted": {
+      "pass": 95,
+      "total": 95,
+      "replayPath": "docs/dts-integration/SCALE/carriers/38c1d2c42e1986480916af4fcde5addf1a747b88/B154-regression.js",
+      "replayBlob": "255dae089bdf3dcb8c1a5751bce4066f2f3b1fb6",
+      "oldMetrics": 14,
+      "newMetrics": 17
+    },
+    "native": "NOT_RUN",
+    "full": "NOT_RUN"
+  },
+  "sources": [
+    {
+      "url": "https://www.rittal.com/pdf-creator/variant/com-en/3172100",
+      "article": "3172100",
+      "edition": "19/11/2026",
+      "page": 2,
+      "pageImageReviewed": true,
+      "kind": "manufacturer exact mat dimensions"
+    },
+    {
+      "url": "https://www.rittal.com/com-en/ebook/cat33/pubData/SEO/Page_396.html",
+      "document": "Rittal Catalogue 33",
+      "page": 396,
+      "pageImageReviewed": false,
+      "kind": "manufacturer HTML catalogue exact fan association"
+    },
+    {
+      "url": "https://www.rittal.com/com-en/ebook/cat33/pubData/SEO/Page_483.html",
+      "document": "Rittal Catalogue 33",
+      "page": 483,
+      "pageImageReviewed": false,
+      "kind": "manufacturer HTML catalogue family association"
+    }
+  ],
+  "sourceReview": "One relevant PDF page visually reviewed; two historical manufacturer HTML catalogue pages read. No inferred installed thickness or physical fit.",
+  "toolEvidence": {
+    "developmentSourceReads": 4,
+    "deltaCodeUnits": 3965,
+    "sourceBytes": 453588,
+    "relevantManufacturerPdfPageImages": 1,
+    "manufacturerCatalogueHtmlPages": 2,
+    "notes": "first incomplete fixture rejected, corrected exact fan definition; compact source excerpts; no binary retry"
+  },
+  "ANAComparison": {
+    "candidate": "976f34235d028010469852cdde72c24ee0a22096",
+    "source": "221f98b513f78cf0fbe20163a3ce7b229b14e5c2",
+    "packageAcceptance": "not established",
+    "B154": "not exact; no integration claim",
+    "markers": {
+      "B142": true,
+      "B143": true,
+      "B144": true,
+      "B145": true,
+      "B146": true,
+      "B147": true,
+      "B148": true,
+      "B149": true,
+      "B150": true,
+      "B151": true,
+      "B152": true,
+      "B153": false,
+      "B154": false
+    }
+  },
+  "recovery": {
+    "B15": "no new locator; not recovered",
+    "stepZip": "B125 deterministic staging retained; no direct transfer retry",
+    "B131": "prior exact carrier entries preserved; no newly located historical source",
+    "B132": "prior exact carrier entries retained; no newly located historical source",
+    "B133": "prior exact carrier entries retained; no newly located historical source",
+    "B134": "prior exact carrier entries retained; model diameter distinction recovered from manufacturer manuals; no newly located historical project archive",
+    "B135": "prior exact carrier entries retained; manufacturer drawing dimensions added; no newly located historical project archive",
+    "B136": "prior exact carrier entries retained; manufacturer historical dimension discrepancy recovered; no newly located historical project archive",
+    "B137": "prior exact carrier entries retained; new manufacturer stripping dimension and nominal group width reference; no newly located historical project archive",
+    "B138": "prior exact carrier entries retained; recovered thickness-dependent conditional dimension absent from B63; no newly located historical project archive",
+    "B139": "prior exact carrier entries retained; recovered historical drawing callouts; no newly located historical project archive",
+    "B140": "prior exact carrier entries retained; archived 2016 drawing height and callouts recovered from manufacturer document; no newly located historical project archive",
+    "B141": "prior exact carrier entries retained; archived 17.6 mm drawing width recovered from manufacturer document; no newly located historical project archive",
+    "B142": "prior exact carrier entries retained; archived exact drawing values recovered; no newly located historical project archive",
+    "B143": "prior exact carrier entries retained; independent optical dimensional evidence added; no newly located historical project archive",
+    "B144": "prior exact carrier entries retained; independent manufacturer connection dimension evidence added; no newly located historical project archive",
+    "B145": "prior exact carrier entries retained; independent accessory article evidence added; no newly located historical project archive",
+    "B146": "prior exact carrier entries retained; independent manufacturer paired-conductor group evidence added; no newly located historical project archive",
+    "B147": "14 prior exact carrier entries retained; new source geometry; no newly located historical project archive",
+    "B148": "14 prior exact carrier entries retained; recovered dated manufacturer area discrepancy, no newly located historical project archive",
+    "B149": "14 prior exact carrier entries retained; recovered dated 2P manufacturer area discrepancy, no newly located historical project archive",
+    "B150": "14 prior exact carrier entries retained; recovered dated 1P manufacturer area discrepancy, no newly located historical project archive",
+    "B151": "14 prior carrier entries retained; exact 5TL connection table evidence recovered; no newly located historical project archive",
+    "B152": "14 prior carrier entries retained; archived manufacturer connection table evidence recovered; no newly located historical project archive",
+    "B153": "14 prior carrier entries retained; 2020 optional cable recommendation and 2023 archived dimensions recovered; no newly located historical project archive",
+    "B154": "14 prior carrier entries retained; manufacturer catalogue exact/family association recovered; no newly located historical project archive"
+  },
+  "dashboard": "no change",
+  "storage": "no change",
+  "offline": "no new dependencies",
+  "package": "ANA owns integration",
+  "openGates": [
+    "native/full",
+    "B15 original ZIP",
+    "direct STEP ZIP transfer",
+    "ANA staging/package acceptance",
+    "physical mounting datum",
+    "independent remote tree/parent"
+  ],
+  "next": "B155: independent manufacturer-backed geometry or evidenced historical recovery; ANA package acceptance open. LOCKED."
+}
