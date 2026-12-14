@@ -4,18 +4,18 @@
   "owner": "1686 dersin kaynak temelli toplu geliştirilmesi",
   "status": "ADAY",
   "candidate": {
-    "commit": "bb62546a32f2d85fc7c2c50e904f80f809750b3d",
-    "tree": "b3f21a749b91b5602d1e28554068a7e1c2bed9a8",
-    "parent": "c22366fb69efd687d09cb6d23d375b72451faced"
+    "commit": "7c97166843369c36d3560383ffbae5cb0bb906e4",
+    "tree": "e14aa279e088047f12860ae9c5ff8c309ecbe68d",
+    "parent": "bb62546a32f2d85fc7c2c50e904f80f809750b3d"
   },
-  "history": "docs/dts-integration/TUTORIAL/history/bb62546a32f2d85fc7c2c50e904f80f809750b3d.json",
-  "historyBlob": "cb5ee5edf0ccbc03bb85fffb42fe24dd65ba8ec0",
+  "history": "docs/dts-integration/TUTORIAL/history/7c97166843369c36d3560383ffbae5cb0bb906e4.json",
+  "historyBlob": "940651404c86f534fc651abfa9ae7292a1109c64",
   "deltaCount": 80,
   "reportedUniqueDeveloped": 936,
   "actualSourceComparisonChangedCount": 936,
-  "previousCandidate": "c22366fb69efd687d09cb6d23d375b72451faced",
+  "previousCandidate": "bb62546a32f2d85fc7c2c50e904f80f809750b3d",
   "receivedIn": [],
-  "next": "B80: oscillator-filter-apps-src-23, FM alıcı; exact source graph, genuine development and regression.",
+  "next": "B81: inspect next original source lesson after FM alıcı (oscillator-filter-apps-src-24), source graph and genuine development; preserve all gates.",
   "incrementalDeltaCount": 1,
   "previousReceivedIn": [],
   "preservation": {
@@ -5024,5 +5024,54 @@
     },
     "next": "B80: oscillator-filter-apps-src-23, FM alıcı; exact source graph, genuine development and regression.",
     "manifestBlob": "75b693d4d7fa1f87149cec547f29c86507d3140d"
+  },
+  "batch80": {
+    "ids": [],
+    "changedIds": [
+      "oscillator-filter-apps-src-23"
+    ],
+    "improvedPreviouslyCountedIds": [
+      "oscillator-filter-apps-src-23"
+    ],
+    "supplementalCandidateCount": 0,
+    "cumulativeSupplementalCandidateCount": 276,
+    "combinedCandidateCount": 1212,
+    "remaining": 444,
+    "sourceBasedAcceptedIncrement": 0,
+    "carrier": "docs/dts-integration/TUTORIAL/carriers/7c97166843369c36d3560383ffbae5cb0bb906e4/63f83af03b5e8d5202ce013206c9b7278034250a.blob",
+    "sourceBlob": "63f83af03b5e8d5202ce013206c9b7278034250a",
+    "suffixBlob": "ad90e4a4c5623a9c51d9e761ae5fe9ef9e6b9b16",
+    "suffixCarrier": "docs/dts-integration/TUTORIAL/carriers/7c97166843369c36d3560383ffbae5cb0bb906e4/ad90e4a4c5623a9c51d9e761ae5fe9ef9e6b9b16.suffix.js",
+    "manifest": "docs/dts-integration/TUTORIAL/carriers/7c97166843369c36d3560383ffbae5cb0bb906e4/manifest.json",
+    "previousHistory": "docs/dts-integration/TUTORIAL/history/bb62546a32f2d85fc7c2c50e904f80f809750b3d.json",
+    "previousHistoryBlob": "cb5ee5edf0ccbc03bb85fffb42fe24dd65ba8ec0",
+    "orderedV8": "61 bundled layers + B79 A23 executed; previous exact path identities retained, not individually re-fetched",
+    "targetedTotal": "944/944 PASS",
+    "checks": "944/944 PASS: red/green, one changed lesson, six protected fields, B79 retained, 42 CW power/phase comparisons, independent sinc interval-average and normalization across six cases, amplitude independence, invalid inputs, idempotence, graph/dependency guard. Four exact-source bundles (61 layers) and previous A23 executed, 1656 byId. Candidate tree comparison 4640/4640 non-tree entries, exactly one blob changed; exact source concatenation readback.",
+    "sourceReference": "Original reference-only quiz, one illustrative FM receiver block, no wires/junctions. Ideal CW complex-envelope single-pole selectivity (1000 Hz center, 240 Hz full -3dB width) and separate isolated-channel I/Q phase-increment interval-average FM discrimination. Frequency-offset bias, bounded declared residual, zero deviation and low envelope guarded. No RF hardware, actual filter/demod chain, actual audio or textbook topology acceptance.",
+    "native": "NOT_RUN",
+    "physical": "NOT_RUN",
+    "browser": "NOT_RUN",
+    "userVisibleUI": "NOT_RUN",
+    "candidateTreeDiff": {
+      "before": 4640,
+      "after": 4640,
+      "nonTreeChanged": [
+        "dist/tutorial-a23-practice-repair.js"
+      ]
+    },
+    "toolEvidence": {
+      "discoveryReadCharacters": 7828373,
+      "buildReadCharacters": 7828373,
+      "suffixCharacters": 5691,
+      "deliveryBase": {
+        "commit": "f771b5a9ecb4b39969fdebcf70a5d79f83d51672",
+        "tree": "d4a2cab02a93ddb6d9fda3d85f0c47b70b6e095f",
+        "parent": "d459951e72ae77c993f59bbeb19f3ae6dfc45b54"
+      },
+      "notes": "Four bundles, A23 direct execution; character counts not bytes. Full locked document/registry preflight not repeated; PROTOCOL and AGENTS read, others remain unverified in this turn."
+    },
+    "next": "B81: inspect next original source lesson after FM alıcı (oscillator-filter-apps-src-24), source graph and genuine development; preserve all gates.",
+    "manifestBlob": "6d26522057a15643c9bcef9132f480ce6922b1e8"
   }
 }
