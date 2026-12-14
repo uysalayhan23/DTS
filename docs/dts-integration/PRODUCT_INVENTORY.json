@@ -194,6 +194,12 @@
         "source": "5d9433b38205b9d07b504a1e4d8ecdc6ebc831e1",
         "paths": 4,
         "native": "NOT_RUN"
+      },
+      "latestSENIntake": {
+        "source": "b5ef001c367cb710b7b539d16250c00e7f562a7b",
+        "receivedIn": "e7e955f81c0f1387ea432f39b2cc639a6965b280",
+        "scope": "ANA 710 SEN V128–V131 four-commit cumulative exact intake: 6 runtime replacements, 4 new original tests, zero conflicts. 38/38 original targeted suites, 106468/106468 assertions: 4 new 12162, 34 prior rerun 94306, includes 22 base synchronous callbacks. 58/58 test/runtime input identities, 5621/5621 candidate blob SHA/mode/type equality. Canonical target schedule, missing/invalid anchor diagnostics, planned pauses, continuity gaps, replay ledger and partial overlap. V8 CommonJS/assert/fs/path synthetic DOM adapter only; initial combined regression timed out, split successfully; no native/full/physical credit.",
+        "history": "docs/dts-integration/ANA/history/e7e955f81c0f1387ea432f39b2cc639a6965b280.json"
       }
     },
     {
@@ -467,6 +473,107 @@
     }
   ],
   "latestLaneIntake": {
+    "candidate": "e7e955f81c0f1387ea432f39b2cc639a6965b280",
+    "history": "docs/dts-integration/ANA/history/e7e955f81c0f1387ea432f39b2cc639a6965b280.json",
+    "received": {
+      "LAB": "74cc386ac80ca4034b94ead8d499b15c6b93c0e3",
+      "SEN": "b5ef001c367cb710b7b539d16250c00e7f562a7b",
+      "SEC": "20f80c37d4882885c9f12392a51464b942db15ce",
+      "SCALE": "e5fdd85d267979c84ade944dedaa495b60bd6bb2",
+      "TUTORIAL": "fc82dc761088c3a555dbf6abfa969da074cc0bb6"
+    },
+    "partialTUTORIAL": null,
+    "tutorialReceipt": {
+      "source": "fc82dc761088c3a555dbf6abfa969da074cc0bb6",
+      "scope": "ANA 708 TUTORIAL B69–B71 exact cumulative A23 append; one specialist blob and three minimal ANA cache-chain/loader adaptations. 61/61 exact ordered layer identities; actual 60 lazy layers after base, V8 synthetic DOM. 47/47 structural/loader/coach checks and 79/79 analytical/suffix-stage checks = 126/126. Exactly six existing lessons changed, 1650 others unchanged; 1655 array/1656 byId unchanged, project/steps/quizzes preserved; six actual coach noteHtml checks. Old A23 and stale cache rejected; idempotent. No new final acceptance or physical/native/browser/full credit. Specialist reports 1212/1656 candidates, 444 remaining. First preparation H2 transport error retried successfully.",
+      "conflicts": [],
+      "sharedOwnershipResolved": [
+        {
+          "path": "dist/app.js",
+          "base": "ab5de52067b28f1050a228709d9af0c5e20a694a",
+          "ana": "b92f0d228ed89fabd4221173f23f2c2980f08253",
+          "tutorial": "961b4b97a06f51938a07d5101649be1c537233a8",
+          "identicalHunks": 6,
+          "anaAdditionalHunks": 2
+        },
+        {
+          "path": "dist/arduino-library.js",
+          "base": "cda60d36b207d2b96f5fa2d190cc2545e239f7e6",
+          "ana": "42d5d95c283992b319e4e6e7dcea882e5ef1c802",
+          "tutorial": "946241822f515a112e77790925bbc23c3789b4b2",
+          "identicalHunks": 7,
+          "anaAdditionalHunks": 1
+        }
+      ],
+      "reportedSpecialistCandidates": 1212,
+      "sourceBasedAcceptedIncrement": 0,
+      "fullReceipt": false,
+      "sourceCoverage": "Exact B69–B71 cumulative A23 delta; six existing lessons improved and 1650 other records unchanged; 61/61 layer identity; no independent acceptance.",
+      "fullReceiptMeaning": "NOT full independent ANA curriculum or release acceptance.",
+      "reportedCountBasis": "Specialist B61 936+276=1212; 444 remaining; no independent topology credit.",
+      "previousReceipt": {
+        "source": "41b1430a7891d29b94216f3a0df3338a8ce1e209",
+        "history": "docs/dts-integration/ANA/history/ec790d1aca10941a68f982be5a71c4c3ade70533.json"
+      }
+    },
+    "scope": "ANA 710 SEN V128–V131 four-commit cumulative exact intake: 6 runtime replacements, 4 new original tests, zero conflicts. 38/38 original targeted suites, 106468/106468 assertions: 4 new 12162, 34 prior rerun 94306, includes 22 base synchronous callbacks. 58/58 test/runtime input identities, 5621/5621 candidate blob SHA/mode/type equality. Canonical target schedule, missing/invalid anchor diagnostics, planned pauses, continuity gaps, replay ledger and partial overlap. V8 CommonJS/assert/fs/path synthetic DOM adapter only; initial combined regression timed out, split successfully; no native/full/physical credit.",
+    "exact": 10,
+    "adapted": 0,
+    "native": "NOT_RUN",
+    "anchors": [
+      {
+        "path": "dist/sensor-lab-sen14r18-model.js",
+        "sha": "35f2bdd74eb2368f4bec886b2d3e831a8344efd5",
+        "anchor": "docs/dts-integration/ANA/carriers/e7e955f81c0f1387ea432f39b2cc639a6965b280/35f2bdd74eb2368f4bec886b2d3e831a8344efd5.blob"
+      },
+      {
+        "path": "dist/sensor-lab-sen14r19-model.js",
+        "sha": "e48e1c7ec9a6359b2dbf4553cd459a27671f7741",
+        "anchor": "docs/dts-integration/ANA/carriers/e7e955f81c0f1387ea432f39b2cc639a6965b280/e48e1c7ec9a6359b2dbf4553cd459a27671f7741.blob"
+      },
+      {
+        "path": "dist/sensor-lab-sen14r22-model.js",
+        "sha": "005782de6f53d89e9aec6786dd0f89f875533b98",
+        "anchor": "docs/dts-integration/ANA/carriers/e7e955f81c0f1387ea432f39b2cc639a6965b280/005782de6f53d89e9aec6786dd0f89f875533b98.blob"
+      },
+      {
+        "path": "dist/sensor-lab-sen14r23-model.js",
+        "sha": "ca45bcd80f379d207e7225ac0fbe6b8c384520bd",
+        "anchor": "docs/dts-integration/ANA/carriers/e7e955f81c0f1387ea432f39b2cc639a6965b280/ca45bcd80f379d207e7225ac0fbe6b8c384520bd.blob"
+      },
+      {
+        "path": "dist/sensor-lab-sen14r23.html",
+        "sha": "b3be6bf0b20510c505ca1f5884b3833cecce3f6a",
+        "anchor": "docs/dts-integration/ANA/carriers/e7e955f81c0f1387ea432f39b2cc639a6965b280/b3be6bf0b20510c505ca1f5884b3833cecce3f6a.blob"
+      },
+      {
+        "path": "dist/sensor-lab-sen14r23.js",
+        "sha": "86920b6c75c85927cabeee91d94deb77e17f9de1",
+        "anchor": "docs/dts-integration/ANA/carriers/e7e955f81c0f1387ea432f39b2cc639a6965b280/86920b6c75c85927cabeee91d94deb77e17f9de1.blob"
+      },
+      {
+        "path": "tests/sensor-lab-sen14r23-anchor-observation.test.cjs",
+        "sha": "56a79baf26c89e48c343cb2bb216c3c03ddf2c92",
+        "anchor": "docs/dts-integration/ANA/carriers/e7e955f81c0f1387ea432f39b2cc639a6965b280/56a79baf26c89e48c343cb2bb216c3c03ddf2c92.blob"
+      },
+      {
+        "path": "tests/sensor-lab-sen14r23-replay-ledger.test.cjs",
+        "sha": "d052ee79197a0348486c724501c34a1169e1db17",
+        "anchor": "docs/dts-integration/ANA/carriers/e7e955f81c0f1387ea432f39b2cc639a6965b280/d052ee79197a0348486c724501c34a1169e1db17.blob"
+      },
+      {
+        "path": "tests/sensor-lab-sen14r23-schedule-continuity.test.cjs",
+        "sha": "2b2a393b5dc7219f12335560317e20aa6830190e",
+        "anchor": "docs/dts-integration/ANA/carriers/e7e955f81c0f1387ea432f39b2cc639a6965b280/2b2a393b5dc7219f12335560317e20aa6830190e.blob"
+      },
+      {
+        "path": "tests/sensor-lab-sen14r23-schedule-ownership.test.cjs",
+        "sha": "3eaf55f536c7c4f5aa2cf39beb3c124df243c913",
+        "anchor": "docs/dts-integration/ANA/carriers/e7e955f81c0f1387ea432f39b2cc639a6965b280/3eaf55f536c7c4f5aa2cf39beb3c124df243c913.blob"
+      }
+    ]
+  },
+  "previousLaneIntake": {
     "candidate": "d2b067860a59777c677fd621df9b81cbc47313c4",
     "history": "docs/dts-integration/ANA/history/d2b067860a59777c677fd621df9b81cbc47313c4.json",
     "received": {
@@ -529,77 +636,6 @@
         "path": "tests/tutorial-labs-edu15-r12-workshop-launch.test.cjs",
         "sha": "fea48e7eea8f740fdd6ddd1a99ee2509f6f9e191",
         "anchor": "docs/dts-integration/ANA/carriers/d2b067860a59777c677fd621df9b81cbc47313c4/fea48e7eea8f740fdd6ddd1a99ee2509f6f9e191.blob"
-      }
-    ]
-  },
-  "previousLaneIntake": {
-    "candidate": "31b93839e798570d1222f0a25fa2549321565e0b",
-    "history": "docs/dts-integration/ANA/history/31b93839e798570d1222f0a25fa2549321565e0b.json",
-    "received": {
-      "LAB": "9cad82e374c343007173298a0bb110bfb6f8295b",
-      "SEN": "b3828a218b090ff38c73ceacee8691670e15b3e7",
-      "SEC": "20f80c37d4882885c9f12392a51464b942db15ce",
-      "SCALE": "e5fdd85d267979c84ade944dedaa495b60bd6bb2",
-      "TUTORIAL": "fc82dc761088c3a555dbf6abfa969da074cc0bb6"
-    },
-    "partialTUTORIAL": null,
-    "tutorialReceipt": {
-      "source": "fc82dc761088c3a555dbf6abfa969da074cc0bb6",
-      "scope": "ANA 708 TUTORIAL B69–B71 exact cumulative A23 append; one specialist blob and three minimal ANA cache-chain/loader adaptations. 61/61 exact ordered layer identities; actual 60 lazy layers after base, V8 synthetic DOM. 47/47 structural/loader/coach checks and 79/79 analytical/suffix-stage checks = 126/126. Exactly six existing lessons changed, 1650 others unchanged; 1655 array/1656 byId unchanged, project/steps/quizzes preserved; six actual coach noteHtml checks. Old A23 and stale cache rejected; idempotent. No new final acceptance or physical/native/browser/full credit. Specialist reports 1212/1656 candidates, 444 remaining. First preparation H2 transport error retried successfully.",
-      "conflicts": [],
-      "sharedOwnershipResolved": [
-        {
-          "path": "dist/app.js",
-          "base": "ab5de52067b28f1050a228709d9af0c5e20a694a",
-          "ana": "b92f0d228ed89fabd4221173f23f2c2980f08253",
-          "tutorial": "961b4b97a06f51938a07d5101649be1c537233a8",
-          "identicalHunks": 6,
-          "anaAdditionalHunks": 2
-        },
-        {
-          "path": "dist/arduino-library.js",
-          "base": "cda60d36b207d2b96f5fa2d190cc2545e239f7e6",
-          "ana": "42d5d95c283992b319e4e6e7dcea882e5ef1c802",
-          "tutorial": "946241822f515a112e77790925bbc23c3789b4b2",
-          "identicalHunks": 7,
-          "anaAdditionalHunks": 1
-        }
-      ],
-      "reportedSpecialistCandidates": 1212,
-      "sourceBasedAcceptedIncrement": 0,
-      "fullReceipt": false,
-      "sourceCoverage": "Exact B69–B71 cumulative A23 delta; six existing lessons improved and 1650 other records unchanged; 61/61 layer identity; no independent acceptance.",
-      "fullReceiptMeaning": "NOT full independent ANA curriculum or release acceptance.",
-      "reportedCountBasis": "Specialist B61 936+276=1212; 444 remaining; no independent topology credit.",
-      "previousReceipt": {
-        "source": "41b1430a7891d29b94216f3a0df3338a8ce1e209",
-        "history": "docs/dts-integration/ANA/history/ec790d1aca10941a68f982be5a71c4c3ade70533.json"
-      }
-    },
-    "scope": "ANA 708 TUTORIAL B69–B71 exact cumulative A23 append; one specialist blob and three minimal ANA cache-chain/loader adaptations. 61/61 exact ordered layer identities; actual 60 lazy layers after base, V8 synthetic DOM. 47/47 structural/loader/coach checks and 79/79 analytical/suffix-stage checks = 126/126. Exactly six existing lessons changed, 1650 others unchanged; 1655 array/1656 byId unchanged, project/steps/quizzes preserved; six actual coach noteHtml checks. Old A23 and stale cache rejected; idempotent. No new final acceptance or physical/native/browser/full credit. Specialist reports 1212/1656 candidates, 444 remaining. First preparation H2 transport error retried successfully.",
-    "exact": 1,
-    "adapted": 3,
-    "native": "NOT_RUN",
-    "anchors": [
-      {
-        "path": "dist/index.html",
-        "sha": "d811bd43557c37c4a7350b961723cdf5ccb1d8e6",
-        "anchor": "docs/dts-integration/ANA/carriers/31b93839e798570d1222f0a25fa2549321565e0b/d811bd43557c37c4a7350b961723cdf5ccb1d8e6.blob"
-      },
-      {
-        "path": "dist/tutorial-a23-practice-repair.js",
-        "sha": "febf263ae496ff8c4f0fe55ffca64d3836234b67",
-        "anchor": "docs/dts-integration/ANA/carriers/31b93839e798570d1222f0a25fa2549321565e0b/febf263ae496ff8c4f0fe55ffca64d3836234b67.blob"
-      },
-      {
-        "path": "dist/tutorial-bootstrap.js",
-        "sha": "f97bead8ccee603bdbcfc9b6b7cdb981f6e859c2",
-        "anchor": "docs/dts-integration/ANA/carriers/31b93839e798570d1222f0a25fa2549321565e0b/f97bead8ccee603bdbcfc9b6b7cdb981f6e859c2.blob"
-      },
-      {
-        "path": "dist/tutorial-mode.js",
-        "sha": "d198f5e9b3eefa7f5c52654ec4e1383d710ceba8",
-        "anchor": "docs/dts-integration/ANA/carriers/31b93839e798570d1222f0a25fa2549321565e0b/d198f5e9b3eefa7f5c52654ec4e1383d710ceba8.blob"
       }
     ]
   }
