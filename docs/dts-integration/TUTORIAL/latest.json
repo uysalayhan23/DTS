@@ -4,18 +4,18 @@
   "owner": "1686 dersin kaynak temelli toplu geliştirilmesi",
   "status": "ADAY",
   "candidate": {
-    "commit": "769fc181f835e44cc0f8739b89161a799ef046f4",
-    "tree": "41850f6156c42ae778fa528329230de5262a42aa",
-    "parent": "c65d29b45c1acbb361819ed1da1f656e31175659"
+    "commit": "e28eaf343297cfce7d67ed52f812404ac672d14d",
+    "tree": "ac01d474f3368d151a7928461ade5c421ebd079b",
+    "parent": "769fc181f835e44cc0f8739b89161a799ef046f4"
   },
-  "history": "docs/dts-integration/TUTORIAL/history/769fc181f835e44cc0f8739b89161a799ef046f4.json",
-  "historyBlob": "763cf37f637619f69510a9b484238828617a2c78",
+  "history": "docs/dts-integration/TUTORIAL/history/e28eaf343297cfce7d67ed52f812404ac672d14d.json",
+  "historyBlob": "b4b0283ddd25f800711a06218576b6c7437b4ba9",
   "deltaCount": 80,
   "reportedUniqueDeveloped": 936,
   "actualSourceComparisonChangedCount": 936,
-  "previousCandidate": "c65d29b45c1acbb361819ed1da1f656e31175659",
+  "previousCandidate": "769fc181f835e44cc0f8739b89161a799ef046f4",
   "receivedIn": null,
-  "next": "BATCH41: inspect uncounted electronic-switching IGBT and adjacent switching lessons against textbook pp.55–57 and actual graph; preserve acceptance gates.",
+  "next": "BATCH42: inspect uncounted switching lessons after IGBT, then transducer/sensor lessons in textbook sequence; preserve all gates.",
   "incrementalDeltaCount": 1,
   "previousReceivedIn": "b64113077970214ac4bfa9dfee53cf796187c14e",
   "preservation": {
@@ -1602,5 +1602,78 @@
     "next": "BATCH41: inspect uncounted electronic-switching IGBT and adjacent switching lessons against textbook pp.55–57 and actual graph; preserve acceptance gates.",
     "manifest": "docs/dts-integration/TUTORIAL/carriers/769fc181f835e44cc0f8739b89161a799ef046f4/manifest.json",
     "manifestBlob": "fb820f7c21c0afc988f5db81d52e4ee2507fd45a"
+  },
+  "batch41": {
+    "ids": [
+      "electronic-switching-src-12",
+      "electronic-switching-outline-036",
+      "electronic-component-basics-outline-018",
+      "electronic-component-basics-outline-019",
+      "electronic-component-basics-outline-021"
+    ],
+    "changedIds": [
+      "electronic-switching-src-12",
+      "electronic-switching-outline-036",
+      "electronic-component-basics-outline-018",
+      "electronic-component-basics-outline-019",
+      "electronic-component-basics-outline-020",
+      "electronic-component-basics-outline-021"
+    ],
+    "improvedPreviouslyCountedIds": [
+      "electronic-component-basics-outline-020"
+    ],
+    "supplementalCandidateCount": 5,
+    "cumulativeSupplementalCandidateCount": 253,
+    "combinedCandidateCount": 1189,
+    "remaining": 467,
+    "sourceBasedAcceptedIncrement": 0,
+    "carrier": "docs/dts-integration/TUTORIAL/carriers/e28eaf343297cfce7d67ed52f812404ac672d14d/548a81c74703a19ec2289b82be7793c99ed43783.blob",
+    "sourceBlob": "548a81c74703a19ec2289b82be7793c99ed43783",
+    "manifest": "docs/dts-integration/TUTORIAL/carriers/e28eaf343297cfce7d67ed52f812404ac672d14d/manifest.json",
+    "manifestBlob": "ef7efa35fa89ca5b281f1fc6161636b5bc8cd18f",
+    "previousHistory": "docs/dts-integration/TUTORIAL/history/769fc181f835e44cc0f8739b89161a799ef046f4.json",
+    "previousHistoryBlob": "763cf37f637619f69510a9b484238828617a2c78",
+    "orderedV8": "61/61 PASS actual B40 candidate baseline and complete B41 ordered replay identical to targeted result; candidate readback PASS",
+    "negativeGuards": "6/6 PASS actual registry mutated component types; no partial updates",
+    "referenceMath": "11/11 PASS ideal reference only",
+    "idempotence": "PASS",
+    "registryArray": 1655,
+    "registryById": 1656,
+    "priorRegistryUnchangedExcept6": 1650,
+    "protectedFieldsUnchangedFor6": [
+      "project",
+      "steps",
+      "quiz",
+      "pedagogyReview",
+      "practiceGuide",
+      "materials",
+      "summary",
+      "safety"
+    ],
+    "sourceTextChecked": 6,
+    "ownTextbookFiguresInspected": 4,
+    "sourceReference": "Analog-Dijital Elektronik Atölyesi 10 pp.55–56; figures 1.34–1.37 inspected in original Library PDF",
+    "sourceTopologyEquivalenceVerified": false,
+    "native": "NOT_RUN",
+    "findings": [
+      "IGBT insulated MOS gate and bipolar output; source text swaps input/output phrase",
+      "5 V ideal gate does not establish physical FGA25N120ANTD drive",
+      "PT/NPT buffer layer; modern field-stop distinct",
+      "Source mains rectified bridge, optocoupler and 555 are not present in low-voltage DC PWM model",
+      "12 V 120 Ω ideal 50% duty: 6 V average, 8.485 V RMS, 0.6 W average"
+    ],
+    "countReconciliation": {
+      "reportedBefore": 1184,
+      "reportedAfter": 1189,
+      "unresolvedHistoricalDifference": 2,
+      "policy": "Conservative count; 5 new IDs outside prior recorded union; one improvement not counted twice."
+    },
+    "archive": {
+      "file": "DTS_TUTORIAL_ARCHIVE_B12_20261213.txt",
+      "bytes": 123431,
+      "sha256": "3dbad103ec6bf2c570d14094d69c7849bdb2eb886c576e893bb8102fc384cc55",
+      "currentRehash": "PASS"
+    },
+    "next": "BATCH42: inspect uncounted switching lessons after IGBT, then transducer/sensor lessons in textbook sequence; preserve all gates."
   }
 }
