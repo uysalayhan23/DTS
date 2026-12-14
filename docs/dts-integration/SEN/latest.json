@@ -4,26 +4,26 @@
   "owner": "Sensör mühendisliği, deneyler, modeller, CGI",
   "status": "ADAY",
   "candidate": {
-    "commit": "af568cdfa48c549f9daf6b851f2c2f47e189c6da",
-    "tree": "de3642ecdab8fe86119f8d9faf557d12d19afca9",
-    "parent": "cfef832f7cf7add9a82dc7966260fad6ae4983f7"
+    "commit": "a13b9d0ae29ab8a5477adb6ad2a03b303fd50e76",
+    "tree": "478f83a4d0aa16ebd57a7d3726f04cb9ce039988",
+    "parent": "af568cdfa48c549f9daf6b851f2c2f47e189c6da"
   },
   "base": {
-    "commit": "cfef832f7cf7add9a82dc7966260fad6ae4983f7",
-    "tree": "5e50602eb6eae139afa38cf7a411c14aa7ef59f9"
+    "commit": "af568cdfa48c549f9daf6b851f2c2f47e189c6da",
+    "tree": "de3642ecdab8fe86119f8d9faf557d12d19afca9"
   },
-  "previousCandidate": "cfef832f7cf7add9a82dc7966260fad6ae4983f7",
-  "previousHistory": "docs/dts-integration/SEN/history/cfef832f7cf7add9a82dc7966260fad6ae4983f7.json",
-  "history": "docs/dts-integration/SEN/history/af568cdfa48c549f9daf6b851f2c2f47e189c6da.json",
-  "historyBlob": "82f295fe762e546548caa6b8d5d35bda25994640",
-  "deltaCount": 5,
-  "deltaBlob": "0f604f5d9abffc96fdb7211679b08249970ef738",
-  "cumulativePendingCount": 5,
+  "previousCandidate": "af568cdfa48c549f9daf6b851f2c2f47e189c6da",
+  "previousHistory": "docs/dts-integration/SEN/history/af568cdfa48c549f9daf6b851f2c2f47e189c6da.json",
+  "history": "docs/dts-integration/SEN/history/a13b9d0ae29ab8a5477adb6ad2a03b303fd50e76.json",
+  "historyBlob": "811f15e2daede2889de1a735b740a15d662b3cd8",
+  "deltaCount": 3,
+  "deltaBlob": "720af850b48a8bc88480a8ffe6f2292457c96184",
+  "cumulativePendingCount": 3,
   "receivedPreviousIn": null,
-  "scope": "V123 numerical conditioning of PLC standard reconstruction, scale-relative checks, explicit internal component in both modes and duplicate valid target exclusion; 30 suites 92981 assertions PASS, 2054 exact decisions",
+  "scope": "V124 deterministic causal decision and packet provenance; malformed duplicates, chronology, duplicate packet ID; 31 suites 93199 assertions PASS, 2054 decision parity",
   "preservation": {
-    "manifest": "docs/dts-integration/SEN/carriers/af568cdfa48c549f9daf6b851f2c2f47e189c6da/manifest.json",
-    "manifestBlob": "0f604f5d9abffc96fdb7211679b08249970ef738",
+    "manifest": "docs/dts-integration/SEN/carriers/a13b9d0ae29ab8a5477adb6ad2a03b303fd50e76/manifest.json",
+    "manifestBlob": "720af850b48a8bc88480a8ffe6f2292457c96184",
     "historicalCarrier": "docs/dts-integration/SEN/carriers/v48-original-html-recovery/manifest.json",
     "historicalCarrierBlob": "baed38b0a517acb1afc6141d3b612d599c551544",
     "v46Archive": "DTS-SEN-V46-Gecmis-Kazanimlar-Kurtarma.zip",
@@ -31,15 +31,15 @@
     "v46Readback": "NOT_VERIFIED",
     "sourceManifest": "docs/sen-recovery/candidates/r68-r16/manifest.json",
     "sourceManifestBlob": "4449627aedcd25db80687b264ee0ae2b1b5d48bc",
-    "previousManifest": "docs/dts-integration/SEN/carriers/cfef832f7cf7add9a82dc7966260fad6ae4983f7/manifest.json",
-    "previousManifestBlob": "6acea50645297285a4c95576ba5f099584953c64"
+    "previousManifest": "docs/dts-integration/SEN/carriers/af568cdfa48c549f9daf6b851f2c2f47e189c6da/manifest.json",
+    "previousManifestBlob": "0f604f5d9abffc96fdb7211679b08249970ef738"
   },
   "openGates": [
     "Original independent V44/V46 and full Studio archive bytes/inventory unavailable; 23+23 mapping incomplete, 240 catalog and 154 physical records open",
     "Native Node, Windows/Edge, Q1–Q4, full regression/check/gate/package/CRC NOT_RUN",
     "ANA intake and final publication open; prior evidence preserved through previousHistory"
   ],
-  "next": "Check ANA receipt; validate malformed duplicate target decisions, out-of-order decision chronology, duplicate packet IDs and source map provenance without overwriting valid evidence; preserve native/full gates.",
+  "next": "Check ANA receipt; mixed-quality fail-closed provenance, all-source malformed duplicate and packet corruption, timing boundaries and audit/legacy parity; preserve native/full gates.",
   "incrementalDeltaCount": 2,
   "policy": {
     "path": "docs/dts-integration/SEN/CONTEXT_OPTIMIZATION_V1_1.md",
