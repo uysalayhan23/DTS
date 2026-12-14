@@ -1,0 +1,360 @@
+{
+  "schema": "dts-ana-integration-history-v1",
+  "candidate": {
+    "commit": "23793c6789ccbf66becb97a3f0cf8e48cbf386bf",
+    "tree": "252e8b8d252e46f83b8a662d5fae18e299b8c713",
+    "parent": "7f38178e6cfc73d91a610526b75b503b66efa1e7",
+    "status": "BUTUNLESIK_ADAY",
+    "included": [
+      "ANA R60 8-path overlay",
+      "LAB K4 62-path overlay",
+      "SEC academy 57-path overlay",
+      "TUTORIAL 59-path overlay for shared ownership review",
+      "SEN R21 3-path overlay",
+      "SCALE B23 exact six-path overlay",
+      "SEN 52 historical tests/docs",
+      "SEC R27 3 resistor runtime paths",
+      "SCALE B24 5 incremental paths",
+      "TUTORIAL 10 incremental paths (5 shared runtime, 5 tests)",
+      "SCALE B25 3 superseding source paths",
+      "ANA 12 script revision alignment, unchanged dashboard",
+      "Native62 five exact source restorations and R21 chronological + current bound-guard merge",
+      "LAB original EDU15 R12 exact course and ANA LAB sub-menu navigation",
+      "SCALE B27 exact ANA merged Arduino reference API; revision token aligned",
+      "LAB VISUAL17 3 original models and 3 original tests; no UI activation",
+      "LAB VISUAL17 16 paths (13 exact, 3 navigation-adapted), three LAB menu links",
+      "SEN V49 calibration/reference loss, 4 exact paths",
+      "SCALE B28 merged reference API 11 models/160 pins; index revision",
+      "LAB historical EDU01/EDU11 motor and transformer diagnostics explanations; live evidence hooks restored; preserved newer K4 evidence comparison and wave scaling",
+      "SEN V50 R19 optional three-channel causal matching four exact paths; V49 four paths not repeated",
+      "SCALE B29 reference-only datum API 11 models/160 markers; Arduino revision aligned",
+      "LAB EDU14 standalone profile activation 12 HTML (10 exact, 2 reversible additive merges) and 1 test; SEN V51 3 exact paths / four recovered lessons; V50 4 exact already integrated",
+      "LAB 22 exact EDU08/09/12 and VISUAL15/16 recovery paths, prior EDU14 retained; SEN V52 3 exact R20 UI paths; SCALE B33 compatible ANA reference-only merge + index revision",
+      "SCALE B34 exact physical metadata plus ANA opt-in DIP body/nominal PCB grid and six WAZ5 view-local reference inspector; no physical anchors or scene mutation",
+      "LAB 17 exact incremental paths: EDU08 main transformer, EDU10 live explanations, EDU13 prediction, EDU14 main profiles and tests; SEC academy study mapping fail-closed; SCALE B35 rail terminal envelope API; ANA revision alignment",
+      "LAB EDU01–07 2 exact paths; SEN V53 3; SEC V8 7 across two candidates; SCALE B36 exact API + ANA B35/B36 read-only inspector and revision alignment",
+      "ANA EDU15 navigation: five direct original R12 guided workshops and five current free experiment links; original R12 source anchored; 3 paths",
+      "ANA EDU15 free workspace separate tabs + explicit return links on five existing screens; 7 paths",
+      "LAB 12, SEN V54 3, SEC V8 10, SCALE B37/B38 1; 21 exact + 5 reversible LAB/ANA merges",
+      "LAB six exact original EDU01–07 tests; two exact diagnostic blocks already present; SEN V55 four exact causal UI/lesson/test paths",
+      "LAB EDU11 exact original test; existing four diagnostic sources preserved; SEN V56 four exact experiment/UI/test paths; SCALE B39 exact read-only metrics API",
+      "LAB 2 original/current fixture tests; SEN V57 4 paths; SCALE B40 1 path; TUTORIAL 2 teaching sources; ANA index revision alignment",
+      "LAB R7/R8 original test, SCALE B41 exact, ANA six-mode opt-in report/isolated annotation and library API correction",
+      "LAB 2, SEN V58/V59 7, SEC precision 1, SCALE B42/B43 1, TUTORIAL BATCH02–04 4 exact, ANA seventh registered reference route and index revision",
+      "LAB launch test 1, SEN V60 4, SEC inspector 4, SCALE B44 1, TUTORIAL Y/Z 2 exact; ANA index scale revision",
+      "LAB guided-main/internal tests 2, SEN V61 4, TUTORIAL AA 1 exact; ANA state-aware local point pair selector and app revision",
+      "SEN V62 4, SCALE B45 1, TUTORIAL AB 1 exact; ANA index metadata revision",
+      "LAB EDU11 corrected test, SEN V63 4, SEC academy 2, SCALE B46-B47 1, TUTORIAL AC/AG 2 exact; ANA index revision",
+      "SEC academy HTML/test 2, SCALE B48-B49 1, TUTORIAL AD 1 exact; ANA physical metadata revision",
+      "SCALE B50-B52 cumulative exact metadata; ANA index revision",
+      "SCALE B53 exact metadata; ANA index revision; EDU11 model tests verified",
+      "SEN V64 two exact files; SCALE B54 exact metadata; ANA index revision",
+      "SEN V65 4 exact paths; SCALE B55 1 exact metadata; ANA index revision",
+      "LAB R12 launch safety and accessible failure; SCALE B59 physical metadata; ANA index revision",
+      "SCALE B60–61 exact metadata and ANA index revision",
+      "SEN exact 21 R18 R19 R20 R23 sources, 12 original targeted suites",
+      "SEC 11 exact academy and guided experiment sources; 74 targeted cases",
+      "SCALE B62–B84 exact physical metadata and ANA cache revision",
+      "LAB 10 exact sources plus reversible ANA R12 workshop HTML merge; 6 original targeted suites",
+      "LAB 3 exact report-export handoff paths; original 309 assertions",
+      "TUTORIAL B33 partial four exact layers and three ANA loader/cache adaptations",
+      "TUTORIAL B34 exact audio teaching source; ANA loader guard/cache chain; shared app and Arduino all specialist hunks already present",
+      "TUTORIAL B35/B36 exact source and cache/guard chain; full ordered V8 curriculum and source receipt",
+      "LAB five exact cumulative wiring and revision-bound evidence paths; original model and stale-control suites",
+      "SEN R18–R23 38 exact cumulative paths: 18 source replacements and 20 new original tests; quality and timing evidence",
+      "SEC academy 21 exact source/test changes: nine exhibits, navigation and asynchronous progress import",
+      "SCALE B85–B98 exact physical metadata, ANA index cache revision; 6026 targeted V8 checks",
+      "TUTORIAL B37–B40 exact A23 and three ANA loader/cache adaptations; ordered V8 PASS",
+      "LAB 13 exact source/test paths: wiring and scope lifecycle, meter, terminal trace, three-phase and EDU11/VISUAL17 evidence; 4 original suites, 29/29 cases, 293/293 checks; native/full gates open.",
+      "SEN V103: 8 exact source/test paths, R22/R23 measurement proof, reference/PLC budget, matching and packet replay, consensus interval display; 4 new original suites 51326/51326, 4 existing R23 suites 13663/13663, 6831/6831 independent model checks on identical V102/V103 blob, 92/92 V103 display checks. Other affected regression/native/full open.",
+      "SEC 8 exact source/test replacements: anonymous passage-count bounds, ideal charge balance, group membership/identity, wire selection, unit progress/next unstudied navigation, progress import/export and learning tab; four original suites, 36/36 cases, 1323/1323 assertions; eight syntax checks, 29 local script references. Native/full open.",
+      "SCALE B99–B110 exact physical metadata plus ANA cache revision: DXF centre diagonal, finite geometry guards, archived member/archive provenance, validated source index, reference comparison and point-pair provenance. V8: 318 B109 independent, 54 original inspector assertions (window adapter), 632 B110 independent; 1004 checks total across intermediate and final source. No new CAD review, zero physical/coordinate credit, full/native NOT_RUN.",
+      "TUTORIAL B41–B48 exact cumulative A23 source plus 3 ANA loader/cache adaptations; 60 unchanged curriculum layer identities against B47 (B48 diff only A23), 56 record applications across 54 distinct IDs; 580 B41–B47 and 82 B48 embedded expected-snapshot fixture checks, 19 final production loader synthetic marker checks, 681 total. All 4 candidate paths read back, 3 cache links and previous SCALE token preserved. Specialist B48 reports 61/61 ordered V8 and 1207/1656 candidates; not independently replayed full registry here. Source topology equivalence, independent full ordered replay, original suites and full/native gates remain open.",
+      "LAB latest equals ANA receipt 12e8d75a0fd741cb68e636aef7e71691d762263b; no repeated intake. SEN V104–V107 exact six paths, three added and three replaced; majority proof, persistent group UI, invalid input/decision guards. Seven original suites on final V107: 61278/61278 assertions using V8 with real ANA model dependencies and synthetic DOM/fs/path/assert adapters; majority proof 3426, UI 6087 (1027 decisions, 2227 groups, 13 scenarios), negative 439 (32 cases), budget 10056, match replay 9554, packet proof 17863, reference budget 13853. Five JS syntax checks and six exact candidate blobs. Native and remaining affected regression NOT_RUN.",
+      "SEN V107 final consensus-bound negative validation, 1 exact model replacement and 1 exact new test atop parallel six-path receipt. Final cumulative seven paths, 12 R23 original suites 76876 assertions (22 node:test cases), 1029 independent checks, 55 negative cases, 26 HTML local references, 28 test-input identities, 6 syntax checks; V8 adapter only.",
+      "SEC six-commit cumulative intake: five exact replacements, fictional record completeness, dry contact concept, monitor label comparison, shared-time-base signed stamps, independent inventory evidence and persistent exhibit navigation. Three original suites 15/15 cases, 5476/5476 assertions (534 basics,399 project,4543 navigation); actual ANA sources with V8 CommonJS/DOM/fs/path/assert/vm adapters, 49 lessons forward/reverse. Five syntax checks and exact candidate path readback. Parallel SEN latest preserved (two disjoint paths). Native and older affected regression NOT_RUN.",
+      "SCALE B111–B116 cumulative exact physical metadata and reversible ANA index cache token. DXF recorded centre/provenance, finite geometry, source-bound annotation, localized marker classes, raw up-axis vs local down-axis. 54 original inspector assertions and 1824 independent final-source checks (28 localized points, 180 point pair/locale/zoom cases), 1878/1878 final pass in V8 with synthetic DOM/window adapter. Earlier adapter failures not native/product acceptance. No original CAD recheck, physical binding or coordinate credit; native/full/terminal consistency open.",
+      "ANA 689 TUTORIAL B49–B51 exact A23 append; 713 targeted fixture assertions; native/full open",
+      "ANA 690 LAB/SEN six exact sources/tests; 5163 targeted assertions",
+      "ANA 691 SEC seven commits, fourteen exact source/test replacements; 6588 targeted checks",
+      "ANA 692 SCALE B117–B121 exact metadata and reversible cache token; 153 targeted checks",
+      "ANA 693 TUTORIAL B52–B58 exact append; 16 record applications; 585 targeted checks",
+      "ANA 694 LAB five-commit cumulative EDU13 lifecycle intake: 11 exact paths (6 runtime, 2 updated and 3 added tests), 23/23 targeted cases, 289/289 assertions including 10 hook checks; V8 synthetic DOM/CommonJS/fs/path/vm/assert adapter; full/native NOT_RUN.",
+      "ANA 695 SEN V111–V119 nine-commit cumulative intake: 11 exact paths, 2 runtime replacements and 9 new original tests. All 19 executed original targeted suites PASS, 70754 assertions; nine new 3243; reference/match/packet/budget 51326; quality continuity 2597; consensus input 2786; packet input 2237; asymmetry 3204; majority proof 3426; consensus bound 1935. V8 CommonJS/assert/fs/path adapters, no native claim. 16 remaining related R21–R23 suites and full/native gates open.",
+      "ANA 696 SEC cumulative exact intake: 28 paths (20 runtime replacements, 1 test replacement, 7 new original tests); 13 original targeted suites, 114/114 cases, 36984/36984 checks on final candidate using V8 CommonJS/assert/fs/path/vm and synthetic DOM adapters. Includes 49 lessons forward/reverse across 13 exhibits and real resistor raster geometry. Prior SEC receipt commit 404; immutable 68-path history compared with final 78-path history, current ANA and actual SEC source tree; zero conflicts. Older affected regression and native/full gates open.",
+      "ANA 697 SCALE B122–B128 seven-commit intake, 5 exact source paths (original WAZ5 STEP/DXF, physical metadata and 2 Python QA files), 1 reversible ANA index cache token adaptation, 4 added/2 replaced/0 deleted. Original recovered Library archive SHA256 verified, exact original asset identities, six DXF members CRC/hash, deterministic STEP ZIP staged only, 18/18 actual Python tests, 280 independent JS checks and 54/54 original inspector assertions (V8 with DOM/window adapters). No package publication, physical binding, fit/collision or new coordinate credit. Manufacturer table evidence inherited, page screenshots unavailable. Full/native acceptance open.",
+      "ANA 698 TUTORIAL B59–B61 three-commit exact A23 append; 1 specialist blob and 3 minimal ANA cache-chain/loader adaptations. 61/61 exact source identities and actual lazy load in V8 DOM adapter, 107/107 accepted targeted checks (81 staged analytic/record checks + 26 actual loader/render/cache checks). Seven previously counted opamp lessons improved, all other records unchanged, protected project fields intact, 1655 array/1656 byId stable. B61 absence and old cache token rejected. Initial HTML direct-script expectation wrong; actual lazy loader order verified. No new textbook-page, source-topology or native/physical acceptance credit.",
+      "ANA 699 LAB EDU13 four-commit cumulative intake, five exact LAB paths plus one reversible ANA index cache revision; 48/48 original targeted cases, 366/366 assertions (32 new cases/203, 14 model/144, 2 integration/19). V8 actual source, original offline-dom helper with actual ANA hub/panel and minimal host, CommonJS/fs/path/vm/assert adapters. No full dashboard or native acceptance; delayed async completion and older affected regression open.",
+      "ANA 700 SEN V120–V122 three-commit cumulative exact intake: 4 paths (1 model replacement, 3 added original tests), 29/29 original targeted suites, 92866/92866 assertions; new 382/382, base 22/22 synchronous callbacks. V8 actual integrated sources with CommonJS/assert/fs/path and synthetic DOM adapters. Shared PLC target/value identity and uncertainty consistency, audit/legacy fail closed; no physical or native acceptance. Numerical conditioning and duplicate target checks remain open."
+    ],
+    "notPublished": true
+  },
+  "previousCandidate": "7f38178e6cfc73d91a610526b75b503b66efa1e7",
+  "base": {
+    "commit": "9aef4d18cc50658548844fa9416f73ebcba7d9e1",
+    "tree": "0c6eedd0e6071b2d24c53dcb88a58fb8b3614db5"
+  },
+  "received": {
+    "LAB": "c080637ae2b7339f3b347b0b741eb0149a8f4935",
+    "SEN": "cfef832f7cf7add9a82dc7966260fad6ae4983f7",
+    "SEC": "436c03df9a4d1b69cd9f59b599019e17e292a55c",
+    "SCALE": "46fa3acdd8748a775d0723286a3649dbcf583990",
+    "TUTORIAL": "a949bf8827a4c1be0d5730b776419da875f2c93a"
+  },
+  "partialTUTORIAL": null,
+  "deltaCount": 471,
+  "overlayOperations": 827,
+  "changes": [
+    {
+      "lane": "SEN",
+      "path": "dist/sensor-lab-sen14r23-model.js",
+      "before": {
+        "sha": "1df447fafa8225cef8b5291b34c22c724ce07a98",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "8c99cbf279207981e2132165aa3aee7c57e26464",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "lane": "SEN",
+      "path": "tests/sensor-lab-sen14r23-metadata-proof.test.cjs",
+      "before": null,
+      "after": {
+        "sha": "bc5ddf93e3a360ea2cedbe39624d42bf066cc8e0",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "lane": "SEN",
+      "path": "tests/sensor-lab-sen14r23-plc-identity.test.cjs",
+      "before": null,
+      "after": {
+        "sha": "0ab430d34f9dcd7582dcfff07e1f7335039da58f",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "lane": "SEN",
+      "path": "tests/sensor-lab-sen14r23-shared-evidence.test.cjs",
+      "before": null,
+      "after": {
+        "sha": "a355d40393ae66db6d2b97d319aa9d06d83d0afc",
+        "mode": "100644",
+        "type": "blob"
+      }
+    }
+  ],
+  "evidence": {
+    "files": 5600,
+    "deltaCount": 471,
+    "overlayOperations": 827,
+    "changes": 4,
+    "added": 3,
+    "replaced": 1,
+    "deleted": 0,
+    "exact": 4,
+    "adapted": 0,
+    "treeMismatch": 0,
+    "treeScope": "Complete root and dist/tests direct subtree SHA/mode/type comparison, four paths only; counts derived from 699",
+    "targeted": {
+      "sen700": {
+        "source": "cfef832f7cf7add9a82dc7966260fad6ae4983f7",
+        "sourceTree": "5e50602eb6eae139afa38cf7a411c14aa7ef59f9",
+        "sourceParent": "49ece06673c05fecf5b493e06de032480cc4bb4d",
+        "sourceHistory": "c2151e2212a29565d568b2bcb20d3edd5a405d4d",
+        "sourceManifest": "6acea50645297285a4c95576ba5f099584953c64",
+        "previousReceived": "92bea8f5b9c208c14042d989fda8b8d6b98d01b9",
+        "compare": {
+          "ahead": 3,
+          "behind": 0,
+          "paths": 4,
+          "conflicts": 0
+        },
+        "suites": {
+          "pass": 29,
+          "total": 29,
+          "assertionsBySuite": {
+            "source-metadata": 246,
+            "required-replay": 153,
+            "calibration-guard": 76,
+            "reference-budget": 13853,
+            "R21-R23-quality-continuity": 2597,
+            "packet-proof": 17863,
+            "context-guard": 69,
+            "R22-R23-asymmetry-audit": 3204,
+            "match-replay": 9554,
+            "budget-proof": 10056,
+            "majority-ui": 6087,
+            "consensus-status": 141,
+            "evidence-integrity": 4306,
+            "source-evidence": 8535,
+            "majority-proof": 3426,
+            "consensus-bound-negative": 1935,
+            "majority-negative": 439,
+            "consensus-input": 2786,
+            "qualify-finite": 27,
+            "fusion-finite": 84,
+            "packet-input": 2237,
+            "match-input": 2234,
+            "structure-guard": 290,
+            "reference-budget-input": 64,
+            "R21-R23-reference-isolation": 1541,
+            "base": 681,
+            "metadata-proof": 206,
+            "shared-evidence": 77,
+            "plc-identity": 99
+          }
+        },
+        "assertions": {
+          "pass": 92866,
+          "total": 92866
+        },
+        "newAssertions": {
+          "pass": 382,
+          "total": 382
+        },
+        "baseCallbacks": {
+          "pass": 22,
+          "total": 22
+        },
+        "method": "ANA 700 SEN V120–V122 three-commit cumulative exact intake: 4 paths (1 model replacement, 3 added original tests), 29/29 original targeted suites, 92866/92866 assertions; new 382/382, base 22/22 synchronous callbacks. V8 actual integrated sources with CommonJS/assert/fs/path and synthetic DOM adapters. Shared PLC target/value identity and uncertainty consistency, audit/legacy fail closed; no physical or native acceptance. Numerical conditioning and duplicate target checks remain open.",
+        "adapterRecovery": [
+          "three oversized retrieval groups exceeded tool call cap, no test credit",
+          "asymmetry first two passes stopped at missing dynamic fs sources after 3198/3201 checks, full replay 3204",
+          "reference isolation first stopped at missing dynamic fs source after 1517 checks, full replay 1541"
+        ],
+        "optimization": {
+          "measuredBlocks": [
+            {
+              "reads": 20,
+              "chars": 119602
+            },
+            {
+              "reads": 19,
+              "chars": 130196
+            },
+            {
+              "reads": 20,
+              "chars": 136600
+            },
+            {
+              "reads": 17,
+              "chars": 126402
+            },
+            {
+              "reads": 19,
+              "chars": 149894
+            },
+            {
+              "reads": 20,
+              "chars": 133661
+            },
+            {
+              "reads": 19,
+              "chars": 124042
+            },
+            {
+              "reads": 18,
+              "chars": 110462
+            },
+            {
+              "reads": 18,
+              "chars": 128510
+            },
+            {
+              "reads": 18,
+              "chars": 146137
+            }
+          ],
+          "measuredReads": 188,
+          "measuredChars": 1305506,
+          "note": "Measured completed calls including adapter-blocked attempts, excluding aborted fetch groups, discovery and metadata. Failed partial assertions excluded from PASS totals."
+        },
+        "native": "NOT_RUN",
+        "full": "NOT_RUN",
+        "physical": "NOT_RUN",
+        "open": [
+          "numerical conditioning near-zero/overflow/cancellation of legacy PLC inversion",
+          "duplicate target decision identity",
+          "unverified historical V44/V46/Studio archives and catalog/physical mapping"
+        ]
+      }
+    },
+    "native": "NOT_RUN",
+    "previousEvidence": {
+      "history": "docs/dts-integration/ANA/history/7f38178e6cfc73d91a610526b75b503b66efa1e7.json",
+      "blob": "c8661b47e91ea5e3d8df19ad7c3ee6e9d37f40f4"
+    }
+  },
+  "openGates": {
+    "fullRegression": "NOT_RUN",
+    "check": "NOT_RUN",
+    "lessonGate": "NOT_RUN",
+    "package": "NOT_RUN",
+    "crc": "NOT_RUN",
+    "windowsEdge": "NOT_RUN",
+    "publication": "NOT_DONE"
+  },
+  "next": "701 SEC cumulative real intake, regression and permanent candidate preservation; keep pending LAB/SCALE/TUTORIAL and all open native/full gates. LOCKED.",
+  "anchors": [
+    {
+      "path": "dist/sensor-lab-sen14r23-model.js",
+      "sha": "8c99cbf279207981e2132165aa3aee7c57e26464",
+      "anchor": "docs/dts-integration/ANA/carriers/23793c6789ccbf66becb97a3f0cf8e48cbf386bf/8c99cbf279207981e2132165aa3aee7c57e26464.blob"
+    },
+    {
+      "path": "tests/sensor-lab-sen14r23-metadata-proof.test.cjs",
+      "sha": "bc5ddf93e3a360ea2cedbe39624d42bf066cc8e0",
+      "anchor": "docs/dts-integration/ANA/carriers/23793c6789ccbf66becb97a3f0cf8e48cbf386bf/bc5ddf93e3a360ea2cedbe39624d42bf066cc8e0.blob"
+    },
+    {
+      "path": "tests/sensor-lab-sen14r23-plc-identity.test.cjs",
+      "sha": "0ab430d34f9dcd7582dcfff07e1f7335039da58f",
+      "anchor": "docs/dts-integration/ANA/carriers/23793c6789ccbf66becb97a3f0cf8e48cbf386bf/0ab430d34f9dcd7582dcfff07e1f7335039da58f.blob"
+    },
+    {
+      "path": "tests/sensor-lab-sen14r23-shared-evidence.test.cjs",
+      "sha": "a355d40393ae66db6d2b97d319aa9d06d83d0afc",
+      "anchor": "docs/dts-integration/ANA/carriers/23793c6789ccbf66becb97a3f0cf8e48cbf386bf/a355d40393ae66db6d2b97d319aa9d06d83d0afc.blob"
+    }
+  ],
+  "tutorialReceipt": {
+    "source": "a949bf8827a4c1be0d5730b776419da875f2c93a",
+    "scope": "TUTORIAL B59–B61 three-commit exact A23 append; 1 specialist blob and 3 minimal ANA cache-chain/loader adaptations. 61/61 exact source identities and actual lazy load in V8 DOM adapter, 107/107 accepted targeted checks (81 staged analytic/record checks + 26 actual loader/render/cache checks). Seven previously counted opamp lessons improved, all other records unchanged, protected project fields intact, 1655 array/1656 byId stable. B61 absence and old cache token rejected. Initial HTML direct-script expectation wrong; actual lazy loader order verified. No new textbook-page, source-topology or native/physical acceptance credit.",
+    "conflicts": [],
+    "sharedOwnershipResolved": [
+      {
+        "path": "dist/app.js",
+        "base": "ab5de52067b28f1050a228709d9af0c5e20a694a",
+        "ana": "b92f0d228ed89fabd4221173f23f2c2980f08253",
+        "tutorial": "961b4b97a06f51938a07d5101649be1c537233a8",
+        "identicalHunks": 6,
+        "anaAdditionalHunks": 2
+      },
+      {
+        "path": "dist/arduino-library.js",
+        "base": "cda60d36b207d2b96f5fa2d190cc2545e239f7e6",
+        "ana": "42d5d95c283992b319e4e6e7dcea882e5ef1c802",
+        "tutorial": "946241822f515a112e77790925bbc23c3789b4b2",
+        "identicalHunks": 7,
+        "anaAdditionalHunks": 1
+      }
+    ],
+    "reportedSpecialistCandidates": 1212,
+    "sourceBasedAcceptedIncrement": 0,
+    "fullReceipt": false,
+    "sourceCoverage": "Exact B59–B61 A23 delta, 61/61 final integrated layer identities and actual ordered lazy execution; 7 unchanged-topology existing IDs. Independent curriculum/source acceptance remains open.",
+    "fullReceiptMeaning": "NOT full independent ANA curriculum or release acceptance.",
+    "reportedCountBasis": "Specialist B61 936+276=1212; 444 remaining; no independent topology credit.",
+    "previousReceipt": {
+      "source": "1b91d5fffd3243ac61b760df344d13007dde023f",
+      "history": "docs/dts-integration/ANA/history/9d238d4216b1816c9b2facd31591e55bd765e570.json"
+    }
+  }
+}
