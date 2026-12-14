@@ -1,0 +1,48 @@
+{
+  "schema": "dts-lane-pointer-v1",
+  "lane": "LAB",
+  "owner": "Motorlar ve transformatörler: deney, model, CGI ve pedagojik kaynaklar",
+  "status": "ADAY",
+  "candidate": {
+    "commit": "3cab6f850c85b24c26bac3bf02a9ac26d227c708",
+    "tree": "eb8de4f5667c9353ecc678e92885a99ee82437b3",
+    "parent": "e1cbfcbf91e5a6d6bd5be3fe4b174c28f07cf9d0"
+  },
+  "history": "docs/dts-integration/LAB/history/3cab6f850c85b24c26bac3bf02a9ac26d227c708.json",
+  "previousCandidate": "e1cbfcbf91e5a6d6bd5be3fe4b174c28f07cf9d0",
+  "previousReceivedIn": "e1931106b0030c894d6ade01c96cf0f054e591bb",
+  "previousK4DeltaCount": 62,
+  "incrementalDeltaCount": 3,
+  "deltaCount": 3,
+  "delta": {
+    "path": "docs/dts-integration/LAB/carriers/3cab6f850c85b24c26bac3bf02a9ac26d227c708/delta.json",
+    "blob": "e55248dd9b7aeb84e0cfa04e7c07370719e5187b",
+    "count": 3,
+    "pendingCount": 5
+  },
+  "preservation": {
+    "archive": "DTS-LAB-Gecmis-Kazanimlar-R11-R12-Kurtarma.zip",
+    "sha256": "532d25e3ab08e7cf0362cd51b4ac1546aabc4402c21d619b1e06fe525194fde8",
+    "locator": "docs/dts-integration/LAB/carriers/3cab6f850c85b24c26bac3bf02a9ac26d227c708/manifest.json",
+    "manifestBlob": "f00aca060eaf01e96dfff5737a1e3579dc2c0038",
+    "individualOriginalVariants": 89,
+    "previousManifest": "docs/dts-integration/LAB/carriers/e1cbfcbf91e5a6d6bd5be3fe4b174c28f07cf9d0/manifest.json",
+    "readback": "verify remote after expected-HEAD update"
+  },
+  "receivedIn": null,
+  "next": "Check UI measurement invalidation against monotonic Workbench revision; run existing targeted DOM and wiring regressions; verify ANA intake and retain original recovery gates.",
+  "openGates": [
+    "ANA seven ordered recipes (first two present on checked ANA) and three final test intakes; direct shortcut feedback belongs to ANA",
+    "Native Node, browser DOM, file://, iframe, focus, storage, CGI Q1–Q4, full regression/check/gate/package/CRC NOT_RUN",
+    "EDU11 central remaining hook/page evidence open",
+    "R13–R54 and RECOVERY R19/R20 only on new original access evidence",
+    "Expert wiring two exact paths; native DOM and stale callback lifecycle acceptance open",
+    "Scope detached lifecycle two exact paths; native browser and record controls acceptance open",
+    "New revision-bound model 423 assertions PASS; targeted DOM, full and native acceptance NOT_RUN"
+  ],
+  "pendingCount": 5,
+  "evidence": {
+    "path": "docs/dts-integration/LAB/carriers/3cab6f850c85b24c26bac3bf02a9ac26d227c708/evidence.json",
+    "blob": "2bdda834f5972352bff606dd0e4d0487fedd7b48"
+  }
+}
