@@ -4,23 +4,23 @@
   "owner": "Güvenlik sistemleri akademisi ve runtime",
   "status": "ADAY",
   "candidate": {
-    "commit": "b0faf2095f3df503edde4ec7f11c545da0350ba4",
-    "tree": "a380467d44f22d280f18061c29a5232808931af6",
-    "parent": "17041692d7c91ca4ddd23f0f7ed7586e9ede8c89"
+    "commit": "ac50af0740b110eccc23d56af6b2ab41a5176224",
+    "tree": "d8c8f6b3050fd478369ac0ab8ed788a115e1e086",
+    "parent": "b0faf2095f3df503edde4ec7f11c545da0350ba4"
   },
-  "history": "docs/dts-integration/SEC/history/b0faf2095f3df503edde4ec7f11c545da0350ba4.json",
-  "historyBlob": "49ab06f7b93a84dddd2ced2394acdd42f93f38b7",
-  "deltaCount": 66,
+  "history": "docs/dts-integration/SEC/history/ac50af0740b110eccc23d56af6b2ab41a5176224.json",
+  "historyBlob": "c827d61b4d7913d82e558ae5092245d4660e76d6",
+  "deltaCount": 67,
   "base": {
     "commit": "762ba4eb1320c2cb7872257cf711b033be85d235",
     "tree": "8b752f592dccf10530cbe4873db30c9eff61c26d"
   },
   "receivedIn": null,
-  "next": "ANA compare latest cumulative SEC delta; next prioritize actual SEC integration gaps and educational model quality; R27 recovery remains evidence-dependent. Full/native gates remain open.",
+  "next": "ANA intake of 18 earlier pending paths and new cross-exhibit integration test, using live three-way checks; SEC next recover outstanding R27 original evidence or fix demonstrable product defect. Native/full gates remain open.",
   "preservation": {
     "archive": null,
     "sha256": null,
-    "locator": "66 cumulative path-to-anchor records, including two new exact source blobs; prior history preserved.",
+    "locator": "67 cumulative path-to-anchor records; new integration test preserved as exact blob; previous history unchanged.",
     "manifest": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/manifest.json",
     "manifestBlob": "d0915979c471d95ef024dc52e68fe559a8bf1f06",
     "anchors": [
@@ -353,6 +353,11 @@
         "path": "tests/security-guided-experiment.test.cjs",
         "sha": "8dfc165709f2dd11f8163f34892c27fc47999917",
         "anchor": "docs/dts-integration/SEC/carriers/3c035f93314350e116188b51c774f0857550cb2a/8dfc165709f2dd11f8163f34892c27fc47999917.blob"
+      },
+      {
+        "path": "tests/security-academy-exhibit-navigation.test.cjs",
+        "sha": "b6d893093905eccbeb46ee5534e7bad1db38c2c4",
+        "anchor": "docs/dts-integration/SEC/carriers/ac50af0740b110eccc23d56af6b2ab41a5176224/b6d893093905eccbeb46ee5534e7bad1db38c2c4.blob"
       }
     ],
     "readback": "Candidate commit and 2 path/blob identities verified; main readback after publish.",
@@ -416,7 +421,7 @@
       "docs/dts-integration/SEC/carriers/49dd7cbc3e54d98ef533c0d4a83cf7e4d810f7d6/ae663242384540b8b652170e3d03a49404c95a73.blob"
     ]
   },
-  "incrementalDeltaCount": 2,
-  "previousCandidate": "d237b817a0c8b45dcbb6084c348a4dc74d2780e4",
+  "incrementalDeltaCount": 1,
+  "previousCandidate": "b0faf2095f3df503edde4ec7f11c545da0350ba4",
   "previousReceivedIn": null
 }
