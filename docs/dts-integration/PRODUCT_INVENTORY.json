@@ -461,6 +461,93 @@
     }
   ],
   "latestLaneIntake": {
+    "candidate": "9d238d4216b1816c9b2facd31591e55bd765e570",
+    "history": "docs/dts-integration/ANA/history/9d238d4216b1816c9b2facd31591e55bd765e570.json",
+    "received": {
+      "LAB": "b841222dfdbdc8b93b2fdb08687534bbbc9968a7",
+      "SEN": "92bea8f5b9c208c14042d989fda8b8d6b98d01b9",
+      "SEC": "436c03df9a4d1b69cd9f59b599019e17e292a55c",
+      "SCALE": "46fa3acdd8748a775d0723286a3649dbcf583990",
+      "TUTORIAL": "1b91d5fffd3243ac61b760df344d13007dde023f"
+    },
+    "partialTUTORIAL": null,
+    "tutorialReceipt": {
+      "source": "71a15dbb9ce8379eeb58ff0955396213c86f9231",
+      "scope": "TUTORIAL B49–B51 exact A23 append, 22 record applications; 713 targeted V8 fixture assertions including syntax, prefix preservation, positive/negative guards, idempotence and protected fields. Specialist count 1212/1656, not independent curriculum acceptance. Full ordered replay and native NOT_RUN.",
+      "conflicts": [],
+      "sharedOwnershipResolved": [
+        {
+          "path": "dist/app.js",
+          "base": "ab5de52067b28f1050a228709d9af0c5e20a694a",
+          "ana": "b92f0d228ed89fabd4221173f23f2c2980f08253",
+          "tutorial": "961b4b97a06f51938a07d5101649be1c537233a8",
+          "identicalHunks": 6,
+          "anaAdditionalHunks": 2
+        },
+        {
+          "path": "dist/arduino-library.js",
+          "base": "cda60d36b207d2b96f5fa2d190cc2545e239f7e6",
+          "ana": "42d5d95c283992b319e4e6e7dcea882e5ef1c802",
+          "tutorial": "946241822f515a112e77790925bbc23c3789b4b2",
+          "identicalHunks": 7,
+          "anaAdditionalHunks": 1
+        }
+      ],
+      "reportedSpecialistCandidates": 1212,
+      "sourceBasedAcceptedIncrement": 0,
+      "fullReceipt": false,
+      "sourceCoverage": "Exact changed expert path received; full independent ordered execution not rerun.",
+      "fullReceiptMeaning": "NOT full independent ANA registry or release acceptance.",
+      "reportedCountBasis": "Specialist B51 936+276=1212; no independent topology credit.",
+      "previousReceipt": {
+        "source": "3a633ddee2e4545b578e9da7d34f023fae9d6f2e",
+        "history": "docs/dts-integration/ANA/history/a24508024e65bfb14b18b43d3013d94417000d75.json"
+      }
+    },
+    "scope": {
+      "LAB": "LAB five-commit cumulative EDU13 lifecycle intake: 11 exact paths (6 runtime, 2 updated and 3 added tests), 23/23 targeted cases, 289/289 assertions including 10 hook checks; V8 synthetic DOM/CommonJS/fs/path/vm/assert adapter; full/native NOT_RUN.",
+      "SEN": "SEN V111–V119 nine-commit cumulative intake: 11 exact paths, 2 runtime replacements and 9 new original tests. All 19 executed original targeted suites PASS, 70754 assertions; nine new 3243; reference/match/packet/budget 51326; quality continuity 2597; consensus input 2786; packet input 2237; asymmetry 3204; majority proof 3426; consensus bound 1935. V8 CommonJS/assert/fs/path adapters, no native claim. 16 remaining related R21–R23 suites and full/native gates open.",
+      "SEC": "SEC cumulative exact intake: 28 paths (20 runtime replacements, 1 test replacement, 7 new original tests); 13 original targeted suites, 114/114 cases, 36984/36984 checks on final candidate using V8 CommonJS/assert/fs/path/vm and synthetic DOM adapters. Includes 49 lessons forward/reverse across 13 exhibits and real resistor raster geometry. Prior SEC receipt commit 404; immutable 68-path history compared with final 78-path history, current ANA and actual SEC source tree; zero conflicts. Older affected regression and native/full gates open.",
+      "SCALE": "SCALE B122–B128 seven-commit intake, 5 exact source paths (original WAZ5 STEP/DXF, physical metadata and 2 Python QA files), 1 reversible ANA index cache token adaptation, 4 added/2 replaced/0 deleted. Original recovered Library archive SHA256 verified, exact original asset identities, six DXF members CRC/hash, deterministic STEP ZIP staged only, 18/18 actual Python tests, 280 independent JS checks and 54/54 original inspector assertions (V8 with DOM/window adapters). No package publication, physical binding, fit/collision or new coordinate credit. Manufacturer table evidence inherited, page screenshots unavailable. Full/native acceptance open.",
+      "TUTORIAL": "B52–B58 seven commits, exact append of 296301 JS characters, 16 guarded record applications (not necessarily distinct lessons). 585/585 targeted checks with V8 synthetic source-expected fixtures, B52 previous turn 102, B53–B58 483. No new independent lesson count or native/physical acceptance. Full ordered registry execution NOT_RUN."
+    },
+    "exact": 5,
+    "adapted": 1,
+    "native": "NOT_RUN",
+    "anchors": [
+      {
+        "path": "dist/assets/cad/8540300000/8540300000.stp",
+        "sha": "401a902170b17e5c3c0e8195b6cfb3c67df29bbb",
+        "anchor": "docs/dts-integration/ANA/carriers/9d238d4216b1816c9b2facd31591e55bd765e570/401a902170b17e5c3c0e8195b6cfb3c67df29bbb.blob"
+      },
+      {
+        "path": "dist/assets/cad/8540300000/8540300000_DXF.zip",
+        "sha": "32e9d014134835c8896c8c489212f4062070bc31",
+        "anchor": "docs/dts-integration/ANA/carriers/9d238d4216b1816c9b2facd31591e55bd765e570/32e9d014134835c8896c8c489212f4062070bc31.blob"
+      },
+      {
+        "path": "dist/index.html",
+        "sha": "8078b602be8d6c4226088c0f90085d3646d798b7",
+        "anchor": "docs/dts-integration/ANA/carriers/9d238d4216b1816c9b2facd31591e55bd765e570/8078b602be8d6c4226088c0f90085d3646d798b7.blob"
+      },
+      {
+        "path": "dist/physical-metadata.js",
+        "sha": "cfebdddbe9aab6f41d1f805a8896dfc368da18e4",
+        "anchor": "docs/dts-integration/ANA/carriers/9d238d4216b1816c9b2facd31591e55bd765e570/cfebdddbe9aab6f41d1f805a8896dfc368da18e4.blob"
+      },
+      {
+        "path": "qa/scale-remote/test_waz5_package_gate.py",
+        "sha": "241e2873f5da9f16a5e4decb4fb4a57d43bf12c6",
+        "anchor": "docs/dts-integration/ANA/carriers/9d238d4216b1816c9b2facd31591e55bd765e570/241e2873f5da9f16a5e4decb4fb4a57d43bf12c6.blob"
+      },
+      {
+        "path": "qa/scale-remote/waz5_package_gate.py",
+        "sha": "b86b66cb4ee0d515ba699f931dd03b0f0f564e9f",
+        "anchor": "docs/dts-integration/ANA/carriers/9d238d4216b1816c9b2facd31591e55bd765e570/b86b66cb4ee0d515ba699f931dd03b0f0f564e9f.blob"
+      }
+    ]
+  },
+  "previousLaneIntake": {
     "candidate": "a12d6fb6cb121f838af77e77ce9ae94658af804b",
     "history": "docs/dts-integration/ANA/history/a12d6fb6cb121f838af77e77ce9ae94658af804b.json",
     "received": {
@@ -654,118 +741,6 @@
         "path": "tests/security-layout-resistor-geometry.test.cjs",
         "sha": "062124695c31a96cf45657b86fbb976ced42e447",
         "anchor": "docs/dts-integration/ANA/carriers/a12d6fb6cb121f838af77e77ce9ae94658af804b/062124695c31a96cf45657b86fbb976ced42e447.blob"
-      }
-    ]
-  },
-  "previousLaneIntake": {
-    "candidate": "83906780936d0348c450a0a5c400ad886e79f1b3",
-    "history": "docs/dts-integration/ANA/history/83906780936d0348c450a0a5c400ad886e79f1b3.json",
-    "received": {
-      "LAB": "b841222dfdbdc8b93b2fdb08687534bbbc9968a7",
-      "SEN": "92bea8f5b9c208c14042d989fda8b8d6b98d01b9",
-      "SEC": "5205333b963e54e45d406ca7cb96c294d4478f95",
-      "SCALE": "ca3afcc051fa2ca7d32ea7755dbff72db5b11316",
-      "TUTORIAL": "1b91d5fffd3243ac61b760df344d13007dde023f"
-    },
-    "partialTUTORIAL": null,
-    "tutorialReceipt": {
-      "source": "71a15dbb9ce8379eeb58ff0955396213c86f9231",
-      "scope": "TUTORIAL B49–B51 exact A23 append, 22 record applications; 713 targeted V8 fixture assertions including syntax, prefix preservation, positive/negative guards, idempotence and protected fields. Specialist count 1212/1656, not independent curriculum acceptance. Full ordered replay and native NOT_RUN.",
-      "conflicts": [],
-      "sharedOwnershipResolved": [
-        {
-          "path": "dist/app.js",
-          "base": "ab5de52067b28f1050a228709d9af0c5e20a694a",
-          "ana": "b92f0d228ed89fabd4221173f23f2c2980f08253",
-          "tutorial": "961b4b97a06f51938a07d5101649be1c537233a8",
-          "identicalHunks": 6,
-          "anaAdditionalHunks": 2
-        },
-        {
-          "path": "dist/arduino-library.js",
-          "base": "cda60d36b207d2b96f5fa2d190cc2545e239f7e6",
-          "ana": "42d5d95c283992b319e4e6e7dcea882e5ef1c802",
-          "tutorial": "946241822f515a112e77790925bbc23c3789b4b2",
-          "identicalHunks": 7,
-          "anaAdditionalHunks": 1
-        }
-      ],
-      "reportedSpecialistCandidates": 1212,
-      "sourceBasedAcceptedIncrement": 0,
-      "fullReceipt": false,
-      "sourceCoverage": "Exact changed expert path received; full independent ordered execution not rerun.",
-      "fullReceiptMeaning": "NOT full independent ANA registry or release acceptance.",
-      "reportedCountBasis": "Specialist B51 936+276=1212; no independent topology credit.",
-      "previousReceipt": {
-        "source": "3a633ddee2e4545b578e9da7d34f023fae9d6f2e",
-        "history": "docs/dts-integration/ANA/history/a24508024e65bfb14b18b43d3013d94417000d75.json"
-      }
-    },
-    "scope": {
-      "LAB": "LAB five-commit cumulative EDU13 lifecycle intake: 11 exact paths (6 runtime, 2 updated and 3 added tests), 23/23 targeted cases, 289/289 assertions including 10 hook checks; V8 synthetic DOM/CommonJS/fs/path/vm/assert adapter; full/native NOT_RUN.",
-      "SEN": "SEN V111–V119 nine-commit cumulative intake: 11 exact paths, 2 runtime replacements and 9 new original tests. All 19 executed original targeted suites PASS, 70754 assertions; nine new 3243; reference/match/packet/budget 51326; quality continuity 2597; consensus input 2786; packet input 2237; asymmetry 3204; majority proof 3426; consensus bound 1935. V8 CommonJS/assert/fs/path adapters, no native claim. 16 remaining related R21–R23 suites and full/native gates open.",
-      "SEC": "Seven SEC commits, 14 exact replacements. Twelve exhibits; 49 lessons in both directions, ambiguous selection, retired controls and animation lifecycle, independent fictional project evidence. 31/31 original test cases, 6588/6588 checks in V8 synthetic DOM/CommonJS/fs/path/vm/assert adapters, not native acceptance.",
-      "SCALE": "B117–B121: verified DXF coordinates, diameter classes, original WAZ5 back view 48 entities, 44 lines/4 splines/8 Bezier spans, reference only. 99 independent WAZ5 and 54 original inspector checks PASS; V8 adapters, native NOT_RUN. Specialist 169 actual source and 212 extraction checks separate. B15 original ZIP not found.",
-      "TUTORIAL": "B52–B58 seven commits, exact append of 296301 JS characters, 16 guarded record applications (not necessarily distinct lessons). 585/585 targeted checks with V8 synthetic source-expected fixtures, B52 previous turn 102, B53–B58 483. No new independent lesson count or native/physical acceptance. Full ordered registry execution NOT_RUN."
-    },
-    "exact": 11,
-    "adapted": 0,
-    "native": "NOT_RUN",
-    "anchors": [
-      {
-        "path": "dist/sensor-lab-sen14r23-model.js",
-        "sha": "1df447fafa8225cef8b5291b34c22c724ce07a98",
-        "anchor": "docs/dts-integration/ANA/carriers/83906780936d0348c450a0a5c400ad886e79f1b3/1df447fafa8225cef8b5291b34c22c724ce07a98.blob"
-      },
-      {
-        "path": "dist/sensor-lab-sen14r23.js",
-        "sha": "485697ed6e1e6e6c84df1e2f06c28b40a0c2d47e",
-        "anchor": "docs/dts-integration/ANA/carriers/83906780936d0348c450a0a5c400ad886e79f1b3/485697ed6e1e6e6c84df1e2f06c28b40a0c2d47e.blob"
-      },
-      {
-        "path": "tests/sensor-lab-sen14r23-match-input.test.cjs",
-        "sha": "5975c12f5b91fc52242773655581d4026ad0c25b",
-        "anchor": "docs/dts-integration/ANA/carriers/83906780936d0348c450a0a5c400ad886e79f1b3/5975c12f5b91fc52242773655581d4026ad0c25b.blob"
-      },
-      {
-        "path": "tests/sensor-lab-sen14r23-reference-budget-input.test.cjs",
-        "sha": "8d7512fc600e5a080679c07f42f420210e91c4a1",
-        "anchor": "docs/dts-integration/ANA/carriers/83906780936d0348c450a0a5c400ad886e79f1b3/8d7512fc600e5a080679c07f42f420210e91c4a1.blob"
-      },
-      {
-        "path": "tests/sensor-lab-sen14r23-qualify-finite.test.cjs",
-        "sha": "d4f32c65426a6b79f0368dad3cde844d3df170cb",
-        "anchor": "docs/dts-integration/ANA/carriers/83906780936d0348c450a0a5c400ad886e79f1b3/d4f32c65426a6b79f0368dad3cde844d3df170cb.blob"
-      },
-      {
-        "path": "tests/sensor-lab-sen14r23-fusion-finite.test.cjs",
-        "sha": "19f6194ce5090a2205a11718c590b17c5011ac58",
-        "anchor": "docs/dts-integration/ANA/carriers/83906780936d0348c450a0a5c400ad886e79f1b3/19f6194ce5090a2205a11718c590b17c5011ac58.blob"
-      },
-      {
-        "path": "tests/sensor-lab-sen14r23-structure-guard.test.cjs",
-        "sha": "3d71c7f6006959dd17a0697808f50bc6ca61d05d",
-        "anchor": "docs/dts-integration/ANA/carriers/83906780936d0348c450a0a5c400ad886e79f1b3/3d71c7f6006959dd17a0697808f50bc6ca61d05d.blob"
-      },
-      {
-        "path": "tests/sensor-lab-sen14r23-context-guard.test.cjs",
-        "sha": "49e995268e072e70888c2019f23d11fc6cc973ab",
-        "anchor": "docs/dts-integration/ANA/carriers/83906780936d0348c450a0a5c400ad886e79f1b3/49e995268e072e70888c2019f23d11fc6cc973ab.blob"
-      },
-      {
-        "path": "tests/sensor-lab-sen14r23-calibration-guard.test.cjs",
-        "sha": "84255198533756973639416daf8d44d22d05188f",
-        "anchor": "docs/dts-integration/ANA/carriers/83906780936d0348c450a0a5c400ad886e79f1b3/84255198533756973639416daf8d44d22d05188f.blob"
-      },
-      {
-        "path": "tests/sensor-lab-sen14r23-required-replay.test.cjs",
-        "sha": "2656ecc80981a617a29d72b89b801602863d7ef6",
-        "anchor": "docs/dts-integration/ANA/carriers/83906780936d0348c450a0a5c400ad886e79f1b3/2656ecc80981a617a29d72b89b801602863d7ef6.blob"
-      },
-      {
-        "path": "tests/sensor-lab-sen14r23-source-metadata.test.cjs",
-        "sha": "723ec9bb027991126bf57e246a3b528da2c71a70",
-        "anchor": "docs/dts-integration/ANA/carriers/83906780936d0348c450a0a5c400ad886e79f1b3/723ec9bb027991126bf57e246a3b528da2c71a70.blob"
       }
     ]
   }
