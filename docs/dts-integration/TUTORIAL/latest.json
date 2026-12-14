@@ -4,18 +4,18 @@
   "owner": "1686 dersin kaynak temelli toplu geliştirilmesi",
   "status": "ADAY",
   "candidate": {
-    "commit": "71a15dbb9ce8379eeb58ff0955396213c86f9231",
-    "tree": "065bc443f6bea9551863fdb8e7fc304608a8756c",
-    "parent": "7bbdb4e180acb8dfc81a17a2fc44d76072da7f0c"
+    "commit": "38444004ec1f80f573bfc1035debc2d25f41a1b4",
+    "tree": "f3797cdaaa9f7e0314c242fdffdbbe626355ea2b",
+    "parent": "71a15dbb9ce8379eeb58ff0955396213c86f9231"
   },
-  "history": "docs/dts-integration/TUTORIAL/history/71a15dbb9ce8379eeb58ff0955396213c86f9231.json",
-  "historyBlob": "c91f27f7c60692c602c5a4122ecdb7c523bb0468",
+  "history": "docs/dts-integration/TUTORIAL/history/38444004ec1f80f573bfc1035debc2d25f41a1b4.json",
+  "historyBlob": "62c932e52cbe0d045d5832d04b657df12ad4f496",
   "deltaCount": 80,
   "reportedUniqueDeveloped": 936,
   "actualSourceComparisonChangedCount": 936,
-  "previousCandidate": "7bbdb4e180acb8dfc81a17a2fc44d76072da7f0c",
+  "previousCandidate": "71a15dbb9ce8379eeb58ff0955396213c86f9231",
   "receivedIn": null,
-  "next": "B52 optical sensors pp.113 onward; preserve prior open gates",
+  "next": "B53 Temrin 29–30 pp.117–120; source comparison, preserve earlier gates",
   "incrementalDeltaCount": 1,
   "previousReceivedIn": "b64113077970214ac4bfa9dfee53cf796187c14e",
   "preservation": {
@@ -2416,5 +2416,76 @@
       "rehash": "PASS"
     },
     "manifestBlob": "f549b0120bad9b1a4d2f8225ca59b4e9a88b46f0"
+  },
+  "batch52": {
+    "ids": [],
+    "changedIds": [
+      "sensor-analog-apps-src-10",
+      "sensor-analog-apps-outline-049",
+      "sensor-analog-apps-outline-050"
+    ],
+    "improvedPreviouslyCountedIds": [
+      "sensor-analog-apps-src-10",
+      "sensor-analog-apps-outline-049",
+      "sensor-analog-apps-outline-050"
+    ],
+    "supplementalCandidateCount": 0,
+    "cumulativeSupplementalCandidateCount": 276,
+    "combinedCandidateCount": 1212,
+    "remaining": 444,
+    "sourceBasedAcceptedIncrement": 0,
+    "carrier": "docs/dts-integration/TUTORIAL/carriers/38444004ec1f80f573bfc1035debc2d25f41a1b4/3b4c0d557b209154fe3c529573383020864eb5c4.blob",
+    "sourceBlob": "3b4c0d557b209154fe3c529573383020864eb5c4",
+    "manifest": "docs/dts-integration/TUTORIAL/carriers/38444004ec1f80f573bfc1035debc2d25f41a1b4/manifest.json",
+    "previousHistory": "docs/dts-integration/TUTORIAL/history/71a15dbb9ce8379eeb58ff0955396213c86f9231.json",
+    "previousHistoryBlob": "c91f27f7c60692c602c5a4122ecdb7c523bb0468",
+    "orderedV8": "61/61 exact layer SHA and execution",
+    "positive": "3/3 PASS",
+    "negativeGuards": "6/6 PASS",
+    "referenceMath": "10/10 PASS",
+    "idempotence": "PASS",
+    "protectedFields": "PASS",
+    "sourceReference": "EET2024ADE1009 pp.113–116; figures 2.34–2.38 inspected; source topology not equivalent; photodiode, phototransistor, PV explained within overview, not independently wired/simulated",
+    "native": "NOT_RUN",
+    "physical": "NOT_RUN",
+    "next": "B53 Temrin 29–30 pp.117–120; source comparison, preserve earlier gates",
+    "toolEvidence": {
+      "preflight": {
+        "calls": 18,
+        "contentCharacters": 386509,
+        "head": "ac9f36ca6c46cc580ac8e790fecb07cff68123ea",
+        "tree": "f05ab35d7c108f9a643c261d3cce82c72b948d30",
+        "parent": "c3df9e765d8387fe3f30492d84c11a0d6d912a63",
+        "documents": 10,
+        "lanes": 6
+      },
+      "failedTitleGuard": {
+        "calls": 6,
+        "reason": "2.5.2 title absent, no writes"
+      },
+      "discovery": {
+        "calls": 5,
+        "receivedContentCharacters": 8750695
+      },
+      "build": {
+        "calls": 10,
+        "receivedJSONCharacters": 15957011,
+        "sourceCharacters": 2868263,
+        "patchCharacters": 62073
+      },
+      "deliveryPreparation": {
+        "calls": 5,
+        "receivedJSONCharacters": 418977
+      },
+      "application": "NİHAİ LOCKED unchanged; repeated reads due to title guard and isolated execution; no token savings asserted; tool-side tests and JSON diff; evidence retained"
+    },
+    "activeInput": {
+      "file": "DTS_TUTORIAL_B51_AKTIF_DEVAM.txt",
+      "fileId": "file_00000000d0fc821084a98531dd9ec93b",
+      "bytes": 22398,
+      "sha256": "e80e4b155a6cedc7ad4cb2267eeb55fe0c7491610b65d9a1c82d8b319d4e80ac",
+      "rehash": "PASS"
+    },
+    "manifestBlob": "e096f32aecbb10184712b7e00fbc083fd4b64e8a"
   }
 }
