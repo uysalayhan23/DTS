@@ -4,18 +4,18 @@
   "owner": "1686 dersin kaynak temelli toplu geliştirilmesi",
   "status": "ADAY",
   "candidate": {
-    "commit": "63b84392d3e4d6f7e85d24593903fc744ae35d39",
-    "tree": "0d7980c55421b29577e9510690e8e4939e364517",
-    "parent": "fc82dc761088c3a555dbf6abfa969da074cc0bb6"
+    "commit": "c1e95bf16c3c954faadef4ba5ba04818199f32f8",
+    "tree": "e6e71dd92d2cfd0e1d6eda6734ecd2e63974700b",
+    "parent": "63b84392d3e4d6f7e85d24593903fc744ae35d39"
   },
-  "history": "docs/dts-integration/TUTORIAL/history/63b84392d3e4d6f7e85d24593903fc744ae35d39.json",
-  "historyBlob": "b9aca79659ebc3a39ac87a05fbd5cec70695c0a8",
+  "history": "docs/dts-integration/TUTORIAL/history/c1e95bf16c3c954faadef4ba5ba04818199f32f8.json",
+  "historyBlob": "5de5e471dd33c9dcd47e20bad97d1d8c7513295d",
   "deltaCount": 80,
   "reportedUniqueDeveloped": 936,
   "actualSourceComparisonChangedCount": 936,
-  "previousCandidate": "fc82dc761088c3a555dbf6abfa969da074cc0bb6",
+  "previousCandidate": "63b84392d3e4d6f7e85d24593903fc744ae35d39",
   "receivedIn": [],
-  "next": "B73: oscillator-filter-apps-src-16 NE555 monostable; exact graph, original source and targeted regression; native pending.",
+  "next": "B74: following actual source order after oscillator-filter-apps-src-16; genuine source development and regression, preserve all open native/physical gates.",
   "incrementalDeltaCount": 1,
   "previousReceivedIn": [],
   "preservation": {
@@ -4480,5 +4480,110 @@
     },
     "next": "B73: oscillator-filter-apps-src-16 NE555 monostable; exact graph, original source and targeted regression; native pending.",
     "manifestBlob": "6757744ecd582123e18caa046ff4125c31341dff"
+  },
+  "batch73": {
+    "ids": [],
+    "changedIds": [
+      "oscillator-filter-apps-src-16"
+    ],
+    "improvedPreviouslyCountedIds": [
+      "oscillator-filter-apps-src-16"
+    ],
+    "supplementalCandidateCount": 0,
+    "cumulativeSupplementalCandidateCount": 276,
+    "combinedCandidateCount": 1212,
+    "remaining": 444,
+    "sourceBasedAcceptedIncrement": 0,
+    "carrier": "docs/dts-integration/TUTORIAL/carriers/c1e95bf16c3c954faadef4ba5ba04818199f32f8/ff96f0b33b15017dc7ba5db97b033ffa8142d23a.blob",
+    "sourceBlob": "ff96f0b33b15017dc7ba5db97b033ffa8142d23a",
+    "suffixBlob": "40229714455ad778fee780a7178851497aa892a4",
+    "suffixCarrier": "docs/dts-integration/TUTORIAL/carriers/c1e95bf16c3c954faadef4ba5ba04818199f32f8/40229714455ad778fee780a7178851497aa892a4.suffix.js",
+    "manifest": "docs/dts-integration/TUTORIAL/carriers/c1e95bf16c3c954faadef4ba5ba04818199f32f8/manifest.json",
+    "manifestBlob": "4e7f6bf1a73e2778e9340d7aa4bc07f703d04f36",
+    "previousHistory": "docs/dts-integration/TUTORIAL/history/63b84392d3e4d6f7e85d24593903fc744ae35d39.json",
+    "previousHistoryBlob": "b9aca79659ebc3a39ac87a05fbd5cec70695c0a8",
+    "orderedV8": "61/61 exact path/blob identities; ordered replay twice",
+    "targetedTotal": "47/47 PASS",
+    "checks": [
+      "RED",
+      "GREEN",
+      "B72",
+      "exact graph",
+      "explanation prefix",
+      "steps prefix",
+      "order",
+      "neighbors",
+      "other fields",
+      "tau",
+      "lower",
+      "upper",
+      "duration",
+      "double R",
+      "half C",
+      "supply invariance",
+      "initial voltage",
+      "custom threshold",
+      "before trigger",
+      "trigger start",
+      "trigger end",
+      "mid charge",
+      "pre threshold",
+      "edge",
+      "ideal idle",
+      "trace ordered",
+      "trace exact events",
+      "trace bounded",
+      "logic consistency",
+      "no acceptance",
+      "R0",
+      "C0",
+      "V0",
+      "NaN",
+      "initial",
+      "negativeInitial",
+      "threshold",
+      "triggerHigh",
+      "longTrigger",
+      "zeroTrigger",
+      "negativeTrigger",
+      "time NaN",
+      "sample cap",
+      "negative pre",
+      "idempotent",
+      "second ordered replay",
+      "graph guard",
+      "dependency guard"
+    ],
+    "candidateTreeDiff": {
+      "before": 4928,
+      "after": 4928,
+      "nonTreeChanged": [
+        "dist/tutorial-a23-practice-repair.js"
+      ],
+      "nonTruncated": true
+    },
+    "sourceReference": "Original 9 components, 17 wires unchanged; 5V R=10k C=100uF, 1.0986122886681096s; isolated short trigger only, ideal instantaneous discharge, no long/retrigger/reset/physical LED claim.",
+    "native": "NOT_RUN",
+    "physical": "NOT_RUN",
+    "browser": "NOT_RUN",
+    "userVisibleUI": "NOT_RUN",
+    "toolEvidence": {
+      "preflight": {
+        "head": "93ea79529a8382dac17f51d7d9a95d95b042c678",
+        "tree": "78a668ea01d4029ab1c801a8184bf1396443676c",
+        "files": 16
+      },
+      "build": {
+        "readContentCharacters": 7760336,
+        "combinedSourceCharacters": 3270953,
+        "suffixCharacters": 10686,
+        "method": "four exact bundles, current A23, ordered replay twice, no separate graph discovery; A23 tail and first bundle separately inspected"
+      },
+      "delivery": {
+        "baseHead": "945dd0f459406accddd8ffa0f0f40d930adb1a58",
+        "baseTree": "5d564624484db61c0f8baa47995c7feb9e30febb"
+      }
+    },
+    "next": "B74: following actual source order after oscillator-filter-apps-src-16; genuine source development and regression, preserve all open native/physical gates."
   }
 }
