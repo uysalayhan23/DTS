@@ -1,0 +1,125 @@
+{
+  "schema": "dts-lane-handoff-v1",
+  "lane": "SCALE",
+  "status": "ADAY",
+  "base": {
+    "commit": "b2c7d6534a0427d99fafa1db155d1d89fbbb820f",
+    "tree": "076cd1de72c66111366f3b4627f65e412ffe80f4"
+  },
+  "candidate": {
+    "commit": "8218b7dedf2fcfd88f39ed9cb7b23933c5303b7e",
+    "tree": "b649b0a8fa304d2047aa5d6a64d2516486de679f",
+    "parent": "0f9c18dcbca303296c40c3ac75d5977ddbea193b"
+  },
+  "previousCandidate": "0f9c18dcbca303296c40c3ac75d5977ddbea193b",
+  "previousHistory": "docs/dts-integration/SCALE/history/0f9c18dcbca303296c40c3ac75d5977ddbea193b.json",
+  "scope": "B150: Siemens 5SL6116-7 exact independent 1P dated tables; 2025 p2 and 2013 p2 visually reviewed. Solid/stranded 0.75–25 mm² recent versus 0.75–35 mm² historical; end-processed fine stranded 0.75–25 mm² and torque 2.5–3 Nm both. Three independent mathematical equivalent diameters with explicit 8× magnification and per-metric provenance; 35 historical only. No specimen revision, conductor count, opening, strip length, or physical fit inferred. B141/B148/B149 and all other exact records retained; 114/114 targeted V8 PASS, native/full NOT_RUN.",
+  "features": [
+    {
+      "id": "SCALE-B150-MCB1-CONDUCTOR-EDITION-REFERENCES",
+      "count": 3
+    }
+  ],
+  "delta": {
+    "path": "docs/dts-integration/SCALE/carriers/8218b7dedf2fcfd88f39ed9cb7b23933c5303b7e/manifest.json",
+    "blob": "2afedc05e1119836765a2e48f157adc078d9e5ab"
+  },
+  "incrementalDeltaCount": 1,
+  "preservation": {
+    "manifest": "docs/dts-integration/SCALE/carriers/8218b7dedf2fcfd88f39ed9cb7b23933c5303b7e/manifest.json",
+    "previousManifest": "docs/dts-integration/SCALE/carriers/0f9c18dcbca303296c40c3ac75d5977ddbea193b/manifest.json",
+    "scope": "14 cumulative exact carrier entries; B150 one physical-metadata update; previous anchors/history retained."
+  },
+  "tests": {
+    "targeted": {
+      "pass": 114,
+      "total": 114,
+      "replayPath": "docs/dts-integration/SCALE/carriers/8218b7dedf2fcfd88f39ed9cb7b23933c5303b7e/B150-regression.js",
+      "replayBlob": "81922f3e5e9c0bd8450d4f38933efa9bcc67675d",
+      "oldMetrics": 14,
+      "newMetrics": 17
+    },
+    "native": "NOT_RUN",
+    "full": "NOT_RUN"
+  },
+  "sources": [
+    {
+      "url": "https://files.kempstoncontrols.com/files/102ae99b7af3b4cc00772a76c18dedb0/5SL6116-7.pdf",
+      "article": "5SL6116-7",
+      "editionPrinted": "12/15/2025",
+      "page": 2,
+      "pageImageReviewed": true,
+      "kind": "manufacturer exact article connection table via distributor"
+    },
+    {
+      "url": "https://datasheet.octopart.com/5SL6116-7-Siemens-datasheet-14365940.pdf",
+      "article": "5SL6116-7",
+      "editionPrinted": "03/05/2013",
+      "page": 2,
+      "pageImageReviewed": true,
+      "kind": "archived manufacturer exact article connection table"
+    }
+  ],
+  "sourceReview": "Two PDF page images reviewed; exact 1P evidence, no current fit approval or cross-model extrapolation.",
+  "toolEvidence": {
+    "developmentSourceReads": 2,
+    "deltaCodeUnits": 4535,
+    "sourceBytes": 436762,
+    "manufacturerPdfPageImages": 2,
+    "notes": "source slices and local V8 checks; filtered registry read; no oversized binary retry"
+  },
+  "ANAComparison": {
+    "candidate": "e7e955f81c0f1387ea432f39b2cc639a6965b280",
+    "source": "83cae654804972ced05b1ebec1a10acf8df6cc7d",
+    "packageAcceptance": "not established",
+    "B150": "not exact; no integration claim",
+    "markers": {
+      "B142": false,
+      "B143": false,
+      "B144": false,
+      "B145": false,
+      "B146": false,
+      "B147": false,
+      "B148": false,
+      "B149": false,
+      "B150": false
+    }
+  },
+  "recovery": {
+    "B15": "no new locator; not recovered",
+    "stepZip": "B125 deterministic staging retained; no direct transfer retry",
+    "B131": "prior exact carrier entries preserved; no newly located historical source",
+    "B132": "prior exact carrier entries retained; no newly located historical source",
+    "B133": "prior exact carrier entries retained; no newly located historical source",
+    "B134": "prior exact carrier entries retained; model diameter distinction recovered from manufacturer manuals; no newly located historical project archive",
+    "B135": "prior exact carrier entries retained; manufacturer drawing dimensions added; no newly located historical project archive",
+    "B136": "prior exact carrier entries retained; manufacturer historical dimension discrepancy recovered; no newly located historical project archive",
+    "B137": "prior exact carrier entries retained; new manufacturer stripping dimension and nominal group width reference; no newly located historical project archive",
+    "B138": "prior exact carrier entries retained; recovered thickness-dependent conditional dimension absent from B63; no newly located historical project archive",
+    "B139": "prior exact carrier entries retained; recovered historical drawing callouts; no newly located historical project archive",
+    "B140": "prior exact carrier entries retained; archived 2016 drawing height and callouts recovered from manufacturer document; no newly located historical project archive",
+    "B141": "prior exact carrier entries retained; archived 17.6 mm drawing width recovered from manufacturer document; no newly located historical project archive",
+    "B142": "prior exact carrier entries retained; archived exact drawing values recovered; no newly located historical project archive",
+    "B143": "prior exact carrier entries retained; independent optical dimensional evidence added; no newly located historical project archive",
+    "B144": "prior exact carrier entries retained; independent manufacturer connection dimension evidence added; no newly located historical project archive",
+    "B145": "prior exact carrier entries retained; independent accessory article evidence added; no newly located historical project archive",
+    "B146": "prior exact carrier entries retained; independent manufacturer paired-conductor group evidence added; no newly located historical project archive",
+    "B147": "14 prior exact carrier entries retained; new source geometry; no newly located historical project archive",
+    "B148": "14 prior exact carrier entries retained; recovered dated manufacturer area discrepancy, no newly located historical project archive",
+    "B149": "14 prior exact carrier entries retained; recovered dated 2P manufacturer area discrepancy, no newly located historical project archive",
+    "B150": "14 prior exact carrier entries retained; recovered dated 1P manufacturer area discrepancy, no newly located historical project archive"
+  },
+  "dashboard": "no change",
+  "storage": "no change",
+  "offline": "no new dependencies",
+  "package": "ANA owns integration",
+  "openGates": [
+    "native/full",
+    "B15 original ZIP",
+    "direct STEP ZIP transfer",
+    "ANA staging/package acceptance",
+    "physical mounting datum",
+    "independent remote tree/parent"
+  ],
+  "next": "B151: independent manufacturer-backed geometry or evidenced historical recovery; ANA package acceptance open. LOCKED."
+}
