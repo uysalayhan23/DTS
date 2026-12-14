@@ -4,26 +4,26 @@
   "owner": "Sensör mühendisliği, deneyler, modeller, CGI",
   "status": "ADAY",
   "candidate": {
-    "commit": "f4da210ceaa2237153337c94d3b067b3301ffedc",
-    "tree": "7cf22faa6ae88051d140b906c11c2bc9e48c3a4c",
-    "parent": "b5ef001c367cb710b7b539d16250c00e7f562a7b"
+    "commit": "bbb2285b4e7896157696d4b2b7dccf90df022297",
+    "tree": "83b2b38426dda79c73ac632437f03daeb413f034",
+    "parent": "f4da210ceaa2237153337c94d3b067b3301ffedc"
   },
   "base": {
-    "commit": "b5ef001c367cb710b7b539d16250c00e7f562a7b",
-    "tree": "dc630fc361e9162635a8de89595a2722afafd6a3"
+    "commit": "f4da210ceaa2237153337c94d3b067b3301ffedc",
+    "tree": "7cf22faa6ae88051d140b906c11c2bc9e48c3a4c"
   },
-  "previousCandidate": "b5ef001c367cb710b7b539d16250c00e7f562a7b",
-  "previousHistory": "docs/dts-integration/SEN/history/b5ef001c367cb710b7b539d16250c00e7f562a7b.json",
-  "history": "docs/dts-integration/SEN/history/f4da210ceaa2237153337c94d3b067b3301ffedc.json",
-  "historyBlob": "88d24028a635f0b64bdf46181e89be21d27a9265",
-  "deltaCount": 12,
-  "deltaBlob": "17d7393af40782e9f67dd2f5c4e7288ab6b85b32",
-  "cumulativePendingCount": 12,
+  "previousCandidate": "f4da210ceaa2237153337c94d3b067b3301ffedc",
+  "previousHistory": "docs/dts-integration/SEN/history/f4da210ceaa2237153337c94d3b067b3301ffedc.json",
+  "history": "docs/dts-integration/SEN/history/bbb2285b4e7896157696d4b2b7dccf90df022297.json",
+  "historyBlob": "4c7de0cd8b6f1065ec049e194d7951f8d56ee8f8",
+  "deltaCount": 13,
+  "deltaBlob": "f4bfb56d3411f5933da6be3c156b5d65f7640058",
+  "cumulativePendingCount": 13,
   "receivedPreviousIn": null,
-  "scope": "V131 completion: R14-owned horizon, raw target inventory, actual partial replay while quarantined, combined chronology; 6 suites 4226 checks including 76 upstream cases; remaining broad/native gates open",
+  "scope": "V132 terminal evidence inventory, five decision time faults, duplicate clock chronology and horizon-only UI; 11 suites 17865 checks; remaining broad/native gates open",
   "preservation": {
-    "manifest": "docs/dts-integration/SEN/carriers/f4da210ceaa2237153337c94d3b067b3301ffedc/manifest.json",
-    "manifestBlob": "17d7393af40782e9f67dd2f5c4e7288ab6b85b32",
+    "manifest": "docs/dts-integration/SEN/carriers/bbb2285b4e7896157696d4b2b7dccf90df022297/manifest.json",
+    "manifestBlob": "f4bfb56d3411f5933da6be3c156b5d65f7640058",
     "historicalCarrier": "docs/dts-integration/SEN/carriers/v48-original-html-recovery/manifest.json",
     "historicalCarrierBlob": "baed38b0a517acb1afc6141d3b612d599c551544",
     "v46Archive": "DTS-SEN-V46-Gecmis-Kazanimlar-Kurtarma.zip",
@@ -31,16 +31,16 @@
     "v46Readback": "NOT_VERIFIED",
     "sourceManifest": "docs/sen-recovery/candidates/r68-r16/manifest.json",
     "sourceManifestBlob": "4449627aedcd25db80687b264ee0ae2b1b5d48bc",
-    "previousManifest": "docs/dts-integration/SEN/carriers/b5ef001c367cb710b7b539d16250c00e7f562a7b/manifest.json",
-    "previousManifestBlob": "80921e072eb3623007059db778528d31735fe1e6"
+    "previousManifest": "docs/dts-integration/SEN/carriers/f4da210ceaa2237153337c94d3b067b3301ffedc/manifest.json",
+    "previousManifestBlob": "17d7393af40782e9f67dd2f5c4e7288ab6b85b32"
   },
   "openGates": [
     "Original independent V44/V46 and full Studio archive bytes/inventory unavailable; 23+23 mapping incomplete, 240 catalog and 154 physical records open",
     "Native Node, Windows/Edge, Q1–Q4, full regression/check/gate/package/CRC NOT_RUN",
     "ANA intake and final publication open; prior evidence preserved through previousHistory"
   ],
-  "next": "Check ANA receipt; V132 remaining affected R18–R23 regressions and targeted hardening: distinguish end-of-horizon unresolved gaps/pauses from observable decisions, audit malformed deadline/duplicate chronology without inventing evidence. LOCKED.",
-  "incrementalDeltaCount": 6,
+  "next": "Check ANA receipt; V133 harden conflicting earliest duplicate clock ownership, target-scoped packet identity and unknown terminal evidence without fabricating physical time; continue unrun affected R18–R23 suites. LOCKED.",
+  "incrementalDeltaCount": 3,
   "policy": {
     "path": "docs/dts-integration/SEN/CONTEXT_OPTIMIZATION_V1_1.md",
     "blob": "f9079803e9a37db5e86e68d9f54c0b3bf2bab81f"
