@@ -4,23 +4,23 @@
   "owner": "1686 dersin kaynak temelli toplu geliştirilmesi",
   "status": "ADAY",
   "candidate": {
-    "commit": "aeda527748acbca7688bcf324eace07766ee21e5",
-    "tree": "aaec2b3f10c50e1992d224919c583fa6a8107b73",
-    "parent": "d0193df8716a2cc255c3924fbccc48e7a1c37133"
+    "commit": "7a2262e42c3a3a0d663f32eaead5fa6a5b76c73f",
+    "tree": "32565a2155e4107fc2d1af3f75919aaf3042b23f",
+    "parent": "aeda527748acbca7688bcf324eace07766ee21e5"
   },
-  "history": "docs/dts-integration/TUTORIAL/history/aeda527748acbca7688bcf324eace07766ee21e5.json",
-  "historyBlob": "c56669c6e6b0d9f24e57cbcb4a774dc7cdac4caa",
+  "history": "docs/dts-integration/TUTORIAL/history/7a2262e42c3a3a0d663f32eaead5fa6a5b76c73f.json",
+  "historyBlob": "77e1a33fdb5d164c75deb9b558df638c22cc0e18",
   "deltaCount": 80,
   "reportedUniqueDeveloped": 936,
   "actualSourceComparisonChangedCount": 936,
-  "previousCandidate": "d0193df8716a2cc255c3924fbccc48e7a1c37133",
+  "previousCandidate": "aeda527748acbca7688bcf324eace07766ee21e5",
   "receivedIn": null,
-  "next": "B56: EET2024ADE1009 Temrin 34, s.127–128 güneş pili uygulaması; gerçek kaynak/model ayrımı, hesap ve test; digital-logic-apps-outline-044 özgün kaynak eşlemesi açık.",
+  "next": "B57: EET2024ADE1009 s.129 ve devamı, 2.6 ses sensör uygulamaları, mikrofon çeşitleri ve izleyen ilk temrin; gerçek kaynak/model ayrımı; digital-logic-apps-outline-044 özgün kaynak eşlemesi açık.",
   "incrementalDeltaCount": 1,
   "previousReceivedIn": "b64113077970214ac4bfa9dfee53cf796187c14e",
   "preservation": {
-    "previousHistory": "docs/dts-integration/TUTORIAL/history/d0193df8716a2cc255c3924fbccc48e7a1c37133.json",
-    "previousHistoryBlob": "3fc1460ceaa174fc5196b0c69bb48fef83b100f5",
+    "previousHistory": "docs/dts-integration/TUTORIAL/history/aeda527748acbca7688bcf324eace07766ee21e5.json",
+    "previousHistoryBlob": "c56669c6e6b0d9f24e57cbcb4a774dc7cdac4caa",
     "priorRecovery": {
       "manifest": "docs/dts-integration/TUTORIAL/carriers/a65defa06b6e17502e3e13a9175a3ecf12bbfe4e/manifest.json",
       "manifestBlob": "12e7ec8e445dfc10c7791962bed891e0ca43e820",
@@ -2683,5 +2683,77 @@
       "rehash": "PASS"
     },
     "manifestBlob": "c49a253da359b78e414c3c22a07bb97e7e313a7d"
+  },
+  "batch56": {
+    "ids": [],
+    "changedIds": [
+      "sensor-analog-apps-src-15"
+    ],
+    "improvedPreviouslyCountedIds": [
+      "sensor-analog-apps-src-15"
+    ],
+    "supplementalCandidateCount": 0,
+    "cumulativeSupplementalCandidateCount": 276,
+    "combinedCandidateCount": 1212,
+    "remaining": 444,
+    "sourceBasedAcceptedIncrement": 0,
+    "carrier": "docs/dts-integration/TUTORIAL/carriers/7a2262e42c3a3a0d663f32eaead5fa6a5b76c73f/2beea48d732c0ce39207642a73c394cb8ea4c433.blob",
+    "sourceBlob": "2beea48d732c0ce39207642a73c394cb8ea4c433",
+    "manifest": "docs/dts-integration/TUTORIAL/carriers/7a2262e42c3a3a0d663f32eaead5fa6a5b76c73f/manifest.json",
+    "previousHistory": "docs/dts-integration/TUTORIAL/history/aeda527748acbca7688bcf324eace07766ee21e5.json",
+    "previousHistoryBlob": "c56669c6e6b0d9f24e57cbcb4a774dc7cdac4caa",
+    "orderedV8": "61/61 prior exact candidate path/blob identities and JS execution; B56 suffix executed on actual registry; exact source readback PASS",
+    "positive": "2/2 PASS",
+    "negativeGuards": "4/4 PASS",
+    "referenceMath": "6/6 PASS (period, ideal inductor time and energy, average current, power, series/parallel)",
+    "idempotence": "PASS",
+    "protectedFields": "PASS entire byId registry restored excluding intended fields",
+    "sourceReadback": "PASS",
+    "targetedTotal": "15/15 PASS",
+    "candidateTreeDiff": {
+      "before": 4928,
+      "after": 4928,
+      "nonTreeChanged": [
+        "dist/tutorial-a23-practice-repair.js"
+      ],
+      "nonTruncated": true
+    },
+    "sourceReference": "EET2024ADE1009 pp.127–128 text and both page renders (figure 2.44, table 2.15, question 3) inspected; actual model non-equivalent",
+    "native": "NOT_RUN",
+    "physical": "NOT_RUN",
+    "deferred": "digital-logic-apps-outline-044 own source not established; unchanged",
+    "next": "B57: EET2024ADE1009 s.129 ve devamı, 2.6 ses sensör uygulamaları, mikrofon çeşitleri ve izleyen ilk temrin; gerçek kaynak/model ayrımı; digital-logic-apps-outline-044 özgün kaynak eşlemesi açık.",
+    "toolEvidence": {
+      "preflight": {
+        "head": "33fdf8df164023ded13c8a450444402d0990c724",
+        "tree": "5bb1bf3232036c2dee886c80d48ec71d9910aaab",
+        "parent": "51f05b28528f69238a2e53b79a8848a2eff76f16",
+        "calls": 18,
+        "receivedJSONCharacters": 424177
+      },
+      "discovery": {
+        "calls": 6,
+        "receivedJSONCharacters": 13016482
+      },
+      "build": {
+        "calls": 11,
+        "receivedJSONCharacters": 13324890,
+        "sourceCharacters": 3062031,
+        "patchCharacters": 15207
+      },
+      "deliveryPreparation": {
+        "calls": 8,
+        "receivedJSONCharacters": 6399981
+      },
+      "application": "Source bundles reread in isolated calls for discovery and build; only necessary summaries emitted; candidate trees compared tool-side. No unmeasured savings claimed."
+    },
+    "activeInput": {
+      "file": "DTS_TUTORIAL_B55_AKTIF_DEVAM.txt",
+      "fileId": "file_00000000c43481f4ae2e2d66ea495407",
+      "bytes": 21947,
+      "sha256": "4124928b79f397639c2e0aff60bc87875194f5f68c3331db465c4f13508b3a38",
+      "rehash": "PASS"
+    },
+    "manifestBlob": "6d4d13355962ff0ba406d24dce0de8bdbaeed13a"
   }
 }
