@@ -4,26 +4,26 @@
   "owner": "Sensör mühendisliği, deneyler, modeller, CGI",
   "status": "ADAY",
   "candidate": {
-    "commit": "3a468853eaea91b9733dd70c23d88c3f22e46f39",
-    "tree": "a62fe348b7a123d5c14bd6aa0fcbee2a2b1fcb69",
-    "parent": "ec74022d2cb25f49cc4336eab4450b85943dcd84"
+    "commit": "c9fdf0131b12cf680a4ee2aad0b3347fa57d355f",
+    "tree": "59f08fd5cd495fd80316b7c0a8ce35816f3e7d6b",
+    "parent": "3a468853eaea91b9733dd70c23d88c3f22e46f39"
   },
   "base": {
-    "commit": "ec74022d2cb25f49cc4336eab4450b85943dcd84",
-    "tree": "f68d3cc5925ab7cdc8d6cb1fe5c3083d72e8b0b8"
+    "commit": "3a468853eaea91b9733dd70c23d88c3f22e46f39",
+    "tree": "a62fe348b7a123d5c14bd6aa0fcbee2a2b1fcb69"
   },
-  "previousCandidate": "ec74022d2cb25f49cc4336eab4450b85943dcd84",
-  "previousHistory": "docs/dts-integration/SEN/history/ec74022d2cb25f49cc4336eab4450b85943dcd84.json",
-  "history": "docs/dts-integration/SEN/history/3a468853eaea91b9733dd70c23d88c3f22e46f39.json",
-  "historyBlob": "40be2644350cdd68d0adc5f1a16e7a66a547b06a",
-  "deltaCount": 15,
-  "deltaBlob": "59a5a69ba024868fdbb47d18f5bf99367ee0410f",
-  "cumulativePendingCount": 15,
+  "previousCandidate": "3a468853eaea91b9733dd70c23d88c3f22e46f39",
+  "previousHistory": "docs/dts-integration/SEN/history/3a468853eaea91b9733dd70c23d88c3f22e46f39.json",
+  "history": "docs/dts-integration/SEN/history/c9fdf0131b12cf680a4ee2aad0b3347fa57d355f.json",
+  "historyBlob": "052219ace816a2447046060491244a401929757b",
+  "deltaCount": 16,
+  "deltaBlob": "9cb87f566a9b54f99a549b6c5ef743a1fcf20d7e",
+  "cumulativePendingCount": 16,
   "receivedPreviousIn": null,
-  "scope": "V111 match replay input guard",
+  "scope": "V112 referenceBudgetProof finite arithmetic and parameter guard; two prior blocked cross-regressions PASS",
   "preservation": {
-    "manifest": "docs/dts-integration/SEN/carriers/3a468853eaea91b9733dd70c23d88c3f22e46f39/manifest.json",
-    "manifestBlob": "59a5a69ba024868fdbb47d18f5bf99367ee0410f",
+    "manifest": "docs/dts-integration/SEN/carriers/c9fdf0131b12cf680a4ee2aad0b3347fa57d355f/manifest.json",
+    "manifestBlob": "9cb87f566a9b54f99a549b6c5ef743a1fcf20d7e",
     "historicalCarrier": "docs/dts-integration/SEN/carriers/v48-original-html-recovery/manifest.json",
     "historicalCarrierBlob": "baed38b0a517acb1afc6141d3b612d599c551544",
     "v46Archive": "DTS-SEN-V46-Gecmis-Kazanimlar-Kurtarma.zip",
@@ -31,8 +31,8 @@
     "v46Readback": "NOT_VERIFIED",
     "sourceManifest": "docs/sen-recovery/candidates/r68-r16/manifest.json",
     "sourceManifestBlob": "4449627aedcd25db80687b264ee0ae2b1b5d48bc",
-    "previousManifest": "docs/dts-integration/SEN/carriers/ec74022d2cb25f49cc4336eab4450b85943dcd84/manifest.json",
-    "previousManifestBlob": "67b2d34651a05a5d5cc24ce720456c7d673eeec9"
+    "previousManifest": "docs/dts-integration/SEN/carriers/3a468853eaea91b9733dd70c23d88c3f22e46f39/manifest.json",
+    "previousManifestBlob": "59a5a69ba024868fdbb47d18f5bf99367ee0410f"
   },
   "openGates": [
     "Original independent V44/V46 and full Studio archive bytes/inventory unavailable after targeted prior searches",
@@ -49,9 +49,10 @@
     "V108 two negative suites 2374 checks PASS in V8; remaining regression/native NOT_RUN.",
     "V109 22394 V8 checks PASS; packet-proof and other original suites/native remain open.",
     "V110 29652 V8 checks PASS; consensus-status HTML fixture missing, remaining suites/native open.",
-    "V111 31726 V8 checks PASS; remaining suites/native open."
+    "V111 31726 V8 checks PASS; remaining suites/native open.",
+    "V112 18660 V8 adapter checks PASS (4 suites); all 16 candidate SHA256 verified; other affected suites and native/full gates open."
   ],
-  "next": "Complete remaining R21–R23 suites, SHA256 manifest and ANA receipt; native/full gates open.",
+  "next": "Remaining R21–R23 regression including consensus-status HTML fixture, native/full gates, ANA receipt; original archive recovery remains open.",
   "incrementalDeltaCount": 2,
   "policy": {
     "path": "docs/dts-integration/SEN/CONTEXT_OPTIMIZATION_V1_1.md",
