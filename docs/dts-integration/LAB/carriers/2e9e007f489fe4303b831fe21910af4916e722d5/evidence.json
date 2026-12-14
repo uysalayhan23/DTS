@@ -1,0 +1,27 @@
+{
+  "schema": "dts-lab-targeted-evidence-v1",
+  "candidate": {
+    "commit": "2e9e007f489fe4303b831fe21910af4916e722d5",
+    "tree": "3b591519af748b41ee59b990a394567156fd0852",
+    "parent": "3db623ed46dcb53ed64d1da0aaa6c2d3cff3bda2"
+  },
+  "base": {
+    "commit": "3db623ed46dcb53ed64d1da0aaa6c2d3cff3bda2",
+    "tree": "4b847c232d50bd4ad95731057eb05fa8a78c5849"
+  },
+  "method": "Actual wiring and task models with synthetic DOM",
+  "baseline": {
+    "passed": 5,
+    "total": 6
+  },
+  "patched": {
+    "passed": 6,
+    "total": 6,
+    "checks": "explicit grading, late diagnosis probe freshness, hint availability and historical record preservation"
+  },
+  "sourceReadback": {
+    "passed": 2,
+    "total": 2
+  },
+  "native": "NOT_RUN"
+}
