@@ -4,23 +4,23 @@
   "owner": "Güvenlik sistemleri akademisi ve runtime",
   "status": "ADAY",
   "candidate": {
-    "commit": "1fd72f2c73889bf8560a700537f5015261223ec7",
-    "tree": "c2e6f5341937524b8d5d64aa3b0a78255a76a459",
-    "parent": "94d2cd2584bb8bea48f6e746d315f2bc08e3adb7"
+    "commit": "92cb63543907bdca6e4a586b374e3a0e4f44cac5",
+    "tree": "a2cd01ca76116e04cd832f6408b3647869cb7176",
+    "parent": "1fd72f2c73889bf8560a700537f5015261223ec7"
   },
-  "history": "docs/dts-integration/SEC/history/1fd72f2c73889bf8560a700537f5015261223ec7.json",
-  "historyBlob": "26b285d2ae0a2ef1f77a2ad11d03ef7e36951f15",
-  "deltaCount": 94,
+  "history": "docs/dts-integration/SEC/history/92cb63543907bdca6e4a586b374e3a0e4f44cac5.json",
+  "historyBlob": "ae4d86cdd962faa2244ec14d9add95b60f5bec06",
+  "deltaCount": 96,
   "base": {
     "commit": "762ba4eb1320c2cb7872257cf711b033be85d235",
     "tree": "8b752f592dccf10530cbe4873db30c9eff61c26d"
   },
   "receivedIn": null,
-  "next": "Audit remaining Fire guided/model diagnostics, monitoring and event journal regressions; prioritize new source defects and no repetitive passed tests without related change; investigate historical Atlas exact 9-case fixture only on new source evidence; retain R27/ANA/native gates.",
+  "next": "Fire remaining live-art, guided runtime UI, diagnostics snapshot ownership and monitor identity lifecycle review; recover original historical Atlas 9-case fixture only on new exact-source evidence; ANA three-way pending seven paths, preserve R27/native gates.",
   "preservation": {
     "archive": null,
     "sha256": null,
-    "locator": "94 cumulative exact paths; 93 inherited anchors verified; 2 new carriers.",
+    "locator": "96 cumulative exact paths; 94 inherited anchors checked; 3 new exact carriers",
     "manifest": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/manifest.json",
     "manifestBlob": "d0915979c471d95ef024dc52e68fe559a8bf1f06",
     "anchors": [
@@ -175,6 +175,11 @@
         "anchor": "docs/dts-integration/SEC/carriers/6491c742d84224ec05893d94312b53320a4acfa6/af7fb1cb7345b49b574b904f60ddb953cb2e954b.blob"
       },
       {
+        "path": "dist/security-fire-education.js",
+        "sha": "93deb420395e944786190e561ee9d0e4be0b031a",
+        "anchor": "docs/dts-integration/SEC/carriers/92cb63543907bdca6e4a586b374e3a0e4f44cac5/93deb420395e944786190e561ee9d0e4be0b031a.blob"
+      },
+      {
         "path": "dist/security-guided-experiment.js",
         "sha": "3a482d007c7982c0f21adfe9a72e019c740942e0",
         "anchor": "docs/dts-integration/SEC/carriers/6fa6110a706adbfe036e45449753d25c304b30fd/3a482d007c7982c0f21adfe9a72e019c740942e0.blob"
@@ -211,8 +216,8 @@
       },
       {
         "path": "dist/security-studio-model.js",
-        "sha": "00b03ad5e6d3cd8f7c3474267ace5af0a238ef1c",
-        "anchor": "docs/dts-integration/SEC/carriers/1fd72f2c73889bf8560a700537f5015261223ec7/00b03ad5e6d3cd8f7c3474267ace5af0a238ef1c.blob"
+        "sha": "9e182968286bef2f15ad8eee8c5c836af0be2b19",
+        "anchor": "docs/dts-integration/SEC/carriers/92cb63543907bdca6e4a586b374e3a0e4f44cac5/9e182968286bef2f15ad8eee8c5c836af0be2b19.blob"
       },
       {
         "path": "dist/security-studio.js",
@@ -435,6 +440,11 @@
         "anchor": "docs/dts-integration/SEC/carriers/94d2cd2584bb8bea48f6e746d315f2bc08e3adb7/de9aced9ebb2c7d3010cd0b59723ba0e6f647ccb.blob"
       },
       {
+        "path": "tests/security-fire-journal-diagnostic-integrity.test.cjs",
+        "sha": "12e2fdfadb9b8802511d9d219e83b23546923c4f",
+        "anchor": "docs/dts-integration/SEC/carriers/92cb63543907bdca6e4a586b374e3a0e4f44cac5/12e2fdfadb9b8802511d9d219e83b23546923c4f.blob"
+      },
+      {
         "path": "tests/security-fire-loop-integrity.test.cjs",
         "sha": "2746e4d0278ed75126531019d9a6db2411e182b6",
         "anchor": "docs/dts-integration/SEC/carriers/20f80c37d4882885c9f12392a51464b942db15ce/2746e4d0278ed75126531019d9a6db2411e182b6.blob"
@@ -520,7 +530,25 @@
       }
     ]
   },
-  "incrementalDeltaCount": 2,
-  "previousCandidate": "94d2cd2584bb8bea48f6e746d315f2bc08e3adb7",
-  "previousReceivedIn": null
+  "incrementalDeltaCount": 3,
+  "previousCandidate": "1fd72f2c73889bf8560a700537f5015261223ec7",
+  "previousReceivedIn": {
+    "candidate": "1fd72f2c73889bf8560a700537f5015261223ec7",
+    "observedAna": "31b93839e798570d1222f0a25fa2549321565e0b",
+    "receivedIn": null,
+    "verification": {
+      "previousExact": 89,
+      "currentExact": 89,
+      "pending": [
+        "dist/security-fire-education.js",
+        "dist/security-studio-model.js",
+        "tests/security-fire-conventional-integrity.test.cjs",
+        "tests/security-fire-journal-diagnostic-integrity.test.cjs",
+        "tests/security-fire-persistence-fault-integrity.test.cjs",
+        "tests/security-fire-supervision-timing-integrity.test.cjs",
+        "tests/security-pause-persistent-lifecycle.test.cjs"
+      ],
+      "scope": "mode/type/blob exact compare; conflicts require ANA three-way reconciliation"
+    }
+  }
 }
