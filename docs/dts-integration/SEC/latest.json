@@ -4,23 +4,23 @@
   "owner": "Güvenlik sistemleri akademisi ve runtime",
   "status": "ADAY",
   "candidate": {
-    "commit": "958140d9a0629f4f2ef02fd807e0b44783bc3261",
-    "tree": "6accf0ed19219c64dfd21f792e16afe8f139b0e8",
-    "parent": "6fa6110a706adbfe036e45449753d25c304b30fd"
+    "commit": "20f80c37d4882885c9f12392a51464b942db15ce",
+    "tree": "410f74ba1cce41a9a2f05109aaf161ff6871e2fd",
+    "parent": "958140d9a0629f4f2ef02fd807e0b44783bc3261"
   },
-  "history": "docs/dts-integration/SEC/history/958140d9a0629f4f2ef02fd807e0b44783bc3261.json",
-  "historyBlob": "ea12a84075968197dfe8922e656818854b5106e2",
-  "deltaCount": 90,
+  "history": "docs/dts-integration/SEC/history/20f80c37d4882885c9f12392a51464b942db15ce.json",
+  "historyBlob": "5ed0d51ed9bd4fcefda83f9506e5d42812586c7a",
+  "deltaCount": 91,
   "base": {
     "commit": "762ba4eb1320c2cb7872257cf711b033be85d235",
     "tree": "8b752f592dccf10530cbe4873db30c9eff61c26d"
   },
   "receivedIn": null,
-  "next": "Continue original fire addressable/isolator/loop notification and IO model regressions; recover historical atlas 9-case callback fixture if exact source is located; retain R27, resistor conflict and all native/full gates.",
+  "next": "Audit original Fire DEOL, resistive/parallel supervision, feedback timeout and group command regressions, including monitor unknown state and independent timing; keep historical atlas exact 9-case recovery and R27/ANA/native gates open.",
   "preservation": {
     "archive": null,
     "sha256": null,
-    "locator": "90 cumulative exact paths; 88 inherited anchors verified; 4 new carriers.",
+    "locator": "91 cumulative exact paths; 90 inherited anchors verified; 2 new carriers.",
     "manifest": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/manifest.json",
     "manifestBlob": "d0915979c471d95ef024dc52e68fe559a8bf1f06",
     "anchors": [
@@ -211,8 +211,8 @@
       },
       {
         "path": "dist/security-studio-model.js",
-        "sha": "d454628c3a21f1b07196735035ee5d53e33a8ab7",
-        "anchor": "docs/dts-integration/SEC/carriers/958140d9a0629f4f2ef02fd807e0b44783bc3261/d454628c3a21f1b07196735035ee5d53e33a8ab7.blob"
+        "sha": "a502db26dfecb796b3cb0eac7d28451f0767008a",
+        "anchor": "docs/dts-integration/SEC/carriers/20f80c37d4882885c9f12392a51464b942db15ce/a502db26dfecb796b3cb0eac7d28451f0767008a.blob"
       },
       {
         "path": "dist/security-studio.js",
@@ -430,6 +430,11 @@
         "anchor": "docs/dts-integration/SEC/carriers/958140d9a0629f4f2ef02fd807e0b44783bc3261/11353fdb7263cafeb60d85c3198849461847b898.blob"
       },
       {
+        "path": "tests/security-fire-loop-integrity.test.cjs",
+        "sha": "2746e4d0278ed75126531019d9a6db2411e182b6",
+        "anchor": "docs/dts-integration/SEC/carriers/20f80c37d4882885c9f12392a51464b942db15ce/2746e4d0278ed75126531019d9a6db2411e182b6.blob"
+      },
+      {
         "path": "tests/security-fire-pointer-guided-lifecycle.test.cjs",
         "sha": "65c6d6600b9aeb1f8e79ba161b5865e96cfcf2a6",
         "anchor": "docs/dts-integration/SEC/carriers/122476046a86b5a951b60db498dcaca2c044022f/65c6d6600b9aeb1f8e79ba161b5865e96cfcf2a6.blob"
@@ -500,7 +505,7 @@
       }
     ]
   },
-  "incrementalDeltaCount": 4,
-  "previousCandidate": "6fa6110a706adbfe036e45449753d25c304b30fd",
+  "incrementalDeltaCount": 2,
+  "previousCandidate": "958140d9a0629f4f2ef02fd807e0b44783bc3261",
   "previousReceivedIn": null
 }
