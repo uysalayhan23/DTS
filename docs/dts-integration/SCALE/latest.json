@@ -4,28 +4,28 @@
   "owner": "Fiziksel ölçüler, terminal geometrisi, kütüphane ve çalışma uzayı oranları",
   "status": "ADAY",
   "candidate": {
-    "commit": "78b8a45325daa41b9b007579be64e9ffe01fc78e",
-    "tree": "9b2e99241d478379825214358f5753535e0b17b0",
-    "parent": "ebf166e1cc67b98b98e5d654b7470e53d4e9335b"
+    "commit": "744f477a4153b1bf92b949baafdeb76c2ea3a3cc",
+    "tree": "3c4293c441c7549aca8a9b661b61fe87c287fd84",
+    "parent": "78b8a45325daa41b9b007579be64e9ffe01fc78e"
   },
   "base": {
     "commit": "b2c7d6534a0427d99fafa1db155d1d89fbbb820f",
     "tree": "076cd1de72c66111366f3b4627f65e412ffe80f4"
   },
-  "history": "docs/dts-integration/SCALE/history/78b8a45325daa41b9b007579be64e9ffe01fc78e.json",
-  "historyBlob": "21012063e8b30aedc6dc4ecf2cba72437e1fdbe3",
-  "previousCandidate": "ebf166e1cc67b98b98e5d654b7470e53d4e9335b",
-  "previousHistory": "docs/dts-integration/SCALE/history/ebf166e1cc67b98b98e5d654b7470e53d4e9335b.json",
+  "history": "docs/dts-integration/SCALE/history/744f477a4153b1bf92b949baafdeb76c2ea3a3cc.json",
+  "historyBlob": "c3104da5974463c6ba9a3ed69cab87284695fff9",
+  "previousCandidate": "78b8a45325daa41b9b007579be64e9ffe01fc78e",
+  "previousHistory": "docs/dts-integration/SCALE/history/78b8a45325daa41b9b007579be64e9ffe01fc78e.json",
   "deltaCount": 10,
   "delta": {
-    "path": "docs/dts-integration/SCALE/carriers/78b8a45325daa41b9b007579be64e9ffe01fc78e/manifest.json",
-    "blob": "5726f9576b4b4567c353b1f4372a08a02b57c823"
+    "path": "docs/dts-integration/SCALE/carriers/744f477a4153b1bf92b949baafdeb76c2ea3a3cc/manifest.json",
+    "blob": "e3efd4fda381c3c49be9910e65a74933a81b9318"
   },
   "preservation": {
-    "manifest": "docs/dts-integration/SCALE/carriers/78b8a45325daa41b9b007579be64e9ffe01fc78e/manifest.json",
-    "previousManifest": "docs/dts-integration/SCALE/carriers/ebf166e1cc67b98b98e5d654b7470e53d4e9335b/manifest.json",
-    "scope": "10 cumulative exact source carriers; B92 single incremental source; prior immutable records retained."
+    "manifest": "docs/dts-integration/SCALE/carriers/744f477a4153b1bf92b949baafdeb76c2ea3a3cc/manifest.json",
+    "previousManifest": "docs/dts-integration/SCALE/carriers/78b8a45325daa41b9b007579be64e9ffe01fc78e/manifest.json",
+    "scope": "10 cumulative exact source carriers; B93 single incremental source; prior immutable records retained."
   },
-  "scope": "B92 exposes two distinct B35 archived nominal metrics in all 76 rail-terminal routes: single module width 6.2 mm for Phoenix Contact UK 5 N (3004362) and UT 4-PE (3044128); optional end cover widths 1.8 and 2.2 mm respectively, independent of selected cover inclusion. TR/EN labels, separate comparison bases, immutable catalogue provenance and nonspatial annotations. Existing selected/bank widths, geometry and layout unchanged; no fresh manufacturer review, mounting/fit/coordinate/electrical credit.",
-  "next": "B93: check ANA actual cumulative receipt B85–B92; continue source-confirmed model or evidenced defect; B15/WAZ5 recovery and native/full gates remain open."
+  "scope": "B93 fixes a reproduced B92 documentary source-index identity omission: 156 metric source occurrences in 77 routes, 312 occurrences in 154 TR/EN states, lost explicit product article or document ID/revision in the report index. Preserve explicit Phoenix Contact articles 3004362/3044128 and TE drawing 1SNP300333-0400 revision A; identity-aware deduplication, no invented page/hash, immutable source rows. All 309 routes, 618 bilingual states and existing metric, annotation, geometry, selection and legacy behavior preserved; only 154 indexed rows corrected. No new manufacturer review or physical acceptance.",
+  "next": "B94: check ANA actual cumulative receipt B85–B93; continue source-confirmed model or evidenced defect; B15/WAZ5 recovery and native/full gates remain open."
 }
