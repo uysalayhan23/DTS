@@ -4,20 +4,20 @@
   "owner": "1686 dersin kaynak temelli toplu geliştirilmesi",
   "status": "ADAY",
   "candidate": {
-    "commit": "05008f4c59b85cc4edd2bf7978eaf77bf6bf1747",
-    "tree": "4adf634ecf4260f3a1905df86da59f75369bd275",
-    "parent": "0bc88b66d8c06a94c3c6dc9110fa11d7799b52cd"
+    "commit": "19a685d43bfffbec8397e8f7444605c414d1fde0",
+    "tree": "aa3a5f350229efe7077782519d0d0462b05e70ff",
+    "parent": "05008f4c59b85cc4edd2bf7978eaf77bf6bf1747"
   },
-  "history": "docs/dts-integration/TUTORIAL/history/05008f4c59b85cc4edd2bf7978eaf77bf6bf1747.json",
-  "historyBlob": "3bbe5add64833d5ab1ed5e9a4c7bfb9ab33103d5",
+  "history": "docs/dts-integration/TUTORIAL/history/19a685d43bfffbec8397e8f7444605c414d1fde0.json",
+  "historyBlob": "9dc7d494caac33911f4228d3b6b1624523dad687",
   "deltaCount": 80,
   "reportedUniqueDeveloped": 936,
   "actualSourceComparisonChangedCount": 936,
-  "previousCandidate": "0bc88b66d8c06a94c3c6dc9110fa11d7799b52cd",
+  "previousCandidate": "05008f4c59b85cc4edd2bf7978eaf77bf6bf1747",
   "receivedIn": null,
-  "next": "B64: next op-amp source lesson differentiator (opamp-apps-src-13) and subsequent integrator if present; actual topology and dynamic limits; preserve digital-logic-apps-outline-044 source match and all open gates.",
+  "next": "B65 next registered op-amp source lesson(s), source-specific engineering and regression; preserve all open gates and digital-logic-apps-outline-044 source match.",
   "incrementalDeltaCount": 1,
-  "previousReceivedIn": "b64113077970214ac4bfa9dfee53cf796187c14e",
+  "previousReceivedIn": null,
   "preservation": {
     "previousHistory": "docs/dts-integration/TUTORIAL/history/0aef738e5590c2fbce0dc6962f8ae7db16398d49.json",
     "previousHistoryBlob": "d7bd41e41cb67480286f6b2c4cf60e19dd4a71dc",
@@ -3426,5 +3426,106 @@
     },
     "next": "B64: next op-amp source lesson differentiator (opamp-apps-src-13) and subsequent integrator if present; actual topology and dynamic limits; preserve digital-logic-apps-outline-044 source match and all open gates.",
     "manifestBlob": "bdec9805643332db43443a6e6b7e9452f5c25f7d"
+  },
+  "batch64": {
+    "ids": [],
+    "changedIds": [
+      "opamp-apps-src-13",
+      "opamp-apps-src-14"
+    ],
+    "improvedPreviouslyCountedIds": [
+      "opamp-apps-src-13",
+      "opamp-apps-src-14"
+    ],
+    "supplementalCandidateCount": 0,
+    "cumulativeSupplementalCandidateCount": 276,
+    "combinedCandidateCount": 1212,
+    "remaining": 444,
+    "sourceBasedAcceptedIncrement": 0,
+    "carrier": "docs/dts-integration/TUTORIAL/carriers/19a685d43bfffbec8397e8f7444605c414d1fde0/cf9ea0d5a1281aa96343dc58ff361ee6d796f237.blob",
+    "sourceBlob": "cf9ea0d5a1281aa96343dc58ff361ee6d796f237",
+    "manifest": "docs/dts-integration/TUTORIAL/carriers/19a685d43bfffbec8397e8f7444605c414d1fde0/manifest.json",
+    "previousHistory": "docs/dts-integration/TUTORIAL/history/05008f4c59b85cc4edd2bf7978eaf77bf6bf1747.json",
+    "previousHistoryBlob": "3bbe5add64833d5ab1ed5e9a4c7bfb9ab33103d5",
+    "orderedV8": "61/61 exact B63 tree path/blob identities; two ordered replays",
+    "targetedTotal": "46/46 PASS",
+    "checks": [
+      "61 exact source identities",
+      "applied",
+      "B63 preserved",
+      "count",
+      "order",
+      "1654 neighbors",
+      "opamp-apps-src-13 protected",
+      "opamp-apps-src-13 prefix",
+      "opamp-apps-src-13 acceptance locked",
+      "opamp-apps-src-14 protected",
+      "opamp-apps-src-14 prefix",
+      "opamp-apps-src-14 acceptance locked",
+      "positive ramp",
+      "negative ramp",
+      "DC",
+      "finite source",
+      "capacitor KCL",
+      "step current",
+      "step rail",
+      "step decay",
+      "integrator down",
+      "integrator up",
+      "integrator hold",
+      "integrator negative slope",
+      "time rail",
+      "rail exact",
+      "rail beyond",
+      "source R",
+      "no real output",
+      "zero time",
+      "bad R",
+      "bad C",
+      "bad sourceR",
+      "bad dt",
+      "bad initial capacitor",
+      "ideal step",
+      "bad ramp",
+      "bad initial output",
+      "bad input",
+      "idempotence",
+      "guard wire",
+      "guard capacitor",
+      "guard B63",
+      "second ordered V8",
+      "coach opamp-apps-src-13",
+      "coach opamp-apps-src-14"
+    ],
+    "candidateTreeDiff": {
+      "before": 4928,
+      "after": 4928,
+      "nonTreeChanged": [
+        "dist/tutorial-a23-practice-repair.js"
+      ],
+      "nonTruncated": true
+    },
+    "suffixBlob": "849f561254ecbca9787cfb5e86b34e7b4a0a6a50",
+    "rendererBlob": "e646b041fd10ed77969b2259ec463255abb8c9ae",
+    "sourceReference": "Canonical graph inspected, textbook comparisons retained; original figures not reverified. Conditional ideal dynamics; no physical output or post-saturation recovery asserted.",
+    "native": "NOT_RUN",
+    "physical": "NOT_RUN",
+    "browser": "NOT_RUN",
+    "userVisibleUI": "PASS actual coach noteHtml with test-only export and document-ready stub",
+    "toolEvidence": {
+      "build": {
+        "sourceReadContentCharacters": 9498101,
+        "combinedSourceCharacters": 3150096,
+        "suffixCharacters": 9813,
+        "method": "four exact-source bundles, actual B63 A23, ordered replay twice, 46 checks, exact candidate source readback"
+      },
+      "delivery": {
+        "head": "300f3d2f76c94294a007e69cbac624e0280986c1",
+        "tree": "d745948b8d06f0d79e210bbdf058b931f90b8488",
+        "parent": "43d94f58f4ddf0be8356d182a103bd22acba0e62"
+      }
+    },
+    "next": "B65 next registered op-amp source lesson(s), source-specific engineering and regression; preserve all open gates and digital-logic-apps-outline-044 source match.",
+    "manifestBlob": "3c982f79a1e10d58d8666a97864895e6096928af"
   }
 }
