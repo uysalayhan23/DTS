@@ -4,18 +4,18 @@
   "owner": "1686 dersin kaynak temelli toplu geliştirilmesi",
   "status": "ADAY",
   "candidate": {
-    "commit": "1e6a58b5eb9a2400d1d9be3b41bb473499aa74a1",
-    "tree": "57f66ebe4102e74247bb1f822f8b1bd7065a2f2a",
-    "parent": "3a633ddee2e4545b578e9da7d34f023fae9d6f2e"
+    "commit": "7bbdb4e180acb8dfc81a17a2fc44d76072da7f0c",
+    "tree": "5b13be6618bc82ba40ab89a26fddd41eac1c4056",
+    "parent": "1e6a58b5eb9a2400d1d9be3b41bb473499aa74a1"
   },
-  "history": "docs/dts-integration/TUTORIAL/history/1e6a58b5eb9a2400d1d9be3b41bb473499aa74a1.json",
-  "historyBlob": "f159e7b49e34f10381811b31191aa51c60c754a4",
+  "history": "docs/dts-integration/TUTORIAL/history/7bbdb4e180acb8dfc81a17a2fc44d76072da7f0c.json",
+  "historyBlob": "4c299f1ee13d71a0adf7f2589cd849c0c71c639c",
   "deltaCount": 80,
   "reportedUniqueDeveloped": 936,
   "actualSourceComparisonChangedCount": 936,
-  "previousCandidate": "3a633ddee2e4545b578e9da7d34f023fae9d6f2e",
+  "previousCandidate": "1e6a58b5eb9a2400d1d9be3b41bb473499aa74a1",
   "receivedIn": null,
-  "next": "BATCH50: textbook pp.105 onward pressure sensors, capacitive/resistive/piezoresistive/piezoelectric/strain gauge/load cell; inspect original figures and compare canonical graphs; preserve gates.",
+  "next": "B51 Temrin 27–28; original figures and canonical graph comparison; preserve gates",
   "incrementalDeltaCount": 1,
   "previousReceivedIn": "b64113077970214ac4bfa9dfee53cf796187c14e",
   "preservation": {
@@ -2315,5 +2315,47 @@
     },
     "next": "BATCH50: textbook pp.105 onward pressure sensors, capacitive/resistive/piezoresistive/piezoelectric/strain gauge/load cell; inspect original figures and compare canonical graphs; preserve gates.",
     "manifestBlob": "d799f2c471a9f22740c6baffb2f0bf4246f7c286"
+  },
+  "batch50": {
+    "ids": [
+      "sensor-analog-apps-src-09",
+      "sensor-analog-apps-outline-046"
+    ],
+    "changedIds": [
+      "sensor-analog-apps-src-09",
+      "sensor-analog-apps-outline-041",
+      "sensor-analog-apps-outline-042",
+      "sensor-analog-apps-outline-043",
+      "sensor-analog-apps-outline-044",
+      "sensor-analog-apps-outline-045",
+      "sensor-analog-apps-outline-046"
+    ],
+    "improvedPreviouslyCountedIds": [
+      "sensor-analog-apps-outline-041",
+      "sensor-analog-apps-outline-042",
+      "sensor-analog-apps-outline-043",
+      "sensor-analog-apps-outline-044",
+      "sensor-analog-apps-outline-045"
+    ],
+    "supplementalCandidateCount": 2,
+    "cumulativeSupplementalCandidateCount": 273,
+    "combinedCandidateCount": 1209,
+    "remaining": 447,
+    "sourceBasedAcceptedIncrement": 0,
+    "carrier": "docs/dts-integration/TUTORIAL/carriers/7bbdb4e180acb8dfc81a17a2fc44d76072da7f0c/5f03b57bc45a1e024f8ce889761799389f978bb7.blob",
+    "sourceBlob": "5f03b57bc45a1e024f8ce889761799389f978bb7",
+    "manifest": "docs/dts-integration/TUTORIAL/carriers/7bbdb4e180acb8dfc81a17a2fc44d76072da7f0c/manifest.json",
+    "previousHistory": "docs/dts-integration/TUTORIAL/history/1e6a58b5eb9a2400d1d9be3b41bb473499aa74a1.json",
+    "previousHistoryBlob": "f159e7b49e34f10381811b31191aa51c60c754a4",
+    "orderedV8": "61/61 executed in ordered JS replay; B49 applied; B50 7/7 targeted",
+    "negativeGuards": "14/14 PASS",
+    "referenceMath": "9/9 PASS",
+    "idempotence": "PASS",
+    "protectedFields": "PASS; unchanged graph and existing explanation/steps prefixes",
+    "sourceReference": "Analog-Dijital Elektronik Atölyesi 10 pp.105–109; text based, original figures not verified",
+    "native": "NOT_RUN",
+    "physical": "NOT_RUN",
+    "next": "B51 Temrin 27–28; original figures and canonical graph comparison; preserve gates",
+    "manifestBlob": "eb576fd1451f6772c3c622f3c1b92becc3ca8abb"
   }
 }
