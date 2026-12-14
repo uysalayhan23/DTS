@@ -4,37 +4,35 @@
   "owner": "Motorlar ve transformatörler: deney, model, CGI ve pedagojik kaynaklar",
   "status": "ADAY",
   "candidate": {
-    "commit": "74d0fcf1755aace66d47239246b55caa80d6fab5",
-    "tree": "f498ffb85850e47e1dcbdcfc56cf055d248697df",
-    "parent": "c080637ae2b7339f3b347b0b741eb0149a8f4935"
+    "commit": "b15a81fc54ab027116596fa8a7a3eeed28403600",
+    "tree": "5e3ce314dab47a39c0c96754260289e95fe33c82",
+    "parent": "74d0fcf1755aace66d47239246b55caa80d6fab5"
   },
-  "history": "docs/dts-integration/LAB/history/74d0fcf1755aace66d47239246b55caa80d6fab5.json",
-  "previousCandidate": "c080637ae2b7339f3b347b0b741eb0149a8f4935",
-  "previousReceivedIn": "b841222dfdbdc8b93b2fdb08687534bbbc9968a7",
+  "history": "docs/dts-integration/LAB/history/b15a81fc54ab027116596fa8a7a3eeed28403600.json",
+  "previousCandidate": "74d0fcf1755aace66d47239246b55caa80d6fab5",
+  "previousReceivedIn": "c080637ae2b7339f3b347b0b741eb0149a8f4935",
   "previousK4DeltaCount": 62,
   "incrementalDeltaCount": 2,
-  "deltaCount": 6,
+  "deltaCount": 4,
   "delta": {
-    "path": "docs/dts-integration/LAB/carriers/74d0fcf1755aace66d47239246b55caa80d6fab5/delta.json",
-    "blob": "3ba5df3247fc4bf5f3f368ff4ae2ccc5347513dc",
+    "path": "docs/dts-integration/LAB/carriers/b15a81fc54ab027116596fa8a7a3eeed28403600/delta.json",
+    "blob": "632463288509af7b64f028b9144df24a37cac213",
     "count": 2,
-    "pendingCount": 6
+    "pendingCount": 4
   },
   "preservation": {
     "archive": "DTS-LAB-Gecmis-Kazanimlar-R11-R12-Kurtarma.zip",
     "sha256": "532d25e3ab08e7cf0362cd51b4ac1546aabc4402c21d619b1e06fe525194fde8",
-    "locator": "docs/dts-integration/LAB/carriers/74d0fcf1755aace66d47239246b55caa80d6fab5/manifest.json",
-    "manifestBlob": "92fbb685f6e237ef961c6c65d4cf9701059ceee4",
+    "locator": "docs/dts-integration/LAB/carriers/b15a81fc54ab027116596fa8a7a3eeed28403600/manifest.json",
+    "manifestBlob": "6c97ceff6c93a09c4b1f6e9f8a06acf402b28a33",
     "individualOriginalVariants": 89,
-    "previousManifest": "docs/dts-integration/LAB/carriers/c080637ae2b7339f3b347b0b741eb0149a8f4935/manifest.json",
+    "previousManifest": "docs/dts-integration/LAB/carriers/74d0fcf1755aace66d47239246b55caa80d6fab5/manifest.json",
     "readback": "Verify remote after expected-HEAD update"
   },
   "receivedIn": null,
-  "next": "Review outstanding LAB K4 original recipe and EDU11 central acceptance gaps against actual ANA candidate; prioritize recoverable engineering gains, avoid duplicate microchecks; retain EDU13 regression and notebook limitations.",
+  "next": "Recover remaining EDU14 main profile and original R11/R12 behavior parity gaps; prioritize actual engineering, verify ANA exact intake and preserve K4 39/39, EDU11 24/24 current evidence. R13–R54 only with new original source evidence.",
   "openGates": [
-    "ANA seven ordered recipes (first two present on checked ANA) and three final test intakes; direct shortcut feedback belongs to ANA",
     "Native Node, browser DOM, file://, iframe, focus, storage, CGI Q1–Q4, full regression/check/gate/package/CRC NOT_RUN",
-    "EDU11 central remaining hook/page evidence open",
     "R13–R54 and RECOVERY R19/R20 only on new original access evidence",
     "Expert wiring two exact paths; native DOM and stale callback lifecycle acceptance open",
     "Scope detached lifecycle two exact paths; native browser and record controls acceptance open",
@@ -61,12 +59,14 @@
     "EDU13 all 11 main tasks, 3 negative, 3 prior lifecycle, 16 original = 33/33 (274 assertions) V8 minimal host; native/full NOT_RUN.",
     "EDU13 main animation 7/7 new, total 40/40 (342 assertions) V8 minimal host; native/full NOT_RUN.",
     "EDU13 event ownership 8/8 new, total 48/48 (366 assertions) V8 minimal host; delayed async completion and native/full NOT_RUN.",
-    "EDU13 notebook races 8/8 new, total 56/56 (389 assertions) V8 minimal host; native cross-tab, file:// and full NOT_RUN; no atomic localStorage guarantee."
+    "EDU13 notebook races 8/8 new, total 56/56 (389 assertions) V8 minimal host; native cross-tab, file:// and full NOT_RUN; no atomic localStorage guarantee.",
+    "K4 seven recipes and three final tests exact in ANA; 39/39 targeted V8 (1341 assertions), 44 embedded lessons; native iframe/focus still NOT_RUN; ANA direct shortcut feedback owner unchanged.",
+    "EDU11 current ANA overlay: 5 new + 15 original model + 4 page tests 24/24, 108 assertions; five hook placements verified separately; actual ANA publication of new adapter and native/full gates open."
   ],
-  "pendingCount": 6,
+  "pendingCount": 4,
   "evidence": {
-    "path": "docs/dts-integration/LAB/carriers/74d0fcf1755aace66d47239246b55caa80d6fab5/evidence.json",
-    "blob": "4ee7524119022e9b2cf309a5e9206e8a76e52b61"
+    "path": "docs/dts-integration/LAB/carriers/b15a81fc54ab027116596fa8a7a3eeed28403600/evidence.json",
+    "blob": "e5e4508cf57e7c521d9a82a5b2449dac6c049d02"
   },
-  "historyBlob": "f8378f4fe2b0a52f4ad53493773a9efea9248b70"
+  "historyBlob": "9d73a671e0179eb3f90b856ebc9da61ba3512620"
 }

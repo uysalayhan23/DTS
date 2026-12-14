@@ -1,0 +1,307 @@
+{
+  "schema": "dts-lab-incremental-delta-v1",
+  "base": {
+    "commit": "74d0fcf1755aace66d47239246b55caa80d6fab5",
+    "tree": "f498ffb85850e47e1dcbdcfc56cf055d248697df"
+  },
+  "candidate": {
+    "commit": "b15a81fc54ab027116596fa8a7a3eeed28403600",
+    "tree": "5e3ce314dab47a39c0c96754260289e95fe33c82",
+    "parent": "74d0fcf1755aace66d47239246b55caa80d6fab5"
+  },
+  "scope": [
+    {
+      "path": "dist/tutorial-labs-edu11.js",
+      "before": {
+        "sha": "f935c3a0202485b9fd2d9a4a28a30e44f97630cb",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "f0b684d408d1c5c89b8ed7d569fd268f5b17126e",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anaBefore": {
+        "sha": "f935c3a0202485b9fd2d9a4a28a30e44f97630cb",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anaStatus": "apply",
+      "carrier": "docs/dts-integration/LAB/carriers/b15a81fc54ab027116596fa8a7a3eeed28403600/f0b684d408d1c5c89b8ed7d569fd268f5b17126e.blob"
+    },
+    {
+      "path": "tests/tutorial-labs-edu11-evidence-boundaries.test.cjs",
+      "before": null,
+      "after": {
+        "sha": "c2d210634a07923fa469d490768ce3e154703275",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anaBefore": null,
+      "anaStatus": "add",
+      "carrier": "docs/dts-integration/LAB/carriers/b15a81fc54ab027116596fa8a7a3eeed28403600/c2d210634a07923fa469d490768ce3e154703275.blob"
+    }
+  ],
+  "priorPending": [
+    {
+      "path": "dist/tutorial-labs.js",
+      "before": {
+        "sha": "787257d8a3d863c6e4bcedcc8d25a650f8232516",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "b8c383b84c38d28237e4d04b06d597fe151a3fda",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anaBefore": {
+        "sha": "787257d8a3d863c6e4bcedcc8d25a650f8232516",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anaStatus": "apply",
+      "carrier": "docs/dts-integration/LAB/carriers/74d0fcf1755aace66d47239246b55caa80d6fab5/b8c383b84c38d28237e4d04b06d597fe151a3fda.blob"
+    },
+    {
+      "path": "tests/tutorial-labs-main-guided-lifecycle.test.cjs",
+      "before": null,
+      "after": {
+        "sha": "75999be9ade156150cb1b00b7e857e7e31a835f0",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anaBefore": null,
+      "anaStatus": "add",
+      "carrier": "docs/dts-integration/LAB/carriers/2010b767b3f2b41ad6da4d2b1d403a47e0995021/75999be9ade156150cb1b00b7e857e7e31a835f0.blob"
+    },
+    {
+      "path": "tests/tutorial-labs-main-physical-evidence.test.cjs",
+      "before": null,
+      "after": {
+        "sha": "086b9e19434aa6079e3b5b5bc0cb048e4144d78a",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anaBefore": null,
+      "anaStatus": "add",
+      "carrier": "docs/dts-integration/LAB/carriers/35942529654b9a0ca26dfe622a8cc9f139d5eb3a/086b9e19434aa6079e3b5b5bc0cb048e4144d78a.blob"
+    },
+    {
+      "path": "tests/tutorial-labs-main-animation-lifecycle.test.cjs",
+      "before": null,
+      "after": {
+        "sha": "9b8e44feaefc41c879f5dd10d483d2c1a661591b",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anaBefore": null,
+      "anaStatus": "add",
+      "carrier": "docs/dts-integration/LAB/carriers/a7b6c49b0e8bd0880a29c02e69bdbe4d3b772f81/9b8e44feaefc41c879f5dd10d483d2c1a661591b.blob"
+    },
+    {
+      "path": "tests/tutorial-labs-main-event-ownership.test.cjs",
+      "before": null,
+      "after": {
+        "sha": "b710fab5a9b7d764583ee343e9e2b026678a61f1",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anaBefore": null,
+      "anaStatus": "add",
+      "carrier": "docs/dts-integration/LAB/carriers/c080637ae2b7339f3b347b0b741eb0149a8f4935/b710fab5a9b7d764583ee343e9e2b026678a61f1.blob"
+    },
+    {
+      "path": "tests/tutorial-labs-main-notebook-race.test.cjs",
+      "before": null,
+      "after": {
+        "sha": "6793509e7e894f6d9f3480cdfdfa0591fe0e2335",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anaBefore": null,
+      "anaStatus": "add",
+      "carrier": "docs/dts-integration/LAB/carriers/74d0fcf1755aace66d47239246b55caa80d6fab5/6793509e7e894f6d9f3480cdfdfa0591fe0e2335.blob"
+    }
+  ],
+  "cumulativePending": [
+    {
+      "path": "dist/tutorial-labs.js",
+      "before": {
+        "sha": "1fd590bb5dfe6e8704571bd5b159303c75dd447e",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "b8c383b84c38d28237e4d04b06d597fe151a3fda",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anaBefore": {
+        "sha": "1fd590bb5dfe6e8704571bd5b159303c75dd447e",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anaStatus": "apply",
+      "carrier": "docs/dts-integration/LAB/carriers/74d0fcf1755aace66d47239246b55caa80d6fab5/b8c383b84c38d28237e4d04b06d597fe151a3fda.blob"
+    },
+    {
+      "path": "tests/tutorial-labs-main-notebook-race.test.cjs",
+      "before": null,
+      "after": {
+        "sha": "6793509e7e894f6d9f3480cdfdfa0591fe0e2335",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anaBefore": null,
+      "anaStatus": "add",
+      "carrier": "docs/dts-integration/LAB/carriers/74d0fcf1755aace66d47239246b55caa80d6fab5/6793509e7e894f6d9f3480cdfdfa0591fe0e2335.blob"
+    },
+    {
+      "path": "dist/tutorial-labs-edu11.js",
+      "before": {
+        "sha": "f935c3a0202485b9fd2d9a4a28a30e44f97630cb",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "f0b684d408d1c5c89b8ed7d569fd268f5b17126e",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anaBefore": {
+        "sha": "f935c3a0202485b9fd2d9a4a28a30e44f97630cb",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anaStatus": "apply",
+      "carrier": "docs/dts-integration/LAB/carriers/b15a81fc54ab027116596fa8a7a3eeed28403600/f0b684d408d1c5c89b8ed7d569fd268f5b17126e.blob"
+    },
+    {
+      "path": "tests/tutorial-labs-edu11-evidence-boundaries.test.cjs",
+      "before": null,
+      "after": {
+        "sha": "c2d210634a07923fa469d490768ce3e154703275",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anaBefore": null,
+      "anaStatus": "add",
+      "carrier": "docs/dts-integration/LAB/carriers/b15a81fc54ab027116596fa8a7a3eeed28403600/c2d210634a07923fa469d490768ce3e154703275.blob"
+    }
+  ],
+  "pendingCount": 4,
+  "conflicts": [],
+  "semanticSatisfied": [],
+  "anaChecked": {
+    "commit": "7f38178e6cfc73d91a610526b75b503b66efa1e7",
+    "tree": "73ca011ece9d7922472cfff5ebaf95383f75c1c8"
+  },
+  "receivedPrior": "c080637ae2b7339f3b347b0b741eb0149a8f4935",
+  "receivedPreviousDelta": [
+    {
+      "path": "tests/tutorial-labs-main-guided-lifecycle.test.cjs",
+      "after": {
+        "sha": "75999be9ade156150cb1b00b7e857e7e31a835f0",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anaStatus": "exact"
+    },
+    {
+      "path": "tests/tutorial-labs-main-physical-evidence.test.cjs",
+      "after": {
+        "sha": "086b9e19434aa6079e3b5b5bc0cb048e4144d78a",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anaStatus": "exact"
+    },
+    {
+      "path": "tests/tutorial-labs-main-animation-lifecycle.test.cjs",
+      "after": {
+        "sha": "9b8e44feaefc41c879f5dd10d483d2c1a661591b",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anaStatus": "exact"
+    },
+    {
+      "path": "tests/tutorial-labs-main-event-ownership.test.cjs",
+      "after": {
+        "sha": "b710fab5a9b7d764583ee343e9e2b026678a61f1",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anaStatus": "exact"
+    }
+  ],
+  "features": [
+    "EDU11 finite, integer and range-checked cursor; valid zero remains distinct from missing data; phase difference only for two nonzero finite RMS values and finite phase evidence; finite initial torque ratio; K4 seven recipes and three tests already received, no duplicate transfer"
+  ],
+  "integration": {
+    "entry": "Existing EDU11 shared explanation adapter; current ANA four pages and five hook placements",
+    "navigation": "unchanged; ANA K4 source retained",
+    "storage": "unchanged",
+    "offline": "existing local JS",
+    "package": "existing runtime path; new test excluded"
+  },
+  "k4Recovery": {
+    "source": "dist/lab-k4/education/edu15-r12.html",
+    "anaBlob": "f25b42be7cbdb9e00d1f3fd4636c2b65fe03f438",
+    "recipeCarrier": "docs/dts-integration/LAB/carriers/8152bfd94e02c47f11cd017d1ce0524d3255946e/delta.json",
+    "recipeCount": 7,
+    "expectedOccurrences": [
+      1,
+      1,
+      1,
+      5,
+      5,
+      5,
+      1
+    ],
+    "observedReplacementOccurrences": [
+      1,
+      1,
+      1,
+      5,
+      5,
+      5,
+      1
+    ],
+    "oldAnchorOccurrences": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "navigation": "ANA returnFocus parameter and shortcuts preserved; no runtime overwrite",
+    "tests": [
+      {
+        "path": "tests/tutorial-labs-edu15-r12-workshop-launch.test.cjs",
+        "blob": "cf16896f977b117f7ee0d4808a5101ac92aa2937",
+        "passed": 15,
+        "assertions": 174
+      },
+      {
+        "path": "tests/tutorial-labs-edu15-r12-r7-r8.test.cjs",
+        "blob": "344ea0d698e68dc7d339e66b6f964609ed57968b",
+        "passed": 17,
+        "assertions": 561
+      },
+      {
+        "path": "tests/tutorial-labs-edu15-r12-workshop-internal.test.cjs",
+        "blob": "4d12c89f6435f6c23d75788a00c436d39b275038",
+        "passed": 7,
+        "assertions": 606
+      }
+    ],
+    "totalPassed": 39,
+    "assertions": 1341,
+    "scope": "44 embedded guided lessons and keyboard restoration; synthetic DOM, not native iframe/focus"
+  }
+}
