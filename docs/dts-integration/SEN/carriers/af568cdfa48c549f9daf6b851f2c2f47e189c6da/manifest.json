@@ -1,0 +1,229 @@
+{
+  "schema": "dts-sen-carrier-v1",
+  "candidate": {
+    "commit": "af568cdfa48c549f9daf6b851f2c2f47e189c6da",
+    "tree": "de3642ecdab8fe86119f8d9faf557d12d19afca9",
+    "parent": "cfef832f7cf7add9a82dc7966260fad6ae4983f7"
+  },
+  "base": {
+    "commit": "cfef832f7cf7add9a82dc7966260fad6ae4983f7",
+    "tree": "5e50602eb6eae139afa38cf7a411c14aa7ef59f9"
+  },
+  "entries": [
+    {
+      "path": "dist/sensor-lab-sen14r23-model.js",
+      "before": {
+        "sha": "b1f259908c78fb29a0b836f1e54888b12bf4173a",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "a9049b0f57a875030dc79fe1c282b5c8006ed9e7",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anchor": "docs/dts-integration/SEN/carriers/af568cdfa48c549f9daf6b851f2c2f47e189c6da/a9049b0f57a875030dc79fe1c282b5c8006ed9e7.blob",
+      "sha256": "2eba52503526155666f3965ab4f5be30951ed15957bd9a22e764c403f3abcf72"
+    },
+    {
+      "path": "tests/sensor-lab-sen14r23-metadata-proof.test.cjs",
+      "before": null,
+      "after": {
+        "sha": "bc5ddf93e3a360ea2cedbe39624d42bf066cc8e0",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anchor": "docs/dts-integration/SEN/carriers/4b80316217db80381cefc233f021c577dbfc0734/bc5ddf93e3a360ea2cedbe39624d42bf066cc8e0.blob",
+      "sha256": "26cb157990acb8535b825cc071119074b3093f4e92ae371a63a637390d764562"
+    },
+    {
+      "path": "tests/sensor-lab-sen14r23-shared-evidence.test.cjs",
+      "before": null,
+      "after": {
+        "sha": "a355d40393ae66db6d2b97d319aa9d06d83d0afc",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anchor": "docs/dts-integration/SEN/carriers/49ece06673c05fecf5b493e06de032480cc4bb4d/a355d40393ae66db6d2b97d319aa9d06d83d0afc.blob",
+      "sha256": "1c82bf91392864674474404735e45581e1eb18e6730253131c6ba11f4a109216"
+    },
+    {
+      "path": "tests/sensor-lab-sen14r23-plc-identity.test.cjs",
+      "before": null,
+      "after": {
+        "sha": "0ab430d34f9dcd7582dcfff07e1f7335039da58f",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anchor": "docs/dts-integration/SEN/carriers/cfef832f7cf7add9a82dc7966260fad6ae4983f7/0ab430d34f9dcd7582dcfff07e1f7335039da58f.blob",
+      "sha256": "b728c55676346334b255a86ad4bdcfdaad9ac2b44347b15c4faf80ac0db5685a"
+    },
+    {
+      "path": "tests/sensor-lab-sen14r23-plc-numerical.test.cjs",
+      "before": null,
+      "after": {
+        "sha": "e0e3734a5dd2b4878c11085adaaebfebd519a303",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anchor": "docs/dts-integration/SEN/carriers/af568cdfa48c549f9daf6b851f2c2f47e189c6da/e0e3734a5dd2b4878c11085adaaebfebd519a303.blob",
+      "sha256": "990c06b2885a9efd55f5e47d0e4ca3fcf510fac65ec862860da04576b55c3794"
+    }
+  ],
+  "incremental": [
+    {
+      "path": "dist/sensor-lab-sen14r23-model.js",
+      "before": {
+        "sha": "8c99cbf279207981e2132165aa3aee7c57e26464",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "a9049b0f57a875030dc79fe1c282b5c8006ed9e7",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anchor": "docs/dts-integration/SEN/carriers/af568cdfa48c549f9daf6b851f2c2f47e189c6da/a9049b0f57a875030dc79fe1c282b5c8006ed9e7.blob",
+      "sha256": "2eba52503526155666f3965ab4f5be30951ed15957bd9a22e764c403f3abcf72"
+    },
+    {
+      "path": "tests/sensor-lab-sen14r23-plc-numerical.test.cjs",
+      "before": null,
+      "after": {
+        "sha": "e0e3734a5dd2b4878c11085adaaebfebd519a303",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anchor": "docs/dts-integration/SEN/carriers/af568cdfa48c549f9daf6b851f2c2f47e189c6da/e0e3734a5dd2b4878c11085adaaebfebd519a303.blob",
+      "sha256": "990c06b2885a9efd55f5e47d0e4ca3fcf510fac65ec862860da04576b55c3794"
+    }
+  ],
+  "incrementalCount": 2,
+  "cumulativePendingCount": 5,
+  "previousReceipt": {
+    "candidate": "cfef832f7cf7add9a82dc7966260fad6ae4983f7",
+    "checkedIn": "7f38178e6cfc73d91a610526b75b503b66efa1e7",
+    "exact": 0,
+    "total": 4,
+    "entries": [
+      {
+        "path": "dist/sensor-lab-sen14r23-model.js",
+        "received": false,
+        "pending": true
+      },
+      {
+        "path": "tests/sensor-lab-sen14r23-metadata-proof.test.cjs",
+        "received": false,
+        "pending": true
+      },
+      {
+        "path": "tests/sensor-lab-sen14r23-shared-evidence.test.cjs",
+        "received": false,
+        "pending": true
+      },
+      {
+        "path": "tests/sensor-lab-sen14r23-plc-identity.test.cjs",
+        "received": false,
+        "pending": true
+      }
+    ]
+  },
+  "pendingBase": {
+    "commit": "9e1cbb9a2a5662a90ef769b5929711d743cf454e",
+    "tree": "dabd857162b81bc530a66ac892b6b5f17b19cbe4"
+  },
+  "previousManifest": "docs/dts-integration/SEN/carriers/cfef832f7cf7add9a82dc7966260fad6ae4983f7/manifest.json",
+  "policy": {
+    "note": "Final LOCKED user protocol governs; historical V1.1 superseded."
+  },
+  "verification": {
+    "suites": {
+      "source-metadata": 246,
+      "required-replay": 153,
+      "calibration-guard": 76,
+      "reference-budget": 13853,
+      "R21-R23-quality-continuity": 2597,
+      "packet-proof": 17863,
+      "context-guard": 69,
+      "R22-R23-asymmetry-audit": 3204,
+      "match-replay": 9554,
+      "budget-proof": 10056,
+      "majority-ui": 6087,
+      "consensus-status": 141,
+      "evidence-integrity": 4306,
+      "source-evidence": 8535,
+      "majority-proof": 3426,
+      "consensus-bound-negative": 1935,
+      "majority-negative": 439,
+      "consensus-input": 2786,
+      "qualify-finite": 27,
+      "fusion-finite": 84,
+      "packet-input": 2237,
+      "match-input": 2234,
+      "structure-guard": 290,
+      "reference-budget-input": 64,
+      "R21-R23-reference-isolation": 1541,
+      "R23-base-adapted": 681,
+      "metadata-proof": 206,
+      "shared-evidence": 77,
+      "plc-identity": 99,
+      "plc-numerical": 115
+    },
+    "totalAssertions": 92981,
+    "scenarioParity": {
+      "scenarios": 13,
+      "auditModes": 2,
+      "decisions": 2054,
+      "exact": true
+    },
+    "baselineFailure": "V122 new numerical/duplicate fixture failed; V123 115 checks pass.",
+    "newCases": "tiny/subnormal/zero/near-cancellation/large/overflow alignment, relative magnitude comparison, duplicate A/B/C in both orders and all-source duplicate, audit/legacy explicit component validation and legacy display field omission",
+    "method": "Actual candidate source in V8 CommonJS/assert/fs/synthetic DOM adapters; R23 base 22 synchronous callbacks, not native node:test. Native Node execution of repo sources, Windows/Edge, Q1-Q4, full product gates NOT_RUN.",
+    "optimization": {
+      "governance": {
+        "reads": 18,
+        "chars": 454445
+      },
+      "candidateDevelopment": {
+        "reads": 14,
+        "chars": 103376
+      },
+      "candidateRegressionGroups": [
+        {
+          "reads": 20,
+          "chars": 122128
+        },
+        {
+          "reads": 20,
+          "chars": 134015
+        },
+        {
+          "reads": 20,
+          "chars": 136912
+        },
+        {
+          "reads": 20,
+          "chars": 112691
+        },
+        {
+          "reads": 20,
+          "chars": 141308
+        },
+        {
+          "reads": 20,
+          "chars": 153776
+        },
+        {
+          "reads": 16,
+          "chars": 107946
+        }
+      ],
+      "adapterSyntaxError": "one test harness parse error before execution corrected; not counted",
+      "concurrentHeadRetry": "first publication aborted before main write due to HEAD movement; no force push",
+      "metadataReads": 10,
+      "metadataChars": 5819740,
+      "sourceHashes": 2
+    },
+    "limitations": "V123 internally requests R22 explicit PLC standard for both audit modes; legacy displayed decision objects omit plcStandard. Valid duplicate target records excluded, earliest valid anchor deadline retained; malformed target/timing, ordering and duplicate packet-ID handling need separate validation. Public historical arithmetic-only contract remains; relative tolerance and forward reconstruction are not physical calibration or arbitrary-precision proof."
+  }
+}
