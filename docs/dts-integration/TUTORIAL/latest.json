@@ -4,18 +4,18 @@
   "owner": "1686 dersin kaynak temelli toplu geliştirilmesi",
   "status": "ADAY",
   "candidate": {
-    "commit": "6fac8c161ad14dbf3321863f67fa3efe88ee7bb7",
-    "tree": "a43664a96e3ebf6d89fe79980b9fc70a83d36bff",
-    "parent": "766344b0a41612e86797068c927c0445ff500205"
+    "commit": "c65d29b45c1acbb361819ed1da1f656e31175659",
+    "tree": "fb64f45e3186d6b3ef79a2d9133df39660a8b59c",
+    "parent": "6fac8c161ad14dbf3321863f67fa3efe88ee7bb7"
   },
-  "history": "docs/dts-integration/TUTORIAL/history/6fac8c161ad14dbf3321863f67fa3efe88ee7bb7.json",
-  "historyBlob": "1e2f90f6e61501f233f240edadc127e57a02c375",
+  "history": "docs/dts-integration/TUTORIAL/history/c65d29b45c1acbb361819ed1da1f656e31175659.json",
+  "historyBlob": "fced460c2f4d0c3a402a258a60719f98435e39ff",
   "deltaCount": 80,
   "reportedUniqueDeveloped": 936,
   "actualSourceComparisonChangedCount": 936,
-  "previousCandidate": "766344b0a41612e86797068c927c0445ff500205",
+  "previousCandidate": "6fac8c161ad14dbf3321863f67fa3efe88ee7bb7",
   "receivedIn": null,
-  "next": "BATCH39: inspect next FET/MOSFET and transistor-related lessons against source pages and actual graph; preserve gates.",
+  "next": "BATCH40: source-based FET practical exercises 9–11 (uncounted IDs only), compare actual graph and textbook pages 49–54; preserve gates.",
   "incrementalDeltaCount": 1,
   "previousReceivedIn": "b64113077970214ac4bfa9dfee53cf796187c14e",
   "preservation": {
@@ -1464,5 +1464,78 @@
       "modified": false
     },
     "next": "BATCH39: inspect next FET/MOSFET and transistor-related lessons against source pages and actual graph; preserve gates."
+  },
+  "batch39": {
+    "ids": [
+      "electronic-switching-outline-028",
+      "electronic-switching-outline-029",
+      "electronic-switching-outline-030",
+      "electronic-switching-outline-031",
+      "electronic-switching-outline-032",
+      "electronic-switching-outline-033"
+    ],
+    "changedIds": [
+      "electronic-switching-outline-028",
+      "electronic-switching-outline-029",
+      "electronic-switching-outline-030",
+      "electronic-switching-outline-031",
+      "electronic-switching-outline-032",
+      "electronic-switching-outline-033"
+    ],
+    "supplementalCandidateCount": 6,
+    "cumulativeSupplementalCandidateCount": 245,
+    "combinedCandidateCount": 1181,
+    "remaining": 475,
+    "sourceBasedAcceptedIncrement": 0,
+    "carrier": "docs/dts-integration/TUTORIAL/carriers/c65d29b45c1acbb361819ed1da1f656e31175659/7dbe7b0867ef87bad5253e175876ba81f3da803f.blob",
+    "sourceBlob": "7dbe7b0867ef87bad5253e175876ba81f3da803f",
+    "previousHistory": "docs/dts-integration/TUTORIAL/history/6fac8c161ad14dbf3321863f67fa3efe88ee7bb7.json",
+    "previousHistoryBlob": "1e2f90f6e61501f233f240edadc127e57a02c375",
+    "orderedV8": "61/61 PASS exact candidate tree source identities; B38 previous status APPLIED, B39 suffix APPLIED 6; 4 exact source bundles; no browser/Node",
+    "negativeGuards": "6/6 PASS actual previous loaded registry mutated endpoint",
+    "referenceMath": "24 V / 1 kΩ = 24 mA ideal reference",
+    "idempotence": "PASS",
+    "registryArray": 1655,
+    "registryById": 1656,
+    "priorRegistryUnchangedExcept6": 1650,
+    "protectedFieldsUnchangedFor6": [
+      "project",
+      "steps",
+      "quiz",
+      "pedagogyReview",
+      "practiceGuide",
+      "materials",
+      "summary",
+      "safety"
+    ],
+    "sourceTextChecked": 6,
+    "ownTextbookFiguresInspected": 0,
+    "sourceReference": "Analog-Dijital Elektronik Atölyesi 10 pp.45–48, sections 1.4–1.4.3; figures 1.27–1.28 text only; Library file_00000000282882108a9d91d54bc9417d",
+    "sourceTopologyEquivalenceVerified": false,
+    "native": "NOT_RUN",
+    "findings": [
+      "24 V virtual gate pot not physical driver; drain meter not VGS",
+      "J113 G-S short, S1 switches load; 5 V MOSFET gate command not guaranteed fully on",
+      "No P-channel/depletion MOSFET models in these cards",
+      "No negative JFET gate sweep, drain current measurement or IDSS/VGS(off) characterization",
+      "Ohmmeter/diode-test distinction, body diode, charge and ESD"
+    ],
+    "countReconciliation": {
+      "reportedBefore": 1175,
+      "actualUnionBefore": 1177,
+      "reportedAfter": 1181,
+      "actualUnionAfter": 1183,
+      "unresolvedDifference": 2,
+      "policy": "Conservative count; six verified IDs outside prior union."
+    },
+    "archive": {
+      "bytes": 123431,
+      "sha256": "3dbad103ec6bf2c570d14094d69c7849bdb2eb886c576e893bb8102fc384cc55",
+      "currentRehash": "PASS",
+      "modified": false
+    },
+    "next": "BATCH40: source-based FET practical exercises 9–11 (uncounted IDs only), compare actual graph and textbook pages 49–54; preserve gates.",
+    "manifest": "docs/dts-integration/TUTORIAL/carriers/c65d29b45c1acbb361819ed1da1f656e31175659/manifest.json",
+    "manifestBlob": "46a09389124c3a3bfba8c8eb750edc3d65b439ff"
   }
 }
