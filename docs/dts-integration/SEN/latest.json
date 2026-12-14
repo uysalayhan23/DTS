@@ -4,26 +4,26 @@
   "owner": "Sensör mühendisliği, deneyler, modeller, CGI",
   "status": "ADAY",
   "candidate": {
-    "commit": "cfea60a66e55e1704504936a4f90674f5b29f768",
-    "tree": "08939aba080317e3bfe1b696a7052c49fd8271b4",
-    "parent": "c8b283ab89ee86e446599d6be50f2fa79b966b29"
+    "commit": "7e755efabe97a24fb9f1bae434e6683b04c78a93",
+    "tree": "b309e2f31f0dc258876b4a38eca2391d8d16a1ae",
+    "parent": "cfea60a66e55e1704504936a4f90674f5b29f768"
   },
   "base": {
-    "commit": "c8b283ab89ee86e446599d6be50f2fa79b966b29",
-    "tree": "01f03c808fe0d09ef236e9b16f4b95f9ed9f3a67"
+    "commit": "cfea60a66e55e1704504936a4f90674f5b29f768",
+    "tree": "08939aba080317e3bfe1b696a7052c49fd8271b4"
   },
-  "previousCandidate": "c8b283ab89ee86e446599d6be50f2fa79b966b29",
-  "previousHistory": "docs/dts-integration/SEN/history/c8b283ab89ee86e446599d6be50f2fa79b966b29.json",
-  "history": "docs/dts-integration/SEN/history/cfea60a66e55e1704504936a4f90674f5b29f768.json",
-  "historyBlob": "bb6b843edc1862321df18c0e9adb4df8428206b1",
-  "deltaCount": 10,
-  "deltaBlob": "ba3b0a7e8cc3b6a0a27b5939fd7cefe6c3fa7e8c",
-  "cumulativePendingCount": 10,
+  "previousCandidate": "cfea60a66e55e1704504936a4f90674f5b29f768",
+  "previousHistory": "docs/dts-integration/SEN/history/cfea60a66e55e1704504936a4f90674f5b29f768.json",
+  "history": "docs/dts-integration/SEN/history/7e755efabe97a24fb9f1bae434e6683b04c78a93.json",
+  "historyBlob": "3288292f15b4d9edf0bb6200d494dc6e79165cf5",
+  "deltaCount": 11,
+  "deltaBlob": "dcf822067efe051ce69da3b6e583247a49120b83",
+  "cumulativePendingCount": 11,
   "receivedPreviousIn": null,
-  "scope": "V106 persistent majority UI regression",
+  "scope": "V107 malformed majority evidence rejection",
   "preservation": {
-    "manifest": "docs/dts-integration/SEN/carriers/cfea60a66e55e1704504936a4f90674f5b29f768/manifest.json",
-    "manifestBlob": "ba3b0a7e8cc3b6a0a27b5939fd7cefe6c3fa7e8c",
+    "manifest": "docs/dts-integration/SEN/carriers/7e755efabe97a24fb9f1bae434e6683b04c78a93/manifest.json",
+    "manifestBlob": "dcf822067efe051ce69da3b6e583247a49120b83",
     "historicalCarrier": "docs/dts-integration/SEN/carriers/v48-original-html-recovery/manifest.json",
     "historicalCarrierBlob": "baed38b0a517acb1afc6141d3b612d599c551544",
     "v46Archive": "DTS-SEN-V46-Gecmis-Kazanimlar-Kurtarma.zip",
@@ -31,8 +31,8 @@
     "v46Readback": "NOT_VERIFIED",
     "sourceManifest": "docs/sen-recovery/candidates/r68-r16/manifest.json",
     "sourceManifestBlob": "4449627aedcd25db80687b264ee0ae2b1b5d48bc",
-    "previousManifest": "docs/dts-integration/SEN/carriers/c8b283ab89ee86e446599d6be50f2fa79b966b29/manifest.json",
-    "previousManifestBlob": "de7c1575c87eaff6ddc048f75a3142ee7bfc0b46"
+    "previousManifest": "docs/dts-integration/SEN/carriers/cfea60a66e55e1704504936a4f90674f5b29f768/manifest.json",
+    "previousManifestBlob": "ba3b0a7e8cc3b6a0a27b5939fd7cefe6c3fa7e8c"
   },
   "openGates": [
     "Original independent V44/V46 and full Studio archive bytes/inventory unavailable after targeted prior searches",
@@ -44,10 +44,11 @@
     "V103 1028 DOM adapter checks; original regression and native NOT_RUN.",
     "V104 majority and reference budget suites 17278 checks PASS; remaining regression/native NOT_RUN.",
     "V105 3255 DOM adapter checks PASS; remaining regression/native NOT_RUN.",
-    "V106 persistent majority UI regression 6087 checks PASS in V8 adapters; native and remaining regression NOT_RUN."
+    "V106 persistent majority UI regression 6087 checks PASS in V8 adapters; native and remaining regression NOT_RUN.",
+    "V107 negative and majority suites 3865 checks PASS in V8; remaining regression/native NOT_RUN."
   ],
-  "next": "Complete affected R21–R23 original suites, ANA receipt, native/full gates.",
-  "incrementalDeltaCount": 1,
+  "next": "Complete remaining original R21–R23 suites and verify ANA receipt; native/full gates open.",
+  "incrementalDeltaCount": 2,
   "policy": {
     "path": "docs/dts-integration/SEN/CONTEXT_OPTIMIZATION_V1_1.md",
     "blob": "f9079803e9a37db5e86e68d9f54c0b3bf2bab81f"
