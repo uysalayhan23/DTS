@@ -4,26 +4,26 @@
   "owner": "Sensör mühendisliği, deneyler, modeller, CGI",
   "status": "ADAY",
   "candidate": {
-    "commit": "78585db87ad3fcdea63f1dcd4b623e42c07b311f",
-    "tree": "09c0c4101775ad8f21b2865830024a517ccd6e98",
-    "parent": "c24258f9b2100f9720aaeb2bb71c062e81c61dc2"
+    "commit": "7b30a0f414c0d0ccb237466a69cacdaf6271ad9a",
+    "tree": "4b52ab5022f8d55c2e21ec5dc1f37fe7d0341b44",
+    "parent": "78585db87ad3fcdea63f1dcd4b623e42c07b311f"
   },
   "base": {
-    "commit": "c24258f9b2100f9720aaeb2bb71c062e81c61dc2",
-    "tree": "7255de4ce2ead150aa7c8226d5078d459c41008b"
+    "commit": "78585db87ad3fcdea63f1dcd4b623e42c07b311f",
+    "tree": "09c0c4101775ad8f21b2865830024a517ccd6e98"
   },
-  "previousCandidate": "c24258f9b2100f9720aaeb2bb71c062e81c61dc2",
-  "previousHistory": "docs/dts-integration/SEN/history/c24258f9b2100f9720aaeb2bb71c062e81c61dc2.json",
-  "history": "docs/dts-integration/SEN/history/78585db87ad3fcdea63f1dcd4b623e42c07b311f.json",
-  "historyBlob": "38d90e39871f0bd93e3acd56326e146882d79a78",
-  "deltaCount": 34,
-  "deltaBlob": "bf11616ce35d225c44cc33fd5672c2220a76a028",
-  "cumulativePendingCount": 34,
+  "previousCandidate": "78585db87ad3fcdea63f1dcd4b623e42c07b311f",
+  "previousHistory": "docs/dts-integration/SEN/history/78585db87ad3fcdea63f1dcd4b623e42c07b311f.json",
+  "history": "docs/dts-integration/SEN/history/7b30a0f414c0d0ccb237466a69cacdaf6271ad9a.json",
+  "historyBlob": "90ef4aba90852f4fe3866aae37df10c3325cc883",
+  "deltaCount": 36,
+  "deltaBlob": "e6c7a3bfb399583559d669078b759f6d062f07d6",
+  "cumulativePendingCount": 36,
   "receivedPreviousIn": null,
-  "scope": "V94 R21-R23 causal quality continuity",
+  "scope": "V95 R23 isolated reference loss and R21 causal cursor",
   "preservation": {
-    "manifest": "docs/dts-integration/SEN/carriers/78585db87ad3fcdea63f1dcd4b623e42c07b311f/manifest.json",
-    "manifestBlob": "bf11616ce35d225c44cc33fd5672c2220a76a028",
+    "manifest": "docs/dts-integration/SEN/carriers/7b30a0f414c0d0ccb237466a69cacdaf6271ad9a/manifest.json",
+    "manifestBlob": "e6c7a3bfb399583559d669078b759f6d062f07d6",
     "historicalCarrier": "docs/dts-integration/SEN/carriers/v48-original-html-recovery/manifest.json",
     "historicalCarrierBlob": "baed38b0a517acb1afc6141d3b612d599c551544",
     "v46Archive": "DTS-SEN-V46-Gecmis-Kazanimlar-Kurtarma.zip",
@@ -31,18 +31,18 @@
     "v46Readback": "NOT_VERIFIED",
     "sourceManifest": "docs/sen-recovery/candidates/r68-r16/manifest.json",
     "sourceManifestBlob": "4449627aedcd25db80687b264ee0ae2b1b5d48bc",
-    "previousManifest": "docs/dts-integration/SEN/carriers/c24258f9b2100f9720aaeb2bb71c062e81c61dc2/manifest.json",
-    "previousManifestBlob": "7e74c183bd255027ea9a444e19e8b2500dd9ac20"
+    "previousManifest": "docs/dts-integration/SEN/carriers/78585db87ad3fcdea63f1dcd4b623e42c07b311f/manifest.json",
+    "previousManifestBlob": "bf11616ce35d225c44cc33fd5672c2220a76a028"
   },
   "openGates": [
     "Original independent V44/V46 and full Studio archive bytes/inventory unavailable after targeted prior searches",
     "Original 23 labs/23 workshops mapping incomplete; 240 catalog records resolved; 154 physical records remain open",
     "Native Node, actual Windows/Edge, Q1–Q4, full regression/check/gate/package/CRC",
-    "ANA V94 34 pending paths and final publication",
-    "V94 targeted model 2597 checks, 12 parity, UI syntax 3/3; full R21-R23 regression and live UI acceptance open."
+    "ANA V95 36 pending paths and final publication",
+    "V95 targeted 1541 checks, 11 scenario parity, 23 UI adapter checks; V94 13/13 affected suites passed. V95 full affected regression pending."
   ],
-  "next": "Run full affected R21-R23 regression and DOM/native gates; verify ANA receipt and continue original inventory recovery.",
-  "incrementalDeltaCount": 9,
+  "next": "Run V95 affected regression and verify ANA receipt; continue historical engineering and independent inventory recovery; native/full product gates remain open.",
+  "incrementalDeltaCount": 5,
   "policy": {
     "path": "docs/dts-integration/SEN/CONTEXT_OPTIMIZATION_V1_1.md",
     "blob": "f9079803e9a37db5e86e68d9f54c0b3bf2bab81f"
