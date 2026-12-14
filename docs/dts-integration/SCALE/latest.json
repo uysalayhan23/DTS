@@ -4,28 +4,28 @@
   "owner": "Fiziksel ölçüler, terminal geometrisi, kütüphane ve çalışma uzayı oranları",
   "status": "ADAY",
   "candidate": {
-    "commit": "744f477a4153b1bf92b949baafdeb76c2ea3a3cc",
-    "tree": "3c4293c441c7549aca8a9b661b61fe87c287fd84",
-    "parent": "78b8a45325daa41b9b007579be64e9ffe01fc78e"
+    "commit": "5c14f33d66c4b80d862bd64dcc7ac22f7ae06929",
+    "tree": "3b4f467d1e4256212d7effa30e43a121c284285e",
+    "parent": "744f477a4153b1bf92b949baafdeb76c2ea3a3cc"
   },
   "base": {
     "commit": "b2c7d6534a0427d99fafa1db155d1d89fbbb820f",
     "tree": "076cd1de72c66111366f3b4627f65e412ffe80f4"
   },
-  "history": "docs/dts-integration/SCALE/history/744f477a4153b1bf92b949baafdeb76c2ea3a3cc.json",
-  "historyBlob": "c3104da5974463c6ba9a3ed69cab87284695fff9",
-  "previousCandidate": "78b8a45325daa41b9b007579be64e9ffe01fc78e",
-  "previousHistory": "docs/dts-integration/SCALE/history/78b8a45325daa41b9b007579be64e9ffe01fc78e.json",
+  "history": "docs/dts-integration/SCALE/history/5c14f33d66c4b80d862bd64dcc7ac22f7ae06929.json",
+  "historyBlob": "cf3c2d4f130a781fb43fc998f74402207d4e8f5e",
+  "previousCandidate": "744f477a4153b1bf92b949baafdeb76c2ea3a3cc",
+  "previousHistory": "docs/dts-integration/SCALE/history/744f477a4153b1bf92b949baafdeb76c2ea3a3cc.json",
   "deltaCount": 10,
   "delta": {
-    "path": "docs/dts-integration/SCALE/carriers/744f477a4153b1bf92b949baafdeb76c2ea3a3cc/manifest.json",
-    "blob": "e3efd4fda381c3c49be9910e65a74933a81b9318"
+    "path": "docs/dts-integration/SCALE/carriers/5c14f33d66c4b80d862bd64dcc7ac22f7ae06929/manifest.json",
+    "blob": "c2286f78951fdf0f02cdcf3e86da8b71d39949ec"
   },
   "preservation": {
-    "manifest": "docs/dts-integration/SCALE/carriers/744f477a4153b1bf92b949baafdeb76c2ea3a3cc/manifest.json",
-    "previousManifest": "docs/dts-integration/SCALE/carriers/78b8a45325daa41b9b007579be64e9ffe01fc78e/manifest.json",
-    "scope": "10 cumulative exact source carriers; B93 single incremental source; prior immutable records retained."
+    "manifest": "docs/dts-integration/SCALE/carriers/5c14f33d66c4b80d862bd64dcc7ac22f7ae06929/manifest.json",
+    "previousManifest": "docs/dts-integration/SCALE/carriers/744f477a4153b1bf92b949baafdeb76c2ea3a3cc/manifest.json",
+    "scope": "10 cumulative exact source carriers; B94 single incremental source; prior immutable records retained."
   },
-  "scope": "B93 fixes a reproduced B92 documentary source-index identity omission: 156 metric source occurrences in 77 routes, 312 occurrences in 154 TR/EN states, lost explicit product article or document ID/revision in the report index. Preserve explicit Phoenix Contact articles 3004362/3044128 and TE drawing 1SNP300333-0400 revision A; identity-aware deduplication, no invented page/hash, immutable source rows. All 309 routes, 618 bilingual states and existing metric, annotation, geometry, selection and legacy behavior preserved; only 154 indexed rows corrected. No new manufacturer review or physical acceptance.",
-  "next": "B94: check ANA actual cumulative receipt B85–B93; continue source-confirmed model or evidenced defect; B15/WAZ5 recovery and native/full gates remain open."
+  "scope": "B94 exposes B36 archived Weidmuller WSI 6 article 1011000000 single module nominal width 7.9 mm and TS 35 mounted nominal depth 62 mm independent of selection, distinct from 61 mm body depth. 12 definitions, 24 routes, 48 metric instances; TR/EN labels, archived catalogue source identity and immutable nonspatial annotations. Compare mounted-depth with selected-depth only when selection is mounted; same nominal quantity, no fit. Hager busbar and all existing geometry/selection/legacy behavior unchanged. No new manufacturer review or physical acceptance.",
+  "next": "B95: check ANA actual cumulative receipt B85–B94; continue source-confirmed model or evidenced defect; B15/WAZ5 recovery and native/full gates remain open."
 }
