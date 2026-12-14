@@ -4,28 +4,28 @@
   "owner": "Fiziksel ölçüler, terminal geometrisi, kütüphane ve çalışma uzayı oranları",
   "status": "ADAY",
   "candidate": {
-    "commit": "ab2a0424db303e8edc6ca7e7300ad8e23598c7f7",
-    "tree": "4c3c77e0ec24759b4c0dafc361aba5b40a99e735",
-    "parent": "f5a80bc83eecd1851fde50958dd1838735d234dd"
+    "commit": "7b66d7e9e2a902d9f83f1d8ea856cacba2e7e19c",
+    "tree": "523d1bcdb839ab0b3146a7832ebe36b6c392b083",
+    "parent": "ab2a0424db303e8edc6ca7e7300ad8e23598c7f7"
   },
   "base": {
     "commit": "b2c7d6534a0427d99fafa1db155d1d89fbbb820f",
     "tree": "076cd1de72c66111366f3b4627f65e412ffe80f4"
   },
-  "history": "docs/dts-integration/SCALE/history/ab2a0424db303e8edc6ca7e7300ad8e23598c7f7.json",
-  "historyBlob": "baab12fbcdbf2cc31baa5c228dffcab57e7466be",
-  "previousCandidate": "f5a80bc83eecd1851fde50958dd1838735d234dd",
-  "previousHistory": "docs/dts-integration/SCALE/history/f5a80bc83eecd1851fde50958dd1838735d234dd.json",
+  "history": "docs/dts-integration/SCALE/history/7b66d7e9e2a902d9f83f1d8ea856cacba2e7e19c.json",
+  "historyBlob": "f6c443727aa7058f9c4709925be0680b5a163820",
+  "previousCandidate": "ab2a0424db303e8edc6ca7e7300ad8e23598c7f7",
+  "previousHistory": "docs/dts-integration/SCALE/history/ab2a0424db303e8edc6ca7e7300ad8e23598c7f7.json",
   "deltaCount": 10,
   "delta": {
-    "path": "docs/dts-integration/SCALE/carriers/ab2a0424db303e8edc6ca7e7300ad8e23598c7f7/manifest.json",
-    "blob": "fdf375447191e46bf2ca3e6e3ed4aa3e2c777fd9"
+    "path": "docs/dts-integration/SCALE/carriers/7b66d7e9e2a902d9f83f1d8ea856cacba2e7e19c/manifest.json",
+    "blob": "b6820634d44b8bed0ec9c0eb4f5d2a058b42a251"
   },
   "preservation": {
-    "manifest": "docs/dts-integration/SCALE/carriers/ab2a0424db303e8edc6ca7e7300ad8e23598c7f7/manifest.json",
-    "previousManifest": "docs/dts-integration/SCALE/carriers/f5a80bc83eecd1851fde50958dd1838735d234dd/manifest.json",
-    "scope": "10 cumulative exact carriers; B115 single incremental source; previous records retained."
+    "manifest": "docs/dts-integration/SCALE/carriers/7b66d7e9e2a902d9f83f1d8ea856cacba2e7e19c/manifest.json",
+    "previousManifest": "docs/dts-integration/SCALE/carriers/ab2a0424db303e8edc6ca7e7300ad8e23598c7f7/manifest.json",
+    "scope": "10 cumulative exact carriers; B116 single incremental source; previous records retained."
   },
-  "scope": "B115 distinguishes unnumbered opening and unclassified circle references in TR/EN DXF inspector choices, exposes local DXF header origin and downwards Y, explicitly denies electrical pins, anchors and physical binding, and excludes unsupported kinds. 60 localized point-pair cases; 414 actual-source and 10 isolated assertions, 424/424 PASS. B110 ANA receipt confirmed, B111–B115 pending. Native/full NOT_RUN, no new original CAD read or physical/coordinate credit.",
-  "next": "B116: verify actual ANA receipt; continue source-confirmed geometry or evidenced inspector defect with necessary regression. B15/WAZ5 original recovery and native/full gates remain open. Retain verified archives by reference, not concatenation."
+  "scope": "B116 exposes raw DXF centre coordinates separately from screen-local coordinates, validates the header origin and inverted Y transform, and excludes inconsistent raw references. 60 localized point-pair cases; 386 actual-source and 16 isolated assertions, 402/402 PASS. B110 ANA receipt confirmed, B111–B116 pending. Native/full NOT_RUN, no new original CAD read or physical/coordinate credit.",
+  "next": "B117: verify actual ANA receipt; continue source-confirmed geometry or evidenced inspector defect with necessary regression. B15/WAZ5 original recovery and native/full gates remain open. Preserve LOCKED unchanged. Apply tool-level source/JSON/Base64/hash/archive/test processing, return compact excerpts/diffs/results/errors, check redundant operations and record measurable calls/output in existing evidence; no quality reduction or new protocol."
 }
