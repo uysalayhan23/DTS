@@ -4,33 +4,33 @@
   "owner": "Motorlar ve transformatörler: deney, model, CGI ve pedagojik kaynaklar",
   "status": "ADAY",
   "candidate": {
-    "commit": "6d9a1a2cb7df15584f5f39da1692cff0bf954ee8",
-    "tree": "b62dcd005fd47a9c6925ed721f6ab43a3ffee68a",
-    "parent": "ac3de959f655fa66a21bfdafc06a0e0373150a2b"
+    "commit": "7e5e5c6a5d872c71f7031996f1a24a3164dda541",
+    "tree": "7d9f49febe233e4b7c9dd5109b3ccfc0f8b0f8b1",
+    "parent": "6d9a1a2cb7df15584f5f39da1692cff0bf954ee8"
   },
-  "history": "docs/dts-integration/LAB/history/6d9a1a2cb7df15584f5f39da1692cff0bf954ee8.json",
-  "previousCandidate": "ac3de959f655fa66a21bfdafc06a0e0373150a2b",
+  "history": "docs/dts-integration/LAB/history/7e5e5c6a5d872c71f7031996f1a24a3164dda541.json",
+  "previousCandidate": "6d9a1a2cb7df15584f5f39da1692cff0bf954ee8",
   "previousReceivedIn": "3cab6f850c85b24c26bac3bf02a9ac26d227c708",
   "previousK4DeltaCount": 62,
   "incrementalDeltaCount": 2,
   "deltaCount": 2,
   "delta": {
-    "path": "docs/dts-integration/LAB/carriers/6d9a1a2cb7df15584f5f39da1692cff0bf954ee8/delta.json",
-    "blob": "83741f07039da4c6cb14f4010258ae2f1b99fa97",
+    "path": "docs/dts-integration/LAB/carriers/7e5e5c6a5d872c71f7031996f1a24a3164dda541/delta.json",
+    "blob": "4ad9fe0c3af86f8acd55eee2a9a3e506d07343cd",
     "count": 2,
     "pendingCount": 13
   },
   "preservation": {
     "archive": "DTS-LAB-Gecmis-Kazanimlar-R11-R12-Kurtarma.zip",
     "sha256": "532d25e3ab08e7cf0362cd51b4ac1546aabc4402c21d619b1e06fe525194fde8",
-    "locator": "docs/dts-integration/LAB/carriers/6d9a1a2cb7df15584f5f39da1692cff0bf954ee8/manifest.json",
-    "manifestBlob": "9d2ba467620e0476b0194a20cf8cbe10f451d072",
+    "locator": "docs/dts-integration/LAB/carriers/7e5e5c6a5d872c71f7031996f1a24a3164dda541/manifest.json",
+    "manifestBlob": "e19d9dd8a836f431bf349c7dab97d8dae40bd208",
     "individualOriginalVariants": 89,
-    "previousManifest": "docs/dts-integration/LAB/carriers/ac3de959f655fa66a21bfdafc06a0e0373150a2b/manifest.json",
+    "previousManifest": "docs/dts-integration/LAB/carriers/6d9a1a2cb7df15584f5f39da1692cff0bf954ee8/manifest.json",
     "readback": "verify remote after expected-HEAD update"
   },
   "receivedIn": null,
-  "next": "Review VISUAL17 measurement cursor bounds and invalid input handling; run complete EDU11 candidate page regression, check ANA intake and preserve native and recovery gates.",
+  "next": "Review VISUAL17 same-terminal and isolated-probe display, especially dual probe rings and valid zero; verify actual defects, test current sources and check ANA intake. Preserve native and recovery gates.",
   "openGates": [
     "ANA seven ordered recipes (first two present on checked ANA) and three final test intakes; direct shortcut feedback belongs to ANA",
     "Native Node, browser DOM, file://, iframe, focus, storage, CGI Q1–Q4, full regression/check/gate/package/CRC NOT_RUN",
@@ -48,12 +48,13 @@
     "EDU11 patched model 15/15 and transformer page 2/2 synthetic DOM PASS; full patched current-page suite and native NOT_RUN",
     "EDU11 patched 15/15 model and 8/8 current-page tests (including five hook placements) PASS; native and full product regression NOT_RUN",
     "VISUAL17 identification playback 3/3 targeted page tests PASS; full patched suite and native NOT_RUN",
-    "VISUAL17 measurement playback 2/2 targeted page tests PASS; full patched suite and native NOT_RUN"
+    "VISUAL17 measurement playback 2/2 targeted page tests PASS; full patched suite and native NOT_RUN",
+    "VISUAL17 cursor normalization: EDU11 11/11 current-page and 15/15 model tests PASS, V8 synthetic; native and full product regression NOT_RUN"
   ],
   "pendingCount": 13,
   "evidence": {
-    "path": "docs/dts-integration/LAB/carriers/6d9a1a2cb7df15584f5f39da1692cff0bf954ee8/evidence.json",
-    "blob": "b961231821ab1a676145fd0fb410f38453121143"
+    "path": "docs/dts-integration/LAB/carriers/7e5e5c6a5d872c71f7031996f1a24a3164dda541/evidence.json",
+    "blob": "59a3af90d3a84ae8a688cbb4ebe78443a6a88aa5"
   },
-  "historyBlob": "d7be858020969a13c2421b24b01c1c566b4282e8"
+  "historyBlob": "140fa6a25bf1b1fc3d40e3e12be5532f1981e1cb"
 }
