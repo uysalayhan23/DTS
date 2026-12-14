@@ -4,23 +4,23 @@
   "owner": "Güvenlik sistemleri akademisi ve runtime",
   "status": "ADAY",
   "candidate": {
-    "commit": "92cb63543907bdca6e4a586b374e3a0e4f44cac5",
-    "tree": "a2cd01ca76116e04cd832f6408b3647869cb7176",
-    "parent": "1fd72f2c73889bf8560a700537f5015261223ec7"
+    "commit": "1155afa3a8d9aea6e924d9e53652690bb4e10a63",
+    "tree": "41b817ce0b3b4289ef7d83738e39cf148c9dc7b7",
+    "parent": "92cb63543907bdca6e4a586b374e3a0e4f44cac5"
   },
-  "history": "docs/dts-integration/SEC/history/92cb63543907bdca6e4a586b374e3a0e4f44cac5.json",
-  "historyBlob": "ae4d86cdd962faa2244ec14d9add95b60f5bec06",
-  "deltaCount": 96,
+  "history": "docs/dts-integration/SEC/history/1155afa3a8d9aea6e924d9e53652690bb4e10a63.json",
+  "historyBlob": "0a21a0c702b995ab6e4fa62231b919be362aee2d",
+  "deltaCount": 98,
   "base": {
     "commit": "762ba4eb1320c2cb7872257cf711b033be85d235",
     "tree": "8b752f592dccf10530cbe4873db30c9eff61c26d"
   },
   "receivedIn": null,
-  "next": "Fire remaining live-art, guided runtime UI, diagnostics snapshot ownership and monitor identity lifecycle review; recover original historical Atlas 9-case fixture only on new exact-source evidence; ANA three-way pending seven paths, preserve R27/native gates.",
+  "next": "Fire diagnosis/comparison/independent/transfer/observation runtime evidence ownership and invalidated snapshot lifecycle; validate affected original tests; recover historical Atlas 9-case only with new exact evidence; preserve R27/ANA/native gates.",
   "preservation": {
     "archive": null,
     "sha256": null,
-    "locator": "96 cumulative exact paths; 94 inherited anchors checked; 3 new exact carriers",
+    "locator": "98 cumulative exact paths; 96 inherited anchors verified; 5 new exact carriers",
     "manifest": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/manifest.json",
     "manifestBlob": "d0915979c471d95ef024dc52e68fe559a8bf1f06",
     "anchors": [
@@ -176,8 +176,13 @@
       },
       {
         "path": "dist/security-fire-education.js",
-        "sha": "93deb420395e944786190e561ee9d0e4be0b031a",
-        "anchor": "docs/dts-integration/SEC/carriers/92cb63543907bdca6e4a586b374e3a0e4f44cac5/93deb420395e944786190e561ee9d0e4be0b031a.blob"
+        "sha": "d6206497de8e8812c1638df416274244ec3a54e1",
+        "anchor": "docs/dts-integration/SEC/carriers/1155afa3a8d9aea6e924d9e53652690bb4e10a63/d6206497de8e8812c1638df416274244ec3a54e1.blob"
+      },
+      {
+        "path": "dist/security-fire-live-art.js",
+        "sha": "6cba4227ae62477e5389d4d6c2242eaecbda36d2",
+        "anchor": "docs/dts-integration/SEC/carriers/1155afa3a8d9aea6e924d9e53652690bb4e10a63/6cba4227ae62477e5389d4d6c2242eaecbda36d2.blob"
       },
       {
         "path": "dist/security-guided-experiment.js",
@@ -211,13 +216,13 @@
       },
       {
         "path": "dist/security-studio-guided-ui.js",
-        "sha": "afeedaa295ef53e37560f52d5a887acab433e1c4",
-        "anchor": "docs/dts-integration/SEC/carriers/958140d9a0629f4f2ef02fd807e0b44783bc3261/afeedaa295ef53e37560f52d5a887acab433e1c4.blob"
+        "sha": "518d7b2a2eeeb225948914e2bd38dc6ac4d3de64",
+        "anchor": "docs/dts-integration/SEC/carriers/1155afa3a8d9aea6e924d9e53652690bb4e10a63/518d7b2a2eeeb225948914e2bd38dc6ac4d3de64.blob"
       },
       {
         "path": "dist/security-studio-model.js",
-        "sha": "9e182968286bef2f15ad8eee8c5c836af0be2b19",
-        "anchor": "docs/dts-integration/SEC/carriers/92cb63543907bdca6e4a586b374e3a0e4f44cac5/9e182968286bef2f15ad8eee8c5c836af0be2b19.blob"
+        "sha": "571109bde07e957162efbb7429003eb68a00025a",
+        "anchor": "docs/dts-integration/SEC/carriers/1155afa3a8d9aea6e924d9e53652690bb4e10a63/571109bde07e957162efbb7429003eb68a00025a.blob"
       },
       {
         "path": "dist/security-studio.js",
@@ -465,6 +470,11 @@
         "anchor": "docs/dts-integration/SEC/carriers/83189de17e6bef9a1160a8684ce54e69e51d1219/96b9b6c6ca1bd70528d1708ec4a04fede329bc7e.blob"
       },
       {
+        "path": "tests/security-fire-snapshot-live-identity.test.cjs",
+        "sha": "28d932b3db99f31ea9c07e132997c2fc1a318503",
+        "anchor": "docs/dts-integration/SEC/carriers/1155afa3a8d9aea6e924d9e53652690bb4e10a63/28d932b3db99f31ea9c07e132997c2fc1a318503.blob"
+      },
+      {
         "path": "tests/security-fire-supervision-timing-integrity.test.cjs",
         "sha": "efa04ee2aa9ee8d3b9d98481aad57605205bf586",
         "anchor": "docs/dts-integration/SEC/carriers/8fe953d513245d2fb9b06c6b551dc1f67d7a7bd7/efa04ee2aa9ee8d3b9d98481aad57605205bf586.blob"
@@ -530,25 +540,28 @@
       }
     ]
   },
-  "incrementalDeltaCount": 3,
-  "previousCandidate": "1fd72f2c73889bf8560a700537f5015261223ec7",
+  "incrementalDeltaCount": 5,
+  "previousCandidate": "92cb63543907bdca6e4a586b374e3a0e4f44cac5",
   "previousReceivedIn": {
-    "candidate": "1fd72f2c73889bf8560a700537f5015261223ec7",
-    "observedAna": "31b93839e798570d1222f0a25fa2549321565e0b",
+    "candidate": "92cb63543907bdca6e4a586b374e3a0e4f44cac5",
+    "observedAna": "d2b067860a59777c677fd621df9b81cbc47313c4",
     "receivedIn": null,
     "verification": {
       "previousExact": 89,
-      "currentExact": 89,
+      "currentExact": 88,
       "pending": [
         "dist/security-fire-education.js",
+        "dist/security-fire-live-art.js",
+        "dist/security-studio-guided-ui.js",
         "dist/security-studio-model.js",
         "tests/security-fire-conventional-integrity.test.cjs",
         "tests/security-fire-journal-diagnostic-integrity.test.cjs",
         "tests/security-fire-persistence-fault-integrity.test.cjs",
+        "tests/security-fire-snapshot-live-identity.test.cjs",
         "tests/security-fire-supervision-timing-integrity.test.cjs",
         "tests/security-pause-persistent-lifecycle.test.cjs"
       ],
-      "scope": "mode/type/blob exact compare; conflicts require ANA three-way reconciliation"
+      "scope": "mode/type/blob exact compare; conflicts require ANA reconciliation"
     }
   }
 }

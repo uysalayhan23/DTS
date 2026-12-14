@@ -1,0 +1,69 @@
+/* SEC-06H: reference-only module comparison and live-model training tasks. */
+(function(root){'use strict';
+const potter='https://www.pottersignal.com/addressable-fire-alarm-system/fire-alarm-modules',hochiki='https://web.hochikieurope.com/en-gb/knowledge-base/miou-chq-fio-replacement-eight-input-output-chq-pcm';
+const references=Object.freeze([
+ ['DIM','Potter PAD100-DIM','İki ayrı izleme girişi.',potter,'Sanal giriş modülü tek girişlidir; çift kanal emülasyonu yok.'],
+ ['MIM','Potter PAD100-MIM','Kompakt mikro giriş modülü.',potter,'Boyut ve donanım bağlantısı aktarılmadı.'],
+ ['SIM','Potter PAD100-SIM','Tek giriş modülü.',potter,'Sanal giriş modülü yalnız işlev benzetimidir.'],
+ ['SOM','Hochiki CHQ-SOM','Tek kuru kontak çıkışı.',hochiki,'Sanal röle modülü üretici ürünü değildir.'],
+ ['DOM','Hedef ürün eşleşmesi belirsiz','Honeywell VARIODYN D1 DOM4-8, ayrı sesli alarm sistemine ait dijital çıkış modülüdür.','https://www.hls-turkey.com/tr-tr/business/public-address-and-voice-alarm-systems/products/variodyn-d1/digital-output-module-dom/583361-22','DOM4-8 bir loop röle modülü olarak sunulmaz. Kastedilen DOM modeli doğrulanmadı.'],
+ ['SCI','Hochiki SCI donanımlı ürün ailesi','Kısa devreyi sınırlama işlevi.','https://www.hochikieurope.com/product/our-sci-enabled-products','Sanal izolatör ideal modeldir; üretici protokolü değildir.']
+].map(([term,model,role,url,limit])=>Object.freeze({term,model,role,url,limit,simulationEnabled:false,pinGeometry:null})));
+const roles={S1:'Gözetim / giriş devresi, birinci bağımsız uç',S2:'Gözetim / giriş devresi, ikinci bağımsız uç',K1:'Sanal röle komut kontağı, birinci uç',K2:'Sanal röle komut kontağı, ikinci uç',CMD1:'Harici ekipman komut girişi, birinci uç',CMD2:'Harici ekipman komut girişi, ikinci uç',FB1:'Ayrı geri bildirim kontağı, birinci uç',FB2:'Ayrı geri bildirim kontağı, ikinci uç',C1:'Kuru kontak, birinci uç',C2:'Kuru kontak, ikinci uç',R1:'Direnç bağlantısı, birinci uç',R2:'Direnç bağlantısı, ikinci uç'};
+function atlas(m,p,id){const d=p.devices.find(x=>x.id===id);if(!d)return null;return {id:d.id,type:d.type,name:m.catalog[d.type].name,terminals:Object.keys(m.pinLayout(d)).map(pin=>{const hits=m.terminalConnections(p,id,pin);return {pin,role:roles[pin]||(pin.startsWith('IN')?'Sanal hat girişi':pin.startsWith('OUT')?'Sanal hat çıkışı':pin.startsWith('RETURN')?'Sanal loop dönüşü':'Sanal model bağlantı ucu'),connections:hits.length,broken:hits.filter(x=>x.broken).length};})};}
+// Ignore display coordinates and transient contact/feedback/alarm state, but retain
+// every configured device, address, group, cable end and fault-injection flag.
+function signature(p){return JSON.stringify({devices:p.devices.map(({x,y,closed,feedback,...rest})=>rest).sort((a,b)=>a.id.localeCompare(b.id)),cables:p.cables.slice().sort((a,b)=>a.id.localeCompare(b.id))});}
+const steps=Object.freeze({isolation:Object.freeze(['Simülasyonu başlat; C2 kısa devresinde I1/I2 izolasyonu ve B2 erişim kaybını gözle.','C2 sanal kısa devresini kaldır; ilk damarın B2 tarafındaki IN+ ucunu sök ve açık hat durumunu gözle.','Aynı bağımsız ucu yeniden IN+ terminaline bağla; üç adres erişilebilir ve hat normal olmalı.','D2 dedektöründe sanal duman oluştur; adres 2 alarmını gözle.','Dumanı kaldır ve paneli resetle.']),duplicate:Object.freeze(['Simülasyonu başlat; B1 ve B2 aynı adreste, hat kapalı ama yalnız bir adres çalışabilir.','D2 dedektöründe sanal duman oluştur; çakışan adresin bu sanal modelde alarm üretmediğini gözle.','Dumanı kaldır; B2 altlığının adresini 2 yap ve normal durumu doğrula.','D2 dedektöründe yeniden sanal duman oluştur; adres 2 alarmını gözle.','Dumanı kaldır ve paneli resetle.']),input:Object.freeze(['A kablosunun eksik ikinci ucunu C2 terminaline bağla; normal gözetimi doğrula.','Kuru kontağı etkinleştir; giriş alarmını gözle.','Kontağı geri al ve paneli resetle.']),feedback:Object.freeze(['C kablosunun eksik ilk ucunu FB1 terminaline bağla; pasif geri bildirimi doğrula.','Kuru kontağı etkinleştir; komut aktif, geri bildirim henüz OFF olmalı.','Harici ekipmanın ayrı geri bildirimini ON yap; uyumu gözle.'])});
+function start(m,kind){if(!Object.hasOwn(steps,kind))throw Error('Bilinmeyen eğitim görevi');if(kind==='isolation'||kind==='duplicate')return startDiagnostic(m,kind);const project=m.trainingCircuit('fan'),expected=signature(project);m.disconnectEnd(project,kind==='input'?'A':'C',kind==='input'?1:0,'b');return {project,task:{kind,project,expected,phase:0}};}
+function observe(t,m,p,s,running){if(!t)return 0;if(!running||t.project!==p||!m.isCurrentSnapshot(p,s)){t.phase=0;return 0;}if(t.kind==='isolation'||t.kind==='duplicate')return observeDiagnostic(t,p,s,running);if(!running||t.project!==p||signature(p)!==t.expected||!s.loop?.closed||!s.loop.topologyValid){t.phase=0;return 0;}const input=s.loop.devices.find(x=>x.id==='I'),plant=s.loop.plants?.find(x=>x.id==='V'),normal=input?.supervisionState==='normal'&&input.signalState==='off'&&!s.alarm&&plant?.feedback==='off'&&!plant.commanded,active=input?.active===true&&input.supervisionState==='alarm'&&s.alarm&&plant?.commanded===true;
+ if(t.kind==='input'){if(t.phase===3&&(!normal||s.faults.length)){t.phase=0;return 0;}if(t.phase===0&&normal&&!s.faults.length)t.phase=1;else if(t.phase===1&&active)t.phase=2;else if(t.phase===2&&normal&&!s.faults.length)t.phase=3;}
+ else if(t.kind==='feedback'){if(t.phase===3&&!(active&&plant.feedback==='on'&&plant.timingStatus==='matched'&&!s.faults.length)){t.phase=0;return 0;}if(t.phase===0&&normal&&!s.faults.length)t.phase=1;else if(t.phase===1&&active&&plant.feedback==='off')t.phase=2;else if(t.phase===2&&active&&plant.feedback==='on'&&plant.timingStatus==='matched'&&!s.faults.length)t.phase=3;}
+ return t.phase;
+}
+
+// SEC-06I: existing ideal loop engine only. No physical switching or hardware pinout.
+// The expected configurations are independently constructed by the model API.
+// Ignore stimulus and geometry, not addresses, cable ends or injected faults.
+function diagnosticSignature(p){return signature({...p,devices:p.devices.map(({smoke,...d})=>d)});}
+function startDiagnostic(m,kind){
+ const p=m.create();m.add(p,'panel','P',100,100);m.setPanelProfile(p,'P','addressable-loop');
+ for(const [i,x,y] of [[1,420,100],[2,920,420],[3,420,740]]){m.add(p,'base','B'+i,x,y);m.setBaseProfile(p,'B'+i,'loop-training');m.setLoopAddress(p,'B'+i,i);m.add(p,'detector','D'+i,x,y);m.mount(p,'D'+i,'B'+i);}
+ m.add(p,'loopIsolator','I1',740,100);m.add(p,'loopIsolator','I2',740,740);
+ const ring=['P','B1','I1','B2','I2','B3','P'];for(let i=0;i<ring.length-1;i++){m.cable(p,'C'+i,ring[i],ring[i+1]);for(const [k,sign] of [[0,'+'],[1,'-']])m.connect(p,'C'+i,k,'OUT'+sign,(i===ring.length-2?'RETURN':'IN')+sign);}
+ const healthy=diagnosticSignature(p),expected={healthy};
+ if(kind==='isolation'){
+  m.disconnectEnd(p,'C2',0,'b');expected.open=diagnosticSignature(p);m.connectEnd(p,'C2',0,'b','IN+');m.setCableShort(p,'C2',true);
+ }else m.setLoopAddress(p,'B2',1);
+ expected.initial=diagnosticSignature(p);return {project:p,task:{kind,project:p,expected,phase:0}};
+}
+function diagnosticView(p,s){
+ const model=typeof module==='object'&&module.exports?require('./security-studio-model.js'):root.DTSSecurityStudioModel;if(!model?.isCurrentSnapshot(p,s)||!s.loop)return null;const c=p.cables.find(x=>x.id==='C2'),k=c?.cores[0];
+ return {closed:s.loop.closed,topologyValid:s.loop.topologyValid,inventory:{...s.loop.inventory},faults:s.faults.slice(),activeAddresses:s.loop.activeAddresses.slice(),devices:s.loop.devices.map(({id,address,reachable,present,active})=>({id,address,reachable,present,active})),isolators:(s.loop.isolators||[]).map(({id,isolated})=>({id,isolated})),target:k?{cable:c.id,from:c.a,to:c.b,a:k.a,b:k.b,broken:k.broken,shorted:c.shorted===true}:null};
+}
+function observeDiagnostic(t,p,s,running){
+ const reset=()=>{t.phase=0;return 0};if(!running||t.project!==p||!s.loop)return reset();
+ const sig=diagnosticSignature(p),is=k=>sig===t.expected[k],v=diagnosticView(p,s),faults=new Set(v.faults),ids=v.devices.map(x=>x.id).join(','),smokes=p.devices.filter(x=>x.type==='detector'&&x.smoke).map(x=>x.id),none=smokes.length===0,middle=smokes.length===1&&smokes[0]==='D2';
+ if(ids!=='B1,B2,B3'||(!none&&!middle))return reset();
+ const normal=is('healthy')&&v.closed&&v.topologyValid&&v.inventory.operational===3&&v.faults.length===0&&v.isolators.every(x=>!x.isolated),quiet=none&&!s.alarm&&v.activeAddresses.length===0,alarm=middle&&s.alarm&&v.activeAddresses.length===1&&v.activeAddresses[0]===2;
+ const isolated=is('initial')&&!v.closed&&v.topologyValid&&faults.has('LOOP_SHORT')&&faults.has('LOOP_ISOLATED:I1')&&faults.has('LOOP_ISOLATED:I2')&&v.isolators.length===2&&v.isolators.every(x=>x.isolated)&&v.devices.map(x=>x.reachable).join(',')==='true,false,true';
+ const opened=is('open')&&!v.closed&&!v.topologyValid&&faults.has('LOOP_OPEN')&&faults.has('LOOP_TOPOLOGY')&&v.isolators.every(x=>!x.isolated);
+ const duplicate=is('initial')&&v.closed&&v.topologyValid&&v.inventory.reachable===3&&v.inventory.operational===1&&v.faults.length===1&&faults.has('LOOP_ADDRESS_DUPLICATE:1');
+ if(t.kind==='isolation'){
+  if(t.phase===0){if(isolated&&quiet)t.phase=1;return t.phase;}
+  if(t.phase===1){if(opened&&quiet)t.phase=2;else if(!(quiet&&(isolated||normal)))return reset();return t.phase;}
+  if(t.phase===2){if(normal&&quiet)t.phase=3;else if(!(opened&&quiet))return reset();return t.phase;}
+ }else{
+  if(t.phase===0){if(duplicate&&quiet)t.phase=1;return t.phase;}
+  if(t.phase===1){if(duplicate&&middle&&!s.alarm&&v.activeAddresses.length===0)t.phase=2;else if(!(duplicate&&quiet))return reset();return t.phase;}
+  if(t.phase===2){if(normal&&quiet)t.phase=3;else if(!(duplicate&&!s.alarm&&(none||middle)))return reset();return t.phase;}
+ }
+ // Complete the test only after real alarm and subsequent reset. A broken
+ // topology, wrong address, or a new post-completion alarm revokes credit.
+ if(!normal)return reset();if(t.phase===3){if(alarm)t.phase=4;else if(!quiet)return reset();}
+ else if(t.phase===4){if(quiet)t.phase=5;else if(!(alarm||(none&&s.alarm&&v.activeAddresses.length===0)))return reset();}
+ else if(t.phase===5&&!quiet)return reset();return t.phase;
+}
+
+const api={references,atlas,start,observe,steps,diagnosticView};if(typeof module==='object'&&module.exports)module.exports=api;else root.DTSFireEducation=api;
+})(typeof window==='undefined'?globalThis:window);
