@@ -1,0 +1,75 @@
+{
+  "schema": "dts-lab-targeted-evidence-v1",
+  "candidate": {
+    "commit": "50b3897b86956ce5bde8eec2c75e046bc765839e",
+    "tree": "84e15c06272766e53409088fe6a11bcd1a5c9ada",
+    "parent": "12e8d75a0fd741cb68e636aef7e71691d762263b"
+  },
+  "base": {
+    "commit": "12e8d75a0fd741cb68e636aef7e71691d762263b",
+    "tree": "d28784edcca614dcef73e8c477ebe10f03588633"
+  },
+  "method": "actual source in V8 synthetic DOM/VM adapter; not native Node or browser",
+  "baseline": {
+    "measurementPageTestsPassed": 4,
+    "newTestFailed": "changed probe left old prediction locked"
+  },
+  "patched": {
+    "measurementPageTestsPassed": 5,
+    "newRegression": "probe and supported 230 V supply change/restore invalidates draft; intended power-off scenario transition retains draft; successful observation invalidated when energy changes; cursor does not invalidate"
+  },
+  "fixtureCorrection": "Initial synthetic test used unsupported 300 V; fixture corrected to existing 230 V option. Production solver unchanged.",
+  "ana": {
+    "candidate": "310d3cfba23a2bec245669d5aac6f4cc77417746",
+    "received": "12e8d75a0fd741cb68e636aef7e71691d762263b",
+    "priorExact": 13,
+    "pending": 3,
+    "baselineMatches": 3,
+    "conflicts": 0
+  },
+  "priorEvidence": "15/15 model and 11/11 page tests in earlier candidate; not full rerun this turn",
+  "optimization": {
+    "method": "Filtered source reads, JSON parsing, tree comparisons, regression and diff inside tool; only identifiers, relevant snippets, failures and counts emitted; compare 13 received sources by directory trees. No historical archive bodies in model output. Check duplicate reads and historical repeats before delivery.",
+    "measuredBlocks": [
+      {
+        "name": "initial registry and LOCKED",
+        "connectorCalls": 18,
+        "sourceCharacters": 388089,
+        "summaryCharacters": 1846
+      },
+      {
+        "name": "source inspection",
+        "connectorCalls": 2,
+        "sourceCharacters": 26382,
+        "summaryCharacters": 7398
+      },
+      {
+        "name": "fixture option verification",
+        "connectorCalls": 1,
+        "sourceCharacters": 11069
+      },
+      {
+        "name": "successful patch and regression",
+        "connectorCalls": 17,
+        "sourceCharacters": 111383,
+        "summaryCharacters": 780,
+        "testExecutions": 10
+      },
+      {
+        "name": "ANA receipt and directory tree comparison",
+        "connectorCalls": 8,
+        "sourceCharacters": 609102,
+        "summaryCharacters": 653
+      },
+      {
+        "name": "fresh ANA receipt and delivery precheck after concurrent update",
+        "connectorCalls": 9,
+        "sourceCharacters": 607453
+      }
+    ],
+    "limitations": "Counts are measured blocks, not total turn usage; failed fixture run, aborted delivery precheck and extra task-definition inspection not fully measured. Final delivery and archive checks separately recorded. Source characters are not bytes or tokens.",
+    "archiveRule": "Retain verified historic archive in Library; no cumulative copy into active continuation; carry existing LOCKED text unchanged. Persist this operating detail in existing evidence and active checkpoint; no new protocol."
+  },
+  "native": "NOT_RUN",
+  "fullProductRegression": "NOT_RUN"
+}
