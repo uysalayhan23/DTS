@@ -1,7 +1,7 @@
 {
   "schema": "dts-acceptance-v1",
   "owner": "ANA",
-  "candidate": "490bf8c1d2a4670bccc2663df4b8fa3e3dc7fa0b",
+  "candidate": "a24508024e65bfb14b18b43d3013d94417000d75",
   "historical": {
     "R60": "isolated Windows 10/10; see qa/ana-r60-remote/R60-FINAL-ACCEPTANCE.md",
     "LAB": "13755 historical targeted"
@@ -1486,6 +1486,62 @@
       "syntax": 5,
       "environment": "V8 adapter, actual ANA sources, synthetic DOM; native NOT_RUN",
       "remainingAffectedRegression": "Older SEC suites and full gates open."
+    },
+    "ana688SCALE": {
+      "sourceBase": "3fadb5b7ec67ac8d380b7f47288e8ec4fb6c975f",
+      "sourceHead": "7b66d7e9e2a902d9f83f1d8ea856cacba2e7e19c",
+      "commits": 6,
+      "exactPaths": 1,
+      "adaptedPaths": 1,
+      "conflicts": 0,
+      "originalSuites": 1,
+      "originalCases": 1,
+      "originalAssertions": 54,
+      "independentAssertions": 1824,
+      "assertions": 1878,
+      "localizedPoints": 28,
+      "pointPairLocaleZoomCases": 180,
+      "syntax": 1,
+      "cacheReversible": true,
+      "environment": "V8 actual source and original inspector test, synthetic window/DOM/fs/path/assert adapters; no native Node/Edge",
+      "initialAttempts": "missing window then missing DTSArduinoLibrary in adapter; final complete adapter PASS",
+      "physicalCoordinateCredit": 0,
+      "native": "NOT_RUN",
+      "toolProcessing": {
+        "unit": "UTF-16 code units of measured returned source/JSON; not network bytes or tokens",
+        "measuredStages": {
+          "pointerCompare": {
+            "calls": 3,
+            "chars": 34073
+          },
+          "sourcePreflight": {
+            "calls": 5,
+            "chars": 947772
+          },
+          "historyDetail": {
+            "calls": 1,
+            "chars": 149425
+          },
+          "testAttempt1": {
+            "calls": 5,
+            "chars": 665609
+          },
+          "testAttempt2": {
+            "calls": 5,
+            "chars": 665609
+          },
+          "finalTestAndReadback": {
+            "calls": 8,
+            "chars": 1070943
+          },
+          "registryPreflight": {
+            "calls": 16,
+            "chars": 247559
+          }
+        },
+        "otherCalls": "Source API/test discovery and diagnostics not included in measured char totals; create-tree/create-commit writes separate. No exact token count claimed.",
+        "redundancy": "Separate isolates required repeat source reads; one accidental verbose probe output and incomplete window adapters identified. Final test filters failures/counts only. History not recopied into transfer, only exact prior archive reference."
+      }
     }
   },
   "gates": {
