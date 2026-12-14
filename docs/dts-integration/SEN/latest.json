@@ -4,26 +4,26 @@
   "owner": "Sensör mühendisliği, deneyler, modeller, CGI",
   "status": "ADAY",
   "candidate": {
-    "commit": "49ece06673c05fecf5b493e06de032480cc4bb4d",
-    "tree": "ad443078985dae79e65ade7f01240f58857c7f02",
-    "parent": "4b80316217db80381cefc233f021c577dbfc0734"
+    "commit": "cfef832f7cf7add9a82dc7966260fad6ae4983f7",
+    "tree": "5e50602eb6eae139afa38cf7a411c14aa7ef59f9",
+    "parent": "49ece06673c05fecf5b493e06de032480cc4bb4d"
   },
   "base": {
-    "commit": "4b80316217db80381cefc233f021c577dbfc0734",
-    "tree": "dd14c948c3f42fdb2d4046d6268295f2ebc4e0d1"
+    "commit": "49ece06673c05fecf5b493e06de032480cc4bb4d",
+    "tree": "ad443078985dae79e65ade7f01240f58857c7f02"
   },
-  "previousCandidate": "4b80316217db80381cefc233f021c577dbfc0734",
-  "previousHistory": "docs/dts-integration/SEN/history/4b80316217db80381cefc233f021c577dbfc0734.json",
-  "history": "docs/dts-integration/SEN/history/49ece06673c05fecf5b493e06de032480cc4bb4d.json",
-  "historyBlob": "32e83bdc3a2025fde912e3c2a030aeda83eb56ba",
-  "deltaCount": 3,
-  "deltaBlob": "21aac9a9849e4bdd6d4599bd25e3c110f72691fb",
-  "cumulativePendingCount": 3,
+  "previousCandidate": "49ece06673c05fecf5b493e06de032480cc4bb4d",
+  "previousHistory": "docs/dts-integration/SEN/history/49ece06673c05fecf5b493e06de032480cc4bb4d.json",
+  "history": "docs/dts-integration/SEN/history/cfef832f7cf7add9a82dc7966260fad6ae4983f7.json",
+  "historyBlob": "c2151e2212a29565d568b2bcb20d3edd5a405d4d",
+  "deltaCount": 4,
+  "deltaBlob": "6acea50645297285a4c95576ba5f099584953c64",
+  "cumulativePendingCount": 4,
   "receivedPreviousIn": null,
-  "scope": "V121 shared quality-block selection from qualified rows; PLC budget only qualified evidence; full public budget record integrity and deadline; 28 suites 92767 assertions PASS and 2054 decisions exact parity",
+  "scope": "V122 common PLC sample target/value identity and cross-source uncertainty agreement; both audit and legacy reject contradictory evidence; 29 suites 92866 assertions PASS, 2054 exact decisions",
   "preservation": {
-    "manifest": "docs/dts-integration/SEN/carriers/49ece06673c05fecf5b493e06de032480cc4bb4d/manifest.json",
-    "manifestBlob": "21aac9a9849e4bdd6d4599bd25e3c110f72691fb",
+    "manifest": "docs/dts-integration/SEN/carriers/cfef832f7cf7add9a82dc7966260fad6ae4983f7/manifest.json",
+    "manifestBlob": "6acea50645297285a4c95576ba5f099584953c64",
     "historicalCarrier": "docs/dts-integration/SEN/carriers/v48-original-html-recovery/manifest.json",
     "historicalCarrierBlob": "baed38b0a517acb1afc6141d3b612d599c551544",
     "v46Archive": "DTS-SEN-V46-Gecmis-Kazanimlar-Kurtarma.zip",
@@ -31,15 +31,15 @@
     "v46Readback": "NOT_VERIFIED",
     "sourceManifest": "docs/sen-recovery/candidates/r68-r16/manifest.json",
     "sourceManifestBlob": "4449627aedcd25db80687b264ee0ae2b1b5d48bc",
-    "previousManifest": "docs/dts-integration/SEN/carriers/4b80316217db80381cefc233f021c577dbfc0734/manifest.json",
-    "previousManifestBlob": "9cbc3fb0dbf064d419a8f28be80f44fd763ab5d1"
+    "previousManifest": "docs/dts-integration/SEN/carriers/49ece06673c05fecf5b493e06de032480cc4bb4d/manifest.json",
+    "previousManifestBlob": "21aac9a9849e4bdd6d4599bd25e3c110f72691fb"
   },
   "openGates": [
     "Original independent V44/V46 and full Studio archive bytes/inventory unavailable; 23+23 mapping incomplete, 240 catalog and 154 physical records open",
     "Native Node, Windows/Edge, Q1–Q4, full regression/check/gate/package/CRC NOT_RUN",
     "ANA intake and final publication open; prior evidence preserved through previousHistory"
   ],
-  "next": "Check ANA receipt; validate common PLC measurement identity and consistency across qualified sources, audit/legacy uncertainty agreement under contradictory PLC evidence; targeted regression, preserve recovery/native/full gate boundaries.",
+  "next": "Check ANA receipt; validate numerical conditioning of legacy PLC uncertainty inversion (near-zero uncertainty, overflow and cancellation) and duplicate target decision identity, preserve prior compatibility and native/full gate boundaries.",
   "incrementalDeltaCount": 2,
   "policy": {
     "path": "docs/dts-integration/SEN/CONTEXT_OPTIMIZATION_V1_1.md",
