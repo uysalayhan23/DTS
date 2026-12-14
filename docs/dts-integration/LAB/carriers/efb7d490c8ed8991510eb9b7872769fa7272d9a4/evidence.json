@@ -1,0 +1,83 @@
+{
+  "schema": "dts-lab-targeted-evidence-v1",
+  "candidate": {
+    "commit": "efb7d490c8ed8991510eb9b7872769fa7272d9a4",
+    "tree": "5aae5cceab990ddcd421eec98275069b1bbef590",
+    "parent": "0017ee53897e69ea4f67c7395078848bf35d5f79"
+  },
+  "base": {
+    "commit": "0017ee53897e69ea4f67c7395078848bf35d5f79",
+    "tree": "e9bdcc5026e66500827f0b20fe459f7e9c736050"
+  },
+  "method": "Actual inline and three CJS suites in V8 synthetic DOM and scheduler, CommonJS/assert/fs/path/URLSearchParams adapters. Native browser not run.",
+  "baseline": {
+    "internalPassed": 68,
+    "internalTotal": 74,
+    "assertionAttempts": 1273,
+    "newPassed": 0,
+    "newTotal": 6,
+    "newFailed": 6
+  },
+  "patched": {
+    "internalPassed": 74,
+    "internalAssertions": 1286,
+    "launchPassed": 24,
+    "launchAssertions": 235,
+    "r7r8Passed": 17,
+    "r7r8Assertions": 561,
+    "totalDistinctTests": 115,
+    "totalAssertions": 2082
+  },
+  "anaOverlay": {
+    "passed": 115,
+    "assertions": 2082,
+    "incrementalRecipes": 6,
+    "recipesSinceReceipt": 31,
+    "reverseExact": true,
+    "originalAnaBlob": "1c2c1fa38359c74321f1361a508ec7c2aa662a06",
+    "executedAgainst": "e7e955f81c0f1387ea432f39b2cc639a6965b280",
+    "liveEquivalent": "e7e955f81c0f1387ea432f39b2cc639a6965b280",
+    "dependencyBlobs": [
+      "fea48e7eea8f740fdd6ddd1a99ee2509f6f9e191",
+      "9b52c97b2844e62a00306297aabf80225f063383",
+      "344ea0d698e68dc7d339e66b6f964609ed57968b"
+    ]
+  },
+  "ana": {
+    "commit": "e7e955f81c0f1387ea432f39b2cc639a6965b280",
+    "tree": "bee319f305cdc8a9d77baba577ae4ff556a56b34",
+    "received": "74cc386ac80ca4034b94ead8d499b15c6b93c0e3",
+    "pending": 2,
+    "conflicts": 0,
+    "mergeRequired": 1
+  },
+  "recovery": {
+    "originalVariantsPreserved": 89,
+    "newOriginalVariants": 0,
+    "originalSourceInspectedThisTurn": false,
+    "note": "Original archive chain preserved; no new original source recovery claimed."
+  },
+  "engineering": [
+    "Embedded EDU14 five workshop copies: bound section and inner control lifetime, detach and pagehide listener retirement, no stale teaching render.",
+    "Embedded EDU13 three workshop copies: panel/control lifetime, pagehide and detach retirement; guarded pre/post synchronous measurement callback, epoch/lesson/prediction/draft check. Targeted detach/pagehide regressions; adversarial reentry not directly tested.",
+    "Causal reading rejects uncommitted control stamp or phase inconsistency; comparison reading refuses old pair for silent position/probe edit. Prior immutable measurement owners retained."
+  ],
+  "optimization": {
+    "measuredBlocks": [
+      {
+        "name": "successful candidate and internal baseline/final",
+        "sourceFetchCalls": 3,
+        "sourceCharacters": 1311901
+      },
+      {
+        "name": "LAB and current ANA overlay",
+        "sourceFetchCalls": 12,
+        "sourceCharacters": 4232522
+      }
+    ],
+    "note": "Selected blocks only, excludes first failed anchor grouping and source inspections, metadata/readback. Six contiguous exact blocks; 25 prior + 6 new recipes. First grouping failed exact count before any candidate creation, corrected by contiguous block grouping. Failure not counted."
+  },
+  "native": "NOT_RUN",
+  "fullProductRegression": "NOT_RUN",
+  "limitations": "Other secondary panels and actual native MutationObserver scheduling, BFCache, file://, real timer, focus/storage, full CGI/package, relational invariants, silent operating inputs and durable raw export remain open. Causal controls changed without events may be re-read by later render; full configuration-to-solver consistency and sample-to-render transaction not proven. EDU13 reentrant callback checks implemented but separate direct reentry test not run. Model solvers unchanged. Runtime publication ANA-owned."
+}
