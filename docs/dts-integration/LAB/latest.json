@@ -4,33 +4,33 @@
   "owner": "Motorlar ve transformatörler: deney, model, CGI ve pedagojik kaynaklar",
   "status": "ADAY",
   "candidate": {
-    "commit": "74cc386ac80ca4034b94ead8d499b15c6b93c0e3",
-    "tree": "49fa10884bda312a1dd78ebb30afc234dc41094d",
-    "parent": "032d67f6b27a735433bc731b0d5f69cf02df533c"
+    "commit": "9ae6b211f491cb7e000f71601dc79dbdbef8f3b8",
+    "tree": "cb010285026bbd148c99ca5b8cfaeb953903d3b1",
+    "parent": "74cc386ac80ca4034b94ead8d499b15c6b93c0e3"
   },
-  "history": "docs/dts-integration/LAB/history/74cc386ac80ca4034b94ead8d499b15c6b93c0e3.json",
-  "previousCandidate": "032d67f6b27a735433bc731b0d5f69cf02df533c",
-  "previousReceivedIn": "9cad82e374c343007173298a0bb110bfb6f8295b",
+  "history": "docs/dts-integration/LAB/history/9ae6b211f491cb7e000f71601dc79dbdbef8f3b8.json",
+  "previousCandidate": "74cc386ac80ca4034b94ead8d499b15c6b93c0e3",
+  "previousReceivedIn": "74cc386ac80ca4034b94ead8d499b15c6b93c0e3",
   "previousK4DeltaCount": 62,
   "incrementalDeltaCount": 2,
-  "deltaCount": 3,
+  "deltaCount": 2,
   "delta": {
-    "path": "docs/dts-integration/LAB/carriers/74cc386ac80ca4034b94ead8d499b15c6b93c0e3/delta.json",
-    "blob": "a7619e2edee374265a623072ee56543e4e80ddbf",
+    "path": "docs/dts-integration/LAB/carriers/9ae6b211f491cb7e000f71601dc79dbdbef8f3b8/delta.json",
+    "blob": "fe43ffffdee8d7b08befbcd8751c777235b48283",
     "count": 2,
-    "pendingCount": 3
+    "pendingCount": 2
   },
   "preservation": {
     "archive": "DTS-LAB-Gecmis-Kazanimlar-R11-R12-Kurtarma.zip",
     "sha256": "532d25e3ab08e7cf0362cd51b4ac1546aabc4402c21d619b1e06fe525194fde8",
-    "locator": "docs/dts-integration/LAB/carriers/74cc386ac80ca4034b94ead8d499b15c6b93c0e3/manifest.json",
-    "manifestBlob": "d087910be317faa2a52cc74c0cc3c7441c90eb8d",
+    "locator": "docs/dts-integration/LAB/carriers/9ae6b211f491cb7e000f71601dc79dbdbef8f3b8/manifest.json",
+    "manifestBlob": "8dc8e458f5d3b8988dbab8576781787618b6fddc",
     "individualOriginalVariants": 89,
-    "previousManifest": "docs/dts-integration/LAB/carriers/032d67f6b27a735433bc731b0d5f69cf02df533c/manifest.json",
+    "previousManifest": "docs/dts-integration/LAB/carriers/74cc386ac80ca4034b94ead8d499b15c6b93c0e3/manifest.json",
     "readback": "Verify remote after expected-HEAD update"
   },
   "receivedIn": null,
-  "next": "Complete remaining independent comparison/causal/secondary panel lifecycle and per-field engineering domain validity/owner semantics; native gates and original R13–R54 remain open. Raw persistence/export not implemented.",
+  "next": "Enforce required source owner and generation freshness, immutable independent comparison raw snapshot, detach of inner controls, remaining EDU panels and engineering identity/derived invariants; original R13–R54 only on actual original access. Native and publication gates open.",
   "openGates": [
     "Native Node, browser DOM, file://, iframe, focus, storage, CGI Q1–Q4, full regression/check/gate/package/CRC NOT_RUN",
     "R13–R54 and RECOVERY R19/R20 only on new original access evidence",
@@ -69,16 +69,17 @@
     "R12 child/parent shutdown and detached visual ownership 73/73 (1742 assertions) in LAB and separate ANA overlay; browser sandbox delivery, BFCache, real timers and MutationObserver, native/full NOT_RUN; externally destroyed frame best effort.",
     "R12 portable clock and raw evidence 87/87 (1943 assertions) LAB and separate ANA overlay; direct callback replay vector/dynamic main; remaining secondary panel direct replay and real browser/native/full NOT_RUN",
     "Secondary panel ownership and raw aggregate quality 96/96 (1986 assertions) LAB and separate ANA overlay; native/full, per-metric validity and detached panel lifecycle NOT_RUN",
-    "99/99 targeted V8 and independent ANA overlay pass; selected field validation and operating-point detach implemented, other panel lifecycle and full domain validity open; native MutationObserver/BFCache/real scheduler and raw persistence/export NOT_RUN"
+    "99/99 targeted V8 and independent ANA overlay pass; selected field validation and operating-point detach implemented, other panel lifecycle and full domain validity open; native MutationObserver/BFCache/real scheduler and raw persistence/export NOT_RUN",
+    "103/103 targeted V8 and current ANA overlay pass; comparison/causal detach, source-owner when present, selected derived and range checks; required owner, full generation freshness, detached inner controls and other panels open. Native and raw persistence/export NOT_RUN"
   ],
-  "pendingCount": 3,
+  "pendingCount": 2,
   "evidence": {
-    "path": "docs/dts-integration/LAB/carriers/74cc386ac80ca4034b94ead8d499b15c6b93c0e3/evidence.json",
-    "blob": "2c8c973d4837ddecb19d791a9be326b69a7d4de9"
+    "path": "docs/dts-integration/LAB/carriers/9ae6b211f491cb7e000f71601dc79dbdbef8f3b8/evidence.json",
+    "blob": "44165990a95fd12f7ce2ea3f27a71cf3ea240baa"
   },
   "delivery": {
-    "expectedMain": "0da70b155a9e9100c4e69e424092751829fdc0d8",
-    "expectedMainTree": "3e4c0a8c3d7e567059be21caf5b86062cdf9cd90",
+    "expectedMain": "a949c89acc9ef940b5470814aad76c99c3625ae7",
+    "expectedMainTree": "99fea5099bab1d7208c6c509ce1cc4432f127fef",
     "mode": "metadata-only",
     "force": false
   }
