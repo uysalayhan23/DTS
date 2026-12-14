@@ -1,0 +1,38 @@
+{
+  "schema": "dts-lab-targeted-evidence-v1",
+  "candidate": {
+    "commit": "4e8485a56b6eb5f0518a9483bff012489d7c3377",
+    "tree": "32ea23518f9fc852c1887a569701cff6d8a3c660",
+    "parent": "6c892e1e10c0817cba4d7b90899961364eff9f31"
+  },
+  "base": {
+    "commit": "6c892e1e10c0817cba4d7b90899961364eff9f31",
+    "tree": "7f78847ce024c77d5006ab813cd5f08fa5bae92b"
+  },
+  "method": "actual page scripts in V8 with synthetic DOM and VM adapter; not native Node or browser",
+  "anaExisting": {
+    "candidate": "9e1cbb9a2a5662a90ef769b5929711d743cf454e",
+    "behaviorCallbacksPassed": 4
+  },
+  "patched": {
+    "motorPageCallbacksPassed": 2,
+    "hookPlacementTestPassed": 1,
+    "hookPlacements": 5,
+    "newRegression": "historical motor evidence after stop, retention, reset",
+    "negative": "missing recorded/live distinction"
+  },
+  "sourceReadback": {
+    "passed": 2,
+    "total": 2,
+    "kind": "blob SHA"
+  },
+  "ana": {
+    "candidate": "9e1cbb9a2a5662a90ef769b5929711d743cf454e",
+    "received": "3cab6f850c85b24c26bac3bf02a9ac26d227c708",
+    "pending": 11,
+    "baselineMatches": 10,
+    "newTestAbsent": true
+  },
+  "native": "NOT_RUN",
+  "fullRegression": "NOT_RUN"
+}
