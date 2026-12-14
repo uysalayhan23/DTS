@@ -1,0 +1,104 @@
+{
+  "schema": "dts-lane-handoff-v1",
+  "lane": "SCALE",
+  "status": "ADAY",
+  "base": {
+    "commit": "b2c7d6534a0427d99fafa1db155d1d89fbbb820f",
+    "tree": "076cd1de72c66111366f3b4627f65e412ffe80f4"
+  },
+  "candidate": {
+    "commit": "a063ded068af8d450a92e68be53ea87bd1e847cd",
+    "tree": "b09bf78ac1a15958a93db5d53cb7c2f59b6df4ec",
+    "parent": "3610c8a2cbdf957c28a37f8393a3c8646aee2955"
+  },
+  "previousCandidate": "3610c8a2cbdf957c28a37f8393a3c8646aee2955",
+  "previousHistory": "docs/dts-integration/SCALE/history/3610c8a2cbdf957c28a37f8393a3c8646aee2955.json",
+  "scope": "B126: independent retrieval of Siemens 5SL6116-7, 5SL6216-7 and 5SL6316-7 manufacturer datasheet table text. Adds separate nominal 18 mm modular ruler, 70 mm installation-depth length reference and 6 mm numerical depth difference (not a projection), source-traced TR/EN metrics/report/annotation/inspector; existing envelope dimensions and unrelated references unchanged. Page screenshots unavailable, no drawing, mounting datum, fit, or terminal credit. 123 feature checks + 26 parity checks = 149/149 actual-source checks PASS. Initial test harness used incorrect direct mode and was corrected before passing. Native/full NOT_RUN. ANA B121 exact source; B122–B126 pending. B15 historical ZIP not recovered; no oversized ZIP retry.",
+  "features": [
+    {
+      "id": "SCALE-B126-5SL6-NOMINAL-MODULAR-RULERS",
+      "count": 3
+    }
+  ],
+  "delta": {
+    "path": "docs/dts-integration/SCALE/carriers/a063ded068af8d450a92e68be53ea87bd1e847cd/manifest.json",
+    "blob": "e98a41014a148a474e359c72dafc3c5e3d7f4ff4"
+  },
+  "incrementalDeltaCount": 1,
+  "preservation": {
+    "manifest": "docs/dts-integration/SCALE/carriers/a063ded068af8d450a92e68be53ea87bd1e847cd/manifest.json",
+    "previousManifest": "docs/dts-integration/SCALE/carriers/3610c8a2cbdf957c28a37f8393a3c8646aee2955/manifest.json",
+    "scope": "14 cumulative exact carrier entries; B126 updates one physical-metadata source, previous anchors/history retained."
+  },
+  "tests": {
+    "newChecks": {
+      "pass": 123,
+      "total": 123
+    },
+    "parity": {
+      "pass": 26,
+      "total": 26
+    },
+    "native": "NOT_RUN",
+    "full": "NOT_RUN",
+    "initialHarness": "wrong direct mode corrected; not counted as PASS"
+  },
+  "sources": [
+    {
+      "model": "5SL6116-7",
+      "url": "https://media.distributordatasolutions.com/siemenscomplete/2023q3/documents/9c5c7da393fe593ff1de51ebe7de5667c9adcd4f.pdf",
+      "pages": [
+        2
+      ]
+    },
+    {
+      "model": "5SL6216-7",
+      "url": "https://e-alkan.com/Data/EditorFiles/PDF/5SL62167_datasheet_en.pdf",
+      "pages": [
+        2,
+        3
+      ]
+    },
+    {
+      "model": "5SL6316-7",
+      "url": "https://cdn.plc-trade.com/pub/72987/5sl6316-7.pdf",
+      "pages": [
+        1,
+        2
+      ]
+    }
+  ],
+  "sourceReview": "manufacturer table text from distributor mirrors; screenshot requests failed; no visual drawing review",
+  "toolEvidence": {
+    "startupReads": 16,
+    "startupCodeUnits": 420543,
+    "sourceBeforeCodeUnits": 332018,
+    "deltaCodeUnits": 3807,
+    "sourceBytes": 337052,
+    "notes": "repeated source fetches during investigation and corrected test harness; compact outputs; no oversized binary retry"
+  },
+  "ANAComparison": {
+    "candidate": "e4b5ec1078efb012dff73a77735baf212ccd796f",
+    "source": "5d7d19c06168f0c4b09f0595ab45bd64f6de4af9",
+    "B121": "exact source",
+    "B122_B126": "pending",
+    "rawCadAndGate": "404"
+  },
+  "recovery": {
+    "B15": "archival identifiers reviewed; no new original archive locator, not recovered",
+    "stepZip": "B125 deterministic staging preparation; no direct remote transfer retry"
+  },
+  "dashboard": "no change",
+  "storage": "no change; read-only",
+  "offline": "no new runtime dependencies",
+  "package": "existing dist/physical-metadata.js, ANA owns integration",
+  "openGates": [
+    "native/full",
+    "original B15 ZIP",
+    "direct STEP ZIP Git transfer",
+    "ANA staging and package acceptance",
+    "physical mounting datum",
+    "independent remote tree/parent"
+  ],
+  "next": "B127: prioritize independent source-backed new product geometry or evidenced historical recovery; verify ANA intake; do not repeat failed oversized transfer or claim mounting/terminal evidence. Preserve LOCKED."
+}

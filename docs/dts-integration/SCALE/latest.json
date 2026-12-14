@@ -4,28 +4,28 @@
   "owner": "Fiziksel ölçüler, terminal geometrisi, kütüphane ve çalışma uzayı oranları",
   "status": "ADAY",
   "candidate": {
-    "commit": "3610c8a2cbdf957c28a37f8393a3c8646aee2955",
-    "tree": "b6acfc9de847fa1a0f7d9edd2b8b434a00154607",
-    "parent": "9bb68aeb558eab3c2f474b6de97352075a040102"
+    "commit": "a063ded068af8d450a92e68be53ea87bd1e847cd",
+    "tree": "b09bf78ac1a15958a93db5d53cb7c2f59b6df4ec",
+    "parent": "3610c8a2cbdf957c28a37f8393a3c8646aee2955"
   },
   "base": {
     "commit": "b2c7d6534a0427d99fafa1db155d1d89fbbb820f",
     "tree": "076cd1de72c66111366f3b4627f65e412ffe80f4"
   },
-  "history": "docs/dts-integration/SCALE/history/3610c8a2cbdf957c28a37f8393a3c8646aee2955.json",
-  "historyBlob": "1475128836dc88a67bb008735d5d1ee12996eba9",
-  "previousCandidate": "9bb68aeb558eab3c2f474b6de97352075a040102",
-  "previousHistory": "docs/dts-integration/SCALE/history/9bb68aeb558eab3c2f474b6de97352075a040102.json",
+  "history": "docs/dts-integration/SCALE/history/a063ded068af8d450a92e68be53ea87bd1e847cd.json",
+  "historyBlob": "f88fb92ddb88343c3dc464ff76b5752592dd82f4",
+  "previousCandidate": "3610c8a2cbdf957c28a37f8393a3c8646aee2955",
+  "previousHistory": "docs/dts-integration/SCALE/history/3610c8a2cbdf957c28a37f8393a3c8646aee2955.json",
   "deltaCount": 14,
   "delta": {
-    "path": "docs/dts-integration/SCALE/carriers/3610c8a2cbdf957c28a37f8393a3c8646aee2955/manifest.json",
-    "blob": "a0489c6124266b96fdc3cc4687d2ebd8392972c4"
+    "path": "docs/dts-integration/SCALE/carriers/a063ded068af8d450a92e68be53ea87bd1e847cd/manifest.json",
+    "blob": "e98a41014a148a474e359c72dafc3c5e3d7f4ff4"
   },
   "preservation": {
-    "manifest": "docs/dts-integration/SCALE/carriers/3610c8a2cbdf957c28a37f8393a3c8646aee2955/manifest.json",
-    "previousManifest": "docs/dts-integration/SCALE/carriers/9bb68aeb558eab3c2f474b6de97352075a040102/manifest.json",
-    "scope": "14 cumulative exact carriers; B125 two standalone QA/pre-package proposal scripts, no shared package integration or runtime changes."
+    "manifest": "docs/dts-integration/SCALE/carriers/a063ded068af8d450a92e68be53ea87bd1e847cd/manifest.json",
+    "previousManifest": "docs/dts-integration/SCALE/carriers/3610c8a2cbdf957c28a37f8393a3c8646aee2955/manifest.json",
+    "scope": "14 cumulative exact carrier entries; B126 updates one physical-metadata source, previous anchors/history retained."
   },
-  "scope": "B125 adds standalone offline staging pre-package gate using recovered B123 DXF and B124 STEP; verifies exact identities and all six DXF member hashes, generates historical byte-exact STEP ZIP only with --prepare, no overwrite, no symlink redirects, same-directory atomic no-replace link, deterministic JSON receipt. 18/18 local Linux unittest PASS. Native Windows/full NOT_RUN; unsupported hard-link filesystem fails closed. B15 original archive still unavailable; new Git commit-name search returned zero. No oversized upload retry. ANA B121 exact source confirmed; B122–B125 pending; raw STEP/DXF absent from checked ANA candidate. Direct STEP ZIP Git blob remains blocked. No product activation or coordinate credit.",
-  "next": "B126: investigate open historical B15 evidence with a different grounded route, or develop next independently sourced material geometry; coordinate actual ANA staging acceptance of B125 gate. Do not repeat oversized ZIP upload or unchanged tests. LOCKED."
+  "scope": "B126: independent retrieval of Siemens 5SL6116-7, 5SL6216-7 and 5SL6316-7 manufacturer datasheet table text. Adds separate nominal 18 mm modular ruler, 70 mm installation-depth length reference and 6 mm numerical depth difference (not a projection), source-traced TR/EN metrics/report/annotation/inspector; existing envelope dimensions and unrelated references unchanged. Page screenshots unavailable, no drawing, mounting datum, fit, or terminal credit. 123 feature checks + 26 parity checks = 149/149 actual-source checks PASS. Initial test harness used incorrect direct mode and was corrected before passing. Native/full NOT_RUN. ANA B121 exact source; B122–B126 pending. B15 historical ZIP not recovered; no oversized ZIP retry.",
+  "next": "B127: prioritize independent source-backed new product geometry or evidenced historical recovery; verify ANA intake; do not repeat failed oversized transfer or claim mounting/terminal evidence. Preserve LOCKED."
 }
