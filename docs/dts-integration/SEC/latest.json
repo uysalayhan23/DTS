@@ -4,23 +4,23 @@
   "owner": "Güvenlik sistemleri akademisi ve runtime",
   "status": "ADAY",
   "candidate": {
-    "commit": "1155afa3a8d9aea6e924d9e53652690bb4e10a63",
-    "tree": "41b817ce0b3b4289ef7d83738e39cf148c9dc7b7",
-    "parent": "92cb63543907bdca6e4a586b374e3a0e4f44cac5"
+    "commit": "439dfaee73296d1cb08ae8c22cf27d3d0dfb675d",
+    "tree": "0b7f3e4ba205aa50cae0119f638907bb4bde3034",
+    "parent": "10432c0ef18dfe81ef8af296d4bfef6bcd923256"
   },
-  "history": "docs/dts-integration/SEC/history/1155afa3a8d9aea6e924d9e53652690bb4e10a63.json",
-  "historyBlob": "0a21a0c702b995ab6e4fa62231b919be362aee2d",
-  "deltaCount": 98,
+  "history": "docs/dts-integration/SEC/history/439dfaee73296d1cb08ae8c22cf27d3d0dfb675d.json",
+  "historyBlob": "a44c46edc36b14e5999898276f1d7c9b193b4209",
+  "deltaCount": 106,
   "base": {
     "commit": "762ba4eb1320c2cb7872257cf711b033be85d235",
     "tree": "8b752f592dccf10530cbe4873db30c9eff61c26d"
   },
   "receivedIn": null,
-  "next": "Fire diagnosis/comparison/independent/transfer/observation runtime evidence ownership and invalidated snapshot lifecycle; validate affected original tests; recover historical Atlas 9-case only with new exact evidence; preserve R27/ANA/native gates.",
+  "next": "Fire independent, diagnosis and comparison model-side transactional evidence invalidation after partial action/evaluation failures; validate actual final measurement freshness and model observation validity, targeted original regressions. Preserve transfer/observation lifecycle fixes, historical Atlas/R27 and ANA/native gates.",
   "preservation": {
     "archive": null,
     "sha256": null,
-    "locator": "98 cumulative exact paths; 96 inherited anchors verified; 5 new exact carriers",
+    "locator": "106 cumulative exact paths; 98 inherited anchors verified; 8 new exact carriers",
     "manifest": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/manifest.json",
     "manifestBlob": "d0915979c471d95ef024dc52e68fe559a8bf1f06",
     "anchors": [
@@ -175,6 +175,16 @@
         "anchor": "docs/dts-integration/SEC/carriers/6491c742d84224ec05893d94312b53320a4acfa6/af7fb1cb7345b49b574b904f60ddb953cb2e954b.blob"
       },
       {
+        "path": "dist/security-comparison-ui.js",
+        "sha": "e770528dd50a3ba1e291e318c683c98c8658b0ba",
+        "anchor": "docs/dts-integration/SEC/carriers/439dfaee73296d1cb08ae8c22cf27d3d0dfb675d/e770528dd50a3ba1e291e318c683c98c8658b0ba.blob"
+      },
+      {
+        "path": "dist/security-diagnosis-ui.js",
+        "sha": "d6a44d4f5e0c0725cfa983848dbdd259e90fbb7e",
+        "anchor": "docs/dts-integration/SEC/carriers/439dfaee73296d1cb08ae8c22cf27d3d0dfb675d/d6a44d4f5e0c0725cfa983848dbdd259e90fbb7e.blob"
+      },
+      {
         "path": "dist/security-fire-education.js",
         "sha": "d6206497de8e8812c1638df416274244ec3a54e1",
         "anchor": "docs/dts-integration/SEC/carriers/1155afa3a8d9aea6e924d9e53652690bb4e10a63/d6206497de8e8812c1638df416274244ec3a54e1.blob"
@@ -188,6 +198,11 @@
         "path": "dist/security-guided-experiment.js",
         "sha": "3a482d007c7982c0f21adfe9a72e019c740942e0",
         "anchor": "docs/dts-integration/SEC/carriers/6fa6110a706adbfe036e45449753d25c304b30fd/3a482d007c7982c0f21adfe9a72e019c740942e0.blob"
+      },
+      {
+        "path": "dist/security-independent-ui.js",
+        "sha": "6ccb14ea726bb7ad610117ac27710f85544a8d11",
+        "anchor": "docs/dts-integration/SEC/carriers/439dfaee73296d1cb08ae8c22cf27d3d0dfb675d/6ccb14ea726bb7ad610117ac27710f85544a8d11.blob"
       },
       {
         "path": "dist/security-intrusion-atlas.js",
@@ -210,6 +225,16 @@
         "anchor": "docs/dts-integration/SEC/carriers/6491c742d84224ec05893d94312b53320a4acfa6/c5c91e5f26425038de5a03038e025d96dce71887.blob"
       },
       {
+        "path": "dist/security-observation-lab.js",
+        "sha": "f68a39a3d51c0f90ac15489ea1df644c90e2900a",
+        "anchor": "docs/dts-integration/SEC/carriers/439dfaee73296d1cb08ae8c22cf27d3d0dfb675d/f68a39a3d51c0f90ac15489ea1df644c90e2900a.blob"
+      },
+      {
+        "path": "dist/security-observation-ui.js",
+        "sha": "2a6edcb19e000676c62d1a0fa22c365cd2598a4e",
+        "anchor": "docs/dts-integration/SEC/carriers/439dfaee73296d1cb08ae8c22cf27d3d0dfb675d/2a6edcb19e000676c62d1a0fa22c365cd2598a4e.blob"
+      },
+      {
         "path": "dist/security-resistor-inspection.js",
         "sha": "716d995f52aba7b5a68afdbf4fb3cb252111331c",
         "anchor": "docs/dts-integration/SEC/carriers/436c03df9a4d1b69cd9f59b599019e17e292a55c/716d995f52aba7b5a68afdbf4fb3cb252111331c.blob"
@@ -228,6 +253,11 @@
         "path": "dist/security-studio.js",
         "sha": "ae4f834ec7f88887abe10378eaf852a7c860b004",
         "anchor": "docs/dts-integration/SEC/carriers/6fa6110a706adbfe036e45449753d25c304b30fd/ae4f834ec7f88887abe10378eaf852a7c860b004.blob"
+      },
+      {
+        "path": "dist/security-transfer-ui.js",
+        "sha": "065a19d6b1b4a3996ceba86d47f590fd0d646ae5",
+        "anchor": "docs/dts-integration/SEC/carriers/439dfaee73296d1cb08ae8c22cf27d3d0dfb675d/065a19d6b1b4a3996ceba86d47f590fd0d646ae5.blob"
       },
       {
         "path": "tests/security-academy-3d-foundations-lifecycle.test.cjs",
@@ -495,6 +525,11 @@
         "anchor": "docs/dts-integration/SEC/carriers/6491c742d84224ec05893d94312b53320a4acfa6/dd79f167a21880023f66221c41d98ab70995482e.blob"
       },
       {
+        "path": "tests/security-observation-submit-freshness.test.cjs",
+        "sha": "fec5ca80d68c0da2df23fcffde7a74f26aee3aa9",
+        "anchor": "docs/dts-integration/SEC/carriers/439dfaee73296d1cb08ae8c22cf27d3d0dfb675d/fec5ca80d68c0da2df23fcffde7a74f26aee3aa9.blob"
+      },
+      {
         "path": "tests/security-pause-persistent-lifecycle.test.cjs",
         "sha": "9e2e60c66f503c2d39988bced2e8042cdf532da5",
         "anchor": "docs/dts-integration/SEC/carriers/c31db4efc3f83e0809089d2b03f307e076cd794a/9e2e60c66f503c2d39988bced2e8042cdf532da5.blob"
@@ -513,6 +548,11 @@
         "path": "tests/security-teaching-guided-lifecycle.test.cjs",
         "sha": "c4d4ad0ebf0cd4216112db1da11f0e62ad6d8b39",
         "anchor": "docs/dts-integration/SEC/carriers/e416d7b19a4eb6df22ff06f3d9191411fe0964f9/c4d4ad0ebf0cd4216112db1da11f0e62ad6d8b39.blob"
+      },
+      {
+        "path": "tests/security-workshop-evidence-ownership.test.cjs",
+        "sha": "7ba3464c674091cf12671d7f25902f2766177595",
+        "anchor": "docs/dts-integration/SEC/carriers/439dfaee73296d1cb08ae8c22cf27d3d0dfb675d/7ba3464c674091cf12671d7f25902f2766177595.blob"
       }
     ],
     "readback": "Inherited anchors verified on live main and prior candidate; candidate delta exact four files; new carrier readback required.",
@@ -540,26 +580,34 @@
       }
     ]
   },
-  "incrementalDeltaCount": 5,
-  "previousCandidate": "92cb63543907bdca6e4a586b374e3a0e4f44cac5",
+  "incrementalDeltaCount": 8,
+  "previousCandidate": "1155afa3a8d9aea6e924d9e53652690bb4e10a63",
   "previousReceivedIn": {
-    "candidate": "92cb63543907bdca6e4a586b374e3a0e4f44cac5",
+    "candidate": "1155afa3a8d9aea6e924d9e53652690bb4e10a63",
     "observedAna": "d2b067860a59777c677fd621df9b81cbc47313c4",
     "receivedIn": null,
     "verification": {
-      "previousExact": 89,
+      "previousExact": 88,
       "currentExact": 88,
       "pending": [
+        "dist/security-comparison-ui.js",
+        "dist/security-diagnosis-ui.js",
         "dist/security-fire-education.js",
         "dist/security-fire-live-art.js",
+        "dist/security-independent-ui.js",
+        "dist/security-observation-lab.js",
+        "dist/security-observation-ui.js",
         "dist/security-studio-guided-ui.js",
         "dist/security-studio-model.js",
+        "dist/security-transfer-ui.js",
         "tests/security-fire-conventional-integrity.test.cjs",
         "tests/security-fire-journal-diagnostic-integrity.test.cjs",
         "tests/security-fire-persistence-fault-integrity.test.cjs",
         "tests/security-fire-snapshot-live-identity.test.cjs",
         "tests/security-fire-supervision-timing-integrity.test.cjs",
-        "tests/security-pause-persistent-lifecycle.test.cjs"
+        "tests/security-observation-submit-freshness.test.cjs",
+        "tests/security-pause-persistent-lifecycle.test.cjs",
+        "tests/security-workshop-evidence-ownership.test.cjs"
       ],
       "scope": "mode/type/blob exact compare; conflicts require ANA reconciliation"
     }
