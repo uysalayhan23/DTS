@@ -1,0 +1,91 @@
+{
+  "schema": "dts-lab-targeted-evidence-v1",
+  "candidate": {
+    "commit": "b841222dfdbdc8b93b2fdb08687534bbbc9968a7",
+    "tree": "0370373552d37aedcad5f43b32a5217dd4e7ef44",
+    "parent": "198b29cde0109804df64c3013f8114c25bfa227c"
+  },
+  "base": {
+    "commit": "198b29cde0109804df64c3013f8114c25bfa227c",
+    "tree": "f0286e9c07abd4f64efd222a830a668c5b0b1ff7"
+  },
+  "method": "Actual source in V8 CommonJS and synthetic DOM; not native Node/browser",
+  "baseline": {
+    "newCausalTestsPassed": 0,
+    "total": 2,
+    "failures": [
+      "wrong live pair leaves prior prediction locked",
+      "cancelled RAF schedules duplicate frame in new run"
+    ]
+  },
+  "patched": {
+    "causalGuidedLifecyclePassed": 2,
+    "edu13ModelPassed": 14,
+    "threephaseDynamicPrecloseLifecyclePassed": 7,
+    "visual17PagePassed": 9,
+    "totalDistinctPassed": 32
+  },
+  "scopeNotes": "Authoritative magnetic solver unchanged. All three paired causal tasks checked, with invalid input, stop, viewer phase/order/polarity and stale animation. Historical main integration static/offline-dom tests excluded; native/full product acceptance NOT_RUN.",
+  "ana": {
+    "candidate": "ee6fe21237d112047fe9d02263eb9b0345eb10e8",
+    "received": "50b3897b86956ce5bde8eec2c75e046bc765839e",
+    "receiptDelta": "b060efef180244d3e656408f7a3eba4832e65537",
+    "priorExact": 0,
+    "rebased": [],
+    "pending": 11,
+    "conflicts": 0
+  },
+  "optimization": {
+    "method": "Patch, negative/positive tests, neighbor regression, tree comparisons and JSON creation tool-side; compact archive and historical locators only. Initial causal source inspection emitted full source; next use narrower excerpts.",
+    "measuredBlocks": [
+      {
+        "name": "registry and LOCKED",
+        "calls": 18,
+        "sourceCharacters": 428861,
+        "summaryCharacters": 993
+      },
+      {
+        "name": "initial source inspection",
+        "calls": 3,
+        "sourceCharacters": 27778
+      },
+      {
+        "name": "paired task and controls",
+        "calls": 3,
+        "sourceCharacters": 44253
+      },
+      {
+        "name": "patch and negative/positive tests",
+        "calls": 10,
+        "sourceCharacters": 32797,
+        "testExecutions": 4
+      },
+      {
+        "name": "EDU13 model regression",
+        "calls": 16,
+        "sourceCharacters": 339762,
+        "summaryCharacters": 188
+      },
+      {
+        "name": "threephase dynamic preclose regression",
+        "calls": 14,
+        "sourceCharacters": 86759,
+        "summaryCharacters": 77
+      },
+      {
+        "name": "VISUAL17 page regression",
+        "calls": 15,
+        "sourceCharacters": 129668,
+        "summaryCharacters": 80
+      },
+      {
+        "name": "fresh delivery precheck",
+        "calls": 10,
+        "sourceCharacters": 631274
+      }
+    ],
+    "limitations": "Selected measured blocks; character counts not tokens/bytes. Final delivery readback and archive validation recorded separately."
+  },
+  "native": "NOT_RUN",
+  "fullProductRegression": "NOT_RUN"
+}
