@@ -1,0 +1,131 @@
+{
+  "schema": "dts-lane-handoff-v1",
+  "lane": "SCALE",
+  "status": "ADAY",
+  "base": {
+    "commit": "b2c7d6534a0427d99fafa1db155d1d89fbbb820f",
+    "tree": "076cd1de72c66111366f3b4627f65e412ffe80f4"
+  },
+  "candidate": {
+    "commit": "e377c18c59e25320704f67b5e515ed0b084db135",
+    "tree": "26cac2aa5f18c4025af71dcf3b72a793de4ff016",
+    "parent": "7650a86cbf3fca18ac38188babc3905a70362ba8"
+  },
+  "previousCandidate": "7650a86cbf3fca18ac38188babc3905a70362ba8",
+  "previousHistory": "docs/dts-integration/SCALE/history/7650a86cbf3fca18ac38188babc3905a70362ba8.json",
+  "scope": "B152: WAZ5 exact 8540300000 current and archived connection data independently visually reviewed. 0.5/1.5/2.5 mm² minimum/rated/maximum areas and 7 mm stripping agreement. Current image/text dates separately recorded. Three independent mathematical equivalent diameters, explicit 12× magnification, both-source provenance, no physical opening or terminal-coordinate inference; no conductor type/count or insertion depth approval; product not for new systems. Six existing CAD views and B137 preparation unchanged; 115/115 targeted V8 PASS, native/full NOT_RUN.",
+  "features": [
+    {
+      "id": "SCALE-B152-WAZ5-CONDUCTOR-REFERENCES",
+      "count": 3
+    }
+  ],
+  "delta": {
+    "path": "docs/dts-integration/SCALE/carriers/e377c18c59e25320704f67b5e515ed0b084db135/manifest.json",
+    "blob": "40dbb61b75cf3d257dfde0ba54f244563f03547f"
+  },
+  "incrementalDeltaCount": 1,
+  "preservation": {
+    "manifest": "docs/dts-integration/SCALE/carriers/e377c18c59e25320704f67b5e515ed0b084db135/manifest.json",
+    "previousManifest": "docs/dts-integration/SCALE/carriers/7650a86cbf3fca18ac38188babc3905a70362ba8/manifest.json",
+    "scope": "14 cumulative exact carrier entries; B152 one physical-metadata update; previous anchors/history retained."
+  },
+  "tests": {
+    "targeted": {
+      "pass": 115,
+      "total": 115,
+      "replayPath": "docs/dts-integration/SCALE/carriers/e377c18c59e25320704f67b5e515ed0b084db135/B152-regression.js",
+      "replayBlob": "5cbe9855d1c23cbb818e72ecb74add476d89728a",
+      "oldMetrics": 8,
+      "newMetrics": 11
+    },
+    "native": "NOT_RUN",
+    "full": "NOT_RUN"
+  },
+  "sources": [
+    {
+      "url": "https://datasheet.weidmueller.com/pdf/en/8540300000/scope/2/",
+      "article": "8540300000",
+      "imageEdition": "2026-12-10",
+      "textEdition": "2026-02-19",
+      "page": 3,
+      "pageImageReviewed": true,
+      "kind": "manufacturer exact article connection table"
+    },
+    {
+      "url": "https://www.mouser.com/datasheet/2/575/1/8540300000_WAZ5_VCC_0_10V_4_20MA_en-3041187.pdf",
+      "article": "8540300000",
+      "imageEdition": "2022-09-18",
+      "catalogueStatus": "2022-09-09",
+      "page": 2,
+      "pageImageReviewed": true,
+      "kind": "archived manufacturer exact article connection table"
+    }
+  ],
+  "sourceReview": "Two PDF page images reviewed; exact article agreement, date discrepancy retained, no actual terminal geometry.",
+  "toolEvidence": {
+    "developmentSourceReads": 4,
+    "deltaCodeUnits": 3950,
+    "sourceBytes": 444795,
+    "manufacturerPdfPageImages": 2,
+    "notes": "first regression TypeError corrected before candidate creation; second regression passed; compact registry read, no binary retry"
+  },
+  "ANAComparison": {
+    "candidate": "0ccb33787e269b4ae3753643adaf1f0ed3121afa",
+    "source": "83cae654804972ced05b1ebec1a10acf8df6cc7d",
+    "packageAcceptance": "not established",
+    "B152": "not exact; no integration claim",
+    "markers": {
+      "B142": false,
+      "B143": false,
+      "B144": false,
+      "B145": false,
+      "B146": false,
+      "B147": false,
+      "B148": false,
+      "B149": false,
+      "B150": false,
+      "B151": false,
+      "B152": false
+    }
+  },
+  "recovery": {
+    "B15": "no new locator; not recovered",
+    "stepZip": "B125 deterministic staging retained; no direct transfer retry",
+    "B131": "prior exact carrier entries preserved; no newly located historical source",
+    "B132": "prior exact carrier entries retained; no newly located historical source",
+    "B133": "prior exact carrier entries retained; no newly located historical source",
+    "B134": "prior exact carrier entries retained; model diameter distinction recovered from manufacturer manuals; no newly located historical project archive",
+    "B135": "prior exact carrier entries retained; manufacturer drawing dimensions added; no newly located historical project archive",
+    "B136": "prior exact carrier entries retained; manufacturer historical dimension discrepancy recovered; no newly located historical project archive",
+    "B137": "prior exact carrier entries retained; new manufacturer stripping dimension and nominal group width reference; no newly located historical project archive",
+    "B138": "prior exact carrier entries retained; recovered thickness-dependent conditional dimension absent from B63; no newly located historical project archive",
+    "B139": "prior exact carrier entries retained; recovered historical drawing callouts; no newly located historical project archive",
+    "B140": "prior exact carrier entries retained; archived 2016 drawing height and callouts recovered from manufacturer document; no newly located historical project archive",
+    "B141": "prior exact carrier entries retained; archived 17.6 mm drawing width recovered from manufacturer document; no newly located historical project archive",
+    "B142": "prior exact carrier entries retained; archived exact drawing values recovered; no newly located historical project archive",
+    "B143": "prior exact carrier entries retained; independent optical dimensional evidence added; no newly located historical project archive",
+    "B144": "prior exact carrier entries retained; independent manufacturer connection dimension evidence added; no newly located historical project archive",
+    "B145": "prior exact carrier entries retained; independent accessory article evidence added; no newly located historical project archive",
+    "B146": "prior exact carrier entries retained; independent manufacturer paired-conductor group evidence added; no newly located historical project archive",
+    "B147": "14 prior exact carrier entries retained; new source geometry; no newly located historical project archive",
+    "B148": "14 prior exact carrier entries retained; recovered dated manufacturer area discrepancy, no newly located historical project archive",
+    "B149": "14 prior exact carrier entries retained; recovered dated 2P manufacturer area discrepancy, no newly located historical project archive",
+    "B150": "14 prior exact carrier entries retained; recovered dated 1P manufacturer area discrepancy, no newly located historical project archive",
+    "B151": "14 prior carrier entries retained; exact 5TL connection table evidence recovered; no newly located historical project archive",
+    "B152": "14 prior carrier entries retained; archived manufacturer connection table evidence recovered; no newly located historical project archive"
+  },
+  "dashboard": "no change",
+  "storage": "no change",
+  "offline": "no new dependencies",
+  "package": "ANA owns integration",
+  "openGates": [
+    "native/full",
+    "B15 original ZIP",
+    "direct STEP ZIP transfer",
+    "ANA staging/package acceptance",
+    "physical mounting datum",
+    "independent remote tree/parent"
+  ],
+  "next": "B153: independent manufacturer-backed geometry or evidenced historical recovery; ANA package acceptance open. LOCKED."
+}
