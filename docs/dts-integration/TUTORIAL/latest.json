@@ -4,23 +4,23 @@
   "owner": "1686 dersin kaynak temelli toplu geliştirilmesi",
   "status": "ADAY",
   "candidate": {
-    "commit": "d0193df8716a2cc255c3924fbccc48e7a1c37133",
-    "tree": "91d669bb4a68bff007cfddf94747650350a7e30c",
-    "parent": "54c82da1fa7a1541fd22d319bfb0c318b4eb9ba9"
+    "commit": "aeda527748acbca7688bcf324eace07766ee21e5",
+    "tree": "aaec2b3f10c50e1992d224919c583fa6a8107b73",
+    "parent": "d0193df8716a2cc255c3924fbccc48e7a1c37133"
   },
-  "history": "docs/dts-integration/TUTORIAL/history/d0193df8716a2cc255c3924fbccc48e7a1c37133.json",
-  "historyBlob": "3fc1460ceaa174fc5196b0c69bb48fef83b100f5",
+  "history": "docs/dts-integration/TUTORIAL/history/aeda527748acbca7688bcf324eace07766ee21e5.json",
+  "historyBlob": "c56669c6e6b0d9f24e57cbcb4a774dc7cdac4caa",
   "deltaCount": 80,
   "reportedUniqueDeveloped": 936,
   "actualSourceComparisonChangedCount": 936,
-  "previousCandidate": "54c82da1fa7a1541fd22d319bfb0c318b4eb9ba9",
+  "previousCandidate": "d0193df8716a2cc255c3924fbccc48e7a1c37133",
   "receivedIn": null,
-  "next": "B55: EET2024ADE1009 Temrin 33 s.125–126 IR alıcıyla yük kontrolü; devamındaki konu kaynak sırasına göre; digital-logic-apps-outline-044 özgün kaynak eşlemesi açık.",
+  "next": "B56: EET2024ADE1009 Temrin 34, s.127–128 güneş pili uygulaması; gerçek kaynak/model ayrımı, hesap ve test; digital-logic-apps-outline-044 özgün kaynak eşlemesi açık.",
   "incrementalDeltaCount": 1,
   "previousReceivedIn": "b64113077970214ac4bfa9dfee53cf796187c14e",
   "preservation": {
-    "previousHistory": "docs/dts-integration/TUTORIAL/history/3a633ddee2e4545b578e9da7d34f023fae9d6f2e.json",
-    "previousHistoryBlob": "75345b57e6f1556c3e6e2365d8c22cdde0bb1ba0",
+    "previousHistory": "docs/dts-integration/TUTORIAL/history/d0193df8716a2cc255c3924fbccc48e7a1c37133.json",
+    "previousHistoryBlob": "3fc1460ceaa174fc5196b0c69bb48fef83b100f5",
     "priorRecovery": {
       "manifest": "docs/dts-integration/TUTORIAL/carriers/a65defa06b6e17502e3e13a9175a3ecf12bbfe4e/manifest.json",
       "manifestBlob": "12e7ec8e445dfc10c7791962bed891e0ca43e820",
@@ -2614,5 +2614,74 @@
       "rehash": "PASS"
     },
     "manifestBlob": "47c14c2aae0d3edf433fc1f23783a139a4f70a28"
+  },
+  "batch55": {
+    "ids": [],
+    "changedIds": [
+      "sensor-analog-apps-src-14",
+      "electronic-component-basics-outline-030"
+    ],
+    "improvedPreviouslyCountedIds": [
+      "sensor-analog-apps-src-14",
+      "electronic-component-basics-outline-030"
+    ],
+    "supplementalCandidateCount": 0,
+    "cumulativeSupplementalCandidateCount": 276,
+    "combinedCandidateCount": 1212,
+    "remaining": 444,
+    "sourceBasedAcceptedIncrement": 0,
+    "carrier": "docs/dts-integration/TUTORIAL/carriers/aeda527748acbca7688bcf324eace07766ee21e5/0c5738df32944ebd55c05dada531aecbd80ee273.blob",
+    "sourceBlob": "0c5738df32944ebd55c05dada531aecbd80ee273",
+    "manifest": "docs/dts-integration/TUTORIAL/carriers/aeda527748acbca7688bcf324eace07766ee21e5/manifest.json",
+    "previousHistory": "docs/dts-integration/TUTORIAL/history/d0193df8716a2cc255c3924fbccc48e7a1c37133.json",
+    "previousHistoryBlob": "3fc1460ceaa174fc5196b0c69bb48fef83b100f5",
+    "orderedV8": "61/61 prior exact candidate path/blob identities and JS execution; new B55 suffix executed on actual registry; Git blob exact string readback PASS",
+    "positive": "3/3 PASS (application + 2 lesson content)",
+    "negativeGuards": "4/4 PASS (two graph mutations, registry count, preceding status)",
+    "referenceMath": "5/5 PASS (RC, two LEDs, base current, ideal state sequence)",
+    "idempotence": "PASS",
+    "protectedFields": "PASS all byId fields after removing intended supplement",
+    "sourceReadback": "PASS",
+    "candidateTreeDiff": "one non-tree path changed; 4928 entries before and after; recursive trees non-truncated",
+    "sourceReference": "EET2024ADE1009 pp.125–126 text and figure 2.43 inspected; actual model non-equivalent",
+    "native": "NOT_RUN",
+    "physical": "NOT_RUN",
+    "deferred": "digital-logic-apps-outline-044 own source not established; unchanged",
+    "next": "B56: EET2024ADE1009 Temrin 34, s.127–128 güneş pili uygulaması; gerçek kaynak/model ayrımı, hesap ve test; digital-logic-apps-outline-044 özgün kaynak eşlemesi açık.",
+    "toolEvidence": {
+      "preflight": {
+        "head": "37c4760df16108e83c5b861385e5405b7f44aee7",
+        "tree": "68fe91322a13dc728e6bbf297918b1ad15179d7d",
+        "parent": "14c8e49fea0430aee8c3680acdb8b808b9988639",
+        "calls": 20
+      },
+      "discovery": {
+        "calls": 7,
+        "receivedJSONCharacters": 13277680
+      },
+      "build": {
+        "calls": 10,
+        "receivedJSONCharacters": 12973858,
+        "sourceCharacters": 3046824,
+        "patchCharacters": 38832
+      },
+      "deliveryPreparation": {
+        "calls": 8,
+        "receivedJSONCharacters": 3194663
+      },
+      "deliveryCurrent": {
+        "calls": 6,
+        "receivedJSONCharacters": 451789
+      },
+      "application": "Large source and tests executed tool-side. Repeated bundle reads in isolated calls. Delivery preparation mistakenly emitted oversized feature/history data; no savings asserted."
+    },
+    "activeInput": {
+      "file": "DTS_TUTORIAL_B54_AKTIF_DEVAM.txt",
+      "fileId": "file_000000007b888210a2894a4a652a8be8",
+      "bytes": 23014,
+      "sha256": "eb98af2e763cfcbba5d863110b1966bd2fb653a67a1938791f642888c74fa75c",
+      "rehash": "PASS"
+    },
+    "manifestBlob": "c49a253da359b78e414c3c22a07bb97e7e313a7d"
   }
 }
