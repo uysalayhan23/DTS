@@ -1,0 +1,32 @@
+{
+  "schema": "dts-tutorial-carrier-v1",
+  "candidate": {
+    "commit": "485b706b05d1d854d95fb85cc3cf3070745426ad",
+    "tree": "0460be09638b21951bab5974fe30fcc247607ab3",
+    "parent": "7c97166843369c36d3560383ffbae5cb0bb906e4"
+  },
+  "source": {
+    "path": "dist/tutorial-a23-practice-repair.js",
+    "before": "63f83af03b5e8d5202ce013206c9b7278034250a",
+    "after": "ef45c6e178bf212e5566ca9d3544df34cbc8b8a2",
+    "carrier": "docs/dts-integration/TUTORIAL/carriers/485b706b05d1d854d95fb85cc3cf3070745426ad/ef45c6e178bf212e5566ca9d3544df34cbc8b8a2.blob"
+  },
+  "suffix": {
+    "path": "docs/dts-integration/TUTORIAL/carriers/485b706b05d1d854d95fb85cc3cf3070745426ad/dc4a2384cc8566d823b085660a7774d5c5ca7ccf.suffix.js",
+    "blob": "dc4a2384cc8566d823b085660a7774d5c5ca7ccf",
+    "characters": 13325
+  },
+  "baseExactBundles": [
+    "ff7f31f0e99b26d0857570fe7f8daa558e18295f",
+    "69a8c81745cb4b607c5c7b639f64780ce2322918",
+    "06d80b3d9ba77e4e39d48b7bc98f177cd437df7f",
+    "5b9101652d922859258637fe3f829ac30f2d7a52"
+  ],
+  "targeted": "354/354 PASS",
+  "checks": "354/354 PASS: red/green, only one lesson changed, eight protected fields, B79/B80 retained, six parameter configurations and six frequencies with complex KCL and output checks, cutoff/DC, step, sine, RMS, rail rejection, invalid parameters, idempotence and guards. Four exact bundles: 60 unchanged layer identities and pinned B80 A23 replacing historical bundled A23, 1656 byId; candidate tree comparison only A23 changed; source concatenation readback.",
+  "reference": "Original 10 components/18 wires, LM358P 12 V noninverting AC coupled preamp. Unbuffered 6 V reference, 5 kOhm Thevenin; ideal reference tracking 11/31, input resistance 155 kOhm, gain 125/31, cutoff 1.026806 Hz; hypothetical stiff reference gain 5.7, cutoff 1.591549 Hz. Ideal 0.15 V peak at 1 kHz gives output 0.604838 V peak, 0.427685 V RMS. No physical LM358, microphone, audio or textbook topology acceptance.",
+  "native": "NOT_RUN",
+  "physical": "NOT_RUN",
+  "browser": "NOT_RUN",
+  "readback": "candidate exact source verified; metadata carrier readback follows ref update"
+}
