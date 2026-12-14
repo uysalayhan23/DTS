@@ -1,7 +1,7 @@
 {
   "schema": "dts-acceptance-v1",
   "owner": "ANA",
-  "candidate": "72d6cb9fa1e7f42b83c1d69319c77f956e9cea1c",
+  "candidate": "ef309debb690b4b4bced1ad0dddc8c21f963bc0d",
   "historical": {
     "R60": "isolated Windows 10/10; see qa/ana-r60-remote/R60-FINAL-ACCEPTANCE.md",
     "LAB": "13755 historical targeted"
@@ -1435,6 +1435,39 @@
       "syntax": 5,
       "environment": "V8 actual original test source callbacks, real ANA model dependencies and DOM/fs/path/assert adapters; native Node/Edge NOT_RUN.",
       "remainingAffectedRegression": "Other older R21–R23 suites not rerun; full gates open."
+    },
+    "SENMajorityV107Final": {
+      "sourceBase": "7e755efabe97a24fb9f1bae434e6683b04c78a93",
+      "sourceHead": "945830e4e2f47d51bd73ad8298475e8926173b72",
+      "suites": 12,
+      "originalAssertions": 76876,
+      "nodeTestCases": 22,
+      "independentAssertions": 1029,
+      "negativeCases": 55,
+      "decisions": 1027,
+      "groups": 2227,
+      "scenarios": 13,
+      "originalTestCounts": [
+        10056,
+        141,
+        4306,
+        9554,
+        17863,
+        13853,
+        8535,
+        3426,
+        6087,
+        681,
+        1935,
+        439
+      ],
+      "syntax": 6,
+      "exactBundleIdentity": 28,
+      "htmlReferences": 26,
+      "missingReferences": 0,
+      "bundleBlob": "c2dd53fd896f762ac66dfcec41cb1567d6fdc02d",
+      "environment": "V8 actual CommonJS/fs/assert/node:test and DOM adapters, not native Node or browser",
+      "remaining": "R21/R22 affected regression and native/full gates NOT_RUN"
     }
   },
   "gates": {
