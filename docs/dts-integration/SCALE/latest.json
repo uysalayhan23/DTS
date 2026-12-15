@@ -4,28 +4,28 @@
   "owner": "Fiziksel ölçüler, terminal geometrisi, kütüphane ve çalışma uzayı oranları",
   "status": "ADAY",
   "candidate": {
-    "commit": "9792c7218d92c3d92ad51cb1204d9ab03493294d",
-    "tree": "f789d80e821ecf5280f228536dd17f954d6ddc7a",
-    "parent": "65f80bdb1b0c859f74bbcc267939adeffefb4dc0"
+    "commit": "4f7fc3b688a7d55f9aeac6cfa7e4d243232d8106",
+    "tree": "985107668ad8ac28bcea42a5d79254829e3b1ff5",
+    "parent": "9792c7218d92c3d92ad51cb1204d9ab03493294d"
   },
   "base": {
     "commit": "b2c7d6534a0427d99fafa1db155d1d89fbbb820f",
     "tree": "076cd1de72c66111366f3b4627f65e412ffe80f4"
   },
-  "history": "docs/dts-integration/SCALE/history/9792c7218d92c3d92ad51cb1204d9ab03493294d.json",
-  "historyBlob": "49cdc60ace3428dfea110a8e8bcaf98a815e266c",
-  "previousCandidate": "65f80bdb1b0c859f74bbcc267939adeffefb4dc0",
-  "previousHistory": "docs/dts-integration/SCALE/history/65f80bdb1b0c859f74bbcc267939adeffefb4dc0.json",
+  "history": "docs/dts-integration/SCALE/history/4f7fc3b688a7d55f9aeac6cfa7e4d243232d8106.json",
+  "historyBlob": "e2358eec09540f2b2959277b6a974f52d16b357d",
+  "previousCandidate": "9792c7218d92c3d92ad51cb1204d9ab03493294d",
+  "previousHistory": "docs/dts-integration/SCALE/history/9792c7218d92c3d92ad51cb1204d9ab03493294d.json",
   "deltaCount": 14,
   "delta": {
-    "path": "docs/dts-integration/SCALE/carriers/9792c7218d92c3d92ad51cb1204d9ab03493294d/manifest.json",
-    "blob": "c112b8705619a55b37bb6464db7cfca86e24b25d"
+    "path": "docs/dts-integration/SCALE/carriers/4f7fc3b688a7d55f9aeac6cfa7e4d243232d8106/manifest.json",
+    "blob": "6f22ba73c72d750468f3269060effa6f2900d5d3"
   },
   "preservation": {
-    "manifest": "docs/dts-integration/SCALE/carriers/9792c7218d92c3d92ad51cb1204d9ab03493294d/manifest.json",
-    "previousManifest": "docs/dts-integration/SCALE/carriers/65f80bdb1b0c859f74bbcc267939adeffefb4dc0/manifest.json",
-    "scope": "14 cumulative entries; 14 prior anchors exact on pinned 62b6eed8229ba471bce2204641f21ae8a9588316; one source update; prior history retained."
+    "manifest": "docs/dts-integration/SCALE/carriers/4f7fc3b688a7d55f9aeac6cfa7e4d243232d8106/manifest.json",
+    "previousManifest": "docs/dts-integration/SCALE/carriers/9792c7218d92c3d92ad51cb1204d9ab03493294d/manifest.json",
+    "scope": "14 cumulative entries; 14 prior anchors exact on pinned d95bcfebb7c85a974200e423726c0b9d26021e70; one source update; prior history retained."
   },
-  "scope": "B182: independent Rittal SK 3241.500 mid-size EC fan, actual manual p11/p13 images and UK catalogue HTML. 255×255, T1 25/T2 107, cutout 224×224 mm; family Ø4.5/pitch 234 mm, 2 Nm, >2.5 mm wall +1 mm each side per template. 200–240 V, 6 A documented prefuse, 52 dBA, 225/272 m3/h; outlet 3240200. Manual-only pleated outlet 237/261. Power catalogue table 11 W vs manual and catalogue description 16 W, current table 0.17/0.15 A vs manual 0.17 A: unresolved, no scalar selection. IP55 manual pleated vs catalogue pleated+absorber mat, no equivalence. May 2024 cover revision without terminal coordinates. Eight new TR/EN metrics; prior 143 exact; 257/257 targeted V8 PASS. No mounting/fit/terminal/installed IP/EMC/fabrication/native/full credit.",
-  "next": "B183 independent manufacturer-backed geometry or evidenced historical recovery; ANA B181–B182, terminal consistency, native/full/package gates open. LOCKED."
+  "scope": "B183: independent Rittal SK 3240.500 lower-flow EC fan; actual manual p11/p13 images and UK catalogue HTML. 255×255 mm, T1 25/T2 107, opening 224×224, family Ø4.5/pitch 234 mm, 2 Nm, >2.5 mm wall +1 mm each side per template. 200–240 V, 11 W both sources, 6 A documented prefuse, 47 dBA, 175 m3/h chopped, pleated catalogue 218/188 at 50/60 Hz vs manual 218 without frequency separation. Current table 0.12/0.15 vs description 0.12/0.12 and manual 0.12; unresolved scalar current and pleated flow. Outlet 3240200, chopped 130/159, manual pleated 188/207. IP55 condition differs, no equivalence. Eight localized metrics, prior 151 exact, 268/268 V8 PASS. No physical mounting/fit/terminal/installed IP/EMC/fabrication/native/full credit.",
+  "next": "B184 independent manufacturer-backed geometry or evidenced historical recovery; ANA B181–B183, terminal consistency, native/full/package gates open. LOCKED."
 }
