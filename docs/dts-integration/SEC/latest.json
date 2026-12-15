@@ -4,23 +4,23 @@
   "owner": "Güvenlik sistemleri akademisi ve runtime",
   "status": "ADAY",
   "candidate": {
-    "commit": "ac9d8b3488cf5aab56faa6ae94718218c5f0c5d7",
-    "tree": "082fccebb788c2c8b48e585456d5c981e595eab6",
-    "parent": "bea5901084a565f3cafb71efbc17d9927a7c5637"
+    "commit": "38febec9ce0fd6ae98ffda4e1b2a1b343a3eaca0",
+    "tree": "e33c57ced9e34ee928a913d5e1f00d5fc5e447cf",
+    "parent": "ac9d8b3488cf5aab56faa6ae94718218c5f0c5d7"
   },
-  "history": "docs/dts-integration/SEC/history/ac9d8b3488cf5aab56faa6ae94718218c5f0c5d7.json",
-  "historyBlob": "3a62ffce6ba5a4f6e51034f90a80483778fcfdd9",
+  "history": "docs/dts-integration/SEC/history/38febec9ce0fd6ae98ffda4e1b2a1b343a3eaca0.json",
+  "historyBlob": "2db9a9d5ded00310f697f306bbe9579ccf16550f",
   "deltaCount": 139,
   "base": {
     "commit": "762ba4eb1320c2cb7872257cf711b033be85d235",
     "tree": "8b752f592dccf10530cbe4873db30c9eff61c26d"
   },
   "receivedIn": null,
-  "next": "Adoption 25 ms target with new measured approach; remaining observed ABA and native/full, original R27, ANA pending intake.",
+  "next": "Adoption performance and post-rejection recovery, observed ABA, native/full and R27 original recovery, ANA source intake.",
   "preservation": {
     "archive": null,
     "sha256": null,
-    "locator": "139 cumulative paths; prior 139 anchors and candidate 139 exact; two replacement carriers; previous history retained",
+    "locator": "139 cumulative paths; 139 previous anchors checked; two replacement exact carriers; all historical records retained",
     "manifest": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/manifest.json",
     "manifestBlob": "d0915979c471d95ef024dc52e68fe559a8bf1f06",
     "anchors": [
@@ -261,8 +261,8 @@
       },
       {
         "path": "dist/security-studio-model.js",
-        "sha": "bec80f6ea485252f35cbe69c28face43f768e6bd",
-        "anchor": "docs/dts-integration/SEC/carriers/bea5901084a565f3cafb71efbc17d9927a7c5637/bec80f6ea485252f35cbe69c28face43f768e6bd.blob"
+        "sha": "d9857f6c505fab29722f046016d10453f35b1e48",
+        "anchor": "docs/dts-integration/SEC/carriers/38febec9ce0fd6ae98ffda4e1b2a1b343a3eaca0/d9857f6c505fab29722f046016d10453f35b1e48.blob"
       },
       {
         "path": "dist/security-studio.js",
@@ -561,8 +561,8 @@
       },
       {
         "path": "tests/security-fire-managed-descriptor-performance.test.cjs",
-        "sha": "5040f858f9bf91d77cf9cc5bd005cedad0bfcb39",
-        "anchor": "docs/dts-integration/SEC/carriers/bea5901084a565f3cafb71efbc17d9927a7c5637/5040f858f9bf91d77cf9cc5bd005cedad0bfcb39.blob"
+        "sha": "0168f87f12ada60668ad151c4bf681cf89f88d27",
+        "anchor": "docs/dts-integration/SEC/carriers/38febec9ce0fd6ae98ffda4e1b2a1b343a3eaca0/0168f87f12ada60668ad151c4bf681cf89f88d27.blob"
       },
       {
         "path": "tests/security-fire-native-binding-recovery.browser.js",
@@ -720,22 +720,22 @@
         "anchor": "docs/dts-integration/SEC/carriers/40dc3428686c2faac60d569f7be294ec37959cf9/84f6d5799e277a277e5bb48e588bcd9c520257d2.blob"
       }
     ],
-    "readback": "prewrite exact; postwrite remote verification required",
+    "readback": "prewrite exact; remote verification required",
     "retentionRisk": "Original dangling candidate and complete late R27 archive not guaranteed; reconstruct cumulative delta from pinned base and exact anchors.",
     "incrementalAnchors": [
       {
-        "path": "dist/security-studio.js",
-        "sha": "a28021917f95d44ef52f40531a69d5e3add82419",
-        "anchor": "docs/dts-integration/SEC/carriers/ac9d8b3488cf5aab56faa6ae94718218c5f0c5d7/a28021917f95d44ef52f40531a69d5e3add82419.blob"
+        "path": "dist/security-studio-model.js",
+        "sha": "d9857f6c505fab29722f046016d10453f35b1e48",
+        "anchor": "docs/dts-integration/SEC/carriers/38febec9ce0fd6ae98ffda4e1b2a1b343a3eaca0/d9857f6c505fab29722f046016d10453f35b1e48.blob"
       },
       {
-        "path": "tests/security-pause-persistent-lifecycle.test.cjs",
-        "sha": "d560697b034386ade24c44f703ec7680f2314b35",
-        "anchor": "docs/dts-integration/SEC/carriers/ac9d8b3488cf5aab56faa6ae94718218c5f0c5d7/d560697b034386ade24c44f703ec7680f2314b35.blob"
+        "path": "tests/security-fire-managed-descriptor-performance.test.cjs",
+        "sha": "0168f87f12ada60668ad151c4bf681cf89f88d27",
+        "anchor": "docs/dts-integration/SEC/carriers/38febec9ce0fd6ae98ffda4e1b2a1b343a3eaca0/0168f87f12ada60668ad151c4bf681cf89f88d27.blob"
       }
     ]
   },
   "incrementalDeltaCount": 2,
-  "previousCandidate": "bea5901084a565f3cafb71efbc17d9927a7c5637",
+  "previousCandidate": "ac9d8b3488cf5aab56faa6ae94718218c5f0c5d7",
   "previousReceivedIn": null
 }
