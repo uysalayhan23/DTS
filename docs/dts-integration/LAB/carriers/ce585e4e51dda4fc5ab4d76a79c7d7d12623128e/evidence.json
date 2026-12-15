@@ -1,0 +1,60 @@
+{
+  "schema": "dts-lab-targeted-evidence-v1",
+  "candidate": {
+    "commit": "ce585e4e51dda4fc5ab4d76a79c7d7d12623128e",
+    "tree": "8bd0c56eb171c1c2db1c65a28280985ea3ee1a89",
+    "parent": "6cddc7e8c6c871bc0779e7673a863a522fad5bbf"
+  },
+  "base": {
+    "commit": "6cddc7e8c6c871bc0779e7673a863a522fad5bbf",
+    "tree": "bd0194d504a658d3c9603d33e93e56d56816f929"
+  },
+  "method": "Actual embedded JS/CJS in V8 synthetic DOM, scheduler and assert/fs/path/URLSearchParams adapters",
+  "patched": {
+    "internalPassed": 87,
+    "internalTotal": 87,
+    "internalAssertions": 1338,
+    "newCases": 3,
+    "executedPriorTurn": true
+  },
+  "anaOverlay": {
+    "passed": 87,
+    "total": 87,
+    "assertions": 1338,
+    "executedAgainst": "61124c2035009b11142b85e0b8f905df9538e065",
+    "recipes": 8,
+    "applications": 10,
+    "reverseExact": true,
+    "originalAnaBlob": "4d659ce3b23d7bed48eaaeadb4c31afa695f43e8",
+    "testBefore": "177ef640b71aa21fb5b2d957e5ccee577fa3c70b",
+    "helper": "9b52c97b2844e62a00306297aabf80225f063383"
+  },
+  "ana": {
+    "commit": "61124c2035009b11142b85e0b8f905df9538e065",
+    "received": "6cddc7e8c6c871bc0779e7673a863a522fad5bbf",
+    "pending": 2,
+    "conflicts": 0,
+    "mergeRequired": 1
+  },
+  "recovery": {
+    "originalVariantsPreserved": 89,
+    "newOriginalVariants": 0
+  },
+  "engineering": [
+    "EDU13 full synchronous measurement transaction busy guard and finish/reset reentry",
+    "Operating main motor silent configuration freshness",
+    "Causal presentation phase/order/polarity per-event coherence and render transaction"
+  ],
+  "optimization": {
+    "overlayFetchCalls": 12,
+    "overlayFetchCharacters": 7846085,
+    "protocolFiles": 6,
+    "registryFiles": 4,
+    "lanePointers": 6,
+    "metadataCharacters": 618878,
+    "note": "Two ANA snapshots because parallel receipt advanced; only current overlay counts. No repeat specialist regression."
+  },
+  "native": "NOT_RUN",
+  "fullProductRegression": "NOT_RUN",
+  "limitations": "Native browser, full product regression, launch/R7R8 not run. Additional adversarial render callbacks, silent main settings ABA and durable export remain open. Runtime publication ANA-owned."
+}
