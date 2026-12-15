@@ -1,0 +1,201 @@
+{
+  "schema": "dts-lab-incremental-delta-v1",
+  "base": {
+    "commit": "b3e574e08da79fad10e8ff4c012796bae6711d49",
+    "tree": "072467a7dd6d885585893fad12abc1f85724122a"
+  },
+  "candidate": {
+    "commit": "b792cdb293804068c78e5945f56942ecfc2c7c76",
+    "tree": "629f4b56fb374d3ff2dd1f9a40caca1533aba217",
+    "parent": "b3e574e08da79fad10e8ff4c012796bae6711d49"
+  },
+  "scope": [
+    {
+      "path": "dist/lab-k4/education/edu15-r12.html",
+      "before": {
+        "sha": "ee197c57d6ad0ca5cff1aeb0fb8cfc1a67cbd3ba",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "577e9380b29de2f331f19e166ca5d5eea9e5b44b",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "carrier": "docs/dts-integration/LAB/carriers/b792cdb293804068c78e5945f56942ecfc2c7c76/577e9380b29de2f331f19e166ca5d5eea9e5b44b.blob",
+      "anaBefore": null,
+      "anaStatus": "BLOCKED_MAIN_PATH_READ"
+    },
+    {
+      "path": "tests/tutorial-labs-edu15-r12-workshop-internal.test.cjs",
+      "before": {
+        "sha": "b4fa3d41c09c423a31b96854eb6ce89a07b3e36a",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "b54dde3f84950ded4ca41354e087c97e3810b4c3",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "carrier": "docs/dts-integration/LAB/carriers/b792cdb293804068c78e5945f56942ecfc2c7c76/b54dde3f84950ded4ca41354e087c97e3810b4c3.blob",
+      "anaBefore": null,
+      "anaStatus": "BLOCKED_MAIN_PATH_READ"
+    }
+  ],
+  "priorPending": [
+    {
+      "path": "dist/lab-k4/education/edu15-r12.html",
+      "before": {
+        "sha": "4e255ede00cb17bd3d206e7d15c2c126eab53430",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "ee197c57d6ad0ca5cff1aeb0fb8cfc1a67cbd3ba",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "carrier": "docs/dts-integration/LAB/carriers/b3e574e08da79fad10e8ff4c012796bae6711d49/ee197c57d6ad0ca5cff1aeb0fb8cfc1a67cbd3ba.blob",
+      "anaBefore": {
+        "sha": "6edd14ee050b10f786053440be9b8f60589e058d",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anaStatus": "BLOCKED_MAIN_PATH_READ",
+      "mergeRecipes": null,
+      "priorMergeRecipes": {
+        "path": "docs/dts-integration/LAB/carriers/570a60b372ac746ca6be0ea5bc2d05713479aa2c/merge-recipes.json",
+        "blob": "450ed1f18d12b1e6d2efb8139b02557a65a25055",
+        "count": 29
+      }
+    },
+    {
+      "path": "tests/tutorial-labs-edu15-r12-workshop-internal.test.cjs",
+      "before": {
+        "sha": "4f9ad0a4b45f324c8ba71c26a7aca79f61fb0468",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "b4fa3d41c09c423a31b96854eb6ce89a07b3e36a",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "carrier": "docs/dts-integration/LAB/carriers/b3e574e08da79fad10e8ff4c012796bae6711d49/b4fa3d41c09c423a31b96854eb6ce89a07b3e36a.blob",
+      "anaBefore": {
+        "sha": "4f9ad0a4b45f324c8ba71c26a7aca79f61fb0468",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anaStatus": "BLOCKED_MAIN_PATH_READ",
+      "mergeRecipes": null
+    },
+    {
+      "path": "tests/tutorial-labs-edu15-r12-workshop-launch.test.cjs",
+      "before": {
+        "sha": "fea48e7eea8f740fdd6ddd1a99ee2509f6f9e191",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "1f9678b4263bd74403c5b78674881978eb55d86b",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "carrier": "docs/dts-integration/LAB/carriers/570a60b372ac746ca6be0ea5bc2d05713479aa2c/1f9678b4263bd74403c5b78674881978eb55d86b.blob",
+      "anaBefore": {
+        "sha": "fea48e7eea8f740fdd6ddd1a99ee2509f6f9e191",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anaStatus": "exact"
+    }
+  ],
+  "cumulativePending": [
+    {
+      "path": "dist/lab-k4/education/edu15-r12.html",
+      "before": {
+        "sha": "4e255ede00cb17bd3d206e7d15c2c126eab53430",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "577e9380b29de2f331f19e166ca5d5eea9e5b44b",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "carrier": "docs/dts-integration/LAB/carriers/b792cdb293804068c78e5945f56942ecfc2c7c76/577e9380b29de2f331f19e166ca5d5eea9e5b44b.blob",
+      "anaBefore": {
+        "sha": "6edd14ee050b10f786053440be9b8f60589e058d",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anaStatus": "BLOCKED_MAIN_PATH_READ",
+      "mergeRecipes": null,
+      "priorMergeRecipes": {
+        "path": "docs/dts-integration/LAB/carriers/570a60b372ac746ca6be0ea5bc2d05713479aa2c/merge-recipes.json",
+        "blob": "450ed1f18d12b1e6d2efb8139b02557a65a25055",
+        "count": 29
+      }
+    },
+    {
+      "path": "tests/tutorial-labs-edu15-r12-workshop-internal.test.cjs",
+      "before": {
+        "sha": "4f9ad0a4b45f324c8ba71c26a7aca79f61fb0468",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "b54dde3f84950ded4ca41354e087c97e3810b4c3",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "carrier": "docs/dts-integration/LAB/carriers/b792cdb293804068c78e5945f56942ecfc2c7c76/b54dde3f84950ded4ca41354e087c97e3810b4c3.blob",
+      "anaBefore": {
+        "sha": "4f9ad0a4b45f324c8ba71c26a7aca79f61fb0468",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anaStatus": "BLOCKED_MAIN_PATH_READ",
+      "mergeRecipes": null
+    },
+    {
+      "path": "tests/tutorial-labs-edu15-r12-workshop-launch.test.cjs",
+      "before": {
+        "sha": "fea48e7eea8f740fdd6ddd1a99ee2509f6f9e191",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "1f9678b4263bd74403c5b78674881978eb55d86b",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "carrier": "docs/dts-integration/LAB/carriers/570a60b372ac746ca6be0ea5bc2d05713479aa2c/1f9678b4263bd74403c5b78674881978eb55d86b.blob",
+      "anaBefore": {
+        "sha": "fea48e7eea8f740fdd6ddd1a99ee2509f6f9e191",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anaStatus": "exact"
+    }
+  ],
+  "pendingCount": 3,
+  "conflicts": [
+    "dist/lab-k4/education/edu15-r12.html",
+    "tests/tutorial-labs-edu15-r12-workshop-internal.test.cjs"
+  ],
+  "anaChecked": "41970e8e6a1e21caa173fd8988143eeb847c9229",
+  "previousDelta": {
+    "path": "docs/dts-integration/LAB/carriers/b3e574e08da79fad10e8ff4c012796bae6711d49/delta.json",
+    "blob": "5650e60fc4a92a6d5a26adf3aa34347017c621a3",
+    "count": 2,
+    "pendingCount": 3
+  },
+  "features": [
+    "Motor fail-closed residual power flow cleanup and explicit data-value attribute",
+    "Causal raw evidence retirement invalidates old capture and save"
+  ],
+  "acceptance": "Motor 10/10 current source targeted synthetic DOM; causal 9/9 prior source, unchanged causal code; full and independent ANA overlay pending"
+}
