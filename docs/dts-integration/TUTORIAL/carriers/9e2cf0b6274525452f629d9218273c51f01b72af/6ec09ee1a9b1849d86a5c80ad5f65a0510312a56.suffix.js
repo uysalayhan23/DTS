@@ -1,0 +1,17 @@
+
+/* B92: exact NAND reference card; shared input correlation preserved across ideal NAND networks. */
+(function(root,pinned,quiz){
+ const l=root.DTSTutorialLessons?.byId?.["digital-logic-apps-src-05"];
+ if(!l||l.batch92Analytic||l.kind!=="quiz"||JSON.stringify(l.project)!==pinned||JSON.stringify(l.quiz)!==quiz)return;
+ const freeze=Object.freeze;
+ function valid(x){if(x!==0&&x!==1&&x!==null)throw new RangeError("input must be 0, 1 or null");return x;}
+ function domain(x){return valid(x)===null?[0,1]:[x];}
+ function nand(a,b){return a===1&&b===1?0:1;}
+ function network(kind,a,b){const n=nand(a,b);switch(kind){case "NAND":return n;case "AND":return nand(n,n);case "OR":return nand(nand(a,a),nand(b,b));case "XOR":return nand(nand(a,n),nand(b,n));case "NOT_A":return nand(a,a);default:throw new RangeError("unknown NAND network");}}
+ function observe(kind,a,b){if(!["NAND","AND","OR","XOR","NOT_A"].includes(kind))throw new RangeError("unknown NAND network");const set=new Set();for(const x of domain(a))for(const y of domain(b))set.add(network(kind,x,y));const possible=freeze([0,1].filter(x=>set.has(x)));return freeze({kind,a,b,possible,output:possible.length===1?possible[0]:null,determinate:possible.length===1});}
+ function evaluate(a,b){return observe("NAND",a,b).output;}
+ function compare(kind,a,b,observed){valid(observed);const expected=observe(kind,a,b);return freeze({expected:expected.output,observed,status:observed===null?"UNDETERMINED":!expected.possible.includes(observed)?"MISMATCH":expected.determinate?"MATCH":"UNDETERMINED"});}
+ const truthTable=freeze([0,1].flatMap(a=>[0,1].map(b=>observe("NAND",a,b))));
+ l.batch92Analytic=freeze({version:"B92",scope:"ideal NAND networks, shared input completions; null is unknown, not Z; no electrical simulation",evaluate,observe,compare,truthTable});
+ l.explanation+=" B92: NAND için 0 olan herhangi bir giriş çıkışı kesin 1 yapar; diğer giriş bilinmiyor olsa da sonuç değişmez. İki giriş 1 ise çıkış 0, 1 ile bilinmeyen birlikteyse sonuç bilinmez. NAND evrensel kapıdır: girişleri birleştirerek NOT, NAND çıkışını tekrar NAND ile tersleyerek AND, iki girişi ayrı tersleyip NAND uygulayarak OR ve dört NAND ile XOR elde edilir. Aynı sinyalin birden fazla kapıya gittiği yerde olası 0/1 değeri ortak tutulur. Bu ideal mantık hesabıdır; SN74HC00N referans kartında kablo, besleme, yük, gecikme ve fiziksel deney doğrulanmamıştır.";
+})(typeof window!=="undefined"?window:globalThis,"{\"version\":7,\"workspaceMode\":\"control\",\"projectId\":\"tutorial-session-source-digital-logic-apps-src-05\",\"name\":\"Öğretici · NAND kapısı\",\"symbolNorm\":\"IEC\",\"preferredAppearance\":\"material\",\"components\":[{\"id\":\"pg0\",\"typeId\":\"sn74hc00n\",\"x\":100,\"y\":170,\"rotation\":0,\"ref\":\"X1\",\"label\":\"NAND kapısı\",\"state\":false,\"address\":\"\",\"note\":\"\",\"realElectronicsReplacement\":true}],\"wires\":[],\"junctions\":[],\"colorRoles\":{\"#e53935\":\"L1\",\"#f97316\":\"L2\",\"#f4c430\":\"L3\",\"#1e88e5\":\"N\",\"#16a34a\":\"PE\",\"#8b5a2b\":\"+24V\",\"#111827\":\"0V\",\"#43a047\":\"SIGNAL\",\"#808080\":\"CONTROL\"},\"referenceOnly\":true,\"tutorialLesson\":{\"id\":\"digital-logic-apps-src-05\",\"topicId\":\"digital-logic-apps\",\"phase\":\"quiz\",\"step\":0,\"level\":5}}","{\"question\":\"A=B=1 için NAND sonucu nedir?\",\"options\":[\"1\",\"0\",\"Z\"],\"answer\":1,\"why\":\"00, 01, 10, 11 için çıkış 1, 1, 1, 0.\"}");

@@ -1,0 +1,54 @@
+{
+  "schema": "dts-tutorial-carrier-v1",
+  "candidate": {
+    "commit": "9e2cf0b6274525452f629d9218273c51f01b72af",
+    "tree": "89cb92e61cefdc67b41dec4429e6bb468cd750e2",
+    "parent": "ab3ec0a8bb308f691eccef3d07e025180162a1a7"
+  },
+  "source": {
+    "path": "dist/tutorial-a23-practice-repair.js",
+    "before": "458ac22209fb0b67eea55f274fd6d65c06fc8e23",
+    "after": "122b8e0631a13237fb7c7da4ebb34b65b03956c2",
+    "carrier": "docs/dts-integration/TUTORIAL/carriers/9e2cf0b6274525452f629d9218273c51f01b72af/122b8e0631a13237fb7c7da4ebb34b65b03956c2.blob"
+  },
+  "suffix": {
+    "path": "docs/dts-integration/TUTORIAL/carriers/9e2cf0b6274525452f629d9218273c51f01b72af/6ec09ee1a9b1849d86a5c80ad5f65a0510312a56.suffix.js",
+    "blob": "6ec09ee1a9b1849d86a5c80ad5f65a0510312a56",
+    "characters": 3410
+  },
+  "regression": {
+    "path": "docs/dts-integration/TUTORIAL/carriers/9e2cf0b6274525452f629d9218273c51f01b72af/B92-regression.js",
+    "blob": "dac1ed8662eb0a42f9571abcb894563cdfc00f7e",
+    "execution": "Evaluate exact function expression with window containing 61 ordered layers using B91 A23, and suffix string."
+  },
+  "baseExactBundles": [
+    "ff7f31f0e99b26d0857570fe7f8daa558e18295f",
+    "69a8c81745cb4b607c5c7b639f64780ce2322918",
+    "06d80b3d9ba77e4e39d48b7bc98f177cd437df7f",
+    "5b9101652d922859258637fe3f829ac30f2d7a52"
+  ],
+  "targeted": "2018/2018 PASS",
+  "checks": "2018/2018 V8 assertions PASS; exact regression expression executed; RED/GREEN, 1655 other byId unchanged, target protected fields, prior analytic APIs, all 45 ternary network cases via independent Boolean truth oracle, comparisons, invalid input, freeze, idempotence, five guards; 61/61 path SHA matches; exact concat and 4928/4928 tree entries separately verified.",
+  "reference": "SN74HC00N reference-only 1 component, zero wires/junctions; NAND, NAND-only AND/OR/XOR/NOT synthesis; shared input completion correlation; no electrical or timing prediction. No new textbook page or physical topology acceptance.",
+  "native": "NOT_RUN",
+  "physical": "NOT_RUN",
+  "browser": "NOT_RUN",
+  "anaIntake": {
+    "candidate": "3970a3c5a02807906f99a18de7d5340adbf1cdf8",
+    "a23": "ddedf2a996f3ee8a6196f823bfb218268cf0a110",
+    "status": "PENDING_EXACT_INTAKE",
+    "previousB91Exact": false
+  },
+  "optimization": {
+    "status": "FINAL_LOCKED_ACTIVE",
+    "libraryFileId": "file_00000000663c821088f5f8f001d06b44",
+    "bytes": 13833,
+    "sha256": "33410d52eb6ae24d4633322521d34d70c772e3b09e8c2f8ba1ecdac3bbe3ea57",
+    "verified": "raw bytes and SHA256 PASS",
+    "correctedB90Library": "file_00000000eaf481f4a0c48dde2657205b",
+    "supersedes": "all previous optimization versions including V1.1; historical only",
+    "handoff": "append original bytes unchanged exactly once; verify SHA256; no historical rewrite"
+  },
+  "readback": "candidate exact concat/tree PASS; carrier readback after ref",
+  "library": "handoff separate"
+}
