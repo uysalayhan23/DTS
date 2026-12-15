@@ -1,0 +1,54 @@
+{
+  "schema": "dts-tutorial-carrier-v1",
+  "candidate": {
+    "commit": "50ce9dc75bcae1257fba632924a1b498c7662207",
+    "tree": "85c7f7c544e4e01e2d11d01e2c6c41ee6834f2a7",
+    "parent": "411e8d65779e4f8f77e0b172b81ed0a9748741e1"
+  },
+  "source": {
+    "path": "dist/tutorial-a23-practice-repair.js",
+    "before": "be79560efa15ab8bafdd0ed17d1d51496ec85107",
+    "after": "3d40a89949ba51cd5b52589706f0ade3b320f856",
+    "carrier": "docs/dts-integration/TUTORIAL/carriers/50ce9dc75bcae1257fba632924a1b498c7662207/3d40a89949ba51cd5b52589706f0ade3b320f856.blob"
+  },
+  "suffix": {
+    "path": "docs/dts-integration/TUTORIAL/carriers/50ce9dc75bcae1257fba632924a1b498c7662207/370c0a95913b49242013d7f148f2421df097cf9b.suffix.js",
+    "blob": "370c0a95913b49242013d7f148f2421df097cf9b",
+    "characters": 5343
+  },
+  "regression": {
+    "path": "docs/dts-integration/TUTORIAL/carriers/50ce9dc75bcae1257fba632924a1b498c7662207/B98-regression.js",
+    "blob": "dbef9864dceeb436d794e9d8ffa33c835cb01d88",
+    "execution": "Evaluate exact function expression with window after 61 ordered source layers and B97 A23, and exact suffix string."
+  },
+  "baseExactBundles": [
+    "ff7f31f0e99b26d0857570fe7f8daa558e18295f",
+    "69a8c81745cb4b607c5c7b639f64780ce2322918",
+    "06d80b3d9ba77e4e39d48b7bc98f177cd437df7f",
+    "5b9101652d922859258637fe3f829ac30f2d7a52"
+  ],
+  "targeted": "25888/25888 PASS",
+  "checks": "25888/25888 V8 assertions PASS; 61 ordered exact source layers incl B97 A23 and prefix, 1655 other lessons unchanged, protected target fields, B97 API identity; all 2048 concrete 11-bit rows and 1728 sampled ternary combinations plus all unknown, joint outputs, latch codes, LT priority, BI, invalid BCD, comparison, invalid inputs, freeze, idempotence, five guards. Not exhaustive 3^11. Remote exact concat and 4928/4928 entries with one non-tree change.",
+  "reference": "TI SCHS072B revised July 2003 PDF pp1,4 screenshots verified: https://www.ti.com/lit/ds/symlink/cd4511b.pdf. Actual 6 without a and 9 without d; LT priority, BL/BI, explicit prior latch. Existing two-component reference-only topology, no physical acceptance.",
+  "native": "NOT_RUN",
+  "physical": "NOT_RUN",
+  "browser": "NOT_RUN",
+  "anaIntake": {
+    "candidate": "9408d6ece84be1e5165a2eac38b9615b5ca12361",
+    "tree": "62093c8fbe96659334ad9bd0c0d6e197692487e9",
+    "a23": "83edd8b02cc3846f66a67d1cbc78916c4d0b6265",
+    "status": "B93_EXACT_B94_B98_PENDING",
+    "checkedAt": "8922250bc6819114ac2a6d5c7d186d7be9656ed7"
+  },
+  "optimization": {
+    "status": "FINAL_LOCKED_ACTIVE",
+    "libraryFileId": "file_00000000663c821088f5f8f001d06b44",
+    "bytes": 13833,
+    "sha256": "33410d52eb6ae24d4633322521d34d70c772e3b09e8c2f8ba1ecdac3bbe3ea57",
+    "verified": "raw bytes and SHA256 PASS",
+    "correctedB90Library": "file_00000000eaf481f4a0c48dde2657205b",
+    "supersedes": "all previous optimization versions including V1.1; historical only",
+    "handoff": "append original bytes unchanged exactly once; verify SHA256; no historical rewrite"
+  },
+  "readback": "Candidate concat/tree PASS; metadata readback pending."
+}

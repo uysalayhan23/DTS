@@ -4,23 +4,23 @@
   "owner": "1686 dersin kaynak temelli toplu geliştirilmesi",
   "status": "ADAY",
   "candidate": {
-    "commit": "411e8d65779e4f8f77e0b172b81ed0a9748741e1",
-    "tree": "8c077d35958077a2ebf3904b18b6c0023ec920af",
-    "parent": "fccbc82a9452cd8cc8122da0e1585936d94bdffb"
+    "commit": "50ce9dc75bcae1257fba632924a1b498c7662207",
+    "tree": "85c7f7c544e4e01e2d11d01e2c6c41ee6834f2a7",
+    "parent": "411e8d65779e4f8f77e0b172b81ed0a9748741e1"
   },
-  "history": "docs/dts-integration/TUTORIAL/history/411e8d65779e4f8f77e0b172b81ed0a9748741e1.json",
-  "historyBlob": "d6d3d342a536da6c37ce56f790232cba78b29eec",
+  "history": "docs/dts-integration/TUTORIAL/history/50ce9dc75bcae1257fba632924a1b498c7662207.json",
+  "historyBlob": "5e8fb1591d8936b2743066868705ca4a95c98441",
   "deltaCount": 80,
   "reportedUniqueDeveloped": 936,
   "actualSourceComparisonChangedCount": 936,
-  "previousCandidate": "fccbc82a9452cd8cc8122da0e1585936d94bdffb",
+  "previousCandidate": "411e8d65779e4f8f77e0b172b81ed0a9748741e1",
   "receivedIn": null,
-  "next": "B98 digital-logic-apps-src-11 exact source development, recovery, regression, ANA intake check and permanent handoff. Preserve NİHAİ LOCKED, four exact-source bundles, PROTOCOL.md and all open gates.",
+  "next": "B99 digital-logic-apps-src-12 exact source development, recovery, regression, ANA intake and permanent handoff. Preserve NİHAİ LOCKED, four exact-source bundles, PROTOCOL.md and all open gates.",
   "incrementalDeltaCount": 1,
   "previousReceivedIn": [],
   "preservation": {
-    "previousHistory": "docs/dts-integration/TUTORIAL/history/fccbc82a9452cd8cc8122da0e1585936d94bdffb.json",
-    "previousHistoryBlob": "ee7100d44544a25d5023e4bfd19af981eb7ecee9",
+    "previousHistory": "docs/dts-integration/TUTORIAL/history/411e8d65779e4f8f77e0b172b81ed0a9748741e1.json",
+    "previousHistoryBlob": "d6d3d342a536da6c37ce56f790232cba78b29eec",
     "priorRecovery": {
       "manifest": "docs/dts-integration/TUTORIAL/carriers/a65defa06b6e17502e3e13a9175a3ecf12bbfe4e/manifest.json",
       "manifestBlob": "12e7ec8e445dfc10c7791962bed891e0ca43e820",
@@ -6034,6 +6034,41 @@
       "a23": "83edd8b02cc3846f66a67d1cbc78916c4d0b6265",
       "status": "B93_EXACT_B94_B97_PENDING",
       "checkedAt": "0daf309f7dcda9f42b785afcc6988cac08b39109"
+    }
+  },
+  "batch98": {
+    "ids": [],
+    "changedIds": [
+      "digital-logic-apps-src-11"
+    ],
+    "improvedPreviouslyCountedIds": [
+      "digital-logic-apps-src-11"
+    ],
+    "supplementalCandidateCount": 0,
+    "cumulativeSupplementalCandidateCount": 276,
+    "combinedCandidateCount": 1212,
+    "remaining": 444,
+    "sourceBasedAcceptedIncrement": 0,
+    "carrier": "docs/dts-integration/TUTORIAL/carriers/50ce9dc75bcae1257fba632924a1b498c7662207/3d40a89949ba51cd5b52589706f0ade3b320f856.blob",
+    "sourceBlob": "3d40a89949ba51cd5b52589706f0ade3b320f856",
+    "suffixBlob": "370c0a95913b49242013d7f148f2421df097cf9b",
+    "suffixCarrier": "docs/dts-integration/TUTORIAL/carriers/50ce9dc75bcae1257fba632924a1b498c7662207/370c0a95913b49242013d7f148f2421df097cf9b.suffix.js",
+    "regressionBlob": "dbef9864dceeb436d794e9d8ffa33c835cb01d88",
+    "regressionCarrier": "docs/dts-integration/TUTORIAL/carriers/50ce9dc75bcae1257fba632924a1b498c7662207/B98-regression.js",
+    "manifest": "docs/dts-integration/TUTORIAL/carriers/50ce9dc75bcae1257fba632924a1b498c7662207/manifest.json",
+    "manifestBlob": "1819a7815de8a3a12276057bd84aea908b049b1d",
+    "previousHistory": "docs/dts-integration/TUTORIAL/history/411e8d65779e4f8f77e0b172b81ed0a9748741e1.json",
+    "previousHistoryBlob": "d6d3d342a536da6c37ce56f790232cba78b29eec",
+    "orderedV8": "61/61 executed; 60 exact paths plus B97 A23 exact and bundle prefix",
+    "targetedTotal": 25888,
+    "checks": "25888/25888 V8 assertions PASS; 61 ordered exact source layers incl B97 A23 and prefix, 1655 other lessons unchanged, protected target fields, B97 API identity; all 2048 concrete 11-bit rows and 1728 sampled ternary combinations plus all unknown, joint outputs, latch codes, LT priority, BI, invalid BCD, comparison, invalid inputs, freeze, idempotence, five guards. Not exhaustive 3^11. Remote exact concat and 4928/4928 entries with one non-tree change.",
+    "sourceReference": "TI SCHS072B revised July 2003 PDF pp1,4 screenshots verified: https://www.ti.com/lit/ds/symlink/cd4511b.pdf. Actual 6 without a and 9 without d; LT priority, BL/BI, explicit prior latch. Existing two-component reference-only topology, no physical acceptance.",
+    "anaIntake": {
+      "candidate": "9408d6ece84be1e5165a2eac38b9615b5ca12361",
+      "tree": "62093c8fbe96659334ad9bd0c0d6e197692487e9",
+      "a23": "83edd8b02cc3846f66a67d1cbc78916c4d0b6265",
+      "status": "B93_EXACT_B94_B98_PENDING",
+      "checkedAt": "8922250bc6819114ac2a6d5c7d186d7be9656ed7"
     }
   }
 }
