@@ -4,23 +4,23 @@
   "owner": "Güvenlik sistemleri akademisi ve runtime",
   "status": "ADAY",
   "candidate": {
-    "commit": "b107f8d0043d644477af3be0078d90de00bffa14",
-    "tree": "6dbeebacaa5b1b4219c64cf041970cbdfbbdce88",
-    "parent": "119d3e71e870a6d3b0873439b7ff4d15fedd3a7b"
+    "commit": "700218725d1b019dbbcffee6005dcd7f04c3a52f",
+    "tree": "25f72f7a3df296baa1a4e49ed95fd74bc32959ca",
+    "parent": "b107f8d0043d644477af3be0078d90de00bffa14"
   },
-  "history": "docs/dts-integration/SEC/history/b107f8d0043d644477af3be0078d90de00bffa14.json",
-  "historyBlob": "9e095d9f411171f3e734a2554ed993b07732e0e5",
+  "history": "docs/dts-integration/SEC/history/700218725d1b019dbbcffee6005dcd7f04c3a52f.json",
+  "historyBlob": "e7220e930430d8b30b11b3864d5370718e488975",
   "deltaCount": 139,
   "base": {
     "commit": "762ba4eb1320c2cb7872257cf711b033be85d235",
     "tree": "8b752f592dccf10530cbe4873db30c9eff61c26d"
   },
-  "receivedIn": null,
-  "next": "Adoption 25 ms measured performance without weakening guards; remaining observed ABA, native/full, R27 original recovery and ANA intake",
+  "receivedIn": [],
+  "next": "Continue measured adoption optimization toward 25 ms without weakening guards; observed ABA, native/full, R27 recovery and ANA intake",
   "preservation": {
     "archive": null,
     "sha256": null,
-    "locator": "139 candidate identities verified; two exact replacement carriers; prior history retained",
+    "locator": "138 unchanged identities preserved; one new regression carrier; prior runtime exact",
     "manifest": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/manifest.json",
     "manifestBlob": "d0915979c471d95ef024dc52e68fe559a8bf1f06",
     "anchors": [
@@ -561,8 +561,8 @@
       },
       {
         "path": "tests/security-fire-managed-descriptor-performance.test.cjs",
-        "sha": "fd1555fafb57789f13a732d4865935bbce4884f0",
-        "anchor": "docs/dts-integration/SEC/carriers/b107f8d0043d644477af3be0078d90de00bffa14/fd1555fafb57789f13a732d4865935bbce4884f0.blob"
+        "sha": "d4ddf262cbd4570e1c50086110f0ce600ba71dfd",
+        "anchor": "docs/dts-integration/SEC/carriers/700218725d1b019dbbcffee6005dcd7f04c3a52f/d4ddf262cbd4570e1c50086110f0ce600ba71dfd.blob"
       },
       {
         "path": "tests/security-fire-native-binding-recovery.browser.js",
@@ -720,22 +720,17 @@
         "anchor": "docs/dts-integration/SEC/carriers/40dc3428686c2faac60d569f7be294ec37959cf9/84f6d5799e277a277e5bb48e588bcd9c520257d2.blob"
       }
     ],
-    "readback": "Candidate source readback exact; metadata and two carrier readback required",
+    "readback": "Candidate source readback exact; metadata and new carrier readback required",
     "retentionRisk": "Original dangling candidate and complete late R27 archive not guaranteed; reconstruct cumulative delta from pinned base and exact anchors.",
     "incrementalAnchors": [
       {
-        "path": "dist/security-studio-model.js",
-        "sha": "646a1677f58b197220260db3003f61a8437665af",
-        "anchor": "docs/dts-integration/SEC/carriers/4315576ad697b726748e8ce5323df114cc12ef00/646a1677f58b197220260db3003f61a8437665af.blob"
-      },
-      {
         "path": "tests/security-fire-managed-descriptor-performance.test.cjs",
-        "sha": "7898a314e8db990b19134365854d377fa27ffcf0",
-        "anchor": "docs/dts-integration/SEC/carriers/4315576ad697b726748e8ce5323df114cc12ef00/7898a314e8db990b19134365854d377fa27ffcf0.blob"
+        "sha": "d4ddf262cbd4570e1c50086110f0ce600ba71dfd",
+        "anchor": "docs/dts-integration/SEC/carriers/700218725d1b019dbbcffee6005dcd7f04c3a52f/d4ddf262cbd4570e1c50086110f0ce600ba71dfd.blob"
       }
     ]
   },
-  "incrementalDeltaCount": 2,
-  "previousCandidate": "7699479bce11f4543235e3cf2341bece00e3435a",
+  "incrementalDeltaCount": 1,
+  "previousCandidate": "b107f8d0043d644477af3be0078d90de00bffa14",
   "previousReceivedIn": null
 }
