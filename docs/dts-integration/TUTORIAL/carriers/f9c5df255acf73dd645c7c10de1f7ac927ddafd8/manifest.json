@@ -1,0 +1,162 @@
+{
+  "schema": "dts-tutorial-carrier-v1",
+  "candidate": {
+    "commit": "f9c5df255acf73dd645c7c10de1f7ac927ddafd8",
+    "tree": "b42d8651511feeb181d2555477fa763a280040dc",
+    "parent": "e65e77805a6ea483b9924c107db2d51d9bc20676"
+  },
+  "incrementalDelta": [
+    {
+      "path": "dist/tutorial-b111-panel-plc-source.js",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "ba868642f08b76fdfb6ce5b8cc3302275b04554f"
+      },
+      "liveAtHandoff": null,
+      "mergeState": "EXACT_SPECIALIST_SOURCE",
+      "carrier": "docs/dts-integration/TUTORIAL/carriers/f9c5df255acf73dd645c7c10de1f7ac927ddafd8/ba868642f08b76fdfb6ce5b8cc3302275b04554f.blob"
+    },
+    {
+      "path": "dist/tutorial-mode.js",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "04544b8909d6f51abf323f33622d0538aad26ce9"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "779d90c0b4b51d3a06dbb75f0531ba9a52c9cfcf"
+      },
+      "liveAtHandoff": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "e646b041fd10ed77969b2259ec463255abb8c9ae"
+      },
+      "mergeState": "REQUIRES_ANA_REVERSIBLE_LOADER_ADAPTATION",
+      "carrier": "docs/dts-integration/TUTORIAL/carriers/f9c5df255acf73dd645c7c10de1f7ac927ddafd8/779d90c0b4b51d3a06dbb75f0531ba9a52c9cfcf.blob"
+    },
+    {
+      "path": "dist/tutorial-bootstrap.js",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "0fefb748d27741775a0421acfc706e9d0db53d27"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "3473b9f4ae2c304f2730199af6a34f12ee9170be"
+      },
+      "liveAtHandoff": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "686ab8940ebe9307247b9a3be8c221fa003ffb30"
+      },
+      "mergeState": "REQUIRES_ANA_REVERSIBLE_LOADER_ADAPTATION",
+      "carrier": "docs/dts-integration/TUTORIAL/carriers/f9c5df255acf73dd645c7c10de1f7ac927ddafd8/3473b9f4ae2c304f2730199af6a34f12ee9170be.blob"
+    },
+    {
+      "path": "dist/index.html",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "c45cefd49cb0080e2eac409bdf49ba5b63dd9178"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "fbe490bac427896318da041b2373bc100e3ae7a6"
+      },
+      "liveAtHandoff": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "185947c7cd585b55516cce1352a1a0692db54fdf"
+      },
+      "mergeState": "REQUIRES_ANA_REVERSIBLE_LOADER_ADAPTATION",
+      "carrier": "docs/dts-integration/TUTORIAL/carriers/f9c5df255acf73dd645c7c10de1f7ac927ddafd8/fbe490bac427896318da041b2373bc100e3ae7a6.blob"
+    }
+  ],
+  "source": {
+    "path": "dist/tutorial-b111-panel-plc-source.js",
+    "after": "ba868642f08b76fdfb6ce5b8cc3302275b04554f",
+    "carrier": "docs/dts-integration/TUTORIAL/carriers/f9c5df255acf73dd645c7c10de1f7ac927ddafd8/ba868642f08b76fdfb6ce5b8cc3302275b04554f.blob"
+  },
+  "backlog": {
+    "path": "docs/dts-integration/TUTORIAL/carriers/f9c5df255acf73dd645c7c10de1f7ac927ddafd8/B111-backlog.json",
+    "blob": "634441524d9d09e73b495b85598f7f36be7af486",
+    "previous": 305,
+    "remaining": 289
+  },
+  "loaderRecipe": {
+    "path": "docs/dts-integration/TUTORIAL/carriers/f9c5df255acf73dd645c7c10de1f7ac927ddafd8/loader-recipes.json",
+    "blob": "60d7cc7944a8dac88bda1edf1d37281808fa9bbd"
+  },
+  "regression": {
+    "path": "docs/dts-integration/TUTORIAL/carriers/f9c5df255acf73dd645c7c10de1f7ac927ddafd8/B111-regression.js",
+    "blob": "240db96b67cf258c20e78a43b6832ae8e76d448d",
+    "execution": {
+      "environment": "V8 72 prior ordered source layers + B111, micro-hints; target checks, other records equality, prior API identity and idempotence",
+      "assertions": 1962,
+      "storedTargetAssertions": 167,
+      "idealScenarios": 55,
+      "registryById": 1656,
+      "unchangedOther": 1640,
+      "priorBatchAPIIdentity": 139,
+      "fullSourceLayers": 73,
+      "loaderRuntime": "NOT_RUN",
+      "syntax": "mode/bootstrap/source",
+      "native": "NOT_RUN",
+      "physical": "NOT_RUN",
+      "sourcePage": "NOT_RUN",
+      "fullProduct": "NOT_RUN",
+      "limitations": [
+        "Existing project retained; panel/PLC/sensor hardware and book pages not verified; ideal models only",
+        "Prior gates retained; no final acceptance increment",
+        "Browser/native/full product/physical NOT_RUN",
+        "1655 array/1656 byId discrepancy open"
+      ],
+      "ana": {
+        "candidate": "8ada5d02bfcefbe7ef4cfa7814adb650053910fc",
+        "status": "B104–B109 receipt verified; B110/B111 pending"
+      }
+    }
+  },
+  "previousManifest": "docs/dts-integration/TUTORIAL/carriers/e65e77805a6ea483b9924c107db2d51d9bc20676/manifest.json",
+  "baseExactBundles": [
+    "ff7f31f0e99b26d0857570fe7f8daa558e18295f",
+    "69a8c81745cb4b607c5c7b639f64780ce2322918",
+    "06d80b3d9ba77e4e39d48b7bc98f177cd437df7f",
+    "5b9101652d922859258637fe3f829ac30f2d7a52"
+  ],
+  "additionalExactBundle": {
+    "path": "docs/dts-integration/TUTORIAL/carriers/e65e77805a6ea483b9924c107db2d51d9bc20676/B100-B109-exact-bundle.json",
+    "blob": "f5f9bb5cd0fd668c34b526066d9da3700783536a",
+    "rows": 11
+  },
+  "additionalSources": [
+    {
+      "path": "dist/tutorial-b110-special-motor-source.js",
+      "blob": "593aa4d7573659704999882294429ff67d865be8"
+    },
+    {
+      "path": "dist/tutorial-b111-panel-plc-source.js",
+      "blob": "ba868642f08b76fdfb6ce5b8cc3302275b04554f"
+    }
+  ],
+  "native": "NOT_RUN",
+  "physical": "NOT_RUN",
+  "browser": "NOT_RUN",
+  "anaIntake": {
+    "candidate": "8ada5d02bfcefbe7ef4cfa7814adb650053910fc",
+    "status": "B104–B109 receipt verified; B110/B111 pending"
+  },
+  "locked": {
+    "fileId": "file_00000000663c821088f5f8f001d06b44",
+    "bytes": 13833,
+    "sha256": "33410d52eb6ae24d4633322521d34d70c772e3b09e8c2f8ba1ecdac3bbe3ea57",
+    "rawVerification": "previous B109 verified; B110 transfer raw check separate"
+  }
+}
