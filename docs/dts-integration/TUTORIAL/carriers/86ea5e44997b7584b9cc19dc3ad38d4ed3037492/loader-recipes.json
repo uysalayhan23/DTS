@@ -1,0 +1,21 @@
+{
+  "schema": "dts-reversible-loader-recipe-v1",
+  "order": [
+    {
+      "path": "dist/tutorial-mode.js",
+      "before": "await loadScript('tutorial-b111-panel-plc-source.js?v=20261215-b111-1');",
+      "after": "await loadScript('tutorial-b111-panel-plc-source.js?v=20261215-b111-1');await loadScript('tutorial-b112-timed-plc-source.js?v=20261215-b112-1');if(![\"motor-direct-power-outline-109\",\"motor-direct-power-outline-110\",\"motor-direct-power-outline-111\",\"motor-direct-power-outline-112\",\"motor-direct-power-outline-113\",\"motor-direct-power-outline-114\",\"motor-direct-power-outline-115\",\"motor-direct-power-outline-116\",\"motor-direct-power-outline-117\",\"motor-direct-power-outline-118\",\"motor-direct-power-outline-119\",\"motor-direct-power-outline-120\",\"motor-direct-power-outline-121\",\"motor-direct-power-outline-122\",\"motor-direct-power-outline-123\",\"motor-direct-power-outline-124\"].every(id=>L?.byId?.[id]?.batch112Practice?.version==='B112'))throw Error('Öğretici B112 kaynak katmanı eksik');"
+    },
+    {
+      "path": "dist/tutorial-bootstrap.js",
+      "before": "tutorial-mode.js?v=20261215-b111-1",
+      "after": "tutorial-mode.js?v=20261215-b112-1"
+    },
+    {
+      "path": "dist/index.html",
+      "before": "tutorial-bootstrap.js?rev=20261215-b111-1",
+      "after": "tutorial-bootstrap.js?rev=20261215-b112-1"
+    }
+  ],
+  "note": "ANA only reversible runtime adaptation"
+}

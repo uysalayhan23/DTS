@@ -4,18 +4,18 @@
   "owner": "1686 dersin kaynak temelli toplu geliştirilmesi",
   "status": "ADAY",
   "candidate": {
-    "commit": "f9c5df255acf73dd645c7c10de1f7ac927ddafd8",
-    "tree": "b42d8651511feeb181d2555477fa763a280040dc",
-    "parent": "e65e77805a6ea483b9924c107db2d51d9bc20676"
+    "commit": "86ea5e44997b7584b9cc19dc3ad38d4ed3037492",
+    "tree": "ca8b1aaae5b514b61a06a4808af08768178f3d25",
+    "parent": "f9c5df255acf73dd645c7c10de1f7ac927ddafd8"
   },
-  "history": "docs/dts-integration/TUTORIAL/history/f9c5df255acf73dd645c7c10de1f7ac927ddafd8.json",
-  "historyBlob": "45b77a1959f30159c84a38979ea408019785be00",
-  "deltaCount": 95,
+  "history": "docs/dts-integration/TUTORIAL/history/86ea5e44997b7584b9cc19dc3ad38d4ed3037492.json",
+  "historyBlob": "7d3704490360d4b0b6cd83995bf7c35f33faa6d2",
+  "deltaCount": 96,
   "reportedUniqueDeveloped": 936,
   "actualSourceComparisonChangedCount": 936,
-  "previousCandidate": "e65e77805a6ea483b9924c107db2d51d9bc20676",
+  "previousCandidate": "f9c5df255acf73dd645c7c10de1f7ac927ddafd8",
   "receivedIn": null,
-  "next": "B112: 10–20 new exact 289 remaining IDs; 1367 candidate IDs, 73 source layers; outstanding gates and ANA intake.",
+  "next": "B113: 10–20 new exact 273 remaining IDs; 1383 candidate IDs, 74 source layers; outstanding gates and ANA intake.",
   "incrementalDeltaCount": 4,
   "previousReceivedIn": [
     "99297f1474177e9f9c850c6c1bf3e4f5367b43a0"
@@ -7015,6 +7015,87 @@
       }
     },
     "fullLoader": 73,
+    "native": "NOT_RUN"
+  },
+  "batch112": {
+    "ids": [
+      "motor-direct-power-outline-109",
+      "motor-direct-power-outline-110",
+      "motor-direct-power-outline-111",
+      "motor-direct-power-outline-112",
+      "motor-direct-power-outline-113",
+      "motor-direct-power-outline-114",
+      "motor-direct-power-outline-115",
+      "motor-direct-power-outline-116",
+      "motor-direct-power-outline-117",
+      "motor-direct-power-outline-118",
+      "motor-direct-power-outline-119",
+      "motor-direct-power-outline-120",
+      "motor-direct-power-outline-121",
+      "motor-direct-power-outline-122",
+      "motor-direct-power-outline-123",
+      "motor-direct-power-outline-124"
+    ],
+    "changedIds": [
+      "motor-direct-power-outline-109",
+      "motor-direct-power-outline-110",
+      "motor-direct-power-outline-111",
+      "motor-direct-power-outline-112",
+      "motor-direct-power-outline-113",
+      "motor-direct-power-outline-114",
+      "motor-direct-power-outline-115",
+      "motor-direct-power-outline-116",
+      "motor-direct-power-outline-117",
+      "motor-direct-power-outline-118",
+      "motor-direct-power-outline-119",
+      "motor-direct-power-outline-120",
+      "motor-direct-power-outline-121",
+      "motor-direct-power-outline-122",
+      "motor-direct-power-outline-123",
+      "motor-direct-power-outline-124"
+    ],
+    "supplementalCandidateCount": 16,
+    "cumulativeSupplementalCandidateCount": 447,
+    "combinedCandidateCount": 1383,
+    "remaining": 273,
+    "sourceBasedAcceptedIncrement": 0,
+    "carrier": "docs/dts-integration/TUTORIAL/carriers/86ea5e44997b7584b9cc19dc3ad38d4ed3037492/fd2a51d1173b7e0f1bc1de49227d61d3a9681e95.blob",
+    "sourceBlob": "fd2a51d1173b7e0f1bc1de49227d61d3a9681e95",
+    "regressionBlob": "826953e6acd2ecc5d0abde19aec689d7ef14c90d",
+    "regressionCarrier": "docs/dts-integration/TUTORIAL/carriers/86ea5e44997b7584b9cc19dc3ad38d4ed3037492/B112-regression.js",
+    "manifest": "docs/dts-integration/TUTORIAL/carriers/86ea5e44997b7584b9cc19dc3ad38d4ed3037492/manifest.json",
+    "manifestBlob": "43a1d6a8032f4434c6831b3bfceb81f89205673a",
+    "previousHistory": "docs/dts-integration/TUTORIAL/history/f9c5df255acf73dd645c7c10de1f7ac927ddafd8.json",
+    "previousHistoryBlob": "45b77a1959f30159c84a38979ea408019785be00",
+    "backlog": "docs/dts-integration/TUTORIAL/carriers/86ea5e44997b7584b9cc19dc3ad38d4ed3037492/B112-backlog.json",
+    "backlogBlob": "bfa57e4e019b3bb1f02cc6209ac4940fbcd87aee",
+    "checks": {
+      "environment": "V8 actual 73 prior ordered source layers + B112, micro-hints; target checks, non-target snapshot equality, prior API identity and idempotence",
+      "assertions": 1985,
+      "storedTargetAssertions": 174,
+      "idealScenarios": 62,
+      "registryById": 1656,
+      "unchangedOther": 1640,
+      "priorBatchAPIIdentity": 155,
+      "fullSourceLayers": 74,
+      "loaderRuntime": "NOT_RUN",
+      "syntax": "mode/bootstrap/source",
+      "native": "NOT_RUN",
+      "physical": "NOT_RUN",
+      "sourcePage": "NOT_RUN",
+      "fullProduct": "NOT_RUN",
+      "limitations": [
+        "Existing project retained; original book page, physical topology, real PLC and motor hardware not validated; ideal models only",
+        "Prior gates retained, no final acceptance increment",
+        "Browser/native/full product/physical NOT_RUN",
+        "1655 array/1656 byId discrepancy remains"
+      ],
+      "ana": {
+        "candidate": "8ada5d02bfcefbe7ef4cfa7814adb650053910fc",
+        "status": "B104–B109 receipt verified at turn start; B110–B112 intake pending"
+      }
+    },
+    "fullLoader": 74,
     "native": "NOT_RUN"
   }
 }
