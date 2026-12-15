@@ -291,7 +291,7 @@
       "route": "dist/security-academy.html",
       "latestUnpublished": "See SEC/latest.json",
       "academyCandidate": "1b9657cd17f5947cf6b76ef7bca087c369203c86",
-      "receivedIn": "4ebbbd0b872af2f27bc9eb8a23d5e338141bcd3d",
+      "receivedIn": "d9eb6e9ddacd2d6cc9b736ced4e3980f6a8bd08e",
       "academyDeltaCount": 57,
       "runtimeR27": "3 resistor runtime paths received; late 444-source reconciliation open",
       "runtimeDeltaCount": 3,
@@ -322,86 +322,131 @@
         "native": "NOT_RUN"
       },
       "latestSECIntake": {
-        "source": "81c046e4677cdaee0f47f61a100bd32350226bc9",
-        "candidate": "c340343fb13946dce377ab7612c730ef9a774776",
-        "history": "docs/dts-integration/ANA/history/c340343fb13946dce377ab7612c730ef9a774776.json",
-        "exact": 14,
+        "source": "2ba22d4ade1101d8702e69b7f432eaf77419e01b",
+        "candidate": "d9eb6e9ddacd2d6cc9b736ced4e3980f6a8bd08e",
+        "history": "docs/dts-integration/ANA/history/d9eb6e9ddacd2d6cc9b736ced4e3980f6a8bd08e.json",
+        "exact": 7,
         "adapted": 0,
         "anchors": [
           {
             "path": "dist/security-studio-model.js",
-            "sha": "0cf44277e4545c2b69b780308a59bf73efbcb937",
-            "anchor": "docs/dts-integration/ANA/carriers/c340343fb13946dce377ab7612c730ef9a774776/0cf44277e4545c2b69b780308a59bf73efbcb937.blob"
+            "sha": "6808a4ffdb97c5f632202161f8ea4f02401221f8",
+            "anchor": "docs/dts-integration/ANA/carriers/d9eb6e9ddacd2d6cc9b736ced4e3980f6a8bd08e/6808a4ffdb97c5f632202161f8ea4f02401221f8.blob"
           },
           {
             "path": "dist/security-studio.js",
-            "sha": "707e73c418912ae8b4b75cdbd6e2100b2e49e5cd",
-            "anchor": "docs/dts-integration/ANA/carriers/c340343fb13946dce377ab7612c730ef9a774776/707e73c418912ae8b4b75cdbd6e2100b2e49e5cd.blob"
-          },
-          {
-            "path": "tests/security-fire-failclosed-roundtrip.test.cjs",
-            "sha": "848d4d5dff882122e241fe5ec43a25c05e5086e5",
-            "anchor": "docs/dts-integration/ANA/carriers/c340343fb13946dce377ab7612c730ef9a774776/848d4d5dff882122e241fe5ec43a25c05e5086e5.blob"
+            "sha": "9ddb225883be37dcf082762823980ff0b7ad093c",
+            "anchor": "docs/dts-integration/ANA/carriers/d9eb6e9ddacd2d6cc9b736ced4e3980f6a8bd08e/9ddb225883be37dcf082762823980ff0b7ad093c.blob"
           },
           {
             "path": "tests/security-fire-pointer-guided-lifecycle.test.cjs",
-            "sha": "0cefc07c4dda66002e47020c04dc374d85dd8528",
-            "anchor": "docs/dts-integration/ANA/carriers/c340343fb13946dce377ab7612c730ef9a774776/0cefc07c4dda66002e47020c04dc374d85dd8528.blob"
+            "sha": "5f661a6dd0146943f801d87c03d52d22bb732384",
+            "anchor": "docs/dts-integration/ANA/carriers/d9eb6e9ddacd2d6cc9b736ced4e3980f6a8bd08e/5f661a6dd0146943f801d87c03d52d22bb732384.blob"
           },
           {
-            "path": "tests/security-pause-persistent-lifecycle.test.cjs",
-            "sha": "ccaf5b487260a5a853cdb203d92f33215e15063b",
-            "anchor": "docs/dts-integration/ANA/carriers/c340343fb13946dce377ab7612c730ef9a774776/ccaf5b487260a5a853cdb203d92f33215e15063b.blob"
+            "path": "tests/security-fire-project-lifecycle.test.cjs",
+            "sha": "28d3bb876dda726083a6b5e8c856ff81e028dbc0",
+            "anchor": "docs/dts-integration/ANA/carriers/d9eb6e9ddacd2d6cc9b736ced4e3980f6a8bd08e/28d3bb876dda726083a6b5e8c856ff81e028dbc0.blob"
           },
           {
-            "path": "tests/security-fire-descriptor-iterator.test.cjs",
-            "sha": "5643c5e7a977846da3f380cd02d5e6e5694e6bbf",
-            "anchor": "docs/dts-integration/ANA/carriers/c340343fb13946dce377ab7612c730ef9a774776/5643c5e7a977846da3f380cd02d5e6e5694e6bbf.blob"
+            "path": "tests/security-fire-binding-transaction.test.cjs",
+            "sha": "d5417071b712304a34529119ce24881c27bfac47",
+            "anchor": "docs/dts-integration/ANA/carriers/d9eb6e9ddacd2d6cc9b736ced4e3980f6a8bd08e/d5417071b712304a34529119ce24881c27bfac47.blob"
           },
           {
-            "path": "tests/security-fire-dragend-import-ownership.test.cjs",
-            "sha": "dc349923048c62bffb4f82e2e1290798325f9b32",
-            "anchor": "docs/dts-integration/ANA/carriers/c340343fb13946dce377ab7612c730ef9a774776/dc349923048c62bffb4f82e2e1290798325f9b32.blob"
+            "path": "tests/security-fire-detached-portable-revision.test.cjs",
+            "sha": "64ece3b07baa0417a5b7e33a94230e1bbdf9581a",
+            "anchor": "docs/dts-integration/ANA/carriers/d9eb6e9ddacd2d6cc9b736ced4e3980f6a8bd08e/64ece3b07baa0417a5b7e33a94230e1bbdf9581a.blob"
           },
           {
-            "path": "tests/security-fire-foreign-descriptor-boundary.test.cjs",
-            "sha": "241f0ff5c904db3e823877fa2c0a07c34f26e390",
-            "anchor": "docs/dts-integration/ANA/carriers/c340343fb13946dce377ab7612c730ef9a774776/241f0ff5c904db3e823877fa2c0a07c34f26e390.blob"
-          },
-          {
-            "path": "tests/security-fire-foreign-descriptor-stability.test.cjs",
-            "sha": "46e9979af354eb266914c437eb199edb3bc27253",
-            "anchor": "docs/dts-integration/ANA/carriers/c340343fb13946dce377ab7612c730ef9a774776/46e9979af354eb266914c437eb199edb3bc27253.blob"
-          },
-          {
-            "path": "tests/security-fire-managed-descriptor-performance.test.cjs",
-            "sha": "225f0d5bf9b747d15de7697db4ed3b99b7d4d931",
-            "anchor": "docs/dts-integration/ANA/carriers/c340343fb13946dce377ab7612c730ef9a774776/225f0d5bf9b747d15de7697db4ed3b99b7d4d931.blob"
-          },
-          {
-            "path": "tests/security-fire-palette-live-crosshost.test.cjs",
-            "sha": "9c09ec7e9889c64a43d3e4ccd175782b4ddc9ecb",
-            "anchor": "docs/dts-integration/ANA/carriers/c340343fb13946dce377ab7612c730ef9a774776/9c09ec7e9889c64a43d3e4ccd175782b4ddc9ecb.blob"
-          },
-          {
-            "path": "tests/security-fire-persistent-release.test.cjs",
-            "sha": "469bda82066bf63af12f5dd015fcea8403a99771",
-            "anchor": "docs/dts-integration/ANA/carriers/c340343fb13946dce377ab7612c730ef9a774776/469bda82066bf63af12f5dd015fcea8403a99771.blob"
-          },
-          {
-            "path": "tests/security-fire-posturl-cleanup.test.cjs",
-            "sha": "19357d037479edeed9dea35643d2abe13e54a653",
-            "anchor": "docs/dts-integration/ANA/carriers/c340343fb13946dce377ab7612c730ef9a774776/19357d037479edeed9dea35643d2abe13e54a653.blob"
-          },
-          {
-            "path": "tests/security-fire-prototype-pointer-boundary.test.cjs",
-            "sha": "5dff27a1a1a66125d15ffd4902cd492dfc93ca48",
-            "anchor": "docs/dts-integration/ANA/carriers/c340343fb13946dce377ab7612c730ef9a774776/5dff27a1a1a66125d15ffd4902cd492dfc93ca48.blob"
+            "path": "tests/security-fire-reset-protected-import.test.cjs",
+            "sha": "39556311d2833d27a5d4847a084d9f4a0dad88dc",
+            "anchor": "docs/dts-integration/ANA/carriers/d9eb6e9ddacd2d6cc9b736ced4e3980f6a8bd08e/39556311d2833d27a5d4847a084d9f4a0dad88dc.blob"
           }
         ],
-        "scope": "ANA 721 SEC six-commit cumulative intake: 14 exact source/test paths (5 replacements, 9 additions), one prior ANA palette test superseded by SEC exact fixture retaining previous drag-token assertions; 33 original V8 suites, 229/229 awaited cases, 1129/1129 adapter assertions; no runtime publication.",
-        "native": "NOT_RUN",
-        "publication": "NOT_DONE"
+        "scope": "ANA 726 SEC five-commit cumulative exact intake: 2 runtime replacements, 2 test replacements, 3 original test additions; 131/131 specialist carrier anchors verified, no conflicts or deletion. Seven original V8 suites, 73/73 awaited callbacks, 188/188 assertions. Transactional binding recovery, reset/import/pointer ownership, detached portable revision. Initial pointer suite missing guided-ui fixture corrected using exact ANA source; only final run counted. Remaining affected suites, late R27 444-source/Atlas recovery, special bindings, observed ABA, actual render receipt, native/full/physical gates open. Runtime not published.",
+        "previous": {
+          "source": "81c046e4677cdaee0f47f61a100bd32350226bc9",
+          "candidate": "c340343fb13946dce377ab7612c730ef9a774776",
+          "history": "docs/dts-integration/ANA/history/c340343fb13946dce377ab7612c730ef9a774776.json",
+          "exact": 14,
+          "adapted": 0,
+          "anchors": [
+            {
+              "path": "dist/security-studio-model.js",
+              "sha": "0cf44277e4545c2b69b780308a59bf73efbcb937",
+              "anchor": "docs/dts-integration/ANA/carriers/c340343fb13946dce377ab7612c730ef9a774776/0cf44277e4545c2b69b780308a59bf73efbcb937.blob"
+            },
+            {
+              "path": "dist/security-studio.js",
+              "sha": "707e73c418912ae8b4b75cdbd6e2100b2e49e5cd",
+              "anchor": "docs/dts-integration/ANA/carriers/c340343fb13946dce377ab7612c730ef9a774776/707e73c418912ae8b4b75cdbd6e2100b2e49e5cd.blob"
+            },
+            {
+              "path": "tests/security-fire-failclosed-roundtrip.test.cjs",
+              "sha": "848d4d5dff882122e241fe5ec43a25c05e5086e5",
+              "anchor": "docs/dts-integration/ANA/carriers/c340343fb13946dce377ab7612c730ef9a774776/848d4d5dff882122e241fe5ec43a25c05e5086e5.blob"
+            },
+            {
+              "path": "tests/security-fire-pointer-guided-lifecycle.test.cjs",
+              "sha": "0cefc07c4dda66002e47020c04dc374d85dd8528",
+              "anchor": "docs/dts-integration/ANA/carriers/c340343fb13946dce377ab7612c730ef9a774776/0cefc07c4dda66002e47020c04dc374d85dd8528.blob"
+            },
+            {
+              "path": "tests/security-pause-persistent-lifecycle.test.cjs",
+              "sha": "ccaf5b487260a5a853cdb203d92f33215e15063b",
+              "anchor": "docs/dts-integration/ANA/carriers/c340343fb13946dce377ab7612c730ef9a774776/ccaf5b487260a5a853cdb203d92f33215e15063b.blob"
+            },
+            {
+              "path": "tests/security-fire-descriptor-iterator.test.cjs",
+              "sha": "5643c5e7a977846da3f380cd02d5e6e5694e6bbf",
+              "anchor": "docs/dts-integration/ANA/carriers/c340343fb13946dce377ab7612c730ef9a774776/5643c5e7a977846da3f380cd02d5e6e5694e6bbf.blob"
+            },
+            {
+              "path": "tests/security-fire-dragend-import-ownership.test.cjs",
+              "sha": "dc349923048c62bffb4f82e2e1290798325f9b32",
+              "anchor": "docs/dts-integration/ANA/carriers/c340343fb13946dce377ab7612c730ef9a774776/dc349923048c62bffb4f82e2e1290798325f9b32.blob"
+            },
+            {
+              "path": "tests/security-fire-foreign-descriptor-boundary.test.cjs",
+              "sha": "241f0ff5c904db3e823877fa2c0a07c34f26e390",
+              "anchor": "docs/dts-integration/ANA/carriers/c340343fb13946dce377ab7612c730ef9a774776/241f0ff5c904db3e823877fa2c0a07c34f26e390.blob"
+            },
+            {
+              "path": "tests/security-fire-foreign-descriptor-stability.test.cjs",
+              "sha": "46e9979af354eb266914c437eb199edb3bc27253",
+              "anchor": "docs/dts-integration/ANA/carriers/c340343fb13946dce377ab7612c730ef9a774776/46e9979af354eb266914c437eb199edb3bc27253.blob"
+            },
+            {
+              "path": "tests/security-fire-managed-descriptor-performance.test.cjs",
+              "sha": "225f0d5bf9b747d15de7697db4ed3b99b7d4d931",
+              "anchor": "docs/dts-integration/ANA/carriers/c340343fb13946dce377ab7612c730ef9a774776/225f0d5bf9b747d15de7697db4ed3b99b7d4d931.blob"
+            },
+            {
+              "path": "tests/security-fire-palette-live-crosshost.test.cjs",
+              "sha": "9c09ec7e9889c64a43d3e4ccd175782b4ddc9ecb",
+              "anchor": "docs/dts-integration/ANA/carriers/c340343fb13946dce377ab7612c730ef9a774776/9c09ec7e9889c64a43d3e4ccd175782b4ddc9ecb.blob"
+            },
+            {
+              "path": "tests/security-fire-persistent-release.test.cjs",
+              "sha": "469bda82066bf63af12f5dd015fcea8403a99771",
+              "anchor": "docs/dts-integration/ANA/carriers/c340343fb13946dce377ab7612c730ef9a774776/469bda82066bf63af12f5dd015fcea8403a99771.blob"
+            },
+            {
+              "path": "tests/security-fire-posturl-cleanup.test.cjs",
+              "sha": "19357d037479edeed9dea35643d2abe13e54a653",
+              "anchor": "docs/dts-integration/ANA/carriers/c340343fb13946dce377ab7612c730ef9a774776/19357d037479edeed9dea35643d2abe13e54a653.blob"
+            },
+            {
+              "path": "tests/security-fire-prototype-pointer-boundary.test.cjs",
+              "sha": "5dff27a1a1a66125d15ffd4902cd492dfc93ca48",
+              "anchor": "docs/dts-integration/ANA/carriers/c340343fb13946dce377ab7612c730ef9a774776/5dff27a1a1a66125d15ffd4902cd492dfc93ca48.blob"
+            }
+          ],
+          "scope": "ANA 721 SEC six-commit cumulative intake: 14 exact source/test paths (5 replacements, 9 additions), one prior ANA palette test superseded by SEC exact fixture retaining previous drag-token assertions; 33 original V8 suites, 229/229 awaited cases, 1129/1129 adapter assertions; no runtime publication.",
+          "native": "NOT_RUN",
+          "publication": "NOT_DONE"
+        }
       }
     },
     {
@@ -697,33 +742,53 @@
     }
   ],
   "latestLaneIntake": {
-    "source": "1a56c9fa8369191c005f1a391db33a6c96318acc",
-    "candidate": "5d42e9a3e5a6ffd2177ccbfe0ecc8b11c8a07420",
-    "history": "docs/dts-integration/ANA/history/5d42e9a3e5a6ffd2177ccbfe0ecc8b11c8a07420.json",
-    "exact": 3,
+    "source": "2ba22d4ade1101d8702e69b7f432eaf77419e01b",
+    "candidate": "d9eb6e9ddacd2d6cc9b736ced4e3980f6a8bd08e",
+    "history": "docs/dts-integration/ANA/history/d9eb6e9ddacd2d6cc9b736ced4e3980f6a8bd08e.json",
+    "exact": 7,
     "adapted": 0,
     "anchors": [
       {
-        "path": "dist/sensor-lab-sen14r23-model.js",
-        "sha": "48f2dfc1e699922a444a7d3a3cb44a22b358ce67",
-        "anchor": "docs/dts-integration/ANA/carriers/5d42e9a3e5a6ffd2177ccbfe0ecc8b11c8a07420/48f2dfc1e699922a444a7d3a3cb44a22b358ce67.blob"
+        "path": "dist/security-studio-model.js",
+        "sha": "6808a4ffdb97c5f632202161f8ea4f02401221f8",
+        "anchor": "docs/dts-integration/ANA/carriers/d9eb6e9ddacd2d6cc9b736ced4e3980f6a8bd08e/6808a4ffdb97c5f632202161f8ea4f02401221f8.blob"
       },
       {
-        "path": "dist/sensor-lab-sen14r23.js",
-        "sha": "bbb268ccc1430e1ed7730d87738c5b43899b5bcf",
-        "anchor": "docs/dts-integration/ANA/carriers/5d42e9a3e5a6ffd2177ccbfe0ecc8b11c8a07420/bbb268ccc1430e1ed7730d87738c5b43899b5bcf.blob"
+        "path": "dist/security-studio.js",
+        "sha": "9ddb225883be37dcf082762823980ff0b7ad093c",
+        "anchor": "docs/dts-integration/ANA/carriers/d9eb6e9ddacd2d6cc9b736ced4e3980f6a8bd08e/9ddb225883be37dcf082762823980ff0b7ad093c.blob"
       },
       {
-        "path": "tests/sensor-lab-sen14r23-subsequent-ownership.test.cjs",
-        "sha": "877d99972578d4c0f75ba3dac8a398b3391e96cb",
-        "anchor": "docs/dts-integration/ANA/carriers/5d42e9a3e5a6ffd2177ccbfe0ecc8b11c8a07420/877d99972578d4c0f75ba3dac8a398b3391e96cb.blob"
+        "path": "tests/security-fire-pointer-guided-lifecycle.test.cjs",
+        "sha": "5f661a6dd0146943f801d87c03d52d22bb732384",
+        "anchor": "docs/dts-integration/ANA/carriers/d9eb6e9ddacd2d6cc9b736ced4e3980f6a8bd08e/5f661a6dd0146943f801d87c03d52d22bb732384.blob"
+      },
+      {
+        "path": "tests/security-fire-project-lifecycle.test.cjs",
+        "sha": "28d3bb876dda726083a6b5e8c856ff81e028dbc0",
+        "anchor": "docs/dts-integration/ANA/carriers/d9eb6e9ddacd2d6cc9b736ced4e3980f6a8bd08e/28d3bb876dda726083a6b5e8c856ff81e028dbc0.blob"
+      },
+      {
+        "path": "tests/security-fire-binding-transaction.test.cjs",
+        "sha": "d5417071b712304a34529119ce24881c27bfac47",
+        "anchor": "docs/dts-integration/ANA/carriers/d9eb6e9ddacd2d6cc9b736ced4e3980f6a8bd08e/d5417071b712304a34529119ce24881c27bfac47.blob"
+      },
+      {
+        "path": "tests/security-fire-detached-portable-revision.test.cjs",
+        "sha": "64ece3b07baa0417a5b7e33a94230e1bbdf9581a",
+        "anchor": "docs/dts-integration/ANA/carriers/d9eb6e9ddacd2d6cc9b736ced4e3980f6a8bd08e/64ece3b07baa0417a5b7e33a94230e1bbdf9581a.blob"
+      },
+      {
+        "path": "tests/security-fire-reset-protected-import.test.cjs",
+        "sha": "39556311d2833d27a5d4847a084d9f4a0dad88dc",
+        "anchor": "docs/dts-integration/ANA/carriers/d9eb6e9ddacd2d6cc9b736ced4e3980f6a8bd08e/39556311d2833d27a5d4847a084d9f4a0dad88dc.blob"
       }
     ],
-    "scope": "ANA 725 SEN V139–V143 five-commit cumulative exact intake: 2 runtime replacements, 1 original test addition, no conflict/deletion. Independent 12/12 original V8 suites, 27618/27618 assertions; descriptor admission, terminal replay ownership, source-local status and cache lifetime. Specialist timing improvement inherited, not independently benchmarked. Native/full, physical, unobservable proxies, post-admission mutation, historical V44/V46/Studio source recovery remain open. Runtime not published.",
+    "scope": "ANA 726 SEC five-commit cumulative exact intake: 2 runtime replacements, 2 test replacements, 3 original test additions; 131/131 specialist carrier anchors verified, no conflicts or deletion. Seven original V8 suites, 73/73 awaited callbacks, 188/188 assertions. Transactional binding recovery, reset/import/pointer ownership, detached portable revision. Initial pointer suite missing guided-ui fixture corrected using exact ANA source; only final run counted. Remaining affected suites, late R27 444-source/Atlas recovery, special bindings, observed ABA, actual render receipt, native/full/physical gates open. Runtime not published.",
     "received": {
       "LAB": "4c7f1052dd32a8ec418881ef49c6af9a3621dcb3",
       "SEN": "1a56c9fa8369191c005f1a391db33a6c96318acc",
-      "SEC": "81c046e4677cdaee0f47f61a100bd32350226bc9",
+      "SEC": "2ba22d4ade1101d8702e69b7f432eaf77419e01b",
       "SCALE": "a00ddb8b064d2d8f61a385167b05b7bf66c8d26f",
       "TUTORIAL": "7a01695ebca56869fc7a21757839afe66b913455"
     },
@@ -764,27 +829,32 @@
     "native": "NOT_RUN"
   },
   "previousLaneIntake": {
-    "source": "4c7f1052dd32a8ec418881ef49c6af9a3621dcb3",
-    "candidate": "9408d6ece84be1e5165a2eac38b9615b5ca12361",
-    "history": "docs/dts-integration/ANA/history/9408d6ece84be1e5165a2eac38b9615b5ca12361.json",
-    "exact": 1,
-    "adapted": 1,
+    "source": "1a56c9fa8369191c005f1a391db33a6c96318acc",
+    "candidate": "5d42e9a3e5a6ffd2177ccbfe0ecc8b11c8a07420",
+    "history": "docs/dts-integration/ANA/history/5d42e9a3e5a6ffd2177ccbfe0ecc8b11c8a07420.json",
+    "exact": 3,
+    "adapted": 0,
     "anchors": [
       {
-        "path": "dist/lab-k4/education/edu15-r12.html",
-        "sha": "6edd14ee050b10f786053440be9b8f60589e058d",
-        "anchor": "docs/dts-integration/ANA/carriers/9408d6ece84be1e5165a2eac38b9615b5ca12361/6edd14ee050b10f786053440be9b8f60589e058d.blob"
+        "path": "dist/sensor-lab-sen14r23-model.js",
+        "sha": "48f2dfc1e699922a444a7d3a3cb44a22b358ce67",
+        "anchor": "docs/dts-integration/ANA/carriers/5d42e9a3e5a6ffd2177ccbfe0ecc8b11c8a07420/48f2dfc1e699922a444a7d3a3cb44a22b358ce67.blob"
       },
       {
-        "path": "tests/tutorial-labs-edu15-r12-workshop-internal.test.cjs",
-        "sha": "4f9ad0a4b45f324c8ba71c26a7aca79f61fb0468",
-        "anchor": "docs/dts-integration/ANA/carriers/9408d6ece84be1e5165a2eac38b9615b5ca12361/4f9ad0a4b45f324c8ba71c26a7aca79f61fb0468.blob"
+        "path": "dist/sensor-lab-sen14r23.js",
+        "sha": "bbb268ccc1430e1ed7730d87738c5b43899b5bcf",
+        "anchor": "docs/dts-integration/ANA/carriers/5d42e9a3e5a6ffd2177ccbfe0ecc8b11c8a07420/bbb268ccc1430e1ed7730d87738c5b43899b5bcf.blob"
+      },
+      {
+        "path": "tests/sensor-lab-sen14r23-subsequent-ownership.test.cjs",
+        "sha": "877d99972578d4c0f75ba3dac8a398b3391e96cb",
+        "anchor": "docs/dts-integration/ANA/carriers/5d42e9a3e5a6ffd2177ccbfe0ecc8b11c8a07420/877d99972578d4c0f75ba3dac8a398b3391e96cb.blob"
       }
     ],
-    "scope": "ANA 724 LAB three-commit cumulative intake: 24 reversible HTML recipes (27 applications), one exact original test; 94/94 original V8 synthetic DOM callbacks, 1371/1371 assertions; raw copyable JSON evidence, revision ownership, selected engineering consistency and magnetic lifecycle. No route/storage schema change; native/full, actual file persistence, remaining panels, launch/R7R8 and three historical baseline-identical failures open. Runtime not published.",
+    "scope": "ANA 725 SEN V139–V143 five-commit cumulative exact intake: 2 runtime replacements, 1 original test addition, no conflict/deletion. Independent 12/12 original V8 suites, 27618/27618 assertions; descriptor admission, terminal replay ownership, source-local status and cache lifetime. Specialist timing improvement inherited, not independently benchmarked. Native/full, physical, unobservable proxies, post-admission mutation, historical V44/V46/Studio source recovery remain open. Runtime not published.",
     "received": {
       "LAB": "4c7f1052dd32a8ec418881ef49c6af9a3621dcb3",
-      "SEN": "236a95c42ffe7ba8c8842d3f80a40de0233a7356",
+      "SEN": "1a56c9fa8369191c005f1a391db33a6c96318acc",
       "SEC": "81c046e4677cdaee0f47f61a100bd32350226bc9",
       "SCALE": "a00ddb8b064d2d8f61a385167b05b7bf66c8d26f",
       "TUTORIAL": "7a01695ebca56869fc7a21757839afe66b913455"
