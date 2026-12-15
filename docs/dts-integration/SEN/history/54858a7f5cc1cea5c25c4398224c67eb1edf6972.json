@@ -1,0 +1,256 @@
+{
+  "schema": "dts-sen-carrier-v1",
+  "candidate": {
+    "commit": "54858a7f5cc1cea5c25c4398224c67eb1edf6972",
+    "tree": "e407a1d448bed5e8c91b302452754892eabdd67b",
+    "parent": "1ed6815ebb4029ac793c4175d24ddaff0962c888"
+  },
+  "base": {
+    "commit": "3a34656e506f1a552c54946616288d322143faaa",
+    "tree": "ad2e92acda3f8e6aa340a1a511a06045b4fc0776"
+  },
+  "entries": [
+    {
+      "path": "dist/sensor-lab-sen14r23-model.js",
+      "before": {
+        "sha": "a1e9cac34a84543be9238f912d7d7a27094aac50",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "ff07e59216f65fbb28d59d53e98f9cc3e8ad73ed",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anchor": "docs/dts-integration/SEN/carriers/54858a7f5cc1cea5c25c4398224c67eb1edf6972/ff07e59216f65fbb28d59d53e98f9cc3e8ad73ed.blob",
+      "sha256": "f89a0cb81f0864d63df4b73584a01f1cc788ada14f8d8a0c5128eb4e4982671d"
+    },
+    {
+      "path": "tests/sensor-lab-sen14r23-subsequent-ownership.test.cjs",
+      "before": {
+        "sha": "6c0dbdd932b0f03a0a9a3c3afbbf5a7a4b0c1124",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "b1394b0a4a64320d3d954c7e862d05a9e25fbbe0",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anchor": "docs/dts-integration/SEN/carriers/54858a7f5cc1cea5c25c4398224c67eb1edf6972/b1394b0a4a64320d3d954c7e862d05a9e25fbbe0.blob",
+      "sha256": "a685518e3eefc4a2faeb04482c4819ca0a8e6ce73a9c1d772909c9ac846f10f6"
+    }
+  ],
+  "incremental": [
+    {
+      "path": "dist/sensor-lab-sen14r23-model.js",
+      "before": {
+        "sha": "19bb591350c3941e3a18594a117ad37256f21c45",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "ff07e59216f65fbb28d59d53e98f9cc3e8ad73ed",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anchor": "docs/dts-integration/SEN/carriers/54858a7f5cc1cea5c25c4398224c67eb1edf6972/ff07e59216f65fbb28d59d53e98f9cc3e8ad73ed.blob",
+      "sha256": "f89a0cb81f0864d63df4b73584a01f1cc788ada14f8d8a0c5128eb4e4982671d"
+    },
+    {
+      "path": "tests/sensor-lab-sen14r23-subsequent-ownership.test.cjs",
+      "before": {
+        "sha": "88eb968583238c41c4c6cd94a54c9a9e53874c2b",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "b1394b0a4a64320d3d954c7e862d05a9e25fbbe0",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anchor": "docs/dts-integration/SEN/carriers/54858a7f5cc1cea5c25c4398224c67eb1edf6972/b1394b0a4a64320d3d954c7e862d05a9e25fbbe0.blob",
+      "sha256": "a685518e3eefc4a2faeb04482c4819ca0a8e6ce73a9c1d772909c9ac846f10f6"
+    }
+  ],
+  "incrementalCount": 2,
+  "cumulativePendingCount": 2,
+  "previousReceipt": "3a34656e506f1a552c54946616288d322143faaa",
+  "pendingBase": {
+    "commit": "3a34656e506f1a552c54946616288d322143faaa",
+    "tree": "ad2e92acda3f8e6aa340a1a511a06045b4fc0776"
+  },
+  "previousManifest": "docs/dts-integration/SEN/carriers/1ed6815ebb4029ac793c4175d24ddaff0962c888/manifest.json",
+  "anaIntake": {
+    "candidate": "45bfbecaf225ab2512bc536f6241d21afb731d69",
+    "tree": "c8223021fa9821d8db6e1f6dfaab09770f97ecb9",
+    "receipt": "3a34656e506f1a552c54946616288d322143faaa",
+    "previousExact": 0,
+    "exact": 0,
+    "total": 2,
+    "actual": [
+      {
+        "path": "dist/sensor-lab-sen14r23-model.js",
+        "sha": "a1e9cac34a84543be9238f912d7d7a27094aac50"
+      },
+      {
+        "path": "tests/sensor-lab-sen14r23-subsequent-ownership.test.cjs",
+        "sha": "6c0dbdd932b0f03a0a9a3c3afbbf5a7a4b0c1124"
+      }
+    ]
+  },
+  "policy": {
+    "note": "NİHAİ LOCKED governs; historical V1.1 superseded, not active.",
+    "sha256": "33410d52eb6ae24d4633322521d34d70c772e3b09e8c2f8ba1ecdac3bbe3ea57",
+    "bytes": 13833
+  },
+  "verification": {
+    "suites": [
+      {
+        "path": "tests/sensor-lab-sen14r23-subsequent-ownership.test.cjs",
+        "checks": 674
+      },
+      {
+        "path": "tests/sensor-lab-sen14r23-late-numeric-replay.test.cjs",
+        "checks": 62
+      },
+      {
+        "path": "tests/sensor-lab-sen14r23-terminal-ui-collision.test.cjs",
+        "checks": 48
+      },
+      {
+        "path": "tests/sensor-lab-sen14r23-post-decision-evidence.test.cjs",
+        "checks": 32
+      },
+      {
+        "path": "tests/sensor-lab-sen14r23-terminal-chronology.test.cjs",
+        "checks": 128
+      },
+      {
+        "path": "tests/sensor-lab-sen14r23-variant-integrity.test.cjs",
+        "checks": 36
+      },
+      {
+        "path": "tests/sensor-lab-sen14r23-source-metadata.test.cjs",
+        "checks": 246
+      },
+      {
+        "path": "tests/sensor-lab-sen14r23-structure-guard.test.cjs",
+        "checks": 290
+      },
+      {
+        "path": "tests/sensor-lab-sen14r23-evidence-integrity.test.cjs",
+        "checks": 4306
+      },
+      {
+        "path": "tests/sensor-lab-sen14r23-packet-input.test.cjs",
+        "checks": 2237
+      },
+      {
+        "path": "tests/sensor-lab-sen14r23-schedule-ownership.test.cjs",
+        "checks": 11330
+      },
+      {
+        "path": "tests/sensor-lab-sen14r23-source-evidence.test.cjs",
+        "checks": 8535
+      }
+    ],
+    "coreAssertions": 27924,
+    "method": "12 exact candidate V8 CommonJS synthetic DOM/fs/path/assert adapter suites; native separate. Initial blob call invalid argument; corrected ref and saved exact patch.",
+    "measurement": {
+      "isolatedAdmissionMs": {
+        "v155": [
+          6.1,
+          5.75,
+          5.8,
+          6.4,
+          5.75,
+          5.7,
+          5.5
+        ],
+        "v156": [
+          5.85,
+          5.65,
+          5.65,
+          5.55,
+          6.6,
+          5.6,
+          5.95
+        ],
+        "exactParity": 7,
+        "fixture": "321 packets,79 decisions,20 repetitions/round,7 alternating rounds"
+      }
+    },
+    "recovery": {
+      "previousHistorical": 2772,
+      "newPhysical": 2,
+      "cumulative": 2774,
+      "target": 2898,
+      "remaining": 124,
+      "archive": {
+        "name": "DTS-SEN-V156-Fiziksel-Kurtarma.zip",
+        "attachmentId": "file_0000000071b481f48bdd237583e99859",
+        "bytes": 7958,
+        "sha256": "18dec52ce9df340b42bac6ff4813b13fd88a4f45b245fcc978f3206786cd64f7",
+        "crc": "PASS",
+        "localByteReadback": "PASS",
+        "library": "BLOCKED:6996 bytes short",
+        "exactNewGitBlob": 2
+      },
+      "newPaths": [
+        [
+          "docs/sen-recovery/candidates/r68-r16/DEVIR.md",
+          "c0a5111ac9a1c0bca2ebb64d515e715925ee44bf",
+          997,
+          "d0a7c145320be07b4a6f7dfc588c1feaa86415935f730566447a379e01b95b04"
+        ],
+        [
+          "docs/sen-recovery/candidates/r68-r16/evidence.json",
+          "ae37b8a2700ea7822e324f72844e3255f83b9434",
+          2543,
+          "d00a977f921b0d67e458b8855d14ae5cd542a60b9b8cf49afa3c60e8fd98e180"
+        ]
+      ],
+      "native": {
+        "node": "22.16.0",
+        "tests": 10,
+        "pass": 10,
+        "scope": "exact candidate admission excerpt plus wrapper, not full product",
+        "proof": [
+          {
+            "path": "docs/dts-integration/SEN/carriers/54858a7f5cc1cea5c25c4398224c67eb1edf6972/native/r23-admission.cjs",
+            "sha": "8fc2cc1c8021da9180e14748d8afe02d9f5320fc"
+          },
+          {
+            "path": "docs/dts-integration/SEN/carriers/54858a7f5cc1cea5c25c4398224c67eb1edf6972/native/native-r23.test.cjs",
+            "sha": "125de09acd80a32f52812b83e140d47b6c9b77e9"
+          },
+          {
+            "path": "docs/dts-integration/SEN/carriers/54858a7f5cc1cea5c25c4398224c67eb1edf6972/native/native-r23.tap",
+            "sha": "4c6f77b73e12bb9e18db80f8886106d522b694ae"
+          }
+        ],
+        "sourceSha256": "60074fef3b0ad6cf91830ea7188dc43ce894dbf5a7953f4c40c449afe2f087a2",
+        "testSha256": "d52365b8ebe2386631af6aa69ca81b28b757f4538de007ce49bc66ec8425ba6c",
+        "tapSha256": "5a8ede6c63d91ebc7b7ad3d121f82672f6052584fc6a3f635d9d29712a5615df"
+      },
+      "note": "Historical evidence only, prior cumulative inherited, not newly rerun R16."
+    },
+    "limitations": [
+      "124 historical physical records remain; V44/V46/full Studio archive and catalog mapping open.",
+      "Private per-node per-role absent name lists cached; both foreign observations and descriptor passes retained. Coordinated Proxy/ABA and final-observation mutation remain open; trusted initial builtins assumed.",
+      "Synthetic admission 5.75 to 5.65 ms median, 7 paired rounds; exact parity 7/7. Small observed improvement, no general or heap claim.",
+      "Native exact admission excerpt 10/10 including production descriptor cap. Full R23 native, Windows/Edge, full product/check/gate/package/active publication open.",
+      "Library V154/V155/V156 pending, no deletions."
+    ]
+  },
+  "openGates": [
+    "124 historical physical records remain; V44/V46/full Studio archive and catalog mapping open.",
+    "Private per-node per-role absent name lists cached; both foreign observations and descriptor passes retained. Coordinated Proxy/ABA and final-observation mutation remain open; trusted initial builtins assumed.",
+    "Synthetic admission 5.75 to 5.65 ms median, 7 paired rounds; exact parity 7/7. Small observed improvement, no general or heap claim.",
+    "Native exact admission excerpt 10/10 including production descriptor cap. Full R23 native, Windows/Edge, full product/check/gate/package/active publication open.",
+    "Library V154/V155/V156 pending, no deletions."
+  ],
+  "next": "V157 recover 124 historical records, prioritize original source/runtime recovery and full R23 native, omission cache allocation/ABA, measured regressions, ANA intake and durable delivery; LOCKED.",
+  "manifestBlob": "af4169007f6ee130fa2edb8582fa837f030f9fc2"
+}

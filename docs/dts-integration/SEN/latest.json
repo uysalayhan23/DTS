@@ -4,26 +4,26 @@
   "owner": "Sensör mühendisliği, deneyler, modeller, CGI",
   "status": "ADAY",
   "candidate": {
-    "commit": "1ed6815ebb4029ac793c4175d24ddaff0962c888",
-    "tree": "6524210ee45c882521b7773ffe523af4c53420ed",
-    "parent": "504c5921e4622ca5db517920dcefb898121d9e6e"
+    "commit": "54858a7f5cc1cea5c25c4398224c67eb1edf6972",
+    "tree": "e407a1d448bed5e8c91b302452754892eabdd67b",
+    "parent": "1ed6815ebb4029ac793c4175d24ddaff0962c888"
   },
   "base": {
     "commit": "3a34656e506f1a552c54946616288d322143faaa",
     "tree": "ad2e92acda3f8e6aa340a1a511a06045b4fc0776"
   },
-  "previousCandidate": "504c5921e4622ca5db517920dcefb898121d9e6e",
-  "previousHistory": "docs/dts-integration/SEN/history/504c5921e4622ca5db517920dcefb898121d9e6e.json",
-  "history": "docs/dts-integration/SEN/history/1ed6815ebb4029ac793c4175d24ddaff0962c888.json",
-  "historyBlob": "7d38f0010a725ed0b8d04d7f4623013760ea1d2f",
+  "previousCandidate": "1ed6815ebb4029ac793c4175d24ddaff0962c888",
+  "previousHistory": "docs/dts-integration/SEN/history/1ed6815ebb4029ac793c4175d24ddaff0962c888.json",
+  "history": "docs/dts-integration/SEN/history/54858a7f5cc1cea5c25c4398224c67eb1edf6972.json",
+  "historyBlob": "84e97d43ae95bc28c6703e00060b8517af2d1356",
   "deltaCount": 2,
-  "deltaBlob": "4adfeb38fbe3e1ad24ad94dd93c29e093dd2960d",
+  "deltaBlob": "af4169007f6ee130fa2edb8582fa837f030f9fc2",
   "cumulativePendingCount": 2,
-  "receivedPreviousIn": "d6f484c40482e3b86e96d6064fde03476a644004",
-  "scope": "V155 R14/R15 evidence recovery, native admission 8/8, late omission ABA guard; 12 suites 27910 checks",
+  "receivedPreviousIn": "45bfbecaf225ab2512bc536f6241d21afb731d69",
+  "scope": "V156 R16 historical records, native admission 10/10, omission key cache; 12 suites 27924 checks",
   "preservation": {
-    "manifest": "docs/dts-integration/SEN/carriers/1ed6815ebb4029ac793c4175d24ddaff0962c888/manifest.json",
-    "manifestBlob": "4adfeb38fbe3e1ad24ad94dd93c29e093dd2960d",
+    "manifest": "docs/dts-integration/SEN/carriers/54858a7f5cc1cea5c25c4398224c67eb1edf6972/manifest.json",
+    "manifestBlob": "af4169007f6ee130fa2edb8582fa837f030f9fc2",
     "historicalCarrier": "docs/dts-integration/SEN/carriers/v48-original-html-recovery/manifest.json",
     "historicalCarrierBlob": "baed38b0a517acb1afc6141d3b612d599c551544",
     "v46Archive": "DTS-SEN-V46-Gecmis-Kazanimlar-Kurtarma.zip",
@@ -31,27 +31,27 @@
     "v46Readback": "NOT_VERIFIED",
     "sourceManifest": "docs/sen-recovery/candidates/r68-r16/manifest.json",
     "sourceManifestBlob": "4449627aedcd25db80687b264ee0ae2b1b5d48bc",
-    "previousManifest": "docs/dts-integration/SEN/carriers/504c5921e4622ca5db517920dcefb898121d9e6e/manifest.json",
-    "previousManifestBlob": "3e200866014623f1d758b5c34200be55c31c1440",
+    "previousManifest": "docs/dts-integration/SEN/carriers/1ed6815ebb4029ac793c4175d24ddaff0962c888/manifest.json",
+    "previousManifestBlob": "4adfeb38fbe3e1ad24ad94dd93c29e093dd2960d",
     "physicalRecovery": {
-      "name": "DTS-SEN-V155-Fiziksel-Kurtarma.zip",
-      "attachmentId": "file_00000000a748821092c8e26aece9d91d",
-      "bytes": 9758,
-      "sha256": "0a8c45f8088c2aa6ac711747ea6f1b17f9fb56b2702697cd4944ae1ad7a45557",
+      "name": "DTS-SEN-V156-Fiziksel-Kurtarma.zip",
+      "attachmentId": "file_0000000071b481f48bdd237583e99859",
+      "bytes": 7958,
+      "sha256": "18dec52ce9df340b42bac6ff4813b13fd88a4f45b245fcc978f3206786cd64f7",
       "crc": "PASS",
       "localByteReadback": "PASS",
-      "library": "BLOCKED:8796 bytes short",
-      "exactNewGitBlob": 4
+      "library": "BLOCKED:6996 bytes short",
+      "exactNewGitBlob": 2
     }
   },
   "openGates": [
-    "126 historical physical records remain; V44/V46/full Studio archive and catalog mapping open.",
-    "Late virtual omitted evidence rechecked between two final descriptor passes. Coordinated Proxy/ABA and final-observation mutation remain open; trusted initial builtins assumed.",
-    "Synthetic admission median V154 8.45 ms, V155 9.50 ms (7 paired rounds), 7/7 exact output parity; added security cost, not speed improvement.",
-    "Native Node admission excerpt 8/8 including full descriptor cap; current R23 full native, Windows/Edge, Q1–Q4/check/gate/package/active publication open.",
-    "Library quota: V154 handoff and V155 archive/handoff pending; no deletions."
+    "124 historical physical records remain; V44/V46/full Studio archive and catalog mapping open.",
+    "Private per-node per-role absent name lists cached; both foreign observations and descriptor passes retained. Coordinated Proxy/ABA and final-observation mutation remain open; trusted initial builtins assumed.",
+    "Synthetic admission 5.75 to 5.65 ms median, 7 paired rounds; exact parity 7/7. Small observed improvement, no general or heap claim.",
+    "Native exact admission excerpt 10/10 including production descriptor cap. Full R23 native, Windows/Edge, full product/check/gate/package/active publication open.",
+    "Library V154/V155/V156 pending, no deletions."
   ],
-  "next": "V156 recover 126 historical remainder, optimize re-observation of omitted evidence without removing either observation, current R23 native full acceptance, regressions, ANA intake and durable delivery; LOCKED.",
+  "next": "V157 recover 124 historical records, prioritize original source/runtime recovery and full R23 native, omission cache allocation/ABA, measured regressions, ANA intake and durable delivery; LOCKED.",
   "incrementalDeltaCount": 2,
   "policy": {
     "note": "NİHAİ LOCKED governs; historical V1.1 superseded, not active.",

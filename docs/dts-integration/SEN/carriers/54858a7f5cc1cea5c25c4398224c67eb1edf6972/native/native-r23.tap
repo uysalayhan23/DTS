@@ -1,0 +1,70 @@
+TAP version 13
+# Subtest: exact extracted candidate source identity
+ok 1 - exact extracted candidate source identity
+  ---
+  duration_ms: 1.709557
+  type: 'test'
+  ...
+# Subtest: late virtual omitted field rejected
+ok 2 - late virtual omitted field rejected
+  ---
+  duration_ms: 1.399891
+  type: 'test'
+  ...
+# Subtest: initial absence accepted and private snapshot immutable
+ok 3 - initial absence accepted and private snapshot immutable
+  ---
+  duration_ms: 0.584607
+  type: 'test'
+  ...
+# Subtest: late virtual descriptor rejected
+ok 4 - late virtual descriptor rejected
+  ---
+  duration_ms: 0.269544
+  type: 'test'
+  ...
+# Subtest: persistent prior-node mutation during second omission check
+ok 5 - persistent prior-node mutation during second omission check
+  ---
+  duration_ms: 0.456235
+  type: 'test'
+  ...
+# Subtest: stable initially nonextensible object accepted
+ok 6 - stable initially nonextensible object accepted
+  ---
+  duration_ms: 0.229835
+  type: 'test'
+  ...
+# Subtest: production descriptor limit inclusive
+ok 7 - production descriptor limit inclusive
+  ---
+  duration_ms: 1287.753951
+  type: 'test'
+  ...
+# Subtest: production descriptor limit plus one rejected
+ok 8 - production descriptor limit plus one rejected
+  ---
+  duration_ms: 362.282518
+  type: 'test'
+  ...
+# Subtest: both omission observations retain exact descriptor and read order
+ok 9 - both omission observations retain exact descriptor and read order
+  ---
+  duration_ms: 0.720542
+  type: 'test'
+  ...
+# Subtest: second omission observation still rejects virtual field
+ok 10 - second omission observation still rejects virtual field
+  ---
+  duration_ms: 1.13869
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1748.617213
