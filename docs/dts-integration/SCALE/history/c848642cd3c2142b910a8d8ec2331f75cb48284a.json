@@ -1,0 +1,148 @@
+{
+  "schema": "dts-lane-handoff-v1",
+  "lane": "SCALE",
+  "status": "ADAY",
+  "base": {
+    "commit": "b2c7d6534a0427d99fafa1db155d1d89fbbb820f",
+    "tree": "076cd1de72c66111366f3b4627f65e412ffe80f4"
+  },
+  "candidate": {
+    "commit": "c848642cd3c2142b910a8d8ec2331f75cb48284a",
+    "tree": "b8c6f89d5c8776293e7cb80ca1c95776c271a389",
+    "parent": "ed69355eee6f17bb4b497389d5b56e5c96701494"
+  },
+  "previousCandidate": "ed69355eee6f17bb4b497389d5b56e5c96701494",
+  "previousHistory": "docs/dts-integration/SCALE/history/ed69355eee6f17bb4b497389d5b56e5c96701494.json",
+  "scope": "B164: Rittal SK 3118.000 hygrostat; 2026-11-24 manufacturer PDF p2 actual image reviewed; 2018-05-29 manufacturer PDF p2 extracted text corroborates 71 x 71 x 33.5 mm, 35 mm rail (EN 50 022 as printed), vertical/horizontal and adapter mounting, 50–100% RH and approx. 4% switching difference. 2019 extracted text also agrees on geometry but both archive screenshots failed. Catalogue 33 p396 lists SK 3241.100 accessory. Independent front/side rectangles and rail ruler, four metrics with explicit differing source review status, 2 scene units/mm. No terminal coordinates, electrical compatibility, mounting datum, rail fit or fabrication approval. 132/132 targeted V8 PASS; native/full NOT_RUN.",
+  "features": [
+    {
+      "id": "SCALE-B164-RITTAL-HYGROSTAT-REFERENCES",
+      "count": 4
+    }
+  ],
+  "delta": {
+    "path": "docs/dts-integration/SCALE/carriers/c848642cd3c2142b910a8d8ec2331f75cb48284a/manifest.json",
+    "blob": "20a27dfa983cb79cc29aabc1baad79bcc7601291"
+  },
+  "incrementalDeltaCount": 1,
+  "preservation": {
+    "manifest": "docs/dts-integration/SCALE/carriers/c848642cd3c2142b910a8d8ec2331f75cb48284a/manifest.json",
+    "previousManifest": "docs/dts-integration/SCALE/carriers/ed69355eee6f17bb4b497389d5b56e5c96701494/manifest.json",
+    "scope": "14 cumulative exact carrier entries; B164 one physical-metadata update; previous anchors/history retained."
+  },
+  "tests": {
+    "targeted": {
+      "pass": 132,
+      "total": 132,
+      "replayPath": "docs/dts-integration/SCALE/carriers/c848642cd3c2142b910a8d8ec2331f75cb48284a/B164-regression.js",
+      "replayBlob": "f1f608bea3f044d015893bf78e631f86d157d206",
+      "oldMetrics": 38,
+      "newMetrics": 42
+    },
+    "native": "NOT_RUN",
+    "full": "NOT_RUN"
+  },
+  "sources": [
+    {
+      "url": "https://www.stoneway.com/resources/Rittal-Enclosures/3118000/Specification-Sheet.pdf",
+      "article": "3118000",
+      "edition": "2018-05-29",
+      "page": 2,
+      "printedPage": 1,
+      "pageImageReviewed": false,
+      "verification": "manufacturer-extracted-text-only"
+    },
+    {
+      "url": "https://www.rittal.com/pdf-creator/variant/us-en/3118000",
+      "article": "3118000",
+      "edition": "2026-11-24",
+      "page": 2,
+      "printedPage": 2,
+      "pageImageReviewed": true
+    },
+    {
+      "url": "https://www.routeco.com/ResourceViewer?resource=RI%2F3118000.pdf%3F937FB0959B7A8489A28AA7A1A4808C6781768C7582675EA4B4AB%3Fdesc%3DTechnical+Data_3118000",
+      "article": "3118000",
+      "edition": "2019-10-17",
+      "page": 2,
+      "pageImageReviewed": false,
+      "verification": "manufacturer-extracted-text-only; corroboration not runtime source"
+    },
+    {
+      "url": "https://www.rittal.com/com-en/ebook/cat33/pubData/SEO/Page_396.html",
+      "page": 396,
+      "kind": "manufacturer-html",
+      "pageImageReviewed": false
+    }
+  ],
+  "sourceReview": "One successful visual page; two failed historical screenshots (2018/2019); archived text and official catalogue HTML only. Archive visual review remains open. Earlier B147–B163 document reviews not fully replayed; no new original CAD recovery.",
+  "toolEvidence": {
+    "developmentSourceReads": 1,
+    "deltaCodeUnits": 4957,
+    "sourceBytes": 500403,
+    "relevantManufacturerPdfPageImages": 1,
+    "failedPdfPageImages": 2,
+    "notes": "Exact source pair V8; filtered source; explicit source review distinction asserted."
+  },
+  "ANAComparison": {
+    "candidate": "ac8d80f2562f8357823c939f3118aad9b2d1b2bb",
+    "source": "447de85b2af9b7283b8b923e7359c795c3e16a6c",
+    "B160": "exact source verified",
+    "B161": "pending ANA intake",
+    "B162": "pending ANA intake",
+    "B163": "pending ANA intake",
+    "B164": "pending ANA intake",
+    "packageAcceptance": "not established"
+  },
+  "recovery": {
+    "B15": "no new locator; not recovered",
+    "stepZip": "B125 deterministic staging retained; no direct transfer retry",
+    "B131": "prior exact carrier entries preserved; no newly located historical source",
+    "B132": "prior exact carrier entries retained; no newly located historical source",
+    "B133": "prior exact carrier entries retained; no newly located historical source",
+    "B134": "prior exact carrier entries retained; model diameter distinction recovered from manufacturer manuals; no newly located historical project archive",
+    "B135": "prior exact carrier entries retained; manufacturer drawing dimensions added; no newly located historical project archive",
+    "B136": "prior exact carrier entries retained; manufacturer historical dimension discrepancy recovered; no newly located historical project archive",
+    "B137": "prior exact carrier entries retained; new manufacturer stripping dimension and nominal group width reference; no newly located historical project archive",
+    "B138": "prior exact carrier entries retained; recovered thickness-dependent conditional dimension absent from B63; no newly located historical project archive",
+    "B139": "prior exact carrier entries retained; recovered historical drawing callouts; no newly located historical project archive",
+    "B140": "prior exact carrier entries retained; archived 2016 drawing height and callouts recovered from manufacturer document; no newly located historical project archive",
+    "B141": "prior exact carrier entries retained; archived 17.6 mm drawing width recovered from manufacturer document; no newly located historical project archive",
+    "B142": "prior exact carrier entries retained; archived exact drawing values recovered; no newly located historical project archive",
+    "B143": "prior exact carrier entries retained; independent optical dimensional evidence added; no newly located historical project archive",
+    "B144": "prior exact carrier entries retained; independent manufacturer connection dimension evidence added; no newly located historical project archive",
+    "B145": "prior exact carrier entries retained; independent accessory article evidence added; no newly located historical project archive",
+    "B146": "prior exact carrier entries retained; independent manufacturer paired-conductor group evidence added; no newly located historical project archive",
+    "B147": "14 prior exact carrier entries retained; new source geometry; no newly located historical project archive",
+    "B148": "14 prior exact carrier entries retained; recovered dated manufacturer area discrepancy, no newly located historical project archive",
+    "B149": "14 prior exact carrier entries retained; recovered dated 2P manufacturer area discrepancy, no newly located historical project archive",
+    "B150": "14 prior exact carrier entries retained; recovered dated 1P manufacturer area discrepancy, no newly located historical project archive",
+    "B151": "14 prior carrier entries retained; exact 5TL connection table evidence recovered; no newly located historical project archive",
+    "B152": "14 prior carrier entries retained; archived manufacturer connection table evidence recovered; no newly located historical project archive",
+    "B153": "14 prior carrier entries retained; 2020 optional cable recommendation and 2023 archived dimensions recovered; no newly located historical project archive",
+    "B154": "14 prior carrier entries retained; manufacturer catalogue exact/family association recovered; no newly located historical project archive",
+    "B155": "14 prior exact carrier entries retained; manufacturer catalogue exact accessory association recovered; no newly located historical project archive",
+    "B156": "14 prior exact carrier entries retained; 2024 manufacturer archived hood data recovered; no newly located historical project archive",
+    "B157": "14 prior exact carrier entries retained; previous nominal filter, outlet, hood and cutout references unchanged; no newly located historical project archive",
+    "B158": "14 prior exact carrier entries retained; 2022 archived manufacturer connector table and dimensional drawing recovered; no newly located historical project archive",
+    "B159": "14 prior carrier entries retained; 2015 actual accessory list and 2022 manufacturer drawing recovered as documentary evidence; B15 original project archive remains open",
+    "B160": "14 prior carrier entries retained; 2016 actual manufacturer catalogue and 2015 exact accessory list independently reviewed; partial corroboration B158/B159 dimensions; B15 original project archive remains open",
+    "B161": "14 cumulative entries retained; B15 original ZIP and STEP ZIP direct transfer remain open; no new original CAD recovered.",
+    "B162": "14 cumulative entries retained; B15 original ZIP and STEP ZIP direct transfer remain open; no new original CAD recovered.",
+    "B163": "14 cumulative entries retained; B15 original ZIP and STEP ZIP direct transfer remain open; no new original CAD recovered.",
+    "B164": "14 cumulative entries retained; B15 original ZIP and STEP ZIP direct transfer remain open; no new original CAD recovered."
+  },
+  "dashboard": "no change",
+  "storage": "no change",
+  "offline": "no new dependencies",
+  "package": "ANA owns integration",
+  "openGates": [
+    "native/full",
+    "B15 original ZIP",
+    "direct STEP ZIP transfer",
+    "ANA staging/package acceptance",
+    "physical mounting datum",
+    "independent remote tree/parent"
+  ],
+  "next": "B165: independent manufacturer-backed geometry or evidenced historical recovery; ANA B161–B164 intake, terminal consistency, archive visual re-verification and native/full/package gates open. LOCKED."
+}
