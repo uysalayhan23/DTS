@@ -742,6 +742,33 @@
     }
   ],
   "latestLaneIntake": {
+    "source": "0fa94e959236473cd4803208f3e39d21b1eaea9d",
+    "candidate": "7bab886359d652c6437c90cdb8d42dfc8498e4cd",
+    "history": "docs/dts-integration/ANA/history/7bab886359d652c6437c90cdb8d42dfc8498e4cd.json",
+    "exact": 1,
+    "adapted": 1,
+    "anchors": [
+      {
+        "path": "dist/physical-metadata.js",
+        "sha": "a00d86cf688b13724773ed399e8940492cb71fc8",
+        "anchor": "docs/dts-integration/ANA/carriers/7bab886359d652c6437c90cdb8d42dfc8498e4cd/a00d86cf688b13724773ed399e8940492cb71fc8.blob"
+      },
+      {
+        "path": "dist/index.html",
+        "sha": "76b0d30cd3d3ea0c0ed8412d27c54e4bb0b7a6ca",
+        "anchor": "docs/dts-integration/ANA/carriers/7bab886359d652c6437c90cdb8d42dfc8498e4cd/76b0d30cd3d3ea0c0ed8412d27c54e4bb0b7a6ca.blob"
+      }
+    ],
+    "scope": "ANA 727 SCALE B170–B176 cumulative exact intake: physical-metadata.js exact, reversible index cache token; 7 adjacent original V8 replays 1210/1210, documentary metrics 75→103, 14/14 historical specialist carrier identities, no conflict/deletion. Manufacturer review inherited, not independently re-reviewed; no installed fit/IP/EMC, fabrication, terminal/coordinate, native/full or runtime publication credit.",
+    "received": {
+      "LAB": "4c7f1052dd32a8ec418881ef49c6af9a3621dcb3",
+      "SEN": "1a56c9fa8369191c005f1a391db33a6c96318acc",
+      "SEC": "2ba22d4ade1101d8702e69b7f432eaf77419e01b",
+      "SCALE": "0fa94e959236473cd4803208f3e39d21b1eaea9d",
+      "TUTORIAL": "7a01695ebca56869fc7a21757839afe66b913455"
+    }
+  },
+  "previousLaneIntake": {
     "source": "2ba22d4ade1101d8702e69b7f432eaf77419e01b",
     "candidate": "d9eb6e9ddacd2d6cc9b736ced4e3980f6a8bd08e",
     "history": "docs/dts-integration/ANA/history/d9eb6e9ddacd2d6cc9b736ced4e3980f6a8bd08e.json",
@@ -789,73 +816,6 @@
       "LAB": "4c7f1052dd32a8ec418881ef49c6af9a3621dcb3",
       "SEN": "1a56c9fa8369191c005f1a391db33a6c96318acc",
       "SEC": "2ba22d4ade1101d8702e69b7f432eaf77419e01b",
-      "SCALE": "a00ddb8b064d2d8f61a385167b05b7bf66c8d26f",
-      "TUTORIAL": "7a01695ebca56869fc7a21757839afe66b913455"
-    },
-    "partialTUTORIAL": null,
-    "tutorialReceipt": {
-      "source": "7a01695ebca56869fc7a21757839afe66b913455",
-      "scope": "ANA 723 TUTORIAL B86–B93: one exact A23 append, three reversible ANA cache-chain adaptations; 8/8 original V8 regressions 20680/20680, 61/61 ordered layer identities and actual 60 lazy loads in synthetic DOM (9/9 loader checks), 3/3 syntax. Eight previously counted lessons improved, 1656 byId stable; no independent topology/physical/native/full acceptance or runtime publication.",
-      "conflicts": [],
-      "sharedOwnershipResolved": [
-        {
-          "path": "dist/app.js",
-          "base": "ab5de52067b28f1050a228709d9af0c5e20a694a",
-          "ana": "b92f0d228ed89fabd4221173f23f2c2980f08253",
-          "tutorial": "961b4b97a06f51938a07d5101649be1c537233a8",
-          "identicalHunks": 6,
-          "anaAdditionalHunks": 2
-        },
-        {
-          "path": "dist/arduino-library.js",
-          "base": "cda60d36b207d2b96f5fa2d190cc2545e239f7e6",
-          "ana": "42d5d95c283992b319e4e6e7dcea882e5ef1c802",
-          "tutorial": "946241822f515a112e77790925bbc23c3789b4b2",
-          "identicalHunks": 7,
-          "anaAdditionalHunks": 1
-        }
-      ],
-      "reportedSpecialistCandidates": 1212,
-      "sourceBasedAcceptedIncrement": 0,
-      "fullReceipt": false,
-      "sourceCoverage": "B86–B93 exact append; eight existing lessons; 61/61 layer identities; 8 original targeted suites; 60 actual lazy loads; no independent topology acceptance.",
-      "fullReceiptMeaning": "NOT full independent ANA curriculum or release acceptance.",
-      "reportedCountBasis": "Specialist reports 1212/1656 candidate lessons, 444 remaining; no independent topology credit.",
-      "previousReceipt": {
-        "source": "842a0439b2f6730b922c56d8c6d266724557ad3b",
-        "history": "docs/dts-integration/ANA/history/0c0d2309e6d53c37be33e7f4b322a2202f916c26.json"
-      }
-    },
-    "native": "NOT_RUN"
-  },
-  "previousLaneIntake": {
-    "source": "1a56c9fa8369191c005f1a391db33a6c96318acc",
-    "candidate": "5d42e9a3e5a6ffd2177ccbfe0ecc8b11c8a07420",
-    "history": "docs/dts-integration/ANA/history/5d42e9a3e5a6ffd2177ccbfe0ecc8b11c8a07420.json",
-    "exact": 3,
-    "adapted": 0,
-    "anchors": [
-      {
-        "path": "dist/sensor-lab-sen14r23-model.js",
-        "sha": "48f2dfc1e699922a444a7d3a3cb44a22b358ce67",
-        "anchor": "docs/dts-integration/ANA/carriers/5d42e9a3e5a6ffd2177ccbfe0ecc8b11c8a07420/48f2dfc1e699922a444a7d3a3cb44a22b358ce67.blob"
-      },
-      {
-        "path": "dist/sensor-lab-sen14r23.js",
-        "sha": "bbb268ccc1430e1ed7730d87738c5b43899b5bcf",
-        "anchor": "docs/dts-integration/ANA/carriers/5d42e9a3e5a6ffd2177ccbfe0ecc8b11c8a07420/bbb268ccc1430e1ed7730d87738c5b43899b5bcf.blob"
-      },
-      {
-        "path": "tests/sensor-lab-sen14r23-subsequent-ownership.test.cjs",
-        "sha": "877d99972578d4c0f75ba3dac8a398b3391e96cb",
-        "anchor": "docs/dts-integration/ANA/carriers/5d42e9a3e5a6ffd2177ccbfe0ecc8b11c8a07420/877d99972578d4c0f75ba3dac8a398b3391e96cb.blob"
-      }
-    ],
-    "scope": "ANA 725 SEN V139–V143 five-commit cumulative exact intake: 2 runtime replacements, 1 original test addition, no conflict/deletion. Independent 12/12 original V8 suites, 27618/27618 assertions; descriptor admission, terminal replay ownership, source-local status and cache lifetime. Specialist timing improvement inherited, not independently benchmarked. Native/full, physical, unobservable proxies, post-admission mutation, historical V44/V46/Studio source recovery remain open. Runtime not published.",
-    "received": {
-      "LAB": "4c7f1052dd32a8ec418881ef49c6af9a3621dcb3",
-      "SEN": "1a56c9fa8369191c005f1a391db33a6c96318acc",
-      "SEC": "81c046e4677cdaee0f47f61a100bd32350226bc9",
       "SCALE": "a00ddb8b064d2d8f61a385167b05b7bf66c8d26f",
       "TUTORIAL": "7a01695ebca56869fc7a21757839afe66b913455"
     },
