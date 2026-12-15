@@ -1,0 +1,68 @@
+{
+  "schema": "dts-lab-incremental-delta-v1",
+  "base": {
+    "commit": "efb7d490c8ed8991510eb9b7872769fa7272d9a4",
+    "tree": "5aae5cceab990ddcd421eec98275069b1bbef590"
+  },
+  "candidate": {
+    "commit": "6ad2bb3bd3f826bdb7605c5f43983bddda286348",
+    "tree": "937dc35feb37c063304a8ac4e02dff5a275841ca",
+    "parent": "efb7d490c8ed8991510eb9b7872769fa7272d9a4"
+  },
+  "scope": [
+    {
+      "path": "tests/tutorial-labs-edu15-r12-workshop-internal.test.cjs",
+      "before": {
+        "sha": "3d5670e82d51b238098755364327cd3e90aa9094",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "231d9434d5cdb7f299b86eba27df72138408a9d1",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "carrier": "docs/dts-integration/LAB/carriers/6ad2bb3bd3f826bdb7605c5f43983bddda286348/231d9434d5cdb7f299b86eba27df72138408a9d1.blob"
+    }
+  ],
+  "priorPending": [],
+  "cumulativePending": [
+    {
+      "path": "tests/tutorial-labs-edu15-r12-workshop-internal.test.cjs",
+      "before": {
+        "sha": "3d5670e82d51b238098755364327cd3e90aa9094",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "231d9434d5cdb7f299b86eba27df72138408a9d1",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "carrier": "docs/dts-integration/LAB/carriers/6ad2bb3bd3f826bdb7605c5f43983bddda286348/231d9434d5cdb7f299b86eba27df72138408a9d1.blob",
+      "anaBefore": {
+        "sha": "3d5670e82d51b238098755364327cd3e90aa9094",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anaStatus": "exact"
+    }
+  ],
+  "pendingCount": 1,
+  "conflicts": [],
+  "semanticSatisfied": [],
+  "anaChecked": "8f1c3ba3805cad74bdfbe27c9001598930d30ce7",
+  "receivedPrior": "efb7d490c8ed8991510eb9b7872769fa7272d9a4",
+  "features": [
+    "Seven independently executed regression cases for missing, stale, foreign measurement evidence, immutable comparison and three detached controls"
+  ],
+  "integration": {
+    "mode": "exact test only",
+    "runtime": "unchanged",
+    "anaHtml": "c9f640dda2fcae50561682626c637fc32b897ee8"
+  },
+  "recovery": {
+    "originalVariantsPreserved": 89,
+    "alternativeCandidate": "03605a0d7f3a67dcc2cda8ccc169daeba9924869"
+  }
+}
