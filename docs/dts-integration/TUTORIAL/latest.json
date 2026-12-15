@@ -4,18 +4,18 @@
   "owner": "1686 dersin kaynak temelli toplu geliştirilmesi",
   "status": "ADAY",
   "candidate": {
-    "commit": "08da0e250158372f0a8c8d5cddc77107c32cc04e",
-    "tree": "a4d7fb718d2a79522ae20aaeaafa1156b2205fde",
-    "parent": "d4b80a487a28f3d792269e7c67b737116c607bab"
+    "commit": "9a2bc42d6179f1130d7d3cd758089fd27f914bbb",
+    "tree": "f3b5c5849c05f72786f5d581cd746f81da557731",
+    "parent": "08da0e250158372f0a8c8d5cddc77107c32cc04e"
   },
-  "history": "docs/dts-integration/TUTORIAL/history/08da0e250158372f0a8c8d5cddc77107c32cc04e.json",
-  "historyBlob": "1cfab6dbe0807fa5218cbb24b906ec5a26584a1d",
+  "history": "docs/dts-integration/TUTORIAL/history/9a2bc42d6179f1130d7d3cd758089fd27f914bbb.json",
+  "historyBlob": "790903faba7c3966695d2f8d684b849827766688",
   "deltaCount": 80,
   "reportedUniqueDeveloped": 936,
   "actualSourceComparisonChangedCount": 936,
-  "previousCandidate": "d4b80a487a28f3d792269e7c67b737116c607bab",
+  "previousCandidate": "08da0e250158372f0a8c8d5cddc77107c32cc04e",
   "receivedIn": null,
-  "next": "B88: inspect exact digital-logic-apps-src-01, develop/regress/retain; preserve all open gates and PROTOCOL.md; produce short handoff.",
+  "next": "B89: inspect exact digital-logic-apps-src-02, develop/regress/retain; preserve LOCKED, four exact-source bundles, PROTOCOL.md and open gates; short handoff.",
   "incrementalDeltaCount": 1,
   "previousReceivedIn": [],
   "preservation": {
@@ -5440,5 +5440,59 @@
     },
     "next": "B88: inspect exact digital-logic-apps-src-01, develop/regress/retain; preserve all open gates and PROTOCOL.md; produce short handoff.",
     "manifestBlob": "22030f3d53bc5b9c47864031af5ff9740c7c7fe7"
+  },
+  "batch88": {
+    "ids": [],
+    "changedIds": [
+      "digital-logic-apps-src-01"
+    ],
+    "improvedPreviouslyCountedIds": [
+      "digital-logic-apps-src-01"
+    ],
+    "supplementalCandidateCount": 0,
+    "cumulativeSupplementalCandidateCount": 276,
+    "combinedCandidateCount": 1212,
+    "remaining": 444,
+    "sourceBasedAcceptedIncrement": 0,
+    "carrier": "docs/dts-integration/TUTORIAL/carriers/9a2bc42d6179f1130d7d3cd758089fd27f914bbb/db61a25b0b012496f4ce86106daf29a1c1b3256b.blob",
+    "sourceBlob": "db61a25b0b012496f4ce86106daf29a1c1b3256b",
+    "suffixBlob": "d17f83fc9941df569c5385068d895cdde70c0985",
+    "suffixCarrier": "docs/dts-integration/TUTORIAL/carriers/9a2bc42d6179f1130d7d3cd758089fd27f914bbb/d17f83fc9941df569c5385068d895cdde70c0985.suffix.js",
+    "regressionBlob": "cb7e048732263234fedb3aabebf56cfe9213853c",
+    "regressionCarrier": "docs/dts-integration/TUTORIAL/carriers/9a2bc42d6179f1130d7d3cd758089fd27f914bbb/B88-regression.js",
+    "manifest": "docs/dts-integration/TUTORIAL/carriers/9a2bc42d6179f1130d7d3cd758089fd27f914bbb/manifest.json",
+    "manifestBlob": "0f81a5031da1c1d2892e0345131aa9d9321d0a00",
+    "previousHistory": "docs/dts-integration/TUTORIAL/history/08da0e250158372f0a8c8d5cddc77107c32cc04e.json",
+    "previousHistoryBlob": "1cfab6dbe0807fa5218cbb24b906ec5a26584a1d",
+    "orderedV8": "61 layers loaded using four bundles and B87 A23; individual layer SHA identities not independently rechecked",
+    "targetedTotal": "1831/1831 PASS",
+    "checks": "1831/1831 V8 assertions PASS: RED/GREEN, 1655 other byId preserved, all prior target fields except appended explanation preserved, 9 ternary input pairs independently enumerated using Boolean completions, commutativity, observation, comparison, invalid types, freeze, idempotence and 4 graph guards. Exact source concatenation and recursive tree diff separately PASS.",
+    "sourceReference": "Reference-only SN74HC08N AND card: 1 component, 0 wires/junctions. 00/01/10/11 => 0/0/0/1. null denotes unknown, not Z; controlling zero determines output. No electrical threshold, propagation delay, hardware or functional safety claim.",
+    "native": "NOT_RUN",
+    "physical": "NOT_RUN",
+    "browser": "NOT_RUN",
+    "userVisibleUI": "NOT_RUN",
+    "candidateTreeDiff": {
+      "before": 4928,
+      "after": 4928,
+      "nonTreeChanged": [
+        "dist/tutorial-a23-practice-repair.js"
+      ]
+    },
+    "toolEvidence": {
+      "discoveryReadCharacters": 7729675,
+      "regressionExecutedCharacters": 7339521,
+      "suffixCharacters": 2761,
+      "regressionCharacters": 2472,
+      "remoteSourceEqualsBasePlusSuffix": true,
+      "preflight": "16 paths fetched at pinned initial main; individual tree identity crosscheck not completed; two accidental oversized history outputs, avoid repeating"
+    },
+    "anaIntake": {
+      "candidate": "ac8d80f2562f8357823c939f3118aad9b2d1b2bb",
+      "a23": "ddedf2a996f3ee8a6196f823bfb218268cf0a110",
+      "status": "PENDING_EXACT_INTAKE",
+      "previousB87Exact": false
+    },
+    "next": "B89: inspect exact digital-logic-apps-src-02, develop/regress/retain; preserve LOCKED, four exact-source bundles, PROTOCOL.md and open gates; short handoff."
   }
 }
