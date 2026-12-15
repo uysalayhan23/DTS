@@ -1,0 +1,83 @@
+{
+  "schema": "dts-lab-targeted-evidence-v1",
+  "candidate": {
+    "commit": "570a60b372ac746ca6be0ea5bc2d05713479aa2c",
+    "tree": "23e7bedac69a98e2878f7a927d5168d7457d0719",
+    "parent": "b65bc6b85e24297c3615b484ccfdcedffc924ced"
+  },
+  "base": {
+    "commit": "b65bc6b85e24297c3615b484ccfdcedffc924ced",
+    "tree": "20570bf666733783793922d8e61d8062991496fe"
+  },
+  "method": "Actual embedded source and original CJS suites in V8 synthetic DOM/fs/path/assert/URLSearchParams adapters; internal split 51+51, launch 28; duplicated two top-level checks subtracted",
+  "lab": {
+    "passed": 130,
+    "total": 130,
+    "assertions": 1673,
+    "internal": {
+      "passed": 102,
+      "assertions": 1408,
+      "groups": [
+        1166,
+        244
+      ],
+      "duplicateTopLevel": 2
+    },
+    "launch": {
+      "passed": 28,
+      "assertions": 265
+    }
+  },
+  "anaOverlay": {
+    "passed": 130,
+    "total": 130,
+    "assertions": 1673,
+    "executedAgainst": "5d42e9a3e5a6ffd2177ccbfe0ecc8b11c8a07420",
+    "inputIdentityAgainst": "d9eb6e9ddacd2d6cc9b736ced4e3980f6a8bd08e",
+    "source": "f3bb6b495160539833911b72867ebe33accc7aff",
+    "inputBlobs": [
+      "6edd14ee050b10f786053440be9b8f60589e058d",
+      "4f9ad0a4b45f324c8ba71c26a7aca79f61fb0468",
+      "fea48e7eea8f740fdd6ddd1a99ee2509f6f9e191",
+      "9b52c97b2844e62a00306297aabf80225f063383"
+    ],
+    "recipes": 29,
+    "applications": 39,
+    "reverseExact": true,
+    "internal": {
+      "passed": 102,
+      "assertions": 1408,
+      "groups": [
+        1166,
+        244
+      ],
+      "duplicateTopLevel": 2
+    },
+    "launch": {
+      "passed": 28,
+      "assertions": 265
+    }
+  },
+  "features": [
+    "Comparison observes source/position mismatch, latches stale evidence across observed ABA, explicit source recapture or cursor input required; frozen source values in reading",
+    "Operating panel checks host containment and render revision; hides measurement during render; nested reset cannot publish obsolete state; source config included",
+    "Parent download broker checks own save/status controls, current child, pending identity and attached anchor before click; bounded parsed JSON depth/count and finite numbers, rejects forbidden keys; cleanup releases busy guard"
+  ],
+  "newCases": 5,
+  "recovery": {
+    "originalVariantsPreserved": 89,
+    "newOriginalVariants": 0
+  },
+  "optimization": {
+    "protocolRegistryLaneReads": 16,
+    "characters": 689460,
+    "stagedSourceChars": 1299384,
+    "stagedInternalTestChars": 54532,
+    "stagedLaunchTestChars": 20239,
+    "finalGroups": 6,
+    "initialTargetedChecksNotCounted": true
+  },
+  "native": "NOT_RUN",
+  "fullProductRegression": "NOT_RUN",
+  "limitations": "Observed ABA only; unobserved change-and-restore not detectable. Synthetic browser APIs only: actual file download, native iframe/Windows/Edge, full, package/CRC open. Raw JSON simulation, not authenticated. Remaining operating/magnetic input ABA, other panels, adversarial DOM and engineering coverage open."
+}
