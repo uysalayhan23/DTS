@@ -4,28 +4,28 @@
   "owner": "Fiziksel ölçüler, terminal geometrisi, kütüphane ve çalışma uzayı oranları",
   "status": "ADAY",
   "candidate": {
-    "commit": "c848642cd3c2142b910a8d8ec2331f75cb48284a",
-    "tree": "b8c6f89d5c8776293e7cb80ca1c95776c271a389",
-    "parent": "ed69355eee6f17bb4b497389d5b56e5c96701494"
+    "commit": "b1cf1391fcda818ee73ccfb52e6c9a3df021aae7",
+    "tree": "676d641224da7ed3e01eca7b2e01aea61913c22e",
+    "parent": "c848642cd3c2142b910a8d8ec2331f75cb48284a"
   },
   "base": {
     "commit": "b2c7d6534a0427d99fafa1db155d1d89fbbb820f",
     "tree": "076cd1de72c66111366f3b4627f65e412ffe80f4"
   },
-  "history": "docs/dts-integration/SCALE/history/c848642cd3c2142b910a8d8ec2331f75cb48284a.json",
-  "historyBlob": "3b33548892cec7fdf6c695a0e4e2f274c7b7c518",
-  "previousCandidate": "ed69355eee6f17bb4b497389d5b56e5c96701494",
-  "previousHistory": "docs/dts-integration/SCALE/history/ed69355eee6f17bb4b497389d5b56e5c96701494.json",
+  "history": "docs/dts-integration/SCALE/history/b1cf1391fcda818ee73ccfb52e6c9a3df021aae7.json",
+  "historyBlob": "c45499e682e41575973c554efdcd911849234aa9",
+  "previousCandidate": "c848642cd3c2142b910a8d8ec2331f75cb48284a",
+  "previousHistory": "docs/dts-integration/SCALE/history/c848642cd3c2142b910a8d8ec2331f75cb48284a.json",
   "deltaCount": 14,
   "delta": {
-    "path": "docs/dts-integration/SCALE/carriers/c848642cd3c2142b910a8d8ec2331f75cb48284a/manifest.json",
-    "blob": "20a27dfa983cb79cc29aabc1baad79bcc7601291"
+    "path": "docs/dts-integration/SCALE/carriers/b1cf1391fcda818ee73ccfb52e6c9a3df021aae7/manifest.json",
+    "blob": "45a369cb8fd9e08ba62a99b3748bbc12342c7ffa"
   },
   "preservation": {
-    "manifest": "docs/dts-integration/SCALE/carriers/c848642cd3c2142b910a8d8ec2331f75cb48284a/manifest.json",
-    "previousManifest": "docs/dts-integration/SCALE/carriers/ed69355eee6f17bb4b497389d5b56e5c96701494/manifest.json",
-    "scope": "14 cumulative exact carrier entries; B164 one physical-metadata update; previous anchors/history retained."
+    "manifest": "docs/dts-integration/SCALE/carriers/b1cf1391fcda818ee73ccfb52e6c9a3df021aae7/manifest.json",
+    "previousManifest": "docs/dts-integration/SCALE/carriers/c848642cd3c2142b910a8d8ec2331f75cb48284a/manifest.json",
+    "scope": "14 cumulative exact carrier entries; B165 one physical-metadata update; previous anchors/history retained."
   },
-  "scope": "B164: Rittal SK 3118.000 hygrostat; 2026-11-24 manufacturer PDF p2 actual image reviewed; 2018-05-29 manufacturer PDF p2 extracted text corroborates 71 x 71 x 33.5 mm, 35 mm rail (EN 50 022 as printed), vertical/horizontal and adapter mounting, 50–100% RH and approx. 4% switching difference. 2019 extracted text also agrees on geometry but both archive screenshots failed. Catalogue 33 p396 lists SK 3241.100 accessory. Independent front/side rectangles and rail ruler, four metrics with explicit differing source review status, 2 scene units/mm. No terminal coordinates, electrical compatibility, mounting datum, rail fit or fabrication approval. 132/132 targeted V8 PASS; native/full NOT_RUN.",
-  "next": "B165: independent manufacturer-backed geometry or evidenced historical recovery; ANA B161–B164 intake, terminal consistency, archive visual re-verification and native/full/package gates open. LOCKED."
+  "scope": "B165: Rittal SK 3120.200 speed controller; 2026-04-22 manufacturer PDF p2 and official manual p10 visually confirm 105 x 90.5 x 60.2 mm, 35 mm rail EN 50 022, 20–55 °C, 100–230 V, 300 W, 2 A, 1.80 m NTC sensor. Manual p9 figure 2 visually confirms independent 20 mm head length, diameters 7.8 and 5.9 mm; 1800 mm total callout not rendered as installed route. Catalogue 33 p396 exact SK 3241.100 accessory. Single-phase AC only, manual two-pole, no EC motors. Two nominal envelopes, independent rail/head rulers and diameter circles, seven source-specific metrics, 2 scene/mm. No terminal coordinates, installed route, electrical approval, datum, fit or fabrication credit. 141/141 targeted V8 PASS; native/full NOT_RUN.",
+  "next": "B166: independent manufacturer-backed geometry or evidenced historical recovery; ANA intake, terminal consistency, archive visual re-verification and native/full/package gates open. LOCKED."
 }
