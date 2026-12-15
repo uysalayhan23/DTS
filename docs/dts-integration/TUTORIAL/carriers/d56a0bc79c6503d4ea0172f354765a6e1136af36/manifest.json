@@ -1,0 +1,74 @@
+{
+  "schema": "dts-tutorial-carrier-v1",
+  "lane": "TUTORIAL",
+  "candidate": {
+    "commit": "d56a0bc79c6503d4ea0172f354765a6e1136af36",
+    "tree": "81c78395a223bb57220dfd39c6939bf2c40b1d1b",
+    "parent": "6661254e3728ebea64aec74c61b53fe4891bef11"
+  },
+  "entries": [
+    {
+      "path": "dist/tutorial-b119-control-diagram-source.js",
+      "sha": "d965d6cafb4e70146ea59b7b54a4e5448f090d9a",
+      "mode": "100644",
+      "type": "blob",
+      "carrier": "docs/dts-integration/TUTORIAL/carriers/d56a0bc79c6503d4ea0172f354765a6e1136af36/d965d6cafb4e70146ea59b7b54a4e5448f090d9a.blob"
+    },
+    {
+      "path": "dist/tutorial-mode.js",
+      "sha": "8ad4c0b2979d8b872421186b049b612af439d479",
+      "mode": "100644",
+      "type": "blob",
+      "carrier": "docs/dts-integration/TUTORIAL/carriers/d56a0bc79c6503d4ea0172f354765a6e1136af36/8ad4c0b2979d8b872421186b049b612af439d479.blob"
+    },
+    {
+      "path": "dist/tutorial-bootstrap.js",
+      "sha": "3c665dd12f1caf367e3991418c77f36991eca272",
+      "mode": "100644",
+      "type": "blob",
+      "carrier": "docs/dts-integration/TUTORIAL/carriers/d56a0bc79c6503d4ea0172f354765a6e1136af36/3c665dd12f1caf367e3991418c77f36991eca272.blob"
+    },
+    {
+      "path": "dist/index.html",
+      "sha": "0911f63814f7efe317f424583ddf819d17119a71",
+      "mode": "100644",
+      "type": "blob",
+      "carrier": "docs/dts-integration/TUTORIAL/carriers/d56a0bc79c6503d4ea0172f354765a6e1136af36/0911f63814f7efe317f424583ddf819d17119a71.blob"
+    }
+  ],
+  "previousHistory": "docs/dts-integration/TUTORIAL/history/6661254e3728ebea64aec74c61b53fe4891bef11.json",
+  "previousHistoryBlob": "5818ad870fb04c832846ed835d648e870feb3c91",
+  "backlog": "docs/dts-integration/TUTORIAL/carriers/d56a0bc79c6503d4ea0172f354765a6e1136af36/B119-backlog.json",
+  "backlogBlob": "2cdd3f4f7a36147565a62d22e90953a358ca41cd",
+  "checks": {
+    "assertions": 2339,
+    "idealScenarios": 58,
+    "previousB115B118Scenarios": 198,
+    "truthTableCases": 96,
+    "priorApiIdentity": 64,
+    "registryById": 1656,
+    "unchangedOther": 1640,
+    "executedPriorLayers": 10,
+    "fullSourceLayers": 81,
+    "fullOrderedReplay": "NOT_RUN",
+    "candidateReadback": "4/4 PASS",
+    "syntax": "mode/bootstrap/source",
+    "idempotence": "PASS",
+    "native": "NOT_RUN",
+    "browser": "NOT_RUN",
+    "physical": "NOT_RUN",
+    "sourcePage": "NOT_RUN",
+    "fullProduct": "NOT_RUN",
+    "limitations": [
+      "Ten actual prior curriculum layers + B119 replay, not full ordered execution.",
+      "Existing diagrams retained; ideal logic exercises, not physical wiring or operational approvals.",
+      "Zero final acceptance increment. 1655 array / 1656 byId discrepancy remains."
+    ]
+  },
+  "anaPriorReceipt": {
+    "source": "edb1bbeaed04dc2d4786d9d2e6e6cd5a321d5b8e",
+    "candidate": "d6f484c40482e3b86e96d6064fde03476a644004",
+    "B116B117B118B119": "PENDING unless later ANA readback"
+  },
+  "open": "Full ordered replay; ANA intake; full/native/physical/source-page gates"
+}
