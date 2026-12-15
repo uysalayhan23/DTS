@@ -4,29 +4,29 @@
   "owner": "Motorlar ve transformatörler: deney, model, CGI ve pedagojik kaynaklar",
   "status": "ADAY",
   "candidate": {
-    "commit": "45f6b95c277d1a57e6a4728616710732dcd2eb25",
-    "tree": "f35e63e1fbe9f8023e1cdbf4dc5164a10264467a",
-    "parent": "a93b1430fb93c3fa5dd9c2384e19bcc970b5465b"
+    "commit": "ae82d0028a94ef8812c14c2f4f45a50b037ffe70",
+    "tree": "6c079b3dc0b8296786de3538883127ddcac27fe8",
+    "parent": "45f6b95c277d1a57e6a4728616710732dcd2eb25"
   },
-  "history": "docs/dts-integration/LAB/history/45f6b95c277d1a57e6a4728616710732dcd2eb25.json",
-  "previousCandidate": "a93b1430fb93c3fa5dd9c2384e19bcc970b5465b",
+  "history": "docs/dts-integration/LAB/history/ae82d0028a94ef8812c14c2f4f45a50b037ffe70.json",
+  "previousCandidate": "45f6b95c277d1a57e6a4728616710732dcd2eb25",
   "previousReceivedIn": "4c7f1052dd32a8ec418881ef49c6af9a3621dcb3",
   "previousK4DeltaCount": 62,
   "incrementalDeltaCount": 2,
   "deltaCount": 3,
   "delta": {
-    "path": "docs/dts-integration/LAB/carriers/45f6b95c277d1a57e6a4728616710732dcd2eb25/delta.json",
-    "blob": "e93803d62e803f07212db0601a63127425c463af",
+    "path": "docs/dts-integration/LAB/carriers/ae82d0028a94ef8812c14c2f4f45a50b037ffe70/delta.json",
+    "blob": "12e1538c3883d81403f3b4303b9494184f1f82bb",
     "count": 2,
     "pendingCount": 3
   },
   "preservation": {
     "archive": "DTS-LAB-Gecmis-Kazanimlar-R11-R12-Kurtarma.zip",
     "sha256": "532d25e3ab08e7cf0362cd51b4ac1546aabc4402c21d619b1e06fe525194fde8",
-    "locator": "docs/dts-integration/LAB/carriers/45f6b95c277d1a57e6a4728616710732dcd2eb25/manifest.json",
-    "manifestBlob": "5662a9302a0f1b0dff95cf04f7ead5a45c3d9c8a",
+    "locator": "docs/dts-integration/LAB/carriers/ae82d0028a94ef8812c14c2f4f45a50b037ffe70/manifest.json",
+    "manifestBlob": "caaca05793b0398f0aecc3e11ab77087cdbaa106",
     "individualOriginalVariants": 89,
-    "previousManifest": "docs/dts-integration/LAB/carriers/a93b1430fb93c3fa5dd9c2384e19bcc970b5465b/manifest.json",
+    "previousManifest": "docs/dts-integration/LAB/carriers/45f6b95c277d1a57e6a4728616710732dcd2eb25/manifest.json",
     "readback": "Verify remote after expected-HEAD update"
   },
   "receivedIn": null,
@@ -89,16 +89,17 @@
     "Motor exception 13/13 current, prior fail-closed and Causal 19/19 targeted synthetic PASS; combined/full/native and ANA overlay NOT_RUN",
     "Raw evidence ownership 2/2, 17/17 V8 synthetic PASS; full/native and independent ANA overlay NOT_RUN",
     "Torque-slip engineering integrity 185/185 V8 targeted PASS; full/native and independent ANA overlay NOT_RUN",
-    "Transformer characteristic 309/309 V8 targeted PASS; full/native and independent ANA overlay NOT_RUN"
+    "Transformer characteristic 309/309 V8 targeted PASS; full/native and independent ANA overlay NOT_RUN",
+    "Transformer virtual tests 416/416 new + 494/494 prior V8 targeted PASS; full/native and independent ANA overlay NOT_RUN"
   ],
   "pendingCount": 3,
   "evidence": {
-    "path": "docs/dts-integration/LAB/carriers/45f6b95c277d1a57e6a4728616710732dcd2eb25/evidence.json",
-    "blob": "b22d1ed4dd4f4bc2d3b882ead14352bf4a45f928"
+    "path": "docs/dts-integration/LAB/carriers/ae82d0028a94ef8812c14c2f4f45a50b037ffe70/evidence.json",
+    "blob": "b9831b6be16aa1405bde34080de532b050e55190"
   },
   "delivery": {
-    "expectedMain": "51d45fa03e44870a5cedadf90b0eaab048c0b4f1",
-    "expectedMainTree": "ca6b6e29030bb546a8d8b19ab621e5be7064a49a",
+    "expectedMain": "26c8f0e8acb65ea667eda4131ef0a9fce49a56ce",
+    "expectedMainTree": "4781267ecc04170f7408fe43b70ee3e58417dc51",
     "mode": "metadata-only",
     "force": false
   }
