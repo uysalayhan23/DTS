@@ -1,7 +1,7 @@
 {
   "schema": "dts-acceptance-v1",
   "owner": "ANA",
-  "candidate": "d1461db3c82dbcc5a6add3d5cb9b51351d44c5d1",
+  "candidate": "ac8d80f2562f8357823c939f3118aad9b2d1b2bb",
   "historical": {
     "R60": "isolated Windows 10/10; see qa/ana-r60-remote/R60-FINAL-ACCEPTANCE.md",
     "LAB": "13755 historical targeted"
@@ -2850,6 +2850,27 @@
       "reverseCacheExact": true,
       "initialPreparationFailure": "inspector window adapter corrected; terminal scale consistency dependencies exceeded tool limit, NOT_RUN",
       "engine": "V8 actual adjacent-source replays and final original inspector with window/synthetic DOM adapter"
+    },
+    "tutorial718": {
+      "assertions": 36505,
+      "passedAssertions": 36505,
+      "structural": 1691,
+      "staged": [
+        4780,
+        26927,
+        3034
+      ],
+      "orderedLoader": 73,
+      "layerIdentities": 61,
+      "orderedLazyLoads": 60,
+      "readUTF16CharsAcrossSuccessfulGroups": 31398288,
+      "readScope": "successful test groups and adaptation; excludes preflight",
+      "engine": "V8 actual ordered sources, retained B83–B85 replays, extracted actual loader body with synthetic loadScript",
+      "originalB81B82": "NOT_RUN",
+      "native": "NOT_RUN",
+      "exactFinalReplay": true,
+      "treeBlobCount": 5641,
+      "treeMismatch": 0
     }
   },
   "gates": {
