@@ -4,18 +4,18 @@
   "owner": "1686 dersin kaynak temelli toplu geliştirilmesi",
   "status": "ADAY",
   "candidate": {
-    "commit": "793882f48be8812845822010bb86dcc342d602ba",
-    "tree": "8f58377605c8a1c7c7f827fd00cc8101ffe035f1",
-    "parent": "595c0df1ae6f201845e2057670908107d3b41c28"
+    "commit": "1447fb623fdadca2e5ea6d2b5fd0bf8257f3add0",
+    "tree": "63e35cbfaa1041c80fa8a89b74ee0c942935e5ac",
+    "parent": "793882f48be8812845822010bb86dcc342d602ba"
   },
-  "history": "docs/dts-integration/TUTORIAL/history/793882f48be8812845822010bb86dcc342d602ba.json",
-  "historyBlob": "0e373b57ecea0d517b4f6a1d51670b9a423be2b3",
-  "deltaCount": 84,
+  "history": "docs/dts-integration/TUTORIAL/history/1447fb623fdadca2e5ea6d2b5fd0bf8257f3add0.json",
+  "historyBlob": "e960d035ddbc25b6fdf82feb851db1cf4ed54bd4",
+  "deltaCount": 85,
   "reportedUniqueDeveloped": 936,
   "actualSourceComparisonChangedCount": 936,
-  "previousCandidate": "595c0df1ae6f201845e2057670908107d3b41c28",
+  "previousCandidate": "793882f48be8812845822010bb86dcc342d602ba",
   "receivedIn": null,
-  "next": "B101 next 10–20 genuinely uncounted source lessons from B100 exact remaining 428 list; prioritize motor-start-speed/motor-sequence source group. Preserve B100 standalone source/guarded cache chain, B99 A23, 4 exact bundles, NİHAİ LOCKED, PROTOCOL.md and all open gates. No recount or unnecessary old lesson loops.",
+  "next": "Complete exact 63-layer loader replay (62 prior + B101) and ANA intake; resolve 3 excluded motor source mismatches; continue next 10–20 backlog IDs.",
   "incrementalDeltaCount": 4,
   "previousReceivedIn": [],
   "preservation": {
@@ -6183,5 +6183,72 @@
     "physical": "NOT_RUN",
     "browser": "NOT_RUN",
     "next": "B101 next 10–20 genuinely uncounted source lessons from B100 exact remaining 428 list; prioritize motor-start-speed/motor-sequence source group. Preserve B100 standalone source/guarded cache chain, B99 A23, 4 exact bundles, NİHAİ LOCKED, PROTOCOL.md and all open gates. No recount or unnecessary old lesson loops."
+  },
+  "batch101": {
+    "ids": [
+      "motor-start-speed-src-01",
+      "motor-start-speed-src-02",
+      "motor-start-speed-src-03",
+      "motor-start-speed-src-12",
+      "motor-sequence-src-01",
+      "motor-sequence-src-02",
+      "motor-sequence-src-04",
+      "motor-sequence-src-05",
+      "motor-sequence-src-06",
+      "motor-sequence-src-09",
+      "motor-sequence-src-10"
+    ],
+    "changedIds": [
+      "motor-start-speed-src-01",
+      "motor-start-speed-src-02",
+      "motor-start-speed-src-03",
+      "motor-start-speed-src-12",
+      "motor-sequence-src-01",
+      "motor-sequence-src-02",
+      "motor-sequence-src-04",
+      "motor-sequence-src-05",
+      "motor-sequence-src-06",
+      "motor-sequence-src-09",
+      "motor-sequence-src-10"
+    ],
+    "improvedPreviouslyCountedIds": [],
+    "supplementalCandidateCount": 11,
+    "cumulativeSupplementalCandidateCount": 303,
+    "combinedCandidateCount": 1239,
+    "remaining": 417,
+    "sourceBasedAcceptedIncrement": 0,
+    "carrier": "docs/dts-integration/TUTORIAL/carriers/1447fb623fdadca2e5ea6d2b5fd0bf8257f3add0/22a2e41dee2552ee102dfb715465c65970f1f738.blob",
+    "sourceBlob": "22a2e41dee2552ee102dfb715465c65970f1f738",
+    "regressionBlob": "71aa991761bc28efc19132fb73061ce731eb39ac",
+    "regressionCarrier": "docs/dts-integration/TUTORIAL/carriers/1447fb623fdadca2e5ea6d2b5fd0bf8257f3add0/B101-regression.js",
+    "manifest": "docs/dts-integration/TUTORIAL/carriers/1447fb623fdadca2e5ea6d2b5fd0bf8257f3add0/manifest.json",
+    "manifestBlob": "0eee7a01245f1fe4b8f86e51d192d8d4cb90b2b9",
+    "previousHistory": "docs/dts-integration/TUTORIAL/history/793882f48be8812845822010bb86dcc342d602ba.json",
+    "previousHistoryBlob": "0e373b57ecea0d517b4f6a1d51670b9a423be2b3",
+    "backlog": "docs/dts-integration/TUTORIAL/carriers/1447fb623fdadca2e5ea6d2b5fd0bf8257f3add0/B101-backlog.json",
+    "backlogBlob": "c8578ae435daa44ea601a1e10d363f30ea6f264d",
+    "checks": {
+      "environment": "V8 new Function on 7 actual B100 source layers (tutorial-lessons, expanded, outline, pedagogy, motor-batch-k, curriculum, B100); NOT complete ordered 62-layer replay",
+      "assertions": 1842,
+      "scenarios": 46,
+      "results": "PASS targeted only",
+      "unchangedOther": 1645,
+      "syntax": 3,
+      "reversibleRecipes": 3,
+      "limitations": [
+        "Tool call limit prevented full 62-layer replay; exact final loader compatibility not yet established",
+        "No Node/native/Windows/Edge or physical acceptance",
+        "NİHAİ LOCKED raw revalidation pending; prior evidence retained",
+        "Excluded sequence 03: title reverse direction not supported by phase graph; 07: master gate gap on forward request; 08: generic DOL instead of original problem",
+        "Original textbook pages not independently reverified; actual application graphs only"
+      ],
+      "ana": {
+        "candidate": "7bab886359d652c6437c90cdb8d42dfc8498e4cd",
+        "status": "B93 last exact TUTORIAL receipt; B94-B101 pending",
+        "mainAtHandoff": "46c4ab439e81c5cbb3068ddbac78453a07180f90"
+      }
+    },
+    "fullLoader": "BLOCKED_TOOL_CALL_LIMIT",
+    "native": "NOT_RUN"
   }
 }
