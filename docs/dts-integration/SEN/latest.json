@@ -4,26 +4,26 @@
   "owner": "Sensör mühendisliği, deneyler, modeller, CGI",
   "status": "ADAY",
   "candidate": {
-    "commit": "3d3e4312d5b3e9b86c65c0232e9b194b559e36ca",
-    "tree": "32ac373ce629342012fac75b8d20977813a5866c",
-    "parent": "8481db2e00155eb075790a31581eecd4e0c38c2d"
+    "commit": "8232a998955624a95fc4b0a49ab3339f97cffc08",
+    "tree": "e45d938fda84c879bc6d3a481f38869990649ca7",
+    "parent": "3d3e4312d5b3e9b86c65c0232e9b194b559e36ca"
   },
   "base": {
-    "commit": "8481db2e00155eb075790a31581eecd4e0c38c2d",
-    "tree": "42e754767361fb96bdf3f9042c46bc530afa0e4e"
+    "commit": "3d3e4312d5b3e9b86c65c0232e9b194b559e36ca",
+    "tree": "32ac373ce629342012fac75b8d20977813a5866c"
   },
-  "previousCandidate": "8481db2e00155eb075790a31581eecd4e0c38c2d",
-  "previousHistory": "docs/dts-integration/SEN/history/8481db2e00155eb075790a31581eecd4e0c38c2d.json",
-  "history": "docs/dts-integration/SEN/history/3d3e4312d5b3e9b86c65c0232e9b194b559e36ca.json",
-  "historyBlob": "0bb97a67502b748f597607b33f077e160b28b1ed",
-  "deltaCount": 10,
-  "deltaBlob": "221ba1fc9ab8166c72a742abcf1e95944fba837c",
-  "cumulativePendingCount": 10,
-  "receivedPreviousIn": null,
-  "scope": "V135 causal clock corroboration, collision metadata and terminal reference evidence; 11 suites 46452 checks; remaining gates open",
+  "previousCandidate": "3d3e4312d5b3e9b86c65c0232e9b194b559e36ca",
+  "previousHistory": "docs/dts-integration/SEN/history/3d3e4312d5b3e9b86c65c0232e9b194b559e36ca.json",
+  "history": "docs/dts-integration/SEN/history/8232a998955624a95fc4b0a49ab3339f97cffc08.json",
+  "historyBlob": "830f9f383ec64cd8e18512887967e84248e41c0e",
+  "deltaCount": 2,
+  "deltaBlob": "a11ab2191b3f24826c94933eba5edbde7875f130",
+  "cumulativePendingCount": 2,
+  "receivedPreviousIn": "8f1c3ba3805cad74bdfbe27c9001598930d30ce7",
+  "scope": "V136 terminal subsequent reference evidence and nonnumerical clock corroboration; 9 suites 32516 checks; collision semantic scope remains open",
   "preservation": {
-    "manifest": "docs/dts-integration/SEN/carriers/3d3e4312d5b3e9b86c65c0232e9b194b559e36ca/manifest.json",
-    "manifestBlob": "221ba1fc9ab8166c72a742abcf1e95944fba837c",
+    "manifest": "docs/dts-integration/SEN/carriers/8232a998955624a95fc4b0a49ab3339f97cffc08/manifest.json",
+    "manifestBlob": "a11ab2191b3f24826c94933eba5edbde7875f130",
     "historicalCarrier": "docs/dts-integration/SEN/carriers/v48-original-html-recovery/manifest.json",
     "historicalCarrierBlob": "baed38b0a517acb1afc6141d3b612d599c551544",
     "v46Archive": "DTS-SEN-V46-Gecmis-Kazanimlar-Kurtarma.zip",
@@ -31,16 +31,17 @@
     "v46Readback": "NOT_VERIFIED",
     "sourceManifest": "docs/sen-recovery/candidates/r68-r16/manifest.json",
     "sourceManifestBlob": "4449627aedcd25db80687b264ee0ae2b1b5d48bc",
-    "previousManifest": "docs/dts-integration/SEN/carriers/8481db2e00155eb075790a31581eecd4e0c38c2d/manifest.json",
-    "previousManifestBlob": "5abb0b0b77fe8aded995160bf91e95495a3feabc"
+    "previousManifest": "docs/dts-integration/SEN/carriers/3d3e4312d5b3e9b86c65c0232e9b194b559e36ca/manifest.json",
+    "previousManifestBlob": "221ba1fc9ab8166c72a742abcf1e95944fba837c"
   },
   "openGates": [
-    "Original independent V44/V46 and full Studio archive bytes/inventory unavailable; 23+23 mapping incomplete, 240 catalog and 154 physical records open",
-    "Native Node, Windows/Edge, Q1–Q4, full regression/check/gate/package/CRC NOT_RUN",
-    "ANA intake and final publication open; prior evidence preserved through previousHistory"
+    "Independent V44/V46 and full Studio archive bytes/inventory unavailable; 23+23 mapping incomplete, 240 catalog, 154 physical records open",
+    "Native Node/Windows/Edge, Q1–Q4, full regression/check/gate/package/CRC NOT_RUN; source-evidence missing HTML adapter, cross-version suites not completed",
+    "CollisionRelation explicit default argument is semantically unchanged; target-scoped uncertainty development remains open; terminal subsequent UI not added",
+    "ANA V136 intake and final publication open"
   ],
-  "next": "V136 distinguish post-decision reference evidence within horizon from decision-time evidence, tighten collision metadata uncertainty and clock support for nonnumerical decisions, run untested related regressions and check ANA receipt. LOCKED.",
-  "incrementalDeltaCount": 3,
+  "next": "Complete target-scoped collision metadata uncertainty with genuine semantic delta, terminal subsequent UI and remaining regression dependencies; verify ANA receipt; LOCKED.",
+  "incrementalDeltaCount": 2,
   "policy": {
     "path": "docs/dts-integration/SEN/CONTEXT_OPTIMIZATION_V1_1.md",
     "blob": "f9079803e9a37db5e86e68d9f54c0b3bf2bab81f"

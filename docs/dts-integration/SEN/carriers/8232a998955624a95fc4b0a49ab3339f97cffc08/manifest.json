@@ -1,0 +1,205 @@
+{
+  "schema": "dts-sen-carrier-v1",
+  "candidate": {
+    "commit": "8232a998955624a95fc4b0a49ab3339f97cffc08",
+    "tree": "e45d938fda84c879bc6d3a481f38869990649ca7",
+    "parent": "3d3e4312d5b3e9b86c65c0232e9b194b559e36ca"
+  },
+  "base": {
+    "commit": "3d3e4312d5b3e9b86c65c0232e9b194b559e36ca",
+    "tree": "32ac373ce629342012fac75b8d20977813a5866c"
+  },
+  "entries": [
+    {
+      "path": "dist/sensor-lab-sen14r23-model.js",
+      "before": {
+        "sha": "28bf83b291bfe6f9567189d1862288a2a529454a",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "f857e7b6016293d11a2d8bb7bead3dc21a285d39",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anchor": "docs/dts-integration/SEN/carriers/8232a998955624a95fc4b0a49ab3339f97cffc08/f857e7b6016293d11a2d8bb7bead3dc21a285d39.blob",
+      "sha256": "3bc37a855639a14bb48e93d89092e69f21f9f24d5da61cf4d66d170e6bfca365"
+    },
+    {
+      "path": "tests/sensor-lab-sen14r23-post-decision-evidence.test.cjs",
+      "before": null,
+      "after": {
+        "sha": "4a42eef2e65e188144421dd81b17d0fa2db1644e",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anchor": "docs/dts-integration/SEN/carriers/8232a998955624a95fc4b0a49ab3339f97cffc08/4a42eef2e65e188144421dd81b17d0fa2db1644e.blob",
+      "sha256": "85a956673be01099ba6b96ac546a4bfadb0c1a89aab82fe5df61d79d2e09c6e9"
+    }
+  ],
+  "incremental": [
+    {
+      "path": "dist/sensor-lab-sen14r23-model.js",
+      "before": {
+        "sha": "28bf83b291bfe6f9567189d1862288a2a529454a",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "f857e7b6016293d11a2d8bb7bead3dc21a285d39",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anchor": "docs/dts-integration/SEN/carriers/8232a998955624a95fc4b0a49ab3339f97cffc08/f857e7b6016293d11a2d8bb7bead3dc21a285d39.blob",
+      "sha256": "3bc37a855639a14bb48e93d89092e69f21f9f24d5da61cf4d66d170e6bfca365"
+    },
+    {
+      "path": "tests/sensor-lab-sen14r23-post-decision-evidence.test.cjs",
+      "before": null,
+      "after": {
+        "sha": "4a42eef2e65e188144421dd81b17d0fa2db1644e",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anchor": "docs/dts-integration/SEN/carriers/8232a998955624a95fc4b0a49ab3339f97cffc08/4a42eef2e65e188144421dd81b17d0fa2db1644e.blob",
+      "sha256": "85a956673be01099ba6b96ac546a4bfadb0c1a89aab82fe5df61d79d2e09c6e9"
+    }
+  ],
+  "incrementalCount": 2,
+  "cumulativePendingCount": 2,
+  "previousReceipt": {
+    "candidate": "3d3e4312d5b3e9b86c65c0232e9b194b559e36ca",
+    "checkedIn": "8f1c3ba3805cad74bdfbe27c9001598930d30ce7",
+    "exact": 10,
+    "total": 10,
+    "entries": [
+      {
+        "path": "dist/sensor-lab-sen14r18-model.js",
+        "actual": "9b12f6c66366d4769026c5b887c899a1845a0670",
+        "received": true,
+        "pending": false
+      },
+      {
+        "path": "dist/sensor-lab-sen14r19-model.js",
+        "actual": "4c61044c9d0e17bd799ac23055509c534e959105",
+        "received": true,
+        "pending": false
+      },
+      {
+        "path": "dist/sensor-lab-sen14r23-model.js",
+        "actual": "28bf83b291bfe6f9567189d1862288a2a529454a",
+        "received": true,
+        "pending": false
+      },
+      {
+        "path": "dist/sensor-lab-sen14r23.js",
+        "actual": "e741b2976ed638226bf8a70e881e2258d887dd48",
+        "received": true,
+        "pending": false
+      },
+      {
+        "path": "dist/sensor-lab-sen14r17-model.js",
+        "actual": "9b7219300802d16a4fe641aed16d98d874d80599",
+        "received": true,
+        "pending": false
+      },
+      {
+        "path": "tests/sensor-lab-sen14r23-horizon-overlap.test.cjs",
+        "actual": "4ac75acffbd9faf98bfd46c7190eafb98f2fa3ed",
+        "received": true,
+        "pending": false
+      },
+      {
+        "path": "tests/sensor-lab-sen14r23-terminal-chronology.test.cjs",
+        "actual": "ea64821e8782403d093d05a2f0ce6c8bf2b95c83",
+        "received": true,
+        "pending": false
+      },
+      {
+        "path": "tests/sensor-lab-sen14r23-clock-owner.test.cjs",
+        "actual": "c0067e4dbe8038b4bdd60d7a2204a2eb7b01cb23",
+        "received": true,
+        "pending": false
+      },
+      {
+        "path": "tests/sensor-lab-sen14r23-variant-integrity.test.cjs",
+        "actual": "a4b14337681077d5ad6d7cae3353e811899e93a4",
+        "received": true,
+        "pending": false
+      },
+      {
+        "path": "tests/sensor-lab-sen14r23-temporal-evidence.test.cjs",
+        "actual": "ab85042d4778f3468121429c7aef089901a13ec4",
+        "received": true,
+        "pending": false
+      }
+    ]
+  },
+  "pendingBase": {
+    "commit": "3d3e4312d5b3e9b86c65c0232e9b194b559e36ca",
+    "tree": "32ac373ce629342012fac75b8d20977813a5866c"
+  },
+  "previousManifest": "docs/dts-integration/SEN/carriers/3d3e4312d5b3e9b86c65c0232e9b194b559e36ca/manifest.json",
+  "policy": {
+    "note": "Final LOCKED user protocol governs; historical V1.1 superseded."
+  },
+  "verification": {
+    "suites": [
+      {
+        "path": "tests/sensor-lab-sen14r23-temporal-evidence.test.cjs",
+        "checks": 46
+      },
+      {
+        "path": "tests/sensor-lab-sen14r23-variant-integrity.test.cjs",
+        "checks": 36
+      },
+      {
+        "path": "tests/sensor-lab-sen14r23-clock-owner.test.cjs",
+        "checks": 72
+      },
+      {
+        "path": "tests/sensor-lab-sen14r23-terminal-chronology.test.cjs",
+        "checks": 128
+      },
+      {
+        "path": "tests/sensor-lab-sen14r23-horizon-overlap.test.cjs",
+        "checks": 85
+      },
+      {
+        "path": "tests/sensor-lab-sen14r23-post-decision-evidence.test.cjs",
+        "checks": 32
+      },
+      {
+        "path": "tests/sensor-lab-sen14r23-shared-provenance.test.cjs",
+        "checks": 403
+      },
+      {
+        "path": "tests/sensor-lab-sen14r23-packet-proof.test.cjs",
+        "checks": 17862
+      },
+      {
+        "path": "tests/sensor-lab-sen14r23-reference-budget.test.cjs",
+        "checks": 13852
+      }
+    ],
+    "coreAssertions": 32516,
+    "newCases": [
+      "Nonnumeric clock corroboration requires explicit null value and bound/bt/u, rejects contradictory asymmetry flag",
+      "Terminal subsequent reference evidence within horizon is isolated from decision-time vote; late quality block test and horizon exclusion"
+    ],
+    "method": "Exact model blob in V8 CommonJS with synthetic DOM/fs/path/assert adapters. Groups 16/150994, 19/166876, 14/125983, 19/157798 source characters. Suite-reported totals, 9 successful suites; source-evidence failed before assertion due missing HTML dependency. No native/physical acceptance.",
+    "limitations": [
+      "Independent V44/V46 and full Studio archive bytes/inventory unavailable; 23+23 mapping incomplete, 240 catalog, 154 physical records open",
+      "Native Node/Windows/Edge, Q1–Q4, full regression/check/gate/package/CRC NOT_RUN; source-evidence missing HTML adapter, cross-version suites not completed",
+      "CollisionRelation explicit default argument is semantically unchanged; target-scoped uncertainty development remains open; terminal subsequent UI not added",
+      "ANA V136 intake and final publication open"
+    ]
+  },
+  "openGates": [
+    "Independent V44/V46 and full Studio archive bytes/inventory unavailable; 23+23 mapping incomplete, 240 catalog, 154 physical records open",
+    "Native Node/Windows/Edge, Q1–Q4, full regression/check/gate/package/CRC NOT_RUN; source-evidence missing HTML adapter, cross-version suites not completed",
+    "CollisionRelation explicit default argument is semantically unchanged; target-scoped uncertainty development remains open; terminal subsequent UI not added",
+    "ANA V136 intake and final publication open"
+  ],
+  "next": "Complete target-scoped collision metadata uncertainty with genuine semantic delta, terminal subsequent UI and remaining regression dependencies; verify ANA receipt; LOCKED."
+}
