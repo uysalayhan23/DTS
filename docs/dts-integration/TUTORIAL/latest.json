@@ -4,18 +4,18 @@
   "owner": "1686 dersin kaynak temelli toplu geliştirilmesi",
   "status": "ADAY",
   "candidate": {
-    "commit": "842a0439b2f6730b922c56d8c6d266724557ad3b",
-    "tree": "5b88ed62f4f9bf8c05f3c663fca2e5c4e2a40a32",
-    "parent": "32d86ad297a212b20eff83b6d114b4ce621d74e3"
+    "commit": "d4b80a487a28f3d792269e7c67b737116c607bab",
+    "tree": "7cf85df5f763a0d34970c8bf5e909b34bee9e951",
+    "parent": "842a0439b2f6730b922c56d8c6d266724557ad3b"
   },
-  "history": "docs/dts-integration/TUTORIAL/history/842a0439b2f6730b922c56d8c6d266724557ad3b.json",
-  "historyBlob": "41e1d9d1361cae10f4f3ba2a9b20befc81cba8be",
+  "history": "docs/dts-integration/TUTORIAL/history/d4b80a487a28f3d792269e7c67b737116c607bab.json",
+  "historyBlob": "c6373b124adbc298538d1894371ac65de2df8186",
   "deltaCount": 80,
   "reportedUniqueDeveloped": 936,
   "actualSourceComparisonChangedCount": 936,
-  "previousCandidate": "32d86ad297a212b20eff83b6d114b4ce621d74e3",
+  "previousCandidate": "842a0439b2f6730b922c56d8c6d266724557ad3b",
   "receivedIn": null,
-  "next": "B86: inspect next exact-source lesson and develop/regress/retain; preserve all open gates.",
+  "next": "B87: inspect exact oscillator-filter-apps-src-30, develop/regress/retain; preserve all open gates and PROTOCOL.md; produce short handoff.",
   "incrementalDeltaCount": 1,
   "previousReceivedIn": [],
   "preservation": {
@@ -5331,5 +5331,59 @@
     },
     "next": "B86: inspect next exact-source lesson and develop/regress/retain; preserve all open gates.",
     "manifestBlob": "7ab0f938edf9c931839056b9a44b8d18e87a7bd3"
+  },
+  "batch86": {
+    "ids": [],
+    "changedIds": [
+      "oscillator-filter-apps-src-29"
+    ],
+    "improvedPreviouslyCountedIds": [
+      "oscillator-filter-apps-src-29"
+    ],
+    "supplementalCandidateCount": 0,
+    "cumulativeSupplementalCandidateCount": 276,
+    "combinedCandidateCount": 1212,
+    "remaining": 444,
+    "sourceBasedAcceptedIncrement": 0,
+    "carrier": "docs/dts-integration/TUTORIAL/carriers/d4b80a487a28f3d792269e7c67b737116c607bab/ac35f62c793272453fa270197c6754a2ed755e43.blob",
+    "sourceBlob": "ac35f62c793272453fa270197c6754a2ed755e43",
+    "suffixBlob": "b80a178ff7bce8843274b55c5f598e7551c95e27",
+    "suffixCarrier": "docs/dts-integration/TUTORIAL/carriers/d4b80a487a28f3d792269e7c67b737116c607bab/b80a178ff7bce8843274b55c5f598e7551c95e27.suffix.js",
+    "regressionBlob": "554365f80e4aea80f872772c308ec2c9bb7f1294",
+    "regressionCarrier": "docs/dts-integration/TUTORIAL/carriers/d4b80a487a28f3d792269e7c67b737116c607bab/B86-regression.js",
+    "manifest": "docs/dts-integration/TUTORIAL/carriers/d4b80a487a28f3d792269e7c67b737116c607bab/manifest.json",
+    "previousHistory": "docs/dts-integration/TUTORIAL/history/842a0439b2f6730b922c56d8c6d266724557ad3b.json",
+    "previousHistoryBlob": "41e1d9d1361cae10f4f3ba2a9b20befc81cba8be",
+    "orderedV8": "61 exact bundled layers with B85 A23 replacement executed",
+    "targetedTotal": "2112/2112 PASS",
+    "checks": "2112/2112 PASS on final suffix, 1655 untouched byId, all original target fields except explanation unchanged, exact graph negative guard, 14 positive frequencies with independent impedance formulas, zero DC, six amplitudes, power/current and rail limits, low-frequency target input range, invalid input, immutability and idempotence; source exact concatenation and full recursive tree diff verified separately.",
+    "sourceReference": "19 components/31 wires, TDA2030 28V single rail, 150k input resistance incl unbuffered bias divider, 150k/4.7k/22uF feedback, 2200uF/4ohm output, Zobel and feedback current phasors. 1kHz 14W target: 0.3215794813 V peak input, 7.483314774 Vrms load, 10.58300524 V peak, 2.645751311 A load peak; total output current peak 2.646144945 A. Ideal linear only, no actual TDA2030 current/thermal/THD guarantee or clipping waveform.",
+    "native": "NOT_RUN",
+    "physical": "NOT_RUN",
+    "browser": "NOT_RUN",
+    "userVisibleUI": "NOT_RUN",
+    "candidateTreeDiff": {
+      "before": 4928,
+      "after": 4928,
+      "nonTreeChanged": [
+        "dist/tutorial-a23-practice-repair.js"
+      ]
+    },
+    "toolEvidence": {
+      "finalRegressionReadCharacters": 7887852,
+      "initialRegressionReadCharacters": 7887852,
+      "suffixCharacters": 17319,
+      "regressionCharacters": 2726,
+      "sourceCharacters": 3405102,
+      "remoteSourceEqualsBasePlusSuffix": true,
+      "preflight": "six policy files and ten central registry/pointer files fetched; individual identities not all crosschecked; central output truncated in initial display; not full native acceptance"
+    },
+    "anaIntake": {
+      "candidate": "d1461db3c82dbcc5a6add3d5cb9b51351d44c5d1",
+      "a23": "63f83af03b5e8d5202ce013206c9b7278034250a",
+      "status": "PENDING_EXACT_INTAKE"
+    },
+    "next": "B87: inspect exact oscillator-filter-apps-src-30, develop/regress/retain; preserve all open gates and PROTOCOL.md; produce short handoff.",
+    "manifestBlob": "788f8087c66becf2681e4efb1e034b6e0d9e55ea"
   }
 }

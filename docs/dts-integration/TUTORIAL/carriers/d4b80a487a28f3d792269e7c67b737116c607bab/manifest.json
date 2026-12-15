@@ -1,0 +1,43 @@
+{
+  "schema": "dts-tutorial-carrier-v1",
+  "candidate": {
+    "commit": "d4b80a487a28f3d792269e7c67b737116c607bab",
+    "tree": "7cf85df5f763a0d34970c8bf5e909b34bee9e951",
+    "parent": "842a0439b2f6730b922c56d8c6d266724557ad3b"
+  },
+  "source": {
+    "path": "dist/tutorial-a23-practice-repair.js",
+    "before": "ddedf2a996f3ee8a6196f823bfb218268cf0a110",
+    "after": "ac35f62c793272453fa270197c6754a2ed755e43",
+    "carrier": "docs/dts-integration/TUTORIAL/carriers/d4b80a487a28f3d792269e7c67b737116c607bab/ac35f62c793272453fa270197c6754a2ed755e43.blob"
+  },
+  "suffix": {
+    "path": "docs/dts-integration/TUTORIAL/carriers/d4b80a487a28f3d792269e7c67b737116c607bab/b80a178ff7bce8843274b55c5f598e7551c95e27.suffix.js",
+    "blob": "b80a178ff7bce8843274b55c5f598e7551c95e27",
+    "characters": 17319
+  },
+  "regression": {
+    "path": "docs/dts-integration/TUTORIAL/carriers/d4b80a487a28f3d792269e7c67b737116c607bab/B86-regression.js",
+    "blob": "554365f80e4aea80f872772c308ec2c9bb7f1294",
+    "execution": "Evaluate as function expression and call with root (61 ordered layers, B85 A23) and suffix; exact test body executed"
+  },
+  "baseExactBundles": [
+    "ff7f31f0e99b26d0857570fe7f8daa558e18295f",
+    "69a8c81745cb4b607c5c7b639f64780ce2322918",
+    "06d80b3d9ba77e4e39d48b7bc98f177cd437df7f",
+    "5b9101652d922859258637fe3f829ac30f2d7a52"
+  ],
+  "targeted": "2112/2112 PASS",
+  "checks": "2112/2112 PASS on final suffix, 1655 untouched byId, all original target fields except explanation unchanged, exact graph negative guard, 14 positive frequencies with independent impedance formulas, zero DC, six amplitudes, power/current and rail limits, low-frequency target input range, invalid input, immutability and idempotence; source exact concatenation and full recursive tree diff verified separately.",
+  "reference": "19 components/31 wires, TDA2030 28V single rail, 150k input resistance incl unbuffered bias divider, 150k/4.7k/22uF feedback, 2200uF/4ohm output, Zobel and feedback current phasors. 1kHz 14W target: 0.3215794813 V peak input, 7.483314774 Vrms load, 10.58300524 V peak, 2.645751311 A load peak; total output current peak 2.646144945 A. Ideal linear only, no actual TDA2030 current/thermal/THD guarantee or clipping waveform.",
+  "native": "NOT_RUN",
+  "physical": "NOT_RUN",
+  "browser": "NOT_RUN",
+  "anaIntake": {
+    "candidate": "d1461db3c82dbcc5a6add3d5cb9b51351d44c5d1",
+    "a23": "63f83af03b5e8d5202ce013206c9b7278034250a",
+    "status": "PENDING_EXACT_INTAKE"
+  },
+  "readback": "candidate exact concatenation and full tree diff PASS; metadata readback after ref update",
+  "library": "NOT_DONE at handoff; permanent exact Git carriers"
+}
