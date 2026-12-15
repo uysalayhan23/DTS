@@ -4,9 +4,9 @@
   "owner": "Ana dashboard, alt menü bütünleşmesi, navigasyon, ortak depolama, paketleme ve yayın",
   "status": "BUTUNLESIK_ADAY",
   "candidate": {
-    "commit": "8f1c3ba3805cad74bdfbe27c9001598930d30ce7",
-    "tree": "73daf3096429a0f55b0d8eed38c9e8defa718ce7",
-    "parent": "936afb9e9e151a112351f18c5cda6d439ef042f4",
+    "commit": "d1461db3c82dbcc5a6add3d5cb9b51351d44c5d1",
+    "tree": "2b5de301920814f55e5053b4a8b31bafd80ac854",
+    "parent": "8f1c3ba3805cad74bdfbe27c9001598930d30ce7",
     "status": "BUTUNLESIK_ADAY",
     "included": [
       "ANA R60 8-path overlay",
@@ -104,12 +104,13 @@
       "ANA 713 TUTORIAL B72–B80 nine-commit cumulative exact A23 append, one source and three reversible loader/cache adaptations. 462/462 independent targeted V8 checks (398 source identity/loader/model/cache checks and 64 final-source analytic/negative checks), 61/61 layers, 9 existing lessons improved and 1647 unchanged, 1655 array/1656 byId, six protected fields unchanged per improved lesson. Missing B80 API and stale cache rejected. No native/full/source-topology or physical acceptance; specialist test totals separate, 1212/1656 reported candidates, 444 remaining.",
       "ANA 714 LAB cumulative intake: 31 ordered reversible HTML recipes; one exact test source; 74/74 original targeted cases and 1286/1286 assertions in V8 synthetic DOM/CommonJS/fs/path/assert/URLSearchParams adapters. Native/full gates NOT_RUN. No runtime publication.",
       "ANA 715 SEN V131–V135 cumulative intake: ten exact paths (five replacements, five additions), zero conflicts. Sixteen original targeted suites, 50712/50712 adapter assertions, 80 synchronous node:test callbacks. Actual candidate V8 CommonJS/fs/path/assert and synthetic DOM adapters. Remaining affected regressions/native/full/physical acceptance NOT_RUN. No runtime publication.",
-      "ANA 716 SEC ten-commit cumulative intake: 11 exact paths (six replacements, five additions), no conflicts; 37 original suites, 408/408 awaited callbacks, 2694/2694 adapter assertions on actual final candidate. V8 synthetic DOM/CommonJS/fs/path/assert, JSON-only structuredClone adapter. Full/native/physical and remaining affected tests open. No runtime publication."
+      "ANA 716 SEC ten-commit cumulative intake: 11 exact paths (six replacements, five additions), no conflicts; 37 original suites, 408/408 awaited callbacks, 2694/2694 adapter assertions on actual final candidate. V8 synthetic DOM/CommonJS/fs/path/assert, JSON-only structuredClone adapter. Full/native/physical and remaining affected tests open. No runtime publication.",
+      "ANA 717 SCALE B153–B160 cumulative intake: one exact physical-metadata replacement and one reversible ANA index cache revision; eight original adjacent-source V8 replay suites 918/918, final ANA original inspector 54/54, total 972/972. Zero conflicts/deletions. Documentary nominal reference geometry only; inherited source-page reviews not independently repeated; no mounting, coordinates, installed fit/IP, native/full or package credit. Terminal scale consistency dependency closure open. No runtime publication."
     ],
     "notPublished": true
   },
-  "history": "docs/dts-integration/ANA/history/8f1c3ba3805cad74bdfbe27c9001598930d30ce7.json",
-  "next": "717 SCALE cumulative real intake, regression and permanent preservation; preserve all pending lanes and open gates. LOCKED.",
+  "history": "docs/dts-integration/ANA/history/d1461db3c82dbcc5a6add3d5cb9b51351d44c5d1.json",
+  "next": "718 TUTORIAL cumulative real intake, regression and permanent preservation; retain all pending lanes and open gates. LOCKED.",
   "deltaCount": 512,
   "base": {
     "commit": "9aef4d18cc50658548844fa9416f73ebcba7d9e1",
@@ -298,6 +299,26 @@
       "scope": "10 changes, 1 addition, 9 replacements; 5478 files, 295 distinct source paths, 320 overlay operations; 6/6 V8 syntax readback; 206 static local references 0 missing; native NOT_RUN"
     },
     "latestIntake": {
+      "source": "e275fdd3c94f65674dfe5e23b1e7a57a14ed3c32",
+      "candidate": "d1461db3c82dbcc5a6add3d5cb9b51351d44c5d1",
+      "history": "docs/dts-integration/ANA/history/d1461db3c82dbcc5a6add3d5cb9b51351d44c5d1.json",
+      "exact": 1,
+      "adapted": 1,
+      "anchors": [
+        {
+          "path": "dist/physical-metadata.js",
+          "sha": "447de85b2af9b7283b8b923e7359c795c3e16a6c",
+          "anchor": "docs/dts-integration/ANA/carriers/d1461db3c82dbcc5a6add3d5cb9b51351d44c5d1/447de85b2af9b7283b8b923e7359c795c3e16a6c.blob"
+        },
+        {
+          "path": "dist/index.html",
+          "sha": "ca82a82a6c5614e07476e09a75b47d84643042d9",
+          "anchor": "docs/dts-integration/ANA/carriers/d1461db3c82dbcc5a6add3d5cb9b51351d44c5d1/ca82a82a6c5614e07476e09a75b47d84643042d9.blob"
+        }
+      ],
+      "scope": "ANA 717 SCALE B153–B160 cumulative intake: one exact physical-metadata replacement and one reversible ANA index cache revision; eight original adjacent-source V8 replay suites 918/918, final ANA original inspector 54/54, total 972/972. Zero conflicts/deletions. Documentary nominal reference geometry only; inherited source-page reviews not independently repeated; no mounting, coordinates, installed fit/IP, native/full or package credit. Terminal scale consistency dependency closure open. No runtime publication."
+    },
+    "previousIntake": {
       "source": "11893cb49c8db793bbac4307243351f7bedad619",
       "candidate": "8f1c3ba3805cad74bdfbe27c9001598930d30ce7",
       "history": "docs/dts-integration/ANA/history/8f1c3ba3805cad74bdfbe27c9001598930d30ce7.json",
@@ -361,77 +382,17 @@
         }
       ],
       "scope": "ANA 716 SEC ten-commit cumulative intake: 11 exact paths (six replacements, five additions), no conflicts; 37 original suites, 408/408 awaited callbacks, 2694/2694 adapter assertions on actual final candidate. V8 synthetic DOM/CommonJS/fs/path/assert, JSON-only structuredClone adapter. Full/native/physical and remaining affected tests open. No runtime publication."
-    },
-    "previousIntake": {
-      "source": "3d3e4312d5b3e9b86c65c0232e9b194b559e36ca",
-      "candidate": "936afb9e9e151a112351f18c5cda6d439ef042f4",
-      "history": "docs/dts-integration/ANA/history/936afb9e9e151a112351f18c5cda6d439ef042f4.json",
-      "exact": 10,
-      "adapted": 0,
-      "anchors": [
-        {
-          "path": "dist/sensor-lab-sen14r18-model.js",
-          "sha": "9b12f6c66366d4769026c5b887c899a1845a0670",
-          "anchor": "docs/dts-integration/ANA/carriers/936afb9e9e151a112351f18c5cda6d439ef042f4/9b12f6c66366d4769026c5b887c899a1845a0670.blob"
-        },
-        {
-          "path": "dist/sensor-lab-sen14r19-model.js",
-          "sha": "4c61044c9d0e17bd799ac23055509c534e959105",
-          "anchor": "docs/dts-integration/ANA/carriers/936afb9e9e151a112351f18c5cda6d439ef042f4/4c61044c9d0e17bd799ac23055509c534e959105.blob"
-        },
-        {
-          "path": "dist/sensor-lab-sen14r23-model.js",
-          "sha": "28bf83b291bfe6f9567189d1862288a2a529454a",
-          "anchor": "docs/dts-integration/ANA/carriers/936afb9e9e151a112351f18c5cda6d439ef042f4/28bf83b291bfe6f9567189d1862288a2a529454a.blob"
-        },
-        {
-          "path": "dist/sensor-lab-sen14r23.js",
-          "sha": "e741b2976ed638226bf8a70e881e2258d887dd48",
-          "anchor": "docs/dts-integration/ANA/carriers/936afb9e9e151a112351f18c5cda6d439ef042f4/e741b2976ed638226bf8a70e881e2258d887dd48.blob"
-        },
-        {
-          "path": "dist/sensor-lab-sen14r17-model.js",
-          "sha": "9b7219300802d16a4fe641aed16d98d874d80599",
-          "anchor": "docs/dts-integration/ANA/carriers/936afb9e9e151a112351f18c5cda6d439ef042f4/9b7219300802d16a4fe641aed16d98d874d80599.blob"
-        },
-        {
-          "path": "tests/sensor-lab-sen14r23-horizon-overlap.test.cjs",
-          "sha": "4ac75acffbd9faf98bfd46c7190eafb98f2fa3ed",
-          "anchor": "docs/dts-integration/ANA/carriers/936afb9e9e151a112351f18c5cda6d439ef042f4/4ac75acffbd9faf98bfd46c7190eafb98f2fa3ed.blob"
-        },
-        {
-          "path": "tests/sensor-lab-sen14r23-terminal-chronology.test.cjs",
-          "sha": "ea64821e8782403d093d05a2f0ce6c8bf2b95c83",
-          "anchor": "docs/dts-integration/ANA/carriers/936afb9e9e151a112351f18c5cda6d439ef042f4/ea64821e8782403d093d05a2f0ce6c8bf2b95c83.blob"
-        },
-        {
-          "path": "tests/sensor-lab-sen14r23-clock-owner.test.cjs",
-          "sha": "c0067e4dbe8038b4bdd60d7a2204a2eb7b01cb23",
-          "anchor": "docs/dts-integration/ANA/carriers/936afb9e9e151a112351f18c5cda6d439ef042f4/c0067e4dbe8038b4bdd60d7a2204a2eb7b01cb23.blob"
-        },
-        {
-          "path": "tests/sensor-lab-sen14r23-variant-integrity.test.cjs",
-          "sha": "a4b14337681077d5ad6d7cae3353e811899e93a4",
-          "anchor": "docs/dts-integration/ANA/carriers/936afb9e9e151a112351f18c5cda6d439ef042f4/a4b14337681077d5ad6d7cae3353e811899e93a4.blob"
-        },
-        {
-          "path": "tests/sensor-lab-sen14r23-temporal-evidence.test.cjs",
-          "sha": "ab85042d4778f3468121429c7aef089901a13ec4",
-          "anchor": "docs/dts-integration/ANA/carriers/936afb9e9e151a112351f18c5cda6d439ef042f4/ab85042d4778f3468121429c7aef089901a13ec4.blob"
-        }
-      ],
-      "scope": "ANA 715 SEN V131–V135 cumulative intake: ten exact paths (five replacements, five additions), zero conflicts. Sixteen original targeted suites, 50712/50712 adapter assertions, 80 synchronous node:test callbacks. Actual candidate V8 CommonJS/fs/path/assert and synthetic DOM adapters. Remaining affected regressions/native/full/physical acceptance NOT_RUN. No runtime publication."
     }
   },
   "received": {
     "LAB": "efb7d490c8ed8991510eb9b7872769fa7272d9a4",
     "SEN": "3d3e4312d5b3e9b86c65c0232e9b194b559e36ca",
     "SEC": "11893cb49c8db793bbac4307243351f7bedad619",
-    "SCALE": "e377c18c59e25320704f67b5e515ed0b084db135",
+    "SCALE": "e275fdd3c94f65674dfe5e23b1e7a57a14ed3c32",
     "TUTORIAL": "7c97166843369c36d3560383ffbae5cb0bb906e4"
   },
-  "previousCandidate": "936afb9e9e151a112351f18c5cda6d439ef042f4",
-  "overlayOperations": 945,
+  "previousCandidate": "8f1c3ba3805cad74bdfbe27c9001598930d30ce7",
+  "overlayOperations": 947,
   "partialTUTORIAL": null,
   "tutorialReceipt": {
     "source": "7c97166843369c36d3560383ffbae5cb0bb906e4",
