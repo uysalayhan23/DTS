@@ -1,0 +1,154 @@
+{
+  "schema": "dts-tutorial-carrier-v1",
+  "candidate": {
+    "commit": "c89da53c13ca6c3f71a478561826ce8485a04c48",
+    "tree": "de1c8c2c7bc84946ea688015874e5656b92935bd",
+    "parent": "67b4f7171239b16e0e5d927d449350248abce217"
+  },
+  "incrementalDelta": [
+    {
+      "path": "dist/tutorial-b106-motor-theory-source.js",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "6dec787a2c21ae728c6f5ffde682e00f36fcd026"
+      },
+      "liveAtHandoff": null,
+      "mergeState": "EXACT_SPECIALIST_SOURCE",
+      "carrier": "docs/dts-integration/TUTORIAL/carriers/c89da53c13ca6c3f71a478561826ce8485a04c48/6dec787a2c21ae728c6f5ffde682e00f36fcd026.blob"
+    },
+    {
+      "path": "dist/tutorial-mode.js",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "dd17120c4e4d5307f0e856e288ac9c145da2af63"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "86efcb9e18defb25c6e87e78170c434c6ef79eaa"
+      },
+      "liveAtHandoff": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "e646b041fd10ed77969b2259ec463255abb8c9ae"
+      },
+      "mergeState": "REQUIRES_ANA_REVERSIBLE_LOADER_ADAPTATION",
+      "carrier": "docs/dts-integration/TUTORIAL/carriers/c89da53c13ca6c3f71a478561826ce8485a04c48/86efcb9e18defb25c6e87e78170c434c6ef79eaa.blob"
+    },
+    {
+      "path": "dist/tutorial-bootstrap.js",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "907f9121ed0cd9ba74ef5906ab5c6dc1ddf0d78b"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "9421c85f1ff58afb8a4bc777d7f74ec73edbd6ea"
+      },
+      "liveAtHandoff": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "686ab8940ebe9307247b9a3be8c221fa003ffb30"
+      },
+      "mergeState": "REQUIRES_ANA_REVERSIBLE_LOADER_ADAPTATION",
+      "carrier": "docs/dts-integration/TUTORIAL/carriers/c89da53c13ca6c3f71a478561826ce8485a04c48/9421c85f1ff58afb8a4bc777d7f74ec73edbd6ea.blob"
+    },
+    {
+      "path": "dist/index.html",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "0bdaa7a80f9d2111b43d0cbf5c39bd0b1a613e10"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "79fde2fa8b951467c8047ac11a900378711e4953"
+      },
+      "liveAtHandoff": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "185947c7cd585b55516cce1352a1a0692db54fdf"
+      },
+      "mergeState": "REQUIRES_ANA_REVERSIBLE_LOADER_ADAPTATION",
+      "carrier": "docs/dts-integration/TUTORIAL/carriers/c89da53c13ca6c3f71a478561826ce8485a04c48/79fde2fa8b951467c8047ac11a900378711e4953.blob"
+    }
+  ],
+  "source": {
+    "path": "dist/tutorial-b106-motor-theory-source.js",
+    "after": "6dec787a2c21ae728c6f5ffde682e00f36fcd026",
+    "carrier": "docs/dts-integration/TUTORIAL/carriers/c89da53c13ca6c3f71a478561826ce8485a04c48/6dec787a2c21ae728c6f5ffde682e00f36fcd026.blob"
+  },
+  "backlog": {
+    "path": "docs/dts-integration/TUTORIAL/carriers/c89da53c13ca6c3f71a478561826ce8485a04c48/B106-backlog.json",
+    "blob": "e3086105099551095f94a12f48bb0bfd5ee1e264",
+    "previous": 365,
+    "remaining": 353
+  },
+  "loaderRecipe": {
+    "path": "docs/dts-integration/TUTORIAL/carriers/c89da53c13ca6c3f71a478561826ce8485a04c48/loader-recipes.json",
+    "blob": "23737c798dbdf1e51cd20ff936adde234d60c1c3"
+  },
+  "regression": {
+    "path": "docs/dts-integration/TUTORIAL/carriers/c89da53c13ca6c3f71a478561826ce8485a04c48/B106-regression.js",
+    "blob": "f45f486dbb44ec54d868b4c6ce0b6861c9e247dd",
+    "execution": {
+      "environment": "V8 67 exact previous source layers and B106; tree SHA matched four exact bundles plus 8 live blob reads; actual ensureCurriculumLoaded replay with synthetic loadScript",
+      "assertions": 1963,
+      "idealScenarios": 43,
+      "registryById": 1656,
+      "registryArray": 1655,
+      "unchangedOther": 1644,
+      "priorBatchAPIIdentity": 79,
+      "fullLoader": 68,
+      "lazy": 67,
+      "cacheNoReload": "PASS",
+      "missingB106FailClosed": "PASS",
+      "syntax": "mode/bootstrap and B106 V8 syntax",
+      "reversibleRecipes": 3,
+      "initialGuardMismatch": "034 actual K2 relay/H1 + K1 contactor/M1 source recovered and dual-branch ideal model added; final 12/12 installed",
+      "native": "NOT_RUN",
+      "physical": "NOT_RUN",
+      "sourcePage": "NOT_RUN",
+      "fullProduct": "NOT_RUN",
+      "limitations": [
+        "Conceptual ideal motor and control models; no real motor dynamics or protection timings",
+        "K0 historical behavior not separately re-exercised",
+        "Three sequence 03/07/08 remain open",
+        "Existing registry array/byId 1655/1656 discrepancy unchanged"
+      ],
+      "ana": {
+        "candidate": "99297f1474177e9f9c850c6c1bf3e4f5367b43a0",
+        "sourceReceipt": "309d516e8b56f3b039b8af19494be482c993cc16",
+        "status": "B106 pending; current ANA record scanned, no B106 receipt"
+      }
+    },
+    "companion": "reproducible subset; full loader tests recorded above"
+  },
+  "previousManifest": "docs/dts-integration/TUTORIAL/carriers/67b4f7171239b16e0e5d927d449350248abce217/manifest.json",
+  "baseExactBundles": [
+    "ff7f31f0e99b26d0857570fe7f8daa558e18295f",
+    "69a8c81745cb4b607c5c7b639f64780ce2322918",
+    "06d80b3d9ba77e4e39d48b7bc98f177cd437df7f",
+    "5b9101652d922859258637fe3f829ac30f2d7a52"
+  ],
+  "native": "NOT_RUN",
+  "physical": "NOT_RUN",
+  "browser": "NOT_RUN",
+  "anaIntake": {
+    "candidate": "99297f1474177e9f9c850c6c1bf3e4f5367b43a0",
+    "sourceReceipt": "309d516e8b56f3b039b8af19494be482c993cc16",
+    "status": "B106 pending; current ANA record scanned, no B106 receipt"
+  },
+  "locked": {
+    "fileId": "file_00000000663c821088f5f8f001d06b44",
+    "bytes": 13833,
+    "sha256": "33410d52eb6ae24d4633322521d34d70c772e3b09e8c2f8ba1ecdac3bbe3ea57",
+    "rawVerification": "B106 materialized original bytes SHA256 PASS"
+  }
+}
