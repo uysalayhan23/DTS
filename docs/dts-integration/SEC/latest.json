@@ -4,19 +4,19 @@
   "owner": "Güvenlik sistemleri akademisi ve runtime",
   "status": "ADAY",
   "candidate": {
-    "commit": "f3041261971c2690b31241e0c58f0e771dcf416d",
-    "tree": "456a2f69a15588e9cfc033528c3a31c85de014c0",
-    "parent": "b16db994e913729ebb7c793de9a69060a9dc4ee2"
+    "commit": "eee3fcc54069d7a7e9c262c110a57ab1d3fa5c51",
+    "tree": "c4ee5f082a8927ba38e60a4db57badbcd614b6c6",
+    "parent": "f3041261971c2690b31241e0c58f0e771dcf416d"
   },
-  "history": "docs/dts-integration/SEC/history/f3041261971c2690b31241e0c58f0e771dcf416d.json",
-  "historyBlob": "8fe9bf1e9a073aedeff59c0722c8022de84ee4bc",
+  "history": "docs/dts-integration/SEC/history/eee3fcc54069d7a7e9c262c110a57ab1d3fa5c51.json",
+  "historyBlob": "3d807d3235cc5d89dc6a1a930213b407a5cbb251",
   "deltaCount": 139,
   "base": {
     "commit": "762ba4eb1320c2cb7872257cf711b033be85d235",
     "tree": "8b752f592dccf10530cbe4873db30c9eff61c26d"
   },
   "receivedIn": null,
-  "next": "Native/full and original R27 recovery; targeted managed graph adoption performance, foreign descriptor drift/prototype post-read checks and remaining ABA, ANA pending source intake.",
+  "next": "Reduce managed adoption overhead without dropping descriptor or source revision checks; native/full and original R27 recovery remain open; ANA pending source intake.",
   "preservation": {
     "archive": null,
     "sha256": null,
@@ -261,8 +261,8 @@
       },
       {
         "path": "dist/security-studio-model.js",
-        "sha": "51af5d2601fb2b37599e7c407c7e6fe6d448c1d5",
-        "anchor": "docs/dts-integration/SEC/carriers/f3041261971c2690b31241e0c58f0e771dcf416d/51af5d2601fb2b37599e7c407c7e6fe6d448c1d5.blob"
+        "sha": "0b982ac7fa015849527df3612c481bf71643bed0",
+        "anchor": "docs/dts-integration/SEC/carriers/eee3fcc54069d7a7e9c262c110a57ab1d3fa5c51/0b982ac7fa015849527df3612c481bf71643bed0.blob"
       },
       {
         "path": "dist/security-studio.js",
@@ -561,8 +561,8 @@
       },
       {
         "path": "tests/security-fire-managed-descriptor-performance.test.cjs",
-        "sha": "da59387c41842ed4153ed2846a868b08bec6e545",
-        "anchor": "docs/dts-integration/SEC/carriers/f3041261971c2690b31241e0c58f0e771dcf416d/da59387c41842ed4153ed2846a868b08bec6e545.blob"
+        "sha": "1d43e1d9393ccfbde7de4f077903c15c5db9b843",
+        "anchor": "docs/dts-integration/SEC/carriers/eee3fcc54069d7a7e9c262c110a57ab1d3fa5c51/1d43e1d9393ccfbde7de4f077903c15c5db9b843.blob"
       },
       {
         "path": "tests/security-fire-native-binding-recovery.browser.js",
@@ -741,6 +741,6 @@
     ]
   },
   "incrementalDeltaCount": 2,
-  "previousCandidate": "b16db994e913729ebb7c793de9a69060a9dc4ee2",
+  "previousCandidate": "f3041261971c2690b31241e0c58f0e771dcf416d",
   "previousReceivedIn": null
 }
