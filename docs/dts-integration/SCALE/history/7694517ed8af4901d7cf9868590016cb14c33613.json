@@ -1,0 +1,143 @@
+{
+  "schema": "dts-lane-handoff-v1",
+  "lane": "SCALE",
+  "status": "ADAY",
+  "base": {
+    "commit": "b2c7d6534a0427d99fafa1db155d1d89fbbb820f",
+    "tree": "076cd1de72c66111366f3b4627f65e412ffe80f4"
+  },
+  "candidate": {
+    "commit": "7694517ed8af4901d7cf9868590016cb14c33613",
+    "tree": "0166329fdc35cd80460cd2f96dfacc170f7f23cc",
+    "parent": "0205e20b25d789c5456e5d22ae719687f8e815b7"
+  },
+  "previousCandidate": "0205e20b25d789c5456e5d22ae719687f8e815b7",
+  "previousHistory": "docs/dts-integration/SCALE/history/0205e20b25d789c5456e5d22ae719687f8e815b7.json",
+  "scope": "B167: Rittal SK 3243.200 independent alternative outlet filter; official product PDF state 22/05/2026 p2 and technical details 04.2018 p1 actual images reviewed. 323 x 323 x 25 mm catalogue envelope, separate nominal 292 x 292 mm opening; historical T1 24 mm, T2 23 mm, hole diameter 4.5 mm and pitch 302 mm retained independently. Catalogue 33 p396 historical airflow combination with SK 3241.100; current exact product sheet does not list that fan family, no fit or current compatibility inferred. Nine source-specific documentary metrics, independent reference rectangles and rulers at 2 scene/mm. B166 and other prior metrics preserved; no installed IP, terminal, physical coordinates, fabrication, mounting datum or fit credit. 146/146 targeted V8 PASS; native/full NOT_RUN.",
+  "features": [
+    {
+      "id": "SCALE-B167-RITTAL-LARGE-OUTLET-REFERENCES",
+      "count": 9
+    }
+  ],
+  "delta": {
+    "path": "docs/dts-integration/SCALE/carriers/7694517ed8af4901d7cf9868590016cb14c33613/manifest.json",
+    "blob": "46e9f051b14a567e4f10360c5cf0e934f7d9a969"
+  },
+  "incrementalDeltaCount": 1,
+  "preservation": {
+    "manifest": "docs/dts-integration/SCALE/carriers/7694517ed8af4901d7cf9868590016cb14c33613/manifest.json",
+    "previousManifest": "docs/dts-integration/SCALE/carriers/0205e20b25d789c5456e5d22ae719687f8e815b7/manifest.json",
+    "scope": "14 cumulative exact carrier entries; B167 one physical-metadata update; all 14 previous anchors verified by live directory SHA on pinned main 531f7474; prior history retained."
+  },
+  "tests": {
+    "targeted": {
+      "pass": 146,
+      "total": 146,
+      "replayPath": "docs/dts-integration/SCALE/carriers/7694517ed8af4901d7cf9868590016cb14c33613/B167-regression.js",
+      "replayBlob": "8cee7aec8317989da3752f3a7652cb3794fa89c4",
+      "oldMetrics": 53,
+      "newMetrics": 62
+    },
+    "native": "NOT_RUN",
+    "full": "NOT_RUN"
+  },
+  "sources": [
+    {
+      "url": "https://www.rittal.com/pdf-creator/variant/ie-en/3243200",
+      "article": "3243200",
+      "editionAsPrinted": "22/05/2026",
+      "page": 2,
+      "pageImageReviewed": true
+    },
+    {
+      "url": "https://www.rittal.com/imf/none/3_2900/3240110_Technika_r_eacute_szletesen_EN/",
+      "editionAsPrinted": "04.2018",
+      "page": 1,
+      "pageImageReviewed": true
+    },
+    {
+      "url": "https://www.rittal.com/com-en/ebook/cat33/pubData/SEO/Page_396.html",
+      "page": 396,
+      "kind": "manufacturer-html",
+      "pageImageReviewed": false
+    }
+  ],
+  "sourceReview": "Two actual PDF images; historic association HTML only; no fit inferred, 2018 T1/T2 and 2026 nominal depth separated. B164 old images remain open. No newly located original CAD.",
+  "toolEvidence": {
+    "developmentSourceReads": 4,
+    "deltaCodeUnits": 5643,
+    "sourceBytes": 517212,
+    "relevantManufacturerPdfPageImages": 2,
+    "failedPdfPageImages": 0,
+    "previousAnchorsVerified": 14,
+    "notes": "Actual source-pair V8 regression; candidate commit/tree/parent API confirmed. Source reads include exploratory and development; output filtered but one manifest inspection oversized. No native or full acceptance."
+  },
+  "ANAComparison": {
+    "candidate": "3970a3c5a02807906f99a18de7d5340adbf1cdf8",
+    "source": "447de85b2af9b7283b8b923e7359c795c3e16a6c",
+    "B160": "exact source verified",
+    "B161": "pending ANA intake",
+    "B162": "pending ANA intake",
+    "B163": "pending ANA intake",
+    "B164": "pending ANA intake",
+    "B165": "pending ANA intake",
+    "B166": "pending ANA intake",
+    "B167": "pending ANA intake",
+    "packageAcceptance": "not established"
+  },
+  "recovery": {
+    "B15": "no new locator; not recovered",
+    "stepZip": "B125 deterministic staging retained; no direct transfer retry",
+    "B131": "prior exact carrier entries preserved; no newly located historical source",
+    "B132": "prior exact carrier entries retained; no newly located historical source",
+    "B133": "prior exact carrier entries retained; no newly located historical source",
+    "B134": "prior exact carrier entries retained; model diameter distinction recovered from manufacturer manuals; no newly located historical project archive",
+    "B135": "prior exact carrier entries retained; manufacturer drawing dimensions added; no newly located historical project archive",
+    "B136": "prior exact carrier entries retained; manufacturer historical dimension discrepancy recovered; no newly located historical project archive",
+    "B137": "prior exact carrier entries retained; new manufacturer stripping dimension and nominal group width reference; no newly located historical project archive",
+    "B138": "prior exact carrier entries retained; recovered thickness-dependent conditional dimension absent from B63; no newly located historical project archive",
+    "B139": "prior exact carrier entries retained; recovered historical drawing callouts; no newly located historical project archive",
+    "B140": "prior exact carrier entries retained; archived 2016 drawing height and callouts recovered from manufacturer document; no newly located historical project archive",
+    "B141": "prior exact carrier entries retained; archived 17.6 mm drawing width recovered from manufacturer document; no newly located historical project archive",
+    "B142": "prior exact carrier entries retained; archived exact drawing values recovered; no newly located historical project archive",
+    "B143": "prior exact carrier entries retained; independent optical dimensional evidence added; no newly located historical project archive",
+    "B144": "prior exact carrier entries retained; independent manufacturer connection dimension evidence added; no newly located historical project archive",
+    "B145": "prior exact carrier entries retained; independent accessory article evidence added; no newly located historical project archive",
+    "B146": "prior exact carrier entries retained; independent manufacturer paired-conductor group evidence added; no newly located historical project archive",
+    "B147": "14 prior exact carrier entries retained; new source geometry; no newly located historical project archive",
+    "B148": "14 prior exact carrier entries retained; recovered dated manufacturer area discrepancy, no newly located historical project archive",
+    "B149": "14 prior exact carrier entries retained; recovered dated 2P manufacturer area discrepancy, no newly located historical project archive",
+    "B150": "14 prior exact carrier entries retained; recovered dated 1P manufacturer area discrepancy, no newly located historical project archive",
+    "B151": "14 prior carrier entries retained; exact 5TL connection table evidence recovered; no newly located historical project archive",
+    "B152": "14 prior carrier entries retained; archived manufacturer connection table evidence recovered; no newly located historical project archive",
+    "B153": "14 prior carrier entries retained; 2020 optional cable recommendation and 2023 archived dimensions recovered; no newly located historical project archive",
+    "B154": "14 prior carrier entries retained; manufacturer catalogue exact/family association recovered; no newly located historical project archive",
+    "B155": "14 prior exact carrier entries retained; manufacturer catalogue exact accessory association recovered; no newly located historical project archive",
+    "B156": "14 prior exact carrier entries retained; 2024 manufacturer archived hood data recovered; no newly located historical project archive",
+    "B157": "14 prior exact carrier entries retained; previous nominal filter, outlet, hood and cutout references unchanged; no newly located historical project archive",
+    "B158": "14 prior exact carrier entries retained; 2022 archived manufacturer connector table and dimensional drawing recovered; no newly located historical project archive",
+    "B159": "14 prior carrier entries retained; 2015 actual accessory list and 2022 manufacturer drawing recovered as documentary evidence; B15 original project archive remains open",
+    "B160": "14 prior carrier entries retained; 2016 actual manufacturer catalogue and 2015 exact accessory list independently reviewed; partial corroboration B158/B159 dimensions; B15 original project archive remains open",
+    "B161": "14 cumulative entries retained; B15 original ZIP and STEP ZIP direct transfer remain open; no new original CAD recovered.",
+    "B162": "14 cumulative entries retained; B15 original ZIP and STEP ZIP direct transfer remain open; no new original CAD recovered.",
+    "B163": "14 cumulative entries retained; B15 original ZIP and STEP ZIP direct transfer remain open; no new original CAD recovered.",
+    "B164": "14 cumulative entries retained; B15 original ZIP and STEP ZIP direct transfer remain open; no new original CAD recovered.",
+    "B165": "14 cumulative entries retained; B15 original ZIP and STEP ZIP direct transfer remain open; no new original CAD recovered.",
+    "B166": "14 cumulative entries retained; B15 original ZIP and STEP ZIP direct transfer remain open; no new original CAD recovered.",
+    "B167": "14 prior anchors verified, B15 and direct STEP ZIP still open, no new original CAD recovery."
+  },
+  "dashboard": "no change",
+  "storage": "no change",
+  "offline": "no new dependencies",
+  "package": "ANA owns integration",
+  "openGates": [
+    "native/full",
+    "B15 original ZIP",
+    "direct STEP ZIP transfer",
+    "ANA staging/package acceptance",
+    "physical mounting datum",
+    "independent remote tree/parent"
+  ],
+  "next": "B168: independent manufacturer-backed geometry or evidenced historical recovery; ANA intake, terminal consistency, archive visual re-verification and native/full/package gates open. LOCKED."
+}
