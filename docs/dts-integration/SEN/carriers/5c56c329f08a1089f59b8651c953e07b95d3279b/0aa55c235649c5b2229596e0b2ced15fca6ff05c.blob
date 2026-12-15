@@ -1,0 +1,21 @@
+'use strict';
+const assert=require('node:assert/strict'),M=require('../dist/sensor-lab-sen14r23-model.js'),R22=require('../dist/sensor-lab-sen14r22-model.js'),fs=require('node:fs'),path=require('node:path');
+let checks=0;const ok=(v,m)=>{assert.ok(v,m);checks++},eq=(a,b,m)=>ok(JSON.stringify(a)===JSON.stringify(b),m),original=R22.simulate;
+const mutate=(cfg,fn)=>{let n=0;try{R22.simulate=p=>fn(original(p),n++);return M.simulate(cfg);}finally{R22.simulate=original;}};
+const edit=(r,t,fn)=>({...r,decisions:r.decisions.flatMap(q=>q.target===t?fn(q):[q])});
+const uiCode=fs.readFileSync(path.join(__dirname,'../dist/sensor-lab-sen14r23.js'),'utf8');
+function ui(run,time){const nodes=new Map(),el=id=>{if(!nodes.has(id))nodes.set(id,{value:id==='time'?String(time):'',textContent:'',innerHTML:'',hidden:false});return nodes.get(id)};new Function('SEN14R23','document','requestAnimationFrame','cancelAnimationFrame',uiCode)({...M,simulate:()=>run},{getElementById:el,querySelectorAll:()=>[]},()=>1,()=>{});return el('anchorDiagnostics').textContent;}
+for(const auditUncertainty of [false,true]){
+ const cfg={auditUncertainty},base=M.simulate(cfg),tail=base.decisions.find(q=>q.kind==='fused'&&q.ids.length===3&&q.target>12),late=tail.decision+.01;
+ const make=(patch,packetPatch)=>mutate(cfg,(r,n)=>{if(n===0)return {...r,decisions:r.decisions.filter(q=>q.target<=tail.target)};if(n!==1)return r;const raw=r.decisions.find(q=>q.target===tail.target),next=edit(r,tail.target,q=>patch({...q,decision:late}));return packetPatch?{...next,packets:next.packets.map(p=>p.id===raw.ids[0]?packetPatch(p):p)}:next;});
+ const record=run=>run.horizonRemainder.terminalReferences.records.find(x=>x.id==='B');
+ const good=make(q=>[q]),b=record(good),e=b.subsequent.evidence,last=good.decisions.at(-1);
+ eq(b.subsequent.status,'verified-reference');eq(e.id,'B');eq(e.target,tail.target);eq(e.anchorDecision,tail.decision);eq(e.decision,late);eq(e.horizon,M.duration);ok(Object.isFrozen(e)&&Object.isFrozen(e.packetIds)&&Object.isFrozen(e.arrivals)&&Object.isFrozen(e.stamps));ok(!last.ids.includes('B'));eq(last.decision,tail.decision);ok(ui(good,M.duration).includes('Doğrulanmış referans'));
+ const outside=record(make(q=>[{...q,decision:M.duration+1e-9}]));ok(!outside.subsequent);
+ const duplicateOutside=record(make(q=>[q,{...q,decision:M.duration+1e-9}]));eq(duplicateOutside.subsequent.status,'verified-reference');
+ for(const delta of [1e-9,.001,1]){const bad=record(make(q=>[q],p=>({...p,arrival:late+delta})));eq(bad.subsequent.status,'invalid-evidence');ok(!bad.subsequent.evidence);}
+ const exactly=record(make(q=>[q],p=>({...p,arrival:late})));eq(exactly.subsequent.status,'verified-reference');
+ const tamper=patch=>({...good,horizonRemainder:{...good.horizonRemainder,terminalReferences:{...good.horizonRemainder.terminalReferences,records:good.horizonRemainder.terminalReferences.records.map(x=>x.id==='B'?{...x,subsequent:patch(x.subsequent)}:x)}}});
+ for(const patch of [s=>({...s,evidence:undefined}),s=>({...s,evidence:{...s.evidence,id:'C'}}),s=>({...s,evidence:{...s.evidence,target:e.target+1}}),s=>({...s,evidence:{...s.evidence,anchorDecision:e.anchorDecision+.01}}),s=>({...s,evidence:{...s.evidence,decision:e.decision+.01}}),s=>({...s,evidence:{...s.evidence,horizon:e.horizon+1}}),s=>({...s,evidence:{...s.evidence,epoch:-1}}),s=>({...s,evidence:{...s.evidence,version:0}}),s=>({...s,evidence:{...s.evidence,packetIds:[0]}}),s=>({...s,evidence:{...s.evidence,arrivals:e.arrivals.map(()=>late+1e-9)}}),s=>({...s,evidence:{...s.evidence,stamps:e.stamps.map(()=>late+1e-9)}}),s=>({...s,replay:{...s.replay,weights:s.replay.weights.map(()=>NaN)}}),s=>({...s,replay:{...s.replay,value:NaN}}),s=>({...s,replay:{...s.replay,bound:-1}})])ok(!ui(tamper(patch),M.duration).includes('Sonraki gözlem'));
+}
+console.log(JSON.stringify({checks}));
