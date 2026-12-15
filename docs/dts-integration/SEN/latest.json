@@ -4,26 +4,26 @@
   "owner": "Sensör mühendisliği, deneyler, modeller, CGI",
   "status": "ADAY",
   "candidate": {
-    "commit": "65176a3cd043e5b4c640b029feb7e8e37bcfda6a",
-    "tree": "1c7805c8c919635ca4b6d6ee16199f81d699b971",
-    "parent": "1a56c9fa8369191c005f1a391db33a6c96318acc"
+    "commit": "0fa4f8713c3812ad37f0621639c5639dde81323a",
+    "tree": "c0fdb8b9db72a340f02984bd445ad489c61ba99f",
+    "parent": "65176a3cd043e5b4c640b029feb7e8e37bcfda6a"
   },
   "base": {
-    "commit": "1a56c9fa8369191c005f1a391db33a6c96318acc",
-    "tree": "7badeeb39ce0d539d1874a36b460ecc9d93958bd"
+    "commit": "65176a3cd043e5b4c640b029feb7e8e37bcfda6a",
+    "tree": "1c7805c8c919635ca4b6d6ee16199f81d699b971"
   },
-  "previousCandidate": "1a56c9fa8369191c005f1a391db33a6c96318acc",
-  "previousHistory": "docs/dts-integration/SEN/history/1a56c9fa8369191c005f1a391db33a6c96318acc.json",
-  "history": "docs/dts-integration/SEN/history/65176a3cd043e5b4c640b029feb7e8e37bcfda6a.json",
-  "historyBlob": "88c0c3f7885e43062cd54d6792183ed57a90aa4b",
+  "previousCandidate": "65176a3cd043e5b4c640b029feb7e8e37bcfda6a",
+  "previousHistory": "docs/dts-integration/SEN/history/65176a3cd043e5b4c640b029feb7e8e37bcfda6a.json",
+  "history": "docs/dts-integration/SEN/history/0fa4f8713c3812ad37f0621639c5639dde81323a.json",
+  "historyBlob": "539e00612a6cb6a3ae39dd3c6fb6f5b74bd10ff5",
   "deltaCount": 3,
-  "deltaBlob": "a94b804bd048149e2e7e7c01078309912b74cfae",
+  "deltaBlob": "81309ffb575b90fb28b4d28f6bc8dc16ac9170d8",
   "cumulativePendingCount": 3,
   "receivedPreviousIn": "3970a3c5a02807906f99a18de7d5340adbf1cdf8",
-  "scope": "V144 stable private ledger projection, untimed source rejection; 12 suites 27656 checks",
+  "scope": "V145 bounded capture mutation and omitted evidence; 12 suites 27708 checks",
   "preservation": {
-    "manifest": "docs/dts-integration/SEN/carriers/65176a3cd043e5b4c640b029feb7e8e37bcfda6a/manifest.json",
-    "manifestBlob": "a94b804bd048149e2e7e7c01078309912b74cfae",
+    "manifest": "docs/dts-integration/SEN/carriers/0fa4f8713c3812ad37f0621639c5639dde81323a/manifest.json",
+    "manifestBlob": "81309ffb575b90fb28b4d28f6bc8dc16ac9170d8",
     "historicalCarrier": "docs/dts-integration/SEN/carriers/v48-original-html-recovery/manifest.json",
     "historicalCarrierBlob": "baed38b0a517acb1afc6141d3b612d599c551544",
     "v46Archive": "DTS-SEN-V46-Gecmis-Kazanimlar-Kurtarma.zip",
@@ -31,18 +31,19 @@
     "v46Readback": "NOT_VERIFIED",
     "sourceManifest": "docs/sen-recovery/candidates/r68-r16/manifest.json",
     "sourceManifestBlob": "4449627aedcd25db80687b264ee0ae2b1b5d48bc",
-    "previousManifest": "docs/dts-integration/SEN/carriers/1a56c9fa8369191c005f1a391db33a6c96318acc/manifest.json",
-    "previousManifestBlob": "84c4c8e848e1033364b1867a9cf0dbe03e8ca8f9"
+    "previousManifest": "docs/dts-integration/SEN/carriers/65176a3cd043e5b4c640b029feb7e8e37bcfda6a/manifest.json",
+    "previousManifestBlob": "a94b804bd048149e2e7e7c01078309912b74cfae"
   },
   "openGates": [
     "Independent V44/V46 and full Studio archive bytes/inventory unavailable; 23+23 mapping incomplete, 240 catalog, 154 physical records open",
     "Native Node/Windows/Edge, Q1–Q4, full regression/check/gate/package/CRC NOT_RUN; remaining affected suites not claimed",
-    "Stable private descriptor projection prevents post-admission mutation and tested repeated read/exception traps; arbitrary Proxy provenance, cross-field mutation during capture, trusted builtins/dependencies not authenticated. Non-ledger diagnostic descendants not deep-copied. Source-wide conservative rejection untimed, not physical event. Ledger array safety cap 1000000; not measured at cap.",
-    "V144 removes duplicate terminal registration copy but increases combined admission+registration and retained graph objects; security tradeoff, not overall performance improvement. Actual heap/GC/temporary allocations unmeasured.",
-    "ANA V143 3/3 exact received; V144 three pending, final publication open"
+    "Descriptor baseline before ordinary reads and final descriptor-only comparison catches tested cross-field mutations and observable omission; arbitrary descriptor-trap coordinated deception, ABA and inter-record edits during capture remain possible. Not physical or cryptographic authentication. Aliased nested role proof and omitted fields reporting undefined remain open. Trusted builtins assumed; non-ledger diagnostic descendants not copied.",
+    "Bounded depth 64, nodes 100000, slots 1000000, array length 1000000; depth/length boundary tested, node/slot cap load not exercised. Source-wide conservative untimed rejection preserved.",
+    "V145 replaces repeated property definition with private assignments but additional baseline/verification passes increased measured combined cost. Retained graph unchanged; temporary allocation and actual heap not measured. No overall optimization success claim.",
+    "ANA receipt remains V143; V144/V145 cumulative 3 pending, publication open"
   ],
-  "next": "V145 optimize private projection retained allocation/admission cost without reintroducing foreign object reuse; cross-field capture mutation, omitted descriptor evidence and bounded recursion/ledger limits, source-local chronology, remaining affected regressions, recovery, ANA intake; LOCKED.",
-  "incrementalDeltaCount": 3,
+  "next": "V146 optimize descriptor baseline allocation and repeated verification cost without relaxing admission; alias-role nested evidence validation, cross-record mutation/ABA limits, remaining ledger budgets and source-local diagnostics, relevant regressions, recovery, ANA intake; LOCKED.",
+  "incrementalDeltaCount": 2,
   "policy": {
     "note": "NİHAİ LOCKED governs; historical V1.1 superseded, not active.",
     "sha256": "33410d52eb6ae24d4633322521d34d70c772e3b09e8c2f8ba1ecdac3bbe3ea57",
