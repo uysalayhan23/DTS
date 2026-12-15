@@ -4,26 +4,26 @@
   "owner": "Sensör mühendisliği, deneyler, modeller, CGI",
   "status": "ADAY",
   "candidate": {
-    "commit": "c4d834cb29b342a49f6fcd6e1dcb9ef6641196b2",
-    "tree": "47c6e71fb84bb8c8456fbd135b4d554286de8613",
-    "parent": "ef3c9ec6bd0d07d60b509d4c9568e9af46741bc7"
+    "commit": "764ab6ece42f3a51fec7ccc7b0bf406ed4267742",
+    "tree": "7947a53e4d841124cf546d9d9788dfb6418b8fc1",
+    "parent": "c4d834cb29b342a49f6fcd6e1dcb9ef6641196b2"
   },
   "base": {
-    "commit": "0fa4f8713c3812ad37f0621639c5639dde81323a",
-    "tree": "c0fdb8b9db72a340f02984bd445ad489c61ba99f"
+    "commit": "c4d834cb29b342a49f6fcd6e1dcb9ef6641196b2",
+    "tree": "47c6e71fb84bb8c8456fbd135b4d554286de8613"
   },
-  "previousCandidate": "ef3c9ec6bd0d07d60b509d4c9568e9af46741bc7",
-  "previousHistory": "docs/dts-integration/SEN/history/ef3c9ec6bd0d07d60b509d4c9568e9af46741bc7.json",
-  "history": "docs/dts-integration/SEN/history/c4d834cb29b342a49f6fcd6e1dcb9ef6641196b2.json",
-  "historyBlob": "ba15fe8a254af5738c26ab3703c80339f70fd68c",
+  "previousCandidate": "c4d834cb29b342a49f6fcd6e1dcb9ef6641196b2",
+  "previousHistory": "docs/dts-integration/SEN/history/c4d834cb29b342a49f6fcd6e1dcb9ef6641196b2.json",
+  "history": "docs/dts-integration/SEN/history/764ab6ece42f3a51fec7ccc7b0bf406ed4267742.json",
+  "historyBlob": "308e5dc15138c5dea0c8e981631d0040a05c350e",
   "deltaCount": 2,
-  "deltaBlob": "ad053a0eb98284272984f5d6b09558d4c92e52d9",
+  "deltaBlob": "94f07f484bdf3c03c3e625d4c2eaf773d806610b",
   "cumulativePendingCount": 2,
-  "receivedPreviousIn": "99297f1474177e9f9c850c6c1bf3e4f5367b43a0",
-  "scope": "V148 role dispatch, root reentry, node budget and benchmark; 12 suites 27750 checks",
+  "receivedPreviousIn": "d683f111a8bbdd9d620fd95156f08c50c5748bfb",
+  "scope": "V149 physical recovery 8, scalar fast path and full descriptor cap; 12 suites 27780 checks",
   "preservation": {
-    "manifest": "docs/dts-integration/SEN/carriers/c4d834cb29b342a49f6fcd6e1dcb9ef6641196b2/manifest.json",
-    "manifestBlob": "ad053a0eb98284272984f5d6b09558d4c92e52d9",
+    "manifest": "docs/dts-integration/SEN/carriers/764ab6ece42f3a51fec7ccc7b0bf406ed4267742/manifest.json",
+    "manifestBlob": "94f07f484bdf3c03c3e625d4c2eaf773d806610b",
     "historicalCarrier": "docs/dts-integration/SEN/carriers/v48-original-html-recovery/manifest.json",
     "historicalCarrierBlob": "baed38b0a517acb1afc6141d3b612d599c551544",
     "v46Archive": "DTS-SEN-V46-Gecmis-Kazanimlar-Kurtarma.zip",
@@ -31,16 +31,25 @@
     "v46Readback": "NOT_VERIFIED",
     "sourceManifest": "docs/sen-recovery/candidates/r68-r16/manifest.json",
     "sourceManifestBlob": "4449627aedcd25db80687b264ee0ae2b1b5d48bc",
-    "previousManifest": "docs/dts-integration/SEN/carriers/ef3c9ec6bd0d07d60b509d4c9568e9af46741bc7/manifest.json",
-    "previousManifestBlob": "d6dbf1f7968c47c4c8f445bfab6184605bf42989"
+    "previousManifest": "docs/dts-integration/SEN/carriers/c4d834cb29b342a49f6fcd6e1dcb9ef6641196b2/manifest.json",
+    "previousManifestBlob": "ad053a0eb98284272984f5d6b09558d4c92e52d9",
+    "physicalRecovery": {
+      "name": "DTS-SEN-V149-Fiziksel-Kurtarma.zip",
+      "fileId": "file_0000000006008210bc1b43d8c3f8ed9d",
+      "bytes": 4671,
+      "sha256": "feea28eddd27175d43da4b47e6581a2664760fce9f6a5d9a9153b3eb645b112d",
+      "crc": "PASS",
+      "byteReadback": "PASS",
+      "exactGitBlob": 8
+    }
   },
   "openGates": [
-    "V148 explicit evidence-role dispatch avoids empty role fallback allocations, leaf aliases skip edge scan, array index conversion once; no heap/GC measurement. Full model median 754->732 ms (5 paired runs), isolated admission median 5.4->5.7 ms (7 x 20, synthetic); no reliable overall speed claim.",
-    "Both descriptor passes retained. Root trap persistent mutation and shared sparse alias positive regressions. Coordinated Proxy/ABA or last observation mutation remains unobservable; trusted builtins, not atomic/physical authentication.",
-    "Production node cap 100000 accepted, 100001 rejected; isolated reduced node and descriptor slot cap 4/4 passed. Full production slot cap not run. Native Node/Windows/Edge, Q1–Q4, full regression/check/gate/package/CRC NOT_RUN.",
-    "154 physical records open; V44/V46 and full Studio archive access, 23+23 mapping incomplete; active publication open."
+    "146 physical records remain on historical accounting; independent V44/V46 and full Studio archive, 23+23 mapping, 240 catalog remain open.",
+    "Primitive leaf fast path avoids redundant inventory/project calls; synthetic isolated admission median 6.1->5.65 ms, 7/7 exact parity. No overall speed or heap claim.",
+    "Production descriptor cap 1000000 accepted, 1000001 rejected. Both descriptor passes, prior node/array/depth budgets preserved. Coordinated Proxy/ABA, last observation mutation, trusted builtins remain limitations.",
+    "Native Node/Windows/Edge, Q1–Q4, full regression/check/gate/package/CRC and active publication NOT_RUN/open."
   ],
-  "next": "V149 prioritize physical gain recovery and measured admission hot-path optimization, full descriptor slot boundary, observable reentry, relevant regressions, ANA intake and durable delivery; LOCKED.",
+  "next": "V150 continue exact physical recovery (146 historical remainder), prioritize source/test files, optimize measured admission hot path without weakening descriptor/ABA guards, native/full gates, ANA intake and durable delivery; LOCKED.",
   "incrementalDeltaCount": 2,
   "policy": {
     "note": "NİHAİ LOCKED governs; historical V1.1 superseded, not active.",
