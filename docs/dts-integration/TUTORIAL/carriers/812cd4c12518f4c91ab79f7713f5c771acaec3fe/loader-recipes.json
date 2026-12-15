@@ -1,0 +1,21 @@
+{
+  "schema": "dts-reversible-loader-recipe-v1",
+  "order": [
+    {
+      "path": "dist/tutorial-mode.js",
+      "before": "await loadScript('tutorial-b108-motor-start-source.js?v=20261215-b108-1');",
+      "after": "await loadScript('tutorial-b108-motor-start-source.js?v=20261215-b108-1');await loadScript('tutorial-b109-motor-braking-source.js?v=20261215-b109-1');if(![\"motor-braking-outline-010\",\"motor-braking-outline-011\",\"motor-braking-outline-012\",\"motor-braking-outline-013\",\"motor-braking-outline-014\",\"motor-braking-outline-015\",\"motor-braking-outline-016\",\"motor-braking-outline-017\",\"motor-braking-outline-018\",\"motor-braking-outline-019\",\"motor-braking-outline-020\",\"motor-braking-outline-023\"].every(id=>L?.byId?.[id]?.batch109Practice?.version==='B109'))throw Error('Öğretici B109 kaynak katmanı eksik');"
+    },
+    {
+      "path": "dist/tutorial-bootstrap.js",
+      "before": "tutorial-mode.js?v=20261215-b108-1",
+      "after": "tutorial-mode.js?v=20261215-b109-1"
+    },
+    {
+      "path": "dist/index.html",
+      "before": "tutorial-bootstrap.js?rev=20261215-b108-1",
+      "after": "tutorial-bootstrap.js?rev=20261215-b109-1"
+    }
+  ],
+  "note": "ANA only reversible runtime adaptation"
+}

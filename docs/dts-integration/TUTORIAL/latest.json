@@ -4,18 +4,18 @@
   "owner": "1686 dersin kaynak temelli toplu geliştirilmesi",
   "status": "ADAY",
   "candidate": {
-    "commit": "5b756d91f94baabc6089f07d803c080f07f14573",
-    "tree": "4457e1d4ae1140fb83c779decad805900810cb71",
-    "parent": "542a46b2e1aef0d0723eda868c1d15ffbfbbef9d"
+    "commit": "812cd4c12518f4c91ab79f7713f5c771acaec3fe",
+    "tree": "a7e3472c0ecf3e13773a507faeb753843e8c76b0",
+    "parent": "5b756d91f94baabc6089f07d803c080f07f14573"
   },
-  "history": "docs/dts-integration/TUTORIAL/history/5b756d91f94baabc6089f07d803c080f07f14573.json",
-  "historyBlob": "54b8ba8522a425fe201de9acefdd38e81a806b58",
-  "deltaCount": 92,
+  "history": "docs/dts-integration/TUTORIAL/history/812cd4c12518f4c91ab79f7713f5c771acaec3fe.json",
+  "historyBlob": "d1540e4000b4f84ca488081dccd552f5776eec92",
+  "deltaCount": 93,
   "reportedUniqueDeveloped": 936,
   "actualSourceComparisonChangedCount": 936,
-  "previousCandidate": "542a46b2e1aef0d0723eda868c1d15ffbfbbef9d",
+  "previousCandidate": "5b756d91f94baabc6089f07d803c080f07f14573",
   "receivedIn": null,
-  "next": "B109: 10–20 new exact 329 remaining IDs; 1327 candidate IDs, 70 source layers; outstanding gates and ANA intake.",
+  "next": "B110: 10–20 new exact 317 remaining IDs; 1339 candidate IDs, 71 source layers; outstanding gates and ANA intake.",
   "incrementalDeltaCount": 4,
   "previousReceivedIn": [
     "99297f1474177e9f9c850c6c1bf3e4f5367b43a0"
@@ -6790,6 +6790,78 @@
       }
     },
     "fullLoader": 70,
+    "native": "NOT_RUN"
+  },
+  "batch109": {
+    "ids": [
+      "motor-braking-outline-010",
+      "motor-braking-outline-011",
+      "motor-braking-outline-012",
+      "motor-braking-outline-013",
+      "motor-braking-outline-014",
+      "motor-braking-outline-015",
+      "motor-braking-outline-016",
+      "motor-braking-outline-017",
+      "motor-braking-outline-018",
+      "motor-braking-outline-019",
+      "motor-braking-outline-020",
+      "motor-braking-outline-023"
+    ],
+    "changedIds": [
+      "motor-braking-outline-010",
+      "motor-braking-outline-011",
+      "motor-braking-outline-012",
+      "motor-braking-outline-013",
+      "motor-braking-outline-014",
+      "motor-braking-outline-015",
+      "motor-braking-outline-016",
+      "motor-braking-outline-017",
+      "motor-braking-outline-018",
+      "motor-braking-outline-019",
+      "motor-braking-outline-020",
+      "motor-braking-outline-023"
+    ],
+    "supplementalCandidateCount": 12,
+    "cumulativeSupplementalCandidateCount": 403,
+    "combinedCandidateCount": 1339,
+    "remaining": 317,
+    "sourceBasedAcceptedIncrement": 0,
+    "carrier": "docs/dts-integration/TUTORIAL/carriers/812cd4c12518f4c91ab79f7713f5c771acaec3fe/f6427082f750f23f89a409ff34a5e28428f46934.blob",
+    "sourceBlob": "f6427082f750f23f89a409ff34a5e28428f46934",
+    "regressionBlob": "9a678fd2f8ffc0311284dddee1f3b1364aa17bfa",
+    "regressionCarrier": "docs/dts-integration/TUTORIAL/carriers/812cd4c12518f4c91ab79f7713f5c771acaec3fe/B109-regression.js",
+    "manifest": "docs/dts-integration/TUTORIAL/carriers/812cd4c12518f4c91ab79f7713f5c771acaec3fe/manifest.json",
+    "manifestBlob": "2deaeb37c60d17617deaaab6192936b9841272d3",
+    "previousHistory": "docs/dts-integration/TUTORIAL/history/5b756d91f94baabc6089f07d803c080f07f14573.json",
+    "previousHistoryBlob": "54b8ba8522a425fe201de9acefdd38e81a806b58",
+    "backlog": "docs/dts-integration/TUTORIAL/carriers/812cd4c12518f4c91ab79f7713f5c771acaec3fe/B109-backlog.json",
+    "backlogBlob": "532aeabb47adf3eb9363a84da2aa030d2a06391d",
+    "checks": {
+      "environment": "V8 actual ordered 70 previous source layers + B109; micro-hints also executed; exact stored harness source evaluated",
+      "assertions": 1994,
+      "idealScenarios": 42,
+      "registryById": 1656,
+      "unchangedOther": 1644,
+      "priorBatchAPIIdentity": 115,
+      "fullSourceLayers": 71,
+      "loaderRuntime": "NOT_RUN",
+      "syntax": "mode/bootstrap/B109",
+      "native": "NOT_RUN",
+      "physical": "NOT_RUN",
+      "sourcePage": "NOT_RUN",
+      "fullProduct": "NOT_RUN",
+      "limitations": [
+        "Existing source drawing retained; independent brake topology not verified, ideal conceptual models only",
+        "K0 separate behavior and earlier open gates retained",
+        "1655 array/byId discrepancy unresolved",
+        "browser loader/full product not run"
+      ],
+      "ana": {
+        "candidate": "d683f111a8bbdd9d620fd95156f08c50c5748bfb",
+        "status": "B104–B109 independent intake not verified; B103 receipt in pinned ANA latest"
+      }
+    },
+    "fullLoader": 71,
     "native": "NOT_RUN"
   }
 }
