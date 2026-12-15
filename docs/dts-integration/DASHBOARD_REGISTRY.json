@@ -123,15 +123,15 @@
   "candidateSource": {
     "path": "dist/index.html",
     "blob": "a381a90c21df3671b9d6752ff0b9a3995322ac35",
-    "commit": "a3f1bf58f77fd54cdc6fb43256f7205293ac2767",
-    "tree": "65289915f02a263a4bc878150f947287b317249a",
-    "scope": "LAB internal workshop payload and regression only; dashboard routes unchanged; unpublished",
+    "commit": "b63f95973a20b11e16aa49c78c110c87bcaec8d2",
+    "tree": "0fcd830f4b4f17744a08571654ce06899237d19e",
+    "scope": "LAB/SEN source and targeted regression; dashboard routes unchanged; unpublished",
     "indexBlob": "a381a90c21df3671b9d6752ff0b9a3995322ac35"
   },
   "labEducationNavigation": {
-    "candidate": "77f40a255417d753d6731b06d6710c257a15da20",
+    "candidate": "92a20c438b529e268e16263dcf3336be79baec9d",
     "wrapperBlob": "5999b23a570c2bf7a70c1320c9d1fa63125fb5d9",
-    "courseBlob": "86d96b75f6c34587a54e2dbcea70cbaeb8b60356",
+    "courseBlob": "07a765ecd37e64e717f95d3f66ad900bea2d697e",
     "originalBlob": "f5740a7d8c915f2cac28d8ed2bdc986f3142d905",
     "guided": 5,
     "free": 5,
@@ -140,24 +140,9 @@
     "freeReturnLinks": 5,
     "mergedReturnLinks": 5,
     "latestIntake": {
-      "source": "699873bb57935fcba151679a010323a9c709e941",
-      "candidate": "77f40a255417d753d6731b06d6710c257a15da20",
-      "history": "docs/dts-integration/ANA/history/77f40a255417d753d6731b06d6710c257a15da20.json",
-      "exact": 1,
-      "adapted": 2,
-      "anchors": [
-        {
-          "path": "dist/lab-k4/education/edu15-r12.html",
-          "sha": "86d96b75f6c34587a54e2dbcea70cbaeb8b60356",
-          "anchor": "docs/dts-integration/ANA/carriers/77f40a255417d753d6731b06d6710c257a15da20/86d96b75f6c34587a54e2dbcea70cbaeb8b60356.blob"
-        },
-        {
-          "path": "tests/tutorial-labs-edu15-r12-workshop-internal.test.cjs",
-          "sha": "7ebf5bc1423c3a1b48eeb3315075e9fabbe4023b",
-          "anchor": "docs/dts-integration/ANA/carriers/77f40a255417d753d6731b06d6710c257a15da20/7ebf5bc1423c3a1b48eeb3315075e9fabbe4023b.blob"
-        }
-      ],
-      "scope": "ANA 734 LAB cumulative pending recovery: replace only dynamic and magnetics encoded payloads with exact specialist values, retain ANA outer document and other three workshop values; launch test already exact 1f9678b4. Four new tests and one obsolete assertion aligned to fail-closed ABA (returning silent input to old value cannot revive evidence; explicit reset required). Initial 105/106 failed old assertion, final 106/106 V8 synthetic DOM, 1449/1449 assertions; native/full not run."
+      "source": "b3e574e08da79fad10e8ff4c012796bae6711d49",
+      "candidate": "92a20c438b529e268e16263dcf3336be79baec9d",
+      "scope": "116/116 internal synthetic callbacks on identical LAB blobs in ANA740"
     }
   }
 }

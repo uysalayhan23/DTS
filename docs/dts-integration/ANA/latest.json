@@ -4,9 +4,9 @@
   "owner": "Ana dashboard, alt menü bütünleşmesi, navigasyon, ortak depolama, paketleme ve yayın",
   "status": "BUTUNLESIK_ADAY",
   "candidate": {
-    "commit": "a3f1bf58f77fd54cdc6fb43256f7205293ac2767",
-    "tree": "65289915f02a263a4bc878150f947287b317249a",
-    "parent": "8ada5d02bfcefbe7ef4cfa7814adb650053910fc",
+    "commit": "b63f95973a20b11e16aa49c78c110c87bcaec8d2",
+    "tree": "0fcd830f4b4f17744a08571654ce06899237d19e",
+    "parent": "92a20c438b529e268e16263dcf3336be79baec9d",
     "status": "BUTUNLESIK_ADAY",
     "included": [
       "ANA R60 8-path overlay",
@@ -127,12 +127,13 @@
       "SEC exact ten cumulative runtime/targeted tests; 139/139 cumulative identities",
       "SCALE B181-B188 exact physical metadata and cache adaptation; 64 new reference metrics",
       "TUTORIAL B104-B109 six exact lesson layers; 74 candidate lessons",
-      "LAB exact dynamic/magnetic payloads and eight regression append preserving ANA adaptations"
+      "LAB exact dynamic/magnetic payloads and eight regression append preserving ANA adaptations",
+      "ANA 740: closes ANA 739 supplemental LAB intake, 116/116 synthetic callbacks, 1509 assertion calls (1507 distinct); SEN V149–V153 2 exact cumulative replacements, 642/642 independent synthetic assertions; R57 archive SHA256/CRC and 6/6 existing ANA source identities verified, no duplicate recovery credit. Remaining SEN 11 specialist suites not independently rerun; native/full/package/physical publication open."
     ],
     "notPublished": true
   },
-  "history": "docs/dts-integration/ANA/history/a3f1bf58f77fd54cdc6fb43256f7205293ac2767.json",
-  "next": "ANA 740 SEN cumulative real intake, gain recovery, regression and durable delivery; prioritize frozen ANA 728 acceptance without unapproved actions. NİHAİ LOCKED, PROTOCOL.md.",
+  "history": "docs/dts-integration/ANA/history/b63f95973a20b11e16aa49c78c110c87bcaec8d2.json",
+  "next": "ANA 741 SEC cumulative intake, historical recovery, regression and durable delivery; ANA 728 frozen release priority; PROTOCOL.md and NİHAİ LOCKED.",
   "deltaCount": 564,
   "base": {
     "commit": "9aef4d18cc50658548844fa9416f73ebcba7d9e1",
@@ -321,6 +322,40 @@
       "scope": "10 changes, 1 addition, 9 replacements; 5478 files, 295 distinct source paths, 320 overlay operations; 6/6 V8 syntax readback; 206 static local references 0 missing; native NOT_RUN"
     },
     "latestIntake": {
+      "source": "3a34656e506f1a552c54946616288d322143faaa",
+      "sources": {
+        "LAB": "b3e574e08da79fad10e8ff4c012796bae6711d49",
+        "SEN": "3a34656e506f1a552c54946616288d322143faaa"
+      },
+      "candidate": "b63f95973a20b11e16aa49c78c110c87bcaec8d2",
+      "history": "docs/dts-integration/ANA/history/b63f95973a20b11e16aa49c78c110c87bcaec8d2.json",
+      "exact": 2,
+      "adapted": 2,
+      "anchors": [
+        {
+          "path": "dist/lab-k4/education/edu15-r12.html",
+          "sha": "07a765ecd37e64e717f95d3f66ad900bea2d697e",
+          "anchor": "docs/dts-integration/ANA/carriers/b63f95973a20b11e16aa49c78c110c87bcaec8d2/07a765ecd37e64e717f95d3f66ad900bea2d697e.blob"
+        },
+        {
+          "path": "tests/tutorial-labs-edu15-r12-workshop-internal.test.cjs",
+          "sha": "f3b8a75450b774ae1e4f64496f4768d8204b74d3",
+          "anchor": "docs/dts-integration/ANA/carriers/b63f95973a20b11e16aa49c78c110c87bcaec8d2/f3b8a75450b774ae1e4f64496f4768d8204b74d3.blob"
+        },
+        {
+          "path": "dist/sensor-lab-sen14r23-model.js",
+          "sha": "a1e9cac34a84543be9238f912d7d7a27094aac50",
+          "anchor": "docs/dts-integration/ANA/carriers/b63f95973a20b11e16aa49c78c110c87bcaec8d2/a1e9cac34a84543be9238f912d7d7a27094aac50.blob"
+        },
+        {
+          "path": "tests/sensor-lab-sen14r23-subsequent-ownership.test.cjs",
+          "sha": "6c0dbdd932b0f03a0a9a3c3afbbf5a7a4b0c1124",
+          "anchor": "docs/dts-integration/ANA/carriers/b63f95973a20b11e16aa49c78c110c87bcaec8d2/6c0dbdd932b0f03a0a9a3c3afbbf5a7a4b0c1124.blob"
+        }
+      ],
+      "scope": "ANA 740: closes ANA 739 supplemental LAB intake, 116/116 synthetic callbacks, 1509 assertion calls (1507 distinct); SEN V149–V153 2 exact cumulative replacements, 642/642 independent synthetic assertions; R57 archive SHA256/CRC and 6/6 existing ANA source identities verified, no duplicate recovery credit. Remaining SEN 11 specialist suites not independently rerun; native/full/package/physical publication open."
+    },
+    "previousIntake": {
       "source": "f72dd84ff573d237cf0ee310f82ef0f3472a845b",
       "candidate": "a3f1bf58f77fd54cdc6fb43256f7205293ac2767",
       "history": "docs/dts-integration/ANA/history/a3f1bf58f77fd54cdc6fb43256f7205293ac2767.json",
@@ -340,61 +375,6 @@
       ],
       "scope": "ANA 739 LAB cumulative exact dynamic and magnetics payload replacement, preserving three unchanged payloads and ANA outer HTML; eight specialist test callbacks appended preserving prior ANA assertion adaptation. 114/114 callbacks, 1490 executed assertions including repeated two top-level checks in three groups (1486 distinct); initial single batch timeout excluded. Actual V8 synthetic DOM; launch blob already exact, not rerun. Recursive operating/magnetic/causal/comparison reads, relocated control, motor energy detached-control and nested render, causal retirement reentry. Bounded render drain and teardown visual cleanup still pending, historical R11/R12 variants retained not individually reread; native/full/launch/physical publication open."
     },
-    "previousIntake": {
-      "source": "812cd4c12518f4c91ab79f7713f5c771acaec3fe",
-      "candidate": "8ada5d02bfcefbe7ef4cfa7814adb650053910fc",
-      "history": "docs/dts-integration/ANA/history/8ada5d02bfcefbe7ef4cfa7814adb650053910fc.json",
-      "exact": 6,
-      "adapted": 3,
-      "anchors": [
-        {
-          "path": "dist/tutorial-b104-source.js",
-          "sha": "2616e5cbda709618927e2d0255356bbca90d88ca",
-          "anchor": "docs/dts-integration/ANA/carriers/8ada5d02bfcefbe7ef4cfa7814adb650053910fc/2616e5cbda709618927e2d0255356bbca90d88ca.blob"
-        },
-        {
-          "path": "dist/tutorial-b105-motor-control-source.js",
-          "sha": "701c0439b8d065ea91a36f99be42f51494ac36cf",
-          "anchor": "docs/dts-integration/ANA/carriers/8ada5d02bfcefbe7ef4cfa7814adb650053910fc/701c0439b8d065ea91a36f99be42f51494ac36cf.blob"
-        },
-        {
-          "path": "dist/tutorial-b106-motor-theory-source.js",
-          "sha": "6dec787a2c21ae728c6f5ffde682e00f36fcd026",
-          "anchor": "docs/dts-integration/ANA/carriers/8ada5d02bfcefbe7ef4cfa7814adb650053910fc/6dec787a2c21ae728c6f5ffde682e00f36fcd026.blob"
-        },
-        {
-          "path": "dist/tutorial-b107-motor-concepts-source.js",
-          "sha": "89cc85cfa39e0d2e593bdf232e8f07ef8e33aa5b",
-          "anchor": "docs/dts-integration/ANA/carriers/8ada5d02bfcefbe7ef4cfa7814adb650053910fc/89cc85cfa39e0d2e593bdf232e8f07ef8e33aa5b.blob"
-        },
-        {
-          "path": "dist/tutorial-b108-motor-start-source.js",
-          "sha": "6725af3f96952739c2707ffbc8af647904a8b1ff",
-          "anchor": "docs/dts-integration/ANA/carriers/8ada5d02bfcefbe7ef4cfa7814adb650053910fc/6725af3f96952739c2707ffbc8af647904a8b1ff.blob"
-        },
-        {
-          "path": "dist/tutorial-b109-motor-braking-source.js",
-          "sha": "f6427082f750f23f89a409ff34a5e28428f46934",
-          "anchor": "docs/dts-integration/ANA/carriers/8ada5d02bfcefbe7ef4cfa7814adb650053910fc/f6427082f750f23f89a409ff34a5e28428f46934.blob"
-        },
-        {
-          "path": "dist/tutorial-mode.js",
-          "sha": "7e400f50fac896f14ed70dcc40e415d2e8c452e6",
-          "anchor": "docs/dts-integration/ANA/carriers/8ada5d02bfcefbe7ef4cfa7814adb650053910fc/7e400f50fac896f14ed70dcc40e415d2e8c452e6.blob"
-        },
-        {
-          "path": "dist/tutorial-bootstrap.js",
-          "sha": "0a44414889417f46ff8680e61baf441f001140a3",
-          "anchor": "docs/dts-integration/ANA/carriers/8ada5d02bfcefbe7ef4cfa7814adb650053910fc/0a44414889417f46ff8680e61baf441f001140a3.blob"
-        },
-        {
-          "path": "dist/index.html",
-          "sha": "a381a90c21df3671b9d6752ff0b9a3995322ac35",
-          "anchor": "docs/dts-integration/ANA/carriers/8ada5d02bfcefbe7ef4cfa7814adb650053910fc/a381a90c21df3671b9d6752ff0b9a3995322ac35.blob"
-        }
-      ],
-      "scope": "ANA 738 TUTORIAL B104–B109: six exact specialist source additions, three reversible ANA loader/cache adaptations. Actual V8 source replay 71 layers, 70 ordered lazy calls, no reload, missing B109 rejected. 11847/11847 independent checks, 295 ideal scenarios, 74 target lessons changed (14+12+12+12+12+12), 1582 other byId records unchanged; original project/steps/title/kind/source metadata exact and earlier quizzes preserved in prior or unchanged, prior batch API identities intact. 1655 array/1656 byId discrepancy unchanged. First stale A23 bundle corrected with exact candidate source; first generic test assumed prior.quiz for B104/105, corrected to actual API, no source modification or failed attempts credited. Specialist reported 1265→1339 candidates, backlog 391→317; no new final acceptance. Original topology/textbook pages, B101 excluded 03/07/08, native/full/physical and frozen publication gates open."
-    },
     "fixedBaseDiff": {
       "added": 424,
       "deleted": 0,
@@ -405,14 +385,14 @@
     }
   },
   "received": {
-    "LAB": "f72dd84ff573d237cf0ee310f82ef0f3472a845b",
-    "SEN": "c4d834cb29b342a49f6fcd6e1dcb9ef6641196b2",
+    "LAB": "b3e574e08da79fad10e8ff4c012796bae6711d49",
+    "SEN": "3a34656e506f1a552c54946616288d322143faaa",
     "SEC": "eee3fcc54069d7a7e9c262c110a57ab1d3fa5c51",
     "SCALE": "05ee5114709006b0df154b42e364e9037073a8ad",
     "TUTORIAL": "812cd4c12518f4c91ab79f7713f5c771acaec3fe"
   },
-  "previousCandidate": "8ada5d02bfcefbe7ef4cfa7814adb650053910fc",
-  "overlayOperations": 1047,
+  "previousCandidate": "a3f1bf58f77fd54cdc6fb43256f7205293ac2767",
+  "overlayOperations": 1051,
   "partialTUTORIAL": null,
   "tutorialReceipt": {
     "source": "812cd4c12518f4c91ab79f7713f5c771acaec3fe",
@@ -468,8 +448,8 @@
     },
     "delivery": "Only publish accepted exact candidate runtime and validated downloadable offline ZIP with CRC/hash and Windows/Edge evidence. No preview presented as active release.",
     "constraints": "No unapproved new Actions/rerun, Work, Codex, PR, branch, force-push or automation changes; PROTOCOL.md and NİHAİ LOCKED unchanged.",
-    "checkpoint": "ANA 728 frozen release preparation; ANA 739 development separate.",
-    "latestIntegratedCandidate": "a3f1bf58f77fd54cdc6fb43256f7205293ac2767",
+    "checkpoint": "ANA 728 frozen release preparation; ANA 740 development separate.",
+    "latestIntegratedCandidate": "b63f95973a20b11e16aa49c78c110c87bcaec8d2",
     "preflight": {
       "candidate": "f1c363debb91408f8b91ed318714f5af5a99eb19",
       "tree": "8bd84a20a080d13e4a1bf3a68475bbc47bb8ee14",

@@ -772,6 +772,40 @@
     }
   ],
   "latestLaneIntake": {
+    "source": "3a34656e506f1a552c54946616288d322143faaa",
+    "sources": {
+      "LAB": "b3e574e08da79fad10e8ff4c012796bae6711d49",
+      "SEN": "3a34656e506f1a552c54946616288d322143faaa"
+    },
+    "candidate": "b63f95973a20b11e16aa49c78c110c87bcaec8d2",
+    "history": "docs/dts-integration/ANA/history/b63f95973a20b11e16aa49c78c110c87bcaec8d2.json",
+    "exact": 2,
+    "adapted": 2,
+    "anchors": [
+      {
+        "path": "dist/lab-k4/education/edu15-r12.html",
+        "sha": "07a765ecd37e64e717f95d3f66ad900bea2d697e",
+        "anchor": "docs/dts-integration/ANA/carriers/b63f95973a20b11e16aa49c78c110c87bcaec8d2/07a765ecd37e64e717f95d3f66ad900bea2d697e.blob"
+      },
+      {
+        "path": "tests/tutorial-labs-edu15-r12-workshop-internal.test.cjs",
+        "sha": "f3b8a75450b774ae1e4f64496f4768d8204b74d3",
+        "anchor": "docs/dts-integration/ANA/carriers/b63f95973a20b11e16aa49c78c110c87bcaec8d2/f3b8a75450b774ae1e4f64496f4768d8204b74d3.blob"
+      },
+      {
+        "path": "dist/sensor-lab-sen14r23-model.js",
+        "sha": "a1e9cac34a84543be9238f912d7d7a27094aac50",
+        "anchor": "docs/dts-integration/ANA/carriers/b63f95973a20b11e16aa49c78c110c87bcaec8d2/a1e9cac34a84543be9238f912d7d7a27094aac50.blob"
+      },
+      {
+        "path": "tests/sensor-lab-sen14r23-subsequent-ownership.test.cjs",
+        "sha": "6c0dbdd932b0f03a0a9a3c3afbbf5a7a4b0c1124",
+        "anchor": "docs/dts-integration/ANA/carriers/b63f95973a20b11e16aa49c78c110c87bcaec8d2/6c0dbdd932b0f03a0a9a3c3afbbf5a7a4b0c1124.blob"
+      }
+    ],
+    "scope": "ANA 740: closes ANA 739 supplemental LAB intake, 116/116 synthetic callbacks, 1509 assertion calls (1507 distinct); SEN V149–V153 2 exact cumulative replacements, 642/642 independent synthetic assertions; R57 archive SHA256/CRC and 6/6 existing ANA source identities verified, no duplicate recovery credit. Remaining SEN 11 specialist suites not independently rerun; native/full/package/physical publication open."
+  },
+  "previousLaneIntake": {
     "source": "f72dd84ff573d237cf0ee310f82ef0f3472a845b",
     "candidate": "a3f1bf58f77fd54cdc6fb43256f7205293ac2767",
     "history": "docs/dts-integration/ANA/history/a3f1bf58f77fd54cdc6fb43256f7205293ac2767.json",
@@ -790,60 +824,5 @@
       }
     ],
     "scope": "ANA 739 LAB cumulative exact dynamic and magnetics payload replacement, preserving three unchanged payloads and ANA outer HTML; eight specialist test callbacks appended preserving prior ANA assertion adaptation. 114/114 callbacks, 1490 executed assertions including repeated two top-level checks in three groups (1486 distinct); initial single batch timeout excluded. Actual V8 synthetic DOM; launch blob already exact, not rerun. Recursive operating/magnetic/causal/comparison reads, relocated control, motor energy detached-control and nested render, causal retirement reentry. Bounded render drain and teardown visual cleanup still pending, historical R11/R12 variants retained not individually reread; native/full/launch/physical publication open."
-  },
-  "previousLaneIntake": {
-    "source": "812cd4c12518f4c91ab79f7713f5c771acaec3fe",
-    "candidate": "8ada5d02bfcefbe7ef4cfa7814adb650053910fc",
-    "history": "docs/dts-integration/ANA/history/8ada5d02bfcefbe7ef4cfa7814adb650053910fc.json",
-    "exact": 6,
-    "adapted": 3,
-    "anchors": [
-      {
-        "path": "dist/tutorial-b104-source.js",
-        "sha": "2616e5cbda709618927e2d0255356bbca90d88ca",
-        "anchor": "docs/dts-integration/ANA/carriers/8ada5d02bfcefbe7ef4cfa7814adb650053910fc/2616e5cbda709618927e2d0255356bbca90d88ca.blob"
-      },
-      {
-        "path": "dist/tutorial-b105-motor-control-source.js",
-        "sha": "701c0439b8d065ea91a36f99be42f51494ac36cf",
-        "anchor": "docs/dts-integration/ANA/carriers/8ada5d02bfcefbe7ef4cfa7814adb650053910fc/701c0439b8d065ea91a36f99be42f51494ac36cf.blob"
-      },
-      {
-        "path": "dist/tutorial-b106-motor-theory-source.js",
-        "sha": "6dec787a2c21ae728c6f5ffde682e00f36fcd026",
-        "anchor": "docs/dts-integration/ANA/carriers/8ada5d02bfcefbe7ef4cfa7814adb650053910fc/6dec787a2c21ae728c6f5ffde682e00f36fcd026.blob"
-      },
-      {
-        "path": "dist/tutorial-b107-motor-concepts-source.js",
-        "sha": "89cc85cfa39e0d2e593bdf232e8f07ef8e33aa5b",
-        "anchor": "docs/dts-integration/ANA/carriers/8ada5d02bfcefbe7ef4cfa7814adb650053910fc/89cc85cfa39e0d2e593bdf232e8f07ef8e33aa5b.blob"
-      },
-      {
-        "path": "dist/tutorial-b108-motor-start-source.js",
-        "sha": "6725af3f96952739c2707ffbc8af647904a8b1ff",
-        "anchor": "docs/dts-integration/ANA/carriers/8ada5d02bfcefbe7ef4cfa7814adb650053910fc/6725af3f96952739c2707ffbc8af647904a8b1ff.blob"
-      },
-      {
-        "path": "dist/tutorial-b109-motor-braking-source.js",
-        "sha": "f6427082f750f23f89a409ff34a5e28428f46934",
-        "anchor": "docs/dts-integration/ANA/carriers/8ada5d02bfcefbe7ef4cfa7814adb650053910fc/f6427082f750f23f89a409ff34a5e28428f46934.blob"
-      },
-      {
-        "path": "dist/tutorial-mode.js",
-        "sha": "7e400f50fac896f14ed70dcc40e415d2e8c452e6",
-        "anchor": "docs/dts-integration/ANA/carriers/8ada5d02bfcefbe7ef4cfa7814adb650053910fc/7e400f50fac896f14ed70dcc40e415d2e8c452e6.blob"
-      },
-      {
-        "path": "dist/tutorial-bootstrap.js",
-        "sha": "0a44414889417f46ff8680e61baf441f001140a3",
-        "anchor": "docs/dts-integration/ANA/carriers/8ada5d02bfcefbe7ef4cfa7814adb650053910fc/0a44414889417f46ff8680e61baf441f001140a3.blob"
-      },
-      {
-        "path": "dist/index.html",
-        "sha": "a381a90c21df3671b9d6752ff0b9a3995322ac35",
-        "anchor": "docs/dts-integration/ANA/carriers/8ada5d02bfcefbe7ef4cfa7814adb650053910fc/a381a90c21df3671b9d6752ff0b9a3995322ac35.blob"
-      }
-    ],
-    "scope": "ANA 738 TUTORIAL B104–B109: six exact specialist source additions, three reversible ANA loader/cache adaptations. Actual V8 source replay 71 layers, 70 ordered lazy calls, no reload, missing B109 rejected. 11847/11847 independent checks, 295 ideal scenarios, 74 target lessons changed (14+12+12+12+12+12), 1582 other byId records unchanged; original project/steps/title/kind/source metadata exact and earlier quizzes preserved in prior or unchanged, prior batch API identities intact. 1655 array/1656 byId discrepancy unchanged. First stale A23 bundle corrected with exact candidate source; first generic test assumed prior.quiz for B104/105, corrected to actual API, no source modification or failed attempts credited. Specialist reported 1265→1339 candidates, backlog 391→317; no new final acceptance. Original topology/textbook pages, B101 excluded 03/07/08, native/full/physical and frozen publication gates open."
   }
 }
