@@ -4,23 +4,23 @@
   "owner": "Güvenlik sistemleri akademisi ve runtime",
   "status": "ADAY",
   "candidate": {
-    "commit": "a1d8b4bd83a2d81c44d326794530c1166e5ab7d7",
-    "tree": "194550373a72980121fcbb8d5badb18710b48405",
-    "parent": "eedefc6a62c9dc4fae29a1152b41b7291b73a15b"
+    "commit": "04d452d5f157e0f201fd86ccccbe5c5e64064841",
+    "tree": "f7bf3a18f691537b936c7ae6eb4db3035b608be4",
+    "parent": "a1d8b4bd83a2d81c44d326794530c1166e5ab7d7"
   },
-  "history": "docs/dts-integration/SEC/history/a1d8b4bd83a2d81c44d326794530c1166e5ab7d7.json",
-  "historyBlob": "12345894e44d9c013a623d96819af812a98f780e",
-  "deltaCount": 138,
+  "history": "docs/dts-integration/SEC/history/04d452d5f157e0f201fd86ccccbe5c5e64064841.json",
+  "historyBlob": "4ec86cdee08dd942f46b667273ddb327a9c32212",
+  "deltaCount": 139,
   "base": {
     "commit": "762ba4eb1320c2cb7872257cf711b033be85d235",
     "tree": "8b752f592dccf10530cbe4873db30c9eff61c26d"
   },
   "receivedIn": null,
-  "next": "Extend observed edit ABA to live selects/loop controls and terminal model-read boundary; native Windows/Edge/file:// and full gates; R27 exact recovery and ANA intake.",
+  "next": "Prioritize native/full acceptance and R27 exact recovery; remaining persistent live controls and model internal admission/ABA; ANA intake.",
   "preservation": {
     "archive": null,
     "sha256": null,
-    "locator": "138 cumulative exact paths; 137 old anchors verified on pinned main; two new exact carriers; previous history retained",
+    "locator": "139 cumulative exact paths; 138 previous anchors verified; two new exact carriers; old history retained",
     "manifest": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/manifest.json",
     "manifestBlob": "d0915979c471d95ef024dc52e68fe559a8bf1f06",
     "anchors": [
@@ -266,8 +266,8 @@
       },
       {
         "path": "dist/security-studio.js",
-        "sha": "59b4f0e793c8f773279997635615e07ca080dbae",
-        "anchor": "docs/dts-integration/SEC/carriers/a1d8b4bd83a2d81c44d326794530c1166e5ab7d7/59b4f0e793c8f773279997635615e07ca080dbae.blob"
+        "sha": "5a6020498c973cb535fe712c9c89df5e4fb7c6c6",
+        "anchor": "docs/dts-integration/SEC/carriers/04d452d5f157e0f201fd86ccccbe5c5e64064841/5a6020498c973cb535fe712c9c89df5e4fb7c6c6.blob"
       },
       {
         "path": "dist/security-transfer-lab.js",
@@ -550,6 +550,11 @@
         "anchor": "docs/dts-integration/ANA/carriers/0ccb33787e269b4ae3753643adaf1f0ed3121afa/eb7acadb22feca9079372dd45c02f47cf69ea193.blob"
       },
       {
+        "path": "tests/security-fire-live-select-admission.test.cjs",
+        "sha": "54c3e84906643820d042b6ef9ada43ca63a8ef2e",
+        "anchor": "docs/dts-integration/SEC/carriers/04d452d5f157e0f201fd86ccccbe5c5e64064841/54c3e84906643820d042b6ef9ada43ca63a8ef2e.blob"
+      },
+      {
         "path": "tests/security-fire-loop-integrity.test.cjs",
         "sha": "2746e4d0278ed75126531019d9a6db2411e182b6",
         "anchor": "docs/dts-integration/SEC/carriers/20f80c37d4882885c9f12392a51464b942db15ce/2746e4d0278ed75126531019d9a6db2411e182b6.blob"
@@ -715,22 +720,22 @@
         "anchor": "docs/dts-integration/SEC/carriers/40dc3428686c2faac60d569f7be294ec37959cf9/84f6d5799e277a277e5bb48e588bcd9c520257d2.blob"
       }
     ],
-    "readback": "137 previous anchors and 138 candidate paths checked; post-write ref and carrier readback required",
+    "readback": "138 previous anchors and 139 candidate paths checked; post-write readback required",
     "retentionRisk": "Original dangling candidate and complete late R27 archive not guaranteed; reconstruct cumulative delta from pinned base and exact anchors.",
     "incrementalAnchors": [
       {
         "path": "dist/security-studio.js",
-        "sha": "59b4f0e793c8f773279997635615e07ca080dbae",
-        "anchor": "docs/dts-integration/SEC/carriers/a1d8b4bd83a2d81c44d326794530c1166e5ab7d7/59b4f0e793c8f773279997635615e07ca080dbae.blob"
+        "sha": "5a6020498c973cb535fe712c9c89df5e4fb7c6c6",
+        "anchor": "docs/dts-integration/SEC/carriers/04d452d5f157e0f201fd86ccccbe5c5e64064841/5a6020498c973cb535fe712c9c89df5e4fb7c6c6.blob"
       },
       {
-        "path": "tests/security-fire-terminal-admission.test.cjs",
-        "sha": "6cdc80a731f2fd9eec3ec4e3df6f648d8b172e91",
-        "anchor": "docs/dts-integration/SEC/carriers/a1d8b4bd83a2d81c44d326794530c1166e5ab7d7/6cdc80a731f2fd9eec3ec4e3df6f648d8b172e91.blob"
+        "path": "tests/security-fire-live-select-admission.test.cjs",
+        "sha": "54c3e84906643820d042b6ef9ada43ca63a8ef2e",
+        "anchor": "docs/dts-integration/SEC/carriers/04d452d5f157e0f201fd86ccccbe5c5e64064841/54c3e84906643820d042b6ef9ada43ca63a8ef2e.blob"
       }
     ]
   },
   "incrementalDeltaCount": 2,
-  "previousCandidate": "eedefc6a62c9dc4fae29a1152b41b7291b73a15b",
+  "previousCandidate": "a1d8b4bd83a2d81c44d326794530c1166e5ab7d7",
   "previousReceivedIn": null
 }
