@@ -1,0 +1,253 @@
+{
+  "schema": "dts-sen-carrier-v1",
+  "candidate": {
+    "commit": "e9e36108b4ffb72776935812398eadec3d9fcfc6",
+    "tree": "496a999c62810cd7c58f2fa6fdad2690cb8c989e",
+    "parent": "764ab6ece42f3a51fec7ccc7b0bf406ed4267742"
+  },
+  "base": {
+    "commit": "c4d834cb29b342a49f6fcd6e1dcb9ef6641196b2",
+    "tree": "47c6e71fb84bb8c8456fbd135b4d554286de8613"
+  },
+  "entries": [
+    {
+      "path": "dist/sensor-lab-sen14r23-model.js",
+      "before": {
+        "sha": "f64b4868dbefe48c2f95650fded15fbc96b31376",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "7ad4ff3271b4c940619fe444102f1cae13b687eb",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anchor": "docs/dts-integration/SEN/carriers/e9e36108b4ffb72776935812398eadec3d9fcfc6/7ad4ff3271b4c940619fe444102f1cae13b687eb.blob",
+      "sha256": "aba193ec88970404c5cc1a3ef6119e69c9a1b46aa6693a3467e0485e36f6cc7c"
+    },
+    {
+      "path": "tests/sensor-lab-sen14r23-subsequent-ownership.test.cjs",
+      "before": {
+        "sha": "c6882ce46aaa72127086139271d3d01ef4c021eb",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "beee2ac71f8678872e720368a538c76e5b156624",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anchor": "docs/dts-integration/SEN/carriers/e9e36108b4ffb72776935812398eadec3d9fcfc6/beee2ac71f8678872e720368a538c76e5b156624.blob",
+      "sha256": "2a4b17462f153a107de71db44fdef3f623a8cec069851b1be22d8d3b15672ce5"
+    }
+  ],
+  "incremental": [
+    {
+      "path": "dist/sensor-lab-sen14r23-model.js",
+      "before": {
+        "sha": "67fd168280673c386a7dc302e94df86f94040223",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "7ad4ff3271b4c940619fe444102f1cae13b687eb",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anchor": "docs/dts-integration/SEN/carriers/e9e36108b4ffb72776935812398eadec3d9fcfc6/7ad4ff3271b4c940619fe444102f1cae13b687eb.blob",
+      "sha256": "aba193ec88970404c5cc1a3ef6119e69c9a1b46aa6693a3467e0485e36f6cc7c"
+    },
+    {
+      "path": "tests/sensor-lab-sen14r23-subsequent-ownership.test.cjs",
+      "before": {
+        "sha": "66dc658514ebdf445a779b349e9ff68487684584",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "beee2ac71f8678872e720368a538c76e5b156624",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anchor": "docs/dts-integration/SEN/carriers/e9e36108b4ffb72776935812398eadec3d9fcfc6/beee2ac71f8678872e720368a538c76e5b156624.blob",
+      "sha256": "2a4b17462f153a107de71db44fdef3f623a8cec069851b1be22d8d3b15672ce5"
+    }
+  ],
+  "incrementalCount": 2,
+  "cumulativePendingCount": 2,
+  "previousReceipt": "c4d834cb29b342a49f6fcd6e1dcb9ef6641196b2",
+  "pendingBase": {
+    "commit": "c4d834cb29b342a49f6fcd6e1dcb9ef6641196b2",
+    "tree": "47c6e71fb84bb8c8456fbd135b4d554286de8613"
+  },
+  "previousManifest": "docs/dts-integration/SEN/carriers/764ab6ece42f3a51fec7ccc7b0bf406ed4267742/manifest.json",
+  "anaIntake": {
+    "candidate": "99e9c73a7922e49f14161506bffb97cbaf927f46",
+    "tree": "2c5672b7f4cf18c93a499cdb455c0643e6a3cbbd",
+    "receipt": "c4d834cb29b342a49f6fcd6e1dcb9ef6641196b2",
+    "previousExact": 0,
+    "exact": 0,
+    "total": 2,
+    "actual": [
+      {
+        "path": "dist/sensor-lab-sen14r23-model.js",
+        "sha": "f64b4868dbefe48c2f95650fded15fbc96b31376"
+      },
+      {
+        "path": "tests/sensor-lab-sen14r23-subsequent-ownership.test.cjs",
+        "sha": "c6882ce46aaa72127086139271d3d01ef4c021eb"
+      }
+    ]
+  },
+  "policy": {
+    "note": "NİHAİ LOCKED governs; historical V1.1 superseded, not active.",
+    "sha256": "33410d52eb6ae24d4633322521d34d70c772e3b09e8c2f8ba1ecdac3bbe3ea57",
+    "bytes": 13833
+  },
+  "verification": {
+    "suites": [
+      {
+        "path": "tests/sensor-lab-sen14r23-subsequent-ownership.test.cjs",
+        "checks": 558
+      },
+      {
+        "path": "tests/sensor-lab-sen14r23-late-numeric-replay.test.cjs",
+        "checks": 62
+      },
+      {
+        "path": "tests/sensor-lab-sen14r23-terminal-ui-collision.test.cjs",
+        "checks": 48
+      },
+      {
+        "path": "tests/sensor-lab-sen14r23-post-decision-evidence.test.cjs",
+        "checks": 32
+      },
+      {
+        "path": "tests/sensor-lab-sen14r23-terminal-chronology.test.cjs",
+        "checks": 128
+      },
+      {
+        "path": "tests/sensor-lab-sen14r23-variant-integrity.test.cjs",
+        "checks": 36
+      },
+      {
+        "path": "tests/sensor-lab-sen14r23-source-metadata.test.cjs",
+        "checks": 246
+      },
+      {
+        "path": "tests/sensor-lab-sen14r23-structure-guard.test.cjs",
+        "checks": 290
+      },
+      {
+        "path": "tests/sensor-lab-sen14r23-evidence-integrity.test.cjs",
+        "checks": 4306
+      },
+      {
+        "path": "tests/sensor-lab-sen14r23-packet-input.test.cjs",
+        "checks": 2237
+      },
+      {
+        "path": "tests/sensor-lab-sen14r23-schedule-ownership.test.cjs",
+        "checks": 11330
+      },
+      {
+        "path": "tests/sensor-lab-sen14r23-source-evidence.test.cjs",
+        "checks": 8535
+      }
+    ],
+    "coreAssertions": 27808,
+    "method": "V8 CommonJS synthetic DOM/fs/path/assert adapters, expanded 558 assertions exact patch before blob creation, remaining 11 exact candidate. Native separate historical phase 9/9.",
+    "measurement": {
+      "isolatedAdmissionMs": {
+        "v149": [
+          5,
+          4.9,
+          4.85,
+          5,
+          4.95,
+          4.5,
+          4.7
+        ],
+        "initialV150": [
+          6.5,
+          6.3,
+          6.65,
+          6.6,
+          8.35,
+          6,
+          5.95
+        ],
+        "optimizedV150": [
+          5.55,
+          7.7,
+          5.75,
+          6.85,
+          5.6,
+          5.35,
+          5.7
+        ],
+        "exactParity": 7,
+        "fixture": "321 packets,79 decisions,20 reps per round, rotating order"
+      },
+      "bounds": {
+        "productionSlots": [
+          1000000,
+          1000001
+        ],
+        "accepted": [
+          true,
+          false
+        ],
+        "ms": [
+          1542,
+          503
+        ]
+      }
+    },
+    "recovery": {
+      "previousHistorical": 2752,
+      "newPhysical": 4,
+      "cumulative": 2756,
+      "target": 2898,
+      "remaining": 142,
+      "archive": {
+        "name": "DTS-SEN-V150-Fiziksel-Kurtarma.zip",
+        "fileId": "file_000000005108821096c555a75db9930f",
+        "bytes": 9785,
+        "sha256": "29e237868bc9acb4ff4cc0c813647e66fe408ac5b1d1d78998498e3722f3ef35",
+        "crc": "PASS",
+        "byteReadback": "PASS",
+        "exactGitBlob": 4
+      },
+      "recoveredBlobs": [
+        "1b83ba23c885e6a64d1088517b37eff8c97bec1b",
+        "3f7fa308ade2ac8d0983c68490494778e035a92b",
+        "c5b99c437c37721817869cfb2deefab534341f76",
+        "e554d676372aa885f0cf4eed9b9ecd27c57a8cb8"
+      ],
+      "native": {
+        "phaseHTML": "8890b6a337a1ab763e6b56c29c725442c83959a1",
+        "node": "22.16.0",
+        "cases": 9,
+        "pass": 9,
+        "phaseSweep": 396000,
+        "browserFileNavigation": "ERR_BLOCKED_BY_ADMINISTRATOR"
+      },
+      "note": "4 new historical queue test sources, phase HTML exact dependency not counted as new; historical prior cumulative not independently rematerialized. Other recovered tests syntax PASS only."
+    },
+    "limitations": [
+      "142 historical physical records remain, independent V44/V46/full Studio archive and catalog mapping open.",
+      "Persistent writable/configurable flag mutations rejected with packed default-exception mask, no extra descriptor observations. Coordinated Proxy/ABA, final observation mutation and trusted builtins remain limitations.",
+      "Synthetic isolated admission median V149 4.9ms, initial V150 6.5ms, optimized V150 5.7ms; 7/7 exact parity, not overall speed improvement. No heap measurement.",
+      "Native Node historical phase test 9/9 passed; Chromium file URL blocked by environment. Windows/Edge and V150 native full product/check/gate/package/publication remain open."
+    ]
+  },
+  "openGates": [
+    "142 historical physical records remain, independent V44/V46/full Studio archive and catalog mapping open.",
+    "Persistent writable/configurable flag mutations rejected with packed default-exception mask, no extra descriptor observations. Coordinated Proxy/ABA, final observation mutation and trusted builtins remain limitations.",
+    "Synthetic isolated admission median V149 4.9ms, initial V150 6.5ms, optimized V150 5.7ms; 7/7 exact parity, not overall speed improvement. No heap measurement.",
+    "Native Node historical phase test 9/9 passed; Chromium file URL blocked by environment. Windows/Edge and V150 native full product/check/gate/package/publication remain open."
+  ],
+  "next": "V151 recover original physical sources/tests (142 historical remainder), native scoped acceptance, optimize packed descriptor attribute verification without weakening guards, remaining observable ABA, regressions, ANA intake and durable delivery; LOCKED.",
+  "manifestBlob": "8b017beaa29a63018d740489e06592ffc7eed5dd"
+}
