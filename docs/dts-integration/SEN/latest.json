@@ -4,26 +4,26 @@
   "owner": "Sensör mühendisliği, deneyler, modeller, CGI",
   "status": "ADAY",
   "candidate": {
-    "commit": "edfa70e5cde11a747b0f480ee5a6384de6400479",
-    "tree": "e699f0f2979fe186dd57e828acddba21d34ceafd",
-    "parent": "29b1ad7d8ac28d24ece13a8deb1f823322fb4016"
+    "commit": "1a56c9fa8369191c005f1a391db33a6c96318acc",
+    "tree": "7badeeb39ce0d539d1874a36b460ecc9d93958bd",
+    "parent": "edfa70e5cde11a747b0f480ee5a6384de6400479"
   },
   "base": {
-    "commit": "29b1ad7d8ac28d24ece13a8deb1f823322fb4016",
-    "tree": "2fa2292287baf1828653d1b016330956e2afe735"
+    "commit": "edfa70e5cde11a747b0f480ee5a6384de6400479",
+    "tree": "e699f0f2979fe186dd57e828acddba21d34ceafd"
   },
-  "previousCandidate": "29b1ad7d8ac28d24ece13a8deb1f823322fb4016",
-  "previousHistory": "docs/dts-integration/SEN/history/29b1ad7d8ac28d24ece13a8deb1f823322fb4016.json",
-  "history": "docs/dts-integration/SEN/history/edfa70e5cde11a747b0f480ee5a6384de6400479.json",
-  "historyBlob": "225924c418bee38f0ecd6e5eb59bc26d04fa8974",
+  "previousCandidate": "edfa70e5cde11a747b0f480ee5a6384de6400479",
+  "previousHistory": "docs/dts-integration/SEN/history/edfa70e5cde11a747b0f480ee5a6384de6400479.json",
+  "history": "docs/dts-integration/SEN/history/1a56c9fa8369191c005f1a391db33a6c96318acc.json",
+  "historyBlob": "a372009f88d1a5031189eb1a764c4c1aa090d9d8",
   "deltaCount": 3,
-  "deltaBlob": "e1a832128c46a0c9a4a44f0e537eabcfaed4f141",
+  "deltaBlob": "84c4c8e848e1033364b1867a9cf0dbe03e8ca8f9",
   "cumulativePendingCount": 3,
   "receivedPreviousIn": "3970a3c5a02807906f99a18de7d5340adbf1cdf8",
-  "scope": "V142 nonnumeric terminal ownership, validated snapshot reuse; 10 suites 30404 checks",
+  "scope": "V143 descriptor admission, source-local diagnostics and snapshot latency; 12 suites 27618 checks",
   "preservation": {
-    "manifest": "docs/dts-integration/SEN/carriers/edfa70e5cde11a747b0f480ee5a6384de6400479/manifest.json",
-    "manifestBlob": "e1a832128c46a0c9a4a44f0e537eabcfaed4f141",
+    "manifest": "docs/dts-integration/SEN/carriers/1a56c9fa8369191c005f1a391db33a6c96318acc/manifest.json",
+    "manifestBlob": "84c4c8e848e1033364b1867a9cf0dbe03e8ca8f9",
     "historicalCarrier": "docs/dts-integration/SEN/carriers/v48-original-html-recovery/manifest.json",
     "historicalCarrierBlob": "baed38b0a517acb1afc6141d3b612d599c551544",
     "v46Archive": "DTS-SEN-V46-Gecmis-Kazanimlar-Kurtarma.zip",
@@ -31,17 +31,17 @@
     "v46Readback": "NOT_VERIFIED",
     "sourceManifest": "docs/sen-recovery/candidates/r68-r16/manifest.json",
     "sourceManifestBlob": "4449627aedcd25db80687b264ee0ae2b1b5d48bc",
-    "previousManifest": "docs/dts-integration/SEN/carriers/29b1ad7d8ac28d24ece13a8deb1f823322fb4016/manifest.json",
-    "previousManifestBlob": "299c026e88660f2a886d1b175af67e6f7d262ac5"
+    "previousManifest": "docs/dts-integration/SEN/carriers/edfa70e5cde11a747b0f480ee5a6384de6400479/manifest.json",
+    "previousManifestBlob": "e1a832128c46a0c9a4a44f0e537eabcfaed4f141"
   },
   "openGates": [
     "Independent V44/V46 and full Studio archive bytes/inventory unavailable; 23+23 mapping incomplete, 240 catalog, 154 physical records open",
     "Native Node/Windows/Edge, Q1–Q4, full regression/check/gate/package/CRC NOT_RUN; remaining affected suites not claimed",
-    "Local model ownership only, no physical/cryptographic authentication; earlier simulation still trusts source dependencies, required getters and proxies not comprehensively isolated. Initial terminal status identity is not an independent full raw replay; subsequent status is. Heap bytes and GC not measured.",
-    "Snapshot construction median increased 4 to 7 ms on normal fixture; retained new objects decreased 803 to 326; optimize cost without reducing validation.",
-    "ANA V142 cumulative 3 pending paths; final publication open"
+    "Source admission catches required own getters, observable Proxy trap exceptions/read mismatch, custom array/prototype boundaries; transparent/time-varying proxies, post-admission mutation and untrusted builtins/dependencies not fully isolated; local model proof not physical/cryptographic authentication",
+    "Snapshot timing improved in measured fixture; temporary allocation count not directly measured; actual heap/GC not measured. Source-wide exclusion on malformed admission remains conservative.",
+    "ANA V143 cumulative 3 pending paths; final publication open"
   ],
-  "next": "V143 optimize validated snapshot construction latency and temporary allocations; required-field getter/proxy boundaries and source-local invalid status explanation; reference-unavailable and cross-run cache regressions, recovery, ANA intake; LOCKED.",
+  "next": "V144 isolate post-admission ledger mutation and descriptor/read TOCTOU with stable evidence projection, source-local rejection chronology and measured allocation/latency regression, remaining affected suites, recovery, ANA intake; LOCKED.",
   "incrementalDeltaCount": 3,
   "policy": {
     "note": "NİHAİ LOCKED governs; historical V1.1 superseded, not active.",
