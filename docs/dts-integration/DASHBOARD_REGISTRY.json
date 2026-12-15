@@ -123,15 +123,15 @@
   "candidateSource": {
     "path": "dist/index.html",
     "blob": "caf4321ad55e24f2d03a21ef67bbc37e98bb49e5",
-    "commit": "f1c363debb91408f8b91ed318714f5af5a99eb19",
-    "tree": "8bd84a20a080d13e4a1bf3a68475bbc47bb8ee14",
-    "scope": "TUTORIAL cache token only; fixed cards/routes and SCALE token unchanged; runtime not published",
+    "commit": "da72733bcf78cca9d4757b3e4b9569d8b8fc7613",
+    "tree": "50cee2e8558872a1dc0adca247363166d7213055",
+    "scope": "LAB embedded workshop overlay and test updates; index and routes unchanged; runtime not published",
     "indexBlob": "caf4321ad55e24f2d03a21ef67bbc37e98bb49e5"
   },
   "labEducationNavigation": {
-    "candidate": "9408d6ece84be1e5165a2eac38b9615b5ca12361",
+    "candidate": "da72733bcf78cca9d4757b3e4b9569d8b8fc7613",
     "wrapperBlob": "5999b23a570c2bf7a70c1320c9d1fa63125fb5d9",
-    "courseBlob": "6edd14ee050b10f786053440be9b8f60589e058d",
+    "courseBlob": "f3bb6b495160539833911b72867ebe33accc7aff",
     "originalBlob": "f5740a7d8c915f2cac28d8ed2bdc986f3142d905",
     "guided": 5,
     "free": 5,
@@ -140,24 +140,29 @@
     "freeReturnLinks": 5,
     "mergedReturnLinks": 5,
     "latestIntake": {
-      "source": "4c7f1052dd32a8ec418881ef49c6af9a3621dcb3",
-      "candidate": "9408d6ece84be1e5165a2eac38b9615b5ca12361",
-      "history": "docs/dts-integration/ANA/history/9408d6ece84be1e5165a2eac38b9615b5ca12361.json",
-      "exact": 1,
+      "source": "570a60b372ac746ca6be0ea5bc2d05713479aa2c",
+      "candidate": "da72733bcf78cca9d4757b3e4b9569d8b8fc7613",
+      "history": "docs/dts-integration/ANA/history/da72733bcf78cca9d4757b3e4b9569d8b8fc7613.json",
+      "exact": 2,
       "adapted": 1,
       "anchors": [
         {
           "path": "dist/lab-k4/education/edu15-r12.html",
-          "sha": "6edd14ee050b10f786053440be9b8f60589e058d",
-          "anchor": "docs/dts-integration/ANA/carriers/9408d6ece84be1e5165a2eac38b9615b5ca12361/6edd14ee050b10f786053440be9b8f60589e058d.blob"
+          "sha": "f3bb6b495160539833911b72867ebe33accc7aff",
+          "anchor": "docs/dts-integration/ANA/carriers/da72733bcf78cca9d4757b3e4b9569d8b8fc7613/f3bb6b495160539833911b72867ebe33accc7aff.blob"
         },
         {
           "path": "tests/tutorial-labs-edu15-r12-workshop-internal.test.cjs",
-          "sha": "4f9ad0a4b45f324c8ba71c26a7aca79f61fb0468",
-          "anchor": "docs/dts-integration/ANA/carriers/9408d6ece84be1e5165a2eac38b9615b5ca12361/4f9ad0a4b45f324c8ba71c26a7aca79f61fb0468.blob"
+          "sha": "c0f9eb79c977c9d9778926df45fa0a93349e2b4c",
+          "anchor": "docs/dts-integration/ANA/carriers/da72733bcf78cca9d4757b3e4b9569d8b8fc7613/c0f9eb79c977c9d9778926df45fa0a93349e2b4c.blob"
+        },
+        {
+          "path": "tests/tutorial-labs-edu15-r12-workshop-launch.test.cjs",
+          "sha": "1f9678b4263bd74403c5b78674881978eb55d86b",
+          "anchor": "docs/dts-integration/ANA/carriers/da72733bcf78cca9d4757b3e4b9569d8b8fc7613/1f9678b4263bd74403c5b78674881978eb55d86b.blob"
         }
       ],
-      "scope": "ANA 724 LAB three-commit cumulative intake: 24 reversible HTML recipes (27 applications), one exact original test; 94/94 original V8 synthetic DOM callbacks, 1371/1371 assertions; raw copyable JSON evidence, revision ownership, selected engineering consistency and magnetic lifecycle. No route/storage schema change; native/full, actual file persistence, remaining panels, launch/R7R8 and three historical baseline-identical failures open. Runtime not published."
+      "scope": "ANA 729 LAB two-commit cumulative intake: one reversible HTML overlay (29 recipes,39 applications, reverse exact, matches specialist preserved overlay) and two exact original test replacements. 130/130 V8 synthetic callbacks, 1673/1673 assertions (102 internal,1408;28 launch,265). Observed input ABA latching, independent operating render revision, guarded raw JSON download broker. 89 historical original variants retained by existing carrier history, not individually reread; no deletion/conflict. Native download/Windows/Edge, unobserved ABA, other panels, remaining historic regressions and full acceptance open. Runtime not published."
     }
   }
 }
