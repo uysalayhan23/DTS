@@ -4,26 +4,26 @@
   "owner": "Sensör mühendisliği, deneyler, modeller, CGI",
   "status": "ADAY",
   "candidate": {
-    "commit": "bf4a9c677cff34b9bdb8f19c59bbd73c8380bbc2",
-    "tree": "6da46376e1eac2cde904cd0779c9faaabec21fd5",
-    "parent": "e9e36108b4ffb72776935812398eadec3d9fcfc6"
+    "commit": "ce81a54873ee50ade69bf5eae7aed73ad072ce6d",
+    "tree": "e402d72084489af83af4982dc3a44aa5a8f7f287",
+    "parent": "bf4a9c677cff34b9bdb8f19c59bbd73c8380bbc2"
   },
   "base": {
     "commit": "c4d834cb29b342a49f6fcd6e1dcb9ef6641196b2",
     "tree": "47c6e71fb84bb8c8456fbd135b4d554286de8613"
   },
-  "previousCandidate": "e9e36108b4ffb72776935812398eadec3d9fcfc6",
-  "previousHistory": "docs/dts-integration/SEN/history/e9e36108b4ffb72776935812398eadec3d9fcfc6.json",
-  "history": "docs/dts-integration/SEN/history/bf4a9c677cff34b9bdb8f19c59bbd73c8380bbc2.json",
-  "historyBlob": "a97b79abf6a3f1d0f3c82a1a1f929107fde02751",
+  "previousCandidate": "bf4a9c677cff34b9bdb8f19c59bbd73c8380bbc2",
+  "previousHistory": "docs/dts-integration/SEN/history/bf4a9c677cff34b9bdb8f19c59bbd73c8380bbc2.json",
+  "history": "docs/dts-integration/SEN/history/ce81a54873ee50ade69bf5eae7aed73ad072ce6d.json",
+  "historyBlob": "d9cd0c0416276ce79c29afc84e4e39a80813354d",
   "deltaCount": 2,
-  "deltaBlob": "382a6a4d1cceb568d1f69e730184ea707e0f4a24",
+  "deltaBlob": "281f92b602ece44875e5dad866975a43dd7d763a",
   "cumulativePendingCount": 2,
-  "receivedPreviousIn": "8ada5d02bfcefbe7ef4cfa7814adb650053910fc",
-  "scope": "V151 2 original test recovery, 5 native historical tests, packed word reuse; 12 suites 27860 checks",
+  "receivedPreviousIn": "a3f1bf58f77fd54cdc6fb43256f7205293ac2767",
+  "scope": "V152 five original physical paths, R57 native 26/26, descriptor fast path; 12 suites 27868 checks",
   "preservation": {
-    "manifest": "docs/dts-integration/SEN/carriers/bf4a9c677cff34b9bdb8f19c59bbd73c8380bbc2/manifest.json",
-    "manifestBlob": "382a6a4d1cceb568d1f69e730184ea707e0f4a24",
+    "manifest": "docs/dts-integration/SEN/carriers/ce81a54873ee50ade69bf5eae7aed73ad072ce6d/manifest.json",
+    "manifestBlob": "281f92b602ece44875e5dad866975a43dd7d763a",
     "historicalCarrier": "docs/dts-integration/SEN/carriers/v48-original-html-recovery/manifest.json",
     "historicalCarrierBlob": "baed38b0a517acb1afc6141d3b612d599c551544",
     "v46Archive": "DTS-SEN-V46-Gecmis-Kazanimlar-Kurtarma.zip",
@@ -31,25 +31,26 @@
     "v46Readback": "NOT_VERIFIED",
     "sourceManifest": "docs/sen-recovery/candidates/r68-r16/manifest.json",
     "sourceManifestBlob": "4449627aedcd25db80687b264ee0ae2b1b5d48bc",
-    "previousManifest": "docs/dts-integration/SEN/carriers/e9e36108b4ffb72776935812398eadec3d9fcfc6/manifest.json",
-    "previousManifestBlob": "8b017beaa29a63018d740489e06592ffc7eed5dd",
+    "previousManifest": "docs/dts-integration/SEN/carriers/bf4a9c677cff34b9bdb8f19c59bbd73c8380bbc2/manifest.json",
+    "previousManifestBlob": "382a6a4d1cceb568d1f69e730184ea707e0f4a24",
     "physicalRecovery": {
-      "name": "DTS-SEN-V151-Fiziksel-Kurtarma.zip",
-      "fileId": "file_00000000e99882108bf6249209478f69",
-      "bytes": 16252,
-      "sha256": "000432bb6266a97f819788896d54917159b83c58a6a83b82d7066de9950c91f6",
+      "name": "DTS-SEN-V152-Fiziksel-Kurtarma.zip",
+      "fileId": "file_00000000e00c8210affee4ae1cecf4cf",
+      "bytes": 17810,
+      "sha256": "bb8a194ce87d26ce5a8545b1e632183551c1ba43293d12895930540258dbec1f",
       "crc": "PASS",
       "byteReadback": "PASS",
-      "exactNewGitBlob": 2
+      "exactNewGitBlob": 5,
+      "exactSourceFiles": 8
     }
   },
   "openGates": [
-    "140 historical physical records remain; V44/V46/full Studio archive and catalog mapping open.",
-    "Packed descriptor word reuse preserves descriptor read order and flags; unaligned mixed-word boundary regressions. Coordinated Proxy/ABA and last-observation mutation remain unobservable. No atomic/physical authentication.",
-    "Isolated synthetic rotating median V150 6.967 ms, V151 6.733 ms, 9/9 parity; not general speed/heap gain. Production full budget not rerun this turn.",
-    "Native historical R68 noise/hysteresis/capture/loop/ADC 5/5. Windows/Edge, current R23 native full product, Q1–Q4/check/gate/package/active publication open."
+    "135 historical physical records remain; V44/V46/full Studio archive and catalog mapping open.",
+    "Default mutable non-array descriptor verification fast path retains both passes and exact flags, mixed neighbor/root regression. Coordinated Proxy/ABA and last-observation mutation remain unobservable.",
+    "Synthetic admission median V151 6.933 ms, V152 6.733 ms (9 paired rounds); rolling-word and omission-mask alternatives rejected as slower. No general speed or heap claim.",
+    "R57 native Node 26/26 historical scoped; current R23 native, Windows/Edge, full product/Q1–Q4/check/gate/package/active publication open."
   ],
-  "next": "V152 physical recovery 140 remaining (prioritize original R57 and runtime/source tests), native scoped acceptance, descriptor/ABA and measured performance, regressions, ANA intake and durable delivery; LOCKED.",
+  "next": "V153 physical recovery 135 historical paths (R57 UI and other source files first), native scoped acceptance, descriptor/ABA and measured performance, regressions, ANA intake and durable delivery; LOCKED.",
   "incrementalDeltaCount": 2,
   "policy": {
     "note": "NİHAİ LOCKED governs; historical V1.1 superseded, not active.",
