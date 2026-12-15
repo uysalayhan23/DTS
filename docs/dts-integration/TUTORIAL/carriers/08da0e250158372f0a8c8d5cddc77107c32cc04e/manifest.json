@@ -1,0 +1,44 @@
+{
+  "schema": "dts-tutorial-carrier-v1",
+  "candidate": {
+    "commit": "08da0e250158372f0a8c8d5cddc77107c32cc04e",
+    "tree": "a4d7fb718d2a79522ae20aaeaafa1156b2205fde",
+    "parent": "d4b80a487a28f3d792269e7c67b737116c607bab"
+  },
+  "source": {
+    "path": "dist/tutorial-a23-practice-repair.js",
+    "before": "ac35f62c793272453fa270197c6754a2ed755e43",
+    "after": "2df925bdc80bb15a3393feb88e26707f736b356a",
+    "carrier": "docs/dts-integration/TUTORIAL/carriers/08da0e250158372f0a8c8d5cddc77107c32cc04e/2df925bdc80bb15a3393feb88e26707f736b356a.blob"
+  },
+  "suffix": {
+    "path": "docs/dts-integration/TUTORIAL/carriers/08da0e250158372f0a8c8d5cddc77107c32cc04e/7c185d661650bd4b0306489c234f1865b00ce0e6.suffix.js",
+    "blob": "7c185d661650bd4b0306489c234f1865b00ce0e6",
+    "characters": 21297
+  },
+  "regression": {
+    "path": "docs/dts-integration/TUTORIAL/carriers/08da0e250158372f0a8c8d5cddc77107c32cc04e/B87-regression.js",
+    "blob": "a2188dab2c30e36bc7d7cafd363b2b37dad8d78d",
+    "execution": "Evaluate as function expression and call with root (61 ordered layers, B86 A23) and suffix; exact test body executed"
+  },
+  "baseExactBundles": [
+    "ff7f31f0e99b26d0857570fe7f8daa558e18295f",
+    "69a8c81745cb4b607c5c7b639f64780ce2322918",
+    "06d80b3d9ba77e4e39d48b7bc98f177cd437df7f",
+    "5b9101652d922859258637fe3f829ac30f2d7a52"
+  ],
+  "targeted": "3711/3711 PASS",
+  "checks": "3711/3711 PASS, 1655 untouched byId, all original target fields except explanation preserved, graph guard, independent complex AC impedance formulas at 15 positive frequencies and DC, seven amplitudes, ideal load/current/rail checks, 100W boundary, RC rise/fall and semigroup/threshold tests, negative inputs, idempotence, immutable records. Exact source concatenation and full recursive tree comparison separately PASS.",
+  "reference": "21 components, 40 wires; TDA7293 +/-40V and 8ohm load, not textbook TDA7294 +/-35V. R1 22k/C1 .47uF, R3 22k/R2 680/C2 22uF. 1kHz 100W requires 1.199504406 V input peak, 40V output peak, 28.284271247 Vrms, 5A load peak and 5.001763668 A external peak incl feedback. Zero ray margin; default 5A assumed external limit also exceeded. 80W ideal target 35.77708764V peak, 4.22291236V margin. STBY 220ms, MUTE 100ms unloaded RC, example 2.5V crossing 152.492ms/69.315ms; not real device thresholds or sequence. Internal bootstrap, clipping, SOA, thermal, THD, native excluded.",
+  "native": "NOT_RUN",
+  "physical": "NOT_RUN",
+  "browser": "NOT_RUN",
+  "anaIntake": {
+    "candidate": "ac8d80f2562f8357823c939f3118aad9b2d1b2bb",
+    "a23": "ddedf2a996f3ee8a6196f823bfb218268cf0a110",
+    "status": "PENDING_EXACT_INTAKE",
+    "previousB86Exact": false
+  },
+  "readback": "candidate exact concatenation and full tree diff PASS; metadata readback after ref update",
+  "library": "separate handoff planned; permanent exact Git carriers authoritative"
+}

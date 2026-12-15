@@ -4,18 +4,18 @@
   "owner": "1686 dersin kaynak temelli toplu geliştirilmesi",
   "status": "ADAY",
   "candidate": {
-    "commit": "d4b80a487a28f3d792269e7c67b737116c607bab",
-    "tree": "7cf85df5f763a0d34970c8bf5e909b34bee9e951",
-    "parent": "842a0439b2f6730b922c56d8c6d266724557ad3b"
+    "commit": "08da0e250158372f0a8c8d5cddc77107c32cc04e",
+    "tree": "a4d7fb718d2a79522ae20aaeaafa1156b2205fde",
+    "parent": "d4b80a487a28f3d792269e7c67b737116c607bab"
   },
-  "history": "docs/dts-integration/TUTORIAL/history/d4b80a487a28f3d792269e7c67b737116c607bab.json",
-  "historyBlob": "c6373b124adbc298538d1894371ac65de2df8186",
+  "history": "docs/dts-integration/TUTORIAL/history/08da0e250158372f0a8c8d5cddc77107c32cc04e.json",
+  "historyBlob": "1cfab6dbe0807fa5218cbb24b906ec5a26584a1d",
   "deltaCount": 80,
   "reportedUniqueDeveloped": 936,
   "actualSourceComparisonChangedCount": 936,
-  "previousCandidate": "842a0439b2f6730b922c56d8c6d266724557ad3b",
+  "previousCandidate": "d4b80a487a28f3d792269e7c67b737116c607bab",
   "receivedIn": null,
-  "next": "B87: inspect exact oscillator-filter-apps-src-30, develop/regress/retain; preserve all open gates and PROTOCOL.md; produce short handoff.",
+  "next": "B88: inspect exact digital-logic-apps-src-01, develop/regress/retain; preserve all open gates and PROTOCOL.md; produce short handoff.",
   "incrementalDeltaCount": 1,
   "previousReceivedIn": [],
   "preservation": {
@@ -5385,5 +5385,60 @@
     },
     "next": "B87: inspect exact oscillator-filter-apps-src-30, develop/regress/retain; preserve all open gates and PROTOCOL.md; produce short handoff.",
     "manifestBlob": "788f8087c66becf2681e4efb1e034b6e0d9e55ea"
+  },
+  "batch87": {
+    "ids": [],
+    "changedIds": [
+      "oscillator-filter-apps-src-30"
+    ],
+    "improvedPreviouslyCountedIds": [
+      "oscillator-filter-apps-src-30"
+    ],
+    "supplementalCandidateCount": 0,
+    "cumulativeSupplementalCandidateCount": 276,
+    "combinedCandidateCount": 1212,
+    "remaining": 444,
+    "sourceBasedAcceptedIncrement": 0,
+    "carrier": "docs/dts-integration/TUTORIAL/carriers/08da0e250158372f0a8c8d5cddc77107c32cc04e/2df925bdc80bb15a3393feb88e26707f736b356a.blob",
+    "sourceBlob": "2df925bdc80bb15a3393feb88e26707f736b356a",
+    "suffixBlob": "7c185d661650bd4b0306489c234f1865b00ce0e6",
+    "suffixCarrier": "docs/dts-integration/TUTORIAL/carriers/08da0e250158372f0a8c8d5cddc77107c32cc04e/7c185d661650bd4b0306489c234f1865b00ce0e6.suffix.js",
+    "regressionBlob": "a2188dab2c30e36bc7d7cafd363b2b37dad8d78d",
+    "regressionCarrier": "docs/dts-integration/TUTORIAL/carriers/08da0e250158372f0a8c8d5cddc77107c32cc04e/B87-regression.js",
+    "manifest": "docs/dts-integration/TUTORIAL/carriers/08da0e250158372f0a8c8d5cddc77107c32cc04e/manifest.json",
+    "previousHistory": "docs/dts-integration/TUTORIAL/history/d4b80a487a28f3d792269e7c67b737116c607bab.json",
+    "previousHistoryBlob": "c6373b124adbc298538d1894371ac65de2df8186",
+    "orderedV8": "61 exact bundled layers with B86 A23 replacement executed",
+    "targetedTotal": "3711/3711 PASS",
+    "checks": "3711/3711 PASS, 1655 untouched byId, all original target fields except explanation preserved, graph guard, independent complex AC impedance formulas at 15 positive frequencies and DC, seven amplitudes, ideal load/current/rail checks, 100W boundary, RC rise/fall and semigroup/threshold tests, negative inputs, idempotence, immutable records. Exact source concatenation and full recursive tree comparison separately PASS.",
+    "sourceReference": "21 components, 40 wires; TDA7293 +/-40V and 8ohm load, not textbook TDA7294 +/-35V. R1 22k/C1 .47uF, R3 22k/R2 680/C2 22uF. 1kHz 100W requires 1.199504406 V input peak, 40V output peak, 28.284271247 Vrms, 5A load peak and 5.001763668 A external peak incl feedback. Zero ray margin; default 5A assumed external limit also exceeded. 80W ideal target 35.77708764V peak, 4.22291236V margin. STBY 220ms, MUTE 100ms unloaded RC, example 2.5V crossing 152.492ms/69.315ms; not real device thresholds or sequence. Internal bootstrap, clipping, SOA, thermal, THD, native excluded.",
+    "native": "NOT_RUN",
+    "physical": "NOT_RUN",
+    "browser": "NOT_RUN",
+    "userVisibleUI": "NOT_RUN",
+    "candidateTreeDiff": {
+      "before": 4928,
+      "after": 4928,
+      "nonTreeChanged": [
+        "dist/tutorial-a23-practice-repair.js"
+      ]
+    },
+    "toolEvidence": {
+      "finalRegressionReadCharacters": 7905171,
+      "discoveryReadCharacters": 7905171,
+      "suffixCharacters": 21297,
+      "regressionCharacters": 3372,
+      "sourceCharacters": 3426399,
+      "remoteSourceEqualsBasePlusSuffix": true,
+      "preflight": "16/16 path/blob matched at pinned initial main; compact outputs"
+    },
+    "anaIntake": {
+      "candidate": "ac8d80f2562f8357823c939f3118aad9b2d1b2bb",
+      "a23": "ddedf2a996f3ee8a6196f823bfb218268cf0a110",
+      "status": "PENDING_EXACT_INTAKE",
+      "previousB86Exact": false
+    },
+    "next": "B88: inspect exact digital-logic-apps-src-01, develop/regress/retain; preserve all open gates and PROTOCOL.md; produce short handoff.",
+    "manifestBlob": "22030f3d53bc5b9c47864031af5ff9740c7c7fe7"
   }
 }
