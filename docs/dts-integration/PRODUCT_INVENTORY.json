@@ -76,11 +76,11 @@
         "log": "EDU15R12-Bagimsiz-Dogrulama.log",
         "limit": "Original standalone R12 HTML locally acquired from Library; full EDU15 ZIP not found, log historical only; no product integration."
       },
-      "receivedIn": "4ebbbd0b872af2f27bc9eb8a23d5e338141bcd3d",
+      "receivedIn": "9408d6ece84be1e5165a2eac38b9615b5ca12361",
       "source": "c27073e831d0fd392a9e6419ef797ad0ad01ac00",
       "entry": "dist/lab-k4/education/index.html",
       "originalCourse": "dist/lab-k4/education/edu15-r12.html",
-      "sourceBlob": "1c2c1fa38359c74321f1361a508ec7c2aa662a06",
+      "sourceBlob": "6edd14ee050b10f786053440be9b8f60589e058d",
       "scope": "Original R12 course and five embedded workshops preserved; ANA navigation adapter enables direct optional guided entry and five current free experiment links; R13–R54 open",
       "variants": {
         "anchored": 89,
@@ -113,11 +113,31 @@
         "freeReturnLinks": 5
       },
       "latestR12Intake": {
-        "source": "6cddc7e8c6c871bc0779e7673a863a522fad5bbf",
-        "receivedIn": "61124c2035009b11142b85e0b8f905df9538e065",
-        "scope": "ANA 719 LAB two-commit cumulative intake: one reversible R12 HTML merge (11 decoded-line applications, raw reverse exact), one exact original test. 3 complete suites 125/125 callbacks and 2120/2120 assertions; two additional suites 13/16 callbacks, 3 baseline-identical failures (portable fixture lacks insertBefore twice; historic wiring model parity once), excluded from full-suite credit. EDU13 acquisition reentry, independent operating load/slip freshness, causal solver input stamp. Native/full/export, direct finish-stage reentry and silent causal order/polarity/phase boundaries open. No runtime publication.",
-        "history": "docs/dts-integration/ANA/history/61124c2035009b11142b85e0b8f905df9538e065.json",
-        "courseBlob": "4d659ce3b23d7bed48eaaeadb4c31afa695f43e8"
+        "source": "4c7f1052dd32a8ec418881ef49c6af9a3621dcb3",
+        "candidate": "9408d6ece84be1e5165a2eac38b9615b5ca12361",
+        "history": "docs/dts-integration/ANA/history/9408d6ece84be1e5165a2eac38b9615b5ca12361.json",
+        "exact": 1,
+        "adapted": 1,
+        "anchors": [
+          {
+            "path": "dist/lab-k4/education/edu15-r12.html",
+            "sha": "6edd14ee050b10f786053440be9b8f60589e058d",
+            "anchor": "docs/dts-integration/ANA/carriers/9408d6ece84be1e5165a2eac38b9615b5ca12361/6edd14ee050b10f786053440be9b8f60589e058d.blob"
+          },
+          {
+            "path": "tests/tutorial-labs-edu15-r12-workshop-internal.test.cjs",
+            "sha": "4f9ad0a4b45f324c8ba71c26a7aca79f61fb0468",
+            "anchor": "docs/dts-integration/ANA/carriers/9408d6ece84be1e5165a2eac38b9615b5ca12361/4f9ad0a4b45f324c8ba71c26a7aca79f61fb0468.blob"
+          }
+        ],
+        "scope": "ANA 724 LAB three-commit cumulative intake: 24 reversible HTML recipes (27 applications), one exact original test; 94/94 original V8 synthetic DOM callbacks, 1371/1371 assertions; raw copyable JSON evidence, revision ownership, selected engineering consistency and magnetic lifecycle. No route/storage schema change; native/full, actual file persistence, remaining panels, launch/R7R8 and three historical baseline-identical failures open. Runtime not published.",
+        "previous": {
+          "source": "6cddc7e8c6c871bc0779e7673a863a522fad5bbf",
+          "receivedIn": "61124c2035009b11142b85e0b8f905df9538e065",
+          "scope": "ANA 719 LAB two-commit cumulative intake: one reversible R12 HTML merge (11 decoded-line applications, raw reverse exact), one exact original test. 3 complete suites 125/125 callbacks and 2120/2120 assertions; two additional suites 13/16 callbacks, 3 baseline-identical failures (portable fixture lacks insertBefore twice; historic wiring model parity once), excluded from full-suite credit. EDU13 acquisition reentry, independent operating load/slip freshness, causal solver input stamp. Native/full/export, direct finish-stage reentry and silent causal order/polarity/phase boundaries open. No runtime publication.",
+          "history": "docs/dts-integration/ANA/history/61124c2035009b11142b85e0b8f905df9538e065.json",
+          "courseBlob": "4d659ce3b23d7bed48eaaeadb4c31afa695f43e8"
+        }
       }
     },
     {
@@ -652,6 +672,68 @@
     }
   ],
   "latestLaneIntake": {
+    "source": "4c7f1052dd32a8ec418881ef49c6af9a3621dcb3",
+    "candidate": "9408d6ece84be1e5165a2eac38b9615b5ca12361",
+    "history": "docs/dts-integration/ANA/history/9408d6ece84be1e5165a2eac38b9615b5ca12361.json",
+    "exact": 1,
+    "adapted": 1,
+    "anchors": [
+      {
+        "path": "dist/lab-k4/education/edu15-r12.html",
+        "sha": "6edd14ee050b10f786053440be9b8f60589e058d",
+        "anchor": "docs/dts-integration/ANA/carriers/9408d6ece84be1e5165a2eac38b9615b5ca12361/6edd14ee050b10f786053440be9b8f60589e058d.blob"
+      },
+      {
+        "path": "tests/tutorial-labs-edu15-r12-workshop-internal.test.cjs",
+        "sha": "4f9ad0a4b45f324c8ba71c26a7aca79f61fb0468",
+        "anchor": "docs/dts-integration/ANA/carriers/9408d6ece84be1e5165a2eac38b9615b5ca12361/4f9ad0a4b45f324c8ba71c26a7aca79f61fb0468.blob"
+      }
+    ],
+    "scope": "ANA 724 LAB three-commit cumulative intake: 24 reversible HTML recipes (27 applications), one exact original test; 94/94 original V8 synthetic DOM callbacks, 1371/1371 assertions; raw copyable JSON evidence, revision ownership, selected engineering consistency and magnetic lifecycle. No route/storage schema change; native/full, actual file persistence, remaining panels, launch/R7R8 and three historical baseline-identical failures open. Runtime not published.",
+    "received": {
+      "LAB": "4c7f1052dd32a8ec418881ef49c6af9a3621dcb3",
+      "SEN": "236a95c42ffe7ba8c8842d3f80a40de0233a7356",
+      "SEC": "81c046e4677cdaee0f47f61a100bd32350226bc9",
+      "SCALE": "a00ddb8b064d2d8f61a385167b05b7bf66c8d26f",
+      "TUTORIAL": "7a01695ebca56869fc7a21757839afe66b913455"
+    },
+    "partialTUTORIAL": null,
+    "tutorialReceipt": {
+      "source": "7a01695ebca56869fc7a21757839afe66b913455",
+      "scope": "ANA 723 TUTORIAL B86–B93: one exact A23 append, three reversible ANA cache-chain adaptations; 8/8 original V8 regressions 20680/20680, 61/61 ordered layer identities and actual 60 lazy loads in synthetic DOM (9/9 loader checks), 3/3 syntax. Eight previously counted lessons improved, 1656 byId stable; no independent topology/physical/native/full acceptance or runtime publication.",
+      "conflicts": [],
+      "sharedOwnershipResolved": [
+        {
+          "path": "dist/app.js",
+          "base": "ab5de52067b28f1050a228709d9af0c5e20a694a",
+          "ana": "b92f0d228ed89fabd4221173f23f2c2980f08253",
+          "tutorial": "961b4b97a06f51938a07d5101649be1c537233a8",
+          "identicalHunks": 6,
+          "anaAdditionalHunks": 2
+        },
+        {
+          "path": "dist/arduino-library.js",
+          "base": "cda60d36b207d2b96f5fa2d190cc2545e239f7e6",
+          "ana": "42d5d95c283992b319e4e6e7dcea882e5ef1c802",
+          "tutorial": "946241822f515a112e77790925bbc23c3789b4b2",
+          "identicalHunks": 7,
+          "anaAdditionalHunks": 1
+        }
+      ],
+      "reportedSpecialistCandidates": 1212,
+      "sourceBasedAcceptedIncrement": 0,
+      "fullReceipt": false,
+      "sourceCoverage": "B86–B93 exact append; eight existing lessons; 61/61 layer identities; 8 original targeted suites; 60 actual lazy loads; no independent topology acceptance.",
+      "fullReceiptMeaning": "NOT full independent ANA curriculum or release acceptance.",
+      "reportedCountBasis": "Specialist reports 1212/1656 candidate lessons, 444 remaining; no independent topology credit.",
+      "previousReceipt": {
+        "source": "842a0439b2f6730b922c56d8c6d266724557ad3b",
+        "history": "docs/dts-integration/ANA/history/0c0d2309e6d53c37be33e7f4b322a2202f916c26.json"
+      }
+    },
+    "native": "NOT_RUN"
+  },
+  "previousLaneIntake": {
     "candidate": "505753303edbb450ffef58fa80fb64d9b4faeb3b",
     "history": "docs/dts-integration/ANA/history/505753303edbb450ffef58fa80fb64d9b4faeb3b.json",
     "received": {
@@ -719,67 +801,6 @@
         "path": "dist/index.html",
         "sha": "e63b2c46b975cb58fbbaa851f1d14c7c89d7b114",
         "anchor": "docs/dts-integration/ANA/carriers/505753303edbb450ffef58fa80fb64d9b4faeb3b/e63b2c46b975cb58fbbaa851f1d14c7c89d7b114.blob"
-      }
-    ]
-  },
-  "previousLaneIntake": {
-    "candidate": "0c0d2309e6d53c37be33e7f4b322a2202f916c26",
-    "history": "docs/dts-integration/ANA/history/0c0d2309e6d53c37be33e7f4b322a2202f916c26.json",
-    "received": {
-      "LAB": "6cddc7e8c6c871bc0779e7673a863a522fad5bbf",
-      "SEN": "236a95c42ffe7ba8c8842d3f80a40de0233a7356",
-      "SEC": "81c046e4677cdaee0f47f61a100bd32350226bc9",
-      "SCALE": "a00ddb8b064d2d8f61a385167b05b7bf66c8d26f",
-      "TUTORIAL": "842a0439b2f6730b922c56d8c6d266724557ad3b"
-    },
-    "partialTUTORIAL": null,
-    "tutorialReceipt": {
-      "source": "842a0439b2f6730b922c56d8c6d266724557ad3b",
-      "scope": "ANA 718 TUTORIAL B81–B85: exact A23 append; 3 reversible loader/cache adaptations; 36505/36505 V8 targeted checks, 61/61 layers, 60 ordered lazy loads, 5 existing lessons improved and 1651 unchanged. B81/B82 original specialist suites NOT_RUN; native/full/topology/physical/browser acceptance open. No runtime publication.",
-      "conflicts": [],
-      "sharedOwnershipResolved": [
-        {
-          "path": "dist/app.js",
-          "base": "ab5de52067b28f1050a228709d9af0c5e20a694a",
-          "ana": "b92f0d228ed89fabd4221173f23f2c2980f08253",
-          "tutorial": "961b4b97a06f51938a07d5101649be1c537233a8",
-          "identicalHunks": 6,
-          "anaAdditionalHunks": 2
-        },
-        {
-          "path": "dist/arduino-library.js",
-          "base": "cda60d36b207d2b96f5fa2d190cc2545e239f7e6",
-          "ana": "42d5d95c283992b319e4e6e7dcea882e5ef1c802",
-          "tutorial": "946241822f515a112e77790925bbc23c3789b4b2",
-          "identicalHunks": 7,
-          "anaAdditionalHunks": 1
-        }
-      ],
-      "reportedSpecialistCandidates": 1212,
-      "sourceBasedAcceptedIncrement": 0,
-      "fullReceipt": false,
-      "sourceCoverage": "B81–B85 exact append; five existing lessons improved, 1651 unchanged, 61/61 layers; no independent acceptance.",
-      "fullReceiptMeaning": "NOT full independent ANA curriculum or release acceptance.",
-      "reportedCountBasis": "Specialist B61 936+276=1212; 444 remaining; no independent topology credit.",
-      "previousReceipt": {
-        "source": "7c97166843369c36d3560383ffbae5cb0bb906e4",
-        "history": "docs/dts-integration/ANA/history/d1461db3c82dbcc5a6add3d5cb9b51351d44c5d1.json"
-      }
-    },
-    "scope": "ANA 722 SCALE B161–B169 cumulative intake: exact physical metadata, reversible index revision, 47 additional fan-family documentary metrics (28→75), nine adjacent original V8 replays 1226/1226 plus final original inspector 54/54 = 1280/1280. Independent manufacturer PDF page review B168/B169; B161–B167 document review inherited, not independently re-reviewed. No physical installation/EMC/IP/fabrication or runtime publication credit.",
-    "exact": 1,
-    "adapted": 1,
-    "native": "NOT_RUN",
-    "anchors": [
-      {
-        "path": "dist/physical-metadata.js",
-        "sha": "168d6540057a087129655dec6968571b4e999c3b",
-        "anchor": "docs/dts-integration/ANA/carriers/0c0d2309e6d53c37be33e7f4b322a2202f916c26/168d6540057a087129655dec6968571b4e999c3b.blob"
-      },
-      {
-        "path": "dist/index.html",
-        "sha": "7a34e8d8814b9a2e62074c0d8914792dccdb4605",
-        "anchor": "docs/dts-integration/ANA/carriers/0c0d2309e6d53c37be33e7f4b322a2202f916c26/7a34e8d8814b9a2e62074c0d8914792dccdb4605.blob"
       }
     ]
   }
