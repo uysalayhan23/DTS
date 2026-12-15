@@ -772,6 +772,66 @@
     }
   ],
   "latestLaneIntake": {
+    "source": "eee3fcc54069d7a7e9c262c110a57ab1d3fa5c51",
+    "candidate": "d683f111a8bbdd9d620fd95156f08c50c5748bfb",
+    "history": "docs/dts-integration/ANA/history/d683f111a8bbdd9d620fd95156f08c50c5748bfb.json",
+    "exact": 10,
+    "adapted": 0,
+    "anchors": [
+      {
+        "path": "dist/security-animation-teaching.js",
+        "sha": "725ae65ee9230cc298a2e33f02315c6e94ea58fc",
+        "anchor": "docs/dts-integration/ANA/carriers/d683f111a8bbdd9d620fd95156f08c50c5748bfb/725ae65ee9230cc298a2e33f02315c6e94ea58fc.blob"
+      },
+      {
+        "path": "dist/security-studio-model.js",
+        "sha": "0b982ac7fa015849527df3612c481bf71643bed0",
+        "anchor": "docs/dts-integration/ANA/carriers/d683f111a8bbdd9d620fd95156f08c50c5748bfb/0b982ac7fa015849527df3612c481bf71643bed0.blob"
+      },
+      {
+        "path": "dist/security-studio.js",
+        "sha": "4115db06d6926f80abe896a552fddfaaf1efd20d",
+        "anchor": "docs/dts-integration/ANA/carriers/d683f111a8bbdd9d620fd95156f08c50c5748bfb/4115db06d6926f80abe896a552fddfaaf1efd20d.blob"
+      },
+      {
+        "path": "tests/security-fire-descriptor-iterator.test.cjs",
+        "sha": "a592dedf15017c29b1ed32faf7f885bcbb0d8ebd",
+        "anchor": "docs/dts-integration/ANA/carriers/d683f111a8bbdd9d620fd95156f08c50c5748bfb/a592dedf15017c29b1ed32faf7f885bcbb0d8ebd.blob"
+      },
+      {
+        "path": "tests/security-fire-live-select-admission.test.cjs",
+        "sha": "54c3e84906643820d042b6ef9ada43ca63a8ef2e",
+        "anchor": "docs/dts-integration/ANA/carriers/d683f111a8bbdd9d620fd95156f08c50c5748bfb/54c3e84906643820d042b6ef9ada43ca63a8ef2e.blob"
+      },
+      {
+        "path": "tests/security-fire-managed-descriptor-performance.test.cjs",
+        "sha": "1d43e1d9393ccfbde7de4f077903c15c5db9b843",
+        "anchor": "docs/dts-integration/ANA/carriers/d683f111a8bbdd9d620fd95156f08c50c5748bfb/1d43e1d9393ccfbde7de4f077903c15c5db9b843.blob"
+      },
+      {
+        "path": "tests/security-fire-palette-live-crosshost.test.cjs",
+        "sha": "2e6dc6f2e3d1cda44674b2bcd934fde1ed334465",
+        "anchor": "docs/dts-integration/ANA/carriers/d683f111a8bbdd9d620fd95156f08c50c5748bfb/2e6dc6f2e3d1cda44674b2bcd934fde1ed334465.blob"
+      },
+      {
+        "path": "tests/security-fire-teaching-ownership.test.cjs",
+        "sha": "af451b44c65554a09fc8d3cad850973538f05695",
+        "anchor": "docs/dts-integration/ANA/carriers/d683f111a8bbdd9d620fd95156f08c50c5748bfb/af451b44c65554a09fc8d3cad850973538f05695.blob"
+      },
+      {
+        "path": "tests/security-fire-terminal-admission.test.cjs",
+        "sha": "6cdc80a731f2fd9eec3ec4e3df6f648d8b172e91",
+        "anchor": "docs/dts-integration/ANA/carriers/d683f111a8bbdd9d620fd95156f08c50c5748bfb/6cdc80a731f2fd9eec3ec4e3df6f648d8b172e91.blob"
+      },
+      {
+        "path": "tests/security-pause-persistent-lifecycle.test.cjs",
+        "sha": "5716cecb6ea49de3ad6e2ce23f30b8b335e1a8c5",
+        "anchor": "docs/dts-integration/ANA/carriers/d683f111a8bbdd9d620fd95156f08c50c5748bfb/5716cecb6ea49de3ad6e2ce23f30b8b335e1a8c5.blob"
+      }
+    ],
+    "scope": "ANA 736 SEC: ten exact cumulative paths (three runtime, seven tests; seven modified, three added), 129 prior paths exact, final 139/139 cumulative path identities. Teaching render receipt, terminal/live-select and pause admission, managed graph adoption reentry and descriptor recheck. Seven independent ANA V8 synthetic suites 49/49 callbacks and 179 assertions PASS. Full/native/CGI not run; late original R27 444-source manifest/carrier recovery open. No claim of universal hidden ABA detection or actual publication."
+  },
+  "previousLaneIntake": {
     "source": "c4d834cb29b342a49f6fcd6e1dcb9ef6641196b2",
     "candidate": "12313813697bed13b3b6c00058cd7958fc29692e",
     "history": "docs/dts-integration/ANA/history/12313813697bed13b3b6c00058cd7958fc29692e.json",
@@ -790,25 +850,5 @@
       }
     ],
     "scope": "ANA 735 SEN V148: two exact cumulative source/test blobs from c4d834cb; both ANA predecessor blobs match manifest; role dispatch, leaf alias edge scanning, root descriptor reentry and bounded node/slot checks. Independent ANA V8 12/12 suites, 27750 assertions PASS (642+700+26408). Initial adapter missing dependency corrected, no source modifications. Three historical manifest anchors exact; 154 physical records and V44/V46/full Studio access open. No native/full or publication credit."
-  },
-  "previousLaneIntake": {
-    "source": "699873bb57935fcba151679a010323a9c709e941",
-    "candidate": "77f40a255417d753d6731b06d6710c257a15da20",
-    "history": "docs/dts-integration/ANA/history/77f40a255417d753d6731b06d6710c257a15da20.json",
-    "exact": 1,
-    "adapted": 2,
-    "anchors": [
-      {
-        "path": "dist/lab-k4/education/edu15-r12.html",
-        "sha": "86d96b75f6c34587a54e2dbcea70cbaeb8b60356",
-        "anchor": "docs/dts-integration/ANA/carriers/77f40a255417d753d6731b06d6710c257a15da20/86d96b75f6c34587a54e2dbcea70cbaeb8b60356.blob"
-      },
-      {
-        "path": "tests/tutorial-labs-edu15-r12-workshop-internal.test.cjs",
-        "sha": "7ebf5bc1423c3a1b48eeb3315075e9fabbe4023b",
-        "anchor": "docs/dts-integration/ANA/carriers/77f40a255417d753d6731b06d6710c257a15da20/7ebf5bc1423c3a1b48eeb3315075e9fabbe4023b.blob"
-      }
-    ],
-    "scope": "ANA 734 LAB cumulative pending recovery: replace only dynamic and magnetics encoded payloads with exact specialist values, retain ANA outer document and other three workshop values; launch test already exact 1f9678b4. Four new tests and one obsolete assertion aligned to fail-closed ABA (returning silent input to old value cannot revive evidence; explicit reset required). Initial 105/106 failed old assertion, final 106/106 V8 synthetic DOM, 1449/1449 assertions; native/full not run."
   }
 }
