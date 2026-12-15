@@ -4,23 +4,23 @@
   "owner": "Güvenlik sistemleri akademisi ve runtime",
   "status": "ADAY",
   "candidate": {
-    "commit": "81c046e4677cdaee0f47f61a100bd32350226bc9",
-    "tree": "175364ef83bf60e6eeee996675ca4deee3045ca2",
-    "parent": "11f0461633a8d79623343c86149aa59df609d590"
+    "commit": "958c69aea0243591ef675d98a68c45d9b057acd4",
+    "tree": "1918c9fa942ffe48dacb6478ecddb2bbb3a9d44d",
+    "parent": "81c046e4677cdaee0f47f61a100bd32350226bc9"
   },
-  "history": "docs/dts-integration/SEC/history/81c046e4677cdaee0f47f61a100bd32350226bc9.json",
-  "historyBlob": "bd7ecdc32a8c1c9558468b1de177b5a5ae4ea0f5",
-  "deltaCount": 128,
+  "history": "docs/dts-integration/SEC/history/958c69aea0243591ef675d98a68c45d9b057acd4.json",
+  "historyBlob": "3d59d0b04701c4fd148f6eaf0a309643d34b0d80",
+  "deltaCount": 130,
   "base": {
     "commit": "762ba4eb1320c2cb7872257cf711b033be85d235",
     "tree": "8b752f592dccf10530cbe4873db30c9eff61c26d"
   },
   "receivedIn": null,
-  "next": "Fire reset partial DOM failure containment, foreign late mutation of detached managed nodes, dragend protected token/native identity policy, import thenable reentry and remaining targeted regressions; historical R27 recovery, ANA semantic receipt.",
+  "next": "Fire reset quarantine coverage for direct pointer/live handlers and UI recovery, promise fulfilled-object/constructor species boundary, ambiguous drag transfer drop and remaining native-proof policy; preserve portable performance, targeted remaining regressions, historical R27 recovery and ANA semantic receipt.",
   "preservation": {
     "archive": null,
     "sha256": null,
-    "locator": "128 cumulative exact paths; 126 previous exact anchors checked on pinned main; four new carriers",
+    "locator": "130 cumulative exact paths; 128 previous exact anchors checked on pinned main; four new carriers",
     "manifest": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/manifest.json",
     "manifestBlob": "d0915979c471d95ef024dc52e68fe559a8bf1f06",
     "anchors": [
@@ -261,13 +261,13 @@
       },
       {
         "path": "dist/security-studio-model.js",
-        "sha": "0cf44277e4545c2b69b780308a59bf73efbcb937",
-        "anchor": "docs/dts-integration/SEC/carriers/81c046e4677cdaee0f47f61a100bd32350226bc9/0cf44277e4545c2b69b780308a59bf73efbcb937.blob"
+        "sha": "6808a4ffdb97c5f632202161f8ea4f02401221f8",
+        "anchor": "docs/dts-integration/SEC/carriers/958c69aea0243591ef675d98a68c45d9b057acd4/6808a4ffdb97c5f632202161f8ea4f02401221f8.blob"
       },
       {
         "path": "dist/security-studio.js",
-        "sha": "707e73c418912ae8b4b75cdbd6e2100b2e49e5cd",
-        "anchor": "docs/dts-integration/SEC/carriers/81c046e4677cdaee0f47f61a100bd32350226bc9/707e73c418912ae8b4b75cdbd6e2100b2e49e5cd.blob"
+        "sha": "1480028dac4bda4d4d37bee4d3694c236a0c099e",
+        "anchor": "docs/dts-integration/SEC/carriers/958c69aea0243591ef675d98a68c45d9b057acd4/1480028dac4bda4d4d37bee4d3694c236a0c099e.blob"
       },
       {
         "path": "dist/security-transfer-lab.js",
@@ -500,6 +500,11 @@
         "anchor": "docs/dts-integration/SEC/carriers/71d7a26d21de1e704f6938f52279d92fc15020f0/5643c5e7a977846da3f380cd02d5e6e5694e6bbf.blob"
       },
       {
+        "path": "tests/security-fire-detached-portable-revision.test.cjs",
+        "sha": "64ece3b07baa0417a5b7e33a94230e1bbdf9581a",
+        "anchor": "docs/dts-integration/SEC/carriers/958c69aea0243591ef675d98a68c45d9b057acd4/64ece3b07baa0417a5b7e33a94230e1bbdf9581a.blob"
+      },
+      {
         "path": "tests/security-fire-dragend-import-ownership.test.cjs",
         "sha": "dc349923048c62bffb4f82e2e1290798325f9b32",
         "anchor": "docs/dts-integration/SEC/carriers/81c046e4677cdaee0f47f61a100bd32350226bc9/dc349923048c62bffb4f82e2e1290798325f9b32.blob"
@@ -585,6 +590,11 @@
         "anchor": "docs/dts-integration/SEC/carriers/5e04e5c2990f9d270f288f569705a047c6115da7/5dff27a1a1a66125d15ffd4902cd492dfc93ca48.blob"
       },
       {
+        "path": "tests/security-fire-reset-protected-import.test.cjs",
+        "sha": "496e80ca778f08e2206602f078015f57db051fa6",
+        "anchor": "docs/dts-integration/SEC/carriers/958c69aea0243591ef675d98a68c45d9b057acd4/496e80ca778f08e2206602f078015f57db051fa6.blob"
+      },
+      {
         "path": "tests/security-fire-snapshot-generation.test.cjs",
         "sha": "905ad26af4d7653d45680ec391b46fc512a11f8a",
         "anchor": "docs/dts-integration/ANA/carriers/0ccb33787e269b4ae3753643adaf1f0ed3121afa/905ad26af4d7653d45680ec391b46fc512a11f8a.blob"
@@ -665,32 +675,32 @@
         "anchor": "docs/dts-integration/SEC/carriers/40dc3428686c2faac60d569f7be294ec37959cf9/84f6d5799e277a277e5bb48e588bcd9c520257d2.blob"
       }
     ],
-    "readback": "Prior 126 verified; final remote exact readback required.",
+    "readback": "Prior 128 verified; final remote exact readback required.",
     "retentionRisk": "Original dangling candidate and complete late R27 archive not guaranteed; reconstruct cumulative delta from pinned base and exact anchors.",
     "incrementalAnchors": [
       {
         "path": "dist/security-studio-model.js",
-        "sha": "0cf44277e4545c2b69b780308a59bf73efbcb937",
-        "anchor": "docs/dts-integration/SEC/carriers/81c046e4677cdaee0f47f61a100bd32350226bc9/0cf44277e4545c2b69b780308a59bf73efbcb937.blob"
+        "sha": "6808a4ffdb97c5f632202161f8ea4f02401221f8",
+        "anchor": "docs/dts-integration/SEC/carriers/958c69aea0243591ef675d98a68c45d9b057acd4/6808a4ffdb97c5f632202161f8ea4f02401221f8.blob"
       },
       {
         "path": "dist/security-studio.js",
-        "sha": "707e73c418912ae8b4b75cdbd6e2100b2e49e5cd",
-        "anchor": "docs/dts-integration/SEC/carriers/81c046e4677cdaee0f47f61a100bd32350226bc9/707e73c418912ae8b4b75cdbd6e2100b2e49e5cd.blob"
+        "sha": "1480028dac4bda4d4d37bee4d3694c236a0c099e",
+        "anchor": "docs/dts-integration/SEC/carriers/958c69aea0243591ef675d98a68c45d9b057acd4/1480028dac4bda4d4d37bee4d3694c236a0c099e.blob"
       },
       {
-        "path": "tests/security-fire-dragend-import-ownership.test.cjs",
-        "sha": "dc349923048c62bffb4f82e2e1290798325f9b32",
-        "anchor": "docs/dts-integration/SEC/carriers/81c046e4677cdaee0f47f61a100bd32350226bc9/dc349923048c62bffb4f82e2e1290798325f9b32.blob"
+        "path": "tests/security-fire-detached-portable-revision.test.cjs",
+        "sha": "64ece3b07baa0417a5b7e33a94230e1bbdf9581a",
+        "anchor": "docs/dts-integration/SEC/carriers/958c69aea0243591ef675d98a68c45d9b057acd4/64ece3b07baa0417a5b7e33a94230e1bbdf9581a.blob"
       },
       {
-        "path": "tests/security-fire-managed-descriptor-performance.test.cjs",
-        "sha": "225f0d5bf9b747d15de7697db4ed3b99b7d4d931",
-        "anchor": "docs/dts-integration/SEC/carriers/81c046e4677cdaee0f47f61a100bd32350226bc9/225f0d5bf9b747d15de7697db4ed3b99b7d4d931.blob"
+        "path": "tests/security-fire-reset-protected-import.test.cjs",
+        "sha": "496e80ca778f08e2206602f078015f57db051fa6",
+        "anchor": "docs/dts-integration/SEC/carriers/958c69aea0243591ef675d98a68c45d9b057acd4/496e80ca778f08e2206602f078015f57db051fa6.blob"
       }
     ]
   },
   "incrementalDeltaCount": 4,
-  "previousCandidate": "11f0461633a8d79623343c86149aa59df609d590",
+  "previousCandidate": "81c046e4677cdaee0f47f61a100bd32350226bc9",
   "previousReceivedIn": null
 }
