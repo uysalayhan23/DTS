@@ -4,18 +4,18 @@
   "owner": "1686 dersin kaynak temelli toplu geliştirilmesi",
   "status": "ADAY",
   "candidate": {
-    "commit": "3412ed61dfe1db11834df6c5151ac5ffe47881d9",
-    "tree": "fa18f0721aed7b0e581f2bd2c34d61fe43046c73",
-    "parent": "485b706b05d1d854d95fb85cc3cf3070745426ad"
+    "commit": "5bc28d577e1272cf332e8bbe0a0de984efb934ec",
+    "tree": "66e3c3fdcb3445436c1b55c6a4fffcb6eb764d68",
+    "parent": "3412ed61dfe1db11834df6c5151ac5ffe47881d9"
   },
-  "history": "docs/dts-integration/TUTORIAL/history/3412ed61dfe1db11834df6c5151ac5ffe47881d9.json",
-  "historyBlob": "9cd29bea663c489600d15a71436aa2297b01a278",
+  "history": "docs/dts-integration/TUTORIAL/history/5bc28d577e1272cf332e8bbe0a0de984efb934ec.json",
+  "historyBlob": "3df76f36f49329e2a89488e832cb32ad7ae635c1",
   "deltaCount": 80,
   "reportedUniqueDeveloped": 936,
   "actualSourceComparisonChangedCount": 936,
-  "previousCandidate": "485b706b05d1d854d95fb85cc3cf3070745426ad",
+  "previousCandidate": "3412ed61dfe1db11834df6c5151ac5ffe47881d9",
   "receivedIn": null,
-  "next": "B83: inspect next original source after oscillator-filter-apps-src-25, exact-source development and regression; preserve open gates.",
+  "next": "B84: oscillator-filter-apps-src-27 Eko; inspect original graph and develop exact-source model with regression; preserve open gates.",
   "incrementalDeltaCount": 1,
   "previousReceivedIn": [],
   "preservation": {
@@ -5171,5 +5171,57 @@
     },
     "next": "B83: inspect next original source after oscillator-filter-apps-src-25, exact-source development and regression; preserve open gates.",
     "manifestBlob": "f5829e8d73e710207d6b8018873695d575c647e7"
+  },
+  "batch83": {
+    "ids": [],
+    "changedIds": [
+      "oscillator-filter-apps-src-26"
+    ],
+    "improvedPreviouslyCountedIds": [
+      "oscillator-filter-apps-src-26"
+    ],
+    "supplementalCandidateCount": 0,
+    "cumulativeSupplementalCandidateCount": 276,
+    "combinedCandidateCount": 1212,
+    "remaining": 444,
+    "sourceBasedAcceptedIncrement": 0,
+    "carrier": "docs/dts-integration/TUTORIAL/carriers/5bc28d577e1272cf332e8bbe0a0de984efb934ec/f99953ae6ae58135fc68aabb8fd442702ee33285.blob",
+    "sourceBlob": "f99953ae6ae58135fc68aabb8fd442702ee33285",
+    "suffixBlob": "5ca23ad1cc664759f4dba805664d61bf1ba254c9",
+    "suffixCarrier": "docs/dts-integration/TUTORIAL/carriers/5bc28d577e1272cf332e8bbe0a0de984efb934ec/5ca23ad1cc664759f4dba805664d61bf1ba254c9.suffix.js",
+    "regressionBlob": "44d9b2218599a6efd08f6e40235fb7cb43977e36",
+    "regressionCarrier": "docs/dts-integration/TUTORIAL/carriers/5bc28d577e1272cf332e8bbe0a0de984efb934ec/B83-regression.js",
+    "manifest": "docs/dts-integration/TUTORIAL/carriers/5bc28d577e1272cf332e8bbe0a0de984efb934ec/manifest.json",
+    "previousHistory": "docs/dts-integration/TUTORIAL/history/3412ed61dfe1db11834df6c5151ac5ffe47881d9.json",
+    "previousHistoryBlob": "9cd29bea663c489600d15a71436aa2297b01a278",
+    "orderedV8": "61 bundled layers plus B82 A23 executed; individual path/blob identities not independently rechecked",
+    "targetedTotal": "4782/4782 PASS (4780 JS isolate assertions + exact candidate source readback + single-path compare); additional complete candidate tree/parent verification PASS",
+    "checks": "RED/GREEN, 1655 untouched lessons, eight protected fields, B82 API retained, 614 independent direct real/imag KCL solutions (1228 comparisons), pot endpoints, output loading, passive gain, coherent contributions, sweep, sine/RMS, mute/DC, negative inputs, idempotence, graph guard. Regression harness retained. Native/full/physical/UI not run.",
+    "sourceReference": "10 components/15 wires; passive RC tone network, ideal voltage FG, loaded Thevenin equivalent at each pot wiper, coupled by two 22k summing resistors; optional resistive output load. Nominal 50%/50%, unloaded meter ideal: DC .125, 30Hz .1243073, 600Hz .03780237 (-28.44962dB), 10kHz .23655661. 600Hz 0.3V peak gives 8.01909mV AC RMS. No active Baxandall equivalence or hardware/audio acceptance.",
+    "native": "NOT_RUN",
+    "physical": "NOT_RUN",
+    "browser": "NOT_RUN",
+    "userVisibleUI": "NOT_RUN",
+    "candidateTreeDiff": {
+      "before": 4640,
+      "after": 4640,
+      "nonTreeChanged": [
+        "dist/tutorial-a23-practice-repair.js"
+      ]
+    },
+    "toolEvidence": {
+      "discoveryReadCharacters": 7863385,
+      "buildReadCharacters": 7863385,
+      "suffixCharacters": 11381,
+      "regressionCharacters": 4521,
+      "deliveryBase": {
+        "commit": "07fcd87cddb963e470ace9d1102d14df863e74ec",
+        "tree": "07b2efc8a412e9bf3eecbb706e91fe221f3e0799",
+        "parent": "8564f11ecdde9605e314bb206c30d5084cbce3a5"
+      },
+      "notes": "source characters not bytes; discovery and build separate; preflight fetched but individual central identities not crosschecked; metadata HEAD race, safely rebased; source unchanged"
+    },
+    "next": "B84: oscillator-filter-apps-src-27 Eko; inspect original graph and develop exact-source model with regression; preserve open gates.",
+    "manifestBlob": "7112d78dbff6e97e3d69c363e034eedff3600fa9"
   }
 }

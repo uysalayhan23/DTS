@@ -1,0 +1,38 @@
+{
+  "schema": "dts-tutorial-carrier-v1",
+  "candidate": {
+    "commit": "5bc28d577e1272cf332e8bbe0a0de984efb934ec",
+    "tree": "66e3c3fdcb3445436c1b55c6a4fffcb6eb764d68",
+    "parent": "3412ed61dfe1db11834df6c5151ac5ffe47881d9"
+  },
+  "source": {
+    "path": "dist/tutorial-a23-practice-repair.js",
+    "before": "7b4c11348448fc932731275bab246c9b3490d1fb",
+    "after": "f99953ae6ae58135fc68aabb8fd442702ee33285",
+    "carrier": "docs/dts-integration/TUTORIAL/carriers/5bc28d577e1272cf332e8bbe0a0de984efb934ec/f99953ae6ae58135fc68aabb8fd442702ee33285.blob"
+  },
+  "suffix": {
+    "path": "docs/dts-integration/TUTORIAL/carriers/5bc28d577e1272cf332e8bbe0a0de984efb934ec/5ca23ad1cc664759f4dba805664d61bf1ba254c9.suffix.js",
+    "blob": "5ca23ad1cc664759f4dba805664d61bf1ba254c9",
+    "characters": 11381
+  },
+  "regression": {
+    "path": "docs/dts-integration/TUTORIAL/carriers/5bc28d577e1272cf332e8bbe0a0de984efb934ec/B83-regression.js",
+    "blob": "44d9b2218599a6efd08f6e40235fb7cb43977e36",
+    "characters": 4521,
+    "execution": "runB83(root,suffix,before,previousApi) after executing four bundles and pinned B82 A23; before is map of lesson JSON strings; previousApi is B82 mixer API"
+  },
+  "baseExactBundles": [
+    "ff7f31f0e99b26d0857570fe7f8daa558e18295f",
+    "69a8c81745cb4b607c5c7b639f64780ce2322918",
+    "06d80b3d9ba77e4e39d48b7bc98f177cd437df7f",
+    "5b9101652d922859258637fe3f829ac30f2d7a52"
+  ],
+  "targeted": "4782/4782 PASS (4780 JS isolate assertions + exact candidate source readback + single-path compare); additional complete candidate tree/parent verification PASS",
+  "checks": "RED/GREEN, 1655 untouched lessons, eight protected fields, B82 API retained, 614 independent direct real/imag KCL solutions (1228 comparisons), pot endpoints, output loading, passive gain, coherent contributions, sweep, sine/RMS, mute/DC, negative inputs, idempotence, graph guard. Regression harness retained. Native/full/physical/UI not run.",
+  "reference": "10 components/15 wires; passive RC tone network, ideal voltage FG, loaded Thevenin equivalent at each pot wiper, coupled by two 22k summing resistors; optional resistive output load. Nominal 50%/50%, unloaded meter ideal: DC .125, 30Hz .1243073, 600Hz .03780237 (-28.44962dB), 10kHz .23655661. 600Hz 0.3V peak gives 8.01909mV AC RMS. No active Baxandall equivalence or hardware/audio acceptance.",
+  "native": "NOT_RUN",
+  "physical": "NOT_RUN",
+  "browser": "NOT_RUN",
+  "readback": "candidate source verified; metadata readback follows ref update"
+}
