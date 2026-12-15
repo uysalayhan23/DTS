@@ -4,20 +4,22 @@
   "owner": "1686 dersin kaynak temelli toplu geliştirilmesi",
   "status": "ADAY",
   "candidate": {
-    "commit": "309d516e8b56f3b039b8af19494be482c993cc16",
-    "tree": "d8f56f934bd3670afc899480b914ac7ddfcc85c4",
-    "parent": "b4463a242083e05e19a57ba300613a78860820e5"
+    "commit": "33e89ee832f7563a1a64a66c461f0d0dbdff32a3",
+    "tree": "c725a0596baed9275a7aff53da786c15f25543fd",
+    "parent": "309d516e8b56f3b039b8af19494be482c993cc16"
   },
-  "history": "docs/dts-integration/TUTORIAL/history/309d516e8b56f3b039b8af19494be482c993cc16.json",
-  "historyBlob": "b22099ce45576d1045eb73c82e94717aa557ef0a",
-  "deltaCount": 87,
+  "history": "docs/dts-integration/TUTORIAL/history/33e89ee832f7563a1a64a66c461f0d0dbdff32a3.json",
+  "historyBlob": "bfb71d8c4f143e03e7b24d297e104e0d962ff38a",
+  "deltaCount": 88,
   "reportedUniqueDeveloped": 936,
   "actualSourceComparisonChangedCount": 936,
-  "previousCandidate": "b4463a242083e05e19a57ba300613a78860820e5",
+  "previousCandidate": "309d516e8b56f3b039b8af19494be482c993cc16",
   "receivedIn": null,
-  "next": "B104: exact B103 remaining 391 IDs; 10–20 genuinely new source-based lessons; preserve 1265 candidate IDs, 65 layers, K0 recovery and NİHAİ LOCKED; targeted regression, ANA intake, durable handoff. Three excluded sequence mismatches remain until evidence.",
+  "next": "B105: exact B104 remaining 377 IDs; 10–20 genuinely new source-based lessons; preserve 1279 candidate IDs, 66 layers, K0 recovery and NİHAİ LOCKED; regression, ANA intake and durable handoff. Three excluded sequence mismatches remain until evidence.",
   "incrementalDeltaCount": 4,
-  "previousReceivedIn": [],
+  "previousReceivedIn": [
+    "99297f1474177e9f9c850c6c1bf3e4f5367b43a0"
+  ],
   "preservation": {
     "previousHistory": "docs/dts-integration/TUTORIAL/history/595c0df1ae6f201845e2057670908107d3b41c28.json",
     "previousHistoryBlob": "19ae768fcf260fecebf0808e73bfde2a7e5dcf56",
@@ -6410,6 +6412,82 @@
       }
     },
     "fullLoader": "65 layers PASS V8 actual source + synthetic loader",
+    "native": "NOT_RUN"
+  },
+  "batch104": {
+    "ids": [
+      "motor-direct-power-outline-022",
+      "motor-direct-power-outline-023",
+      "motor-direct-power-outline-024",
+      "motor-direct-power-outline-025",
+      "motor-direct-power-outline-026",
+      "motor-direct-power-outline-029",
+      "motor-direct-power-outline-036",
+      "motor-direct-power-outline-037",
+      "motor-direct-power-outline-038",
+      "motor-direct-power-outline-039",
+      "motor-direct-power-outline-045",
+      "motor-direct-power-outline-046",
+      "motor-direct-power-outline-049",
+      "motor-direct-power-outline-065"
+    ],
+    "changedIds": [
+      "motor-direct-power-outline-022",
+      "motor-direct-power-outline-023",
+      "motor-direct-power-outline-024",
+      "motor-direct-power-outline-025",
+      "motor-direct-power-outline-026",
+      "motor-direct-power-outline-029",
+      "motor-direct-power-outline-036",
+      "motor-direct-power-outline-037",
+      "motor-direct-power-outline-038",
+      "motor-direct-power-outline-039",
+      "motor-direct-power-outline-045",
+      "motor-direct-power-outline-046",
+      "motor-direct-power-outline-049",
+      "motor-direct-power-outline-065"
+    ],
+    "improvedPreviouslyCountedIds": [],
+    "supplementalCandidateCount": 14,
+    "cumulativeSupplementalCandidateCount": 343,
+    "combinedCandidateCount": 1279,
+    "remaining": 377,
+    "sourceBasedAcceptedIncrement": 0,
+    "carrier": "docs/dts-integration/TUTORIAL/carriers/33e89ee832f7563a1a64a66c461f0d0dbdff32a3/2616e5cbda709618927e2d0255356bbca90d88ca.blob",
+    "sourceBlob": "2616e5cbda709618927e2d0255356bbca90d88ca",
+    "regressionBlob": "c92ac8db8b47e1a5447ede351c379718962663a8",
+    "regressionCarrier": "docs/dts-integration/TUTORIAL/carriers/33e89ee832f7563a1a64a66c461f0d0dbdff32a3/B104-regression.js",
+    "manifest": "docs/dts-integration/TUTORIAL/carriers/33e89ee832f7563a1a64a66c461f0d0dbdff32a3/manifest.json",
+    "manifestBlob": "d445a9513f65d5582f168785031c50d53e7b5fda",
+    "previousHistory": "docs/dts-integration/TUTORIAL/history/309d516e8b56f3b039b8af19494be482c993cc16.json",
+    "previousHistoryBlob": "b22099ce45576d1045eb73c82e94717aa557ef0a",
+    "backlog": "docs/dts-integration/TUTORIAL/carriers/33e89ee832f7563a1a64a66c461f0d0dbdff32a3/B104-backlog.json",
+    "backlogBlob": "841c7a9f16429002b6371a22c977e11e11638d9a",
+    "checks": {
+      "environment": "V8 actual 65 prior layers in B103 loader order, B104 source applied; extracted final ensureCurriculumLoaded with simulated loadScript and actual 66 sources",
+      "assertions": 1865,
+      "newLessonScenarios": 58,
+      "unchangedOther": 1642,
+      "previousBatchAPIIdentity": 53,
+      "standaloneModel": 86,
+      "fullLoader": 66,
+      "lazy": 65,
+      "cacheNoReload": "PASS",
+      "missingB104FailClosed": "PASS",
+      "syntax": 2,
+      "reversibleRecipes": 3,
+      "limitations": [
+        "Native Windows/Edge, physical, full product and original textbook page acceptance NOT_RUN",
+        "B101 sequence 03/07/08 unresolved",
+        "Historical K0 API retained; K0 behavior not separately re-exercised this turn"
+      ],
+      "ana": {
+        "candidate": "99297f1474177e9f9c850c6c1bf3e4f5367b43a0",
+        "sourceReceipt": "309d516e8b56f3b039b8af19494be482c993cc16",
+        "status": "B103 exact receipt; B104 pending"
+      }
+    },
+    "fullLoader": "66 layers PASS V8 actual source + synthetic loader",
     "native": "NOT_RUN"
   }
 }
