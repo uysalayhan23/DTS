@@ -4,28 +4,28 @@
   "owner": "Fiziksel ölçüler, terminal geometrisi, kütüphane ve çalışma uzayı oranları",
   "status": "ADAY",
   "candidate": {
-    "commit": "0fa94e959236473cd4803208f3e39d21b1eaea9d",
-    "tree": "8df1a5fe1fa326e2bb059628c9c1d8d97365f88b",
-    "parent": "d530fcf8610e10d5a435a6d4c29503159417d436"
+    "commit": "a3f1c6d980b6aa4c612613c95b03e5a0dc3daa58",
+    "tree": "2c583050d4b90e8c31ab036b7aa32db6ff94884f",
+    "parent": "0fa94e959236473cd4803208f3e39d21b1eaea9d"
   },
   "base": {
     "commit": "b2c7d6534a0427d99fafa1db155d1d89fbbb820f",
     "tree": "076cd1de72c66111366f3b4627f65e412ffe80f4"
   },
-  "history": "docs/dts-integration/SCALE/history/0fa94e959236473cd4803208f3e39d21b1eaea9d.json",
-  "historyBlob": "a583a47c2497c61a6968c459deed52ba20ff56aa",
-  "previousCandidate": "d530fcf8610e10d5a435a6d4c29503159417d436",
-  "previousHistory": "docs/dts-integration/SCALE/history/d530fcf8610e10d5a435a6d4c29503159417d436.json",
+  "history": "docs/dts-integration/SCALE/history/a3f1c6d980b6aa4c612613c95b03e5a0dc3daa58.json",
+  "historyBlob": "31def806264049f2b50132a6f8a7f8e0c006c7bf",
+  "previousCandidate": "0fa94e959236473cd4803208f3e39d21b1eaea9d",
+  "previousHistory": "docs/dts-integration/SCALE/history/0fa94e959236473cd4803208f3e39d21b1eaea9d.json",
   "deltaCount": 14,
   "delta": {
-    "path": "docs/dts-integration/SCALE/carriers/0fa94e959236473cd4803208f3e39d21b1eaea9d/manifest.json",
-    "blob": "8a08ca09a2169c79588528b6492cc1fa4d7eee49"
+    "path": "docs/dts-integration/SCALE/carriers/a3f1c6d980b6aa4c612613c95b03e5a0dc3daa58/manifest.json",
+    "blob": "7f532a622ad5ebfbfd7af03a7a9da31b006e9a39"
   },
   "preservation": {
-    "manifest": "docs/dts-integration/SCALE/carriers/0fa94e959236473cd4803208f3e39d21b1eaea9d/manifest.json",
-    "previousManifest": "docs/dts-integration/SCALE/carriers/d530fcf8610e10d5a435a6d4c29503159417d436/manifest.json",
-    "scope": "14 cumulative exact carrier entries; B176 single physical-metadata update; all 14 prior anchors verified on pinned main 1b4ab37b06e314b8962a84a75ac36dea8286c18b; previous history retained."
+    "manifest": "docs/dts-integration/SCALE/carriers/a3f1c6d980b6aa4c612613c95b03e5a0dc3daa58/manifest.json",
+    "previousManifest": "docs/dts-integration/SCALE/carriers/0fa94e959236473cd4803208f3e39d21b1eaea9d/manifest.json",
+    "scope": "14 cumulative exact carrier entries; B177 single physical-metadata update; 14 prior anchors verified on pinned main 605be09201fa6c74e91c56846fffa5619021d65f; previous history retained."
   },
-  "scope": "B176: Rittal SK 3243.600 independent large EMC fan; manufacturer product PDF p2–3 and assembly manual p15–16 actual page images. 323 x 323 mm nominal front, T1 25 mm, T2 118.5 mm separate, nominal 292 x 292 mm cutout, family hole diameter 4.5 mm and pitch 302 mm without absolute datum. Distinct from 3241.600 and 3241.100; exact outlet 3243060. Manufacturer EN 61587-3 category 2 claim, conditional IP54/IP56, free airflow discrepancy 540/590 versus 550/600 m3/h unresolved; May 2024 terminal cover removal documentary only. Larger cutout may be necessary per manual/template; no actual wall, installed EMC/IP, fit, terminal, coordinates, fabrication credit. Eight TR/EN source-specific metrics and independent SVG nominal references, 95 prior metrics preserved, 193/193 targeted V8 PASS. Native/full NOT_RUN.",
-  "next": "B177: independent manufacturer-backed geometry or evidenced historical recovery; ANA intake, terminal consistency, archive visual re-verification and native/full/package gates open. LOCKED."
+  "scope": "B177: independent Rittal SK 3245.600 EC EMC fan; TR product PDF p2–3 15.12.2026 and EC assembly manual p12–13 actual page images. 323 x 323 front, separate T1 25 and T2 130.5 mm, 292 x 292 cutout, 3245 family hole 4.5 mm, pitch 302 mm, 3 Nm; >2.5 mm wall conditional +1 mm each side, supplied template required. EC 0–10 V/PWM and tacho documentary, no terminal coordinates. Exact table IP51 with mat, IP56 with mat/hood; summary IP54 conflicts; manual IP51; outlet current 3243060 vs manual 3243200 unresolved. 890/890 m3/h current and 890 manual agree; EN 61587-3 category 2 manufacturer claim, manual screw fastening/contact foils condition. Separate AC 3243.600, no installed fit/EMC/IP, mounting, datum, fabrication or coordinate credit. Eight TR/EN metrics, 103 prior metrics retained, 206/206 targeted V8 PASS; native/full NOT_RUN.",
+  "next": "B178: independent manufacturer-backed geometry or evidenced historical recovery; ANA intake, terminal consistency, archive visual re-verification and native/full/package gates open. LOCKED."
 }
