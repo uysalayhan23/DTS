@@ -282,6 +282,13 @@
             "ANA V138 intake and final publication open"
           ]
         }
+      },
+      "v144v145Intake": {
+        "candidate": "99f94640ef52bb8ca63d50fd564f4c633905dd45",
+        "source": "0fa4f8713c3812ad37f0621639c5639dde81323a",
+        "paths": 3,
+        "scope": "ANA 730 SEN V144–V145: 3 exact cumulative replacements, zero conflicts/additions/deletions, 5658/5658 non-tree entries with only expected 3 differences. Independent original subsequent-ownership suite 458/458 assertions on exact integrated source via V8 synthetic DOM/CommonJS/fs/path/assert; 16 input files parsed. Initial dependency depth cap stopped before assertions; corrected. Other 11 specialist suites 27250 checks inherited, not independently rerun. Capture descriptor baseline, omission/mutation rejection, private bounded snapshot and terminal diagnostic; historical V44/V46/Studio and 154 physical records open. Native/full/publication open.",
+        "native": "NOT_RUN"
       }
     },
     {
@@ -742,6 +749,31 @@
     }
   ],
   "latestLaneIntake": {
+    "source": "0fa4f8713c3812ad37f0621639c5639dde81323a",
+    "candidate": "99f94640ef52bb8ca63d50fd564f4c633905dd45",
+    "history": "docs/dts-integration/ANA/history/99f94640ef52bb8ca63d50fd564f4c633905dd45.json",
+    "exact": 3,
+    "adapted": 0,
+    "anchors": [
+      {
+        "path": "dist/sensor-lab-sen14r23-model.js",
+        "sha": "fbaac66b1b88cf35d913c115176171f89a4f6a5e",
+        "anchor": "docs/dts-integration/ANA/carriers/99f94640ef52bb8ca63d50fd564f4c633905dd45/fbaac66b1b88cf35d913c115176171f89a4f6a5e.blob"
+      },
+      {
+        "path": "dist/sensor-lab-sen14r23.js",
+        "sha": "57251effc86b3148d37f575aa20ac1a59b6d34a3",
+        "anchor": "docs/dts-integration/ANA/carriers/99f94640ef52bb8ca63d50fd564f4c633905dd45/57251effc86b3148d37f575aa20ac1a59b6d34a3.blob"
+      },
+      {
+        "path": "tests/sensor-lab-sen14r23-subsequent-ownership.test.cjs",
+        "sha": "8932e18566307d90a0cdb4e479de2041fecec572",
+        "anchor": "docs/dts-integration/ANA/carriers/99f94640ef52bb8ca63d50fd564f4c633905dd45/8932e18566307d90a0cdb4e479de2041fecec572.blob"
+      }
+    ],
+    "scope": "ANA 730 SEN V144–V145: 3 exact cumulative replacements, zero conflicts/additions/deletions, 5658/5658 non-tree entries with only expected 3 differences. Independent original subsequent-ownership suite 458/458 assertions on exact integrated source via V8 synthetic DOM/CommonJS/fs/path/assert; 16 input files parsed. Initial dependency depth cap stopped before assertions; corrected. Other 11 specialist suites 27250 checks inherited, not independently rerun. Capture descriptor baseline, omission/mutation rejection, private bounded snapshot and terminal diagnostic; historical V44/V46/Studio and 154 physical records open. Native/full/publication open."
+  },
+  "previousLaneIntake": {
     "source": "570a60b372ac746ca6be0ea5bc2d05713479aa2c",
     "candidate": "da72733bcf78cca9d4757b3e4b9569d8b8fc7613",
     "history": "docs/dts-integration/ANA/history/da72733bcf78cca9d4757b3e4b9569d8b8fc7613.json",
@@ -767,48 +799,6 @@
     "scope": "ANA 729 LAB two-commit cumulative intake: one reversible HTML overlay (29 recipes,39 applications, reverse exact, matches specialist preserved overlay) and two exact original test replacements. 130/130 V8 synthetic callbacks, 1673/1673 assertions (102 internal,1408;28 launch,265). Observed input ABA latching, independent operating render revision, guarded raw JSON download broker. 89 historical original variants retained by existing carrier history, not individually reread; no deletion/conflict. Native download/Windows/Edge, unobserved ABA, other panels, remaining historic regressions and full acceptance open. Runtime not published.",
     "received": {
       "LAB": "570a60b372ac746ca6be0ea5bc2d05713479aa2c",
-      "SEN": "1a56c9fa8369191c005f1a391db33a6c96318acc",
-      "SEC": "2ba22d4ade1101d8702e69b7f432eaf77419e01b",
-      "SCALE": "0fa94e959236473cd4803208f3e39d21b1eaea9d",
-      "TUTORIAL": "793882f48be8812845822010bb86dcc342d602ba"
-    }
-  },
-  "previousLaneIntake": {
-    "source": "793882f48be8812845822010bb86dcc342d602ba",
-    "candidate": "f1c363debb91408f8b91ed318714f5af5a99eb19",
-    "history": "docs/dts-integration/ANA/history/f1c363debb91408f8b91ed318714f5af5a99eb19.json",
-    "exact": 2,
-    "adapted": 3,
-    "anchors": [
-      {
-        "path": "dist/tutorial-a23-practice-repair.js",
-        "sha": "cd8010644b224612fcfede8ebc4ccac10874f18d",
-        "anchor": "docs/dts-integration/ANA/carriers/f1c363debb91408f8b91ed318714f5af5a99eb19/cd8010644b224612fcfede8ebc4ccac10874f18d.blob"
-      },
-      {
-        "path": "dist/tutorial-b100-motor-source.js",
-        "sha": "1caad0502b9ff77f08d4990d692160afa0794c3b",
-        "anchor": "docs/dts-integration/ANA/carriers/f1c363debb91408f8b91ed318714f5af5a99eb19/1caad0502b9ff77f08d4990d692160afa0794c3b.blob"
-      },
-      {
-        "path": "dist/tutorial-mode.js",
-        "sha": "193b03c822ac4ede7dc5ba50b4de5154af913e92",
-        "anchor": "docs/dts-integration/ANA/carriers/f1c363debb91408f8b91ed318714f5af5a99eb19/193b03c822ac4ede7dc5ba50b4de5154af913e92.blob"
-      },
-      {
-        "path": "dist/tutorial-bootstrap.js",
-        "sha": "84904facb2e021b675ce46100839701f82f3534a",
-        "anchor": "docs/dts-integration/ANA/carriers/f1c363debb91408f8b91ed318714f5af5a99eb19/84904facb2e021b675ce46100839701f82f3534a.blob"
-      },
-      {
-        "path": "dist/index.html",
-        "sha": "caf4321ad55e24f2d03a21ef67bbc37e98bb49e5",
-        "anchor": "docs/dts-integration/ANA/carriers/f1c363debb91408f8b91ed318714f5af5a99eb19/caf4321ad55e24f2d03a21ef67bbc37e98bb49e5.blob"
-      }
-    ],
-    "scope": "ANA 728 TUTORIAL B94–B100 cumulative exact intake: six existing digital-logic lessons improved, 16 new motor-direct-power source lessons, exact cumulative A23 append and separate B100 source, three reversible ANA loader/cache adaptations. Seven original V8 suites 192174/192174, 62/62 ordered source identities, 61/61 actual ensureCurriculumLoaded calls via synthetic loader adapter, 16 markers, missing B100 rejected, 1656 byId stable; 1212→1228 candidate count, 444→428 backlog, zero final acceptance increment. No native/browser/full/topology/physical/publication credit. Full non-tree diff only five paths, 5658 files.",
-    "received": {
-      "LAB": "4c7f1052dd32a8ec418881ef49c6af9a3621dcb3",
       "SEN": "1a56c9fa8369191c005f1a391db33a6c96318acc",
       "SEC": "2ba22d4ade1101d8702e69b7f432eaf77419e01b",
       "SCALE": "0fa94e959236473cd4803208f3e39d21b1eaea9d",
