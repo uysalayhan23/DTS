@@ -1,7 +1,7 @@
 {
   "schema": "dts-acceptance-v1",
   "owner": "ANA",
-  "candidate": "99297f1474177e9f9c850c6c1bf3e4f5367b43a0",
+  "candidate": "77f40a255417d753d6731b06d6710c257a15da20",
   "historical": {
     "R60": "isolated Windows 10/10; see qa/ana-r60-remote/R60-FINAL-ACCEPTANCE.md",
     "LAB": "13755 historical targeted"
@@ -3402,7 +3402,8 @@
     "ANA730SEN": "ANA 730 SEN V144–V145: 3 exact cumulative replacements, zero conflicts/additions/deletions, 5658/5658 non-tree entries with only expected 3 differences. Independent original subsequent-ownership suite 458/458 assertions on exact integrated source via V8 synthetic DOM/CommonJS/fs/path/assert; 16 input files parsed. Initial dependency depth cap stopped before assertions; corrected. Other 11 specialist suites 27250 checks inherited, not independently rerun. Capture descriptor baseline, omission/mutation rejection, private bounded snapshot and terminal diagnostic; historical V44/V46/Studio and 154 physical records open. Native/full/publication open.",
     "ANA731SEC": "ANA 731 SEC: cumulative exact intake from 2ba22d4e to 8352815e, 9 paths (1 runtime, 3 existing tests, 5 new tests including native fixture), zero conflict/deletion. 136/136 specialist cumulative source/anchor identities independently matched pinned live/candidate trees; 5654 prior entries unchanged, 5663 final files. 10 original suites 99/99 callbacks, 335/335 assertion calls, V8 exact integrated sources with synthetic DOM, node:test/assert/fs/path adapters; animation fixture partly stubbed, no native claim. First oversized 21-call regression batch excluded, split groups 62/178 and 37/157. R27 missing exact voice-speaker source and shared historical variants remain open. Frozen 728 241 static literal local src/href references, zero missing; BASLAT.bat inspected, not executed. No native/full/package/publication credit.",
     "ANA732SCALE": "ANA 732 SCALE B177–B180 four-commit cumulative exact intake: one metadata source replacement and one reversible ANA index cache revision, 5663 files, 5661 unchanged, zero conflicts/deletions. 14/14 specialist original source/carrier identities checked on pinned live/candidate trees; preserved shared ANA adaptations. Four original adjacent-source V8 replay suites 206+216+215+223=860/860; final direct ANA B176-to-B180 cumulative 170/170; 1030/1030 distinct executed checks, 393 on final candidate. 103 prior reference metrics preserved, 32 added, 135 total; four separate Rittal EC/AC standard/EMC documentary variants. Manufacturer source evidence inherited, not newly inspected by ANA. No physical fit, fabrication, terminal, installed IP/EMC, native or full credit. Frozen ANA 728 sensor hub 57/57 static literal references, zero missing; LAB workshop has zero literal src/href (not a runtime check); cumulative 298 literal references across prior preflight and this turn. Existing full release gates open.",
-    "ANA733TUTORIAL": "ANA 733 TUTORIAL B101–B103: 3 exact final specialist lesson source additions, 3 reversible ANA loader/cache adaptations; initial candidate used superseded B101 archive 22a2e41d and real 65-layer replay rejected missing motor-sequence-src-05. Recovered actual B102-repaired B101 blob 58a675fe (K0 armed reference), not rewritten; final 65 ordered sources, 64 lazy calls, zero reload, 37 markers 11+12+14, 160 scenarios, 2118/2118 independent V8 checks (synthetic loader; real sources), 1619 other byId records unchanged; protected project/steps/quiz preserved, 1655 array/1656 byId. Initial 65/65 computed Git blob hashes before correcting one source; final corrected B101 direct readback and 3/3 latest source identities. Initial script syntax and one transport 422 retry excluded. Reported candidates 1228→1265, remaining 391; zero final acceptance increment. No new textbook page/native/physical/full release credit. Frozen 728 unchanged, earlier preflight preserved."
+    "ANA733TUTORIAL": "ANA 733 TUTORIAL B101–B103: 3 exact final specialist lesson source additions, 3 reversible ANA loader/cache adaptations; initial candidate used superseded B101 archive 22a2e41d and real 65-layer replay rejected missing motor-sequence-src-05. Recovered actual B102-repaired B101 blob 58a675fe (K0 armed reference), not rewritten; final 65 ordered sources, 64 lazy calls, zero reload, 37 markers 11+12+14, 160 scenarios, 2118/2118 independent V8 checks (synthetic loader; real sources), 1619 other byId records unchanged; protected project/steps/quiz preserved, 1655 array/1656 byId. Initial 65/65 computed Git blob hashes before correcting one source; final corrected B101 direct readback and 3/3 latest source identities. Initial script syntax and one transport 422 retry excluded. Reported candidates 1228→1265, remaining 391; zero final acceptance increment. No new textbook page/native/physical/full release credit. Frozen 728 unchanged, earlier preflight preserved.",
+    "ANA734LAB": "ANA 734 LAB cumulative pending recovery: replace only dynamic and magnetics encoded payloads with exact specialist values, retain ANA outer document and other three workshop values; launch test already exact 1f9678b4. Four new tests and one obsolete assertion aligned to fail-closed ABA (returning silent input to old value cannot revive evidence; explicit reset required). Initial 105/106 failed old assertion, final 106/106 V8 synthetic DOM, 1449/1449 assertions; native/full not run."
   },
   "gates": {
     "fullRegression": "NOT_RUN",
@@ -3435,8 +3436,8 @@
     },
     "delivery": "Only publish accepted exact candidate runtime and validated downloadable offline ZIP with CRC/hash and Windows/Edge evidence. No preview presented as active release.",
     "constraints": "No unapproved new Actions/rerun, Work, Codex, PR, branch, force-push or automation changes; PROTOCOL.md and NİHAİ LOCKED unchanged.",
-    "checkpoint": "ANA 728 frozen release preparation; ANA 733 development separate.",
-    "latestIntegratedCandidate": "99297f1474177e9f9c850c6c1bf3e4f5367b43a0",
+    "checkpoint": "ANA 728 frozen release preparation; ANA 734 development separate.",
+    "latestIntegratedCandidate": "77f40a255417d753d6731b06d6710c257a15da20",
     "preflight": {
       "candidate": "f1c363debb91408f8b91ed318714f5af5a99eb19",
       "tree": "8bd84a20a080d13e4a1bf3a68475bbc47bb8ee14",
@@ -3511,6 +3512,12 @@
       "identityRecheck733": {
         "tree": "8bd84a20a080d13e4a1bf3a68475bbc47bb8ee14",
         "files": 5658,
+        "result": "EXACT",
+        "mandatoryGates": "UNCHANGED_OPEN"
+      },
+      "identityRecheck734": {
+        "commit": "f1c363debb91408f8b91ed318714f5af5a99eb19",
+        "tree": "8bd84a20a080d13e4a1bf3a68475bbc47bb8ee14",
         "result": "EXACT",
         "mandatoryGates": "UNCHANGED_OPEN"
       }
