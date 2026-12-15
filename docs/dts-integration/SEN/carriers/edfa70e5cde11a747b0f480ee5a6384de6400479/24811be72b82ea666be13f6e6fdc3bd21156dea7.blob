@@ -1,0 +1,63 @@
+'use strict';
+const assert=require('node:assert/strict'),M=require('../dist/sensor-lab-sen14r23-model.js'),R22=require('../dist/sensor-lab-sen14r22-model.js'),fs=require('node:fs'),path=require('node:path');
+let checks=0;const ok=(v,m)=>{assert.ok(v,m);checks++},eq=(a,b,m)=>ok(JSON.stringify(a)===JSON.stringify(b),m),original=R22.simulate;
+const mutate=(cfg,fn)=>{let n=0;try{R22.simulate=p=>fn(original(p),n++);return M.simulate(cfg);}finally{R22.simulate=original;}};
+const edit=(r,t,fn)=>({...r,decisions:r.decisions.flatMap(q=>q.target===t?fn(q):[q])});
+const uiCode=fs.readFileSync(path.join(__dirname,'../dist/sensor-lab-sen14r23.js'),'utf8');
+function ui(run,time){const nodes=new Map(),el=id=>{if(!nodes.has(id))nodes.set(id,{value:id==='time'?String(time):'',textContent:'',innerHTML:'',hidden:false});return nodes.get(id)};new Function('SEN14R23','document','requestAnimationFrame','cancelAnimationFrame',uiCode)({...M,simulate:()=>run},{getElementById:el,querySelectorAll:()=>[]},()=>1,()=>{});return el('anchorDiagnostics').textContent;}
+for(const auditUncertainty of [false,true]){
+ const cfg={auditUncertainty},base=M.simulate(cfg),tail=base.decisions.find(q=>q.kind==='fused'&&q.ids.length===3&&q.target>12),late=tail.decision+.01;
+ const make=(patch,packetPatch)=>mutate(cfg,(r,n)=>{if(n===0)return {...r,decisions:r.decisions.filter(q=>q.target<=tail.target)};if(n!==1)return r;const raw=r.decisions.find(q=>q.target===tail.target),next=edit(r,tail.target,q=>patch({...q,decision:late}));return packetPatch?{...next,packets:next.packets.map(p=>p.id===raw.ids[0]?packetPatch(p):p)}:next;});
+ const record=run=>run.horizonRemainder.terminalReferences.records.find(x=>x.id==='B');
+ const good=make(q=>[q]),b=record(good),e=b.subsequent.evidence,last=good.decisions.at(-1);
+ eq(b.subsequent.status,'verified-reference');eq(e.id,'B');eq(e.target,tail.target);eq(e.anchorDecision,tail.decision);eq(e.decision,late);eq(e.horizon,M.duration);ok(Object.isFrozen(e)&&Object.isFrozen(e.packetIds)&&Object.isFrozen(e.arrivals)&&Object.isFrozen(e.stamps));ok(!last.ids.includes('B'));eq(last.decision,tail.decision);ok(ui(good,M.duration).includes('Doğrulanmış referans'));
+ const outside=record(make(q=>[{...q,decision:M.duration+1e-9}]));ok(!outside.subsequent);
+ const duplicateOutside=record(make(q=>[q,{...q,decision:M.duration+1e-9}]));eq(duplicateOutside.subsequent.status,'verified-reference');
+ for(const delta of [1e-9,.001,1]){const bad=record(make(q=>[q],p=>({...p,arrival:late+delta})));eq(bad.subsequent.status,'invalid-evidence');ok(!bad.subsequent.evidence);}
+ const exactly=record(make(q=>[q],p=>({...p,arrival:late})));eq(exactly.subsequent.status,'verified-reference');
+ const tamper=patch=>({...good,horizonRemainder:{...good.horizonRemainder,terminalReferences:{...good.horizonRemainder.terminalReferences,records:good.horizonRemainder.terminalReferences.records.map(x=>x.id==='B'?{...x,subsequent:patch(x.subsequent)}:x)}}});
+ for(const patch of [s=>({...s,evidence:undefined}),s=>({...s,evidence:{...s.evidence,id:'C'}}),s=>({...s,evidence:{...s.evidence,target:e.target+1}}),s=>({...s,evidence:{...s.evidence,anchorDecision:e.anchorDecision+.01}}),s=>({...s,evidence:{...s.evidence,decision:e.decision+.01}}),s=>({...s,evidence:{...s.evidence,horizon:e.horizon+1}}),s=>({...s,evidence:{...s.evidence,epoch:-1}}),s=>({...s,evidence:{...s.evidence,version:0}}),s=>({...s,evidence:{...s.evidence,packetIds:[0]}}),s=>({...s,evidence:{...s.evidence,arrivals:e.arrivals.map(()=>late+1e-9)}}),s=>({...s,evidence:{...s.evidence,stamps:e.stamps.map(()=>late+1e-9)}}),s=>({...s,replay:{...s.replay,weights:s.replay.weights.map(()=>NaN)}}),s=>({...s,replay:{...s.replay,value:NaN}}),s=>({...s,replay:{...s.replay,bound:-1}})])ok(!ui(tamper(patch),M.duration).includes('Sonraki gözlem'));
+ // Coherent but false numeric summaries must not survive the raw-source replay.
+ for(const patch of [s=>({...s,replay:{...s.replay,value:s.replay.value+1}}),s=>({...s,replay:{...s.replay,bound:s.replay.bound+1}}),s=>({...s,replay:{...s.replay,bt:s.replay.bt+1}}),s=>({...s,evidence:{...s.evidence,packetIds:s.evidence.packetIds.map(k=>k+100000)}}),s=>({...s,evidence:{...s.evidence,epoch:s.evidence.epoch+1}})])ok(!ui(tamper(patch),M.duration).includes('Sonraki gözlem'),'coherent forged summary');
+ const collisionRun=arrival=>mutate(cfg,(r,n)=>{if(n===0)return {...r,decisions:r.decisions.filter(q=>q.target<=tail.target)};if(n!==1)return r;const raw=r.decisions.find(q=>q.target===tail.target),q=r.packets.find(z=>z.id===raw.ids[0]),id=Math.max(...r.packets.map(z=>z.id))+1;return {...edit(r,tail.target,z=>[{...z,decision:late}]),packets:[...r.packets,{...q,id,arrival,status:{...q.status,reason:'collision'}}]};});
+ const future=collisionRun(late+1e-9),observed=collisionRun(late);eq(record(future).subsequent.status,'verified-reference','strict future collision');eq(record(observed).subsequent.status,'invalid-evidence','observed collision');ok(ui(future,M.duration).includes('Doğrulanmış referans'));
+ const payload=e.payloads;ok(Object.isFrozen(payload)&&payload.every(Object.isFrozen));ok(!ui(tamper(s=>({...s,evidence:{...s.evidence,payloads:payload.map((q,i)=>i? q:{...q,value:q.value+1})}})),M.duration).includes('Sonraki gözlem'));
+ const rawTamper={...good,runs:good.runs.map((r,i)=>i!==1?r:{...r,packets:r.packets.map(q=>q.id===e.packetIds[0]?{...q,value:q.value+1}:q)})};ok(!ui(rawTamper,M.duration).includes('Sonraki gözlem'),'raw packet disagreement');
+ // Model-owned run identity must bind the independently replayed immutable ledger.
+ ok(Object.isFrozen(good)&&Object.isFrozen(good.p)&&Object.isFrozen(good.runs)&&Object.isFrozen(good.runs[1].packets)&&Object.isFrozen(good.runs[1].decisions));
+ ok(good.runs[1].packets.every(q=>Object.isFrozen(q)&&(!q.status||Object.isFrozen(q.status))));
+ const terminal=good.horizonRemainder.terminalReferences;
+ ok(!M.verifySubsequentEvidence({...good},terminal,b,M.duration),'foreign run copy');
+ ok(!M.verifySubsequentEvidence({...good,p:{...good.p,maxSlope:good.p.maxSlope+1}},terminal,b,M.duration),'foreign parameters');
+ ok(!M.verifySubsequentEvidence(good,{...terminal},b,M.duration),'foreign terminal');
+ ok(!M.verifySubsequentEvidence(good,terminal,{...b},M.duration),'foreign record');
+ const own=make(q=>[q]),ot=own.horizonRemainder.terminalReferences,ob=record(own),schedule=R22.decisionSchedule;let calls=0;
+ try{R22.decisionSchedule=(...args)=>{calls++;return schedule(...args);};for(let j=0;j<25;j++)ok(M.verifySubsequentEvidence(own,ot,ob,M.duration));eq(calls,1,'only one independent full ledger replay over 25 checks');ok(!M.verifySubsequentEvidence({...own},ot,ob,M.duration));eq(calls,1);}
+ finally{R22.decisionSchedule=schedule;}
+ const variant=(kind,arrival,reverse=false)=>mutate(cfg,(r,n)=>{if(n===0)return {...r,decisions:r.decisions.filter(q=>q.target<=tail.target)};if(n!==1)return r;const raw=r.decisions.find(q=>q.target===tail.target),q=r.packets.find(z=>z.id===raw.ids[0]),newId=Math.max(...r.packets.map(z=>z.id))+1;let added=kind==='cited'?{...q,arrival}:kind==='anonymous'?{...q,id:0,arrival}:kind==='unknown-collision'?{...q,id:newId,arrival,status:{...q.status,reason:'collision'}}:{...q,id:newId,arrival,status:{...q.status,reason:'collision',version:q.status.version+1}};return {...edit(r,tail.target,z=>[{...z,decision:late}]),packets:reverse?[added,...r.packets]:[...r.packets,added]};});
+ for(const reverse of [false,true]){
+  for(const kind of ['cited','anonymous','unknown-collision']){eq(record(variant(kind,late+1e-9,reverse)).subsequent.status,'verified-reference',kind+' future');eq(record(variant(kind,late,reverse)).subsequent.status,'invalid-evidence',kind+' exact');eq(record(variant(kind,NaN,reverse)).subsequent.status,'invalid-evidence',kind+' unknown');}
+  eq(record(variant('foreign-context',NaN,reverse)).subsequent.status,'verified-reference','unrelated unknown collision');
+ }
+ // All subsequent statuses require the same owner and independent replay.
+ const quality=(q,reason)=>({...q,kind:'quality',value:null,ids:[],bound:null,bt:null,u:null,boundAssumptionValid:undefined,asymmetryViolationIds:undefined,qualityBlock:{reason,t:q.target}});
+ for(const [patch,status] of [[q=>[quality(q,'reference')],'reference-block'],[q=>[quality(q,'ai')],'shared-measurement-block'],[q=>[q,{...q,decision:q.decision+.01}],'ambiguous-record'],[q=>[{...q,value:q.value+1}],'invalid-evidence']]){
+  const owned=make(patch),t=owned.horizonRemainder.terminalReferences,x=record(owned);
+  eq(x.subsequent.status,status);ok(M.verifyTerminalRecord(owned,t,x,M.duration));ok(M.verifySubsequentEvidence(owned,t,x,M.duration));ok(ui(owned,M.duration).includes('Sonraki gözlem'));
+  for(const forged of [{...owned},{...owned,horizonRemainder:{...owned.horizonRemainder,terminalReferences:{...t,records:t.records.map(y=>y===x?{...y,subsequent:{...y.subsequent,status:'reference-block'}}:y)}}}]){
+   ok(!ui(forged,M.duration).includes('Sonraki gözlem'),'foreign nonnumeric summary');
+  }
+  ok(!M.verifyTerminalRecord(owned,t,{...x},M.duration));ok(!M.verifySubsequentEvidence(owned,t,{...x},M.duration));
+ }
+ let getterCalls=0;
+ const badInputs=[q=>Object.defineProperty({...q},'extra',{enumerable:true,get(){getterCalls++;return 1;}}),q=>Object.assign(Object.create({hidden:1}),q),q=>Object.defineProperty({...q},'hidden',{value:1}),q=>({...q,[Symbol('hidden')]:1}),q=>{const copy={...q};copy.extra=copy;return copy;}];
+ for(const patch of badInputs){const bad=make(q=>[q],patch),t=bad.horizonRemainder.terminalReferences,x=record(bad);ok(!M.verifyTerminalRecord(bad,t,x,M.duration),'malformed snapshot boundary');ok(!ui(bad,M.duration).includes('Sonraki gözlem'));}
+ eq(getterCalls,0,'unused accessor not invoked');
+ const missing=mutate(cfg,(r,n)=>n===0?{...r,decisions:r.decisions.filter(q=>q.target<=tail.target)}:n===1?edit(r,tail.target,()=>[]):r),mt=missing.horizonRemainder.terminalReferences,mx=record(missing);
+ ok(M.verifyTerminalRecord(missing,mt,mx,M.duration));ok(!mx.subsequent);ok(!M.verifyTerminalRecord({...missing},mt,mx,M.duration));
+ let captured;const share=mutate(cfg,(r,n)=>{if(n===0)return {...r,decisions:r.decisions.filter(q=>q.target<=tail.target)};if(n!==1)return r;const packets=r.packets.map(q=>Object.freeze({...q,status:q.status&&Object.freeze({...q.status})}));captured=packets;return {...edit(r,tail.target,q=>[{...q,decision:late}]),packets};});
+ ok(share.runs[1].packets!==captured);ok(share.runs[1].packets.every((q,i)=>q===captured[i]),'safe frozen packet reuse');
+ const other=make(q=>[q]),otherT=other.horizonRemainder.terminalReferences,otherB=record(other);
+ ok(M.verifySubsequentEvidence(other,otherT,otherB,M.duration));ok(!M.verifySubsequentEvidence(other,terminal,b,M.duration),'cache not transferable');
+}
+console.log(JSON.stringify({checks}));
