@@ -742,6 +742,48 @@
     }
   ],
   "latestLaneIntake": {
+    "source": "793882f48be8812845822010bb86dcc342d602ba",
+    "candidate": "f1c363debb91408f8b91ed318714f5af5a99eb19",
+    "history": "docs/dts-integration/ANA/history/f1c363debb91408f8b91ed318714f5af5a99eb19.json",
+    "exact": 2,
+    "adapted": 3,
+    "anchors": [
+      {
+        "path": "dist/tutorial-a23-practice-repair.js",
+        "sha": "cd8010644b224612fcfede8ebc4ccac10874f18d",
+        "anchor": "docs/dts-integration/ANA/carriers/f1c363debb91408f8b91ed318714f5af5a99eb19/cd8010644b224612fcfede8ebc4ccac10874f18d.blob"
+      },
+      {
+        "path": "dist/tutorial-b100-motor-source.js",
+        "sha": "1caad0502b9ff77f08d4990d692160afa0794c3b",
+        "anchor": "docs/dts-integration/ANA/carriers/f1c363debb91408f8b91ed318714f5af5a99eb19/1caad0502b9ff77f08d4990d692160afa0794c3b.blob"
+      },
+      {
+        "path": "dist/tutorial-mode.js",
+        "sha": "193b03c822ac4ede7dc5ba50b4de5154af913e92",
+        "anchor": "docs/dts-integration/ANA/carriers/f1c363debb91408f8b91ed318714f5af5a99eb19/193b03c822ac4ede7dc5ba50b4de5154af913e92.blob"
+      },
+      {
+        "path": "dist/tutorial-bootstrap.js",
+        "sha": "84904facb2e021b675ce46100839701f82f3534a",
+        "anchor": "docs/dts-integration/ANA/carriers/f1c363debb91408f8b91ed318714f5af5a99eb19/84904facb2e021b675ce46100839701f82f3534a.blob"
+      },
+      {
+        "path": "dist/index.html",
+        "sha": "caf4321ad55e24f2d03a21ef67bbc37e98bb49e5",
+        "anchor": "docs/dts-integration/ANA/carriers/f1c363debb91408f8b91ed318714f5af5a99eb19/caf4321ad55e24f2d03a21ef67bbc37e98bb49e5.blob"
+      }
+    ],
+    "scope": "ANA 728 TUTORIAL B94–B100 cumulative exact intake: six existing digital-logic lessons improved, 16 new motor-direct-power source lessons, exact cumulative A23 append and separate B100 source, three reversible ANA loader/cache adaptations. Seven original V8 suites 192174/192174, 62/62 ordered source identities, 61/61 actual ensureCurriculumLoaded calls via synthetic loader adapter, 16 markers, missing B100 rejected, 1656 byId stable; 1212→1228 candidate count, 444→428 backlog, zero final acceptance increment. No native/browser/full/topology/physical/publication credit. Full non-tree diff only five paths, 5658 files.",
+    "received": {
+      "LAB": "4c7f1052dd32a8ec418881ef49c6af9a3621dcb3",
+      "SEN": "1a56c9fa8369191c005f1a391db33a6c96318acc",
+      "SEC": "2ba22d4ade1101d8702e69b7f432eaf77419e01b",
+      "SCALE": "0fa94e959236473cd4803208f3e39d21b1eaea9d",
+      "TUTORIAL": "793882f48be8812845822010bb86dcc342d602ba"
+    }
+  },
+  "previousLaneIntake": {
     "source": "0fa94e959236473cd4803208f3e39d21b1eaea9d",
     "candidate": "7bab886359d652c6437c90cdb8d42dfc8498e4cd",
     "history": "docs/dts-integration/ANA/history/7bab886359d652c6437c90cdb8d42dfc8498e4cd.json",
@@ -767,92 +809,5 @@
       "SCALE": "0fa94e959236473cd4803208f3e39d21b1eaea9d",
       "TUTORIAL": "7a01695ebca56869fc7a21757839afe66b913455"
     }
-  },
-  "previousLaneIntake": {
-    "source": "2ba22d4ade1101d8702e69b7f432eaf77419e01b",
-    "candidate": "d9eb6e9ddacd2d6cc9b736ced4e3980f6a8bd08e",
-    "history": "docs/dts-integration/ANA/history/d9eb6e9ddacd2d6cc9b736ced4e3980f6a8bd08e.json",
-    "exact": 7,
-    "adapted": 0,
-    "anchors": [
-      {
-        "path": "dist/security-studio-model.js",
-        "sha": "6808a4ffdb97c5f632202161f8ea4f02401221f8",
-        "anchor": "docs/dts-integration/ANA/carriers/d9eb6e9ddacd2d6cc9b736ced4e3980f6a8bd08e/6808a4ffdb97c5f632202161f8ea4f02401221f8.blob"
-      },
-      {
-        "path": "dist/security-studio.js",
-        "sha": "9ddb225883be37dcf082762823980ff0b7ad093c",
-        "anchor": "docs/dts-integration/ANA/carriers/d9eb6e9ddacd2d6cc9b736ced4e3980f6a8bd08e/9ddb225883be37dcf082762823980ff0b7ad093c.blob"
-      },
-      {
-        "path": "tests/security-fire-pointer-guided-lifecycle.test.cjs",
-        "sha": "5f661a6dd0146943f801d87c03d52d22bb732384",
-        "anchor": "docs/dts-integration/ANA/carriers/d9eb6e9ddacd2d6cc9b736ced4e3980f6a8bd08e/5f661a6dd0146943f801d87c03d52d22bb732384.blob"
-      },
-      {
-        "path": "tests/security-fire-project-lifecycle.test.cjs",
-        "sha": "28d3bb876dda726083a6b5e8c856ff81e028dbc0",
-        "anchor": "docs/dts-integration/ANA/carriers/d9eb6e9ddacd2d6cc9b736ced4e3980f6a8bd08e/28d3bb876dda726083a6b5e8c856ff81e028dbc0.blob"
-      },
-      {
-        "path": "tests/security-fire-binding-transaction.test.cjs",
-        "sha": "d5417071b712304a34529119ce24881c27bfac47",
-        "anchor": "docs/dts-integration/ANA/carriers/d9eb6e9ddacd2d6cc9b736ced4e3980f6a8bd08e/d5417071b712304a34529119ce24881c27bfac47.blob"
-      },
-      {
-        "path": "tests/security-fire-detached-portable-revision.test.cjs",
-        "sha": "64ece3b07baa0417a5b7e33a94230e1bbdf9581a",
-        "anchor": "docs/dts-integration/ANA/carriers/d9eb6e9ddacd2d6cc9b736ced4e3980f6a8bd08e/64ece3b07baa0417a5b7e33a94230e1bbdf9581a.blob"
-      },
-      {
-        "path": "tests/security-fire-reset-protected-import.test.cjs",
-        "sha": "39556311d2833d27a5d4847a084d9f4a0dad88dc",
-        "anchor": "docs/dts-integration/ANA/carriers/d9eb6e9ddacd2d6cc9b736ced4e3980f6a8bd08e/39556311d2833d27a5d4847a084d9f4a0dad88dc.blob"
-      }
-    ],
-    "scope": "ANA 726 SEC five-commit cumulative exact intake: 2 runtime replacements, 2 test replacements, 3 original test additions; 131/131 specialist carrier anchors verified, no conflicts or deletion. Seven original V8 suites, 73/73 awaited callbacks, 188/188 assertions. Transactional binding recovery, reset/import/pointer ownership, detached portable revision. Initial pointer suite missing guided-ui fixture corrected using exact ANA source; only final run counted. Remaining affected suites, late R27 444-source/Atlas recovery, special bindings, observed ABA, actual render receipt, native/full/physical gates open. Runtime not published.",
-    "received": {
-      "LAB": "4c7f1052dd32a8ec418881ef49c6af9a3621dcb3",
-      "SEN": "1a56c9fa8369191c005f1a391db33a6c96318acc",
-      "SEC": "2ba22d4ade1101d8702e69b7f432eaf77419e01b",
-      "SCALE": "a00ddb8b064d2d8f61a385167b05b7bf66c8d26f",
-      "TUTORIAL": "7a01695ebca56869fc7a21757839afe66b913455"
-    },
-    "partialTUTORIAL": null,
-    "tutorialReceipt": {
-      "source": "7a01695ebca56869fc7a21757839afe66b913455",
-      "scope": "ANA 723 TUTORIAL B86–B93: one exact A23 append, three reversible ANA cache-chain adaptations; 8/8 original V8 regressions 20680/20680, 61/61 ordered layer identities and actual 60 lazy loads in synthetic DOM (9/9 loader checks), 3/3 syntax. Eight previously counted lessons improved, 1656 byId stable; no independent topology/physical/native/full acceptance or runtime publication.",
-      "conflicts": [],
-      "sharedOwnershipResolved": [
-        {
-          "path": "dist/app.js",
-          "base": "ab5de52067b28f1050a228709d9af0c5e20a694a",
-          "ana": "b92f0d228ed89fabd4221173f23f2c2980f08253",
-          "tutorial": "961b4b97a06f51938a07d5101649be1c537233a8",
-          "identicalHunks": 6,
-          "anaAdditionalHunks": 2
-        },
-        {
-          "path": "dist/arduino-library.js",
-          "base": "cda60d36b207d2b96f5fa2d190cc2545e239f7e6",
-          "ana": "42d5d95c283992b319e4e6e7dcea882e5ef1c802",
-          "tutorial": "946241822f515a112e77790925bbc23c3789b4b2",
-          "identicalHunks": 7,
-          "anaAdditionalHunks": 1
-        }
-      ],
-      "reportedSpecialistCandidates": 1212,
-      "sourceBasedAcceptedIncrement": 0,
-      "fullReceipt": false,
-      "sourceCoverage": "B86–B93 exact append; eight existing lessons; 61/61 layer identities; 8 original targeted suites; 60 actual lazy loads; no independent topology acceptance.",
-      "fullReceiptMeaning": "NOT full independent ANA curriculum or release acceptance.",
-      "reportedCountBasis": "Specialist reports 1212/1656 candidate lessons, 444 remaining; no independent topology credit.",
-      "previousReceipt": {
-        "source": "842a0439b2f6730b922c56d8c6d266724557ad3b",
-        "history": "docs/dts-integration/ANA/history/0c0d2309e6d53c37be33e7f4b322a2202f916c26.json"
-      }
-    },
-    "native": "NOT_RUN"
   }
 }
