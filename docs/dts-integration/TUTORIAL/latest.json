@@ -4,18 +4,18 @@
   "owner": "1686 dersin kaynak temelli toplu geliştirilmesi",
   "status": "ADAY",
   "candidate": {
-    "commit": "9e2cf0b6274525452f629d9218273c51f01b72af",
-    "tree": "89cb92e61cefdc67b41dec4429e6bb468cd750e2",
-    "parent": "ab3ec0a8bb308f691eccef3d07e025180162a1a7"
+    "commit": "7a01695ebca56869fc7a21757839afe66b913455",
+    "tree": "847f2479e053fb155d9a1f4af426dc8db363fd7e",
+    "parent": "9e2cf0b6274525452f629d9218273c51f01b72af"
   },
-  "history": "docs/dts-integration/TUTORIAL/history/9e2cf0b6274525452f629d9218273c51f01b72af.json",
-  "historyBlob": "a09f544bfaed05d4628b8b30934df7792041ae84",
+  "history": "docs/dts-integration/TUTORIAL/history/7a01695ebca56869fc7a21757839afe66b913455.json",
+  "historyBlob": "251602c464d5b267630bb6a8c9a7543725d94495",
   "deltaCount": 80,
   "reportedUniqueDeveloped": 936,
   "actualSourceComparisonChangedCount": 936,
-  "previousCandidate": "ab3ec0a8bb308f691eccef3d07e025180162a1a7",
+  "previousCandidate": "9e2cf0b6274525452f629d9218273c51f01b72af",
   "receivedIn": null,
-  "next": "B93: inspect exact digital-logic-apps-src-06, develop/regress/retain; preserve NİHAİ (LOCKED), four exact-source bundles, PROTOCOL.md and all open gates; one complete handoff.",
+  "next": "B94: inspect exact digital-logic-apps-src-07, develop/regress/retain; preserve NİHAİ (LOCKED), four exact-source bundles, PROTOCOL.md and all open gates; one complete handoff.",
   "incrementalDeltaCount": 1,
   "previousReceivedIn": [],
   "preservation": {
@@ -5752,5 +5752,70 @@
       "handoff": "append original bytes unchanged exactly once; verify SHA256; no historical rewrite"
     },
     "next": "B93: inspect exact digital-logic-apps-src-06, develop/regress/retain; preserve NİHAİ (LOCKED), four exact-source bundles, PROTOCOL.md and all open gates; one complete handoff."
+  },
+  "batch93": {
+    "ids": [],
+    "changedIds": [
+      "digital-logic-apps-src-06"
+    ],
+    "improvedPreviouslyCountedIds": [
+      "digital-logic-apps-src-06"
+    ],
+    "supplementalCandidateCount": 0,
+    "cumulativeSupplementalCandidateCount": 276,
+    "combinedCandidateCount": 1212,
+    "remaining": 444,
+    "sourceBasedAcceptedIncrement": 0,
+    "carrier": "docs/dts-integration/TUTORIAL/carriers/7a01695ebca56869fc7a21757839afe66b913455/83edd8b02cc3846f66a67d1cbc78916c4d0b6265.blob",
+    "sourceBlob": "83edd8b02cc3846f66a67d1cbc78916c4d0b6265",
+    "suffixBlob": "3586faf6c3bf7f46ed68248df4aead658b1eea74",
+    "suffixCarrier": "docs/dts-integration/TUTORIAL/carriers/7a01695ebca56869fc7a21757839afe66b913455/3586faf6c3bf7f46ed68248df4aead658b1eea74.suffix.js",
+    "regressionBlob": "f5cedb8270e72bc0fb8546fff7b2244464179953",
+    "regressionCarrier": "docs/dts-integration/TUTORIAL/carriers/7a01695ebca56869fc7a21757839afe66b913455/B93-regression.js",
+    "manifest": "docs/dts-integration/TUTORIAL/carriers/7a01695ebca56869fc7a21757839afe66b913455/manifest.json",
+    "manifestBlob": "a772d471c95fa86ff9091b253c30907a5f9a4dd4",
+    "previousHistory": "docs/dts-integration/TUTORIAL/history/9e2cf0b6274525452f629d9218273c51f01b72af.json",
+    "previousHistoryBlob": "a09f544bfaed05d4628b8b30934df7792041ae84",
+    "orderedV8": "61/61 matched prior candidate layer path SHA",
+    "targetedTotal": "2082/2082 PASS",
+    "checks": "2082/2082 V8 assertions PASS; exact regression expression executed; RED/GREEN, 1655 other byId unchanged, target protected fields, prior analytic APIs, 54 ternary network cases via independent Boolean oracle, comparisons, invalid input, freeze, idempotence, five graph/quiz guards; 61/61 path SHA matches; exact concat and 4928/4928 tree entries separately verified.",
+    "sourceReference": "SN74HC02N reference-only 1 component, zero wires/junctions; first gate pins 2,3 input,1 output inherited from exact lesson; NOR-only NOT/OR/AND/XNOR/XOR synthesis, shared input completion correlation; no electrical/timing prediction or new textbook figure/physical topology validation.",
+    "native": "NOT_RUN",
+    "physical": "NOT_RUN",
+    "browser": "NOT_RUN",
+    "userVisibleUI": "NOT_RUN",
+    "candidateTreeDiff": {
+      "before": 4928,
+      "after": 4928,
+      "nonTreeChanged": [
+        "dist/tutorial-a23-practice-repair.js"
+      ]
+    },
+    "toolEvidence": {
+      "discoveryReadCharacters": 7942244,
+      "regressionReadCharacters": 7942244,
+      "suffixCharacters": 3480,
+      "regressionCharacters": 2792,
+      "sourceCharacters": 3445655,
+      "remoteSourceEqualsBasePlusSuffix": true,
+      "preflight": "16 required path identities matched at be87c791db0b6be41ceac56e132d5c30b4d4a6c6; all registry/latest content processed compactly; ACCEPTANCE_PROTOCOL, lesson guide, LESSON_PROGRESS, LESSON_EVIDENCE read; no exact target records in latter two."
+    },
+    "anaIntake": {
+      "candidate": "c340343fb13946dce377ab7612c730ef9a774776",
+      "a23": "ddedf2a996f3ee8a6196f823bfb218268cf0a110",
+      "status": "PENDING_EXACT_INTAKE",
+      "previousB92Exact": false
+    },
+    "optimization": {
+      "status": "FINAL_LOCKED_ACTIVE",
+      "libraryFileId": "file_00000000663c821088f5f8f001d06b44",
+      "bytes": 13833,
+      "sha256": "33410d52eb6ae24d4633322521d34d70c772e3b09e8c2f8ba1ecdac3bbe3ea57",
+      "verified": "raw bytes and SHA256 PASS",
+      "correctedB90Library": "file_00000000eaf481f4a0c48dde2657205b",
+      "supersedes": "all previous optimization versions including V1.1; historical only",
+      "handoff": "append original bytes unchanged exactly once; verify SHA256; no historical rewrite"
+    },
+    "next": "B94: inspect exact digital-logic-apps-src-07, develop/regress/retain; preserve NİHAİ (LOCKED), four exact-source bundles, PROTOCOL.md and all open gates; one complete handoff."
   }
 }
