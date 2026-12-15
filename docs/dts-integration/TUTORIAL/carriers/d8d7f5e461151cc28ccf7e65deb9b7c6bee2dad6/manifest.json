@@ -1,0 +1,49 @@
+{
+  "schema": "dts-tutorial-carrier-v1",
+  "candidate": {
+    "commit": "d8d7f5e461151cc28ccf7e65deb9b7c6bee2dad6",
+    "tree": "e1d2dbc6157faa6edd19cf550c62ae2c1c8e6082",
+    "parent": "67e172d0645652060b4f9f4ff1bb7bdcf6657c2a"
+  },
+  "source": {
+    "path": "dist/tutorial-a23-practice-repair.js",
+    "before": "4aa4f79f570e190b506a606e86b5024d049b5a0a",
+    "after": "97af88a71f38ab929094c971689227e1631d0bee",
+    "carrier": "docs/dts-integration/TUTORIAL/carriers/d8d7f5e461151cc28ccf7e65deb9b7c6bee2dad6/97af88a71f38ab929094c971689227e1631d0bee.blob"
+  },
+  "suffix": {
+    "path": "docs/dts-integration/TUTORIAL/carriers/d8d7f5e461151cc28ccf7e65deb9b7c6bee2dad6/df63dd0c4ad368c4f195c67cc07c0e09cc445f36.suffix.js",
+    "blob": "df63dd0c4ad368c4f195c67cc07c0e09cc445f36",
+    "characters": 2947
+  },
+  "regression": {
+    "path": "docs/dts-integration/TUTORIAL/carriers/d8d7f5e461151cc28ccf7e65deb9b7c6bee2dad6/B90-regression.js",
+    "blob": "cde6abac6c9c3e1c1909c0c8e3b69aed97164b49",
+    "execution": "Evaluate exact function expression with root (61 ordered layers using B89 A23), Map of prior byId JSON, parsed target snapshot, suffix."
+  },
+  "baseExactBundles": [
+    "ff7f31f0e99b26d0857570fe7f8daa558e18295f",
+    "69a8c81745cb4b607c5c7b639f64780ce2322918",
+    "06d80b3d9ba77e4e39d48b7bc98f177cd437df7f",
+    "5b9101652d922859258637fe3f829ac30f2d7a52"
+  ],
+  "targeted": "4710/4710 PASS",
+  "checks": "4710/4710 V8 assertions PASS; exact function expression executed. RED/GREEN, 1655 other byId unchanged, target fields except explanation preserved, B88/B89 APIs, ternary NOT, 0–64 stage independent iterative oracle, composition, max-safe parity, De Morgan, comparison, invalid inputs/stages, freeze, idempotence, five guards. 61/61 layer path SHA matches, remote exact concat and 4928/4928 tree comparison separately PASS.",
+  "reference": "SN74HC04N reference-only 1 component, 0 wires/junctions; NOT 0→1, 1→0, null→null; cascade parity, zero stages identity, unknown not Z; no voltage/timing/native/physical claim.",
+  "native": "NOT_RUN",
+  "physical": "NOT_RUN",
+  "browser": "NOT_RUN",
+  "anaIntake": {
+    "candidate": "61124c2035009b11142b85e0b8f905df9538e065",
+    "a23": "ddedf2a996f3ee8a6196f823bfb218268cf0a110",
+    "status": "PENDING_EXACT_INTAKE",
+    "previousB89Exact": false
+  },
+  "optimization": {
+    "path": "docs/dts-integration/SEC/context-optimization-v1.1.txt",
+    "blob": "b5c6af85e698465dc11423a521e5ea231c8d791d",
+    "recovered": true
+  },
+  "readback": "exact source concatenation and full candidate tree PASS; carrier readback after ref",
+  "library": "handoff separate"
+}
