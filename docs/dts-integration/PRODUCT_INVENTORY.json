@@ -197,10 +197,46 @@
         "native": "NOT_RUN"
       },
       "latestSENIntake": {
-        "source": "b5ef001c367cb710b7b539d16250c00e7f562a7b",
-        "receivedIn": "e7e955f81c0f1387ea432f39b2cc639a6965b280",
-        "scope": "ANA 710 SEN V128–V131 four-commit cumulative exact intake: 6 runtime replacements, 4 new original tests, zero conflicts. 38/38 original targeted suites, 106468/106468 assertions: 4 new 12162, 34 prior rerun 94306, includes 22 base synchronous callbacks. 58/58 test/runtime input identities, 5621/5621 candidate blob SHA/mode/type equality. Canonical target schedule, missing/invalid anchor diagnostics, planned pauses, continuity gaps, replay ledger and partial overlap. V8 CommonJS/assert/fs/path synthetic DOM adapter only; initial combined regression timed out, split successfully; no native/full/physical credit.",
-        "history": "docs/dts-integration/ANA/history/e7e955f81c0f1387ea432f39b2cc639a6965b280.json"
+        "source": "236a95c42ffe7ba8c8842d3f80a40de0233a7356",
+        "candidate": "3970a3c5a02807906f99a18de7d5340adbf1cdf8",
+        "history": "docs/dts-integration/ANA/history/3970a3c5a02807906f99a18de7d5340adbf1cdf8.json",
+        "exact": 5,
+        "adapted": 0,
+        "anchors": [
+          {
+            "path": "dist/sensor-lab-sen14r23-model.js",
+            "sha": "3c5f0d4d65268982c5cfb6c7c8d0df0f8accb2f1",
+            "anchor": "docs/dts-integration/ANA/carriers/3970a3c5a02807906f99a18de7d5340adbf1cdf8/3c5f0d4d65268982c5cfb6c7c8d0df0f8accb2f1.blob"
+          },
+          {
+            "path": "tests/sensor-lab-sen14r23-post-decision-evidence.test.cjs",
+            "sha": "4a42eef2e65e188144421dd81b17d0fa2db1644e",
+            "anchor": "docs/dts-integration/ANA/carriers/3970a3c5a02807906f99a18de7d5340adbf1cdf8/4a42eef2e65e188144421dd81b17d0fa2db1644e.blob"
+          },
+          {
+            "path": "dist/sensor-lab-sen14r23.js",
+            "sha": "11a70498c44c936c1975299335a632c7e61035c8",
+            "anchor": "docs/dts-integration/ANA/carriers/3970a3c5a02807906f99a18de7d5340adbf1cdf8/11a70498c44c936c1975299335a632c7e61035c8.blob"
+          },
+          {
+            "path": "tests/sensor-lab-sen14r23-terminal-ui-collision.test.cjs",
+            "sha": "61d441ee04b259c47b1bbc925d8d73b489593081",
+            "anchor": "docs/dts-integration/ANA/carriers/3970a3c5a02807906f99a18de7d5340adbf1cdf8/61d441ee04b259c47b1bbc925d8d73b489593081.blob"
+          },
+          {
+            "path": "tests/sensor-lab-sen14r23-late-numeric-replay.test.cjs",
+            "sha": "5ce529725040a74fff3bfe78f3c1d658c0517738",
+            "anchor": "docs/dts-integration/ANA/carriers/3970a3c5a02807906f99a18de7d5340adbf1cdf8/5ce529725040a74fff3bfe78f3c1d658c0517738.blob"
+          }
+        ],
+        "scope": "ANA 720 SEN V138 cumulative 3 commits: five exact paths (two replacements, three additions), nine original V8 suites 26835 adapter assertions (26834 suite-count convention), terminal replay/collision/horizon evidence; no runtime publication.",
+        "native": "NOT_RUN",
+        "openGates": [
+          "Independent V44/V46 and full Studio archive bytes/inventory unavailable; 23+23 mapping incomplete, 240 catalog, 154 physical records open",
+          "Native Node/Windows/Edge, Q1–Q4, full regression/check/gate/package/CRC NOT_RUN; remaining affected suites not claimed",
+          "Model physical horizon epsilon versus strict UI horizon, late cited packet arrival and replay metadata ownership remain open; physical measurement not verified",
+          "ANA V138 intake and final publication open"
+        ]
       }
     },
     {
@@ -512,6 +548,82 @@
     }
   ],
   "latestLaneIntake": {
+    "candidate": "3970a3c5a02807906f99a18de7d5340adbf1cdf8",
+    "history": "docs/dts-integration/ANA/history/3970a3c5a02807906f99a18de7d5340adbf1cdf8.json",
+    "received": {
+      "LAB": "6cddc7e8c6c871bc0779e7673a863a522fad5bbf",
+      "SEN": "236a95c42ffe7ba8c8842d3f80a40de0233a7356",
+      "SEC": "11893cb49c8db793bbac4307243351f7bedad619",
+      "SCALE": "e275fdd3c94f65674dfe5e23b1e7a57a14ed3c32",
+      "TUTORIAL": "842a0439b2f6730b922c56d8c6d266724557ad3b"
+    },
+    "partialTUTORIAL": null,
+    "tutorialReceipt": {
+      "source": "842a0439b2f6730b922c56d8c6d266724557ad3b",
+      "scope": "ANA 718 TUTORIAL B81–B85: exact A23 append; 3 reversible loader/cache adaptations; 36505/36505 V8 targeted checks, 61/61 layers, 60 ordered lazy loads, 5 existing lessons improved and 1651 unchanged. B81/B82 original specialist suites NOT_RUN; native/full/topology/physical/browser acceptance open. No runtime publication.",
+      "conflicts": [],
+      "sharedOwnershipResolved": [
+        {
+          "path": "dist/app.js",
+          "base": "ab5de52067b28f1050a228709d9af0c5e20a694a",
+          "ana": "b92f0d228ed89fabd4221173f23f2c2980f08253",
+          "tutorial": "961b4b97a06f51938a07d5101649be1c537233a8",
+          "identicalHunks": 6,
+          "anaAdditionalHunks": 2
+        },
+        {
+          "path": "dist/arduino-library.js",
+          "base": "cda60d36b207d2b96f5fa2d190cc2545e239f7e6",
+          "ana": "42d5d95c283992b319e4e6e7dcea882e5ef1c802",
+          "tutorial": "946241822f515a112e77790925bbc23c3789b4b2",
+          "identicalHunks": 7,
+          "anaAdditionalHunks": 1
+        }
+      ],
+      "reportedSpecialistCandidates": 1212,
+      "sourceBasedAcceptedIncrement": 0,
+      "fullReceipt": false,
+      "sourceCoverage": "B81–B85 exact append; five existing lessons improved, 1651 unchanged, 61/61 layers; no independent acceptance.",
+      "fullReceiptMeaning": "NOT full independent ANA curriculum or release acceptance.",
+      "reportedCountBasis": "Specialist B61 936+276=1212; 444 remaining; no independent topology credit.",
+      "previousReceipt": {
+        "source": "7c97166843369c36d3560383ffbae5cb0bb906e4",
+        "history": "docs/dts-integration/ANA/history/d1461db3c82dbcc5a6add3d5cb9b51351d44c5d1.json"
+      }
+    },
+    "scope": "ANA 720 SEN V138 cumulative 3 commits: five exact paths (two replacements, three additions), nine original V8 suites 26835 adapter assertions (26834 suite-count convention), terminal replay/collision/horizon evidence; no runtime publication.",
+    "exact": 5,
+    "adapted": 0,
+    "native": "NOT_RUN",
+    "anchors": [
+      {
+        "path": "dist/sensor-lab-sen14r23-model.js",
+        "sha": "3c5f0d4d65268982c5cfb6c7c8d0df0f8accb2f1",
+        "anchor": "docs/dts-integration/ANA/carriers/3970a3c5a02807906f99a18de7d5340adbf1cdf8/3c5f0d4d65268982c5cfb6c7c8d0df0f8accb2f1.blob"
+      },
+      {
+        "path": "tests/sensor-lab-sen14r23-post-decision-evidence.test.cjs",
+        "sha": "4a42eef2e65e188144421dd81b17d0fa2db1644e",
+        "anchor": "docs/dts-integration/ANA/carriers/3970a3c5a02807906f99a18de7d5340adbf1cdf8/4a42eef2e65e188144421dd81b17d0fa2db1644e.blob"
+      },
+      {
+        "path": "dist/sensor-lab-sen14r23.js",
+        "sha": "11a70498c44c936c1975299335a632c7e61035c8",
+        "anchor": "docs/dts-integration/ANA/carriers/3970a3c5a02807906f99a18de7d5340adbf1cdf8/11a70498c44c936c1975299335a632c7e61035c8.blob"
+      },
+      {
+        "path": "tests/sensor-lab-sen14r23-terminal-ui-collision.test.cjs",
+        "sha": "61d441ee04b259c47b1bbc925d8d73b489593081",
+        "anchor": "docs/dts-integration/ANA/carriers/3970a3c5a02807906f99a18de7d5340adbf1cdf8/61d441ee04b259c47b1bbc925d8d73b489593081.blob"
+      },
+      {
+        "path": "tests/sensor-lab-sen14r23-late-numeric-replay.test.cjs",
+        "sha": "5ce529725040a74fff3bfe78f3c1d658c0517738",
+        "anchor": "docs/dts-integration/ANA/carriers/3970a3c5a02807906f99a18de7d5340adbf1cdf8/5ce529725040a74fff3bfe78f3c1d658c0517738.blob"
+      }
+    ]
+  },
+  "previousLaneIntake": {
     "candidate": "61124c2035009b11142b85e0b8f905df9538e065",
     "history": "docs/dts-integration/ANA/history/61124c2035009b11142b85e0b8f905df9538e065.json",
     "received": {
@@ -569,77 +681,6 @@
         "path": "tests/tutorial-labs-edu15-r12-workshop-internal.test.cjs",
         "sha": "177ef640b71aa21fb5b2d957e5ccee577fa3c70b",
         "anchor": "docs/dts-integration/ANA/carriers/61124c2035009b11142b85e0b8f905df9538e065/177ef640b71aa21fb5b2d957e5ccee577fa3c70b.blob"
-      }
-    ]
-  },
-  "previousLaneIntake": {
-    "candidate": "ac8d80f2562f8357823c939f3118aad9b2d1b2bb",
-    "history": "docs/dts-integration/ANA/history/ac8d80f2562f8357823c939f3118aad9b2d1b2bb.json",
-    "received": {
-      "LAB": "efb7d490c8ed8991510eb9b7872769fa7272d9a4",
-      "SEN": "3d3e4312d5b3e9b86c65c0232e9b194b559e36ca",
-      "SEC": "11893cb49c8db793bbac4307243351f7bedad619",
-      "SCALE": "e275fdd3c94f65674dfe5e23b1e7a57a14ed3c32",
-      "TUTORIAL": "842a0439b2f6730b922c56d8c6d266724557ad3b"
-    },
-    "partialTUTORIAL": null,
-    "tutorialReceipt": {
-      "source": "842a0439b2f6730b922c56d8c6d266724557ad3b",
-      "scope": "ANA 718 TUTORIAL B81–B85: exact A23 append; 3 reversible loader/cache adaptations; 36505/36505 V8 targeted checks, 61/61 layers, 60 ordered lazy loads, 5 existing lessons improved and 1651 unchanged. B81/B82 original specialist suites NOT_RUN; native/full/topology/physical/browser acceptance open. No runtime publication.",
-      "conflicts": [],
-      "sharedOwnershipResolved": [
-        {
-          "path": "dist/app.js",
-          "base": "ab5de52067b28f1050a228709d9af0c5e20a694a",
-          "ana": "b92f0d228ed89fabd4221173f23f2c2980f08253",
-          "tutorial": "961b4b97a06f51938a07d5101649be1c537233a8",
-          "identicalHunks": 6,
-          "anaAdditionalHunks": 2
-        },
-        {
-          "path": "dist/arduino-library.js",
-          "base": "cda60d36b207d2b96f5fa2d190cc2545e239f7e6",
-          "ana": "42d5d95c283992b319e4e6e7dcea882e5ef1c802",
-          "tutorial": "946241822f515a112e77790925bbc23c3789b4b2",
-          "identicalHunks": 7,
-          "anaAdditionalHunks": 1
-        }
-      ],
-      "reportedSpecialistCandidates": 1212,
-      "sourceBasedAcceptedIncrement": 0,
-      "fullReceipt": false,
-      "sourceCoverage": "B81–B85 exact append; five existing lessons improved, 1651 unchanged, 61/61 layers; no independent acceptance.",
-      "fullReceiptMeaning": "NOT full independent ANA curriculum or release acceptance.",
-      "reportedCountBasis": "Specialist B61 936+276=1212; 444 remaining; no independent topology credit.",
-      "previousReceipt": {
-        "source": "7c97166843369c36d3560383ffbae5cb0bb906e4",
-        "history": "docs/dts-integration/ANA/history/d1461db3c82dbcc5a6add3d5cb9b51351d44c5d1.json"
-      }
-    },
-    "scope": "ANA 718 TUTORIAL B81–B85: exact A23 append; 3 reversible loader/cache adaptations; 36505/36505 V8 targeted checks, 61/61 layers, 60 ordered lazy loads, 5 existing lessons improved and 1651 unchanged. B81/B82 original specialist suites NOT_RUN; native/full/topology/physical/browser acceptance open. No runtime publication.",
-    "exact": 1,
-    "adapted": 3,
-    "native": "NOT_RUN",
-    "anchors": [
-      {
-        "path": "dist/tutorial-a23-practice-repair.js",
-        "sha": "ddedf2a996f3ee8a6196f823bfb218268cf0a110",
-        "anchor": "docs/dts-integration/ANA/carriers/ac8d80f2562f8357823c939f3118aad9b2d1b2bb/ddedf2a996f3ee8a6196f823bfb218268cf0a110.blob"
-      },
-      {
-        "path": "dist/tutorial-mode.js",
-        "sha": "d24d1d6fad6949d208b670a2920706075e087e69",
-        "anchor": "docs/dts-integration/ANA/carriers/ac8d80f2562f8357823c939f3118aad9b2d1b2bb/d24d1d6fad6949d208b670a2920706075e087e69.blob"
-      },
-      {
-        "path": "dist/tutorial-bootstrap.js",
-        "sha": "9b476b61c75c3b5dd8e70782673d476b588f5bfa",
-        "anchor": "docs/dts-integration/ANA/carriers/ac8d80f2562f8357823c939f3118aad9b2d1b2bb/9b476b61c75c3b5dd8e70782673d476b588f5bfa.blob"
-      },
-      {
-        "path": "dist/index.html",
-        "sha": "880c63be1b578e7fc89137980a4d018504c28978",
-        "anchor": "docs/dts-integration/ANA/carriers/ac8d80f2562f8357823c939f3118aad9b2d1b2bb/880c63be1b578e7fc89137980a4d018504c28978.blob"
       }
     ]
   }
