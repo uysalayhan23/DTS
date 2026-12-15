@@ -4,23 +4,23 @@
   "owner": "Güvenlik sistemleri akademisi ve runtime",
   "status": "ADAY",
   "candidate": {
-    "commit": "adf6c429f4eb0234637db545a06a1847542ce5de",
-    "tree": "d1c81e9c38ea97622769238355948d6e6eb62ce2",
-    "parent": "7ae8ceb2046a6a89566534e12cd521792200de3d"
+    "commit": "11f0461633a8d79623343c86149aa59df609d590",
+    "tree": "b3c922fbb44af20f058564c2a39370047cf6d7d5",
+    "parent": "adf6c429f4eb0234637db545a06a1847542ce5de"
   },
-  "history": "docs/dts-integration/SEC/history/adf6c429f4eb0234637db545a06a1847542ce5de.json",
-  "historyBlob": "661a9cf5496b94b7a82d929c384061ba751e8430",
-  "deltaCount": 124,
+  "history": "docs/dts-integration/SEC/history/11f0461633a8d79623343c86149aa59df609d590.json",
+  "historyBlob": "3b0046677cfcd2ad8feb8d8e850f619e102fd33f",
+  "deltaCount": 126,
   "base": {
     "commit": "762ba4eb1320c2cb7872257cf711b033be85d235",
     "tree": "8b752f592dccf10530cbe4873db30c9eff61c26d"
   },
   "receivedIn": null,
-  "next": "Fire direct palette/live selector ownership, cleanup/persistent cross-host reentry and foreign proxy descriptor stability; finish workshop/Atlas groups split small, remaining core regressions and historical R27 reconciliation.",
+  "next": "Fire same-source dragend token ownership, async import/reset host boundaries, managed/foreign descriptor recheck performance with preserved proofs, remaining targeted regression and historical R27 recovery; ANA semantic receipt.",
   "preservation": {
     "archive": null,
     "sha256": null,
-    "locator": "124 cumulative exact paths; 122 previous exact anchors checked on pinned main; five new carriers including exact recovered ANA fixture",
+    "locator": "126 cumulative exact paths; 124 previous exact anchors checked on pinned main; five new carriers",
     "manifest": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/manifest.json",
     "manifestBlob": "d0915979c471d95ef024dc52e68fe559a8bf1f06",
     "anchors": [
@@ -261,13 +261,13 @@
       },
       {
         "path": "dist/security-studio-model.js",
-        "sha": "b2321923f9721703187c8021f74be03501968ed1",
-        "anchor": "docs/dts-integration/SEC/carriers/adf6c429f4eb0234637db545a06a1847542ce5de/b2321923f9721703187c8021f74be03501968ed1.blob"
+        "sha": "76b7e5d1bddd08711ff544dfcb6274f92341f2de",
+        "anchor": "docs/dts-integration/SEC/carriers/11f0461633a8d79623343c86149aa59df609d590/76b7e5d1bddd08711ff544dfcb6274f92341f2de.blob"
       },
       {
         "path": "dist/security-studio.js",
-        "sha": "50bfd0e35991c32f6e90bf311f16e6d2e645d10b",
-        "anchor": "docs/dts-integration/SEC/carriers/adf6c429f4eb0234637db545a06a1847542ce5de/50bfd0e35991c32f6e90bf311f16e6d2e645d10b.blob"
+        "sha": "300415fb14587fed73c51d0bfdcd679b76c385f8",
+        "anchor": "docs/dts-integration/SEC/carriers/11f0461633a8d79623343c86149aa59df609d590/300415fb14587fed73c51d0bfdcd679b76c385f8.blob"
       },
       {
         "path": "dist/security-transfer-lab.js",
@@ -510,6 +510,11 @@
         "anchor": "docs/dts-integration/SEC/carriers/adf6c429f4eb0234637db545a06a1847542ce5de/241f0ff5c904db3e823877fa2c0a07c34f26e390.blob"
       },
       {
+        "path": "tests/security-fire-foreign-descriptor-stability.test.cjs",
+        "sha": "46e9979af354eb266914c437eb199edb3bc27253",
+        "anchor": "docs/dts-integration/SEC/carriers/11f0461633a8d79623343c86149aa59df609d590/46e9979af354eb266914c437eb199edb3bc27253.blob"
+      },
+      {
         "path": "tests/security-fire-foreign-render-export.test.cjs",
         "sha": "386b6f5f392f5fb5310580319e17a1374098a5b1",
         "anchor": "docs/dts-integration/SEC/carriers/11893cb49c8db793bbac4307243351f7bedad619/386b6f5f392f5fb5310580319e17a1374098a5b1.blob"
@@ -528,6 +533,11 @@
         "path": "tests/security-fire-loop-integrity.test.cjs",
         "sha": "2746e4d0278ed75126531019d9a6db2411e182b6",
         "anchor": "docs/dts-integration/SEC/carriers/20f80c37d4882885c9f12392a51464b942db15ce/2746e4d0278ed75126531019d9a6db2411e182b6.blob"
+      },
+      {
+        "path": "tests/security-fire-palette-live-crosshost.test.cjs",
+        "sha": "9c09ec7e9889c64a43d3e4ccd175782b4ddc9ecb",
+        "anchor": "docs/dts-integration/SEC/carriers/11f0461633a8d79623343c86149aa59df609d590/9c09ec7e9889c64a43d3e4ccd175782b4ddc9ecb.blob"
       },
       {
         "path": "tests/security-fire-persistence-fault-integrity.test.cjs",
@@ -611,8 +621,8 @@
       },
       {
         "path": "tests/security-pause-persistent-lifecycle.test.cjs",
-        "sha": "b4c711b6302aa73b8885639e251c829ced61c2d6",
-        "anchor": "docs/dts-integration/SEC/carriers/adf6c429f4eb0234637db545a06a1847542ce5de/b4c711b6302aa73b8885639e251c829ced61c2d6.blob"
+        "sha": "ccaf5b487260a5a853cdb203d92f33215e15063b",
+        "anchor": "docs/dts-integration/SEC/carriers/11f0461633a8d79623343c86149aa59df609d590/ccaf5b487260a5a853cdb203d92f33215e15063b.blob"
       },
       {
         "path": "tests/security-runtime-callback-lifecycle.test.cjs",
@@ -645,37 +655,37 @@
         "anchor": "docs/dts-integration/SEC/carriers/40dc3428686c2faac60d569f7be294ec37959cf9/84f6d5799e277a277e5bb48e588bcd9c520257d2.blob"
       }
     ],
-    "readback": "Prior 122 verified; final remote exact readback required.",
+    "readback": "Prior 124 verified; final remote exact readback required.",
     "retentionRisk": "Original dangling candidate and complete late R27 archive not guaranteed; reconstruct cumulative delta from pinned base and exact anchors.",
     "incrementalAnchors": [
       {
         "path": "dist/security-studio-model.js",
-        "sha": "b2321923f9721703187c8021f74be03501968ed1",
-        "anchor": "docs/dts-integration/SEC/carriers/adf6c429f4eb0234637db545a06a1847542ce5de/b2321923f9721703187c8021f74be03501968ed1.blob"
+        "sha": "76b7e5d1bddd08711ff544dfcb6274f92341f2de",
+        "anchor": "docs/dts-integration/SEC/carriers/11f0461633a8d79623343c86149aa59df609d590/76b7e5d1bddd08711ff544dfcb6274f92341f2de.blob"
       },
       {
         "path": "dist/security-studio.js",
-        "sha": "50bfd0e35991c32f6e90bf311f16e6d2e645d10b",
-        "anchor": "docs/dts-integration/SEC/carriers/adf6c429f4eb0234637db545a06a1847542ce5de/50bfd0e35991c32f6e90bf311f16e6d2e645d10b.blob"
+        "sha": "300415fb14587fed73c51d0bfdcd679b76c385f8",
+        "anchor": "docs/dts-integration/SEC/carriers/11f0461633a8d79623343c86149aa59df609d590/300415fb14587fed73c51d0bfdcd679b76c385f8.blob"
       },
       {
-        "path": "tests/security-fire-foreign-descriptor-boundary.test.cjs",
-        "sha": "241f0ff5c904db3e823877fa2c0a07c34f26e390",
-        "anchor": "docs/dts-integration/SEC/carriers/adf6c429f4eb0234637db545a06a1847542ce5de/241f0ff5c904db3e823877fa2c0a07c34f26e390.blob"
+        "path": "tests/security-fire-foreign-descriptor-stability.test.cjs",
+        "sha": "46e9979af354eb266914c437eb199edb3bc27253",
+        "anchor": "docs/dts-integration/SEC/carriers/11f0461633a8d79623343c86149aa59df609d590/46e9979af354eb266914c437eb199edb3bc27253.blob"
       },
       {
-        "path": "tests/security-fire-persistent-release.test.cjs",
-        "sha": "469bda82066bf63af12f5dd015fcea8403a99771",
-        "anchor": "docs/dts-integration/SEC/carriers/adf6c429f4eb0234637db545a06a1847542ce5de/469bda82066bf63af12f5dd015fcea8403a99771.blob"
+        "path": "tests/security-fire-palette-live-crosshost.test.cjs",
+        "sha": "9c09ec7e9889c64a43d3e4ccd175782b4ddc9ecb",
+        "anchor": "docs/dts-integration/SEC/carriers/11f0461633a8d79623343c86149aa59df609d590/9c09ec7e9889c64a43d3e4ccd175782b4ddc9ecb.blob"
       },
       {
         "path": "tests/security-pause-persistent-lifecycle.test.cjs",
-        "sha": "b4c711b6302aa73b8885639e251c829ced61c2d6",
-        "anchor": "docs/dts-integration/SEC/carriers/adf6c429f4eb0234637db545a06a1847542ce5de/b4c711b6302aa73b8885639e251c829ced61c2d6.blob"
+        "sha": "ccaf5b487260a5a853cdb203d92f33215e15063b",
+        "anchor": "docs/dts-integration/SEC/carriers/11f0461633a8d79623343c86149aa59df609d590/ccaf5b487260a5a853cdb203d92f33215e15063b.blob"
       }
     ]
   },
   "incrementalDeltaCount": 5,
-  "previousCandidate": "71d7a26d21de1e704f6938f52279d92fc15020f0",
+  "previousCandidate": "adf6c429f4eb0234637db545a06a1847542ce5de",
   "previousReceivedIn": null
 }

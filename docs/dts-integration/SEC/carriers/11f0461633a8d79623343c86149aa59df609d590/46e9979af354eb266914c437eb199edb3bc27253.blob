@@ -1,0 +1,6 @@
+'use strict';
+const test=require('node:test'),a=require('node:assert/strict'),m=require('../dist/security-studio-model.js');
+test('foreign descriptor value drift across reads is rejected without getter invocation',()=>{let n=0,gets=0;const p=new Proxy({x:1},{get(t,k,r){gets++;return Reflect.get(t,k,r)},getOwnPropertyDescriptor(t,k){const d=Reflect.getOwnPropertyDescriptor(t,k);return {...d,value:++n}}});a.throws(()=>m.portableClone(p),/descriptor değişti/);a.equal(gets,0)});
+test('late sibling trap cannot silently change an already copied child',()=>{const first={x:1};const last=new Proxy({y:2},{ownKeys(t){first.x=3;return Reflect.ownKeys(t)}});a.throws(()=>m.portableClone({first,last}),/descriptor değişti/)});
+test('foreign length descriptor drift is rejected and stable aliases survive',()=>{const target=[1,2],p=new Proxy(target,{getOwnPropertyDescriptor(t,k){const d=Reflect.getOwnPropertyDescriptor(t,k);if(k==='0')t.pop();return d}});a.throws(()=>m.portableClone(p),/descriptor/);const shared={x:1},q=m.portableClone({a:shared,b:shared});a.equal(q.a,q.b);a.deepEqual(q.a,shared)});
+test('foreign ownKeys membership drift is rejected',()=>{let n=0;const p=new Proxy({x:1,y:2},{ownKeys(){return ++n===1?['x']:['y']}});a.throws(()=>m.portableClone(p),/descriptor değişti/)});
