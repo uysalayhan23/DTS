@@ -4,28 +4,28 @@
   "owner": "Fiziksel ölçüler, terminal geometrisi, kütüphane ve çalışma uzayı oranları",
   "status": "ADAY",
   "candidate": {
-    "commit": "b1cf1391fcda818ee73ccfb52e6c9a3df021aae7",
-    "tree": "676d641224da7ed3e01eca7b2e01aea61913c22e",
-    "parent": "c848642cd3c2142b910a8d8ec2331f75cb48284a"
+    "commit": "0205e20b25d789c5456e5d22ae719687f8e815b7",
+    "tree": "11b61992576d4d8d6116b0f0fe398e04d7bb70b7",
+    "parent": "b1cf1391fcda818ee73ccfb52e6c9a3df021aae7"
   },
   "base": {
     "commit": "b2c7d6534a0427d99fafa1db155d1d89fbbb820f",
     "tree": "076cd1de72c66111366f3b4627f65e412ffe80f4"
   },
-  "history": "docs/dts-integration/SCALE/history/b1cf1391fcda818ee73ccfb52e6c9a3df021aae7.json",
-  "historyBlob": "c45499e682e41575973c554efdcd911849234aa9",
-  "previousCandidate": "c848642cd3c2142b910a8d8ec2331f75cb48284a",
-  "previousHistory": "docs/dts-integration/SCALE/history/c848642cd3c2142b910a8d8ec2331f75cb48284a.json",
+  "history": "docs/dts-integration/SCALE/history/0205e20b25d789c5456e5d22ae719687f8e815b7.json",
+  "historyBlob": "aba67dacd650b0cab73fc9fc039d7b3036abc78d",
+  "previousCandidate": "b1cf1391fcda818ee73ccfb52e6c9a3df021aae7",
+  "previousHistory": "docs/dts-integration/SCALE/history/b1cf1391fcda818ee73ccfb52e6c9a3df021aae7.json",
   "deltaCount": 14,
   "delta": {
-    "path": "docs/dts-integration/SCALE/carriers/b1cf1391fcda818ee73ccfb52e6c9a3df021aae7/manifest.json",
-    "blob": "45a369cb8fd9e08ba62a99b3748bbc12342c7ffa"
+    "path": "docs/dts-integration/SCALE/carriers/0205e20b25d789c5456e5d22ae719687f8e815b7/manifest.json",
+    "blob": "3735837396e60f4e04520d36b12ef78f83d3e74b"
   },
   "preservation": {
-    "manifest": "docs/dts-integration/SCALE/carriers/b1cf1391fcda818ee73ccfb52e6c9a3df021aae7/manifest.json",
-    "previousManifest": "docs/dts-integration/SCALE/carriers/c848642cd3c2142b910a8d8ec2331f75cb48284a/manifest.json",
-    "scope": "14 cumulative exact carrier entries; B165 one physical-metadata update; previous anchors/history retained."
+    "manifest": "docs/dts-integration/SCALE/carriers/0205e20b25d789c5456e5d22ae719687f8e815b7/manifest.json",
+    "previousManifest": "docs/dts-integration/SCALE/carriers/b1cf1391fcda818ee73ccfb52e6c9a3df021aae7/manifest.json",
+    "scope": "14 cumulative exact carrier entries; B166 one physical-metadata update; previous anchors/history retained."
   },
-  "scope": "B165: Rittal SK 3120.200 speed controller; 2026-04-22 manufacturer PDF p2 and official manual p10 visually confirm 105 x 90.5 x 60.2 mm, 35 mm rail EN 50 022, 20–55 °C, 100–230 V, 300 W, 2 A, 1.80 m NTC sensor. Manual p9 figure 2 visually confirms independent 20 mm head length, diameters 7.8 and 5.9 mm; 1800 mm total callout not rendered as installed route. Catalogue 33 p396 exact SK 3241.100 accessory. Single-phase AC only, manual two-pole, no EC motors. Two nominal envelopes, independent rail/head rulers and diameter circles, seven source-specific metrics, 2 scene/mm. No terminal coordinates, installed route, electrical approval, datum, fit or fabrication credit. 141/141 targeted V8 PASS; native/full NOT_RUN.",
-  "next": "B166: independent manufacturer-backed geometry or evidenced historical recovery; ANA intake, terminal consistency, archive visual re-verification and native/full/package gates open. LOCKED."
+  "scope": "B166: Rittal SK 3114.200 digital enclosure thermostat; manufacturer PDF p2/p3 (state as printed 05/12/2026) and manual p2 actual images reviewed. 100 mm installation depth, NTC 1800 mm documented total, 20 mm head and diameters 7.8/5.9 mm, 5–55 °C, front IP54 per manual. Catalogue 33 p475 corroborates depth, p396 exact SK 3241.100 accessory. Four source-specific independent rulers/circles at 2 scene/mm. Body dimensions and cutout small drawing labels not confidently readable; no body envelope, fabricated cutout, installed IP, terminal, actual route, electrical approval, datum or fit credit. 142/142 targeted V8 PASS; native/full NOT_RUN.",
+  "next": "B167: independent manufacturer-backed geometry or evidenced historical recovery; ANA intake, terminal consistency, archive visual re-verification and native/full/package gates open. LOCKED."
 }
