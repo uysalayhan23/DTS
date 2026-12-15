@@ -4,28 +4,28 @@
   "owner": "Fiziksel ölçüler, terminal geometrisi, kütüphane ve çalışma uzayı oranları",
   "status": "ADAY",
   "candidate": {
-    "commit": "86da261ee9c917638de54d748c068f181aa7355d",
-    "tree": "c1a5ecd7b818224b851bc3e8a52f902f4e2a1b9c",
-    "parent": "a3f1c6d980b6aa4c612613c95b03e5a0dc3daa58"
+    "commit": "b82bf5d4e172596f2a2820011cd4c84fa9c038fb",
+    "tree": "377d7a587c0ac3c983fd359b35818dd44cb40ee1",
+    "parent": "86da261ee9c917638de54d748c068f181aa7355d"
   },
   "base": {
     "commit": "b2c7d6534a0427d99fafa1db155d1d89fbbb820f",
     "tree": "076cd1de72c66111366f3b4627f65e412ffe80f4"
   },
-  "history": "docs/dts-integration/SCALE/history/86da261ee9c917638de54d748c068f181aa7355d.json",
-  "historyBlob": "f55e7e13599b3ec50a4f4f79da4cb1dfbf15d5a1",
-  "previousCandidate": "a3f1c6d980b6aa4c612613c95b03e5a0dc3daa58",
-  "previousHistory": "docs/dts-integration/SCALE/history/a3f1c6d980b6aa4c612613c95b03e5a0dc3daa58.json",
+  "history": "docs/dts-integration/SCALE/history/b82bf5d4e172596f2a2820011cd4c84fa9c038fb.json",
+  "historyBlob": "9de2bbadc8bfcb72ab016d6131d59be82dfa586e",
+  "previousCandidate": "86da261ee9c917638de54d748c068f181aa7355d",
+  "previousHistory": "docs/dts-integration/SCALE/history/86da261ee9c917638de54d748c068f181aa7355d.json",
   "deltaCount": 14,
   "delta": {
-    "path": "docs/dts-integration/SCALE/carriers/86da261ee9c917638de54d748c068f181aa7355d/manifest.json",
-    "blob": "d88e48f9a53ac052e8eef3574e8255374e1bfe36"
+    "path": "docs/dts-integration/SCALE/carriers/b82bf5d4e172596f2a2820011cd4c84fa9c038fb/manifest.json",
+    "blob": "157ef73508e745deaa152d4c0dced9f4b8463f65"
   },
   "preservation": {
-    "manifest": "docs/dts-integration/SCALE/carriers/86da261ee9c917638de54d748c068f181aa7355d/manifest.json",
-    "previousManifest": "docs/dts-integration/SCALE/carriers/a3f1c6d980b6aa4c612613c95b03e5a0dc3daa58/manifest.json",
-    "scope": "14 cumulative exact carrier entries; B178 single physical-metadata update; 14 prior anchors verified on pinned main 7638cbac487cf688b817f8c3c9ea2fb65cd8a49f; previous history retained."
+    "manifest": "docs/dts-integration/SCALE/carriers/b82bf5d4e172596f2a2820011cd4c84fa9c038fb/manifest.json",
+    "previousManifest": "docs/dts-integration/SCALE/carriers/86da261ee9c917638de54d748c068f181aa7355d/manifest.json",
+    "scope": "14 cumulative exact carrier entries; 14 prior anchors verified on pinned main 6bffcbf4eacbf9ba43a94b95cd335e9ab52e3984; one physical-metadata update; prior history retained."
   },
-  "scope": "B178: independent Rittal SK 3244.600 high-flow single-phase capacitor AC EMC fan; IE product PDF p2–3 15/12/2026 and assembly manual p14–15 actual images. 323 x 323 front, separate T1 25 and T2 130.5 mm, 292 x 292 nominal cutout, 3244 family hole 4.5 mm, pitch 302 mm, torque 3 Nm, >2.5 mm wall conditional +1 mm each side per supplied template. 230 V single-phase 50/60 Hz, 700/770 m3/h free flow agreement; current outlet 3243060 vs manual airflow row 3243.20x, same numbers 485/520 and 570/630 but no test configuration equivalence. Manual exact EMC outlet listing 3243060. Conditional IP54/IP56 and manufacturer EN 61587-3 category 2 claim with screw fastening and contact foils. Same nominal dimensions as EC 3245.600 but distinct motor and no interchangeability. Eight TR/EN metrics, 111 prior metrics retained, 216/216 targeted V8 PASS; no installed fit/EMC/IP, datum, terminal, fabrication or native/full credit.",
-  "next": "B179: independent manufacturer-backed geometry or evidenced historical recovery; ANA intake, terminal consistency, archive visual re-verification and native/full/package gates open. LOCKED."
+  "scope": "B179: independent Rittal SK 3244.500 standard EC fan; 323 x 323 mm, T1 25 and T2 130.5 mm, cutout 292 x 292 mm. Actual manual p12–13 images, family Ø4.5/pitch 302 mm, 3 Nm and >2.5 mm wall conditional 1 mm each side per supplied template. Catalogue HTML confirms voltage 200–240 V, 700/855 m3/h free flow, 3243200 outlet. IP55 condition differs between manual (pleated filter) and current catalogue (pleated filter + absorber mat); no equivalence. Distinct from B178 AC EMC and B177 EC EMC. Eight new TR/EN metrics, 119 prior unchanged, 215/215 targeted V8 checks. No mounting, terminal, fit, fabrication, native/full or installed IP/EMC credit.",
+  "next": "B180: independent manufacturer-backed geometry or evidenced historical recovery; ANA B177–B179 intake, terminal consistency and native/full/package gates open. LOCKED."
 }

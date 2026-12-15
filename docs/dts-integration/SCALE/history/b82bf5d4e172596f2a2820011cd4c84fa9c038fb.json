@@ -1,0 +1,160 @@
+{
+  "schema": "dts-lane-handoff-v1",
+  "lane": "SCALE",
+  "status": "ADAY",
+  "base": {
+    "commit": "b2c7d6534a0427d99fafa1db155d1d89fbbb820f",
+    "tree": "076cd1de72c66111366f3b4627f65e412ffe80f4"
+  },
+  "candidate": {
+    "commit": "b82bf5d4e172596f2a2820011cd4c84fa9c038fb",
+    "tree": "377d7a587c0ac3c983fd359b35818dd44cb40ee1",
+    "parent": "86da261ee9c917638de54d748c068f181aa7355d"
+  },
+  "previousCandidate": "86da261ee9c917638de54d748c068f181aa7355d",
+  "previousHistory": "docs/dts-integration/SCALE/history/86da261ee9c917638de54d748c068f181aa7355d.json",
+  "scope": "B179: independent Rittal SK 3244.500 standard EC fan; 323 x 323 mm, T1 25 and T2 130.5 mm, cutout 292 x 292 mm. Actual manual p12–13 images, family Ø4.5/pitch 302 mm, 3 Nm and >2.5 mm wall conditional 1 mm each side per supplied template. Catalogue HTML confirms voltage 200–240 V, 700/855 m3/h free flow, 3243200 outlet. IP55 condition differs between manual (pleated filter) and current catalogue (pleated filter + absorber mat); no equivalence. Distinct from B178 AC EMC and B177 EC EMC. Eight new TR/EN metrics, 119 prior unchanged, 215/215 targeted V8 checks. No mounting, terminal, fit, fabrication, native/full or installed IP/EMC credit.",
+  "features": [
+    {
+      "id": "SCALE-B179-RITTAL-STANDARD-EC-FAN-REFERENCES",
+      "count": 8
+    }
+  ],
+  "delta": {
+    "path": "docs/dts-integration/SCALE/carriers/b82bf5d4e172596f2a2820011cd4c84fa9c038fb/manifest.json",
+    "blob": "157ef73508e745deaa152d4c0dced9f4b8463f65"
+  },
+  "incrementalDeltaCount": 1,
+  "preservation": {
+    "manifest": "docs/dts-integration/SCALE/carriers/b82bf5d4e172596f2a2820011cd4c84fa9c038fb/manifest.json",
+    "previousManifest": "docs/dts-integration/SCALE/carriers/86da261ee9c917638de54d748c068f181aa7355d/manifest.json",
+    "scope": "14 cumulative exact carrier entries; 14 prior anchors verified on pinned main 6bffcbf4eacbf9ba43a94b95cd335e9ab52e3984; one physical-metadata update; prior history retained."
+  },
+  "tests": {
+    "targeted": {
+      "pass": 215,
+      "total": 215,
+      "replayPath": "docs/dts-integration/SCALE/carriers/b82bf5d4e172596f2a2820011cd4c84fa9c038fb/B179-regression.js",
+      "replayBlob": "e35cb12d7d396a3ad25822a92d6798da3ddce533",
+      "oldMetrics": 119,
+      "newMetrics": 127
+    },
+    "native": "NOT_RUN",
+    "full": "NOT_RUN"
+  },
+  "sources": [
+    {
+      "url": "https://www.rittal.com/imf/none/3_9630/3238500_Instructions_EN/",
+      "page": 12,
+      "pageImageReviewed": true
+    },
+    {
+      "url": "https://www.rittal.com/imf/none/3_9630/3238500_Instructions_EN/",
+      "page": 13,
+      "pageImageReviewed": true
+    },
+    {
+      "url": "https://www.rittal.com/au-en/products/PG20231215KLI101/PG20231215KLI102/PG20240718KLI001/PRO30734?variantId=3244500",
+      "pageImageReviewed": false
+    }
+  ],
+  "sourceReview": "Two actual manual images; current catalogue HTML; other PDF image routes inaccessible. IP55 condition discrepancy retained.",
+  "toolEvidence": {
+    "deltaCodeUnits": 6611,
+    "relevantManufacturerPdfPageImages": 2,
+    "failedPdfPageImages": 4,
+    "previousAnchorsVerified": 14,
+    "anchorDirectoryReads": 9,
+    "notes": "V8 actual source pair. No native/full. Exact B178 active file verified locally. Prior anchors checked on 6bffcbf4eacbf9ba43a94b95cd335e9ab52e3984."
+  },
+  "ANAComparison": {
+    "candidate": "da72733bcf78cca9d4757b3e4b9569d8b8fc7613",
+    "source": "a00d86cf688b13724773ed399e8940492cb71fc8",
+    "B160": "exact cumulative B176 source verified",
+    "B161": "exact cumulative B176 source verified",
+    "B162": "exact cumulative B176 source verified",
+    "B163": "exact cumulative B176 source verified",
+    "B164": "exact cumulative B176 source verified",
+    "B165": "exact cumulative B176 source verified",
+    "B166": "exact cumulative B176 source verified",
+    "B167": "exact cumulative B176 source verified",
+    "B168": "exact cumulative B176 source verified",
+    "B169": "exact cumulative B176 source verified",
+    "B170": "exact cumulative B176 source verified",
+    "B171": "exact cumulative B176 source verified",
+    "B172": "exact cumulative B176 source verified",
+    "B173": "exact cumulative B176 source verified",
+    "B174": "exact cumulative B176 source verified",
+    "B175": "exact cumulative B176 source verified",
+    "B176": "exact cumulative B176 source verified",
+    "B177": "pending ANA intake",
+    "B178": "pending ANA intake",
+    "packageAcceptance": "not established",
+    "B179": "pending ANA intake"
+  },
+  "recovery": {
+    "B15": "no new locator; not recovered",
+    "stepZip": "B125 deterministic staging retained; no direct transfer retry",
+    "B131": "prior exact carrier entries preserved; no newly located historical source",
+    "B132": "prior exact carrier entries retained; no newly located historical source",
+    "B133": "prior exact carrier entries retained; no newly located historical source",
+    "B134": "prior exact carrier entries retained; model diameter distinction recovered from manufacturer manuals; no newly located historical project archive",
+    "B135": "prior exact carrier entries retained; manufacturer drawing dimensions added; no newly located historical project archive",
+    "B136": "prior exact carrier entries retained; manufacturer historical dimension discrepancy recovered; no newly located historical project archive",
+    "B137": "prior exact carrier entries retained; new manufacturer stripping dimension and nominal group width reference; no newly located historical project archive",
+    "B138": "prior exact carrier entries retained; recovered thickness-dependent conditional dimension absent from B63; no newly located historical project archive",
+    "B139": "prior exact carrier entries retained; recovered historical drawing callouts; no newly located historical project archive",
+    "B140": "prior exact carrier entries retained; archived 2016 drawing height and callouts recovered from manufacturer document; no newly located historical project archive",
+    "B141": "prior exact carrier entries retained; archived 17.6 mm drawing width recovered from manufacturer document; no newly located historical project archive",
+    "B142": "prior exact carrier entries retained; archived exact drawing values recovered; no newly located historical project archive",
+    "B143": "prior exact carrier entries retained; independent optical dimensional evidence added; no newly located historical project archive",
+    "B144": "prior exact carrier entries retained; independent manufacturer connection dimension evidence added; no newly located historical project archive",
+    "B145": "prior exact carrier entries retained; independent accessory article evidence added; no newly located historical project archive",
+    "B146": "prior exact carrier entries retained; independent manufacturer paired-conductor group evidence added; no newly located historical project archive",
+    "B147": "14 prior exact carrier entries retained; new source geometry; no newly located historical project archive",
+    "B148": "14 prior exact carrier entries retained; recovered dated manufacturer area discrepancy, no newly located historical project archive",
+    "B149": "14 prior exact carrier entries retained; recovered dated 2P manufacturer area discrepancy, no newly located historical project archive",
+    "B150": "14 prior exact carrier entries retained; recovered dated 1P manufacturer area discrepancy, no newly located historical project archive",
+    "B151": "14 prior carrier entries retained; exact 5TL connection table evidence recovered; no newly located historical project archive",
+    "B152": "14 prior carrier entries retained; archived manufacturer connection table evidence recovered; no newly located historical project archive",
+    "B153": "14 prior carrier entries retained; 2020 optional cable recommendation and 2023 archived dimensions recovered; no newly located historical project archive",
+    "B154": "14 prior carrier entries retained; manufacturer catalogue exact/family association recovered; no newly located historical project archive",
+    "B155": "14 prior exact carrier entries retained; manufacturer catalogue exact accessory association recovered; no newly located historical project archive",
+    "B156": "14 prior exact carrier entries retained; 2024 manufacturer archived hood data recovered; no newly located historical project archive",
+    "B157": "14 prior exact carrier entries retained; previous nominal filter, outlet, hood and cutout references unchanged; no newly located historical project archive",
+    "B158": "14 prior exact carrier entries retained; 2022 archived manufacturer connector table and dimensional drawing recovered; no newly located historical project archive",
+    "B159": "14 prior carrier entries retained; 2015 actual accessory list and 2022 manufacturer drawing recovered as documentary evidence; B15 original project archive remains open",
+    "B160": "14 prior carrier entries retained; 2016 actual manufacturer catalogue and 2015 exact accessory list independently reviewed; partial corroboration B158/B159 dimensions; B15 original project archive remains open",
+    "B161": "14 cumulative entries retained; B15 original ZIP and STEP ZIP direct transfer remain open; no new original CAD recovered.",
+    "B162": "14 cumulative entries retained; B15 original ZIP and STEP ZIP direct transfer remain open; no new original CAD recovered.",
+    "B163": "14 cumulative entries retained; B15 original ZIP and STEP ZIP direct transfer remain open; no new original CAD recovered.",
+    "B164": "14 cumulative entries retained; B15 original ZIP and STEP ZIP direct transfer remain open; no new original CAD recovered.",
+    "B165": "14 cumulative entries retained; B15 original ZIP and STEP ZIP direct transfer remain open; no new original CAD recovered.",
+    "B166": "14 cumulative entries retained; B15 original ZIP and STEP ZIP direct transfer remain open; no new original CAD recovered.",
+    "B167": "14 prior anchors verified, B15 and direct STEP ZIP still open, no new original CAD recovery.",
+    "B168": "14 prior anchors verified, B15 original ZIP and direct STEP ZIP still open; no new original CAD.",
+    "B169": "14 prior anchors verified, B15 original ZIP and direct STEP ZIP still open; no new original CAD.",
+    "B170": "14 prior anchors verified, B15 original ZIP and direct STEP ZIP still open; no newly located original CAD.",
+    "B171": "14 prior anchors verified, B15 original ZIP and direct STEP ZIP still open; no newly located original CAD.",
+    "B172": "14 prior anchors verified; B15 original ZIP and direct STEP ZIP still open; no newly located original CAD.",
+    "B173": "14 prior anchors verified; B15 original ZIP and direct STEP ZIP still open; no newly located original CAD.",
+    "B174": "14 prior anchors verified; B15 original ZIP and direct STEP ZIP still open; no newly located original CAD.",
+    "B175": "14 prior anchors verified; B15 original ZIP and direct STEP ZIP still open; no newly located original CAD.",
+    "B176": "14 prior anchors verified; B15 original ZIP and direct STEP ZIP still open; no newly located original CAD.",
+    "B177": "B176 Library recovery verified 29526 bytes SHA256 a7ed6d6f28a028ad8f11d41b7a03231afc6f83c43a98b04f2100076a1c6f09f8; 14 prior anchors verified; B15 original ZIP and direct STEP ZIP still open.",
+    "B178": "B177 Library byte equality verified 29467 bytes SHA256 3596f8d723e9b7e830fbb94afe9c8aa7d24599c953162372dfa645868c6c7834; 14 prior anchors verified; B15 original ZIP and direct STEP ZIP still open."
+  },
+  "dashboard": "no change",
+  "storage": "no change",
+  "offline": "no new dependencies",
+  "package": "ANA owns integration",
+  "openGates": [
+    "native/full",
+    "B15 original ZIP",
+    "direct STEP ZIP transfer",
+    "ANA staging/package acceptance",
+    "physical mounting datum",
+    "independent remote tree/parent"
+  ],
+  "next": "B180: independent manufacturer-backed geometry or evidenced historical recovery; ANA B177–B179 intake, terminal consistency and native/full/package gates open. LOCKED."
+}
