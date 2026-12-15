@@ -1,0 +1,35 @@
+{
+  "schema": "dts-tutorial-loader-overlay-v1",
+  "reason": "two h2 transport errors writing monolithic A23; preserve B99 exact and load B100 as an additional curriculum source, not new workshop",
+  "source": {
+    "path": "dist/tutorial-b100-motor-source.js",
+    "sha": "1caad0502b9ff77f08d4990d692160afa0794c3b"
+  },
+  "recipes": [
+    {
+      "path": "dist/tutorial-mode.js",
+      "before": "e646b041fd10ed77969b2259ec463255abb8c9ae",
+      "after": "d8ea19bb410b47e7c0880c3cf39b28d0aee319de",
+      "find": "await loadScript('tutorial-a23-practice-repair.js?v=20261205-a23-guide1');",
+      "replace": "await loadScript('tutorial-a23-practice-repair.js?v=20261205-a23-guide1');await loadScript('tutorial-b100-motor-source.js?v=20261215-b100-1');if(![\"motor-direct-power-src-02\",\"motor-direct-power-src-03\",\"motor-direct-power-src-04\",\"motor-direct-power-src-05\",\"motor-direct-power-src-06\",\"motor-direct-power-src-07\",\"motor-direct-power-src-08\",\"motor-direct-power-src-09\",\"motor-direct-power-src-10\",\"motor-direct-power-src-12\",\"motor-direct-power-src-13\",\"motor-direct-power-src-14\",\"motor-direct-power-src-15\",\"motor-direct-power-src-16\",\"motor-direct-power-src-17\",\"motor-direct-power-src-18\"].every(id=>L?.byId?.[id]?.batch100Practice?.version==='B100'))throw Error('Öğretici B100 motor kaynak katmanı eksik');",
+      "ana": "Match actual ANA A23 load call even if its cache token differs, preserve existing A23 token, add B100 after it and before validation. Do not overwrite ANA mode with specialist copy."
+    },
+    {
+      "path": "dist/tutorial-bootstrap.js",
+      "before": "686ab8940ebe9307247b9a3be8c221fa003ffb30",
+      "after": "fcb6d194f8e500a7ce0eec27afcd070d29a64251",
+      "find": "tutorial-mode.js?v=20261201-sc146-lesson1-a23-guide1",
+      "replace": "tutorial-mode.js?v=20261215-b100-1",
+      "ana": "Adapt token on live ANA bootstrap; retain other script revisions."
+    },
+    {
+      "path": "dist/index.html",
+      "before": "19f5350eb89a4121c3d407dfb9dda3cf4ba47912",
+      "after": "a192b0d8bfc037ffb4f7273c9c252a1991644921",
+      "find": "tutorial-bootstrap.js?rev=20261201-sc146-lesson1-a17-pointer1-a23-guide1",
+      "replace": "tutorial-bootstrap.js?rev=20261215-b100-1",
+      "ana": "Adapt tutorial bootstrap token on ANA current index only."
+    }
+  ],
+  "baseA23": "cd8010644b224612fcfede8ebc4ccac10874f18d"
+}

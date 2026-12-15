@@ -1,0 +1,143 @@
+{
+  "schema": "dts-tutorial-carrier-v1",
+  "candidate": {
+    "commit": "793882f48be8812845822010bb86dcc342d602ba",
+    "tree": "8f58377605c8a1c7c7f827fd00cc8101ffe035f1",
+    "parent": "595c0df1ae6f201845e2057670908107d3b41c28"
+  },
+  "source": {
+    "path": "dist/tutorial-b100-motor-source.js",
+    "before": null,
+    "after": "1caad0502b9ff77f08d4990d692160afa0794c3b",
+    "carrier": "docs/dts-integration/TUTORIAL/carriers/793882f48be8812845822010bb86dcc342d602ba/1caad0502b9ff77f08d4990d692160afa0794c3b.blob"
+  },
+  "incrementalDelta": [
+    {
+      "path": "dist/tutorial-b100-motor-source.js",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "1caad0502b9ff77f08d4990d692160afa0794c3b"
+      },
+      "liveAtHandoff": null,
+      "mergeState": "EXACT_NEW_SOURCE",
+      "carrier": "docs/dts-integration/TUTORIAL/carriers/793882f48be8812845822010bb86dcc342d602ba/1caad0502b9ff77f08d4990d692160afa0794c3b.blob",
+      "carrierReadback": "candidate exact PASS; metadata readback pending"
+    },
+    {
+      "path": "dist/tutorial-mode.js",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "e646b041fd10ed77969b2259ec463255abb8c9ae"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d8ea19bb410b47e7c0880c3cf39b28d0aee319de"
+      },
+      "liveAtHandoff": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "e646b041fd10ed77969b2259ec463255abb8c9ae"
+      },
+      "mergeState": "REQUIRES_ANA_REVERSIBLE_LOADER_ADAPTATION",
+      "carrier": "docs/dts-integration/TUTORIAL/carriers/793882f48be8812845822010bb86dcc342d602ba/d8ea19bb410b47e7c0880c3cf39b28d0aee319de.blob",
+      "carrierReadback": "candidate exact PASS; metadata readback pending"
+    },
+    {
+      "path": "dist/tutorial-bootstrap.js",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "686ab8940ebe9307247b9a3be8c221fa003ffb30"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "fcb6d194f8e500a7ce0eec27afcd070d29a64251"
+      },
+      "liveAtHandoff": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "686ab8940ebe9307247b9a3be8c221fa003ffb30"
+      },
+      "mergeState": "REQUIRES_ANA_REVERSIBLE_LOADER_ADAPTATION",
+      "carrier": "docs/dts-integration/TUTORIAL/carriers/793882f48be8812845822010bb86dcc342d602ba/fcb6d194f8e500a7ce0eec27afcd070d29a64251.blob",
+      "carrierReadback": "candidate exact PASS; metadata readback pending"
+    },
+    {
+      "path": "dist/index.html",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "19f5350eb89a4121c3d407dfb9dda3cf4ba47912"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "a192b0d8bfc037ffb4f7273c9c252a1991644921"
+      },
+      "liveAtHandoff": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "185947c7cd585b55516cce1352a1a0692db54fdf"
+      },
+      "mergeState": "REQUIRES_ANA_REVERSIBLE_LOADER_ADAPTATION",
+      "carrier": "docs/dts-integration/TUTORIAL/carriers/793882f48be8812845822010bb86dcc342d602ba/a192b0d8bfc037ffb4f7273c9c252a1991644921.blob",
+      "carrierReadback": "candidate exact PASS; metadata readback pending"
+    }
+  ],
+  "loaderRecipe": {
+    "path": "docs/dts-integration/TUTORIAL/carriers/793882f48be8812845822010bb86dcc342d602ba/loader-recipes.json",
+    "blob": "303dc529bb655c7c660e765082c1e94bf283baa7"
+  },
+  "regression": {
+    "path": "docs/dts-integration/TUTORIAL/carriers/793882f48be8812845822010bb86dcc342d602ba/B100-regression.js",
+    "blob": "4b7b2fd5ceac435cbedce20991dcf01ddfa902df",
+    "fixtures": "docs/dts-integration/TUTORIAL/carriers/793882f48be8812845822010bb86dcc342d602ba/B100-fixtures.json",
+    "fixturesBlob": "99951ac0ef5f5588416b7eb0c7d7376bbc254837",
+    "execution": "Evaluate exact function expression (window,suffix,records,countedIds) after B99 61 ordered layers, with fixtures from JSON and B100 source string; separate loader replay used actual ensureCurriculumLoaded extracted body."
+  },
+  "generator": {
+    "path": "docs/dts-integration/TUTORIAL/carriers/793882f48be8812845822010bb86dcc342d602ba/B100-generator.json",
+    "blob": "a7e6edb39bc6164de7012581f4b5dec09ddf827f"
+  },
+  "backlog": {
+    "path": "docs/dts-integration/TUTORIAL/carriers/793882f48be8812845822010bb86dcc342d602ba/B100-backlog.json",
+    "blob": "77d002cd999dfbecbfbe048026412300aa65832d",
+    "previous": 444,
+    "remaining": 428
+  },
+  "baseExactBundles": [
+    "ff7f31f0e99b26d0857570fe7f8daa558e18295f",
+    "69a8c81745cb4b607c5c7b639f64780ce2322918",
+    "06d80b3d9ba77e4e39d48b7bc98f177cd437df7f",
+    "5b9101652d922859258637fe3f829ac30f2d7a52"
+  ],
+  "targeted": "1942/1942 PASS",
+  "checks": "1942/1942 targeted V8 checks on real B99 ordered registry, 16 distinct previously uncounted IDs, 1640 other lessons unchanged, B99 API identity and protected fields, 59 positive/negative ideal scenarios, per-lesson topology missing wire/restored/duplicate/foreign component/malformed/guard/idempotence; 62-layer loader replay (base plus 61 lazy calls) with 16 markers, missing-layer rejected and no reload, 3/3 syntax, 3/3 reversible cache recipes, 4929 candidate tree entries, four non-tree changes/no deletions; no native/full/browser claim.",
+  "reference": "Actual B99 motor-direct-power-src-02–18 (except 11) source graphs, original components, terminals and connections; new explanation, beginner exercises and ideal analytic reference + connection identity comparison. Existing MEB catalog sources retained, textbook original pages not independently reopened or equivalence verified. Graph comparison is not actual electric solver/physical safety acceptance.",
+  "native": "NOT_RUN",
+  "physical": "NOT_RUN",
+  "browser": "NOT_RUN",
+  "anaIntake": {
+    "candidate": "7bab886359d652c6437c90cdb8d42dfc8498e4cd",
+    "tree": "59624c9e50f173295b1e83253899f6c1af01151b",
+    "a23": "83edd8b02cc3846f66a67d1cbc78916c4d0b6265",
+    "b100": null,
+    "status": "B93_EXACT_B94_B100_PENDING",
+    "checkedAt": "427383114bf4d7498880d0eeee2239f72a7a6479"
+  },
+  "optimization": {
+    "status": "FINAL_LOCKED_ACTIVE",
+    "libraryFileId": "file_00000000663c821088f5f8f001d06b44",
+    "bytes": 13833,
+    "sha256": "33410d52eb6ae24d4633322521d34d70c772e3b09e8c2f8ba1ecdac3bbe3ea57",
+    "verified": "raw SHA256 PASS",
+    "handoff": "append original exact bytes once",
+    "transport": "two h2 errors on 3.63M-character A23 write; small separate source with actual guarded loader, no new workshop; retain B99 A23 unchanged"
+  },
+  "readback": "candidate tree PASS; permanent metadata pending"
+}

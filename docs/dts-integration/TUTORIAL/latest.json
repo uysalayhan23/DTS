@@ -4,23 +4,23 @@
   "owner": "1686 dersin kaynak temelli toplu geliştirilmesi",
   "status": "ADAY",
   "candidate": {
-    "commit": "595c0df1ae6f201845e2057670908107d3b41c28",
-    "tree": "5cf89c90fdf81b47fd0b963c997e136d7569ab40",
-    "parent": "50ce9dc75bcae1257fba632924a1b498c7662207"
+    "commit": "793882f48be8812845822010bb86dcc342d602ba",
+    "tree": "8f58377605c8a1c7c7f827fd00cc8101ffe035f1",
+    "parent": "595c0df1ae6f201845e2057670908107d3b41c28"
   },
-  "history": "docs/dts-integration/TUTORIAL/history/595c0df1ae6f201845e2057670908107d3b41c28.json",
-  "historyBlob": "19ae768fcf260fecebf0808e73bfde2a7e5dcf56",
-  "deltaCount": 80,
+  "history": "docs/dts-integration/TUTORIAL/history/793882f48be8812845822010bb86dcc342d602ba.json",
+  "historyBlob": "0e373b57ecea0d517b4f6a1d51670b9a423be2b3",
+  "deltaCount": 84,
   "reportedUniqueDeveloped": 936,
   "actualSourceComparisonChangedCount": 936,
-  "previousCandidate": "50ce9dc75bcae1257fba632924a1b498c7662207",
+  "previousCandidate": "595c0df1ae6f201845e2057670908107d3b41c28",
   "receivedIn": null,
-  "next": "B100 digital-logic-apps-src-13 Demultiplexer exact source development, recovery, regression, ANA intake and permanent handoff. Preserve NİHAİ LOCKED, four exact-source bundles, PROTOCOL.md and all open gates.",
-  "incrementalDeltaCount": 1,
+  "next": "B101 next 10–20 genuinely uncounted source lessons from B100 exact remaining 428 list; prioritize motor-start-speed/motor-sequence source group. Preserve B100 standalone source/guarded cache chain, B99 A23, 4 exact bundles, NİHAİ LOCKED, PROTOCOL.md and all open gates. No recount or unnecessary old lesson loops.",
+  "incrementalDeltaCount": 4,
   "previousReceivedIn": [],
   "preservation": {
-    "previousHistory": "docs/dts-integration/TUTORIAL/history/50ce9dc75bcae1257fba632924a1b498c7662207.json",
-    "previousHistoryBlob": "5e8fb1591d8936b2743066868705ca4a95c98441",
+    "previousHistory": "docs/dts-integration/TUTORIAL/history/595c0df1ae6f201845e2057670908107d3b41c28.json",
+    "previousHistoryBlob": "19ae768fcf260fecebf0808e73bfde2a7e5dcf56",
     "priorRecovery": {
       "manifest": "docs/dts-integration/TUTORIAL/carriers/a65defa06b6e17502e3e13a9175a3ecf12bbfe4e/manifest.json",
       "manifestBlob": "12e7ec8e445dfc10c7791962bed891e0ca43e820",
@@ -6105,5 +6105,83 @@
       "status": "B93_EXACT_B94_B99_PENDING",
       "checkedAt": "59ab99606b979da8c61910e769d90975982c73e9"
     }
+  },
+  "batch100": {
+    "ids": [
+      "motor-direct-power-src-02",
+      "motor-direct-power-src-03",
+      "motor-direct-power-src-04",
+      "motor-direct-power-src-05",
+      "motor-direct-power-src-06",
+      "motor-direct-power-src-07",
+      "motor-direct-power-src-08",
+      "motor-direct-power-src-09",
+      "motor-direct-power-src-10",
+      "motor-direct-power-src-12",
+      "motor-direct-power-src-13",
+      "motor-direct-power-src-14",
+      "motor-direct-power-src-15",
+      "motor-direct-power-src-16",
+      "motor-direct-power-src-17",
+      "motor-direct-power-src-18"
+    ],
+    "changedIds": [
+      "motor-direct-power-src-02",
+      "motor-direct-power-src-03",
+      "motor-direct-power-src-04",
+      "motor-direct-power-src-05",
+      "motor-direct-power-src-06",
+      "motor-direct-power-src-07",
+      "motor-direct-power-src-08",
+      "motor-direct-power-src-09",
+      "motor-direct-power-src-10",
+      "motor-direct-power-src-12",
+      "motor-direct-power-src-13",
+      "motor-direct-power-src-14",
+      "motor-direct-power-src-15",
+      "motor-direct-power-src-16",
+      "motor-direct-power-src-17",
+      "motor-direct-power-src-18"
+    ],
+    "improvedPreviouslyCountedIds": [],
+    "supplementalCandidateCount": 16,
+    "cumulativeSupplementalCandidateCount": 292,
+    "combinedCandidateCount": 1228,
+    "remaining": 428,
+    "sourceBasedAcceptedIncrement": 0,
+    "carrier": "docs/dts-integration/TUTORIAL/carriers/793882f48be8812845822010bb86dcc342d602ba/1caad0502b9ff77f08d4990d692160afa0794c3b.blob",
+    "sourceBlob": "1caad0502b9ff77f08d4990d692160afa0794c3b",
+    "regressionBlob": "4b7b2fd5ceac435cbedce20991dcf01ddfa902df",
+    "regressionCarrier": "docs/dts-integration/TUTORIAL/carriers/793882f48be8812845822010bb86dcc342d602ba/B100-regression.js",
+    "manifest": "docs/dts-integration/TUTORIAL/carriers/793882f48be8812845822010bb86dcc342d602ba/manifest.json",
+    "manifestBlob": "eda64074fd3dfa19557e000e77ecb171e716b43b",
+    "previousHistory": "docs/dts-integration/TUTORIAL/history/595c0df1ae6f201845e2057670908107d3b41c28.json",
+    "previousHistoryBlob": "19ae768fcf260fecebf0808e73bfde2a7e5dcf56",
+    "orderedV8": "61 exact original layers + B100 = 62; actual lazy sequence replay PASS",
+    "targetedTotal": 1942,
+    "checks": "1942/1942 targeted V8 checks on real B99 ordered registry, 16 distinct previously uncounted IDs, 1640 other lessons unchanged, B99 API identity and protected fields, 59 positive/negative ideal scenarios, per-lesson topology missing wire/restored/duplicate/foreign component/malformed/guard/idempotence; 62-layer loader replay (base plus 61 lazy calls) with 16 markers, missing-layer rejected and no reload, 3/3 syntax, 3/3 reversible cache recipes, 4929 candidate tree entries, four non-tree changes/no deletions; no native/full/browser claim.",
+    "sourceReference": "Actual B99 motor-direct-power-src-02–18 (except 11) source graphs, original components, terminals and connections; new explanation, beginner exercises and ideal analytic reference + connection identity comparison. Existing MEB catalog sources retained, textbook original pages not independently reopened or equivalence verified. Graph comparison is not actual electric solver/physical safety acceptance.",
+    "backlog": {
+      "path": "docs/dts-integration/TUTORIAL/carriers/793882f48be8812845822010bb86dcc342d602ba/B100-backlog.json",
+      "blob": "77d002cd999dfbecbfbe048026412300aa65832d",
+      "previous": 444,
+      "remaining": 428
+    },
+    "loaderRecipe": {
+      "path": "docs/dts-integration/TUTORIAL/carriers/793882f48be8812845822010bb86dcc342d602ba/loader-recipes.json",
+      "blob": "303dc529bb655c7c660e765082c1e94bf283baa7"
+    },
+    "anaIntake": {
+      "candidate": "7bab886359d652c6437c90cdb8d42dfc8498e4cd",
+      "tree": "59624c9e50f173295b1e83253899f6c1af01151b",
+      "a23": "83edd8b02cc3846f66a67d1cbc78916c4d0b6265",
+      "b100": null,
+      "status": "B93_EXACT_B94_B100_PENDING",
+      "checkedAt": "427383114bf4d7498880d0eeee2239f72a7a6479"
+    },
+    "native": "NOT_RUN",
+    "physical": "NOT_RUN",
+    "browser": "NOT_RUN",
+    "next": "B101 next 10–20 genuinely uncounted source lessons from B100 exact remaining 428 list; prioritize motor-start-speed/motor-sequence source group. Preserve B100 standalone source/guarded cache chain, B99 A23, 4 exact bundles, NİHAİ LOCKED, PROTOCOL.md and all open gates. No recount or unnecessary old lesson loops."
   }
 }
