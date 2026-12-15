@@ -1,0 +1,131 @@
+{
+  "schema": "dts-lane-handoff-v1",
+  "lane": "SCALE",
+  "status": "ADAY",
+  "base": {
+    "commit": "b2c7d6534a0427d99fafa1db155d1d89fbbb820f",
+    "tree": "076cd1de72c66111366f3b4627f65e412ffe80f4"
+  },
+  "candidate": {
+    "commit": "4d7e92d117e771f9cb623a7c209a1e0b24da4e65",
+    "tree": "68843e4e4981895bba287b8b28870a5176e6fb01",
+    "parent": "e275fdd3c94f65674dfe5e23b1e7a57a14ed3c32"
+  },
+  "previousCandidate": "e275fdd3c94f65674dfe5e23b1e7a57a14ed3c32",
+  "previousHistory": "docs/dts-integration/SCALE/history/e275fdd3c94f65674dfe5e23b1e7a57a14ed3c32.json",
+  "scope": "B161: Rittal SK 3182.100 fine filter mat: two independently visually reviewed dated manufacturer sheets (2015 and 2018 PDF page 2) agree on 221 x 221 x 12 mm, chemical fibres, F5/M5 to DIN EN 779; manufacturer catalogue 33 p396 exact SK 3241.100 association. Two separate nominal front/side rectangles at 2 scene units/mm; three metrics with both-source provenance. Distinct from B154/B157, no installed thickness, compression, placement, installed IP, fit or fabrication credit. 113/113 targeted V8 PASS, native/full NOT_RUN.",
+  "features": [
+    {
+      "id": "SCALE-B161-RITTAL-FINE-FILTER-REFERENCES",
+      "count": 3
+    }
+  ],
+  "delta": {
+    "path": "docs/dts-integration/SCALE/carriers/4d7e92d117e771f9cb623a7c209a1e0b24da4e65/manifest.json",
+    "blob": "c860b5831341eaa2fba5bdc0c51f3ac1dacf8d84"
+  },
+  "incrementalDeltaCount": 1,
+  "preservation": {
+    "manifest": "docs/dts-integration/SCALE/carriers/4d7e92d117e771f9cb623a7c209a1e0b24da4e65/manifest.json",
+    "previousManifest": "docs/dts-integration/SCALE/carriers/e275fdd3c94f65674dfe5e23b1e7a57a14ed3c32/manifest.json",
+    "scope": "14 cumulative exact carrier entries; B161 one physical-metadata update; previous anchors/history retained."
+  },
+  "tests": {
+    "targeted": {
+      "pass": 113,
+      "total": 113,
+      "replayPath": "docs/dts-integration/SCALE/carriers/4d7e92d117e771f9cb623a7c209a1e0b24da4e65/B161-regression.js",
+      "replayBlob": "4484c31342ac285fd4f4eb11bfffcb889bd80341",
+      "oldMetrics": 28,
+      "newMetrics": 31
+    },
+    "native": "NOT_RUN",
+    "full": "NOT_RUN"
+  },
+  "sources": [
+    {
+      "url": "https://data.spangler-automation.org/ENGLISH/DATA-SHEETS/Rittal/RIT.O.3182.100.pdf",
+      "article": "3182100",
+      "edition": "2015-09-15",
+      "page": 2,
+      "pageImageReviewed": true
+    },
+    {
+      "url": "https://www.ideadigitalcontent.com/files/11289/ID-SPE-v1-3182100.pdf",
+      "article": "3182100",
+      "edition": "2018-05-25",
+      "page": 2,
+      "pageImageReviewed": true
+    },
+    {
+      "url": "https://www.rittal.com/com-en/ebook/cat33/pubData/SEO/Page_396.html",
+      "page": 396,
+      "kind": "manufacturer-html",
+      "pageImageReviewed": false
+    }
+  ],
+  "sourceReview": "Two successful PDF page images; direct manufacturer PDF creator unavailable, archived manufacturer-authored 2015/2018 sheets and official catalogue HTML used. Prior B147–B160 claims not re-reviewed in full; no new original CAD recovery or physical credit.",
+  "toolEvidence": {
+    "developmentSourceReads": 4,
+    "deltaCodeUnits": 4220,
+    "sourceBytes": 486178,
+    "relevantManufacturerPdfPageImages": 2,
+    "failedPdfPageImages": 0,
+    "notes": "One failed direct PDF access, two successful archived visual pages; tool output oversize on initial inspection, then targeted filtering; actual exact source pair V8."
+  },
+  "ANAComparison": {
+    "candidate": "d1461db3c82dbcc5a6add3d5cb9b51351d44c5d1",
+    "source": "447de85b2af9b7283b8b923e7359c795c3e16a6c",
+    "B160": "exact source verified",
+    "B161": "pending ANA intake",
+    "packageAcceptance": "not established"
+  },
+  "recovery": {
+    "B15": "no new locator; not recovered",
+    "stepZip": "B125 deterministic staging retained; no direct transfer retry",
+    "B131": "prior exact carrier entries preserved; no newly located historical source",
+    "B132": "prior exact carrier entries retained; no newly located historical source",
+    "B133": "prior exact carrier entries retained; no newly located historical source",
+    "B134": "prior exact carrier entries retained; model diameter distinction recovered from manufacturer manuals; no newly located historical project archive",
+    "B135": "prior exact carrier entries retained; manufacturer drawing dimensions added; no newly located historical project archive",
+    "B136": "prior exact carrier entries retained; manufacturer historical dimension discrepancy recovered; no newly located historical project archive",
+    "B137": "prior exact carrier entries retained; new manufacturer stripping dimension and nominal group width reference; no newly located historical project archive",
+    "B138": "prior exact carrier entries retained; recovered thickness-dependent conditional dimension absent from B63; no newly located historical project archive",
+    "B139": "prior exact carrier entries retained; recovered historical drawing callouts; no newly located historical project archive",
+    "B140": "prior exact carrier entries retained; archived 2016 drawing height and callouts recovered from manufacturer document; no newly located historical project archive",
+    "B141": "prior exact carrier entries retained; archived 17.6 mm drawing width recovered from manufacturer document; no newly located historical project archive",
+    "B142": "prior exact carrier entries retained; archived exact drawing values recovered; no newly located historical project archive",
+    "B143": "prior exact carrier entries retained; independent optical dimensional evidence added; no newly located historical project archive",
+    "B144": "prior exact carrier entries retained; independent manufacturer connection dimension evidence added; no newly located historical project archive",
+    "B145": "prior exact carrier entries retained; independent accessory article evidence added; no newly located historical project archive",
+    "B146": "prior exact carrier entries retained; independent manufacturer paired-conductor group evidence added; no newly located historical project archive",
+    "B147": "14 prior exact carrier entries retained; new source geometry; no newly located historical project archive",
+    "B148": "14 prior exact carrier entries retained; recovered dated manufacturer area discrepancy, no newly located historical project archive",
+    "B149": "14 prior exact carrier entries retained; recovered dated 2P manufacturer area discrepancy, no newly located historical project archive",
+    "B150": "14 prior exact carrier entries retained; recovered dated 1P manufacturer area discrepancy, no newly located historical project archive",
+    "B151": "14 prior carrier entries retained; exact 5TL connection table evidence recovered; no newly located historical project archive",
+    "B152": "14 prior carrier entries retained; archived manufacturer connection table evidence recovered; no newly located historical project archive",
+    "B153": "14 prior carrier entries retained; 2020 optional cable recommendation and 2023 archived dimensions recovered; no newly located historical project archive",
+    "B154": "14 prior carrier entries retained; manufacturer catalogue exact/family association recovered; no newly located historical project archive",
+    "B155": "14 prior exact carrier entries retained; manufacturer catalogue exact accessory association recovered; no newly located historical project archive",
+    "B156": "14 prior exact carrier entries retained; 2024 manufacturer archived hood data recovered; no newly located historical project archive",
+    "B157": "14 prior exact carrier entries retained; previous nominal filter, outlet, hood and cutout references unchanged; no newly located historical project archive",
+    "B158": "14 prior exact carrier entries retained; 2022 archived manufacturer connector table and dimensional drawing recovered; no newly located historical project archive",
+    "B159": "14 prior carrier entries retained; 2015 actual accessory list and 2022 manufacturer drawing recovered as documentary evidence; B15 original project archive remains open",
+    "B160": "14 prior carrier entries retained; 2016 actual manufacturer catalogue and 2015 exact accessory list independently reviewed; partial corroboration B158/B159 dimensions; B15 original project archive remains open",
+    "B161": "14 cumulative entries retained; B15 original ZIP and STEP ZIP direct transfer remain open; no new original CAD recovered."
+  },
+  "dashboard": "no change",
+  "storage": "no change",
+  "offline": "no new dependencies",
+  "package": "ANA owns integration",
+  "openGates": [
+    "native/full",
+    "B15 original ZIP",
+    "direct STEP ZIP transfer",
+    "ANA staging/package acceptance",
+    "physical mounting datum",
+    "independent remote tree/parent"
+  ],
+  "next": "B162: independent manufacturer-backed geometry or evidenced historical recovery; ANA B161 intake, terminal consistency and native/full/package gates open. LOCKED."
+}
