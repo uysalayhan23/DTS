@@ -4,33 +4,33 @@
   "owner": "Motorlar ve transformatörler: deney, model, CGI ve pedagojik kaynaklar",
   "status": "ADAY",
   "candidate": {
-    "commit": "7a413387d2a2cac28b080aece0a792fc62303b8d",
-    "tree": "23cc09d3e40578eac3d5a63aaf1a34f972ba64d0",
-    "parent": "b792cdb293804068c78e5945f56942ecfc2c7c76"
+    "commit": "1bce4cf599dc9d9b74fdb3960d1b03d0167a266e",
+    "tree": "71aa8d693cc8a8621a3e45556f7979f6c055e8ed",
+    "parent": "7a413387d2a2cac28b080aece0a792fc62303b8d"
   },
-  "history": "docs/dts-integration/LAB/history/7a413387d2a2cac28b080aece0a792fc62303b8d.json",
-  "previousCandidate": "b792cdb293804068c78e5945f56942ecfc2c7c76",
+  "history": "docs/dts-integration/LAB/history/1bce4cf599dc9d9b74fdb3960d1b03d0167a266e.json",
+  "previousCandidate": "7a413387d2a2cac28b080aece0a792fc62303b8d",
   "previousReceivedIn": "4c7f1052dd32a8ec418881ef49c6af9a3621dcb3",
   "previousK4DeltaCount": 62,
   "incrementalDeltaCount": 2,
   "deltaCount": 3,
   "delta": {
-    "path": "docs/dts-integration/LAB/carriers/7a413387d2a2cac28b080aece0a792fc62303b8d/delta.json",
-    "blob": "1195c8b446bfd5d36ff304643fac32d112678085",
+    "path": "docs/dts-integration/LAB/carriers/1bce4cf599dc9d9b74fdb3960d1b03d0167a266e/delta.json",
+    "blob": "f8d931ce9576da45747dfb5b6d182f6f43d4e5d0",
     "count": 2,
     "pendingCount": 3
   },
   "preservation": {
     "archive": "DTS-LAB-Gecmis-Kazanimlar-R11-R12-Kurtarma.zip",
     "sha256": "532d25e3ab08e7cf0362cd51b4ac1546aabc4402c21d619b1e06fe525194fde8",
-    "locator": "docs/dts-integration/LAB/carriers/7a413387d2a2cac28b080aece0a792fc62303b8d/manifest.json",
-    "manifestBlob": "16c2b0b48f3bbea962ce6ba1e693eb24f2047e93",
+    "locator": "docs/dts-integration/LAB/carriers/1bce4cf599dc9d9b74fdb3960d1b03d0167a266e/manifest.json",
+    "manifestBlob": "37fc7dee57372aeeb8acca6a9352017f2209ed01",
     "individualOriginalVariants": 89,
-    "previousManifest": "docs/dts-integration/LAB/carriers/b792cdb293804068c78e5945f56942ecfc2c7c76/manifest.json",
+    "previousManifest": "docs/dts-integration/LAB/carriers/7a413387d2a2cac28b080aece0a792fc62303b8d/manifest.json",
     "readback": "Verify remote after expected-HEAD update"
   },
   "receivedIn": null,
-  "next": "Raw evidence ownership edges and engineering consistency; ANA overlay and full/native",
+  "next": "Engineering consistency and full/native acceptance; ANA overlay",
   "openGates": [
     "Native Node, browser DOM, file://, iframe, focus, storage, CGI Q1–Q4, full regression/check/gate/package/CRC NOT_RUN",
     "R13–R54 and RECOVERY R19/R20 only on new original access evidence",
@@ -86,16 +86,17 @@
     "Causal 10/10 prior and motor energy 5/5 current targeted synthetic PASS; combined/full/native/ANA overlay NOT_RUN",
     "Motor nested render and Causal retirement 2/2, 11/11 V8 synthetic PASS; adjacent/full/native and independent ANA overlay NOT_RUN",
     "Motor bounded render and Causal teardown 2/2, 23/23 V8 synthetic PASS; adjacent/full/native and independent ANA overlay NOT_RUN",
-    "Motor exception 13/13 current, prior fail-closed and Causal 19/19 targeted synthetic PASS; combined/full/native and ANA overlay NOT_RUN"
+    "Motor exception 13/13 current, prior fail-closed and Causal 19/19 targeted synthetic PASS; combined/full/native and ANA overlay NOT_RUN",
+    "Raw evidence ownership 2/2, 17/17 V8 synthetic PASS; full/native and independent ANA overlay NOT_RUN"
   ],
   "pendingCount": 3,
   "evidence": {
-    "path": "docs/dts-integration/LAB/carriers/7a413387d2a2cac28b080aece0a792fc62303b8d/evidence.json",
-    "blob": "fe45caae33c2b536ab7c389ec23579d1b9e4bd6d"
+    "path": "docs/dts-integration/LAB/carriers/1bce4cf599dc9d9b74fdb3960d1b03d0167a266e/evidence.json",
+    "blob": "6d622770cc2945dc4bb5551d92a30efcec28d024"
   },
   "delivery": {
-    "expectedMain": "111bd6471a1e5a109413d0ff15b6edb8da88f39d",
-    "expectedMainTree": "d9e5484dbc59c3c5f985da0f92845e9ed00fdc46",
+    "expectedMain": "6d557899e22d7ef3fe91b272f0851a887d7c9052",
+    "expectedMainTree": "2a34a19eadc188fdc20e938dbd3094a0b5a51889",
     "mode": "metadata-only",
     "force": false
   }
