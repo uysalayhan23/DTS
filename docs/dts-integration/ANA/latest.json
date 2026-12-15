@@ -4,9 +4,9 @@
   "owner": "Ana dashboard, alt menü bütünleşmesi, navigasyon, ortak depolama, paketleme ve yayın",
   "status": "BUTUNLESIK_ADAY",
   "candidate": {
-    "commit": "35b8a829cdf1efc1f3fd98de2c098dc57dba3732",
-    "tree": "a11cfcba23f82444c585d5e9700ef1bc971adb99",
-    "parent": "b63f95973a20b11e16aa49c78c110c87bcaec8d2",
+    "commit": "ec6c01a815087a7e741c083f6db6f09054138533",
+    "tree": "9bf881b3624911719c6885b26787bc52960e3d6d",
+    "parent": "35b8a829cdf1efc1f3fd98de2c098dc57dba3732",
     "status": "BUTUNLESIK_ADAY",
     "included": [
       "ANA R60 8-path overlay",
@@ -129,12 +129,13 @@
       "TUTORIAL B104-B109 six exact lesson layers; 74 candidate lessons",
       "LAB exact dynamic/magnetic payloads and eight regression append preserving ANA adaptations",
       "ANA 740: closes ANA 739 supplemental LAB intake, 116/116 synthetic callbacks, 1509 assertion calls (1507 distinct); SEN V149–V153 2 exact cumulative replacements, 642/642 independent synthetic assertions; R57 archive SHA256/CRC and 6/6 existing ANA source identities verified, no duplicate recovery credit. Remaining SEN 11 specialist suites not independently rerun; native/full/package/physical publication open.",
-      "ANA 741 SEC 12-commit cumulative exact intake: four replacements, 139/139 final source identities and 139/139 specialist anchors verified, eight original V8 suites 70/70 callbacks and 301/301 assertions. No new 25 ms timing claim. R27 exact voice speaker absent in pinned candidate/main tree; original recovery and shared variant reconciliation open. Native/full/package/publication NOT_RUN."
+      "ANA 741 SEC 12-commit cumulative exact intake: four replacements, 139/139 final source identities and 139/139 specialist anchors verified, eight original V8 suites 70/70 callbacks and 301/301 assertions. No new 25 ms timing claim. R27 exact voice speaker absent in pinned candidate/main tree; original recovery and shared variant reconciliation open. Native/full/package/publication NOT_RUN.",
+      "ANA 742 SCALE B189–B198 ten-commit cumulative intake: exact physical metadata plus reversible index cache revision, 1932/1932 independent targeted V8 checks (1330 adjacent-stage, 602 final). 199→253 documentary metrics, 23 article variants, 166 evidence links. 14/14 specialist anchors and 13/14 current source identities; existing shared ANA Arduino variant retained, not overwritten. Manufacturer reviews inherited, no new physical, terminal, fit, CAD or native/full/package/publication credit. B15/direct STEP ZIP recovery open."
     ],
     "notPublished": true
   },
-  "history": "docs/dts-integration/ANA/history/35b8a829cdf1efc1f3fd98de2c098dc57dba3732.json",
-  "next": "ANA 742 SCALE cumulative real intake, historical recovery, regression and durable delivery; prioritize frozen ANA 728 release acceptance; PROTOCOL.md and NİHAİ LOCKED.",
+  "history": "docs/dts-integration/ANA/history/ec6c01a815087a7e741c083f6db6f09054138533.json",
+  "next": "ANA 743 TUTORIAL cumulative real intake, historical recovery, regression and durable delivery; prioritize frozen ANA 728 release acceptance; PROTOCOL.md and NİHAİ LOCKED.",
   "deltaCount": 564,
   "base": {
     "commit": "9aef4d18cc50658548844fa9416f73ebcba7d9e1",
@@ -323,6 +324,26 @@
       "scope": "10 changes, 1 addition, 9 replacements; 5478 files, 295 distinct source paths, 320 overlay operations; 6/6 V8 syntax readback; 206 static local references 0 missing; native NOT_RUN"
     },
     "latestIntake": {
+      "source": "bceae2474378066406a81cfac70887db305251ef",
+      "candidate": "ec6c01a815087a7e741c083f6db6f09054138533",
+      "history": "docs/dts-integration/ANA/history/ec6c01a815087a7e741c083f6db6f09054138533.json",
+      "exact": 1,
+      "adapted": 1,
+      "anchors": [
+        {
+          "path": "dist/physical-metadata.js",
+          "sha": "94af4e3a420203825a47a27f1fb06f546cd0a7e0",
+          "anchor": "docs/dts-integration/ANA/carriers/ec6c01a815087a7e741c083f6db6f09054138533/94af4e3a420203825a47a27f1fb06f546cd0a7e0.blob"
+        },
+        {
+          "path": "dist/index.html",
+          "sha": "62b8d3bfb8287c747818157f484bcbc541f72278",
+          "anchor": "docs/dts-integration/ANA/carriers/ec6c01a815087a7e741c083f6db6f09054138533/62b8d3bfb8287c747818157f484bcbc541f72278.blob"
+        }
+      ],
+      "scope": "ANA 742 SCALE B189–B198 ten-commit cumulative intake: exact physical metadata plus reversible index cache revision, 1932/1932 independent targeted V8 checks (1330 adjacent-stage, 602 final). 199→253 documentary metrics, 23 article variants, 166 evidence links. 14/14 specialist anchors and 13/14 current source identities; existing shared ANA Arduino variant retained, not overwritten. Manufacturer reviews inherited, no new physical, terminal, fit, CAD or native/full/package/publication credit. B15/direct STEP ZIP recovery open."
+    },
+    "previousIntake": {
       "source": "836632a3b2166ce2d216d285e79cb3400cae348a",
       "candidate": "35b8a829cdf1efc1f3fd98de2c098dc57dba3732",
       "history": "docs/dts-integration/ANA/history/35b8a829cdf1efc1f3fd98de2c098dc57dba3732.json",
@@ -352,40 +373,6 @@
       ],
       "scope": "ANA 741 SEC 12-commit cumulative exact intake: four replacements, 139/139 final source identities and 139/139 specialist anchors verified, eight original V8 suites 70/70 callbacks and 301/301 assertions. No new 25 ms timing claim. R27 exact voice speaker absent in pinned candidate/main tree; original recovery and shared variant reconciliation open. Native/full/package/publication NOT_RUN."
     },
-    "previousIntake": {
-      "source": "3a34656e506f1a552c54946616288d322143faaa",
-      "sources": {
-        "LAB": "b3e574e08da79fad10e8ff4c012796bae6711d49",
-        "SEN": "3a34656e506f1a552c54946616288d322143faaa"
-      },
-      "candidate": "b63f95973a20b11e16aa49c78c110c87bcaec8d2",
-      "history": "docs/dts-integration/ANA/history/b63f95973a20b11e16aa49c78c110c87bcaec8d2.json",
-      "exact": 2,
-      "adapted": 2,
-      "anchors": [
-        {
-          "path": "dist/lab-k4/education/edu15-r12.html",
-          "sha": "07a765ecd37e64e717f95d3f66ad900bea2d697e",
-          "anchor": "docs/dts-integration/ANA/carriers/b63f95973a20b11e16aa49c78c110c87bcaec8d2/07a765ecd37e64e717f95d3f66ad900bea2d697e.blob"
-        },
-        {
-          "path": "tests/tutorial-labs-edu15-r12-workshop-internal.test.cjs",
-          "sha": "f3b8a75450b774ae1e4f64496f4768d8204b74d3",
-          "anchor": "docs/dts-integration/ANA/carriers/b63f95973a20b11e16aa49c78c110c87bcaec8d2/f3b8a75450b774ae1e4f64496f4768d8204b74d3.blob"
-        },
-        {
-          "path": "dist/sensor-lab-sen14r23-model.js",
-          "sha": "a1e9cac34a84543be9238f912d7d7a27094aac50",
-          "anchor": "docs/dts-integration/ANA/carriers/b63f95973a20b11e16aa49c78c110c87bcaec8d2/a1e9cac34a84543be9238f912d7d7a27094aac50.blob"
-        },
-        {
-          "path": "tests/sensor-lab-sen14r23-subsequent-ownership.test.cjs",
-          "sha": "6c0dbdd932b0f03a0a9a3c3afbbf5a7a4b0c1124",
-          "anchor": "docs/dts-integration/ANA/carriers/b63f95973a20b11e16aa49c78c110c87bcaec8d2/6c0dbdd932b0f03a0a9a3c3afbbf5a7a4b0c1124.blob"
-        }
-      ],
-      "scope": "ANA 740: closes ANA 739 supplemental LAB intake, 116/116 synthetic callbacks, 1509 assertion calls (1507 distinct); SEN V149–V153 2 exact cumulative replacements, 642/642 independent synthetic assertions; R57 archive SHA256/CRC and 6/6 existing ANA source identities verified, no duplicate recovery credit. Remaining SEN 11 specialist suites not independently rerun; native/full/package/physical publication open."
-    },
     "fixedBaseDiff": {
       "added": 424,
       "deleted": 0,
@@ -399,11 +386,11 @@
     "LAB": "b3e574e08da79fad10e8ff4c012796bae6711d49",
     "SEN": "3a34656e506f1a552c54946616288d322143faaa",
     "SEC": "836632a3b2166ce2d216d285e79cb3400cae348a",
-    "SCALE": "05ee5114709006b0df154b42e364e9037073a8ad",
+    "SCALE": "bceae2474378066406a81cfac70887db305251ef",
     "TUTORIAL": "812cd4c12518f4c91ab79f7713f5c771acaec3fe"
   },
-  "previousCandidate": "b63f95973a20b11e16aa49c78c110c87bcaec8d2",
-  "overlayOperations": 1055,
+  "previousCandidate": "35b8a829cdf1efc1f3fd98de2c098dc57dba3732",
+  "overlayOperations": 1057,
   "partialTUTORIAL": null,
   "tutorialReceipt": {
     "source": "812cd4c12518f4c91ab79f7713f5c771acaec3fe",
@@ -459,8 +446,8 @@
     },
     "delivery": "Only publish accepted exact candidate runtime and validated downloadable offline ZIP with CRC/hash and Windows/Edge evidence. No preview presented as active release.",
     "constraints": "No unapproved new Actions/rerun, Work, Codex, PR, branch, force-push or automation changes; PROTOCOL.md and NİHAİ LOCKED unchanged.",
-    "checkpoint": "ANA 728 frozen release preparation; ANA 741 development separate.",
-    "latestIntegratedCandidate": "35b8a829cdf1efc1f3fd98de2c098dc57dba3732",
+    "checkpoint": "ANA 728 frozen release preparation; ANA 742 development separate; no fresh release gate completed.",
+    "latestIntegratedCandidate": "ec6c01a815087a7e741c083f6db6f09054138533",
     "preflight": {
       "candidate": "f1c363debb91408f8b91ed318714f5af5a99eb19",
       "tree": "8bd84a20a080d13e4a1bf3a68475bbc47bb8ee14",
