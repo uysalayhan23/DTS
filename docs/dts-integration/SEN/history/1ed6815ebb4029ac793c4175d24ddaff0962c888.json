@@ -1,0 +1,260 @@
+{
+  "schema": "dts-sen-carrier-v1",
+  "candidate": {
+    "commit": "1ed6815ebb4029ac793c4175d24ddaff0962c888",
+    "tree": "6524210ee45c882521b7773ffe523af4c53420ed",
+    "parent": "504c5921e4622ca5db517920dcefb898121d9e6e"
+  },
+  "base": {
+    "commit": "3a34656e506f1a552c54946616288d322143faaa",
+    "tree": "ad2e92acda3f8e6aa340a1a511a06045b4fc0776"
+  },
+  "entries": [
+    {
+      "path": "dist/sensor-lab-sen14r23-model.js",
+      "before": {
+        "sha": "a1e9cac34a84543be9238f912d7d7a27094aac50",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "19bb591350c3941e3a18594a117ad37256f21c45",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anchor": "docs/dts-integration/SEN/carriers/1ed6815ebb4029ac793c4175d24ddaff0962c888/19bb591350c3941e3a18594a117ad37256f21c45.blob",
+      "sha256": "1fb7db178b2ab35d340664fd47b26910213c0695611990da59e6bf4a2e0acfbc"
+    },
+    {
+      "path": "tests/sensor-lab-sen14r23-subsequent-ownership.test.cjs",
+      "before": {
+        "sha": "6c0dbdd932b0f03a0a9a3c3afbbf5a7a4b0c1124",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "88eb968583238c41c4c6cd94a54c9a9e53874c2b",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anchor": "docs/dts-integration/SEN/carriers/1ed6815ebb4029ac793c4175d24ddaff0962c888/88eb968583238c41c4c6cd94a54c9a9e53874c2b.blob",
+      "sha256": "8cc7018c520449e8fd8615eba33bc7cea7e4938e724da147c72b08d609e15476"
+    }
+  ],
+  "incremental": [
+    {
+      "path": "dist/sensor-lab-sen14r23-model.js",
+      "before": {
+        "sha": "1e0b79db23fc0f69fd972a7434abc1ca83b1824f",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "19bb591350c3941e3a18594a117ad37256f21c45",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anchor": "docs/dts-integration/SEN/carriers/1ed6815ebb4029ac793c4175d24ddaff0962c888/19bb591350c3941e3a18594a117ad37256f21c45.blob",
+      "sha256": "1fb7db178b2ab35d340664fd47b26910213c0695611990da59e6bf4a2e0acfbc"
+    },
+    {
+      "path": "tests/sensor-lab-sen14r23-subsequent-ownership.test.cjs",
+      "before": {
+        "sha": "beb61e8e7a4b9366898b24251807f5887ac7581a",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "88eb968583238c41c4c6cd94a54c9a9e53874c2b",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anchor": "docs/dts-integration/SEN/carriers/1ed6815ebb4029ac793c4175d24ddaff0962c888/88eb968583238c41c4c6cd94a54c9a9e53874c2b.blob",
+      "sha256": "8cc7018c520449e8fd8615eba33bc7cea7e4938e724da147c72b08d609e15476"
+    }
+  ],
+  "incrementalCount": 2,
+  "cumulativePendingCount": 2,
+  "previousReceipt": "3a34656e506f1a552c54946616288d322143faaa",
+  "pendingBase": {
+    "commit": "3a34656e506f1a552c54946616288d322143faaa",
+    "tree": "ad2e92acda3f8e6aa340a1a511a06045b4fc0776"
+  },
+  "previousManifest": "docs/dts-integration/SEN/carriers/504c5921e4622ca5db517920dcefb898121d9e6e/manifest.json",
+  "anaIntake": {
+    "candidate": "d6f484c40482e3b86e96d6064fde03476a644004",
+    "tree": "a21ec29aa110e0b05d521d211e153daad9237eb3",
+    "receipt": "3a34656e506f1a552c54946616288d322143faaa",
+    "previousExact": 0,
+    "exact": 0,
+    "total": 2,
+    "actual": [
+      {
+        "path": "dist/sensor-lab-sen14r23-model.js",
+        "sha": "a1e9cac34a84543be9238f912d7d7a27094aac50"
+      },
+      {
+        "path": "tests/sensor-lab-sen14r23-subsequent-ownership.test.cjs",
+        "sha": "6c0dbdd932b0f03a0a9a3c3afbbf5a7a4b0c1124"
+      }
+    ]
+  },
+  "policy": {
+    "note": "NİHAİ LOCKED governs; historical V1.1 superseded, not active.",
+    "sha256": "33410d52eb6ae24d4633322521d34d70c772e3b09e8c2f8ba1ecdac3bbe3ea57",
+    "bytes": 13833
+  },
+  "verification": {
+    "suites": [
+      {
+        "path": "tests/sensor-lab-sen14r23-subsequent-ownership.test.cjs",
+        "checks": 660
+      },
+      {
+        "path": "tests/sensor-lab-sen14r23-late-numeric-replay.test.cjs",
+        "checks": 62
+      },
+      {
+        "path": "tests/sensor-lab-sen14r23-terminal-ui-collision.test.cjs",
+        "checks": 48
+      },
+      {
+        "path": "tests/sensor-lab-sen14r23-post-decision-evidence.test.cjs",
+        "checks": 32
+      },
+      {
+        "path": "tests/sensor-lab-sen14r23-terminal-chronology.test.cjs",
+        "checks": 128
+      },
+      {
+        "path": "tests/sensor-lab-sen14r23-variant-integrity.test.cjs",
+        "checks": 36
+      },
+      {
+        "path": "tests/sensor-lab-sen14r23-source-metadata.test.cjs",
+        "checks": 246
+      },
+      {
+        "path": "tests/sensor-lab-sen14r23-structure-guard.test.cjs",
+        "checks": 290
+      },
+      {
+        "path": "tests/sensor-lab-sen14r23-evidence-integrity.test.cjs",
+        "checks": 4306
+      },
+      {
+        "path": "tests/sensor-lab-sen14r23-packet-input.test.cjs",
+        "checks": 2237
+      },
+      {
+        "path": "tests/sensor-lab-sen14r23-schedule-ownership.test.cjs",
+        "checks": 11330
+      },
+      {
+        "path": "tests/sensor-lab-sen14r23-source-evidence.test.cjs",
+        "checks": 8535
+      }
+    ],
+    "coreAssertions": 27910,
+    "method": "12 V8 CommonJS synthetic DOM/fs/path/assert adapter suites on exact candidate. Combined preliminary call timed out; independent exact source RED/GREEN and final regression completed. Native Node exact excerpt separate.",
+    "measurement": {
+      "isolatedAdmissionMs": {
+        "v154": [
+          8.8,
+          8,
+          9.65,
+          8.45,
+          8.35,
+          8.55,
+          8.45
+        ],
+        "v155": [
+          9.2,
+          9.5,
+          9.25,
+          9.85,
+          8.8,
+          9.7,
+          11.05
+        ],
+        "exactParity": 7,
+        "fixture": "321 packets,79 decisions,20 repetitions/round,7 alternating rounds"
+      }
+    },
+    "recovery": {
+      "previousHistorical": 2768,
+      "newPhysical": 4,
+      "cumulative": 2772,
+      "target": 2898,
+      "remaining": 126,
+      "archive": {
+        "name": "DTS-SEN-V155-Fiziksel-Kurtarma.zip",
+        "attachmentId": "file_00000000a748821092c8e26aece9d91d",
+        "bytes": 9758,
+        "sha256": "0a8c45f8088c2aa6ac711747ea6f1b17f9fb56b2702697cd4944ae1ad7a45557",
+        "crc": "PASS",
+        "localByteReadback": "PASS",
+        "library": "BLOCKED:8796 bytes short",
+        "exactNewGitBlob": 4
+      },
+      "newPaths": [
+        [
+          "docs/sen-recovery/candidates/r68-r14/DEVIR.md",
+          "2de2cc223e737b34f835158ae5777590638fdb32"
+        ],
+        [
+          "docs/sen-recovery/candidates/r68-r14/evidence.json",
+          "16f31a80afc4833cac218ae27896e5c7c32a146c"
+        ],
+        [
+          "docs/sen-recovery/candidates/r68-r15/DEVIR.md",
+          "9c00b0458ca8e73cec5fa06e0c632a230dcc9084"
+        ],
+        [
+          "docs/sen-recovery/candidates/r68-r15/evidence.json",
+          "20aad069d79a819f1312bcf523a1b03e3acaf427"
+        ]
+      ],
+      "native": {
+        "node": "22.16.0",
+        "tests": 8,
+        "pass": 8,
+        "scope": "byte-exact candidate admission excerpt plus module.exports wrapper, real node:test; full R23 not run",
+        "proof": [
+          {
+            "path": "docs/dts-integration/SEN/carriers/1ed6815ebb4029ac793c4175d24ddaff0962c888/native/r23-admission.cjs",
+            "sha": "7b9ddabc0f25e7fa0fa2991e0e180929e5bd35d5"
+          },
+          {
+            "path": "docs/dts-integration/SEN/carriers/1ed6815ebb4029ac793c4175d24ddaff0962c888/native/native-r23.test.cjs",
+            "sha": "4c8201e094b065caaab907609b2a4f5b094d91a7"
+          },
+          {
+            "path": "docs/dts-integration/SEN/carriers/1ed6815ebb4029ac793c4175d24ddaff0962c888/native/native-r23.tap",
+            "sha": "bc572792d28f29f5ffa8d7ca8fffc5c03edb058e"
+          }
+        ],
+        "sourceBlob": "7b9ddabc0f25e7fa0fa2991e0e180929e5bd35d5",
+        "tapSha256": "61527426a5d4300a7e3084da5b1c6a1ccc10aa2d1e9dce95c27e15006ac8d542",
+        "testSha256": "b93d1fdd40013e28f8c815f5d312d23100381e5d217d57525662ca79b9672506"
+      },
+      "note": "Historical evidence files only; cumulative historical count inherited; not new R68 native pass. Fourth file corrected against base64. Library quota unresolved."
+    },
+    "limitations": [
+      "126 historical physical records remain; V44/V46/full Studio archive and catalog mapping open.",
+      "Late virtual omitted evidence rechecked between two final descriptor passes. Coordinated Proxy/ABA and final-observation mutation remain open; trusted initial builtins assumed.",
+      "Synthetic admission median V154 8.45 ms, V155 9.50 ms (7 paired rounds), 7/7 exact output parity; added security cost, not speed improvement.",
+      "Native Node admission excerpt 8/8 including full descriptor cap; current R23 full native, Windows/Edge, Q1–Q4/check/gate/package/active publication open.",
+      "Library quota: V154 handoff and V155 archive/handoff pending; no deletions."
+    ]
+  },
+  "openGates": [
+    "126 historical physical records remain; V44/V46/full Studio archive and catalog mapping open.",
+    "Late virtual omitted evidence rechecked between two final descriptor passes. Coordinated Proxy/ABA and final-observation mutation remain open; trusted initial builtins assumed.",
+    "Synthetic admission median V154 8.45 ms, V155 9.50 ms (7 paired rounds), 7/7 exact output parity; added security cost, not speed improvement.",
+    "Native Node admission excerpt 8/8 including full descriptor cap; current R23 full native, Windows/Edge, Q1–Q4/check/gate/package/active publication open.",
+    "Library quota: V154 handoff and V155 archive/handoff pending; no deletions."
+  ],
+  "next": "V156 recover 126 historical remainder, optimize re-observation of omitted evidence without removing either observation, current R23 native full acceptance, regressions, ANA intake and durable delivery; LOCKED.",
+  "manifestBlob": "4adfeb38fbe3e1ad24ad94dd93c29e093dd2960d"
+}

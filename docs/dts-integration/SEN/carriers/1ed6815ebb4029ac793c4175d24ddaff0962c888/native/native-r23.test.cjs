@@ -1,0 +1,13 @@
+const test=require('node:test'),assert=require('node:assert/strict'),crypto=require('node:crypto'),fs=require('node:fs');
+const admit=require('./r23-admission.cjs');
+const run=raw=>{const issues=[];return {out:admit(raw,'B',issues),issues}};
+const ledger=packet=>({packets:[packet],decisions:[]});
+const rejected=(raw,detail)=>{const r=run(raw);assert.equal(r.issues.length,1);assert.equal(r.issues[0].detail,detail);assert.equal(r.issues[0].decision,null);assert.deepEqual(r.out,{packets:[],decisions:[]});};
+test('exact extracted candidate source identity',()=>{const b=fs.readFileSync(__dirname+'/r23-admission.cjs');assert.equal(crypto.createHash('sha1').update(`blob ${b.length}\0`).update(b).digest('hex'),'7b9ddabc0f25e7fa0fa2991e0e180929e5bd35d5')});
+test('late virtual omitted field rejected',()=>{let n=0;rejected(ledger(new Proxy({id:1},{isExtensible(t){n++;return Reflect.isExtensible(t)},get(t,k,r){return k==='physical'&&n>=2?0:Reflect.get(t,k,r)}})),'omitted-evidence')});
+test('initial absence accepted and private snapshot immutable',()=>{const p={id:1};const {out,issues}=run(ledger(new Proxy(p,{})));assert.deepEqual(issues,[]);assert.equal(Object.hasOwn(out.packets[0],'physical'),false);assert.ok(Object.isFrozen(out.packets[0]));p.id=2;assert.equal(out.packets[0].id,1)});
+test('late virtual descriptor rejected',()=>{let n=0;rejected(ledger(new Proxy({id:1},{isExtensible(t){n++;return Reflect.isExtensible(t)},getOwnPropertyDescriptor(t,k){if(k==='physical'&&n>=2)return {value:0,writable:true,enumerable:true,configurable:true};return Reflect.getOwnPropertyDescriptor(t,k)}})),'omitted-evidence')});
+test('persistent prior-node mutation during second omission check',()=>{let reads=0;const victim={id:1};const actor=new Proxy({id:2},{get(t,k,r){if(k==='physical'&&++reads===2)victim.id=3;return Reflect.get(t,k,r)}});rejected({packets:[victim,actor],decisions:[]},'capture-mutation')});
+test('stable initially nonextensible object accepted',()=>{const {out,issues}=run(ledger(Object.preventExtensions({id:1})));assert.equal(issues.length,0);assert.equal(out.packets[0].id,1)});
+test('production descriptor limit inclusive',()=>{const n=999996;const {out,issues}=run({packets:new Array(n).fill(1),decisions:[]});assert.equal(issues.length,0);assert.equal(out.packets.length,n)});
+test('production descriptor limit plus one rejected',()=>{rejected({packets:new Array(999997).fill(1),decisions:[]},'ledger-budget')});
