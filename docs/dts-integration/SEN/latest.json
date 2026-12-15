@@ -4,26 +4,26 @@
   "owner": "Sensör mühendisliği, deneyler, modeller, CGI",
   "status": "ADAY",
   "candidate": {
-    "commit": "ef3c9ec6bd0d07d60b509d4c9568e9af46741bc7",
-    "tree": "5c2b470ae939dcb609a62c6f89190f687609607a",
-    "parent": "ffa1ed9332176fd3301c80ffd4462cc339316b77"
+    "commit": "c4d834cb29b342a49f6fcd6e1dcb9ef6641196b2",
+    "tree": "47c6e71fb84bb8c8456fbd135b4d554286de8613",
+    "parent": "ef3c9ec6bd0d07d60b509d4c9568e9af46741bc7"
   },
   "base": {
     "commit": "0fa4f8713c3812ad37f0621639c5639dde81323a",
     "tree": "c0fdb8b9db72a340f02984bd445ad489c61ba99f"
   },
-  "previousCandidate": "ffa1ed9332176fd3301c80ffd4462cc339316b77",
-  "previousHistory": "docs/dts-integration/SEN/history/ffa1ed9332176fd3301c80ffd4462cc339316b77.json",
-  "history": "docs/dts-integration/SEN/history/ef3c9ec6bd0d07d60b509d4c9568e9af46741bc7.json",
-  "historyBlob": "38a115bb52db1f86b42f3da318c8a950e4263b73",
+  "previousCandidate": "ef3c9ec6bd0d07d60b509d4c9568e9af46741bc7",
+  "previousHistory": "docs/dts-integration/SEN/history/ef3c9ec6bd0d07d60b509d4c9568e9af46741bc7.json",
+  "history": "docs/dts-integration/SEN/history/c4d834cb29b342a49f6fcd6e1dcb9ef6641196b2.json",
+  "historyBlob": "ba15fe8a254af5738c26ab3703c80339f70fd68c",
   "deltaCount": 2,
-  "deltaBlob": "d6dbf1f7968c47c4c8f445bfab6184605bf42989",
+  "deltaBlob": "ad053a0eb98284272984f5d6b09558d4c92e52d9",
   "cumulativePendingCount": 2,
   "receivedPreviousIn": "99297f1474177e9f9c850c6c1bf3e4f5367b43a0",
-  "scope": "V147 role traversal and persistent final-descriptor reentry; 12 suites 27742 checks",
+  "scope": "V148 role dispatch, root reentry, node budget and benchmark; 12 suites 27750 checks",
   "preservation": {
-    "manifest": "docs/dts-integration/SEN/carriers/ef3c9ec6bd0d07d60b509d4c9568e9af46741bc7/manifest.json",
-    "manifestBlob": "d6dbf1f7968c47c4c8f445bfab6184605bf42989",
+    "manifest": "docs/dts-integration/SEN/carriers/c4d834cb29b342a49f6fcd6e1dcb9ef6641196b2/manifest.json",
+    "manifestBlob": "ad053a0eb98284272984f5d6b09558d4c92e52d9",
     "historicalCarrier": "docs/dts-integration/SEN/carriers/v48-original-html-recovery/manifest.json",
     "historicalCarrierBlob": "baed38b0a517acb1afc6141d3b612d599c551544",
     "v46Archive": "DTS-SEN-V46-Gecmis-Kazanimlar-Kurtarma.zip",
@@ -31,16 +31,16 @@
     "v46Readback": "NOT_VERIFIED",
     "sourceManifest": "docs/sen-recovery/candidates/r68-r16/manifest.json",
     "sourceManifestBlob": "4449627aedcd25db80687b264ee0ae2b1b5d48bc",
-    "previousManifest": "docs/dts-integration/SEN/carriers/ffa1ed9332176fd3301c80ffd4462cc339316b77/manifest.json",
-    "previousManifestBlob": "e51b67b3b8a69b647e8bedbb9568f20809decc6e"
+    "previousManifest": "docs/dts-integration/SEN/carriers/ef3c9ec6bd0d07d60b509d4c9568e9af46741bc7/manifest.json",
+    "previousManifestBlob": "d6dbf1f7968c47c4c8f445bfab6184605bf42989"
   },
   "openGates": [
-    "V147 first-visit role traversal removes redundant role walk, neutral-role nodes skip role scan; second descriptor pass adds work; performance/heap not measured, no speed claim.",
-    "Persistent one-shot final descriptor mutation rejected; arbitrary coordinated Proxy/ABA and edits during last observation remain unobservable, trusted builtins, no atomic snapshot or physical authentication.",
-    "Node/descriptor-slot full load not tested; prior depth/aggregate array safeguards retained. Native Node/Windows/Edge, Q1–Q4, full regression/check/gate/package/CRC NOT_RUN.",
+    "V148 explicit evidence-role dispatch avoids empty role fallback allocations, leaf aliases skip edge scan, array index conversion once; no heap/GC measurement. Full model median 754->732 ms (5 paired runs), isolated admission median 5.4->5.7 ms (7 x 20, synthetic); no reliable overall speed claim.",
+    "Both descriptor passes retained. Root trap persistent mutation and shared sparse alias positive regressions. Coordinated Proxy/ABA or last observation mutation remains unobservable; trusted builtins, not atomic/physical authentication.",
+    "Production node cap 100000 accepted, 100001 rejected; isolated reduced node and descriptor slot cap 4/4 passed. Full production slot cap not run. Native Node/Windows/Edge, Q1–Q4, full regression/check/gate/package/CRC NOT_RUN.",
     "154 physical records open; V44/V46 and full Studio archive access, 23+23 mapping incomplete; active publication open."
   ],
-  "next": "V148 measure V147 timing and temporary allocations, optimize descriptor passes without weakening rejection, test resource limits and observable reentry, recover physical records, ANA intake and durable delivery; LOCKED.",
+  "next": "V149 prioritize physical gain recovery and measured admission hot-path optimization, full descriptor slot boundary, observable reentry, relevant regressions, ANA intake and durable delivery; LOCKED.",
   "incrementalDeltaCount": 2,
   "policy": {
     "note": "NİHAİ LOCKED governs; historical V1.1 superseded, not active.",
