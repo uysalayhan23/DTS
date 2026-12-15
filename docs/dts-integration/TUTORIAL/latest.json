@@ -4,18 +4,18 @@
   "owner": "1686 dersin kaynak temelli toplu geliştirilmesi",
   "status": "ADAY",
   "candidate": {
-    "commit": "542a46b2e1aef0d0723eda868c1d15ffbfbbef9d",
-    "tree": "9a999f19c50f1d47a2d4bd67c156c90a95d9221d",
-    "parent": "c89da53c13ca6c3f71a478561826ce8485a04c48"
+    "commit": "5b756d91f94baabc6089f07d803c080f07f14573",
+    "tree": "4457e1d4ae1140fb83c779decad805900810cb71",
+    "parent": "542a46b2e1aef0d0723eda868c1d15ffbfbbef9d"
   },
-  "history": "docs/dts-integration/TUTORIAL/history/542a46b2e1aef0d0723eda868c1d15ffbfbbef9d.json",
-  "historyBlob": "4ede0edfd5a7e1de2780be821376ae0f0d39b6dc",
-  "deltaCount": 91,
+  "history": "docs/dts-integration/TUTORIAL/history/5b756d91f94baabc6089f07d803c080f07f14573.json",
+  "historyBlob": "54b8ba8522a425fe201de9acefdd38e81a806b58",
+  "deltaCount": 92,
   "reportedUniqueDeveloped": 936,
   "actualSourceComparisonChangedCount": 936,
-  "previousCandidate": "c89da53c13ca6c3f71a478561826ce8485a04c48",
+  "previousCandidate": "542a46b2e1aef0d0723eda868c1d15ffbfbbef9d",
   "receivedIn": null,
-  "next": "B108: 10–20 new exact 341 remaining IDs; 1315 cumulative candidate IDs, 69 source layers, K0 and all historical gates, ANA intake, NİHAİ LOCKED.",
+  "next": "B109: 10–20 new exact 329 remaining IDs; 1327 candidate IDs, 70 source layers; outstanding gates and ANA intake.",
   "incrementalDeltaCount": 4,
   "previousReceivedIn": [
     "99297f1474177e9f9c850c6c1bf3e4f5367b43a0"
@@ -6718,6 +6718,78 @@
       }
     },
     "fullLoader": 69,
+    "native": "NOT_RUN"
+  },
+  "batch108": {
+    "ids": [
+      "motor-start-speed-outline-013",
+      "motor-start-speed-outline-014",
+      "motor-start-speed-outline-015",
+      "motor-start-speed-outline-016",
+      "motor-start-speed-outline-017",
+      "motor-start-speed-outline-019",
+      "motor-start-speed-outline-020",
+      "motor-start-speed-outline-021",
+      "motor-start-speed-outline-022",
+      "motor-start-speed-outline-024",
+      "motor-start-speed-outline-025",
+      "motor-start-speed-outline-026"
+    ],
+    "changedIds": [
+      "motor-start-speed-outline-013",
+      "motor-start-speed-outline-014",
+      "motor-start-speed-outline-015",
+      "motor-start-speed-outline-016",
+      "motor-start-speed-outline-017",
+      "motor-start-speed-outline-019",
+      "motor-start-speed-outline-020",
+      "motor-start-speed-outline-021",
+      "motor-start-speed-outline-022",
+      "motor-start-speed-outline-024",
+      "motor-start-speed-outline-025",
+      "motor-start-speed-outline-026"
+    ],
+    "supplementalCandidateCount": 12,
+    "cumulativeSupplementalCandidateCount": 391,
+    "combinedCandidateCount": 1327,
+    "remaining": 329,
+    "sourceBasedAcceptedIncrement": 0,
+    "carrier": "docs/dts-integration/TUTORIAL/carriers/5b756d91f94baabc6089f07d803c080f07f14573/6725af3f96952739c2707ffbc8af647904a8b1ff.blob",
+    "sourceBlob": "6725af3f96952739c2707ffbc8af647904a8b1ff",
+    "regressionBlob": "03a5f60b7c6925957040799b6a1990b50c718ee6",
+    "regressionCarrier": "docs/dts-integration/TUTORIAL/carriers/5b756d91f94baabc6089f07d803c080f07f14573/B108-regression.js",
+    "manifest": "docs/dts-integration/TUTORIAL/carriers/5b756d91f94baabc6089f07d803c080f07f14573/manifest.json",
+    "manifestBlob": "e8b7316344ffe7067eaf5e45fbf36ca9de8a43d5",
+    "previousHistory": "docs/dts-integration/TUTORIAL/history/542a46b2e1aef0d0723eda868c1d15ffbfbbef9d.json",
+    "previousHistoryBlob": "4ede0edfd5a7e1de2780be821376ae0f0d39b6dc",
+    "backlog": "docs/dts-integration/TUTORIAL/carriers/5b756d91f94baabc6089f07d803c080f07f14573/B108-backlog.json",
+    "backlogBlob": "0569d4d39de75e0229d607102955c7ee1a7b76ed",
+    "checks": {
+      "environment": "V8 full ordered 69 prior source layers + B108; micro-hints also executed",
+      "assertions": 1986,
+      "idealScenarios": 44,
+      "registryById": 1656,
+      "unchangedOther": 1644,
+      "priorBatchAPIIdentity": 103,
+      "fullSourceLayers": 70,
+      "loaderRuntime": "NOT_RUN",
+      "syntax": "mode/bootstrap/B108",
+      "native": "NOT_RUN",
+      "physical": "NOT_RUN",
+      "sourcePage": "NOT_RUN",
+      "fullProduct": "NOT_RUN",
+      "limitations": [
+        "DOL and Dahlander actual distinct topologies absent; ideal conceptual models, existing wiring unchanged",
+        "K0 historical behavior not separately exercised; prior gates retained",
+        "registry array/byId prior discrepancy unresolved",
+        "browser loader and full product not run"
+      ],
+      "ana": {
+        "candidate": "d683f111a8bbdd9d620fd95156f08c50c5748bfb",
+        "status": "B104–B108 intake not verified; B103 receipt in ANA latest"
+      }
+    },
+    "fullLoader": 70,
     "native": "NOT_RUN"
   }
 }

@@ -1,0 +1,21 @@
+{
+  "schema": "dts-reversible-loader-recipe-v1",
+  "order": [
+    {
+      "path": "dist/tutorial-mode.js",
+      "before": "await loadScript('tutorial-b107-motor-concepts-source.js?v=20261215-b107-1');",
+      "after": "await loadScript('tutorial-b107-motor-concepts-source.js?v=20261215-b107-1');await loadScript('tutorial-b108-motor-start-source.js?v=20261215-b108-1');if(![\"motor-start-speed-outline-013\",\"motor-start-speed-outline-014\",\"motor-start-speed-outline-015\",\"motor-start-speed-outline-016\",\"motor-start-speed-outline-017\",\"motor-start-speed-outline-019\",\"motor-start-speed-outline-020\",\"motor-start-speed-outline-021\",\"motor-start-speed-outline-022\",\"motor-start-speed-outline-024\",\"motor-start-speed-outline-025\",\"motor-start-speed-outline-026\"].every(id=>L?.byId?.[id]?.batch108Practice?.version==='B108'))throw Error('Öğretici B108 kaynak katmanı eksik');"
+    },
+    {
+      "path": "dist/tutorial-bootstrap.js",
+      "before": "tutorial-mode.js?v=20261215-b107-1",
+      "after": "tutorial-mode.js?v=20261215-b108-1"
+    },
+    {
+      "path": "dist/index.html",
+      "before": "tutorial-bootstrap.js?rev=20261215-b107-1",
+      "after": "tutorial-bootstrap.js?rev=20261215-b108-1"
+    }
+  ],
+  "note": "ANA only reversible runtime adaptation"
+}
