@@ -4,23 +4,23 @@
   "owner": "Güvenlik sistemleri akademisi ve runtime",
   "status": "ADAY",
   "candidate": {
-    "commit": "736581fef95e52469128afe27b40e384e2363f63",
-    "tree": "9deba568ac7e416dd52af0da42b22f8f3c293d87",
-    "parent": "97527366b9745d9047b0a083ff894228441bdf4f"
+    "commit": "1d1cd0b672f7fbc898602a48fa7077ed60dfa6a6",
+    "tree": "2a6e77c699aa62aebc88449a00bf60e8a7809a01",
+    "parent": "736581fef95e52469128afe27b40e384e2363f63"
   },
-  "history": "docs/dts-integration/SEC/history/736581fef95e52469128afe27b40e384e2363f63.json",
-  "historyBlob": "825e79b215e6735ac26463e4517e7f47685d4433",
-  "deltaCount": 132,
+  "history": "docs/dts-integration/SEC/history/1d1cd0b672f7fbc898602a48fa7077ed60dfa6a6.json",
+  "historyBlob": "3ca64e40a589a12df1a14d47f4284e6de365ae4e",
+  "deltaCount": 134,
   "base": {
     "commit": "762ba4eb1320c2cb7872257cf711b033be85d235",
     "tree": "8b752f592dccf10530cbe4873db30c9eff61c26d"
   },
   "receivedIn": null,
-  "next": "Native inherited IDL handler rollback and safe recovery without foreign setter calls; transaction observed ABA remaining last-read boundaries; actual populated model/live-art/subpanels and native DOM receipt; generated input ownership, remaining targeted regression, R27 exact recovery, ANA semantic reconciliation; full/native gates.",
+  "next": "Remaining observed ABA final descriptor/prototype boundaries and generated input ownership; real model running populated render and remaining actual subpanels; native full application Windows/Edge/file:// and broader regression; R27 exact recovery, ANA three-way intake, Library storage retry and full gates.",
   "preservation": {
     "archive": null,
     "sha256": null,
-    "locator": "132 cumulative exact paths; 132 old anchors verified on pinned main; three new exact carriers; old history and superseded carriers retained",
+    "locator": "134 cumulative exact paths; 132 old anchors verified on pinned main; four new exact carriers; old history and superseded carriers retained",
     "manifest": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/manifest.json",
     "manifestBlob": "d0915979c471d95ef024dc52e68fe559a8bf1f06",
     "anchors": [
@@ -266,8 +266,8 @@
       },
       {
         "path": "dist/security-studio.js",
-        "sha": "cbc82de749c74b056bc5c5d9d88e90f17f16562b",
-        "anchor": "docs/dts-integration/SEC/carriers/736581fef95e52469128afe27b40e384e2363f63/cbc82de749c74b056bc5c5d9d88e90f17f16562b.blob"
+        "sha": "04e23a2aea40a6504d89124235bb8efbc52585e2",
+        "anchor": "docs/dts-integration/SEC/carriers/1d1cd0b672f7fbc898602a48fa7077ed60dfa6a6/04e23a2aea40a6504d89124235bb8efbc52585e2.blob"
       },
       {
         "path": "dist/security-transfer-lab.js",
@@ -491,8 +491,8 @@
       },
       {
         "path": "tests/security-fire-binding-transaction.test.cjs",
-        "sha": "0a2e5f5cddcd99ecaddc7ebbe6dedd6bdfa1d5fc",
-        "anchor": "docs/dts-integration/SEC/carriers/736581fef95e52469128afe27b40e384e2363f63/0a2e5f5cddcd99ecaddc7ebbe6dedd6bdfa1d5fc.blob"
+        "sha": "43a587533b67209e653c7911b128e47af762cd75",
+        "anchor": "docs/dts-integration/SEC/carriers/1d1cd0b672f7fbc898602a48fa7077ed60dfa6a6/43a587533b67209e653c7911b128e47af762cd75.blob"
       },
       {
         "path": "tests/security-fire-conventional-integrity.test.cjs",
@@ -555,6 +555,11 @@
         "anchor": "docs/dts-integration/SEC/carriers/81c046e4677cdaee0f47f61a100bd32350226bc9/225f0d5bf9b747d15de7697db4ed3b99b7d4d931.blob"
       },
       {
+        "path": "tests/security-fire-native-binding-recovery.browser.js",
+        "sha": "6945dabf9aef5890a560a2984f87ea22cefa700b",
+        "anchor": "docs/dts-integration/SEC/carriers/1d1cd0b672f7fbc898602a48fa7077ed60dfa6a6/6945dabf9aef5890a560a2984f87ea22cefa700b.blob"
+      },
+      {
         "path": "tests/security-fire-palette-live-crosshost.test.cjs",
         "sha": "9c09ec7e9889c64a43d3e4ccd175782b4ddc9ecb",
         "anchor": "docs/dts-integration/SEC/carriers/11f0461633a8d79623343c86149aa59df609d590/9c09ec7e9889c64a43d3e4ccd175782b4ddc9ecb.blob"
@@ -593,6 +598,11 @@
         "path": "tests/security-fire-prototype-pointer-boundary.test.cjs",
         "sha": "5dff27a1a1a66125d15ffd4902cd492dfc93ca48",
         "anchor": "docs/dts-integration/SEC/carriers/5e04e5c2990f9d270f288f569705a047c6115da7/5dff27a1a1a66125d15ffd4902cd492dfc93ca48.blob"
+      },
+      {
+        "path": "tests/security-fire-real-model-receipt.test.cjs",
+        "sha": "fab57ee3b167fcf60a239f3fb481a8e46bf6d752",
+        "anchor": "docs/dts-integration/SEC/carriers/1d1cd0b672f7fbc898602a48fa7077ed60dfa6a6/fab57ee3b167fcf60a239f3fb481a8e46bf6d752.blob"
       },
       {
         "path": "tests/security-fire-reset-protected-import.test.cjs",
@@ -690,22 +700,27 @@
     "incrementalAnchors": [
       {
         "path": "dist/security-studio.js",
-        "sha": "cbc82de749c74b056bc5c5d9d88e90f17f16562b",
-        "anchor": "docs/dts-integration/SEC/carriers/736581fef95e52469128afe27b40e384e2363f63/cbc82de749c74b056bc5c5d9d88e90f17f16562b.blob"
+        "sha": "04e23a2aea40a6504d89124235bb8efbc52585e2",
+        "anchor": "docs/dts-integration/SEC/carriers/1d1cd0b672f7fbc898602a48fa7077ed60dfa6a6/04e23a2aea40a6504d89124235bb8efbc52585e2.blob"
       },
       {
         "path": "tests/security-fire-binding-transaction.test.cjs",
-        "sha": "0a2e5f5cddcd99ecaddc7ebbe6dedd6bdfa1d5fc",
-        "anchor": "docs/dts-integration/SEC/carriers/736581fef95e52469128afe27b40e384e2363f63/0a2e5f5cddcd99ecaddc7ebbe6dedd6bdfa1d5fc.blob"
+        "sha": "43a587533b67209e653c7911b128e47af762cd75",
+        "anchor": "docs/dts-integration/SEC/carriers/1d1cd0b672f7fbc898602a48fa7077ed60dfa6a6/43a587533b67209e653c7911b128e47af762cd75.blob"
       },
       {
-        "path": "tests/security-fire-special-quarantine.test.cjs",
-        "sha": "9084d2fbc3554d27e71345494d2ec6440e167637",
-        "anchor": "docs/dts-integration/SEC/carriers/736581fef95e52469128afe27b40e384e2363f63/9084d2fbc3554d27e71345494d2ec6440e167637.blob"
+        "path": "tests/security-fire-native-binding-recovery.browser.js",
+        "sha": "6945dabf9aef5890a560a2984f87ea22cefa700b",
+        "anchor": "docs/dts-integration/SEC/carriers/1d1cd0b672f7fbc898602a48fa7077ed60dfa6a6/6945dabf9aef5890a560a2984f87ea22cefa700b.blob"
+      },
+      {
+        "path": "tests/security-fire-real-model-receipt.test.cjs",
+        "sha": "fab57ee3b167fcf60a239f3fb481a8e46bf6d752",
+        "anchor": "docs/dts-integration/SEC/carriers/1d1cd0b672f7fbc898602a48fa7077ed60dfa6a6/fab57ee3b167fcf60a239f3fb481a8e46bf6d752.blob"
       }
     ]
   },
-  "incrementalDeltaCount": 3,
-  "previousCandidate": "97527366b9745d9047b0a083ff894228441bdf4f",
+  "incrementalDeltaCount": 4,
+  "previousCandidate": "736581fef95e52469128afe27b40e384e2363f63",
   "previousReceivedIn": null
 }
