@@ -1,0 +1,151 @@
+{
+  "schema": "dts-tutorial-carrier-v1",
+  "candidate": {
+    "commit": "e65e77805a6ea483b9924c107db2d51d9bc20676",
+    "tree": "171a322f31ee047522d9a1b285620a14f1514571",
+    "parent": "812cd4c12518f4c91ab79f7713f5c771acaec3fe"
+  },
+  "incrementalDelta": [
+    {
+      "path": "dist/tutorial-b110-special-motor-source.js",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "593aa4d7573659704999882294429ff67d865be8"
+      },
+      "liveAtHandoff": null,
+      "mergeState": "EXACT_SPECIALIST_SOURCE",
+      "carrier": "docs/dts-integration/TUTORIAL/carriers/e65e77805a6ea483b9924c107db2d51d9bc20676/593aa4d7573659704999882294429ff67d865be8.blob"
+    },
+    {
+      "path": "dist/tutorial-mode.js",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "081696f7aac0e82b59fdda0ff15729cd01b8794a"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "04544b8909d6f51abf323f33622d0538aad26ce9"
+      },
+      "liveAtHandoff": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "e646b041fd10ed77969b2259ec463255abb8c9ae"
+      },
+      "mergeState": "REQUIRES_ANA_REVERSIBLE_LOADER_ADAPTATION",
+      "carrier": "docs/dts-integration/TUTORIAL/carriers/e65e77805a6ea483b9924c107db2d51d9bc20676/04544b8909d6f51abf323f33622d0538aad26ce9.blob"
+    },
+    {
+      "path": "dist/tutorial-bootstrap.js",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "081d4193378c79d7795bad703b60008851baadb2"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "0fefb748d27741775a0421acfc706e9d0db53d27"
+      },
+      "liveAtHandoff": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "686ab8940ebe9307247b9a3be8c221fa003ffb30"
+      },
+      "mergeState": "REQUIRES_ANA_REVERSIBLE_LOADER_ADAPTATION",
+      "carrier": "docs/dts-integration/TUTORIAL/carriers/e65e77805a6ea483b9924c107db2d51d9bc20676/0fefb748d27741775a0421acfc706e9d0db53d27.blob"
+    },
+    {
+      "path": "dist/index.html",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "18aeb66229dc5eedc48cbb7b49d784c47ee8574b"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "c45cefd49cb0080e2eac409bdf49ba5b63dd9178"
+      },
+      "liveAtHandoff": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "185947c7cd585b55516cce1352a1a0692db54fdf"
+      },
+      "mergeState": "REQUIRES_ANA_REVERSIBLE_LOADER_ADAPTATION",
+      "carrier": "docs/dts-integration/TUTORIAL/carriers/e65e77805a6ea483b9924c107db2d51d9bc20676/c45cefd49cb0080e2eac409bdf49ba5b63dd9178.blob"
+    }
+  ],
+  "source": {
+    "path": "dist/tutorial-b110-special-motor-source.js",
+    "after": "593aa4d7573659704999882294429ff67d865be8",
+    "carrier": "docs/dts-integration/TUTORIAL/carriers/e65e77805a6ea483b9924c107db2d51d9bc20676/593aa4d7573659704999882294429ff67d865be8.blob"
+  },
+  "backlog": {
+    "path": "docs/dts-integration/TUTORIAL/carriers/e65e77805a6ea483b9924c107db2d51d9bc20676/B110-backlog.json",
+    "blob": "7fcfdf15dfd876f2d3943fd47c788d6e7dba0600",
+    "previous": 317,
+    "remaining": 305
+  },
+  "loaderRecipe": {
+    "path": "docs/dts-integration/TUTORIAL/carriers/e65e77805a6ea483b9924c107db2d51d9bc20676/loader-recipes.json",
+    "blob": "91b344a19a89483fef7af366e7aa62c84726e82b"
+  },
+  "regression": {
+    "path": "docs/dts-integration/TUTORIAL/carriers/e65e77805a6ea483b9924c107db2d51d9bc20676/B110-regression.js",
+    "blob": "b3989590be5e943902d93a91abd6e78a1eb00639",
+    "execution": {
+      "environment": "V8 actual ordered 71 previous source layers + B110; micro-hints also executed; stored regression source evaluated",
+      "assertions": 2006,
+      "idealScenarios": 42,
+      "registryById": 1656,
+      "unchangedOther": 1644,
+      "priorBatchAPIIdentity": 127,
+      "fullSourceLayers": 72,
+      "loaderRuntime": "NOT_RUN",
+      "syntax": "mode/bootstrap/B110",
+      "native": "NOT_RUN",
+      "physical": "NOT_RUN",
+      "sourcePage": "NOT_RUN",
+      "fullProduct": "NOT_RUN",
+      "limitations": [
+        "Existing drawing retained; independent auxiliary winding and synchronous motor topology not verified, ideal conceptual models only; mismatch explicitly labeled",
+        "K0 separate behavior and earlier open gates retained",
+        "1655 array/byId discrepancy unresolved",
+        "browser loader/full product not run"
+      ],
+      "ana": {
+        "candidate": "99e9c73a7922e49f14161506bffb97cbaf927f46",
+        "status": "B108/B109 receipt absent at pinned initial head; B110 independent intake pending; B104–B107 scope not reverified"
+      }
+    }
+  },
+  "previousManifest": "docs/dts-integration/TUTORIAL/carriers/812cd4c12518f4c91ab79f7713f5c771acaec3fe/manifest.json",
+  "baseExactBundles": [
+    "ff7f31f0e99b26d0857570fe7f8daa558e18295f",
+    "69a8c81745cb4b607c5c7b639f64780ce2322918",
+    "06d80b3d9ba77e4e39d48b7bc98f177cd437df7f",
+    "5b9101652d922859258637fe3f829ac30f2d7a52"
+  ],
+  "additionalExactBundle": {
+    "path": "docs/dts-integration/TUTORIAL/carriers/e65e77805a6ea483b9924c107db2d51d9bc20676/B100-B109-exact-bundle.json",
+    "blob": "f5f9bb5cd0fd668c34b526066d9da3700783536a",
+    "rows": 11
+  },
+  "native": "NOT_RUN",
+  "physical": "NOT_RUN",
+  "browser": "NOT_RUN",
+  "anaIntake": {
+    "candidate": "99e9c73a7922e49f14161506bffb97cbaf927f46",
+    "status": "B108/B109 receipt absent at pinned initial head; B110 independent intake pending; B104–B107 scope not reverified"
+  },
+  "locked": {
+    "fileId": "file_00000000663c821088f5f8f001d06b44",
+    "bytes": 13833,
+    "sha256": "33410d52eb6ae24d4633322521d34d70c772e3b09e8c2f8ba1ecdac3bbe3ea57",
+    "rawVerification": "previous B109 verified; B110 transfer raw check separate"
+  }
+}
