@@ -4,28 +4,28 @@
   "owner": "Fiziksel ölçüler, terminal geometrisi, kütüphane ve çalışma uzayı oranları",
   "status": "ADAY",
   "candidate": {
-    "commit": "0480484cb8c57c0c19bca659f9ae8eceae230be2",
-    "tree": "2879f2c2e90390ecc6bea34ee04c336f23e403ed",
-    "parent": "b82bf5d4e172596f2a2820011cd4c84fa9c038fb"
+    "commit": "65f80bdb1b0c859f74bbcc267939adeffefb4dc0",
+    "tree": "71380634e609013795a209d3c80e076293ba8e43",
+    "parent": "0480484cb8c57c0c19bca659f9ae8eceae230be2"
   },
   "base": {
     "commit": "b2c7d6534a0427d99fafa1db155d1d89fbbb820f",
     "tree": "076cd1de72c66111366f3b4627f65e412ffe80f4"
   },
-  "history": "docs/dts-integration/SCALE/history/0480484cb8c57c0c19bca659f9ae8eceae230be2.json",
-  "historyBlob": "d3f13f723160f3a2650dfc8a37e16c5c502726c5",
-  "previousCandidate": "b82bf5d4e172596f2a2820011cd4c84fa9c038fb",
-  "previousHistory": "docs/dts-integration/SCALE/history/b82bf5d4e172596f2a2820011cd4c84fa9c038fb.json",
+  "history": "docs/dts-integration/SCALE/history/65f80bdb1b0c859f74bbcc267939adeffefb4dc0.json",
+  "historyBlob": "cf80a520196c68e2c6a9ebec8e051447767dbee0",
+  "previousCandidate": "0480484cb8c57c0c19bca659f9ae8eceae230be2",
+  "previousHistory": "docs/dts-integration/SCALE/history/0480484cb8c57c0c19bca659f9ae8eceae230be2.json",
   "deltaCount": 14,
   "delta": {
-    "path": "docs/dts-integration/SCALE/carriers/0480484cb8c57c0c19bca659f9ae8eceae230be2/manifest.json",
-    "blob": "1f85475c5e1e4aa60336d37f4ac58f76c62d197b"
+    "path": "docs/dts-integration/SCALE/carriers/65f80bdb1b0c859f74bbcc267939adeffefb4dc0/manifest.json",
+    "blob": "b7eed3e54a0337b7a9744cdc2ddc0792cc88dfd2"
   },
   "preservation": {
-    "manifest": "docs/dts-integration/SCALE/carriers/0480484cb8c57c0c19bca659f9ae8eceae230be2/manifest.json",
-    "previousManifest": "docs/dts-integration/SCALE/carriers/b82bf5d4e172596f2a2820011cd4c84fa9c038fb/manifest.json",
-    "scope": "14 cumulative exact entries; 14 prior anchors verified on pinned b066ef8b2a7395f1c88314d15d9d50cbd1fef2cd; one source update; previous history retained."
+    "manifest": "docs/dts-integration/SCALE/carriers/65f80bdb1b0c859f74bbcc267939adeffefb4dc0/manifest.json",
+    "previousManifest": "docs/dts-integration/SCALE/carriers/0480484cb8c57c0c19bca659f9ae8eceae230be2/manifest.json",
+    "scope": "14 cumulative entries; 14 prior anchors exact on pinned 461ae86799ee5710b8fa4dbc2810bf7237b3d142; one source update; prior history retained."
   },
-  "scope": "B180: independent Rittal SK 3245.500 high-flow standard EC fan. Actual manual p12–13 images and TR catalogue HTML; nominal 323×323 mm, T1 25/T2 130.5 mm, cutout 292×292 mm, family Ø4.5/pitch 302 mm, 3 Nm, >2.5 mm wall conditional +1 mm each side per template. 200–240 V, 165 W, 1.33 A, 4 A prefuse, 72 dBA; 890/1125 m3/h; outlet 3243200. IP51/52/56 conditional; IP52 manual pleated filter vs catalogue pleated+absorber mat, no equivalence. Distinct B179, EMC and low voltage variants. Eight new TR/EN metrics; prior 127 exact, 223/223 targeted V8 PASS. No physical mounting/fit/terminal/installed IP/EMC/fabrication/native/full credit.",
-  "next": "B181 independent manufacturer-backed geometry or evidenced historical recovery; ANA B177–B180, terminal consistency, native/full/package gates open. LOCKED."
+  "scope": "B181: Rittal SK 3245.510 independent 100–130 V AC EC fan; actual manual p12–13 images, TR catalogue HTML. 323×323, T1 25/T2 130.5, cutout 292×292 mm; family Ø4.5/pitch 302 mm, 3 Nm, >2.5 mm wall +1 mm each side per template. 165 W, 2.1 A, 6 A documented prefuse, 890/1125 m3/h; outlet 3243200. Manual-only pleated outlet 930/1060; IP52 manual pleated vs catalogue pleated+absorber mat, no equivalence. May 2024 cover revision without terminal coordinates. Same nominal dimensions as B180, different voltage, no interchangeability. Eight new TR/EN metrics; prior 135 exact; 252/252 V8 PASS. No mounting/fit/terminal/installed IP/EMC/fabrication/native/full credit.",
+  "next": "B182 independent manufacturer-backed geometry or evidenced historical recovery; ANA B177–B181, terminal consistency, native/full/package gates open. LOCKED."
 }
