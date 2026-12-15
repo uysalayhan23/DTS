@@ -772,6 +772,36 @@
     }
   ],
   "latestLaneIntake": {
+    "source": "836632a3b2166ce2d216d285e79cb3400cae348a",
+    "candidate": "35b8a829cdf1efc1f3fd98de2c098dc57dba3732",
+    "history": "docs/dts-integration/ANA/history/35b8a829cdf1efc1f3fd98de2c098dc57dba3732.json",
+    "exact": 4,
+    "adapted": 0,
+    "anchors": [
+      {
+        "path": "dist/security-studio-model.js",
+        "sha": "1fc32db3892ef52f8d9dab1e56a66b2250a4674d",
+        "anchor": "docs/dts-integration/ANA/carriers/35b8a829cdf1efc1f3fd98de2c098dc57dba3732/1fc32db3892ef52f8d9dab1e56a66b2250a4674d.blob"
+      },
+      {
+        "path": "dist/security-studio.js",
+        "sha": "a28021917f95d44ef52f40531a69d5e3add82419",
+        "anchor": "docs/dts-integration/ANA/carriers/35b8a829cdf1efc1f3fd98de2c098dc57dba3732/a28021917f95d44ef52f40531a69d5e3add82419.blob"
+      },
+      {
+        "path": "tests/security-fire-managed-descriptor-performance.test.cjs",
+        "sha": "dd53690a4e162af0293b81b44ca421865f217786",
+        "anchor": "docs/dts-integration/ANA/carriers/35b8a829cdf1efc1f3fd98de2c098dc57dba3732/dd53690a4e162af0293b81b44ca421865f217786.blob"
+      },
+      {
+        "path": "tests/security-pause-persistent-lifecycle.test.cjs",
+        "sha": "d560697b034386ade24c44f703ec7680f2314b35",
+        "anchor": "docs/dts-integration/ANA/carriers/35b8a829cdf1efc1f3fd98de2c098dc57dba3732/d560697b034386ade24c44f703ec7680f2314b35.blob"
+      }
+    ],
+    "scope": "ANA 741 SEC 12-commit cumulative exact intake: four replacements, 139/139 final source identities and 139/139 specialist anchors verified, eight original V8 suites 70/70 callbacks and 301/301 assertions. No new 25 ms timing claim. R27 exact voice speaker absent in pinned candidate/main tree; original recovery and shared variant reconciliation open. Native/full/package/publication NOT_RUN."
+  },
+  "previousLaneIntake": {
     "source": "3a34656e506f1a552c54946616288d322143faaa",
     "sources": {
       "LAB": "b3e574e08da79fad10e8ff4c012796bae6711d49",
@@ -804,25 +834,5 @@
       }
     ],
     "scope": "ANA 740: closes ANA 739 supplemental LAB intake, 116/116 synthetic callbacks, 1509 assertion calls (1507 distinct); SEN V149–V153 2 exact cumulative replacements, 642/642 independent synthetic assertions; R57 archive SHA256/CRC and 6/6 existing ANA source identities verified, no duplicate recovery credit. Remaining SEN 11 specialist suites not independently rerun; native/full/package/physical publication open."
-  },
-  "previousLaneIntake": {
-    "source": "f72dd84ff573d237cf0ee310f82ef0f3472a845b",
-    "candidate": "a3f1bf58f77fd54cdc6fb43256f7205293ac2767",
-    "history": "docs/dts-integration/ANA/history/a3f1bf58f77fd54cdc6fb43256f7205293ac2767.json",
-    "exact": 0,
-    "adapted": 2,
-    "anchors": [
-      {
-        "path": "dist/lab-k4/education/edu15-r12.html",
-        "sha": "6ddaf8e96c31f1f08071d623f4d4a849d224e039",
-        "anchor": "docs/dts-integration/ANA/carriers/a3f1bf58f77fd54cdc6fb43256f7205293ac2767/6ddaf8e96c31f1f08071d623f4d4a849d224e039.blob"
-      },
-      {
-        "path": "tests/tutorial-labs-edu15-r12-workshop-internal.test.cjs",
-        "sha": "5642db54aa5bf2a746f0afc64c83c46992500b7d",
-        "anchor": "docs/dts-integration/ANA/carriers/a3f1bf58f77fd54cdc6fb43256f7205293ac2767/5642db54aa5bf2a746f0afc64c83c46992500b7d.blob"
-      }
-    ],
-    "scope": "ANA 739 LAB cumulative exact dynamic and magnetics payload replacement, preserving three unchanged payloads and ANA outer HTML; eight specialist test callbacks appended preserving prior ANA assertion adaptation. 114/114 callbacks, 1490 executed assertions including repeated two top-level checks in three groups (1486 distinct); initial single batch timeout excluded. Actual V8 synthetic DOM; launch blob already exact, not rerun. Recursive operating/magnetic/causal/comparison reads, relocated control, motor energy detached-control and nested render, causal retirement reentry. Bounded render drain and teardown visual cleanup still pending, historical R11/R12 variants retained not individually reread; native/full/launch/physical publication open."
   }
 }
