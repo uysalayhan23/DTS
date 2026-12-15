@@ -1,0 +1,217 @@
+{
+  "schema": "dts-sen-carrier-v1",
+  "candidate": {
+    "commit": "ffa1ed9332176fd3301c80ffd4462cc339316b77",
+    "tree": "92b661e77521a6b292b2e7dcffe737e2f321adef",
+    "parent": "0fa4f8713c3812ad37f0621639c5639dde81323a"
+  },
+  "base": {
+    "commit": "0fa4f8713c3812ad37f0621639c5639dde81323a",
+    "tree": "c0fdb8b9db72a340f02984bd445ad489c61ba99f"
+  },
+  "entries": [
+    {
+      "path": "dist/sensor-lab-sen14r23-model.js",
+      "before": {
+        "sha": "fbaac66b1b88cf35d913c115176171f89a4f6a5e",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "feb7847534b9ae730c895787b20b7463272b1003",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anchor": "docs/dts-integration/SEN/carriers/ffa1ed9332176fd3301c80ffd4462cc339316b77/feb7847534b9ae730c895787b20b7463272b1003.blob",
+      "sha256": "21d9d179b89958472be2614d84613220a3b5f987c623b5c26fa446eb76f56c5b"
+    },
+    {
+      "path": "tests/sensor-lab-sen14r23-subsequent-ownership.test.cjs",
+      "before": {
+        "sha": "8932e18566307d90a0cdb4e479de2041fecec572",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "270fa334d62444302cd8fb77cc01966a19b75bf3",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anchor": "docs/dts-integration/SEN/carriers/ffa1ed9332176fd3301c80ffd4462cc339316b77/270fa334d62444302cd8fb77cc01966a19b75bf3.blob",
+      "sha256": "5d7915285255cfee2325328f27a26d727a8909f1e30024094e414c8b86d4b6b1"
+    }
+  ],
+  "incremental": [
+    {
+      "path": "dist/sensor-lab-sen14r23-model.js",
+      "before": {
+        "sha": "fbaac66b1b88cf35d913c115176171f89a4f6a5e",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "feb7847534b9ae730c895787b20b7463272b1003",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anchor": "docs/dts-integration/SEN/carriers/ffa1ed9332176fd3301c80ffd4462cc339316b77/feb7847534b9ae730c895787b20b7463272b1003.blob",
+      "sha256": "21d9d179b89958472be2614d84613220a3b5f987c623b5c26fa446eb76f56c5b"
+    },
+    {
+      "path": "tests/sensor-lab-sen14r23-subsequent-ownership.test.cjs",
+      "before": {
+        "sha": "8932e18566307d90a0cdb4e479de2041fecec572",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "270fa334d62444302cd8fb77cc01966a19b75bf3",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anchor": "docs/dts-integration/SEN/carriers/ffa1ed9332176fd3301c80ffd4462cc339316b77/270fa334d62444302cd8fb77cc01966a19b75bf3.blob",
+      "sha256": "5d7915285255cfee2325328f27a26d727a8909f1e30024094e414c8b86d4b6b1"
+    }
+  ],
+  "incrementalCount": 2,
+  "cumulativePendingCount": 2,
+  "previousReceipt": "0fa4f8713c3812ad37f0621639c5639dde81323a",
+  "pendingBase": {
+    "commit": "0fa4f8713c3812ad37f0621639c5639dde81323a",
+    "tree": "c0fdb8b9db72a340f02984bd445ad489c61ba99f"
+  },
+  "previousManifest": "docs/dts-integration/SEN/carriers/0fa4f8713c3812ad37f0621639c5639dde81323a/manifest.json",
+  "anaIntake": {
+    "candidate": "99f94640ef52bb8ca63d50fd564f4c633905dd45",
+    "tree": "4ae4477e211c87ca7e984cf4c11f3812013bba51",
+    "receipt": "0fa4f8713c3812ad37f0621639c5639dde81323a",
+    "previousExact": 3,
+    "exact": 0,
+    "total": 2,
+    "actual": [
+      {
+        "path": "dist/sensor-lab-sen14r23-model.js",
+        "sha": "fbaac66b1b88cf35d913c115176171f89a4f6a5e"
+      },
+      {
+        "path": "tests/sensor-lab-sen14r23-subsequent-ownership.test.cjs",
+        "sha": "8932e18566307d90a0cdb4e479de2041fecec572"
+      }
+    ]
+  },
+  "policy": {
+    "note": "NİHAİ LOCKED governs; historical V1.1 superseded, not active.",
+    "sha256": "33410d52eb6ae24d4633322521d34d70c772e3b09e8c2f8ba1ecdac3bbe3ea57",
+    "bytes": 13833
+  },
+  "verification": {
+    "suites": [
+      {
+        "path": "tests/sensor-lab-sen14r23-subsequent-ownership.test.cjs",
+        "checks": 488
+      },
+      {
+        "path": "tests/sensor-lab-sen14r23-late-numeric-replay.test.cjs",
+        "checks": 62
+      },
+      {
+        "path": "tests/sensor-lab-sen14r23-terminal-ui-collision.test.cjs",
+        "checks": 48
+      },
+      {
+        "path": "tests/sensor-lab-sen14r23-post-decision-evidence.test.cjs",
+        "checks": 32
+      },
+      {
+        "path": "tests/sensor-lab-sen14r23-terminal-chronology.test.cjs",
+        "checks": 128
+      },
+      {
+        "path": "tests/sensor-lab-sen14r23-variant-integrity.test.cjs",
+        "checks": 36
+      },
+      {
+        "path": "tests/sensor-lab-sen14r23-source-metadata.test.cjs",
+        "checks": 246
+      },
+      {
+        "path": "tests/sensor-lab-sen14r23-structure-guard.test.cjs",
+        "checks": 290
+      },
+      {
+        "path": "tests/sensor-lab-sen14r23-evidence-integrity.test.cjs",
+        "checks": 4306
+      },
+      {
+        "path": "tests/sensor-lab-sen14r23-packet-input.test.cjs",
+        "checks": 2237
+      },
+      {
+        "path": "tests/sensor-lab-sen14r23-schedule-ownership.test.cjs",
+        "checks": 11330
+      },
+      {
+        "path": "tests/sensor-lab-sen14r23-source-evidence.test.cjs",
+        "checks": 8535
+      }
+    ],
+    "coreAssertions": 27738,
+    "red": "V145 failed new expanded fixture. Intermediate V146 472 PASS then aggregate sparse/aliased depth RED; final 488 PASS.",
+    "method": "Exact source V8 CommonJS synthetic DOM/fs/path/assert adapters; source-evidence adapter count, others suite counts. Syntax PASS. Final expanded suite exact code before blob upload, remaining suites final exact commit. Development 16/180358 and 16/182810; final regressions 19/177694,19/177718,19/182740; measurement 15/206050. V145 Library prior 30048 bytes SHA256 81f2bc97386efa0deb30215969ea51e3d7b5e89eed6dbb208767b702c0974d76; LOCKED 13833 bytes exact.",
+    "measurement": {
+      "fixture": {
+        "runsPerVersion": 5,
+        "normal": true
+      },
+      "v145": {
+        "baselineArrayAllocations": [
+          2275,
+          2275,
+          2275,
+          2275,
+          2275
+        ],
+        "admissionMedianMs": 13,
+        "totalMedianMs": 663,
+        "pass": 5
+      },
+      "v146": {
+        "baselineArrayAllocations": [
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "admissionMedianMs": 18,
+        "totalMedianMs": 674,
+        "pass": 5
+      },
+      "note": "Instrumented baseline array construction sites only, not overall allocation/heap; exact final decisions/terminal JSON parity in compared fixtures; total includes instrumentation."
+    },
+    "newCases": [
+      "Source-wide flat descriptor value inventory, all normal reads after inventory, one global descriptor recheck",
+      "Nested alias-role omission validation",
+      "Cross-record mutation in both directions",
+      "Aggregate sparse-array logical capacity and aliased path depth"
+    ],
+    "limitations": [
+      "Independent V44/V46 and full Studio archive unavailable; 23+23 mapping incomplete, 240 catalog, 154 physical records open",
+      "Native Node/Windows/Edge, Q1–Q4, full regression/check/gate/package/CRC NOT_RUN; remaining suites not claimed",
+      "Source-wide descriptor inventory precedes ordinary reads and global descriptor-only recheck; coordinated traps, invisible ABA, mutation during initial inventory or final recheck, trusted builtins and cross-source provenance remain open. Non-ledger diagnostic descendants not copied. No physical/cryptographic authentication.",
+      "Depth 64, node 100000, descriptor slots 1000000, per-array and aggregate logical array slots 1000000. Depth/array and aggregate sparse capacity tests passed; node/descriptor-slot cap full load not tested. Conservative source-wide untimed rejection.",
+      "Baseline array sites reduced 2275 to 3; additional inventory/role metadata not counted; admission time 13 to 18 ms, total 663 to 674 ms; no general memory or speed claim.",
+      "ANA V145 received 3/3 exact; V146 two pending; active publication open"
+    ]
+  },
+  "openGates": [
+    "Independent V44/V46 and full Studio archive unavailable; 23+23 mapping incomplete, 240 catalog, 154 physical records open",
+    "Native Node/Windows/Edge, Q1–Q4, full regression/check/gate/package/CRC NOT_RUN; remaining suites not claimed",
+    "Source-wide descriptor inventory precedes ordinary reads and global descriptor-only recheck; coordinated traps, invisible ABA, mutation during initial inventory or final recheck, trusted builtins and cross-source provenance remain open. Non-ledger diagnostic descendants not copied. No physical/cryptographic authentication.",
+    "Depth 64, node 100000, descriptor slots 1000000, per-array and aggregate logical array slots 1000000. Depth/array and aggregate sparse capacity tests passed; node/descriptor-slot cap full load not tested. Conservative source-wide untimed rejection.",
+    "Baseline array sites reduced 2275 to 3; additional inventory/role metadata not counted; admission time 13 to 18 ms, total 663 to 674 ms; no general memory or speed claim.",
+    "ANA V145 received 3/3 exact; V146 two pending; active publication open"
+  ],
+  "next": "V147 optimize source-wide inventory/role verification latency and total temporary metadata allocation; initial/final descriptor trap reentry and observable ABA boundaries, budget boundary tests, source-local diagnostics, relevant regressions, recovery, ANA intake; LOCKED.",
+  "manifestBlob": "e51b67b3b8a69b647e8bedbb9568f20809decc6e"
+}
