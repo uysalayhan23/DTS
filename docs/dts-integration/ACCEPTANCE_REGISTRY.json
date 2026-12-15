@@ -1,7 +1,7 @@
 {
   "schema": "dts-acceptance-v1",
   "owner": "ANA",
-  "candidate": "ac8d80f2562f8357823c939f3118aad9b2d1b2bb",
+  "candidate": "61124c2035009b11142b85e0b8f905df9538e065",
   "historical": {
     "R60": "isolated Windows 10/10; see qa/ana-r60-remote/R60-FINAL-ACCEPTANCE.md",
     "LAB": "13755 historical targeted"
@@ -2871,6 +2871,62 @@
       "exactFinalReplay": true,
       "treeBlobCount": 5641,
       "treeMismatch": 0
+    },
+    "lab719": {
+      "suites": 5,
+      "completePassedSuites": 3,
+      "completePassedCallbacks": 125,
+      "completePassedAssertions": 2120,
+      "totalCallbacks": 141,
+      "passedCallbacks": 138,
+      "failedCallbacks": 3,
+      "attemptedAssertions": 2513,
+      "successfulGroups": [
+        {
+          "suite": "workshop-internal",
+          "callbacks": 84,
+          "assertions": 1324
+        },
+        {
+          "suite": "workshop-launch",
+          "callbacks": 24,
+          "assertions": 235
+        },
+        {
+          "suite": "r7-r8",
+          "callbacks": 17,
+          "assertions": 561
+        }
+      ],
+      "baselineIdenticalFailures": [
+        {
+          "suite": "portable-ui",
+          "callbacks": 5,
+          "passed": 3,
+          "attemptedAssertions": 123,
+          "errors": [
+            "host.insertBefore is not a function",
+            "host.insertBefore is not a function"
+          ]
+        },
+        {
+          "suite": "r9-r11",
+          "callbacks": 11,
+          "passed": 10,
+          "attemptedAssertions": 270,
+          "error": "wiring: actual workshop model differs"
+        }
+      ],
+      "baseline": "ac8d80f2562f8357823c939f3118aad9b2d1b2bb",
+      "readUTF16CharsAcrossMergeAndRegressionGroups": 7762075,
+      "readScope": "raw reverse-exact merge and 3 execution groups including baseline failure replay; excludes initial serialization attempt and discovery",
+      "engine": "V8 original CJS callbacks, synthetic DOM, scheduler, fs/path/assert and URLSearchParams adapters",
+      "reverseExact": true,
+      "decodedLineApplications": 11,
+      "treeBlobCount": 5641,
+      "treeMismatch": 0,
+      "native": "NOT_RUN",
+      "full": "NOT_RUN"
     }
   },
   "gates": {
