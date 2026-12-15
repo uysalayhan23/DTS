@@ -4,19 +4,19 @@
   "owner": "Güvenlik sistemleri akademisi ve runtime",
   "status": "ADAY",
   "candidate": {
-    "commit": "b16db994e913729ebb7c793de9a69060a9dc4ee2",
-    "tree": "1866436e0086a48ce66912cb37df10c236b5b989",
-    "parent": "4c17202536df13594f1bf806ca018775e5f247ce"
+    "commit": "f3041261971c2690b31241e0c58f0e771dcf416d",
+    "tree": "456a2f69a15588e9cfc033528c3a31c85de014c0",
+    "parent": "b16db994e913729ebb7c793de9a69060a9dc4ee2"
   },
-  "history": "docs/dts-integration/SEC/history/b16db994e913729ebb7c793de9a69060a9dc4ee2.json",
-  "historyBlob": "d325d58a18d5055ade677d35f986bbb1e1ab2e39",
+  "history": "docs/dts-integration/SEC/history/f3041261971c2690b31241e0c58f0e771dcf416d.json",
+  "historyBlob": "8fe9bf1e9a073aedeff59c0722c8022de84ee4bc",
   "deltaCount": 139,
   "base": {
     "commit": "762ba4eb1320c2cb7872257cf711b033be85d235",
     "tree": "8b752f592dccf10530cbe4873db30c9eff61c26d"
   },
   "receivedIn": null,
-  "next": "Native/full and original R27 recovery; remaining model internal mutation/ABA and managed graph adoption, pause aria/post-write rollback, ANA pending source intake.",
+  "next": "Native/full and original R27 recovery; targeted managed graph adoption performance, foreign descriptor drift/prototype post-read checks and remaining ABA, ANA pending source intake.",
   "preservation": {
     "archive": null,
     "sha256": null,
@@ -261,8 +261,8 @@
       },
       {
         "path": "dist/security-studio-model.js",
-        "sha": "7cda3af72b8ceffb648cc969ffddea4433af583d",
-        "anchor": "docs/dts-integration/SEC/carriers/b16db994e913729ebb7c793de9a69060a9dc4ee2/7cda3af72b8ceffb648cc969ffddea4433af583d.blob"
+        "sha": "51af5d2601fb2b37599e7c407c7e6fe6d448c1d5",
+        "anchor": "docs/dts-integration/SEC/carriers/f3041261971c2690b31241e0c58f0e771dcf416d/51af5d2601fb2b37599e7c407c7e6fe6d448c1d5.blob"
       },
       {
         "path": "dist/security-studio.js",
@@ -561,8 +561,8 @@
       },
       {
         "path": "tests/security-fire-managed-descriptor-performance.test.cjs",
-        "sha": "225f0d5bf9b747d15de7697db4ed3b99b7d4d931",
-        "anchor": "docs/dts-integration/SEC/carriers/81c046e4677cdaee0f47f61a100bd32350226bc9/225f0d5bf9b747d15de7697db4ed3b99b7d4d931.blob"
+        "sha": "da59387c41842ed4153ed2846a868b08bec6e545",
+        "anchor": "docs/dts-integration/SEC/carriers/f3041261971c2690b31241e0c58f0e771dcf416d/da59387c41842ed4153ed2846a868b08bec6e545.blob"
       },
       {
         "path": "tests/security-fire-native-binding-recovery.browser.js",
@@ -741,6 +741,6 @@
     ]
   },
   "incrementalDeltaCount": 2,
-  "previousCandidate": "4c17202536df13594f1bf806ca018775e5f247ce",
+  "previousCandidate": "b16db994e913729ebb7c793de9a69060a9dc4ee2",
   "previousReceivedIn": null
 }
