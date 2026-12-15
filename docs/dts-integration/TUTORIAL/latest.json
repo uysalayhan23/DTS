@@ -4,23 +4,23 @@
   "owner": "1686 dersin kaynak temelli toplu geliştirilmesi",
   "status": "ADAY",
   "candidate": {
-    "commit": "6084d77e7914b17ad76693423e9d1421a82057b6",
-    "tree": "9f6eab52091b6621c67e2caf6360f93d5a001041",
-    "parent": "9b84b43bc8c6bd116c0b1d50b68a63da3bd6374c"
+    "commit": "fccbc82a9452cd8cc8122da0e1585936d94bdffb",
+    "tree": "1451e1f61079382a128b985a3c477acbbd112cab",
+    "parent": "6084d77e7914b17ad76693423e9d1421a82057b6"
   },
-  "history": "docs/dts-integration/TUTORIAL/history/6084d77e7914b17ad76693423e9d1421a82057b6.json",
-  "historyBlob": "eb1d44d294012fa85eae005592e3910f824e5e37",
+  "history": "docs/dts-integration/TUTORIAL/history/fccbc82a9452cd8cc8122da0e1585936d94bdffb.json",
+  "historyBlob": "ee7100d44544a25d5023e4bfd19af981eb7ecee9",
   "deltaCount": 80,
   "reportedUniqueDeveloped": 936,
   "actualSourceComparisonChangedCount": 936,
-  "previousCandidate": "9b84b43bc8c6bd116c0b1d50b68a63da3bd6374c",
+  "previousCandidate": "6084d77e7914b17ad76693423e9d1421a82057b6",
   "receivedIn": null,
-  "next": "B96 digital-logic-apps-src-09 exact source development, recovery, regression, ANA intake check and permanent handoff. Preserve NİHAİ LOCKED, four exact-source bundles, PROTOCOL.md and all open gates.",
+  "next": "B97 digital-logic-apps-src-10 exact source development, recovery, regression, ANA intake check and permanent handoff. Preserve NİHAİ LOCKED, four exact-source bundles, PROTOCOL.md and all open gates.",
   "incrementalDeltaCount": 1,
   "previousReceivedIn": [],
   "preservation": {
-    "previousHistory": "docs/dts-integration/TUTORIAL/history/0aef738e5590c2fbce0dc6962f8ae7db16398d49.json",
-    "previousHistoryBlob": "d7bd41e41cb67480286f6b2c4cf60e19dd4a71dc",
+    "previousHistory": "docs/dts-integration/TUTORIAL/history/6084d77e7914b17ad76693423e9d1421a82057b6.json",
+    "previousHistoryBlob": "eb1d44d294012fa85eae005592e3910f824e5e37",
     "priorRecovery": {
       "manifest": "docs/dts-integration/TUTORIAL/carriers/a65defa06b6e17502e3e13a9175a3ecf12bbfe4e/manifest.json",
       "manifestBlob": "12e7ec8e445dfc10c7791962bed891e0ca43e820",
@@ -174,7 +174,7 @@
         "native": "NOT_RUN"
       }
     },
-    "locator": "docs/dts-integration/TUTORIAL/carriers/21b2a420cb84cdc2c0499409169602def4b48fec/",
+    "locator": "docs/dts-integration/TUTORIAL/carriers/fccbc82a9452cd8cc8122da0e1585936d94bdffb/manifest.json",
     "sourceSHA256": [
       {
         "path": "dist/tutorial-modulation-concepts-batch-ad.js",
@@ -182,7 +182,7 @@
         "bytes": 47737
       }
     ],
-    "readback": "Exact candidate source readback PASS; carrier remote tree verification after ref.",
+    "readback": "candidate exact verified; metadata readback pending",
     "batch12": {
       "previousHistory": "docs/dts-integration/TUTORIAL/history/21b2a420cb84cdc2c0499409169602def4b48fec.json",
       "previousHistoryBlob": "0b5c7bad4f75d96252608b0525e63a6044b495d4",
@@ -5946,5 +5946,59 @@
       "handoff": "append original bytes unchanged exactly once; verify SHA256; no historical rewrite"
     },
     "next": "B96 digital-logic-apps-src-09 exact source development, recovery, regression, ANA intake check and permanent handoff. Preserve NİHAİ LOCKED, four exact-source bundles, PROTOCOL.md and all open gates."
+  },
+  "batch96": {
+    "ids": [],
+    "changedIds": [
+      "digital-logic-apps-src-09"
+    ],
+    "improvedPreviouslyCountedIds": [
+      "digital-logic-apps-src-09"
+    ],
+    "supplementalCandidateCount": 0,
+    "cumulativeSupplementalCandidateCount": 276,
+    "combinedCandidateCount": 1212,
+    "remaining": 444,
+    "sourceBasedAcceptedIncrement": 0,
+    "carrier": "docs/dts-integration/TUTORIAL/carriers/fccbc82a9452cd8cc8122da0e1585936d94bdffb/03120da81a5b1f8af96cc769287cb21fcb26c56c.blob",
+    "sourceBlob": "03120da81a5b1f8af96cc769287cb21fcb26c56c",
+    "suffixBlob": "1ec5ecb3e0fbbe7f44d3042a3f16b9c1043d75f2",
+    "suffixCarrier": "docs/dts-integration/TUTORIAL/carriers/fccbc82a9452cd8cc8122da0e1585936d94bdffb/1ec5ecb3e0fbbe7f44d3042a3f16b9c1043d75f2.suffix.js",
+    "regressionBlob": "6facff9fb3dc5a12864560851c69259c9c75431c",
+    "regressionCarrier": "docs/dts-integration/TUTORIAL/carriers/fccbc82a9452cd8cc8122da0e1585936d94bdffb/B96-regression.js",
+    "manifest": "docs/dts-integration/TUTORIAL/carriers/fccbc82a9452cd8cc8122da0e1585936d94bdffb/manifest.json",
+    "manifestBlob": "7d2324e5a7b5509da83732e05bdd5c9e8ed6dc34",
+    "previousHistory": "docs/dts-integration/TUTORIAL/history/6084d77e7914b17ad76693423e9d1421a82057b6.json",
+    "previousHistoryBlob": "eb1d44d294012fa85eae005592e3910f824e5e37",
+    "orderedV8": "61/61 executed; 60 exact paths plus B95 A23 exact and bundle prefix",
+    "targetedTotal": 61924,
+    "checks": "61924/61924 V8 assertions PASS: 61 ordered source layers, 60 exact candidate path SHA and original A23 bundle prefix plus B95 exact SHA; RED original incorrect pin text, GREEN, 1655 other byId unchanged, protected target fields, B95 API identity; all 19683 ternary EI/I0-I7 combinations against 512 concrete independent truth-table rows, joint outcomes, consensus, selected mode, sampled observations, impossible combined observation, invalid inputs/arity, freeze, idempotence and 5 guards. Remote exact concat; 4928 equal path count, only A23 non-tree blob changed.",
+    "sourceReference": "TI SCLS109H rev March 2022, p3 PDIP pin configuration, p9 Table 8-1, https://www.ti.com/lit/ds/symlink/sn74hc148.pdf. Correct EI5, A0 9, A1 7, A2 6; GS14, EO15; I0-I7 10,11,12,13,1,2,3,4. Reference-only one component, zero wires/junctions. Disabled, no-input, I0 ambiguity, priority and joint unknown semantics; no physical timing or voltage claim. Textbook diagram not verified.",
+    "native": "NOT_RUN",
+    "physical": "NOT_RUN",
+    "browser": "NOT_RUN",
+    "userVisibleUI": "NOT_RUN",
+    "candidateTreeDiff": "4928 paths; 1 non-tree modified, 0 deletion",
+    "anaIntake": {
+      "candidate": "9408d6ece84be1e5165a2eac38b9615b5ca12361",
+      "tree": "62093c8fbe96659334ad9bd0c0d6e197692487e9",
+      "a23": "83edd8b02cc3846f66a67d1cbc78916c4d0b6265",
+      "status": "PENDING_EXACT_INTAKE_B94_B95_B96",
+      "checkedAt": "ef1f67d6141c9e94a876994eac13b5f2395faf43"
+    },
+    "optimization": {
+      "status": "FINAL_LOCKED_ACTIVE",
+      "libraryFileId": "file_00000000663c821088f5f8f001d06b44",
+      "bytes": 13833,
+      "sha256": "33410d52eb6ae24d4633322521d34d70c772e3b09e8c2f8ba1ecdac3bbe3ea57",
+      "verified": "Library raw 13833 bytes SHA256 PASS",
+      "correctedB90Library": "file_00000000eaf481f4a0c48dde2657205b",
+      "supersedes": "all previous optimization versions including V1.1; historical only",
+      "handoff": "append original bytes unchanged exactly once; verify SHA256; no historical rewrite",
+      "sourceChars": 3452741,
+      "suffixChars": 4073,
+      "regressionChars": 3559
+    },
+    "next": "B97 digital-logic-apps-src-10 exact source development, recovery, regression, ANA intake check and permanent handoff. Preserve NİHAİ LOCKED, four exact-source bundles, PROTOCOL.md and all open gates."
   }
 }
