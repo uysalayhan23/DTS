@@ -4,19 +4,19 @@
   "owner": "1686 dersin kaynak temelli toplu geliştirilmesi",
   "status": "ADAY",
   "candidate": {
-    "commit": "1447fb623fdadca2e5ea6d2b5fd0bf8257f3add0",
-    "tree": "63e35cbfaa1041c80fa8a89b74ee0c942935e5ac",
-    "parent": "793882f48be8812845822010bb86dcc342d602ba"
+    "commit": "b4463a242083e05e19a57ba300613a78860820e5",
+    "tree": "d51ce89fad092ffb7c327771a428a3a434aa0733",
+    "parent": "1447fb623fdadca2e5ea6d2b5fd0bf8257f3add0"
   },
-  "history": "docs/dts-integration/TUTORIAL/history/1447fb623fdadca2e5ea6d2b5fd0bf8257f3add0.json",
-  "historyBlob": "e960d035ddbc25b6fdf82feb851db1cf4ed54bd4",
-  "deltaCount": 85,
+  "history": "docs/dts-integration/TUTORIAL/history/b4463a242083e05e19a57ba300613a78860820e5.json",
+  "historyBlob": "ac33dc40c410f32aac7a38eda6fac072c8f87086",
+  "deltaCount": 86,
   "reportedUniqueDeveloped": 936,
   "actualSourceComparisonChangedCount": 936,
-  "previousCandidate": "793882f48be8812845822010bb86dcc342d602ba",
+  "previousCandidate": "1447fb623fdadca2e5ea6d2b5fd0bf8257f3add0",
   "receivedIn": null,
-  "next": "Complete exact 63-layer loader replay (62 prior + B101) and ANA intake; resolve 3 excluded motor source mismatches; continue next 10–20 backlog IDs.",
-  "incrementalDeltaCount": 4,
+  "next": "B103: exact B102 remaining 405 IDs, 10–20 source-based lessons, resolve three motor-sequence 03/07/08 mismatches only with evidence; preserve 1251 candidate IDs, 64 layers, B101 K0 repair, NİHAİ LOCKED; targeted regression, ANA intake, durable handoff.",
+  "incrementalDeltaCount": 5,
   "previousReceivedIn": [],
   "preservation": {
     "previousHistory": "docs/dts-integration/TUTORIAL/history/595c0df1ae6f201845e2057670908107d3b41c28.json",
@@ -6249,6 +6249,92 @@
       }
     },
     "fullLoader": "BLOCKED_TOOL_CALL_LIMIT",
+    "native": "NOT_RUN"
+  },
+  "batch102": {
+    "ids": [
+      "motor-special-src-01",
+      "motor-special-src-02",
+      "plc-hardware-programming-src-04",
+      "plc-hardware-programming-src-05",
+      "plc-hardware-programming-src-06",
+      "plc-hardware-programming-src-12",
+      "plc-hardware-programming-src-13",
+      "plc-hardware-programming-src-14",
+      "plc-hardware-programming-src-21",
+      "panel-power-systems-src-03",
+      "motor-direct-power-outline-030",
+      "motor-direct-power-outline-033"
+    ],
+    "changedIds": [
+      "motor-special-src-01",
+      "motor-special-src-02",
+      "plc-hardware-programming-src-04",
+      "plc-hardware-programming-src-05",
+      "plc-hardware-programming-src-06",
+      "plc-hardware-programming-src-12",
+      "plc-hardware-programming-src-13",
+      "plc-hardware-programming-src-14",
+      "plc-hardware-programming-src-21",
+      "panel-power-systems-src-03",
+      "motor-direct-power-outline-030",
+      "motor-direct-power-outline-033"
+    ],
+    "improvedPreviouslyCountedIds": [
+      "motor-sequence-src-05"
+    ],
+    "supplementalCandidateCount": 12,
+    "cumulativeSupplementalCandidateCount": 315,
+    "combinedCandidateCount": 1251,
+    "remaining": 405,
+    "sourceBasedAcceptedIncrement": 0,
+    "carrier": "docs/dts-integration/TUTORIAL/carriers/b4463a242083e05e19a57ba300613a78860820e5/71211e5e1423dafc667d569f59cd2bdc76315528.blob",
+    "sourceBlob": "71211e5e1423dafc667d569f59cd2bdc76315528",
+    "regressionBlob": "cc6b387059edd5708fea0d0da91d54e0d1413262",
+    "regressionCarrier": "docs/dts-integration/TUTORIAL/carriers/b4463a242083e05e19a57ba300613a78860820e5/B102-regression.js",
+    "manifest": "docs/dts-integration/TUTORIAL/carriers/b4463a242083e05e19a57ba300613a78860820e5/manifest.json",
+    "manifestBlob": "b1591a3df8f45f05ed6ef17cbedc4dfb0ef8d420",
+    "previousHistory": "docs/dts-integration/TUTORIAL/history/1447fb623fdadca2e5ea6d2b5fd0bf8257f3add0.json",
+    "previousHistoryBlob": "e960d035ddbc25b6fdf82feb851db1cf4ed54bd4",
+    "backlog": "docs/dts-integration/TUTORIAL/carriers/b4463a242083e05e19a57ba300613a78860820e5/B102-backlog.json",
+    "backlogBlob": "43c99cc04878aeca6a6c58e666da17686738b3b8",
+    "checks": {
+      "environment": "V8 actual 63 B101 sources in exact order, 63 dist tree blob identities; B101 original 10/11 marker failure detected; repaired 63 layers, final real ensureCurriculumLoaded extracted function with actual source execution 64 layers (1 base+63 lazy), simulated loadScript only",
+      "assertions": 3672,
+      "recoveryChecksIncludingIdentity": 1793,
+      "newLessonScenarios": 51,
+      "b101Scenarios": 47,
+      "results": "PASS final targeted; original B101 full loader not PASS",
+      "unchangedOther": 1644,
+      "b101Recovered": [
+        "motor-sequence-src-05"
+      ],
+      "syntax": 4,
+      "reversibleRecipes": 3,
+      "cacheNoReload": "PASS",
+      "missingB102FailClosed": "PASS",
+      "limitations": [
+        "No native/Windows/Edge/full product/physical acceptance",
+        "Original textbook pages not re-opened; graph identity and analytic references only",
+        "No claim of actual PLC scan or motor dynamics",
+        "Three original sequence mismatches 03,07,08 remain open"
+      ],
+      "ana": {
+        "candidate": "da72733bcf78cca9d4757b3e4b9569d8b8fc7613",
+        "sourceReceipt": "793882f48be8812845822010bb86dcc342d602ba",
+        "status": "B100 exact recorded; B101/B102 pending",
+        "mainAtHandoff": "192632a42e82995bf4df0d099177d45ea20cbc26"
+      },
+      "temporaryReplayPacks": [
+        "664d794149a4c6716edd11e20797420f73a22dde",
+        "b3b78cf1e63d517e06ceca233d5d33453d530528",
+        "cf1f7b43df0b1dc72e726c69cbd32a046fd93de6",
+        "30a2eced6cdc18a0147f52358d61ba3eae2057a2",
+        "b28499b42a70af1bb2cccbdbe9b26c63fb9156c7"
+      ],
+      "packNote": "temporary unreferenced transport objects, not durable dependency; all originals by candidate tree"
+    },
+    "fullLoader": "64 layers PASS V8 actual source + synthetic loader",
     "native": "NOT_RUN"
   }
 }
