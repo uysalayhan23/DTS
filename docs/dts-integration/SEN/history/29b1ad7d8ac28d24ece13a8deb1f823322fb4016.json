@@ -1,0 +1,231 @@
+{
+  "schema": "dts-sen-carrier-v1",
+  "candidate": {
+    "commit": "29b1ad7d8ac28d24ece13a8deb1f823322fb4016",
+    "tree": "2fa2292287baf1828653d1b016330956e2afe735",
+    "parent": "d16431d127a7bdcdc386846254ea4b0c096bec4d"
+  },
+  "base": {
+    "commit": "d16431d127a7bdcdc386846254ea4b0c096bec4d",
+    "tree": "5300d8c54345e2a9266144929146e93e961bdaa1"
+  },
+  "entries": [
+    {
+      "path": "dist/sensor-lab-sen14r23-model.js",
+      "before": {
+        "sha": "3c5f0d4d65268982c5cfb6c7c8d0df0f8accb2f1",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "eaa7a328b9df4e2176b82506542f11e1d9c497c5",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anchor": "docs/dts-integration/SEN/carriers/29b1ad7d8ac28d24ece13a8deb1f823322fb4016/eaa7a328b9df4e2176b82506542f11e1d9c497c5.blob",
+      "sha256": "6228c535829d795ba47be1b8da7873bf5bcb168a46ed07ffa1067139506e25bf"
+    },
+    {
+      "path": "dist/sensor-lab-sen14r23.js",
+      "before": {
+        "sha": "11a70498c44c936c1975299335a632c7e61035c8",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "87fb73a6a0e27ab0ba0ecc0e888e83de96285848",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anchor": "docs/dts-integration/SEN/carriers/29b1ad7d8ac28d24ece13a8deb1f823322fb4016/87fb73a6a0e27ab0ba0ecc0e888e83de96285848.blob",
+      "sha256": "d0b741ff26f3e91a10cc36dbe0396f703e387fc896c127407cbce265d159d002"
+    },
+    {
+      "path": "tests/sensor-lab-sen14r23-subsequent-ownership.test.cjs",
+      "before": null,
+      "after": {
+        "sha": "6777b06bdbbf6f7abc9ef18de1a8c4151a1f400d",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anchor": "docs/dts-integration/SEN/carriers/29b1ad7d8ac28d24ece13a8deb1f823322fb4016/6777b06bdbbf6f7abc9ef18de1a8c4151a1f400d.blob",
+      "sha256": "02c441abeca27d669cb99e99fb0f5904a86fb6199f43fb1db4a357ccd8862f50"
+    }
+  ],
+  "incremental": [
+    {
+      "path": "dist/sensor-lab-sen14r23-model.js",
+      "before": {
+        "sha": "bb1b6d8a49974078361175a17d5fcc97c31c289e",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "eaa7a328b9df4e2176b82506542f11e1d9c497c5",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anchor": "docs/dts-integration/SEN/carriers/29b1ad7d8ac28d24ece13a8deb1f823322fb4016/eaa7a328b9df4e2176b82506542f11e1d9c497c5.blob",
+      "sha256": "6228c535829d795ba47be1b8da7873bf5bcb168a46ed07ffa1067139506e25bf"
+    },
+    {
+      "path": "tests/sensor-lab-sen14r23-subsequent-ownership.test.cjs",
+      "before": {
+        "sha": "673885c231f7d97514648404902e120f6f8b3532",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "6777b06bdbbf6f7abc9ef18de1a8c4151a1f400d",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anchor": "docs/dts-integration/SEN/carriers/29b1ad7d8ac28d24ece13a8deb1f823322fb4016/6777b06bdbbf6f7abc9ef18de1a8c4151a1f400d.blob",
+      "sha256": "02c441abeca27d669cb99e99fb0f5904a86fb6199f43fb1db4a357ccd8862f50"
+    }
+  ],
+  "incrementalCount": 2,
+  "cumulativePendingCount": 3,
+  "previousReceipt": {
+    "candidate": "236a95c42ffe7ba8c8842d3f80a40de0233a7356",
+    "checkedIn": "3970a3c5a02807906f99a18de7d5340adbf1cdf8",
+    "exact": 5,
+    "total": 5,
+    "entries": [
+      {
+        "path": "dist/sensor-lab-sen14r23-model.js",
+        "actual": "3c5f0d4d65268982c5cfb6c7c8d0df0f8accb2f1",
+        "received": true,
+        "pending": false
+      },
+      {
+        "path": "tests/sensor-lab-sen14r23-post-decision-evidence.test.cjs",
+        "actual": "4a42eef2e65e188144421dd81b17d0fa2db1644e",
+        "received": true,
+        "pending": false
+      },
+      {
+        "path": "dist/sensor-lab-sen14r23.js",
+        "actual": "11a70498c44c936c1975299335a632c7e61035c8",
+        "received": true,
+        "pending": false
+      },
+      {
+        "path": "tests/sensor-lab-sen14r23-terminal-ui-collision.test.cjs",
+        "actual": "61d441ee04b259c47b1bbc925d8d73b489593081",
+        "received": true,
+        "pending": false
+      },
+      {
+        "path": "tests/sensor-lab-sen14r23-late-numeric-replay.test.cjs",
+        "actual": "5ce529725040a74fff3bfe78f3c1d658c0517738",
+        "received": true,
+        "pending": false
+      }
+    ]
+  },
+  "pendingBase": {
+    "commit": "236a95c42ffe7ba8c8842d3f80a40de0233a7356",
+    "tree": "8eabfbc18ad574d33669995cfccf3c7f1fcf6f8e"
+  },
+  "previousManifest": "docs/dts-integration/SEN/carriers/d16431d127a7bdcdc386846254ea4b0c096bec4d/manifest.json",
+  "anaIntake": {
+    "candidate": "0c0d2309e6d53c37be33e7f4b322a2202f916c26",
+    "tree": "5c164b10443ffb352719e19c5f84e52d38765647",
+    "receipt": "236a95c42ffe7ba8c8842d3f80a40de0233a7356",
+    "exact": 0,
+    "total": 3,
+    "actual": [
+      {
+        "path": "dist/sensor-lab-sen14r23-model.js",
+        "sha": "3c5f0d4d65268982c5cfb6c7c8d0df0f8accb2f1"
+      },
+      {
+        "path": "dist/sensor-lab-sen14r23.js",
+        "sha": "11a70498c44c936c1975299335a632c7e61035c8"
+      },
+      {
+        "path": "tests/sensor-lab-sen14r23-subsequent-ownership.test.cjs",
+        "sha": null
+      }
+    ]
+  },
+  "policy": {
+    "note": "NİHAİ LOCKED governs; historical V1.1 superseded, not active.",
+    "sha256": "33410d52eb6ae24d4633322521d34d70c772e3b09e8c2f8ba1ecdac3bbe3ea57",
+    "bytes": 13833
+  },
+  "verification": {
+    "suites": [
+      {
+        "path": "tests/sensor-lab-sen14r23-subsequent-ownership.test.cjs",
+        "checks": 196
+      },
+      {
+        "path": "tests/sensor-lab-sen14r23-terminal-chronology.test.cjs",
+        "checks": 128
+      },
+      {
+        "path": "tests/sensor-lab-sen14r23-variant-integrity.test.cjs",
+        "checks": 36
+      },
+      {
+        "path": "tests/sensor-lab-sen14r23-clock-owner.test.cjs",
+        "checks": 72
+      },
+      {
+        "path": "tests/sensor-lab-sen14r23-late-numeric-replay.test.cjs",
+        "checks": 62
+      },
+      {
+        "path": "tests/sensor-lab-sen14r23-terminal-ui-collision.test.cjs",
+        "checks": 48
+      },
+      {
+        "path": "tests/sensor-lab-sen14r23-post-decision-evidence.test.cjs",
+        "checks": 32
+      }
+    ],
+    "coreAssertions": 574,
+    "red": "V140 failed expanded ownership fixture as expected",
+    "method": "Exact source V8 CommonJS synthetic DOM/fs/path/assert adapters; development 16 reads/157876 chars; regression groups 18/167886 and 19/217069. Syntax PASS. SHA256 abc and unchanged UI source hash PASS.",
+    "measurement": {
+      "fixture": {
+        "packets": 321,
+        "decisions": 79,
+        "checks": 25
+      },
+      "v140": {
+        "calls": 25,
+        "pass": 25,
+        "elapsedMs": 12
+      },
+      "v141": {
+        "calls": 1,
+        "pass": 25,
+        "elapsedMs": 1
+      },
+      "note": "Single V8 timing sample; replay invocation count measured; snapshot creation/memory not measured."
+    },
+    "newCases": [
+      "Strict future malformed ID excluded only from subsequent ledger; exact and unknown arrivals fail closed",
+      "Duplicate cited future/exact/unknown, unknown collision and foreign context in both input orders",
+      "Private WeakMap owner + immutable deep copy of selected source packet/decision ledger and parameters; foreign run/terminal/record denied",
+      "One independent full replay then owned cache; historical vote unchanged for existing suites"
+    ],
+    "limitations": [
+      "Independent V44/V46 and full Studio archive bytes/inventory unavailable; 23+23 mapping incomplete, 240 catalog, 154 physical records open",
+      "Native Node/Windows/Edge, Q1–Q4, full regression/check/gate/package/CRC NOT_RUN; remaining affected suites not claimed",
+      "Private run identity and immutable snapshot protect local terminal verification only; no cryptographic/physical authentication, trusted model dependencies and nonnumeric terminal statuses outside this proof; memory/build cost not measured",
+      "ANA V141 cumulative 3 pending paths; final publication open"
+    ]
+  },
+  "openGates": [
+    "Independent V44/V46 and full Studio archive bytes/inventory unavailable; 23+23 mapping incomplete, 240 catalog, 154 physical records open",
+    "Native Node/Windows/Edge, Q1–Q4, full regression/check/gate/package/CRC NOT_RUN; remaining affected suites not claimed",
+    "Private run identity and immutable snapshot protect local terminal verification only; no cryptographic/physical authentication, trusted model dependencies and nonnumeric terminal statuses outside this proof; memory/build cost not measured",
+    "ANA V141 cumulative 3 pending paths; final publication open"
+  ],
+  "next": "V142 harden terminal nonnumeric status ownership and malformed descriptor/prototype boundary; measure immutable snapshot build/memory overhead and cache lifecycle; remaining affected regressions and recovery; LOCKED.",
+  "manifestBlob": "299c026e88660f2a886d1b175af67e6f7d262ac5"
+}
