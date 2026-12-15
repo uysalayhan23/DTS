@@ -772,6 +772,26 @@
     }
   ],
   "latestLaneIntake": {
+    "source": "05ee5114709006b0df154b42e364e9037073a8ad",
+    "candidate": "99e9c73a7922e49f14161506bffb97cbaf927f46",
+    "history": "docs/dts-integration/ANA/history/99e9c73a7922e49f14161506bffb97cbaf927f46.json",
+    "exact": 1,
+    "adapted": 1,
+    "anchors": [
+      {
+        "path": "dist/physical-metadata.js",
+        "sha": "02cc45ba5413cd8fc2e29adb2e4e5c8c5fae3586",
+        "anchor": "docs/dts-integration/ANA/carriers/99e9c73a7922e49f14161506bffb97cbaf927f46/02cc45ba5413cd8fc2e29adb2e4e5c8c5fae3586.blob"
+      },
+      {
+        "path": "dist/index.html",
+        "sha": "d713c1c3e5c355c58a243a0f490748d6273a9bbd",
+        "anchor": "docs/dts-integration/ANA/carriers/99e9c73a7922e49f14161506bffb97cbaf927f46/d713c1c3e5c355c58a243a0f490748d6273a9bbd.blob"
+      }
+    ],
+    "scope": "ANA 737 SCALE B181–B188: exact physical metadata 02cc45ba plus reversible ANA cache token update; 8 actual specialist source-pair regressions 2239/2239 and final cumulative 242/242 = 2481/2481 V8 checks. Metrics 135→199, 64 additive, all prior metrics and prior fan reference fields exact. Other component records/reference/SVG/metrics preserved. 12 other exact specialist paths retained; Arduino shared ANA variant 42d5d95c retained, not counted exact. Physical fit/mounting/terminal/installed IP/EMC/fabrication, historical B15 direct STEP ZIP recovery and native/full/package acceptance open. No actual publication."
+  },
+  "previousLaneIntake": {
     "source": "eee3fcc54069d7a7e9c262c110a57ab1d3fa5c51",
     "candidate": "d683f111a8bbdd9d620fd95156f08c50c5748bfb",
     "history": "docs/dts-integration/ANA/history/d683f111a8bbdd9d620fd95156f08c50c5748bfb.json",
@@ -830,25 +850,5 @@
       }
     ],
     "scope": "ANA 736 SEC: ten exact cumulative paths (three runtime, seven tests; seven modified, three added), 129 prior paths exact, final 139/139 cumulative path identities. Teaching render receipt, terminal/live-select and pause admission, managed graph adoption reentry and descriptor recheck. Seven independent ANA V8 synthetic suites 49/49 callbacks and 179 assertions PASS. Full/native/CGI not run; late original R27 444-source manifest/carrier recovery open. No claim of universal hidden ABA detection or actual publication."
-  },
-  "previousLaneIntake": {
-    "source": "c4d834cb29b342a49f6fcd6e1dcb9ef6641196b2",
-    "candidate": "12313813697bed13b3b6c00058cd7958fc29692e",
-    "history": "docs/dts-integration/ANA/history/12313813697bed13b3b6c00058cd7958fc29692e.json",
-    "exact": 2,
-    "adapted": 0,
-    "anchors": [
-      {
-        "path": "dist/sensor-lab-sen14r23-model.js",
-        "sha": "f64b4868dbefe48c2f95650fded15fbc96b31376",
-        "anchor": "docs/dts-integration/ANA/carriers/12313813697bed13b3b6c00058cd7958fc29692e/f64b4868dbefe48c2f95650fded15fbc96b31376.blob"
-      },
-      {
-        "path": "tests/sensor-lab-sen14r23-subsequent-ownership.test.cjs",
-        "sha": "c6882ce46aaa72127086139271d3d01ef4c021eb",
-        "anchor": "docs/dts-integration/ANA/carriers/12313813697bed13b3b6c00058cd7958fc29692e/c6882ce46aaa72127086139271d3d01ef4c021eb.blob"
-      }
-    ],
-    "scope": "ANA 735 SEN V148: two exact cumulative source/test blobs from c4d834cb; both ANA predecessor blobs match manifest; role dispatch, leaf alias edge scanning, root descriptor reentry and bounded node/slot checks. Independent ANA V8 12/12 suites, 27750 assertions PASS (642+700+26408). Initial adapter missing dependency corrected, no source modifications. Three historical manifest anchors exact; 154 physical records and V44/V46/full Studio access open. No native/full or publication credit."
   }
 }
