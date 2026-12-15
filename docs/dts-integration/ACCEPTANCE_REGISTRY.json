@@ -1,7 +1,7 @@
 {
   "schema": "dts-acceptance-v1",
   "owner": "ANA",
-  "candidate": "99e9c73a7922e49f14161506bffb97cbaf927f46",
+  "candidate": "8ada5d02bfcefbe7ef4cfa7814adb650053910fc",
   "historical": {
     "R60": "isolated Windows 10/10; see qa/ana-r60-remote/R60-FINAL-ACCEPTANCE.md",
     "LAB": "13755 historical targeted"
@@ -3406,7 +3406,8 @@
     "ANA734LAB": "ANA 734 LAB cumulative pending recovery: replace only dynamic and magnetics encoded payloads with exact specialist values, retain ANA outer document and other three workshop values; launch test already exact 1f9678b4. Four new tests and one obsolete assertion aligned to fail-closed ABA (returning silent input to old value cannot revive evidence; explicit reset required). Initial 105/106 failed old assertion, final 106/106 V8 synthetic DOM, 1449/1449 assertions; native/full not run.",
     "ANA735SEN": "ANA 735 SEN V148: two exact cumulative source/test blobs from c4d834cb; both ANA predecessor blobs match manifest; role dispatch, leaf alias edge scanning, root descriptor reentry and bounded node/slot checks. Independent ANA V8 12/12 suites, 27750 assertions PASS (642+700+26408). Initial adapter missing dependency corrected, no source modifications. Three historical manifest anchors exact; 154 physical records and V44/V46/full Studio access open. No native/full or publication credit.",
     "ANA736SEC": "ANA 736 SEC: ten exact cumulative paths (three runtime, seven tests; seven modified, three added), 129 prior paths exact, final 139/139 cumulative path identities. Teaching render receipt, terminal/live-select and pause admission, managed graph adoption reentry and descriptor recheck. Seven independent ANA V8 synthetic suites 49/49 callbacks and 179 assertions PASS. Full/native/CGI not run; late original R27 444-source manifest/carrier recovery open. No claim of universal hidden ABA detection or actual publication.",
-    "ANA737SCALE": "ANA 737 SCALE B181–B188: exact physical metadata 02cc45ba plus reversible ANA cache token update; 8 actual specialist source-pair regressions 2239/2239 and final cumulative 242/242 = 2481/2481 V8 checks. Metrics 135→199, 64 additive, all prior metrics and prior fan reference fields exact. Other component records/reference/SVG/metrics preserved. 12 other exact specialist paths retained; Arduino shared ANA variant 42d5d95c retained, not counted exact. Physical fit/mounting/terminal/installed IP/EMC/fabrication, historical B15 direct STEP ZIP recovery and native/full/package acceptance open. No actual publication."
+    "ANA737SCALE": "ANA 737 SCALE B181–B188: exact physical metadata 02cc45ba plus reversible ANA cache token update; 8 actual specialist source-pair regressions 2239/2239 and final cumulative 242/242 = 2481/2481 V8 checks. Metrics 135→199, 64 additive, all prior metrics and prior fan reference fields exact. Other component records/reference/SVG/metrics preserved. 12 other exact specialist paths retained; Arduino shared ANA variant 42d5d95c retained, not counted exact. Physical fit/mounting/terminal/installed IP/EMC/fabrication, historical B15 direct STEP ZIP recovery and native/full/package acceptance open. No actual publication.",
+    "ANA738TUTORIAL": "ANA 738 TUTORIAL B104–B109: six exact specialist source additions, three reversible ANA loader/cache adaptations. Actual V8 source replay 71 layers, 70 ordered lazy calls, no reload, missing B109 rejected. 11847/11847 independent checks, 295 ideal scenarios, 74 target lessons changed (14+12+12+12+12+12), 1582 other byId records unchanged; original project/steps/title/kind/source metadata exact and earlier quizzes preserved in prior or unchanged, prior batch API identities intact. 1655 array/1656 byId discrepancy unchanged. First stale A23 bundle corrected with exact candidate source; first generic test assumed prior.quiz for B104/105, corrected to actual API, no source modification or failed attempts credited. Specialist reported 1265→1339 candidates, backlog 391→317; no new final acceptance. Original topology/textbook pages, B101 excluded 03/07/08, native/full/physical and frozen publication gates open."
   },
   "gates": {
     "fullRegression": "NOT_RUN",
@@ -3439,8 +3440,8 @@
     },
     "delivery": "Only publish accepted exact candidate runtime and validated downloadable offline ZIP with CRC/hash and Windows/Edge evidence. No preview presented as active release.",
     "constraints": "No unapproved new Actions/rerun, Work, Codex, PR, branch, force-push or automation changes; PROTOCOL.md and NİHAİ LOCKED unchanged.",
-    "checkpoint": "ANA 728 frozen release preparation; ANA 737 development separate.",
-    "latestIntegratedCandidate": "99e9c73a7922e49f14161506bffb97cbaf927f46",
+    "checkpoint": "ANA 728 frozen release preparation; ANA 738 development separate.",
+    "latestIntegratedCandidate": "8ada5d02bfcefbe7ef4cfa7814adb650053910fc",
     "preflight": {
       "candidate": "f1c363debb91408f8b91ed318714f5af5a99eb19",
       "tree": "8bd84a20a080d13e4a1bf3a68475bbc47bb8ee14",
@@ -3537,6 +3538,12 @@
         "mandatoryGates": "UNCHANGED_OPEN"
       },
       "identityRecheck737": {
+        "commit": "f1c363debb91408f8b91ed318714f5af5a99eb19",
+        "tree": "8bd84a20a080d13e4a1bf3a68475bbc47bb8ee14",
+        "result": "EXACT",
+        "mandatoryGates": "UNCHANGED_OPEN"
+      },
+      "identityRecheck738": {
         "commit": "f1c363debb91408f8b91ed318714f5af5a99eb19",
         "tree": "8bd84a20a080d13e4a1bf3a68475bbc47bb8ee14",
         "result": "EXACT",
