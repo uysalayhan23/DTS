@@ -1,0 +1,38 @@
+{
+  "schema": "dts-tutorial-carrier-v1",
+  "candidate": {
+    "commit": "32d86ad297a212b20eff83b6d114b4ce621d74e3",
+    "tree": "325add752e21714f194b24b542de29a23379dec6",
+    "parent": "5bc28d577e1272cf332e8bbe0a0de984efb934ec"
+  },
+  "source": {
+    "path": "dist/tutorial-a23-practice-repair.js",
+    "before": "f99953ae6ae58135fc68aabb8fd442702ee33285",
+    "after": "6d7aaff667e9b46ad68cf4757a8c358e523013e2",
+    "carrier": "docs/dts-integration/TUTORIAL/carriers/32d86ad297a212b20eff83b6d114b4ce621d74e3/6d7aaff667e9b46ad68cf4757a8c358e523013e2.blob"
+  },
+  "suffix": {
+    "path": "docs/dts-integration/TUTORIAL/carriers/32d86ad297a212b20eff83b6d114b4ce621d74e3/63702a0aa58e8ffcb3b40d3e4011cb0ead66827b.suffix.js",
+    "blob": "63702a0aa58e8ffcb3b40d3e4011cb0ead66827b",
+    "characters": 5186
+  },
+  "regression": {
+    "path": "docs/dts-integration/TUTORIAL/carriers/32d86ad297a212b20eff83b6d114b4ce621d74e3/B84-regression.js",
+    "blob": "77f4a320d0aa801ba603d698f8fae3ef70728160",
+    "characters": 3779,
+    "execution": "runB84(root,suffix,before,previousApi) after executing four bundles and pinned B83 A23; before is map of lesson JSON strings; previousApi is B83 tone API"
+  },
+  "baseExactBundles": [
+    "ff7f31f0e99b26d0857570fe7f8daa558e18295f",
+    "69a8c81745cb4b607c5c7b639f64780ce2322918",
+    "06d80b3d9ba77e4e39d48b7bc98f177cd437df7f",
+    "5b9101652d922859258637fe3f829ac30f2d7a52"
+  ],
+  "targeted": "26929/26929 PASS (26927 V8 isolate assertions + candidate exact source readback + single-path compare); additional complete candidate tree/parent verification PASS",
+  "checks": "RED/GREEN, 1655 untouched lessons, ten protected fields, B83 API retained, 90 independent finite convolution renders, 360 independent impulse DFT frequency evaluations, nominal impulse, zero/phase/notch, tail, RMS, bound, clipping warning, immutability, invalid input, idempotence and graph guard. Native/full/physical/UI not run.",
+  "reference": "Reference-only quiz, four illustrative components, zero wires/junctions. Numerical feed-forward single-copy echo y[n]=a*x[n]+b*x[n-D], zero initial history, bounded array, optional tail, normalized range warning without clipping. Example 8000 samples/s, D=2000, 250ms, dry=1 wet=.5, 4Hz comb spacing, magnitudes .5 to 1.5, equal-gain notch. No feedback, actual delay circuit, playback, acoustics or physical acceptance.",
+  "native": "NOT_RUN",
+  "physical": "NOT_RUN",
+  "browser": "NOT_RUN",
+  "readback": "candidate source verified; metadata readback follows ref update"
+}
