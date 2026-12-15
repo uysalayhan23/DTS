@@ -1,0 +1,15 @@
+
+/* B89: exact reference-only inclusive OR; canonical graph and quiz unchanged. */
+(function install(root,pinned,quiz){
+ const l=root.DTSTutorialLessons?.byId?.["digital-logic-apps-src-02"];
+ if(!l||l.batch89Analytic||l.kind!=="quiz"||JSON.stringify(l.project)!==pinned||JSON.stringify(l.quiz)!==quiz)return;
+ const freeze=Object.freeze;
+ function valid(x){if(x!==0&&x!==1&&x!==null)throw new RangeError("logic input must be 0, 1 or null");return x;}
+ function evaluate(a,b){valid(a);valid(b);return a===1||b===1?1:a===0&&b===0?0:null;}
+ function observe(a,b){const output=evaluate(a,b);return freeze({a,b,output,determinate:output!==null,reason:a===1||b===1?"CONTROLLING_ONE":a===0&&b===0?"BOTH_ZERO":"UNKNOWN_INPUT"});}
+ const truthTable=freeze([0,1].flatMap(a=>[0,1].map(b=>observe(a,b))));
+ function compare(a,b,observed){valid(observed);const expected=evaluate(a,b);return freeze({expected,observed,status:expected===null||observed===null?"UNDETERMINED":expected===observed?"MATCH":"MISMATCH"});}
+ function contrast(a,b){const output=evaluate(a,b);return freeze({or:output,xor:a===null||b===null?null:a===b?0:1,sum:a===null||b===null?null:a+b});}
+ l.batch89Analytic=freeze({version:"B89",scope:"ideal two-input inclusive OR reference only; null means unknown, not high impedance; no electrical thresholds, timing or native simulation",evaluate,observe,compare,contrast,truthTable});
+ l.explanation+=" B89: İki çağrı düğmesinden herhangi biri basıldığında bir göstergeyi yakmak istediğini düşün. İkisi de etkin olduğunda VEYA çıkışı yine 1 olur; 2 olmaz ve XOR gibi 0 da olmaz. Bir giriş kesin 1 ise diğer giriş bilinmese bile ideal VEYA sonucu 1 olur. Bir giriş 0, diğeri bilinmiyorsa sonuç bilinmez. Bu bilinmeyen mantık bilgisi Z (yüksek empedans) veya fiziksel olarak boşta bırakılan giriş demek değildir. SN74HC32N kartında besleme ve kablolama bulunmadığı için bu tablo gerçek voltaj, akım, anahtarlama gecikmesi ya da donanım deneyinin kanıtı değildir.";
+})(typeof window!=='undefined'?window:globalThis,"{\"version\":7,\"workspaceMode\":\"control\",\"projectId\":\"tutorial-session-source-digital-logic-apps-src-02\",\"name\":\"Öğretici · OR (VEYA) kapısı\",\"symbolNorm\":\"IEC\",\"preferredAppearance\":\"material\",\"components\":[{\"id\":\"pg0\",\"typeId\":\"sn74hc32n\",\"x\":100,\"y\":170,\"rotation\":0,\"ref\":\"X1\",\"label\":\"OR (VEYA) kapısı\",\"state\":false,\"address\":\"\",\"note\":\"\",\"realElectronicsReplacement\":true}],\"wires\":[],\"junctions\":[],\"colorRoles\":{\"#e53935\":\"L1\",\"#f97316\":\"L2\",\"#f4c430\":\"L3\",\"#1e88e5\":\"N\",\"#16a34a\":\"PE\",\"#8b5a2b\":\"+24V\",\"#111827\":\"0V\",\"#43a047\":\"SIGNAL\",\"#808080\":\"CONTROL\"},\"referenceOnly\":true,\"tutorialLesson\":{\"id\":\"digital-logic-apps-src-02\",\"topicId\":\"digital-logic-apps\",\"phase\":\"quiz\",\"step\":0,\"level\":2}}","{\"question\":\"İki giriş de 1 olduğunda Y nedir?\",\"options\":[\"2\",\"1\",\"0\"],\"answer\":1,\"why\":\"00, 01, 10, 11 için çıkış sırasıyla 0, 1, 1, 1.\"}");

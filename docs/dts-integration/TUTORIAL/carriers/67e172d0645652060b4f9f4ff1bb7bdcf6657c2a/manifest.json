@@ -1,0 +1,49 @@
+{
+  "schema": "dts-tutorial-carrier-v1",
+  "candidate": {
+    "commit": "67e172d0645652060b4f9f4ff1bb7bdcf6657c2a",
+    "tree": "5b574c73bd27147216602a37bb867962284c8a3c",
+    "parent": "9a2bc42d6179f1130d7d3cd758089fd27f914bbb"
+  },
+  "source": {
+    "path": "dist/tutorial-a23-practice-repair.js",
+    "before": "db61a25b0b012496f4ce86106daf29a1c1b3256b",
+    "after": "4aa4f79f570e190b506a606e86b5024d049b5a0a",
+    "carrier": "docs/dts-integration/TUTORIAL/carriers/67e172d0645652060b4f9f4ff1bb7bdcf6657c2a/4aa4f79f570e190b506a606e86b5024d049b5a0a.blob"
+  },
+  "suffix": {
+    "path": "docs/dts-integration/TUTORIAL/carriers/67e172d0645652060b4f9f4ff1bb7bdcf6657c2a/7c86ba7bd572b1d3ce00eea08e85927bdad3c256.suffix.js",
+    "blob": "7c86ba7bd572b1d3ce00eea08e85927bdad3c256",
+    "characters": 3003
+  },
+  "regression": {
+    "path": "docs/dts-integration/TUTORIAL/carriers/67e172d0645652060b4f9f4ff1bb7bdcf6657c2a/B89-regression.js",
+    "blob": "25cb7e01648a3d8c4998fd929ce42a4e1734d5f1",
+    "execution": "Evaluate exact function expression and call with root (61 ordered layers with B88 A23), Map of prior byId JSON, parsed target snapshot, suffix."
+  },
+  "baseExactBundles": [
+    "ff7f31f0e99b26d0857570fe7f8daa558e18295f",
+    "69a8c81745cb4b607c5c7b639f64780ce2322918",
+    "06d80b3d9ba77e4e39d48b7bc98f177cd437df7f",
+    "5b9101652d922859258637fe3f829ac30f2d7a52"
+  ],
+  "targeted": "1890/1890 PASS",
+  "checks": "1890/1890 V8 assertions PASS; exact regression function expression executed. RED/GREEN, 1655 other byId unchanged, prior B88 API, all original target fields except appended explanation, 9 ternary pairs independently enumerated using Boolean completions, De Morgan with B88, inclusive OR/XOR/arithmetic distinction, comparisons, invalid inputs, immutability, idempotence, 5 graph/quiz guards. 61 layer identities matched candidate tree; source concatenation and recursive tree diff separately PASS.",
+  "reference": "Reference-only SN74HC32N OR card: 1 component, 0 wires/junctions. 00/01/10/11 => 0/1/1/1. null unknown not Z; controlling one determines output. 11 OR=1, XOR=0, arithmetic sum=2. No electrical measurement, thresholds, timing, hardware or native simulation claim.",
+  "native": "NOT_RUN",
+  "physical": "NOT_RUN",
+  "browser": "NOT_RUN",
+  "anaIntake": {
+    "candidate": "61124c2035009b11142b85e0b8f905df9538e065",
+    "a23": "ddedf2a996f3ee8a6196f823bfb218268cf0a110",
+    "status": "PENDING_EXACT_INTAKE",
+    "previousB88Exact": false
+  },
+  "optimization": {
+    "path": "docs/dts-integration/SEC/context-optimization-v1.1.txt",
+    "blob": "b5c6af85e698465dc11423a521e5ea231c8d791d",
+    "recovered": true
+  },
+  "readback": "exact candidate concatenation and full recursive tree PASS; carrier readback after ref",
+  "library": "handoff separate"
+}
