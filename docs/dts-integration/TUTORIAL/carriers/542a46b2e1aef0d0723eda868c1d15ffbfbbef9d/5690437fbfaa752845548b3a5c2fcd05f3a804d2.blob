@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#111827">
+  <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <title>Devre Tasarım Stüdyosu</title>
+  <link rel="icon" type="image/x-icon" href="assets/dts-shortcut.ico">
+  <link rel="stylesheet" href="styles.css?rev=20261205-energy22-merge1">
+  <link rel="stylesheet" href="studio.css?rev=20261030-timer-diagrams1-20261203-history-count1">
+  <link rel="stylesheet" href="v20.css"><link rel="stylesheet" href="acs800.css">
+  <link rel="stylesheet" href="arduino.css?rev=20261004-wp014shboard3">
+  <link rel="stylesheet" href="tutorial.css?rev=20261010-measure-batch-d2">
+  <link rel="stylesheet" href="tutorial-labs-release.css?rev=20261203-lab-visual07-release1">
+<link rel="stylesheet" href="teach-rlc.css?rev=20261206-energy29"><link rel="stylesheet" href="teach-energy.css?rev=20261206-energy30"><link rel="stylesheet" href="teach-meters.css?rev=20261206-energy31"><link rel="stylesheet" href="teach-control.css?rev=20261206-energy32"><link rel="stylesheet" href="teach-electronics.css?rev=20261206-energy33"><link rel="stylesheet" href="teach-drives.css?rev=20261206-energy34"><link rel="stylesheet" href="teach-plc.css?rev=energy35"><link rel="stylesheet" href="teach-center36.css"><link rel="stylesheet" href="teach-model37.css"><link rel="stylesheet" href="energy37r2-circuits.css"><link rel="stylesheet" href="energy37r3-loop.css"></head>
+<body class="dashboard-open">
+  <section id="dashboard" class="dashboard" aria-label="Proje dashboardu">
+    <header class="dashboard-header"><a class="dashboard-brand" href="#" aria-label="Devre Tasarım Stüdyosu"><span class="brand-mark">DTS</span><span>Devre Tasarım Stüdyosu<small>Keşfet. Tasarla. Güvenle öğren.</small></span></a><span class="dashboard-version">ÇEVRİMDIŞI · v1.19.20</span></header>
+    <div class="dashboard-content">
+      <section class="electrical-warning" aria-label="Elektrik tehlikesi uyarısı">
+        <div class="warning-sign" data-electrical-sign></div>
+        <div class="danger-banner"><strong>ELEKTRİK GÖZLE GÖRÜLMEZ.<br>ELEKTRİK ÇARPMASI ÖLÜMCÜL OLABİLİR!</strong><p>GERÇEK DEVREYE, PANOYA VEYA KABLOYA DOKUNMADAN ÖNCE ENERJİYİ KES!<br>ENERJİSİ KESİLMEMİŞ KABLOYA KESİNLİKLE DOKUNMA!</p><span>Enerjisizliği öğretmenin veya yetkili bir kişi uygun ölçü aletiyle doğrulasın. Enerjinin tekrar verilmesini önleyin. Gerçek elektrik çalışmalarını tek başına yapma.</span></div>
+      </section>
+      <div class="dashboard-welcome"><div><span class="eyebrow">YAKUB’UN ATÖLYESİ</span><h1>Bugün ne tasarlayalım?</h1><p>Bir tasarım alanı seç veya kaldığın projeden devam et.</p></div><div class="dashboard-welcome-actions"><button id="quickStartProject" class="primary" type="button" title="Salt okunur başlangıç devresini aç">Hızlı Başla · örnek devre →</button><button id="resumeProject" class="secondary" hidden>Son taslağa devam et →</button></div></div>
+      <button id="teachCenter36Open" class="secondary" type="button">ANA Eğitim Merkezi · 114 konu / 48 deney</button><section id="teachCenter36" aria-label="ANA Eğitim Merkezi" hidden></section>
+      <div class="design-cards">
+        <button class="design-card control-card" data-new-mode="control"><span class="mode-number">01</span><svg viewBox="0 0 80 60" aria-hidden="true"><path d="M12 8v12m0 22v10h55V38m0-21V8H12M12 22l10 16M59 20h16v18H59Z"/></svg><strong>KUMANDA DEVRELERİ TASARIMI</strong><span>Buton, kontaktör, motor ve PLC.<br>Devreni kur, klasik kumandayı simüle et.</span><b>Yeni kumanda projesi →</b></button>
+        <button class="design-card building-card" data-new-mode="building"><span class="mode-number">02</span><svg viewBox="0 0 80 60" aria-hidden="true"><path d="M6 28L40 4l34 24M16 24v30h48V24M30 54V34h20v20M40 13v10"/><circle cx="40" cy="25" r="3"/></svg><strong>TESİSAT VE DAĞITIM DEVRELERİ TASARIMI</strong><span>Aydınlatma, priz ve topraklama.<br>Bina tesisatı ve A.G. dağıtımını çiz.</span><b>Yeni tesisat projesi →</b></button>
+        <button class="design-card panel-card" data-new-mode="panel"><span class="mode-number">03</span><svg viewBox="0 0 80 60" aria-hidden="true"><path d="M31 5h43v50H31ZM31 5L7 12v41l24 2M39 20h27M39 40h27M44 15v12h7V15ZM56 34v12h7V34M16 27v9"/></svg><strong>PANO TASARIMI</strong><span>DIN rayı, montaj plakası ve kapak.<br>Malzemeleri 3D panoya yerleştir.</span><b>Yeni pano projesi →</b></button>
+        <button class="design-card arduino-card" data-new-mode="arduino"><span class="mode-number">04</span><svg viewBox="0 0 80 60" aria-hidden="true"><rect x="8" y="10" width="64" height="40" rx="7"/><path d="M16 17h12v8H16ZM51 18h13M51 24h13M18 41h8m6 0h8m6 0h8m6 0h4M35 20h10v18H35Z"/><circle cx="60" cy="34" r="4"/></svg><strong>ARDUINO ATÖLYESİ</strong><span>Arduino UNO, sensörler, motorlar ve ekranlar.<br>IDE’de kodla, devresini kur ve simüle et.</span><b>Yeni Arduino projesi →</b></button>
+        <button class="design-card tutorial-card" type="button" data-open-tutorial><span class="mode-number">05</span><svg viewBox="0 0 80 60" aria-hidden="true"><path d="M12 10h24v38H12zM44 10h24v38H44zM18 18h12M18 25h12M18 32h8M50 18h12M50 25h12M50 32h8"/><path d="M34 28h12M40 22v12"/></svg><strong>ÖĞRETİCİ MODU</strong><span>Devreyi gör, çalışma mantığını öğren.<br>Sonra terminal terminal kendin yeniden kur.</span><b>Genişletilmiş uygulamalı derslere gir →</b></button>
+        <a class="design-card tutorial-card" href="security-academy.html" style="text-decoration:none"><span class="mode-number">06</span><svg viewBox="0 0 80 60" aria-hidden="true"><path d="M40 6l26 10v16c0 11-8 20-26 24C22 52 14 43 14 32V16L40 6Z"/><path d="M40 18v16M32 28h16"/></svg><strong>GÜVENLİK SİSTEMLERİ</strong><span>Hırsız alarm, yangın alarm, kartlı geçiş ve turnike.<br>Sıralı dersler ve sanal uygulamalar.</span><b>Eğitim atölyesini aç →</b></a>
+      </div>
+      <section id="tutorialDashboard" class="tutorial-dashboard tutorial-page" aria-labelledby="tutorialTitle" hidden>
+        <div class="tutorial-page-nav"><button type="button" data-tutorial-back>← Dashboard</button><span>ÖĞRETİCİ MODU · kaynak temelli geniş müfredat</span></div>
+        <div class="tutorial-hero"><div><span class="tutorial-kicker">ÖĞRETİCİ MODU</span><h2 id="tutorialTitle">Devreyi gör, anla, sonra terminal terminal kendin kur.</h2><p>Kaynaklardaki konu, temrin ve deneyler ilgili başlıklar altında çoklu uygulamalara dönüştürülür. Önce çalışan örneği ve konu anlatımını incele; sonra <b>Devreyi yeniden kur</b> ile kabloları silip yanıp sönen terminalleri adım adım bağla. Her bağlantı anında kontrol edilir.</p></div><strong id="tutorialStats">0 uygulama tamamlandı</strong></div>
+        <section id="tutorialLabHub" data-lab-release="20261203-lab-visual07-release1" class="tutorial-lab-hub" aria-labelledby="tutorialLabTitle">
+          <header><span>ELEKTRİK MAKİNELERİ · SERBEST DENEY ALANI</span><p id="labReleaseStatus" role="status">LAB kaynakları bekleniyor. Açılmıyorsa yeni paketi ayrı klasöre çıkarıp yeniden başlatın.</p><h3 id="tutorialLabTitle">Etkileşimli Deney Laboratuvarları</h3><p>Parametreleri değiştir, simülasyonu çalıştır ve sonucu anında gözlemle.</p></header>
+          <div class="tutorial-lab-cards">
+            <button type="button" class="tutorial-lab-card" data-tutorial-lab-open="transformer" disabled><svg class="lab-entry-art" viewBox="0 0 240 132" aria-hidden="true"><rect width="240" height="132" rx="12" fill="#142e3c"/><path d="M67 22H173V110H67Z M87 42V90H153V42Z" fill="#849aa4" fill-rule="evenodd" stroke="#c0d1d5"/><path d="M77 32H163V100H77Z" fill="none" stroke="#73ddd2" stroke-width="2" stroke-dasharray="5 4"/><g stroke="#e7a260" stroke-width="4" stroke-linecap="round"><path d="M53 44h48"/><path d="M53 50h48"/><path d="M53 56h48"/><path d="M53 62h48"/><path d="M53 68h48"/><path d="M53 74h48"/><path d="M53 80h48"/><path d="M53 86h48"/><path d="M139 53h48"/><path d="M139 62h48"/><path d="M139 71h48"/><path d="M139 80h48"/></g><text x="20" y="119" font-size="11" fill="#f8c98a">N1</text><text x="203" y="119" font-size="11" fill="#f8c98a">N2</text><text x="120" y="72" text-anchor="middle" font-size="13" fill="#d5f4f0">Φ(t)</text></svg><div><strong>Transformatörler Laboratuvarı</strong><small>Sarım oranı, alternatif akı, Bmax, yük ve I²R kayıpları, eşdeğer devre ve fazörler.</small></div><b>Deneyi aç →</b></button>
+            <button type="button" class="tutorial-lab-card" data-tutorial-lab-open="motor" disabled><svg class="lab-entry-art" viewBox="0 0 240 132" aria-hidden="true"><rect width="240" height="132" rx="12" fill="#142e3c"/><circle cx="120" cy="66" r="53" fill="#617e8b" stroke="#c0d1d5" stroke-width="2"/><circle cx="120" cy="66" r="38" fill="#142e3c"/><circle cx="120" cy="66" r="29" fill="#849aa4" stroke="#e7a260" stroke-width="6" stroke-dasharray="7 5"/><circle cx="120" cy="66" r="8" fill="#d6e0e2"/><g stroke="#e7a260" stroke-width="8" stroke-linecap="round"><path d="M120 17v10" transform="rotate(0 120 66)"/><path d="M120 17v10" transform="rotate(60 120 66)"/><path d="M120 17v10" transform="rotate(120 120 66)"/><path d="M120 17v10" transform="rotate(180 120 66)"/><path d="M120 17v10" transform="rotate(240 120 66)"/><path d="M120 17v10" transform="rotate(300 120 66)"/></g><path d="M120 66L152 40l-8 2m8-2-3 9" stroke="#73ddd2" stroke-width="3" fill="none"/><text x="15" y="119" fill="#d5f4f0" font-size="11">Stator</text><text x="184" y="119" fill="#d5f4f0" font-size="11">Rotor</text></svg><div><strong>Motorlar Laboratuvarı</strong><small>Üç farklı motor kesiti, U/V/W dönen alan, kutup sayısı, yük, kayma ve mil torku.</small></div><b>Deneyi aç →</b></button>
+          </div>
+          <p><a href="tutorial-labs-wiring.html" style="display:inline-block;padding:10px 14px;border:1px solid #8296a2;border-radius:7px;background:#fff;color:#075d68;font-weight:600">Bağımsız Terminal Atölyesi · VISUAL08-A</a></p>
+        </section>
+        <section id="tutorialLabPanel" class="tutorial-lab-panel" hidden aria-live="polite"></section>
+        <div class="tutorial-toolbar"><input id="tutorialSearch" type="search" placeholder="Konu ara: vaviyen, 4–20 mA, PNP, mühürleme…" aria-label="Öğretici konu ara"><div id="tutorialGroupFilters" class="tutorial-group-filters" aria-label="Öğretici konu grupları"></div></div>
+        <div id="tutorialTopicGrid" class="tutorial-topic-grid" aria-live="polite"></div>
+      </section>
+      <section class="projects-section"><div class="section-heading"><div><h2>Projelerim</h2><p id="folderStatus">Proje klasörünü seçerek bilgisayarındaki projeleri burada görebilirsin.</p></div><div class="project-actions"><button id="dashboardOpen" class="secondary">Dosyadan aç</button><button id="chooseProjectFolder" class="primary">Proje klasörü seç</button><button id="refreshProjects" class="secondary" title="Projeleri yenile">↻ Yenile</button></div></div><div id="folderNotice" class="folder-notice" hidden></div><div id="projectCards" class="project-cards" aria-live="polite"></div></section>
+      <section class="starter-section"><h2>ABB ACS800 R5 · sürücü atölyesi</h2><div class="starter-buttons"><button data-example="acs800panel">ACS800 · Panel ve yön</button><button data-example="acs800pot">ACS800 · RMIO ve potansiyometre</button><button data-example="acs800current">ACS800 · 4–20 mA ve röleler</button><button data-example="acs800pid">ACS800 · PID kontrol</button></div></section>
+      <section class="starter-section"><h2>SINAMICS V20 · sürücü atölyesi</h2><div class="starter-buttons"><button data-example="v20bop">V20 · Panel ve rampalar</button><button data-example="v20pot">V20 · Potansiyometre ile hız</button><button data-example="v20npn">V20 · NPN kumanda</button><button data-example="v20current">V20 · 4–20 mA ve AO1 ölçümü</button></div></section>
+      <section class="starter-section"><h2>Ölçüm atölyesi · yeni</h2><div class="starter-buttons"><button data-example="ht2115">Gentek · sıcaklık ve nem</button><button data-example="waz115">WAZ5 · V → mA</button><button data-example="rtd115">ORDEL · PT100 döngüsü</button><button data-example="tc115">ORDEL · termokupl döngüsü</button><button data-example="enda115">ENDA · sıcaklık kontrolü</button><button data-example="tx115">Baykon · kg → mA</button><button data-example="meter115">UNI-T · hareketli problar</button><button data-example="lit115">Işıklı buton · bağımsız lamba</button></div></section>
+      <section class="starter-section"><h2>HCFA X2E · servo atölyesi</h2><div class="starter-buttons"><button data-example="hcfa_x2e_pulse_npn">X2E · NPN Pulse/Direction</button><button data-example="hcfa_x2e_internal_position">X2E · 16 dahili pozisyon</button><button data-example="hcfa_x2e_modbus_speed">X2E · Modbus hız</button><button data-example="hcfa_x2e_modbus_torque">X2E · Modbus tork</button><button data-example="hcfa_x2e_modbus_position">X2E · Modbus konum</button></div></section>
+      <section class="starter-section"><h2>DOLD SAFEMASTER · emniyet atölyesi</h2><div class="starter-buttons"><button data-example="dold_bg5933">BG 5933 · İki el</button><button data-example="dold_bh5933">BH 5933 · İki el</button><button data-example="dold_bn5930">BN 5930.48 · Not-Aus</button><button data-example="dold_bo5988_47">BO 5988.47 · Gecikmeli</button><button data-example="dold_bo5988_61">BO 5988.61 · 6NO+1NC</button><button data-example="dold_bo5988_62">BO 5988.62 · 6NO+1NO</button><button data-example="dold_lg5925_02">LG 5925.02 · 2NO</button><button data-example="dold_lg5925_04">LG 5925.04 · 4NO</button><button data-example="dold_lg5925_48">LG 5925.48 · 3NO+1NC</button></div></section>
+      <section class="starter-section"><h2>Endüstriyel enkoder · A/B/Z</h2><div class="starter-buttons"><button data-example="encoder_control_119">24 V NPN · Kumanda</button><button data-example="encoder_arduino_119">Arduino UNO · Interrupt sayımı</button></div></section>
+      <section class="starter-section"><h2>Örnekten başla</h2><div class="starter-buttons"><button data-example="control">▶ Başlat / durdur ve mühürleme</button><button data-example="building">⌂ Vavien aydınlatma</button><button data-example="panel">▤ Raylı eğitim panosu</button><button data-example="analog110">↔ Analog sensör çubukları</button><button data-example="selector110">↻ Seçici ve üç lamba</button><button data-example="sounds110">♪ Flaşör ve sesli uyarılar</button><button data-example="temperature112">↕ NTC ve sıcaklık probları</button><button data-example="load112">↓ Kobastar SB2 yük hücresi</button><button data-example="reed113">↔ Reed mıknatıs takımı</button><button data-example="visuals113">▦ Siemens ve mekanik görseller</button><button data-example="visuals111">▦ v1.11 malzemeler</button><button data-example="ct111">↔ Akım trafosu</button><button data-example="phase111">ϟ Faz röleleri</button><button data-example="fuses111">▥ Sigortalar ve NH</button><button data-example="visuals110">▦ Yeni ürün görselleri</button></div></section>
+      <footer class="dashboard-footer"><label class="checkbox-row"><input id="showOpeningWarning" type="checkbox" checked>Elektrik uyarısını her açılışta göster</label><button id="replayOpeningWarning" class="text-button">Açılış mesajını göster</button><span>Bu atölye, Yakub Uysal için babası tarafından hazırlanmıştır.</span></footer>
+    </div>
+  </section>
+  <aside id="tutorialCoach" class="tutorial-coach" hidden aria-live="polite"></aside>
+  <div id="tutorialBottomBar" class="tutorial-bottom-bar" hidden aria-live="polite"></div>
+  <aside id="exampleProtection" class="example-protection" hidden><span>🔒 <b>Hazır örnek · salt okunur</b> — Düzenlemek için kendi kopyanı kaydet.</span><button id="saveExampleCopy">Farklı Kaydet</button></aside>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">DTS</span><span>Devre Tasarım Stüdyosu</span><span class="offline">ÇEVRİMDIŞI · v1.19.20</span></div>
+    <button id="homeBtn" class="tool home-button" title="Dashboarda dön">⌂ Dashboard</button>
+    <div class="toolbar dts-toolbar-organized" role="toolbar" aria-label="Proje araçları">
+      <div class="dts-toolbar-cluster" role="group" aria-label="Dosya">
+        <button id="newBtn" class="tool">Yeni</button>
+        <button id="saveBtn" class="tool">Kaydet</button>
+        <button id="openBtn" class="tool">Aç</button>
+        <button id="exportBtn" class="tool">Farklı kaydet</button>
+        <button id="materialListBtn" class="tool" type="button" title="Şemadaki katalog malzemelerini CSV indir">Malzeme listesi</button>
+        <button id="connectionListBtn" class="tool" type="button" title="Elektriksel bağlantı listesi CSV indir (mekanik mil ve ölçüm probları hariç)">Bağlantı listesi</button>
+        <button id="dtsPrintPdfBtn" class="tool" type="button" title="2B devreyi tarayıcının PDF olarak kaydet/yazdır işleviyle dışa aktar">PDF / Yazdır</button>
+        <button id="dtsPngBtn" class="tool" type="button" title="Yalnız kendine yeterli SVG devreyi PNG resim olarak indir">PNG</button>
+      </div>
+      <div class="dts-toolbar-cluster" role="group" aria-label="Düzenle">
+        <button id="selectAllBtn" class="tool" title="Tüm elemanları seç (Ctrl+A)">Tümünü seç</button>
+        <button id="undoBtn" class="icon-tool dts-history-tool" type="button" aria-label="Geri al · 0 işlem · Ctrl+Z" title="Geri al · 0 işlem · Ctrl+Z"><span aria-hidden="true">↶</span><span aria-hidden="true" data-history-count>0</span></button>
+        <button id="redoBtn" class="icon-tool dts-history-tool" type="button" aria-label="Yinele · 0 işlem · Ctrl+Y / Ctrl+Shift+Z" title="Yinele · 0 işlem · Ctrl+Y / Ctrl+Shift+Z"><span aria-hidden="true">↷</span><span aria-hidden="true" data-history-count>0</span></button>
+      </div>
+      <div class="dts-toolbar-cluster" role="group" aria-label="Görünüm">
+        <button id="zoomOut" class="icon-tool" aria-label="Uzaklaştır" title="Uzaklaştır">−</button>
+        <span id="zoomLabel" aria-label="Yakınlaştırma oranı">100%</span>
+        <button id="zoomIn" class="icon-tool" aria-label="Yakınlaştır" title="Yakınlaştır">+</button>
+        <button id="fitBtn" class="icon-tool" aria-label="Sayfaya sığdır" title="Sayfaya sığdır">⌗</button>
+      </div>
+    </div>
+    <div class="run-group">
+      <span id="plcGuard" class="guard" hidden>Bu PLC modeli veya programı henüz doğrulanmadı</span>
+      <button id="dtsLadderBtn" class="tool dts-ladder-launch" type="button" title="Projede PLC programı düzenle">▤ PLC Ladder</button><button id="dtsLadderWatchBtn" class="tool" type="button" title="Simülasyonda Ladder'ı ve proje butonlarını birlikte izle">◉ Canlı Ladder</button>
+      <button id="dtsOperatorBtn" class="tool dts-operator-launch" type="button" aria-pressed="false" title="Sanal PLC giriş ve çıkışlarını ayrı panelde izle">▣ PLC I/O</button>
+       <button id="dtsFullModeBtn" class="tool dts-full-toggle" type="button" aria-pressed="false" title="Tam sayfa / standart çalışma alanı (Esc ile çık)">⛶ Tam sayfa</button><span id="dtsFocusBadge" role="status" aria-live="polite" class="dts-focus-badge" hidden>Simülasyon · Odak</span>
+       <button id="soundBtn" class="tool sound-toggle" aria-pressed="true" title="Simülasyon seslerini aç / kapat">♪ Ses açık</button>
+      <button id="serialMonitorBtn" class="tool serial-monitor-launch" type="button" hidden title="Devreyi kullanmaya devam ederken Serial Monitor'ü ayrı pencerede izle">▤ Serial Monitor</button>
+      <button id="simulateBtn" class="simulate">▶ SİMÜLE ET</button>
+    </div>
+  </header>
+
+  <main class="app-shell">
+    <aside class="library-panel">
+      <div class="panel-heading">
+        <div><strong id="libraryTitle">Sembol Kütüphanesi</strong><small id="libraryCount"></small></div>
+        <button id="collapseLibrary" class="mini" title="Paneli daralt">‹</button>
+      </div>
+      <label class="view-choice">Görünüm<select id="symbolMode"><option value="iec">Şema sembolleri</option><option value="material">3D malzeme</option></select></label>
+      <label class="view-choice norm-choice">Sembol normu<select id="symbolNorm"><option value="TSE">Türk normu · TSE</option><option value="IEC">Avrupa normu · IEC</option><option value="ANSI">Amerikan normu · ANSI</option></select></label>
+      <div class="library-filter-scroll">
+        <label class="search"><span aria-hidden="true">⌕</span><input id="searchInput" type="search" aria-label="Kütüphanede ara" aria-keyshortcuts="Control+K Meta+K" autocomplete="off" placeholder="Eleman, marka, model veya terminal:U1"><kbd class="search-key-hint" aria-hidden="true">Ctrl K</kbd></label>
+        <div id="categoryTabs" class="tabs" role="tablist" aria-label="Kütüphane türü"></div>
+        <div id="brandFilters" class="brand-filters" aria-label="Markalar"></div>
+        <label class="library-group"><span>Malzeme grubu</span><select id="libraryGroupFilter"></select></label>
+        <label id="seriesFilterRow" class="library-group" hidden><span>PLC ailesi</span><select id="librarySeriesFilter"></select></label>
+      </div>
+      <div id="componentLibrary" class="component-library"></div>
+      <a class="library-guide-link" href="normlar.html" target="_blank" rel="noopener">Norm ve sembol rehberi ↗</a>
+    </aside>
+
+    <section class="workspace-wrap">
+      <div class="sheetbar">
+        <div class="sheet active"><span class="sheet-dot"></span><span id="sheetName">Kumanda Devresi 1</span></div>
+        <span id="modeBadge" class="mode-badge"></span><span id="sheetNorm" class="sheet-norm">IEC</span><button id="renameSheet" class="mini">Yeniden adlandır</button>
+        <span class="sheet-tip">Tekerlek: yakınlaştır · Sağ sürükle: sayfayı taşı · Sol sürükle: kutuyla seç · Simülasyonda Alt+sürükle: kumanda elemanını taşı</span>
+      </div>
+      <div id="viewport" class="viewport" tabindex="0">
+        <svg id="workspace" xmlns="http://www.w3.org/2000/svg" aria-label="Devre çizim alanı">
+          <defs>
+            <pattern id="minorGrid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M 10 0 L 0 0 0 10" fill="none" stroke="#cbd5e1" stroke-width="0.9"/></pattern>
+            <pattern id="majorGrid" width="50" height="50" patternUnits="userSpaceOnUse"><rect width="50" height="50" fill="url(#minorGrid)"/><path d="M 50 0 L 0 0 0 50" fill="none" stroke="#acbbca" stroke-width="1.2"/></pattern>
+            <filter id="selectedGlow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#2563eb" flood-opacity=".35"/></filter>
+          </defs>
+          <rect class="grid-bg" x="0" y="0" width="6400" height="4200" fill="url(#majorGrid)"/>
+          <g id="scene"></g>
+        </svg>
+        <div id="emptyHint" class="empty-hint">
+          <div class="hint-icon">⌁</div>
+          <strong>Devrenizi oluşturmaya başlayın</strong>
+          <span>Soldaki kütüphaneden bir elemanı bu alana sürükleyin.</span>
+        </div>
+      </div>
+      <section id="panelWorkspace" class="panel-workspace" hidden>
+        <div class="panel-tools panel-toolbar" role="toolbar" aria-label="Pano araçları">
+          <div class="panel-tool-group" role="group" aria-label="Görünüm"><div class="panel-view-buttons"><button data-panel-view="3d" class="active">3D görünüm</button><button data-panel-view="plate">Pano içi</button><button data-panel-view="door">Kapak</button></div><button id="panelOrbitLeft" title="Bakışı sola döndür">↶ Bakış</button><button id="panelOrbitRight" title="Bakışı sağa döndür">Bakış ↷</button></div>
+          <div class="panel-tool-group" role="group" aria-label="Kapak hareketi"><button id="panelToggleDoor">Kapağı kapat</button><label class="door-angle" title="Kapağın açısını ayarla">Açı <input id="panelDoorAngle" type="range" min="0" max="120" value="105"><output id="panelDoorValue">105°</output></label></div>
+          <div class="panel-tool-group" role="group" aria-label="Pano yerleşimi"><button id="panelDimensionsBtn">Pano ölçüleri</button><button id="panelAddRail">+ DIN rayı</button><button id="panelAddDuct">+ Kablo kanalı</button><label>Yerleşim <select id="panelMount"><option value="auto">Malzemeye göre</option><option value="rail">DIN rayı</option><option value="plate">Montaj plakası</option><option value="door">Kapak</option><option value="external">Pano dışı besleme</option></select></label></div>
+          <div class="panel-tool-group panel-wiring-tools" role="group" aria-label="Kablolar"><button id="panelWireMode" aria-pressed="false">⌁ Kablo bağla</button><label><span id="panelWireColorLabel">Yeni kablo</span> <select id="panelWireColor" aria-label="Pano kablo rengi"></select></label><label>Kesit <select id="panelWireSize" aria-label="Pano kablo kesiti"></select></label><button id="panelCancelWire" hidden>İptal (Esc)</button></div>
+        </div>
+        <div id="panelViewport" class="panel-viewport" tabindex="0"><svg id="panelSvg" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Üç boyutlu pano yerleşimi ve kablo bağlantıları"></svg><div id="panelHint" class="panel-hint">Önce DIN rayı ekle. Sonra kütüphanedeki malzemeleri üzerine sürükle.<br>İki terminale tıklayarak kablo bağla. Uç yüksükleri otomatik eklenir.</div><span id="panelWireHint" class="panel-wire-hint">İki terminale tıkla: bağla. Kabloya tıkla: rengini değiştir.</span><span class="panel-units">Ölçüler: mm · Yerleşim: 5 mm</span></div>
+      </section>
+      <footer class="statusbar">
+        <span id="statusText"><i class="status-dot"></i> Hazır</span>
+        <span id="wireStatus">Kablo: Kırmızı · 1,5 mm²</span>
+        <span id="objectCount">0 eleman · 0 bağlantı</span>
+        <span id="gridStatus">2 mm grid · Tarayıcı taslağı</span>
+      </footer>
+    </section>
+
+    <aside id="propertiesPanel" class="properties-panel">
+      <div class="panel-heading"><strong>Özellikler</strong><button id="closeProperties" class="mini" type="button" title="Özellikler panelini kapat" aria-label="Özellikler panelini kapat">×</button></div>
+      <div id="tutorialCoachPanelControl" class="tutorial-coach-panel-control" hidden><button id="tutorialCoachReopen" type="button" data-tutorial-coach-toggle aria-controls="tutorialCoach" aria-expanded="true">▣ Konu anlatımı</button><small>Yüzer ders penceresini kapatıp buradan yeniden açabilirsiniz.</small></div>
+      <div id="circuitProperties">
+        <section id="energy37r2Live" class="e37r2-live" hidden aria-label="Bağlantılı deney sonuçları"></section>
+        <details id="dtsTeachControl" hidden><summary>Neden böyle? · Elektriksel kumandayı öğren</summary><div id="dtsTeachControlHost"></div></details>
+        <details id="dtsTeachPlc" hidden><summary>Neden böyle? · PLC ve Ladder</summary><div id="dtsTeachPlcHost"></div></details>
+        <details id="dtsTeachDrives" hidden><summary>Neden böyle? · Frekans konvertörü ve motor sürücüsü</summary><div id="dtsTeachDrivesHost"></div></details>
+        <details id="dtsTeachElectronics" hidden><summary>Neden böyle? · Elektronik ve güç elektroniği</summary><div id="dtsTeachElectronicsHost"></div></details>
+
+      <section class="dts-wire-audit" aria-label="Bağlantı referansı denetimi"><button id="dtsWireCheckBtn" type="button" title="Katalog terminal kimliklerini ve statik hat çakışmalarını kontrol et">Bağlantıları kontrol et</button><button id="dtsWireCheckClear" type="button" title="Raporu ve çizim işaretlerini temizle">Temizle</button><div id="dtsWireCheckReport" role="status" aria-live="polite" hidden></div></section>
+      <section class="dts-wire-flow-info" aria-label="Sanal akım yolu"><strong>Akım yolu · canlı bilgi</strong><div id="dtsWireFlowReadout">Akım bilgisini görmek için bir kablo seçin.</div><details><summary>Çizgi işaretleri</summary><p>Parlama: potansiyel işareti. Hareketli çizgi: çözücü akım yolu (0 V dönüş dahil). Noktalı çizgi: belirsiz yol. Kırmızı kesikli: çözücü hatası. Gerilimsizlik veya fiziksel güvenlik kanıtı değildir.</p></details></section>
+      <details id="dtsTerminalNav" class="dts-terminal-nav"><summary>Terminal bul ve bağla</summary><label>Proje terminali ara<input id="dtsTerminalNavQuery" type="search" autocomplete="off" placeholder="Örn. K1 A1, PLC1 I1, X10:7"></label><label>Arama kapsamı<select id="dtsTerminalNavScope"><option value="auto">Otomatik (arama / seçili cihaz)</option><option value="selected">Yalnız seçili cihaz</option><option value="project">Tüm proje</option></select></label><label>Normal kablo durumu<select id="dtsTerminalNavFilter"><option value="all">Tümü</option><option value="unwired">Normal kablo yok</option><option value="wired">Normal kablo var</option></select></label><small>Prob ve mekanik bağlantılar bu filtreye dahil değildir.</small><small id="dtsTerminalNavStatus" role="status"></small><button id="dtsTerminalNavCancel" type="button" disabled>Kablo taslağını iptal et</button><div class="dts-terminal-nav-pagination"><button id="dtsTerminalNavPrev" type="button" disabled>Önceki</button><span id="dtsTerminalNavPage" role="status" aria-label="Terminal sonuç sayfası">0 / 0</span><button id="dtsTerminalNavNext" type="button" disabled>Sonraki</button></div><div id="dtsTerminalNavResults" class="dts-terminal-nav-results"></div></details>
+      <section id="dtsSceneACLive" class="dts-ac-live" hidden aria-label="Canlı AC ölçümü"><h3>Canlı AC · çizdiğiniz devre</h3><details id="dtsTeachMain"><summary>Öğren · bu ölçüm neden böyle?</summary><div id="dtsTeachMainHost"></div></details><p>50 Hz kararlı hâl · yavaşlatılmış konvansiyonel akım</p><label><input data-ac="arrows" type="checkbox" checked> Kablolarda gerçek faz okları</label><div class="dts-ac-controls"><button data-ac="pause" type="button" aria-pressed="false">Duraklat</button><label>Faz <output data-ac="degrees">0°</output><input data-ac="phase" type="range" min="0" max="360" step="1" value="0"></label></div><svg viewBox="0 0 240 80" role="img" aria-label="Kaynak gerilimi ve giriş akımı; ayrı normalize ölçekler"><path d="M8 40H232M8 8V72M64 8V72M120 8V72M176 8V72M232 8V72" stroke="#344b55" fill="none"/><path data-ac="traceU" stroke="#63c6ff" fill="none" stroke-width="2"/><path data-ac="traceI" stroke="#ffb66b" fill="none" stroke-width="2"/><line data-ac="cursor" x1="8" x2="8" y1="8" y2="72" stroke="#eee" stroke-dasharray="3 3"/></svg><div class="dts-ac-legend"><span>U <b data-ac="u">—</b></span><span>I <b data-ac="i">—</b></span></div><div class="dts-ac-gauges"><svg viewBox="0 0 110 84" role="img" aria-label="Analog Volt RMS"><path d="M12 55 A43 43 0 0 1 98 55" fill="none" stroke="#7892a5" stroke-width="3"/><path d="M12 55h7M25 25l5 5M55 12v7M85 25l-5 5M98 55h-7" stroke="#a8bbca" fill="none"/><text x="12" y="66" font-size="8" fill="#dce9f5">0</text><text data-ac="gVMax" x="98" y="66" text-anchor="end" font-size="8" fill="#dce9f5">—</text><line data-ac="gVNeedle" x1="55" y1="55" x2="55" y2="16" stroke="#fbbf24" stroke-width="2.5"/><circle cx="55" cy="55" r="3" fill="#c1d5e0"/><text data-ac="gVValue" x="55" y="78" text-anchor="middle" fill="#fff" font-size="10">—</text><text x="55" y="48" text-anchor="middle" fill="#9eb8cc" font-size="8">Volt</text></svg><svg viewBox="0 0 110 84" role="img" aria-label="Analog Amper RMS"><path d="M12 55 A43 43 0 0 1 98 55" fill="none" stroke="#7892a5" stroke-width="3"/><path d="M12 55h7M25 25l5 5M55 12v7M85 25l-5 5M98 55h-7" stroke="#a8bbca" fill="none"/><text x="12" y="66" font-size="8" fill="#dce9f5">0</text><text data-ac="gIMax" x="98" y="66" text-anchor="end" font-size="8" fill="#dce9f5">—</text><line data-ac="gINeedle" x1="55" y1="55" x2="55" y2="16" stroke="#fbbf24" stroke-width="2.5"/><circle cx="55" cy="55" r="3" fill="#c1d5e0"/><text data-ac="gIValue" x="55" y="78" text-anchor="middle" fill="#fff" font-size="10">—</text><text x="55" y="48" text-anchor="middle" fill="#9eb8cc" font-size="8">Amper</text></svg></div><small>RMS ibreleri · otomatik ölçek</small><p>RMS <strong data-ac="rms">—</strong></p><p>P / Q / S <strong data-ac="power">—</strong></p><p data-ac="pf">—</p><a data-ac="lab" target="_blank" rel="noopener" hidden>Bu RLC değerleriyle deney aç ↗</a><small>Yalnız doğrulanmış tek kaynaklı pasif AC devreler. Grafikler ayrı ayrı normalize edilir.</small><div class="dts-scope"><h4>İki kanallı sanal osiloskop</h4><div class="dts-session"><small data-scope="sessionStatus" role="status">Devreye özel ölçüm oturumu</small><button type="button" data-scope="resetSession">Ölçüm ayarlarını sıfırla</button></div><p>Her kanal kendi + ve − ucu arasındaki gerilimi ölçer. Yalıtılmış, yüklemesiz sanal gözlem; fiziksel osiloskop bağlantısı değildir.</p><div class="dts-pick"><button type="button" data-scope="pick1" aria-pressed="false">CH1 + seç</button><button type="button" data-scope="pick2" aria-pressed="false">CH2 + seç</button><button type="button" data-scope="pickRef" aria-pressed="false">CH1 − seç</button><button type="button" data-scope="pickRef2" aria-pressed="false">CH2 − seç</button><button type="button" data-scope="pickCancel">İptal</button></div><small data-scope="pickStatus" role="status">Uç seçmek için bir kanalı etkinleştir.</small><div class="dts-scope-ports"><div class="dts-pair scope-ch1"><strong>CH1 · diferansiyel</strong><label>+ Uç<select data-scope="ch1"></select></label><label>− Referans<select data-scope="ref"></select></label><button type="button" data-scope="element1">Seçili elemanı ölç</button><button type="button" data-scope="disconnect1">Uçları ayır</button><div class="dts-smart-buttons"><button type="button" data-scope="swap1">+ / − tersle</button><button type="button" data-scope="auto1">Oto V/div</button></div><small data-scope="pairRead1" class="dts-pair-read">—</small></div><div class="dts-pair scope-ch2"><strong>CH2 · diferansiyel</strong><label>+ Uç<select data-scope="ch2"></select></label><label>− Referans<select data-scope="ref2"></select></label><button type="button" data-scope="element2">Seçili elemanı ölç</button><button type="button" data-scope="disconnect2">Uçları ayır</button><div class="dts-smart-buttons"><button type="button" data-scope="swap2">+ / − tersle</button><button type="button" data-scope="auto2">Oto V/div</button></div><small data-scope="pairRead2" class="dts-pair-read">—</small></div><label class="dts-lead-toggle"><input type="checkbox" data-scope="showLeads" checked> Görsel ölçüm kabloları</label><small>Yeşil CH1 · mavi CH2 · kesikli hat − uç. İşaretler elektriksel bağlantı oluşturmaz.</small></div><div class="dts-scope-knobs"><label>Zaman / div<select data-scope="time"><option value="0.5">0,5 ms</option><option value="1">1 ms</option><option value="2" selected>2 ms</option><option value="5">5 ms</option><option value="10">10 ms</option></select></label><label class="scope-ch1">CH1 V/div<select data-scope="scale"><option value="1">1 V</option><option value="2">2 V</option><option value="5">5 V</option><option value="10" selected>10 V</option><option value="20">20 V</option><option value="50">50 V</option><option value="100">100 V</option><option value="200">200 V</option></select></label><label class="scope-ch2">CH2 V/div<select data-scope="scale2"><option value="1">1 V</option><option value="2">2 V</option><option value="5">5 V</option><option value="10" selected>10 V</option><option value="20">20 V</option><option value="50">50 V</option><option value="100">100 V</option><option value="200">200 V</option></select></label><label>CH1 dikey konum (div)<input data-scope="offset1" type="range" min="-3" max="3" step="0.25" value="0"><output data-scope="offsetRead1">0</output></label><label>CH2 dikey konum (div)<input data-scope="offset2" type="range" min="-3" max="3" step="0.25" value="0"><output data-scope="offsetRead2">0</output></label></div><svg data-scope="screen" viewBox="0 0 272 206" role="img" aria-label="İki kanallı gerçek gerilim dalga şekli"><defs><clipPath id="dtsScopeClip"><rect x="16" y="24" width="240" height="160"/></clipPath></defs><rect x="5" y="5" width="262" height="196" rx="9" fill="#263744"/><rect x="16" y="24" width="240" height="160" fill="#061713" rx="3"/><g fill="none" stroke="#21443d" stroke-width="0.8"><path d="M16 24V184"/><path d="M40 24V184"/><path d="M64 24V184"/><path d="M88 24V184"/><path d="M112 24V184"/><path d="M136 24V184"/><path d="M160 24V184"/><path d="M184 24V184"/><path d="M208 24V184"/><path d="M232 24V184"/><path d="M256 24V184"/><path d="M16 24H256"/><path d="M16 44H256"/><path d="M16 64H256"/><path d="M16 84H256"/><path d="M16 104H256"/><path d="M16 124H256"/><path d="M16 144H256"/><path d="M16 164H256"/><path d="M16 184H256"/></g><path d="M16 104H256" stroke="#54796e" stroke-dasharray="2 3"/><g clip-path="url(#dtsScopeClip)"><path data-scope="trace1" fill="none" stroke="#a3ef70" stroke-width="1.9"/><path data-scope="trace2" fill="none" stroke="#50d4fc" stroke-width="1.9"/><line data-scope="zero1" x1="16" x2="256" stroke="#a3ef70" stroke-opacity=".4" stroke-dasharray="2 4"/><line data-scope="zero2" x1="16" x2="256" stroke="#50d4fc" stroke-opacity=".4" stroke-dasharray="2 4"/><line data-scope="cursorA" y1="24" y2="184" stroke="#f9a8d4" stroke-width="1.2"/><line data-scope="cursorB" y1="24" y2="184" stroke="#c4b5fd" stroke-width="1.2"/><line data-scope="cursor" y1="24" y2="184" stroke="#fbbf24" stroke-dasharray="3 3"/></g><text x="16" y="17" font-size="9" fill="#cfdfeb" data-scope="timeLabel">—</text><text x="16" y="195" font-size="8" fill="#cfdfeb">A / B · zaman imleçleri</text><text x="256" y="195" font-size="8" fill="#cfdfeb" text-anchor="end">10 × 8 div</text></svg><div class="scope-ch1">CH1 <b data-scope="read1">—</b> · <span data-scope="instant1">—</span></div><div class="scope-ch2">CH2 <b data-scope="read2">—</b> · <span data-scope="instant2">—</span></div><div class="dts-scope-knobs"><label>A · zaman imleci<input data-scope="cursorPosA" type="range" min="0" max="1000" value="250"></label><label>B · zaman imleci<input data-scope="cursorPosB" type="range" min="0" max="1000" value="750"></label></div><div class="dts-cursor-read"><div data-scope="cursorTimes">—</div><div class="scope-ch1" data-scope="cursorVolt1">—</div><div class="scope-ch2" data-scope="cursorVolt2">—</div></div><p>CH2 − CH1 fazı: <b data-scope="phase">—</b></p><p>CH2 zaman gecikmesi: <b data-scope="delay">—</b></p><small>En kısa eşdeğer faz farkı; pozitif = CH2 geride.</small><small data-scope="status" role="status">—</small><h4>Eleman fazı ve enerji alanı</h4><label>İzlenen eleman<select data-scope="element"></select></label><svg viewBox="0 0 272 100" role="img" aria-label="Seçilen RLC elemanının alan animasyonu"><rect x="6" y="6" width="260" height="88" rx="6" fill="#142b3b"/><path d="M28 50H89M183 50H244" stroke="#8ca4b8" stroke-width="3"/><g data-scope="field" opacity="0" fill="none" stroke="#65d6ff"><ellipse cx="136" cy="50" rx="71" ry="37" stroke-width="2"/><ellipse cx="136" cy="50" rx="55" ry="29" stroke-dasharray="5 3"/></g><g data-scope="cap" visibility="hidden"><rect x="93" y="24" width="86" height="52" rx="6" fill="#365b71" stroke="#85afc6"/><path d="M122 33V67M150 33V67" stroke="#dae7ed" stroke-width="6"/></g><g data-scope="coil" visibility="hidden"><rect x="93" y="29" width="86" height="42" rx="6" fill="#425969"/><path d="M100 62Q91 38 108 36T118 62Q109 38 126 36T136 62Q127 38 144 36T154 62Q145 38 162 36T172 62" fill="none" stroke="#e7a45e" stroke-width="5"/></g><g data-scope="resistor" visibility="hidden"><rect x="93" y="32" width="86" height="36" rx="12" fill="#b3926e" stroke="#ecd6b4"/><path d="M110 32V68M130 32V68M159 32V68" stroke="#473926" stroke-width="5"/></g><text data-scope="polarity" x="136" y="18" text-anchor="middle" font-size="11" fill="#e4f4ff">· ·</text></svg><div class="dts-energy-bar"><div data-scope="bar"></div></div><svg viewBox="0 0 272 180" role="img" aria-label="Seçili elemanın gerilim ve akım fazörleri"><rect x="4" y="4" width="264" height="172" rx="6" fill="#091923"/><circle cx="136" cy="87" r="63" fill="none" stroke="#365566"/><path d="M61 87H211M136 12V162" stroke="#365566"/><path data-scope="vecU" fill="none" stroke="#63c6ff" stroke-width="3" stroke-linejoin="round"/><path data-scope="vecI" fill="none" stroke="#ffb66b" stroke-width="3" stroke-linejoin="round"/><circle cx="136" cy="87" r="3" fill="#cedce6"/><text x="12" y="17" font-size="9" fill="#a8c4d8">Ortak faz referansı · yönler normalize</text><text x="12" y="169" font-size="10" fill="#63c6ff" data-scope="phasorU">U —</text><text x="260" y="169" text-anchor="end" font-size="10" fill="#ffb66b" data-scope="phasorI">I —</text></svg><p>Eleman U − I fazı: <b data-scope="elementPhase">—</b></p><p data-scope="elementUI">—</p><p>Depolanan enerji: <b data-scope="energy">—</b></p><small data-scope="exchange">—</small></div></section>
+      <div id="noSelection" class="no-selection">Düzenlemek için çalışma alanından bir eleman seçin.</div>
+      <section id="dtsComponentBrief" class="dts-component-brief" aria-label="Seçili malzeme kısa bilgisi" hidden></section>
+      <button id="dtsTerminalDesignerBtn" class="dts-terminal-designer-launch" type="button" hidden>Terminal taslağı</button>
+      <div id="multiSelection" class="multi-selection" hidden><strong id="selectionCount"></strong><p>Seçili elemanlardan birinin gövdesini tutup birlikte taşıyın. Shift veya Ctrl ile seçime ekleyin / çıkarın.</p><div class="form-actions"><button id="clearSelectionBtn" type="button">Seçimi kaldır</button><button id="deleteSelectionBtn" type="button" class="danger">Seçilenleri sil</button></div></div>
+      <form id="propertyForm" hidden>
+        <label>Açıklama<input id="propLabel" maxlength="120"></label>
+        <label>Cihaz adı / Referans<input id="propRef" maxlength="16" placeholder="Örn. K1"></label>
+        <small class="property-help">Bobin ile ona bağlı güç ve yardımcı kontaklara aynı cihaz adını yazın: örneğin K1.</small>
+        <label id="contactTypeRow" hidden>Kontak tipi · tümü<select id="propContactType"></select></label>
+        <div id="contactGroups" class="contact-groups"></div>
+        <small id="contactTypeHelp" class="property-help" hidden>NO: normalde açık, NC: normalde kapalı. Değiştirici kontakların iki yolu birbirinin tersidir. Tip değişince kablolar bağlı kalır.</small>
+        <label id="addressRow">Adres<input id="propAddress" maxlength="20" placeholder="Örn. I0.0 / Q0.0"></label>
+        <label id="deviceColorRow" hidden>Buton / lamba rengi<input id="propDeviceColor" type="color" value="#20b26b"></label>
+        <div id="instrumentSettings"></div>
+        <details id="dtsTeachMeters" hidden><summary>Neden böyle? · Ölçü aletini öğren</summary><div id="dtsTeachMetersHost"></div></details>
+        <details id="dtsTeachEnergy" hidden><summary>Neden böyle? · Enerji analizörü ve CT öğren</summary><div id="dtsTeachEnergyHost"></div></details>
+        <div id="arduinoComponentSettings" class="arduino-component-settings" hidden>
+          <strong>Arduino bileşeni</strong>
+          <button id="arduinoSelectedIde" type="button">∞ Bu Arduino kartını IDE’de aç</button>
+          <div id="arduinoSensorControls"></div>
+          <button id="hc05WorkNote" class="hc05-work-note-button" type="button" aria-controls="hc05GuideModal" hidden>📘 Bluetooth Çalışma Notu</button>
+        </div>
+        <div id="deviceBehaviorSettings" hidden>
+        <label id="sensorOutputRow">Sensör çıkışı<select id="propSensorOutput"><option>PNP</option><option>NPN</option></select></label>
+        <label id="analogModeRow">Analog çıkış<select id="propAnalogMode"><option value="current">4–20 mA</option><option value="voltage">0–10 V</option></select></label>
+        <label id="analogPositionRow">Konum (%)<input id="propAnalogPosition" type="range" min="0" max="100" step="0.1"></label>
+        <label id="temperatureRow">Sıcaklık (°C)<input id="propTemperature" type="number" min="-50" max="150" value="25"></label>
+        <p id="analogModelNote" class="property-help"></p>
+        <div id="timingRows"><label>Röle / kontak gecikmesi<select id="propTimerMode"><option value="on">Çekmede · Kapanmada gecikme</option><option value="off">Bırakmada · Açılmada gecikme</option></select></label><label>Süre<input id="propDelayValue" type="number" min="0" max="3600" step="0.1" value="1"></label><label>Birim<select id="propDelayUnit"><option value="sec">Saniye</option><option value="min">Dakika</option></select></label></div>
+        </div><p id="plcTerminalInfo" class="property-help" hidden></p>
+        <div id="acs800Settings" hidden><div id="acs800SidebarStatus" class="v20-sidebar-status"></div><button id="acs800Parameters" type="button" class="v20-open-button">⚙ ACS800 Parametreler</button><p class="property-help">ABB R5 · RMIO giriş/çıkışları, motor, yön ve rampa ayarları.</p></div>
+        <div id="hcfaSettings" hidden><div id="hcfaSidebarStatus" class="v20-sidebar-status"></div>
+          <div class="hcfa-quick-params">
+            <strong>HCFA X2E · hızlı parametreler</strong>
+            <label>P00.01 · Kontrol modu<select id="hcfaQuickMode"><option value="0">0 · Pozisyon</option><option value="1">1 · Hız</option><option value="2">2 · Tork</option><option value="3">3 · Pozisyon/Hız</option><option value="4">4 · Pozisyon/Tork</option><option value="5">5 · Hız/Tork</option></select></label>
+            <label>P00.05 · Pozisyon kaynağı<select id="hcfaQuickPositionSource"><option value="0">0 · Harici pulse</option><option value="2">2 · Dahili pozisyon</option></select></label>
+            <label>P03.03 · Hız talimatı (rpm)<input id="hcfaQuickSpeed" type="number" min="-5000" max="5000" step="1"></label>
+            <label>P03.25 · Tork talimatı (%)<input id="hcfaQuickTorque" type="number" min="-300" max="300" step="1"></label>
+            <label>P08.06 · 1. pozisyon (unit)<input id="hcfaQuickPosition" type="number" min="-1073741824" max="1073741824" step="1"></label>
+            <label>P09.00 · Modbus eksen<input id="hcfaQuickAxis" type="number" min="1" max="247" step="1"></label>
+          </div>
+          <button id="hcfaParameters" type="button" class="v20-open-button">⚙ Tüm HCFA parametreleri</button><p class="property-help">SV-X2EA040A-A · P00/P03/P04/P07/P08/P09/P20/P21. Çalışırken değiştirilemeyen parametrelerde önce Servo OFF yapın.</p></div>
+        <div id="driveSettings" hidden><div id="v20SidebarStatus" class="v20-sidebar-status"></div><button id="v20Parameters" type="button" class="v20-open-button">⚙ V20 Parametreler</button><p class="property-help">Sürücünün ekranını izleyin; parametre penceresinden kumanda, hız, rampa, giriş ve çıkışları ayarlayın.</p></div>
+        <label>Eleman boyutu (%)<input id="propMaterialScale" type="number" min="25" max="300" step="5" value="100"></label>
+        <label id="ptWiresRow" hidden>PT100 bağlantısı<select id="propPtWires"><option value="2">2 telli</option><option value="3">3 telli</option><option value="4">4 telli</option></select></label>
+        <label id="poleCountRow" hidden>Kutup sayısı<input id="propPoleCount" type="number" min="1" max="8" value="1"></label>
+        <label id="fuseCountRow" hidden>Klemens sayısı<input id="propFuseCount" type="number" min="1" max="6" value="1"></label>
+        <div id="loadCellSettings" hidden><label>Kapasite (kg)<select id="propLoadCapacity"><option>100</option><option>200</option><option>500</option><option selected>1000</option><option>2000</option><option>5000</option></select></label><label>Uygulanan ağırlık (kg)<input id="propLoadWeight" type="number" min="0" max="1000" step="1" value="0"></label><button id="resetLoad" type="button">Yükü kaldır</button><p>Oku basılı tutun veya aşağı sürükleyin. Yukarı sürüklemek yükü azaltır. EX+/EX−: 10 VDC besleme; SIG+/SIG−: ölçüm çıkışı. Tam yükte 20 mV.</p></div>
+        <label id="excitationRow" hidden>Uyartım gerilimi (VDC)<input id="propExcitation" type="number" min="5" max="15" step="1" value="10"></label>
+        <div id="arduinoSupplySettings" hidden>
+          <strong>Ayarlanabilir DC güç kaynağı</strong>
+          <label>Çıkış gerilimi (VDC)<input id="propArduinoSupplyVoltage" type="number" min="0" max="30" step="0.1" value="5"></label>
+          <label>Akım limiti (A)<input id="propArduinoSupplyCurrent" type="number" min="0" max="5" step="0.1" value="1"></label>
+          <small class="property-help">Eğitim modeli · ayar değeri cihaz görünümünde gösterilir.</small>
+        </div>
+        <div id="ctSettings" hidden><label>Akım trafosu oranı<select id="propCtRatio"><option>50/5</option><option>100/5</option><option>200/5</option><option>400/5</option><option>600/5</option><option>1000/5</option><option>100/1</option><option>200/1</option><option>400/1</option><option>1000/1</option></select></label><p>RMS akım modeli: direnç, kondansatör ve bobin/reaktör yükleri sayısal modelde hesaba katılır.</p></div>
+        <label id="resistanceRow" hidden>Yük direnci (Ω)<input id="propResistance" type="number" min="0.01" max="10000000" value="1000"></label>
+        <label id="resistorToleranceRow" hidden>Direnç toleransı <select id="propResistorTolerance"><option value="1">%1 · kahverengi</option><option value="2">%2 · kırmızı</option><option value="5" selected>%5 · altın</option><option value="10">%10 · gümüş</option></select></label>
+        <label id="capacitanceRow" hidden>Kapasite (µF)<input id="propCapacitance" type="number" min="0.001" max="1000000" step="0.001" value="100"></label>
+        <label id="inductanceRow" hidden>Endüktans (mH)<input id="propInductance" type="number" min="0.001" max="100000" step="0.001" value="150"></label>
+        <div id="reactiveLiveRow" class="property-help" hidden></div>
+        <p id="rlcExplorerLink" class="property-help" hidden><a href="rlc-explorer.html" target="_blank" rel="noopener">RLC ölçüm ve faz laboratuvarını aç ↗</a><br>Bağımsız sanal deney; mevcut projeyi değiştirmez.</p>
+        <div id="nhSettings" hidden><p>Sigorta takmak/çıkarmak için kapağı açın.</p><button type="button" id="nhLid">Kapağı aç / kapat</button><label><input id="nhFuse0" type="checkbox">L1 NH sigortası</label><label><input id="nhFuse1" type="checkbox">L2 NH sigortası</label><label><input id="nhFuse2" type="checkbox">L3 NH sigortası</label></div>
+        <div id="phaseSourceSettings" hidden><label>L1 gerilimi (V)<input id="phaseVoltageL1" type="number" min="0" max="400" value="230"></label><label>L2 gerilimi (V)<input id="phaseVoltageL2" type="number" min="0" max="400" value="230"></label><label>L3 gerilimi (V)<input id="phaseVoltageL3" type="number" min="0" max="400" value="230"></label></div>
+        <label id="potMaxRow" hidden>Potansiyometre azami direnci (Ω)<input id="propPotMax" type="number" min="1" max="10000000" value="10000"></label>
+        <label id="potentiometerRow" hidden>Potansiyometre konumu (%)<input id="propPotentiometer" type="range" min="0" max="100" value="50"></label>
+        <label id="selectorStepsRow" hidden>Çıkış / kademe sayısı<input id="propSelectorSteps" type="number" min="1" max="12" step="1"></label><div id="flashSettings" hidden><label>Yanma süresi (sn)<input id="propFlashOn" type="number" min="0.05" max="3600" step="0.05" value="1"></label><label>Sönme süresi (sn)<input id="propFlashOff" type="number" min="0.05" max="3600" step="0.05" value="1"></label></div><div id="packetSettings" hidden><label>Paket şalter konumu<select id="propPacketPosition"></select></label><details><summary>Çalışma diyagramı</summary><table id="packetTable"></table><small>● Kapalı kontak · — Açık kontak. İşlevsel eğitim modeli.</small></details></div>
+        <label id="windingConnectionRow" hidden>Bir fazlı motor sargı bağlantısı<select id="propWindingConnection"><option value="forward">Ana ve yardımcı sargı · İleri</option><option value="reverse">Yardımcı sargı ters · Geri</option><option value="external">Harici bağlantı · U1/U2 ve Z1/Z2</option></select><small class="property-help">Mantıksal sargı bağlantısı modeli; kondansatör ve kalkış akımı hesabı içermez.</small></label>
+        <label id="motorConnectionRow" hidden>Motor klemensi köprüleri<select id="propMotorConnection"><option value="external">Köprü yok · Harici kontaktör bağlantısı</option><option value="star">Yıldız · U2–V2–W2</option><option value="delta">Üçgen · U1–W2 / V1–U2 / W1–V2</option></select></label>
+        <details id="motorTutorial" hidden><summary>Öğretici · Motor bağlantısı ve yönü</summary><div id="motorTutorialText" class="property-help"></div></details>
+        <label id="directionRow" hidden>Referans dönme yönü<select id="propDirection"><option value="cw">Sağ · CW / Saat yönü</option><option value="ccw">Sol · CCW / Saat yönünün tersi</option></select><small class="property-help">Mil tarafından bakış. Üç fazda iki fazın yeri, DC motorda kutuplar değişince animasyon ters döner.</small></label>
+        <fieldset id="sensorSettings" hidden><legend>Sensör hedefi</legend>
+          <label>Önündeki malzeme<select id="propSensorTarget"></select></label>
+          <label>Algılama mesafesi (mm)<input id="propSensorRange" type="number" min="0.1" max="400" step="0.1"></label>
+          <label>Algılama yüzü<select id="propSensorFace"><option value="right">Sağ</option><option value="left">Sol</option><option value="top">Üst</option><option value="bottom">Alt</option></select></label>
+          <label>Hedef mesafesi <output id="sensorDistanceOutput"></output><input id="propSensorDistance" type="range" min="0" max="200" step="0.1"></label>
+          <label class="checkbox-row"><input id="propSensorAuto" type="checkbox">Otomatik ileri–geri hareket</label>
+          <small id="sensorDetection" class="property-help" aria-live="polite"></small>
+          <small id="sensorPrincipleHelp" class="property-help">Hedefi sayfada tutup sürükleyin. İndüktif: metal; kapasitif: dolu hedefler; optik: opak malzeme / reflektör. Elektronik sensörler besleme gerektirir; reed kontak pasiftir.</small>
+        </fieldset>
+        <small id="terminalLineInfo" class="property-help" hidden></small>
+        <label>Not<textarea id="propNote" rows="3"></textarea></label>
+        <label class="checkbox-row"><input id="propShowNote" type="checkbox" checked>Notu sayfada göster</label>
+        <div class="label-tools"><strong>Etiket yerleşimi</strong><small>Adı, açıklamayı, terminal yazısını veya notu tutup sürükleyin. Klavyede: etiketi seçip ok tuşlarıyla taşıyın; Shift ile 10 birim.</small><button type="button" id="resetLabelsBtn">Etiket konumlarını sıfırla</button></div>
+        <div id="doldSettings" class="dold-settings" hidden>
+          <label>Başlatma modu<select id="propDoldStartMode"><option value="manual">Manuel start</option><option value="auto">Otomatik start</option></select></label>
+          <label id="doldDelayRow" hidden>Bırakma gecikmesi (sn)<input id="propDoldOffDelay" type="number" min="0.1" max="600" step="0.1" value="1"></label>
+          <label id="doldCrossRow" class="checkbox-row"><input id="propDoldCrossShort" type="checkbox" checked>Çapraz kısa devre izleme etkin</label>
+          <small id="doldRuntimeStatus" class="property-help"></small>
+        </div>
+        <div id="deviceGuide" class="device-guide" hidden></div>
+        <small id="propNormSource" class="property-help"></small>
+        <div class="form-actions">
+          <button type="button" id="rotateBtn">90° Döndür</button>
+          <button type="button" id="duplicateBtn">Çoğalt</button>
+          <button type="button" id="deleteBtn" class="danger">Sil</button>
+        </div>
+      </form>
+      <div class="wire-settings">
+        <strong>Kablo ayarları</strong>
+        <div id="colorPalette" class="palette"></div>
+        <label>Rengin hattı<select id="wireRole"></select></label><label>Gerilim / kullanım<select id="wireVoltage"></select></label><small id="wireRoleHelp" class="property-help"></small>
+        <select id="wireSize" aria-label="Kablo kesiti">
+          <option>0,75 mm²</option><option selected>1,5 mm²</option><option>2,5 mm²</option><option>4 mm²</option><option>6 mm²</option>
+        </select>
+      </div>
+      <div class="legend">
+        <strong>Simülasyon göstergeleri</strong>
+        <span><i class="led live"></i> Enerjili</span><span><i class="led off"></i> Enerjisiz</span><span><i class="led plc"></i> PLC / görsel eleman</span>
+      </div>
+      </div>
+      <div id="panelProperties" hidden>
+        <form id="panelDimensions" class="panel-form"><strong>Pano ölçüleri (mm)</strong><div class="dimension-row"><label>Genişlik<input id="panelWidth" type="number" min="200" max="2400" step="10" value="600"></label><label>Yükseklik<input id="panelHeight" type="number" min="200" max="2400" step="10" value="800"></label></div><label>Derinlik<input id="panelDepth" type="number" min="100" max="800" step="10" value="220"></label><button type="submit">Ölçüleri uygula</button></form>
+        <div id="panelSelectionProperties" class="panel-form"></div>
+        <div id="panelEngineeringSummary" class="panel-note panel-engineering-summary"><strong>Mühendislik denetimi · advisory</strong><p id="panelEngineeringStatus">Denetim hazırlanıyor…</p><small id="panelEngineeringDetail">Doğrulanmamış üretici/kablo/kanal verisi uygunluk sonucu olarak kullanılmaz.</small><details id="panelEngineeringDetails"><summary>Rapor ayrıntıları</summary><div id="panelEngineeringReport" class="panel-engineering-report"></div></details></div>
+        <div class="panel-note"><strong>Pano atölyesi</strong><p>Sağ tuşla taşı, tekerlekle yakınlaş. Sol tuşla malzemeyi seç ve sürükle. İki terminale tıklayarak kablo bağla; arada boş alana tıklayarak güzergâh noktası koy.</p><p>Kabloyu seçerek rengini, kesitini ve uçlarını düzenle. Uç yüksükleri otomatik görünür. Kapak bağlantıları için 3D görünümü kullanabilirsin.</p><p>Ürün boyutları temsili başlangıç ölçüleridir. Bu bölüm fiziksel yerleşim ve kablolama içindir.</p><p>Gerçek panoda gövde ve kapağın koruma topraklaması yetkili kişi tarafından yapılmalıdır.</p></div>
+      </div>
+    </aside>
+    <button id="openProperties" class="properties-reopen" type="button" aria-controls="propertiesPanel" aria-expanded="true" title="Özellikler panelini aç" hidden>‹ Özellikler</button>
+  </main>
+
+  <input id="fileInput" type="file" accept=".odsdevre,.dtsproj,.json" hidden>
+  <input id="projectFolderInput" type="file" webkitdirectory multiple hidden>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <div id="wireContextMenu" class="context-menu" hidden>
+    <strong>Kablo özellikleri</strong>
+    <label>Renk<select id="contextWireColor"></select></label>
+    <label>Elektriksel görev<select id="contextWireRole"></select></label>
+    <label>Bu rengin kesiti<select id="contextWireSize"></select></label>
+    <small>Hat kimliği kilitlidir. Renk ve kesit, o hattın tüm kablolarına uygulanır.</small>
+    <button id="applyWireContext" type="button">Uygula</button>
+  </div>
+  <div id="modal" class="modal" hidden>
+    <div class="modal-card"><h2 id="modalTitle"></h2><div id="modalBody"></div><div class="modal-actions"><button id="modalCancel">İptal</button><button id="modalConfirm" class="primary">Onayla</button></div></div>
+  </div>
+  <div id="hc05GuideModal" class="hc05-guide-modal" role="dialog" aria-modal="true" aria-labelledby="hc05GuideTitle" hidden>
+    <section class="hc05-guide-card">
+      <header><div><strong id="hc05GuideTitle">Bluetooth · Çalışma Notu</strong><small>HC-05 / HC-06 · Arduino UNO bağlantısı, kod, simülasyon ve PC Bluetooth/COM kullanımı</small></div><button id="hc05GuideClose" type="button" aria-label="HC-05 çalışma notunu kapat">×</button></header>
+      <div class="hc05-guide-body">
+        <section><h3>1 · Normal veri modu</h3><p><b>Önerilen bağlantı:</b> HC-05 VCC → UNO 5V, GND → GND, HC-05 TXD → Arduino alıcı pini, HC-05 RXD ← Arduino verici pini. SoftwareSerial örneğinde uygulama D10'u RX, D11'i TX olarak kullanabilir.</p><pre>SoftwareSerial BT(10, 11);
+BT.begin(9600);</pre><p>TX ve RX çapraz bağlanır. Simülasyonda HC-05 baud değeri ile sketch içindeki <code>begin()</code> değeri aynı olmalıdır.</p></section>
+        <section><h3>2 · IDE'de çalıştırma</h3><ol><li>UNO ve HC-05'i çalışma alanına ekleyin ve kabloları bağlayın.</li><li>UNO'yu seçip Arduino IDE'yi açın.</li><li>Sketch'i karta yükleyin.</li><li>Üstteki mevcut <b>SİMÜLE ET</b> düğmesine basın.</li><li>IDE içindeki Seri Monitör veya <b>Sanal eş cihaz → Bluetooth</b> alanıyla veri gönderip alın.</li></ol><p>Seri Monitör baud'u, sketch içindeki <code>Serial.begin(...)</code> değeriyle aynı olmalıdır. Aksi halde veri bozuk görünür.</p></section>
+        <section id="hc05GuideAt"><h3>3 · HC-05 AT / KEY modu</h3><p>Sağdaki HC-05 özelliklerinden <b>AT / KEY modu</b>'nu açın. Eğitim modelinde AT modu 38400 baud kullanır. Örnek komutlar:</p><pre>AT
+AT+NAME?
+AT+NAME=YAKUB_BT
+AT+UART?
+AT+UART=9600,0,0
+AT+PSWD?
+AT+PSWD=1234</pre><p>AT ayarını tamamladıktan sonra normal veri kullanımı için AT / KEY modunu kapatın ve sketch baud'unu HC-05 veri baud'u ile eşleştirin.</p></section>
+        <section><h3>4 · Gerçek modül ile elektriksel not</h3><p>Gerçek HC-05 / HC-06 modülünün RXD tarafı 3,3 V lojik seviyesindedir. Fiziksel UNO'nun 5 V TX çıkışını doğrudan HC-05 RXD'ye vermek yerine uygun gerilim bölücü veya seviye dönüştürücü kullanın. Sanal simülasyon bu fiziksel hasarı otomatik modellemez.</p></section>
+        <section><h3>5 · PC Bluetooth / COM ile dış dünya</h3><ol><li>HC-05'i Windows Bluetooth ayarlarından eşleştirin.</li><li>Windows'un HC-05 için bir Bluetooth SPP / sanal COM portu oluşturduğunu doğrulayın.</li><li>Arduino IDE içindeki <b>Bluetooth Classic · SPP Köprüsü</b> bölümüne girin.</li><li><b>PC Bluetooth / COM'a bağlan</b> düğmesine basın ve HC-05'e ait COM portunu seçin.</li><li>Bağlantı açıldığında fiziksel seri porttan gelen byte'lar sanal HC-05 RX tarafına, sanal HC-05 TX verileri de COM portuna aktarılır.</li></ol><p><b>Not:</b> HC-05 Bluetooth Classic SPP kullanır. Bu nedenle doğrudan Web Bluetooth/BLE yerine işletim sistemindeki sanal COM portu + Web Serial köprüsü kullanılır. Tarayıcı port erişimine izin vermeli; özellik görünmüyorsa desteklenen Chrome/Edge ve güvenli/izinli bir çalışma ortamı gerekir.</p></section>
+        <section><h3>6 · Hızlı arıza kontrolü</h3><ul><li>Veri yoksa önce GND ortak mı kontrol edin.</li><li>TXD ve RXD'nin çapraz bağlı olduğunu doğrulayın.</li><li>HC-05 baud'u ile SoftwareSerial/Serial baud'unu eşleştirin.</li><li>AT modundaysanız 38400 baud kullanın.</li><li>PC köprüsünde doğru Bluetooth COM portunu seçtiğinizi kontrol edin.</li><li>D0/D1 donanımsal UART kullanıyorsanız gerçek UNO'da USB seri haberleşmesiyle aynı pinleri paylaştığını unutmayın.</li></ul></section>
+      </div>
+      <footer><button id="hc05GuideDone" type="button">Kapat</button></footer>
+    </section>
+  </div>
+  <div id="arduinoIdeModal" class="arduino-ide-modal" role="dialog" aria-modal="true" aria-labelledby="arduinoIdeTitle" hidden>
+    <section class="arduino-ide-window">
+      <header class="arduino-ide-header">
+        <div><strong id="arduinoIdeTitle">Arduino IDE · Devre Tasarım Stüdyosu</strong><small>UNO R3 eğitim IDE’si · çevrimdışı · kod + devre + seri monitör</small></div>
+        <button id="arduinoIdeClose" type="button" aria-label="Arduino IDE’yi kapat">×</button>
+      </header>
+      <div class="arduino-ide-toolbar">
+        <label>Kart<select id="arduinoBoardSelect"></select></label>
+        <label>Program adı<input id="arduinoProgramName" maxlength="80" value="Arduino Kartım"></label>
+        <label>Resmi Arduino örnekleri<select id="arduinoExampleSelect"></select></label>
+        <button id="arduinoLoadExample" type="button">Orijinal kodu aç</button>
+        <button id="arduinoOpenExampleCircuit" type="button">Örnek devreyi aç</button>
+        <div id="arduinoExampleInfo"></div>
+      </div>
+      <aside id="arduinoOfficialBanner" class="arduino-official-banner" hidden></aside>
+      <div class="arduino-ide-actions">
+        <button id="arduinoVerify" type="button">✓ Eğitim doğrulaması</button>
+        <button id="arduinoUpload" type="button">→ Karta yükle</button>
+        <button id="arduinoSaveProgram" type="button">Kaydet</button>
+        <button id="arduinoSaveAsProgram" type="button">Farklı Kaydet</button>
+        <span id="arduinoIdeRunState">Üst simülasyon: DURDU</span>
+        <span id="arduinoIdeStatus" role="status">Kart hazır</span>
+      </div>
+      <div class="arduino-ide-body">
+        <div class="arduino-code-pane">
+          <div class="arduino-pane-title"><span>Sketch</span><span>Arduino C/C++ eğitim editörü</span></div>
+          <div class="arduino-editor-wrap"><pre id="arduinoLineNumbers" aria-hidden="true">1</pre><textarea id="arduinoCode" spellcheck="false" aria-label="Arduino sketch kodu"></textarea></div>
+        </div>
+        <div class="arduino-console-pane">
+          <div class="arduino-pane-title"><span>Seri Monitör</span><span id="arduinoSerialBaudState">Program: —</span></div>
+          <div class="arduino-serial-toolbar">
+            <label>Baud<select id="arduinoSerialBaud">
+              <option>300</option><option>1200</option><option>2400</option><option>4800</option><option selected>9600</option><option>19200</option><option>38400</option><option>57600</option><option>115200</option>
+            </select></label>
+            <button id="arduinoSerialClear" type="button">Temizle</button>
+          </div>
+          <pre id="arduinoConsole">Seri Monitör · çıktı yok</pre>
+          <div class="arduino-serial-send">
+            <input id="arduinoSerialInput" type="text" autocomplete="off" placeholder="Arduino'ya gönderilecek veri">
+            <select id="arduinoSerialEnding" aria-label="Satır sonu">
+              <option value="none">Satır sonu yok</option>
+              <option value="nl">Newline (LF)</option>
+              <option value="cr">Carriage return (CR)</option>
+              <option value="both">Both NL & CR</option>
+            </select>
+            <button id="arduinoSerialSend" type="button">Gönder</button>
+          </div>
+          <section class="hc05-bridge-panel">
+            <div class="hc05-bridge-title"><strong>Bluetooth Classic · SPP Köprüsü</strong><span id="hc05BridgeStatus">Bağlı değil</span></div>
+            <label>Modül<select id="hc05BridgeModule"></select></label>
+            <div class="hc05-bridge-actions">
+              <button id="hc05PcConnect" type="button">PC Bluetooth / COM'a bağlan</button>
+              <button id="hc05PcDisconnect" type="button" disabled>Bağlantıyı kes</button>
+            </div>
+            <div class="hc05-virtual-send">
+              <input id="hc05VirtualInput" type="text" autocomplete="off" placeholder="Sanal eş cihazdan HC-05'e veri gönder">
+              <button id="hc05VirtualSend" type="button">Sanal eş cihaz → Bluetooth</button>
+            </div>
+            <pre id="hc05Terminal">Bluetooth trafik günlüğü · veri yok</pre>
+          </section>
+        </div>
+      </div>
+      <footer class="arduino-ide-foot">Resmi Arduino örnekleri orijinal kaynak koduyla salt okunur açılır; UNO karta yüklenip test/simüle edilebilir. Değişiklik için önce Farklı Kaydet ile çalışma kopyası oluşturulur. Üstteki SİMÜLE ET düğmesinin görünümü ve davranışı değiştirilmemiştir.</footer>
+    </section>
+  </div>
+  <aside id="serialMonitorPopup" class="serial-monitor-popup" aria-label="Serial Monitor" hidden>
+    <header id="serialPopupHeader" class="serial-monitor-popup-header"><div><strong>Serial Monitor</strong><span id="serialPopupRunState">SİMÜLASYON DURDU</span></div><button id="serialPopupClose" type="button" aria-label="Serial Monitor penceresini kapat">×</button></header>
+    <div class="serial-monitor-popup-tools"><label>Kart<select id="serialPopupBoard"></select></label><label>Baud<select id="serialPopupBaud"><option>300</option><option>1200</option><option>2400</option><option>4800</option><option selected>9600</option><option>19200</option><option>38400</option><option>57600</option><option>115200</option></select></label><button id="serialPopupClear" type="button">Temizle</button></div>
+    <pre id="serialPopupConsole">Seri Monitör · simülasyon durdu</pre>
+    <div class="serial-monitor-popup-send"><input id="serialPopupInput" type="text" autocomplete="off" placeholder="Arduino'ya veri gönder"><select id="serialPopupEnding" aria-label="Serial Monitor satır sonu"><option value="none">Satır sonu yok</option><option value="nl">LF</option><option value="cr">CR</option><option value="both">CR+LF</option></select><button id="serialPopupSend" type="button">Gönder</button></div>
+    <footer><span id="serialPopupBaudState">Program: — · Monitör: 9600</span><small>Başlığı sürükleyerek taşı · köşeden boyutlandır</small></footer>
+  </aside>
+  <div id="safetyModal" class="safety-modal" role="dialog" aria-modal="true" aria-labelledby="safetyTitle" hidden><div class="safety-card"><div class="safety-stripe"></div><div class="safety-sign" data-electrical-sign></div><h2 id="safetyTitle"></h2><div id="safetyBody"></div><label id="safetyDismissRow" class="checkbox-row"><input id="safetyDismiss" type="checkbox">Bir daha gösterme</label><button id="safetyAcknowledge" class="safety-ack">Anladım · Güvenle öğrenmeye başla</button></div></div>
+  <script src="installation-v118.js?rev=20261004-wp014"></script>
+  <script src="design-library.js?rev=20261014-bell-trafo-v1"></script>
+  <script src="workspace-space.js?rev=20261029-expanded-sheet1"></script>
+  <script src="workspaces.js?rev=20261025-bell-catalog1"></script>
+  <script src="project-store.js?rev=20261205-energy20-save-revalidate1-energy21-open-revision1-energy23-postcommit-detach1-energy24-staged-open1-energy26-created-target1-energy27-legacy-id1"></script>
+  <script src="safety.js?rev=20261004-wp014"></script>
+  <script src="design-visuals.js?rev=20261004-wp014"></script>
+  <script src="library.js?rev=20261008-user-scale-lock7"></script>
+  <script src="siemens-mirror-library.js?rev=20261128-3rh2911-nc1"></script>
+  <script src="electronics-library-v119.js?rev=20261010-real-visuals1"></script>
+  <script src="electronics-ics-v11920.js?rev=20261010-real-ics1"></script>
+  <script src="tutorial-components.js?rev=20261009-energy-rich1"></script>
+  <script src="dold-atlas-0.js?rev=20261004-wp014s1"></script>
+  <script src="dold-atlas-1.js?rev=20261004-wp014s1"></script>
+  <script src="dold-atlas-2.js?rev=20261004-wp014s1"></script>
+  <script src="dold-atlas-3.js?rev=20261004-wp014s1"></script>
+  <script src="dold-atlas-4.js?rev=20261004-wp014s1"></script>
+  <script src="dold-atlas-5.js?rev=20261004-wp014s1"></script>
+  <script src="dold-library.js?rev=20261008-visual-runtime4"></script>
+  <script src="hcfa-x2e.js?rev=20261008-panel-interactive1"></script>
+  <script src="hcfa-library.js?rev=20261008-motor-labels1"></script>
+  <script src="arduino-library.js?rev=20261010-real-ic-visuals1"></script>
+  <script src="arduino-examples.js?rev=20261004-wp014"></script>
+  <script src="incremental-encoder.js?rev=20261004-wp014"></script>
+  <script src="dold-safety.js?rev=20261004-wp014"></script>
+  <script src="arduino-runtime.js?rev=20261004-wp014"></script>
+  <script src="thermal.js"></script><script src="multimeter.js?rev=20261205-a20-battery-probe1"></script><script src="clamp-meter.js?rev=20261205-energy22-merge1"></script><script src="energy-analyzer.js?rev=20261205-energy06"></script><script src="instruments.js?rev=20261201-sc146-pt100-native1"></script><script src="instrument-ui.js?rev=20261205-energy07"></script>
+  <script src="acs800.js"></script><script src="acs800-art.js"></script><script src="acs800-ui.js"></script><script src="v20.js"></script><script src="v20-ui.js?rev=20261006-v20-photo1"></script><script src="hcfa-drive-img-0.js?rev=20261004-wp014"></script><script src="hcfa-drive-img-1.js?rev=20261004-wp014"></script><script src="hcfa-drive-img-2.js?rev=20261004-wp014"></script><script src="hcfa-motor-img-0.js?rev=20261004-wp014"></script><script src="hcfa-motor-img-1.js?rev=20261004-wp014"></script><script src="hcfa-motor-img-2.js?rev=20261004-wp014"></script><script src="hcfa-motor-img-3.js?rev=20261004-wp014"></script><script src="hcfa-ui.js?rev=20261008-sim-audit1"></script>
+  <script src="device-behavior.js?rev=20261004-wp014"></script>
+  <script src="sensors.js?rev=20261004-wp014"></script>
+  <script src="probe-leads.js?rev=20261203-a13-electrical-target1"></script>
+  <script src="conductors.js?rev=20261201-sc146-pt100-editor1"></script>
+  <script src="components.js?rev=20261128-fixed-manufacturer-nc1"></script>
+  <script src="material-assets.js?rev=20261004-wp014"></script>
+  <script src="product-assets.js?rev=20261022-siemens-frame1"></script>
+  <script src="hcfa-material-assets.js?rev=20261008-visual-runtime4"></script>
+  <script src="plc-assets.js?rev=20261004-wp014"></script>
+  <script src="product-assets-v110.js"></script><script src="photo-plane.js"></script><script src="plc-photo-data.js"></script><script src="plc-front.js?rev=20261029-live-svg-cache1"></script><script src="materials-v113.js?rev=20261010-bg-clean2"></script><script src="materials-v111.js?rev=20261025-resistor-bands1"></script><script src="modern-materials.js"></script><script src="materials-v115.js?rev=20261205-energy07"></script><script src="materials.js?rev=20261010-real-visuals1"></script>
+  <script src="book-symbols.js?rev=20261008-terminal-readable1"></script>
+  <script src="norms.js?rev=20261004-wp014"></script>
+  <script src="labels.js?rev=20261004-wp014"></script>
+  <script src="terminal-navigator.js?rev=20261203-a4"></script>
+  <script src="catalog.js?rev=20261025-bell-catalog1"></script>
+  <script src="assemblies.js?rev=20261004-wp014"></script>
+  <script src="symbols.js?rev=20261205-energy07"></script>
+  <script src="current-model.js?rev=20261205-energy22-merge1"></script><script src="signed-flow.js?rev=20261004-wp014"></script><script src="ladder-runtime.js?rev=20261030-tp-rewind1"></script><script src="plc-runtime.js?rev=20261029-counter-memory1"></script><script src="digital-ic-runtime-v11920.js?rev=20261010-real-ics1"></script><script src="rlc-visual-model.js?rev=20261205-energy15"></script><script src="scene-ac-scope.js?rev=20261205-energy15"></script><script src="teach-rlc.js?rev=20261206-energy29"></script><script src="teach-energy.js?rev=20261206-energy30"></script><script src="teach-meters.js?rev=20261206-energy31"></script><script src="teach-control.js?rev=20261206-energy32"></script><script src="teach-electronics.js?rev=20261206-energy33"></script><script src="teach-drives.js?rev=20261206-energy34"></script><script src="scene-ac-live.js?rev=20261205-energy12-energy29-teach1"></script><script src="energy37r2-circuits.js"></script><script src="energy37r3-loop.js"></script><script src="energy37r4-loop.js"></script><script src="energy37r5-control.js"></script><script src="energy37r8-clock.js"></script><script src="energy37r9-scan.js?rev=energy37r9"></script><script src="energy37r7-adc.js"></script><script src="energy37r6-measure.js"></script><script src="simulation.js?rev=20261205-energy22-merge1"></script>
+  <script src="viewport.js?rev=20261008-scroll-coordinates1"></script>
+  <script src="selection.js?rev=20261004-wp014"></script>
+  <script src="actuation.js?rev=20261004-wp014"></script>
+  <script src="audio.js?rev=20261004-wp014"></script>
+  <script src="physical-metadata.js?rev=20261022-contactor-coil-anchors1"></script>
+  <script src="asset-quality.js?rev=20261005-v20-realframe1"></script>
+  <script src="digital-twin.js?rev=20261005-wp021"></script>
+<script src="panel-wiring.js?rev=20261030-p8-02-physical-frame1"></script>
+  <script src="panel-engineering.js?rev=20261004-wp015"></script>
+  <script src="panel.js?rev=20261128-p0-04-numeric-legacy1"></script>
+  <script src="starter-projects.js?rev=20261004-wp014"></script>
+  <script src="dold-examples.js?rev=20261004-wp014"></script>
+  <script src="hcfa-examples.js?rev=20261004-wp014"></script>
+  <script src="component-brief.js?rev=20261028-sensor-card1"></script>
+  <script src="component-terminal-draft.js?rev=20261028-import-latest1"></script>
+  <script src="material-list.js?rev=20261028-material-list-v1"></script>
+  <script src="connection-list.js?rev=20261203-a10"></script>
+  <script src="project-print.js?rev=20261028-print-v1"></script>
+  <script src="project-png.js?rev=20261030-p0-01-css-images1"></script>
+  <script src="wire-diagnostics.js?rev=20261203-design-net-audit1"></script>
+  <script src="scene-layer-order.js?rev=20261028-priority-layers1"></script>
+  <script src="library-preview-lazy.js?rev=20261029-startup-lazy1"></script>
+   <script src="drag-preview.js?rev=20261029-passive-live-guides1"></script>
+   <script src="history-ui.js?rev=20261203-undo-count1"></script>
+   <script src="wire-flow-ui.js?rev=20261203-a2"></script>
+   <script src="app.js?rev=20261205-energy17-energy22-merge1-energy27-legacy-id1-energy30-teach1-energy31-meterteach1-energy32-controlteach1-energy33-electronicteach1"></script>
+  <script src="arduino-ide.js?rev=20261004-wp014"></script>
+  <script src="panel-editor.js?rev=20261004-wp014"></script>
+  <script src="starter-v115.js?rev=20261004-wp014"></script><script src="starter-v113.js"></script><script src="starter-v112.js?rev=20261004-wp014"></script><script src="starter-v111.js"></script><script src="starter-v110.js"></script><script src="starter-v116.js"></script><script src="starter-v117.js"></script><script src="dashboard-open-requests.js?rev=20261028-latest-selection1"></script>
+  <script src="studio.js?rev=20261205-energy18-import-ownership1-energy19-file-operation1-energy24-latest-open1-energy25-download-status1-energy27-legacy-id1"></script>
+  <script src="workspace-modes.js?rev=20261028-right-panel1"></script>
+  <script src="ladder-diagram.js?rev=20261028-safe-nop1"></script>
+  <script src="ladder-monitor.js?rev=20261030-p0-02-trace-consistency1"></script><script src="teach-plc.js?rev=energy35"></script>
+  <script src="ladder-program-io.js?rev=20261028-program-io-v1"></script>
+  <script src="ladder-examples.js?rev=20261028-original-programs1"></script>
+  <script src="ladder-timer-guide.js?rev=20261030-timer-diagrams1"></script>
+  <script src="fbd-view.js?rev=20261030-p1-03-stable-focus1"></script>
+  <script src="ladder-toolbox.js?rev=d543b25dbe7a"></script>
+  <script src="ladder-editor.js?rev=78adccb3c756"></script>
+   <script src="ladder-watch.js?rev=20261030-scan-contact1"></script>
+  <script src="plc-operator.js?rev=20261028-operator-live-validation1"></script>
+  <script src="library-search-ux.js?rev=14127e23ea0e"></script>
+  <script src="tutorial-labs.js?rev=20261203-lab-visual07-release1"></script>
+  <script src="tutorial-bootstrap.js?rev=20261215-b107-1"></script>
+<script src="teach-catalog36.js"></script>
+<script src="teach-model37.js"></script>
+<script src="teach-center36.js"></script>
+</body>
+</html>

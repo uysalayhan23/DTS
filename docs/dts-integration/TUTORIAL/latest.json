@@ -4,18 +4,18 @@
   "owner": "1686 dersin kaynak temelli toplu geliştirilmesi",
   "status": "ADAY",
   "candidate": {
-    "commit": "c89da53c13ca6c3f71a478561826ce8485a04c48",
-    "tree": "de1c8c2c7bc84946ea688015874e5656b92935bd",
-    "parent": "67b4f7171239b16e0e5d927d449350248abce217"
+    "commit": "542a46b2e1aef0d0723eda868c1d15ffbfbbef9d",
+    "tree": "9a999f19c50f1d47a2d4bd67c156c90a95d9221d",
+    "parent": "c89da53c13ca6c3f71a478561826ce8485a04c48"
   },
-  "history": "docs/dts-integration/TUTORIAL/history/c89da53c13ca6c3f71a478561826ce8485a04c48.json",
-  "historyBlob": "ad6bd79ed9b4c4a2027c00b394533946d79b0f12",
-  "deltaCount": 90,
+  "history": "docs/dts-integration/TUTORIAL/history/542a46b2e1aef0d0723eda868c1d15ffbfbbef9d.json",
+  "historyBlob": "4ede0edfd5a7e1de2780be821376ae0f0d39b6dc",
+  "deltaCount": 91,
   "reportedUniqueDeveloped": 936,
   "actualSourceComparisonChangedCount": 936,
-  "previousCandidate": "67b4f7171239b16e0e5d927d449350248abce217",
+  "previousCandidate": "c89da53c13ca6c3f71a478561826ce8485a04c48",
   "receivedIn": null,
-  "next": "B107: 10–20 new exact 353 remaining IDs; 1303 cumulative candidate IDs, 68 source layers, K0 and all historical gates, ANA intake, NİHAİ LOCKED.",
+  "next": "B108: 10–20 new exact 341 remaining IDs; 1315 cumulative candidate IDs, 69 source layers, K0 and all historical gates, ANA intake, NİHAİ LOCKED.",
   "incrementalDeltaCount": 4,
   "previousReceivedIn": [
     "99297f1474177e9f9c850c6c1bf3e4f5367b43a0"
@@ -6639,6 +6639,85 @@
       }
     },
     "fullLoader": 68,
+    "native": "NOT_RUN"
+  },
+  "batch107": {
+    "ids": [
+      "motor-direct-power-outline-031",
+      "motor-direct-power-outline-062",
+      "motor-direct-power-outline-063",
+      "motor-direct-power-outline-064",
+      "motor-direct-power-outline-066",
+      "motor-direct-power-outline-067",
+      "motor-direct-power-outline-068",
+      "motor-direct-power-outline-071",
+      "motor-direct-power-outline-072",
+      "motor-direct-power-outline-088",
+      "motor-direct-power-outline-091",
+      "motor-direct-power-outline-092"
+    ],
+    "changedIds": [
+      "motor-direct-power-outline-031",
+      "motor-direct-power-outline-062",
+      "motor-direct-power-outline-063",
+      "motor-direct-power-outline-064",
+      "motor-direct-power-outline-066",
+      "motor-direct-power-outline-067",
+      "motor-direct-power-outline-068",
+      "motor-direct-power-outline-071",
+      "motor-direct-power-outline-072",
+      "motor-direct-power-outline-088",
+      "motor-direct-power-outline-091",
+      "motor-direct-power-outline-092"
+    ],
+    "improvedPreviouslyCountedIds": [],
+    "supplementalCandidateCount": 12,
+    "cumulativeSupplementalCandidateCount": 379,
+    "combinedCandidateCount": 1315,
+    "remaining": 341,
+    "sourceBasedAcceptedIncrement": 0,
+    "carrier": "docs/dts-integration/TUTORIAL/carriers/542a46b2e1aef0d0723eda868c1d15ffbfbbef9d/89cc85cfa39e0d2e593bdf232e8f07ef8e33aa5b.blob",
+    "sourceBlob": "89cc85cfa39e0d2e593bdf232e8f07ef8e33aa5b",
+    "regressionBlob": "7685bb01947c3a57ccb73c97a0262106ea148a93",
+    "regressionCarrier": "docs/dts-integration/TUTORIAL/carriers/542a46b2e1aef0d0723eda868c1d15ffbfbbef9d/B107-regression.js",
+    "manifest": "docs/dts-integration/TUTORIAL/carriers/542a46b2e1aef0d0723eda868c1d15ffbfbbef9d/manifest.json",
+    "manifestBlob": "141059a398b5b691b864db0dc9bec6f757b5b768",
+    "previousHistory": "docs/dts-integration/TUTORIAL/history/c89da53c13ca6c3f71a478561826ce8485a04c48.json",
+    "previousHistoryBlob": "ad6bd79ed9b4c4a2027c00b394533946d79b0f12",
+    "backlog": "docs/dts-integration/TUTORIAL/carriers/542a46b2e1aef0d0723eda868c1d15ffbfbbef9d/B107-backlog.json",
+    "backlogBlob": "c233df0837b621a60da77d6e4224b25e1b29b962",
+    "checks": {
+      "environment": "V8 exact 68 prior sources + B107, candidate tree matched; actual ensureCurriculumLoaded simulated script loading",
+      "assertions": 1973,
+      "loaderAssertions": 6,
+      "idealScenarios": 45,
+      "registryById": 1656,
+      "registryArray": 1655,
+      "unchangedOther": 1644,
+      "priorBatchAPIIdentity": 91,
+      "fullLoader": 69,
+      "lazy": 68,
+      "cacheNoReload": "PASS",
+      "missingB107FailClosed": "PASS",
+      "syntax": "mode/bootstrap/B107",
+      "reversibleRecipes": 3,
+      "native": "NOT_RUN",
+      "physical": "NOT_RUN",
+      "sourcePage": "NOT_RUN",
+      "fullProduct": "NOT_RUN",
+      "limitations": [
+        "062/063/091/092 lack actual protection or dual-speed circuits; conceptual only; original topology retained",
+        "031 ideal switch position, not native behavior",
+        "079/080/083/084 and three sequence 03/07/08 still open",
+        "1655/1656 registry array/byId discrepancy unchanged",
+        "K0 historical behavior not separately re-exercised"
+      ],
+      "ana": {
+        "candidate": "77f40a255417d753d6731b06d6710c257a15da20",
+        "status": "B107 intake pending; no B107 receipt in ANA latest; B106 receipt not verified"
+      }
+    },
+    "fullLoader": 69,
     "native": "NOT_RUN"
   }
 }
