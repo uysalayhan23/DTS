@@ -1,0 +1,159 @@
+{
+  "schema": "dts-lab-incremental-delta-v1",
+  "base": {
+    "commit": "4c7f1052dd32a8ec418881ef49c6af9a3621dcb3",
+    "tree": "26537b0610a301d2fecadb67956495e696bf6333"
+  },
+  "candidate": {
+    "commit": "b65bc6b85e24297c3615b484ccfdcedffc924ced",
+    "tree": "20570bf666733783793922d8e61d8062991496fe",
+    "parent": "4c7f1052dd32a8ec418881ef49c6af9a3621dcb3"
+  },
+  "scope": [
+    {
+      "path": "dist/lab-k4/education/edu15-r12.html",
+      "before": {
+        "sha": "4e255ede00cb17bd3d206e7d15c2c126eab53430",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "0ea2ccaf388bb0d7d147d3618102057546679c0f",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "carrier": "docs/dts-integration/LAB/carriers/b65bc6b85e24297c3615b484ccfdcedffc924ced/0ea2ccaf388bb0d7d147d3618102057546679c0f.blob"
+    },
+    {
+      "path": "tests/tutorial-labs-edu15-r12-workshop-internal.test.cjs",
+      "before": {
+        "sha": "4f9ad0a4b45f324c8ba71c26a7aca79f61fb0468",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "012f035233999b7aa867e643032a6bd06e62112e",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "carrier": "docs/dts-integration/LAB/carriers/b65bc6b85e24297c3615b484ccfdcedffc924ced/012f035233999b7aa867e643032a6bd06e62112e.blob"
+    },
+    {
+      "path": "tests/tutorial-labs-edu15-r12-workshop-launch.test.cjs",
+      "before": {
+        "sha": "fea48e7eea8f740fdd6ddd1a99ee2509f6f9e191",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "a135a7446b42b3935bc7983355c595747649450a",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "carrier": "docs/dts-integration/LAB/carriers/b65bc6b85e24297c3615b484ccfdcedffc924ced/a135a7446b42b3935bc7983355c595747649450a.blob"
+    }
+  ],
+  "priorPending": [],
+  "cumulativePending": [
+    {
+      "path": "dist/lab-k4/education/edu15-r12.html",
+      "before": {
+        "sha": "4e255ede00cb17bd3d206e7d15c2c126eab53430",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "0ea2ccaf388bb0d7d147d3618102057546679c0f",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "carrier": "docs/dts-integration/LAB/carriers/b65bc6b85e24297c3615b484ccfdcedffc924ced/0ea2ccaf388bb0d7d147d3618102057546679c0f.blob",
+      "anaBefore": {
+        "sha": "6edd14ee050b10f786053440be9b8f60589e058d",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anaStatus": "merge",
+      "mergeRecipes": {
+        "path": "docs/dts-integration/LAB/carriers/b65bc6b85e24297c3615b484ccfdcedffc924ced/merge-recipes.json",
+        "blob": "64832aaa6b732bd9cc8126088afe400c725a9f04",
+        "count": 20
+      }
+    },
+    {
+      "path": "tests/tutorial-labs-edu15-r12-workshop-internal.test.cjs",
+      "before": {
+        "sha": "4f9ad0a4b45f324c8ba71c26a7aca79f61fb0468",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "012f035233999b7aa867e643032a6bd06e62112e",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "carrier": "docs/dts-integration/LAB/carriers/b65bc6b85e24297c3615b484ccfdcedffc924ced/012f035233999b7aa867e643032a6bd06e62112e.blob",
+      "anaBefore": {
+        "sha": "4f9ad0a4b45f324c8ba71c26a7aca79f61fb0468",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anaStatus": "exact"
+    },
+    {
+      "path": "tests/tutorial-labs-edu15-r12-workshop-launch.test.cjs",
+      "before": {
+        "sha": "fea48e7eea8f740fdd6ddd1a99ee2509f6f9e191",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "a135a7446b42b3935bc7983355c595747649450a",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "carrier": "docs/dts-integration/LAB/carriers/b65bc6b85e24297c3615b484ccfdcedffc924ced/a135a7446b42b3935bc7983355c595747649450a.blob",
+      "anaBefore": {
+        "sha": "fea48e7eea8f740fdd6ddd1a99ee2509f6f9e191",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anaStatus": "exact"
+    }
+  ],
+  "pendingCount": 3,
+  "conflicts": [],
+  "anaChecked": "5d42e9a3e5a6ffd2177ccbfe0ecc8b11c8a07420",
+  "receivedPrior": "4c7f1052dd32a8ec418881ef49c6af9a3621dcb3",
+  "features": [
+    "Offline raw JSON broker: child captured immutable text only, parent exact source and opaque origin, bounded schema/identity, fixed filename and explicit second click, Blob URL cleanup; sandbox stays allow-scripts",
+    "Magnetic spectrum raw model snapshot, revision/order ownership, selected period/power/energy/harmonic invariants",
+    "Comparison nested clear/reentry revision fence, stale measurement gate and host control ownership; accessor rejection and recursive save guard"
+  ],
+  "integration": {
+    "mode": "one incremental reversible HTML merge plus two exact tests",
+    "mergeRecipes": {
+      "path": "docs/dts-integration/LAB/carriers/b65bc6b85e24297c3615b484ccfdcedffc924ced/merge-recipes.json",
+      "blob": "64832aaa6b732bd9cc8126088afe400c725a9f04",
+      "count": 20
+    },
+    "canonicalMergeRecipes": {
+      "path": "docs/dts-integration/LAB/carriers/b65bc6b85e24297c3615b484ccfdcedffc924ced/canonical-merge-recipes.json",
+      "blob": "328599f4324ed1a8049b832d0ce9af668b9c78f7",
+      "count": 44
+    },
+    "incrementalRecipes": {
+      "path": "docs/dts-integration/LAB/carriers/b65bc6b85e24297c3615b484ccfdcedffc924ced/incremental-recipes.json",
+      "blob": "82f30b3085791d4bfa800f89e79075a028ac3f83",
+      "count": 20
+    },
+    "anaAdaptation": "retains ANA returnFocus parameter; prior 24 recipes already received, do not repeat",
+    "storage": "explicit browser download request; no storage API or network; native save not verified",
+    "dashboard": "no new route",
+    "runtime": "not published"
+  },
+  "recovery": {
+    "originalVariantsPreserved": 89,
+    "newOriginalVariants": 0
+  }
+}

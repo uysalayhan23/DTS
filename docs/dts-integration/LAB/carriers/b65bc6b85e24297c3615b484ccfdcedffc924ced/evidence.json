@@ -1,0 +1,90 @@
+{
+  "schema": "dts-lab-targeted-evidence-v1",
+  "candidate": {
+    "commit": "b65bc6b85e24297c3615b484ccfdcedffc924ced",
+    "tree": "20570bf666733783793922d8e61d8062991496fe",
+    "parent": "4c7f1052dd32a8ec418881ef49c6af9a3621dcb3"
+  },
+  "base": {
+    "commit": "4c7f1052dd32a8ec418881ef49c6af9a3621dcb3",
+    "tree": "26537b0610a301d2fecadb67956495e696bf6333"
+  },
+  "method": "Actual embedded source and original CJS test suites in V8 synthetic DOM/fs/path/assert/URLSearchParams adapters; internal split 49+50, launch 26; two repeated top-level checks subtracted",
+  "lab": {
+    "passed": 125,
+    "total": 125,
+    "assertions": 1648,
+    "internal": {
+      "passed": 99,
+      "assertions": 1394,
+      "groups": [
+        1160,
+        236
+      ],
+      "duplicateTopLevel": 2
+    },
+    "launch": {
+      "passed": 26,
+      "assertions": 254
+    }
+  },
+  "anaOverlay": {
+    "passed": 125,
+    "total": 125,
+    "assertions": 1648,
+    "executedAgainst": "505753303edbb450ffef58fa80fb64d9b4faeb3b",
+    "inputIdentityAgainst": "5d42e9a3e5a6ffd2177ccbfe0ecc8b11c8a07420",
+    "source": "ce5f5bcb948d2ff6a7770f371fe714cfda132212",
+    "inputBlobs": [
+      "6edd14ee050b10f786053440be9b8f60589e058d",
+      "4f9ad0a4b45f324c8ba71c26a7aca79f61fb0468",
+      "fea48e7eea8f740fdd6ddd1a99ee2509f6f9e191",
+      "9b52c97b2844e62a00306297aabf80225f063383"
+    ],
+    "recipes": 20,
+    "applications": 30,
+    "reverseExact": true,
+    "identicalToExecuted": true,
+    "priorCumulativeRecipes": 44,
+    "priorCumulativeApplications": 57,
+    "internal": {
+      "passed": 99,
+      "assertions": 1394,
+      "groups": [
+        1160,
+        236
+      ],
+      "duplicateTopLevel": 2
+    },
+    "launch": {
+      "passed": 26,
+      "assertions": 254
+    }
+  },
+  "features": [
+    "Offline raw JSON broker: child captured immutable text only, parent exact source and opaque origin, bounded schema/identity, fixed filename and explicit second click, Blob URL cleanup; sandbox stays allow-scripts",
+    "Magnetic spectrum raw model snapshot, revision/order ownership, selected period/power/energy/harmonic invariants",
+    "Comparison nested clear/reentry revision fence, stale measurement gate and host control ownership; accessor rejection and recursive save guard"
+  ],
+  "newCases": 7,
+  "recovery": {
+    "originalVariantsPreserved": 89,
+    "newOriginalVariants": 0
+  },
+  "optimization": {
+    "protocolRegistryLaneReads": 16,
+    "characters": 666372,
+    "stagedSourceChars": 1296658,
+    "stagedInternalTestChars": 52904,
+    "stagedLaunchTestChars": 18388,
+    "finalGroups": 6,
+    "initialRecipeReverseFailure": 1,
+    "anaAnchorAdaptation": 1,
+    "intermediateTestsNotCounted": true,
+    "parallelReceiptRebaseIdentical": true,
+    "concurrentMetadataRebases": 2
+  },
+  "native": "NOT_RUN",
+  "fullProductRegression": "NOT_RUN",
+  "limitations": "Synthetic browser APIs only: actual filesystem download, native iframe, native Windows/Edge, full regression, package/CRC open. Raw JSON is simulation and not authenticated/tamper-proof. Remaining other panels and silent main edit/DOM reentry boundary cases open."
+}
