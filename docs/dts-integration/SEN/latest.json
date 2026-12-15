@@ -4,26 +4,26 @@
   "owner": "Sensör mühendisliği, deneyler, modeller, CGI",
   "status": "ADAY",
   "candidate": {
-    "commit": "e9e36108b4ffb72776935812398eadec3d9fcfc6",
-    "tree": "496a999c62810cd7c58f2fa6fdad2690cb8c989e",
-    "parent": "764ab6ece42f3a51fec7ccc7b0bf406ed4267742"
+    "commit": "bf4a9c677cff34b9bdb8f19c59bbd73c8380bbc2",
+    "tree": "6da46376e1eac2cde904cd0779c9faaabec21fd5",
+    "parent": "e9e36108b4ffb72776935812398eadec3d9fcfc6"
   },
   "base": {
     "commit": "c4d834cb29b342a49f6fcd6e1dcb9ef6641196b2",
     "tree": "47c6e71fb84bb8c8456fbd135b4d554286de8613"
   },
-  "previousCandidate": "764ab6ece42f3a51fec7ccc7b0bf406ed4267742",
-  "previousHistory": "docs/dts-integration/SEN/history/764ab6ece42f3a51fec7ccc7b0bf406ed4267742.json",
-  "history": "docs/dts-integration/SEN/history/e9e36108b4ffb72776935812398eadec3d9fcfc6.json",
-  "historyBlob": "551888abb4e090987aa94480dfbb70c19972b901",
+  "previousCandidate": "e9e36108b4ffb72776935812398eadec3d9fcfc6",
+  "previousHistory": "docs/dts-integration/SEN/history/e9e36108b4ffb72776935812398eadec3d9fcfc6.json",
+  "history": "docs/dts-integration/SEN/history/bf4a9c677cff34b9bdb8f19c59bbd73c8380bbc2.json",
+  "historyBlob": "a97b79abf6a3f1d0f3c82a1a1f929107fde02751",
   "deltaCount": 2,
-  "deltaBlob": "8b017beaa29a63018d740489e06592ffc7eed5dd",
+  "deltaBlob": "382a6a4d1cceb568d1f69e730184ea707e0f4a24",
   "cumulativePendingCount": 2,
-  "receivedPreviousIn": "99e9c73a7922e49f14161506bffb97cbaf927f46",
-  "scope": "V150 4 physical source recovery, packed descriptor attributes, native phase; 12 suites 27808 checks",
+  "receivedPreviousIn": "8ada5d02bfcefbe7ef4cfa7814adb650053910fc",
+  "scope": "V151 2 original test recovery, 5 native historical tests, packed word reuse; 12 suites 27860 checks",
   "preservation": {
-    "manifest": "docs/dts-integration/SEN/carriers/e9e36108b4ffb72776935812398eadec3d9fcfc6/manifest.json",
-    "manifestBlob": "8b017beaa29a63018d740489e06592ffc7eed5dd",
+    "manifest": "docs/dts-integration/SEN/carriers/bf4a9c677cff34b9bdb8f19c59bbd73c8380bbc2/manifest.json",
+    "manifestBlob": "382a6a4d1cceb568d1f69e730184ea707e0f4a24",
     "historicalCarrier": "docs/dts-integration/SEN/carriers/v48-original-html-recovery/manifest.json",
     "historicalCarrierBlob": "baed38b0a517acb1afc6141d3b612d599c551544",
     "v46Archive": "DTS-SEN-V46-Gecmis-Kazanimlar-Kurtarma.zip",
@@ -31,25 +31,25 @@
     "v46Readback": "NOT_VERIFIED",
     "sourceManifest": "docs/sen-recovery/candidates/r68-r16/manifest.json",
     "sourceManifestBlob": "4449627aedcd25db80687b264ee0ae2b1b5d48bc",
-    "previousManifest": "docs/dts-integration/SEN/carriers/764ab6ece42f3a51fec7ccc7b0bf406ed4267742/manifest.json",
-    "previousManifestBlob": "94f07f484bdf3c03c3e625d4c2eaf773d806610b",
+    "previousManifest": "docs/dts-integration/SEN/carriers/e9e36108b4ffb72776935812398eadec3d9fcfc6/manifest.json",
+    "previousManifestBlob": "8b017beaa29a63018d740489e06592ffc7eed5dd",
     "physicalRecovery": {
-      "name": "DTS-SEN-V150-Fiziksel-Kurtarma.zip",
-      "fileId": "file_000000005108821096c555a75db9930f",
-      "bytes": 9785,
-      "sha256": "29e237868bc9acb4ff4cc0c813647e66fe408ac5b1d1d78998498e3722f3ef35",
+      "name": "DTS-SEN-V151-Fiziksel-Kurtarma.zip",
+      "fileId": "file_00000000e99882108bf6249209478f69",
+      "bytes": 16252,
+      "sha256": "000432bb6266a97f819788896d54917159b83c58a6a83b82d7066de9950c91f6",
       "crc": "PASS",
       "byteReadback": "PASS",
-      "exactGitBlob": 4
+      "exactNewGitBlob": 2
     }
   },
   "openGates": [
-    "142 historical physical records remain, independent V44/V46/full Studio archive and catalog mapping open.",
-    "Persistent writable/configurable flag mutations rejected with packed default-exception mask, no extra descriptor observations. Coordinated Proxy/ABA, final observation mutation and trusted builtins remain limitations.",
-    "Synthetic isolated admission median V149 4.9ms, initial V150 6.5ms, optimized V150 5.7ms; 7/7 exact parity, not overall speed improvement. No heap measurement.",
-    "Native Node historical phase test 9/9 passed; Chromium file URL blocked by environment. Windows/Edge and V150 native full product/check/gate/package/publication remain open."
+    "140 historical physical records remain; V44/V46/full Studio archive and catalog mapping open.",
+    "Packed descriptor word reuse preserves descriptor read order and flags; unaligned mixed-word boundary regressions. Coordinated Proxy/ABA and last-observation mutation remain unobservable. No atomic/physical authentication.",
+    "Isolated synthetic rotating median V150 6.967 ms, V151 6.733 ms, 9/9 parity; not general speed/heap gain. Production full budget not rerun this turn.",
+    "Native historical R68 noise/hysteresis/capture/loop/ADC 5/5. Windows/Edge, current R23 native full product, Q1–Q4/check/gate/package/active publication open."
   ],
-  "next": "V151 recover original physical sources/tests (142 historical remainder), native scoped acceptance, optimize packed descriptor attribute verification without weakening guards, remaining observable ABA, regressions, ANA intake and durable delivery; LOCKED.",
+  "next": "V152 physical recovery 140 remaining (prioritize original R57 and runtime/source tests), native scoped acceptance, descriptor/ABA and measured performance, regressions, ANA intake and durable delivery; LOCKED.",
   "incrementalDeltaCount": 2,
   "policy": {
     "note": "NİHAİ LOCKED governs; historical V1.1 superseded, not active.",
