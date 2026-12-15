@@ -1,0 +1,32 @@
+{
+  "schema": "dts-tutorial-carrier-v1",
+  "candidate": {
+    "commit": "3412ed61dfe1db11834df6c5151ac5ffe47881d9",
+    "tree": "fa18f0721aed7b0e581f2bd2c34d61fe43046c73",
+    "parent": "485b706b05d1d854d95fb85cc3cf3070745426ad"
+  },
+  "source": {
+    "path": "dist/tutorial-a23-practice-repair.js",
+    "before": "ef45c6e178bf212e5566ca9d3544df34cbc8b8a2",
+    "after": "7b4c11348448fc932731275bab246c9b3490d1fb",
+    "carrier": "docs/dts-integration/TUTORIAL/carriers/3412ed61dfe1db11834df6c5151ac5ffe47881d9/7b4c11348448fc932731275bab246c9b3490d1fb.blob"
+  },
+  "suffix": {
+    "path": "docs/dts-integration/TUTORIAL/carriers/3412ed61dfe1db11834df6c5151ac5ffe47881d9/1c74759d9cf8b70f1b3b8fe16d49858d924e9386.suffix.js",
+    "blob": "1c74759d9cf8b70f1b3b8fe16d49858d924e9386",
+    "characters": 15996
+  },
+  "baseExactBundles": [
+    "ff7f31f0e99b26d0857570fe7f8daa558e18295f",
+    "69a8c81745cb4b607c5c7b639f64780ce2322918",
+    "06d80b3d9ba77e4e39d48b7bc98f177cd437df7f",
+    "5b9101652d922859258637fe3f829ac30f2d7a52"
+  ],
+  "targeted": "1910/1910 PASS (1908 JS isolate assertions + exact source readback + single-path compare); additional complete candidate tree comparison PASS",
+  "checks": "RED/GREEN, 1655 untouched lessons, eight protected fields, 168 independent complex KCL real/imag comparisons, cutoff, DC, mute, coherent phase and cancellation, RMS, time samples, conservative rail guard, negative parameters, idempotence and graph guard. Native/physical/UI/full gate not run.",
+  "reference": "14 components/24 wires; ideal stiff-reference dual inverting LM358P audio summing, 12 V/6 V bias, 10k pots, 22k input resistors, 47k feedback, 1uF coupling. At 50%: loaded lower 4074.074 ohm, high-frequency gain -0.959184, cutoff 17.539524 Hz. 500/1000 Hz 0.15 V peak each: AC RMS 0.143822 V, conservative peak bound 0.287645 V. No RF mixing, hardware/actual audio or physical LM358 acceptance.",
+  "native": "NOT_RUN",
+  "physical": "NOT_RUN",
+  "browser": "NOT_RUN",
+  "readback": "candidate source verified; metadata readback follows ref update"
+}
