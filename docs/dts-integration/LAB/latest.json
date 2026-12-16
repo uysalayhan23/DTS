@@ -4,33 +4,33 @@
   "owner": "Motorlar ve transformatörler: deney, model, CGI ve pedagojik kaynaklar",
   "status": "ADAY",
   "candidate": {
-    "commit": "45e331816bde782f6ad4be09cb9f4dee71862ebc",
-    "tree": "a706de574c7bcfbe09058de762149ae2323ba96f",
-    "parent": "ae82d0028a94ef8812c14c2f4f45a50b037ffe70"
+    "commit": "adf9142a174c144d9e211f74d62a5d00c8b1331a",
+    "tree": "35859ba4429dbe4de00883edb62996ca3282c133",
+    "parent": "45e331816bde782f6ad4be09cb9f4dee71862ebc"
   },
-  "history": "docs/dts-integration/LAB/history/45e331816bde782f6ad4be09cb9f4dee71862ebc.json",
-  "previousCandidate": "ae82d0028a94ef8812c14c2f4f45a50b037ffe70",
+  "history": "docs/dts-integration/LAB/history/adf9142a174c144d9e211f74d62a5d00c8b1331a.json",
+  "previousCandidate": "45e331816bde782f6ad4be09cb9f4dee71862ebc",
   "previousReceivedIn": "4c7f1052dd32a8ec418881ef49c6af9a3621dcb3",
   "previousK4DeltaCount": 62,
   "incrementalDeltaCount": 2,
   "deltaCount": 3,
   "delta": {
-    "path": "docs/dts-integration/LAB/carriers/45e331816bde782f6ad4be09cb9f4dee71862ebc/delta.json",
-    "blob": "9ab296c3a3364c0784effbd4070089d5efb63073",
+    "path": "docs/dts-integration/LAB/carriers/adf9142a174c144d9e211f74d62a5d00c8b1331a/delta.json",
+    "blob": "581231c5b951804425b02ca5e6e32b8d583980ac",
     "count": 2,
     "pendingCount": 3
   },
   "preservation": {
     "archive": "DTS-LAB-Gecmis-Kazanimlar-R11-R12-Kurtarma.zip",
     "sha256": "532d25e3ab08e7cf0362cd51b4ac1546aabc4402c21d619b1e06fe525194fde8",
-    "locator": "docs/dts-integration/LAB/carriers/45e331816bde782f6ad4be09cb9f4dee71862ebc/manifest.json",
-    "manifestBlob": "0fe326cab7fceacd3c9dafca648506b3eb6b8127",
+    "locator": "docs/dts-integration/LAB/carriers/adf9142a174c144d9e211f74d62a5d00c8b1331a/manifest.json",
+    "manifestBlob": "45b0519bcc105a11ec513275e054b8983023c373",
     "individualOriginalVariants": 89,
-    "previousManifest": "docs/dts-integration/LAB/carriers/ae82d0028a94ef8812c14c2f4f45a50b037ffe70/manifest.json",
+    "previousManifest": "docs/dts-integration/LAB/carriers/45e331816bde782f6ad4be09cb9f4dee71862ebc/manifest.json",
     "readback": "Verify remote after expected-HEAD update"
   },
   "receivedIn": null,
-  "next": "ANA candidate three-way overlay using readable candidate sources; full/native acceptance and remaining original recovery",
+  "next": "ANA new torque-slip delta overlay, full/native and original recovery",
   "openGates": [
     "Native Node, browser DOM, file://, iframe, focus, storage, CGI Q1–Q4, full regression/check/gate/package/CRC NOT_RUN",
     "R13–R54 and RECOVERY R19/R20 only on new original access evidence",
@@ -91,16 +91,17 @@
     "Torque-slip engineering integrity 185/185 V8 targeted PASS; full/native and independent ANA overlay NOT_RUN",
     "Transformer characteristic 309/309 V8 targeted PASS; full/native and independent ANA overlay NOT_RUN",
     "Transformer virtual tests 416/416 new + 494/494 prior V8 targeted PASS; full/native and independent ANA overlay NOT_RUN",
-    "Starter 285/285 new + 910/910 prior V8 targeted PASS; ANA candidate sources readable but independent overlay/full/native NOT_RUN"
+    "Starter 285/285 new + 910/910 prior V8 targeted PASS; ANA candidate sources readable but independent overlay/full/native NOT_RUN",
+    "Prior ANA candidate 153/153 cases and 3013/3013 V8 assertions PASS; new torque-slip 29/29 + prior 1195/1195 targeted PASS; new overlay/full/native open"
   ],
   "pendingCount": 3,
   "evidence": {
-    "path": "docs/dts-integration/LAB/carriers/45e331816bde782f6ad4be09cb9f4dee71862ebc/evidence.json",
-    "blob": "2614d359333810677ca7dec226f60cf199abf759"
+    "path": "docs/dts-integration/LAB/carriers/adf9142a174c144d9e211f74d62a5d00c8b1331a/evidence.json",
+    "blob": "24da914986fe9c6a4e077d0dd47eb719a7bc56f4"
   },
   "delivery": {
-    "expectedMain": "74f8c17e054c1ecc67a5a1867eb4cf40934d9c6e",
-    "expectedMainTree": "b998573bbe1453f7a1d75f090f6b08138fae0ca8",
+    "expectedMain": "6629db4664c60b7e4a1d23be4bf6e90ef9e32d7f",
+    "expectedMainTree": "f7a77487561ebec1851a4d503ae3ce5c53c0baba",
     "mode": "metadata-only",
     "force": false
   }
