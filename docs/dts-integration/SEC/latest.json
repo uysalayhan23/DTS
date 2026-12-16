@@ -4,23 +4,23 @@
   "owner": "Güvenlik sistemleri akademisi ve runtime",
   "status": "ADAY",
   "candidate": {
-    "commit": "e9c95b0d29357d5304be8d4c6995a53fc44bbb93",
-    "tree": "251ab5fcbb238caba0f74bf43dad194d1c6ea2d0",
-    "parent": "0af9c5da12b89cb94ced2cc19cf8c75692d16827"
+    "commit": "eab5d6c3a8f71c2795829d0bc14fa34a3f270b0d",
+    "tree": "fbe0437a07e95278be6514debe80a4580e4ec14e",
+    "parent": "e9c95b0d29357d5304be8d4c6995a53fc44bbb93"
   },
-  "history": "docs/dts-integration/SEC/history/e9c95b0d29357d5304be8d4c6995a53fc44bbb93.json",
-  "historyBlob": "515db5c9d50597f70234eb62c48e80e578a31435",
-  "deltaCount": 144,
+  "history": "docs/dts-integration/SEC/history/eab5d6c3a8f71c2795829d0bc14fa34a3f270b0d.json",
+  "historyBlob": "f31fdee1a92e30eec7c733642dcdb622fa775723",
+  "deltaCount": 145,
   "base": {
     "commit": "762ba4eb1320c2cb7872257cf711b033be85d235",
     "tree": "8b752f592dccf10530cbe4873db30c9eff61c26d"
   },
   "receivedIn": null,
-  "next": "Existing SEC only: refine card reader, REX, contact and turnstile live state teaching and 3D/diagram parity; verify native visual acceptance and ANA intake, no new lab. User's 10 production requirements, PROTOCOL.md and NİHAİ LOCKED retained.",
+  "next": "Existing SEC only: improve live access contact, lock, rotor and sensor visual teaching; use same model; preserve 10 production requirements, PROTOCOL.md, NİHAİ LOCKED, native/full visual gates and no new lab. Reconcile ANA shared teaching path.",
   "preservation": {
     "archive": null,
     "sha256": null,
-    "locator": "Prior cumulative carriers retained; four new exact candidate blobs pinned to main; earlier untouched identities carried forward, not reverified this turn.",
+    "locator": "Prior cumulative anchors retained; four replacement carriers. New candidate paths verified, previous unaffected anchors carried forward without reread.",
     "manifest": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/manifest.json",
     "manifestBlob": "d0915979c471d95ef024dc52e68fe559a8bf1f06",
     "anchors": [
@@ -731,18 +731,23 @@
       },
       {
         "path": "dist/security-access-live-art.js",
-        "sha": "f2c1c40a71c11ed9976b4736dbf19a76e7725cfe",
-        "anchor": "docs/dts-integration/SEC/carriers/e9c95b0d29357d5304be8d4c6995a53fc44bbb93/f2c1c40a71c11ed9976b4736dbf19a76e7725cfe.blob"
-      },
-      {
-        "path": "dist/security-animation-teaching.js",
-        "sha": "f35ef4e1d15a348db685f4825dd37539ca5c1e80",
-        "anchor": "docs/dts-integration/SEC/carriers/e9c95b0d29357d5304be8d4c6995a53fc44bbb93/f35ef4e1d15a348db685f4825dd37539ca5c1e80.blob"
+        "sha": "2dd16be8d080cd6d7fb52aae986e0d7c66a25fb8",
+        "anchor": "docs/dts-integration/SEC/carriers/eab5d6c3a8f71c2795829d0bc14fa34a3f270b0d/2dd16be8d080cd6d7fb52aae986e0d7c66a25fb8.blob"
       },
       {
         "path": "dist/security-access.js",
-        "sha": "15b7f23269ff939949ec6de1247c49b200934815",
-        "anchor": "docs/dts-integration/SEC/carriers/e9c95b0d29357d5304be8d4c6995a53fc44bbb93/15b7f23269ff939949ec6de1247c49b200934815.blob"
+        "sha": "17962ffbf25238f800bd9c31398c4785dbdce23f",
+        "anchor": "docs/dts-integration/SEC/carriers/eab5d6c3a8f71c2795829d0bc14fa34a3f270b0d/17962ffbf25238f800bd9c31398c4785dbdce23f.blob"
+      },
+      {
+        "path": "dist/security-animation-teaching.js",
+        "sha": "d1a0fd7df36db9271b017162d1345bb83b023476",
+        "anchor": "docs/dts-integration/SEC/carriers/eab5d6c3a8f71c2795829d0bc14fa34a3f270b0d/d1a0fd7df36db9271b017162d1345bb83b023476.blob"
+      },
+      {
+        "path": "dist/security-access.css",
+        "sha": "fc24f60960440c41a320227061d146e5f9f78df0",
+        "anchor": "docs/dts-integration/SEC/carriers/eab5d6c3a8f71c2795829d0bc14fa34a3f270b0d/fc24f60960440c41a320227061d146e5f9f78df0.blob"
       }
     ],
     "readback": "Candidate identities checked; carrier readback required after metadata commit.",
@@ -771,6 +776,6 @@
     ]
   },
   "incrementalDeltaCount": 4,
-  "previousCandidate": "0af9c5da12b89cb94ced2cc19cf8c75692d16827",
+  "previousCandidate": "e9c95b0d29357d5304be8d4c6995a53fc44bbb93",
   "previousReceivedIn": null
 }
