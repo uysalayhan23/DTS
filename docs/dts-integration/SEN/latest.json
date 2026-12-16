@@ -4,26 +4,26 @@
   "owner": "Sensör mühendisliği, deneyler, modeller, CGI",
   "status": "ADAY",
   "candidate": {
-    "commit": "c50dc8d821b83fffc27344537e5a9a6a12f44458",
-    "tree": "53d15c7048dee3c4464076eacf023f89cb4513a8",
-    "parent": "b5a5d9e1ea25b65061d21807be09c0610edd9786"
+    "commit": "b4e5e384d8fbeb0c33030300fb75476a2c97a8d7",
+    "tree": "9cc1cb5dc52b3525b0ec9f841b3b9116c07909d6",
+    "parent": "c50dc8d821b83fffc27344537e5a9a6a12f44458"
   },
   "base": {
     "commit": "3a34656e506f1a552c54946616288d322143faaa",
     "tree": "ad2e92acda3f8e6aa340a1a511a06045b4fc0776"
   },
-  "previousCandidate": "b5a5d9e1ea25b65061d21807be09c0610edd9786",
-  "previousHistory": "docs/dts-integration/SEN/history/b5a5d9e1ea25b65061d21807be09c0610edd9786.json",
-  "history": "docs/dts-integration/SEN/history/c50dc8d821b83fffc27344537e5a9a6a12f44458.json",
-  "historyBlob": "b80ead10a1ec2dc1534fb9129698f611ada56cc3",
+  "previousCandidate": "c50dc8d821b83fffc27344537e5a9a6a12f44458",
+  "previousHistory": "docs/dts-integration/SEN/history/c50dc8d821b83fffc27344537e5a9a6a12f44458.json",
+  "history": "docs/dts-integration/SEN/history/b4e5e384d8fbeb0c33030300fb75476a2c97a8d7.json",
+  "historyBlob": "04417a86616067eae5f585e6c388a274f6d71ccd",
   "deltaCount": 2,
-  "deltaBlob": "6044c3fc892480c2fb9c6ca56a575e2b563efabe",
+  "deltaBlob": "4121293548dc3418676a09bbe1f3f449dd146379",
   "cumulativePendingCount": 2,
   "receivedPreviousIn": "f0f0b5b3296f0c80171c0d408bc2c9c1c7f37725",
-  "scope": "V158 ordered omission bit masks; 674/674 original V8 assertions; 3/3 excerpt edge cases; 7/7 synthetic exact output parity; physical recovery unchanged",
+  "scope": "V159 24 new omission mask regression assertions; all 12 original scoped V8 suites 27948/27948 PASS; physical recovery unchanged",
   "preservation": {
-    "manifest": "docs/dts-integration/SEN/carriers/c50dc8d821b83fffc27344537e5a9a6a12f44458/manifest.json",
-    "manifestBlob": "6044c3fc892480c2fb9c6ca56a575e2b563efabe",
+    "manifest": "docs/dts-integration/SEN/carriers/b4e5e384d8fbeb0c33030300fb75476a2c97a8d7/manifest.json",
+    "manifestBlob": "4121293548dc3418676a09bbe1f3f449dd146379",
     "historicalCarrier": "docs/dts-integration/SEN/carriers/v48-original-html-recovery/manifest.json",
     "historicalCarrierBlob": "baed38b0a517acb1afc6141d3b612d599c551544",
     "v46Archive": "DTS-SEN-V46-Gecmis-Kazanimlar-Kurtarma.zip",
@@ -31,8 +31,8 @@
     "v46Readback": "NOT_VERIFIED",
     "sourceManifest": "docs/sen-recovery/candidates/r68-r16/manifest.json",
     "sourceManifestBlob": "4449627aedcd25db80687b264ee0ae2b1b5d48bc",
-    "previousManifest": "docs/dts-integration/SEN/carriers/b5a5d9e1ea25b65061d21807be09c0610edd9786/manifest.json",
-    "previousManifestBlob": "9af789f60ac0c7af5c19546242bc6316c9196634",
+    "previousManifest": "docs/dts-integration/SEN/carriers/c50dc8d821b83fffc27344537e5a9a6a12f44458/manifest.json",
+    "previousManifestBlob": "6044c3fc892480c2fb9c6ca56a575e2b563efabe",
     "physicalRecovery": {
       "name": "DTS-SEN-V157-Fiziksel-Kurtarma.zip",
       "attachmentId": "file_000000003cb482108c4f9d00103d70ed",
@@ -43,16 +43,17 @@
       "library": "BLOCKED:10396 bytes short",
       "exactNewGitBlob": 2
     },
-    "sourceSha256": "0a11ee1c979d4ed53371b6508f91aecbfc6ff172a4800d60acaf360bcc186164"
+    "sourceSha256": "0a11ee1c979d4ed53371b6508f91aecbfc6ff172a4800d60acaf360bcc186164",
+    "testSha256": "bd7127165806bb7d6ab9f5f6b27afd4dc4f9c596c615066afdcb66b7b96546e3"
   },
   "openGates": [
-    "122 physical records remain; no new physical credit in V158; Library quota blocker previously reported, not cleared or retested.",
-    "Coordinated Proxy/ABA and final-observation mutations remain observable limits: a demonstrated final trap can edit foreign data but private baseline is unchanged; no full arbitrary Proxy authentication claim.",
-    "R23 full native, remaining 11 original regression suites, Windows/Edge, product check/gate/package/CRC, publication NOT_RUN; bulk harness tool-call limit; direct container GitHub DNS failure.",
-    "ANA 747 two actual V155 blobs exact 2/2; declared receipt still V153. ANA must reconcile; no ANA metadata or runtime edits.",
-    "Library V154–V158 durable Library uploads pending; no deletions. Git carrier only."
+    "122 physical records remain; no new physical credit in V159; Library quota blocker previously reported, not cleared or retested.",
+    "Coordinated Proxy/ABA and final-observation mutation limits remain; V159 checks zero and sparse masks, second observation of both last evidence fields.",
+    "R23 full native, Windows/Edge, product check/gate/package/CRC, publication NOT_RUN; direct container GitHub DNS failure. All 12 scoped original R23 V8 regression suites now passed.",
+    "ANA 748 actual V155 model/test blobs exact 2/2, declared receipt remains V153; ANA reconciliation pending; no ANA metadata or runtime edits.",
+    "Library V154–V159 durable Library uploads pending; no deletions. Git carrier only."
   ],
-  "next": "V159 continue exact physical recovery, remaining 11 original suites and full R23 native; ANA receipt reconciliation; permanent Library delivery; LOCKED.",
+  "next": "V160 physical recovery exact original runtime/test, ABA boundaries, R23 native and ANA receipt reconciliation; permanent Library delivery; LOCKED.",
   "incrementalDeltaCount": 1,
   "policy": {
     "note": "NİHAİ LOCKED governs; historical V1.1 superseded, not active.",
