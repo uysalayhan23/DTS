@@ -4,28 +4,28 @@
   "owner": "Fiziksel ölçüler, terminal geometrisi, kütüphane ve çalışma uzayı oranları",
   "status": "ADAY",
   "candidate": {
-    "commit": "9a95c1545cf77b4bb3a3fcf9cc7ce7c0f0c1a334",
-    "tree": "3ec26de0425c15f87f7074aa6d65d712741e0c1e",
-    "parent": "fa8d933df4e699e51c8f728fa43af8112e26dc8e"
+    "commit": "d3940d8b43d1ec034ba8f24ea55ee344eb6cbdef",
+    "tree": "8f022f9df883c9b0597de0fd8e1cc3d842c967f3",
+    "parent": "9a95c1545cf77b4bb3a3fcf9cc7ce7c0f0c1a334"
   },
   "base": {
     "commit": "b2c7d6534a0427d99fafa1db155d1d89fbbb820f",
     "tree": "076cd1de72c66111366f3b4627f65e412ffe80f4"
   },
-  "history": "docs/dts-integration/SCALE/history/9a95c1545cf77b4bb3a3fcf9cc7ce7c0f0c1a334.json",
-  "historyBlob": "bb0b21c2eaef244cf3aa1f2de22e3882586724e9",
-  "previousCandidate": "fa8d933df4e699e51c8f728fa43af8112e26dc8e",
-  "previousHistory": "docs/dts-integration/SCALE/history/fa8d933df4e699e51c8f728fa43af8112e26dc8e.json",
+  "history": "docs/dts-integration/SCALE/history/d3940d8b43d1ec034ba8f24ea55ee344eb6cbdef.json",
+  "historyBlob": "26c70867d47e8336050cc25cc92327765ff3407e",
+  "previousCandidate": "9a95c1545cf77b4bb3a3fcf9cc7ce7c0f0c1a334",
+  "previousHistory": "docs/dts-integration/SCALE/history/9a95c1545cf77b4bb3a3fcf9cc7ce7c0f0c1a334.json",
   "deltaCount": 14,
   "delta": {
-    "path": "docs/dts-integration/SCALE/carriers/9a95c1545cf77b4bb3a3fcf9cc7ce7c0f0c1a334/manifest.json",
-    "blob": "171b17733d02b2e669f690862a5dc9f8d9360c0d"
+    "path": "docs/dts-integration/SCALE/carriers/d3940d8b43d1ec034ba8f24ea55ee344eb6cbdef/manifest.json",
+    "blob": "4e14edbd1f7e5c5581de7a7f74079c3f7a4b3334"
   },
   "preservation": {
-    "manifest": "docs/dts-integration/SCALE/carriers/9a95c1545cf77b4bb3a3fcf9cc7ce7c0f0c1a334/manifest.json",
-    "previousManifest": "docs/dts-integration/SCALE/carriers/fa8d933df4e699e51c8f728fa43af8112e26dc8e/manifest.json",
-    "scope": "14 cumulative entries; 13 old references unchanged and prior history retained. Full prior anchor recheck not completed due tool call limit."
+    "manifest": "docs/dts-integration/SCALE/carriers/d3940d8b43d1ec034ba8f24ea55ee344eb6cbdef/manifest.json",
+    "previousManifest": "docs/dts-integration/SCALE/carriers/9a95c1545cf77b4bb3a3fcf9cc7ce7c0f0c1a334/manifest.json",
+    "scope": "14/14 B232 carrier identities checked on pinned main 7f99b406f42b57cffffd5645598ad2e909ceb4d3; 13 unchanged references and one new gate; old history untouched."
   },
-  "scope": "B232: corrected 12 stale SVG review labels to match actual independently retrieved manufacturer HTML technical tables, fixed SK 3245800 exact catalogue URL, preserved conditional NEMA and conflicting power/voltage/depth evidence. 261/261 V8 JavaScript behavioral assertions (not Windows/native/full); 439 metrics, 54 report variants and existing 352 historical links retained. Original CAD artifact and raw STEP/DXF hashes matched; deterministic STEP download ZIP exact SHA256, local only, Library quota blocked.",
-  "next": "B233: ANA B226–232 actual intake and native/full/package acceptance, B15 original archive search, exact STEP ZIP durable binary transport and package gate. LOCKED and docs/dts-integration/PROTOCOL.md. Short prompt."
+  "scope": "B233: exact CAD evidence consistency pre-package gate (--require-evidence), fail closed before ZIP generation on mismatched source records, wrong identities, duplicate keys, unsafe coordinate promotion and redirected files. Python gate local exact source blob matched; 15/15 targeted tests using real STEP/DXF/ZIP bytes and synthetic evidence fixtures. Actual B232 record JS/JSON equality independently verified. 14/14 prior anchors verified; original STEP/DXF durable on GitHub; deterministic ZIP local exact but binary upload failed. 439 metrics, 352 historical links and 261 previous behavioral checks preserved, not rerun.",
+  "next": "B234: ANA actual intake B226–233; use --prepare --require-evidence in ANA staging, native/full/package acceptance, exact STEP ZIP durable transport and B15 original ZIP recovery. LOCKED and docs/dts-integration/PROTOCOL.md. Short prompt."
 }
