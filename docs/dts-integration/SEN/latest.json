@@ -4,26 +4,26 @@
   "owner": "Sensör mühendisliği, deneyler, modeller, CGI",
   "status": "ADAY",
   "candidate": {
-    "commit": "a6227a3cf7bb51fcdd61dc8d19a4ad72fdeb7a81",
-    "tree": "fedb2fb5342c0b4299bf419366f274262c6651fd",
-    "parent": "c08d2ceae65af5a23c3af31c1cb54bfb36efec41"
+    "commit": "0b238d9be68011bc806910b3f1ba09af42ceb7f6",
+    "tree": "539ec5fca41b7262ad18db3c4c732a15bc5be2c0",
+    "parent": "a6227a3cf7bb51fcdd61dc8d19a4ad72fdeb7a81"
   },
   "base": {
-    "commit": "5810e7a423065ac25a4b25b0789d094c25d0b97d",
-    "tree": "b3ada81d7c17e3211c9a1b8002c53440ac7700c5"
+    "commit": "c08d2ceae65af5a23c3af31c1cb54bfb36efec41",
+    "tree": "607dfcb28e81dfecf2a3114dd24bab8efaf04d79"
   },
-  "previousCandidate": "c08d2ceae65af5a23c3af31c1cb54bfb36efec41",
-  "previousHistory": "docs/dts-integration/SEN/history/c08d2ceae65af5a23c3af31c1cb54bfb36efec41.json",
-  "history": "docs/dts-integration/SEN/history/a6227a3cf7bb51fcdd61dc8d19a4ad72fdeb7a81.json",
-  "historyBlob": "6b02b41f94a40c030de220d5b989127f8d53315d",
-  "deltaCount": 7,
-  "deltaBlob": "ea739d29bf38e15ad561ceb6272cb742ada4c1ef",
-  "cumulativePendingCount": 7,
-  "receivedPreviousIn": "f592cbe2fe4d8ca878eccd8efd3b681ae2e52399",
-  "scope": "V169 existing SEN00 digital wiring only: live 2/3/4-wire current paths, 41/41 targeted checks, no new laboratory",
+  "previousCandidate": "a6227a3cf7bb51fcdd61dc8d19a4ad72fdeb7a81",
+  "previousHistory": "docs/dts-integration/SEN/history/a6227a3cf7bb51fcdd61dc8d19a4ad72fdeb7a81.json",
+  "history": "docs/dts-integration/SEN/history/0b238d9be68011bc806910b3f1ba09af42ceb7f6.json",
+  "historyBlob": "3b57a8d3d5cb0c18ab90937d8eae5cbb198fe328",
+  "deltaCount": 3,
+  "deltaBlob": "0fdac7e5d870bc30269657612655bac35d0feb13",
+  "cumulativePendingCount": 3,
+  "receivedPreviousIn": "1b09534631d365dc739257abbca75e44949c70a7",
+  "scope": "V170 existing analog experiment: live tank/transfer graph and meter path; 122/122 targeted checks; no new lab",
   "preservation": {
-    "manifest": "docs/dts-integration/SEN/carriers/a6227a3cf7bb51fcdd61dc8d19a4ad72fdeb7a81/manifest.json",
-    "manifestBlob": "ea739d29bf38e15ad561ceb6272cb742ada4c1ef",
+    "manifest": "docs/dts-integration/SEN/carriers/0b238d9be68011bc806910b3f1ba09af42ceb7f6/manifest.json",
+    "manifestBlob": "0fdac7e5d870bc30269657612655bac35d0feb13",
     "historicalCarrier": "docs/dts-integration/SEN/carriers/v48-original-html-recovery/manifest.json",
     "historicalCarrierBlob": "baed38b0a517acb1afc6141d3b612d599c551544",
     "v46Archive": "DTS-SEN-V46-Gecmis-Kazanimlar-Kurtarma.zip",
@@ -31,8 +31,8 @@
     "v46Readback": "NOT_VERIFIED",
     "sourceManifest": "docs/sen-recovery/candidates/r68-r16/manifest.json",
     "sourceManifestBlob": "4449627aedcd25db80687b264ee0ae2b1b5d48bc",
-    "previousManifest": "docs/dts-integration/SEN/carriers/c08d2ceae65af5a23c3af31c1cb54bfb36efec41/manifest.json",
-    "previousManifestBlob": "db4486548bdc530b6365a8e3befec6a8f900c399",
+    "previousManifest": "docs/dts-integration/SEN/carriers/a6227a3cf7bb51fcdd61dc8d19a4ad72fdeb7a81/manifest.json",
+    "previousManifestBlob": "ea739d29bf38e15ad561ceb6272cb742ada4c1ef",
     "physicalRecovery": {
       "name": "DTS-SEN-V157-Fiziksel-Kurtarma.zip",
       "attachmentId": "file_000000003cb482108c4f9d00103d70ed",
@@ -64,13 +64,13 @@
     }
   },
   "openGates": [
-    "82 historical records remain; no new recovery credit in V169; prior recovery carriers retained.",
-    "R23 28024/28024 and SEN01 182/182 inherited unchanged, not rerun. Native/full, ABA limitations remain.",
-    "SEN00 exact existing runtime and model 41/41 targeted synthetic DOM checks; actual browser visual acceptance, Windows/Edge and full product/package gate not run.",
-    "ANA V163 receipt; current ANA candidate prior source identities verified for five existing paths on 2ae76a2aab282a62e4203b4a54c660b0b0d71309; seven cumulative paths pending; no direct runtime publication.",
-    "Library V154–V169 pending; quota not retested."
+    "82 historical records remain; prior recovery carriers retained, no new recovery credit.",
+    "R23 28024/28024 and SEN01 182/182 inherited on unchanged sources, not rerun. ABA/native limitations remain.",
+    "SEN00 exact runtime and model 122/122 synthetic DOM checks (41 digital +81 analog); functional SVG only; actual browser visual layout, Windows/Edge and full product gate not run.",
+    "ANA 760 V168 receipt 4/4 exact; V169–V170 three cumulative paths pending, no direct runtime publication.",
+    "Library V154–V170 pending; quota not retested."
   ],
-  "next": "V170: existing SEN00 analog 2/3/4-wire experiment visual terminal and measurement-path improvement, then existing atlas; no new labs, PEDAGOGY_LOCKED V1.1 and PROTOCOL.md/NİHAİ LOCKED preserved.",
+  "next": "V171: improve existing sensor atlas physical models, especially capacitive and optical target behavior; no new labs or routes; PEDAGOGY_LOCKED V1.1, PROTOCOL.md and NİHAİ LOCKED preserved.",
   "incrementalDeltaCount": 3,
   "policy": {
     "note": "NİHAİ LOCKED governs; historical V1.1 superseded, not active.",
