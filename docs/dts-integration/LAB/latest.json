@@ -30,7 +30,7 @@
     "readback": "Prior manifest preserved; new exact source carrier recorded"
   },
   "receivedIn": null,
-  "next": "ANA: reconcile two differing source blobs, preserve exact launch test; request permission for native acceptance if necessary.",
+  "next": "ANA adopt exact proposal against current base, then authorized full/native/CGI acceptance; no old run reuse.",
   "openGates": [
     "Native Node, browser DOM, file://, iframe, focus, storage, CGI Q1–Q4, full regression/check/gate/package/CRC NOT_RUN",
     "R13–R54 and RECOVERY R19/R20 only on new original access evidence",
@@ -185,5 +185,15 @@
       "anaStatus": "REVIEW_ANA_OVERLAY"
     }
   ],
-  "offline": "No new dependencies, storage or navigation changes"
+  "offline": "No new dependencies, storage or navigation changes",
+  "anaIntegrationProposal": {
+    "path": "docs/dts-integration/LAB/proposals/cc5559810f10c2e3092a937b51f1b59cc12e7629/proposal.json",
+    "blob": "3ec9bede51e9b7094696c6f8fc93a52b3212d956",
+    "candidate": {
+      "commit": "cc5559810f10c2e3092a937b51f1b59cc12e7629",
+      "tree": "4bd980a33321afbdb2da1d0e756575aa33268214",
+      "parent": "1c3f43d5af044d74856b460a129db8250f53232e"
+    },
+    "status": "READY_FOR_ANA_REVIEW"
+  }
 }

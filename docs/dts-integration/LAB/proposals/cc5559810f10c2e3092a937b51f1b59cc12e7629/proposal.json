@@ -1,0 +1,67 @@
+{
+  "schema": "dts-lab-ana-integration-proposal-v1",
+  "lane": "LAB",
+  "status": "ADAY",
+  "candidate": {
+    "commit": "cc5559810f10c2e3092a937b51f1b59cc12e7629",
+    "tree": "4bd980a33321afbdb2da1d0e756575aa33268214",
+    "parent": "1c3f43d5af044d74856b460a129db8250f53232e"
+  },
+  "lab": {
+    "commit": "386ece3a01c12f98a6e22c66eae46444aabd08eb",
+    "tree": "b87800328deb0f484ca4c4b7db77d0f704ff271f",
+    "parent": "0a07451c1e83bcddfe82f89071e9ce60656f7318"
+  },
+  "baseReceipt": "fef1eeb5882ecb3d74fac64561dd90f00fd0fae6",
+  "scope": [
+    {
+      "path": "dist/lab-k4/education/edu15-r12.html",
+      "commonBase": "5688e0d7b2795c4ceb2b13202365fff62eba253f",
+      "lab": "92bc98e25efdd1a1114728c74eb7ad283785fb81",
+      "ana": "9cff1934c2053837ac03cc4b5ab54bb6b12d7cef",
+      "after": "57a66603b87cf836be815d1000ebee64653212e2",
+      "mode": "100644",
+      "type": "blob",
+      "carrier": "docs/dts-integration/LAB/proposals/cc5559810f10c2e3092a937b51f1b59cc12e7629/57a66603b87cf836be815d1000ebee64653212e2.blob",
+      "labHunks": 26,
+      "anaHunks": 2,
+      "conflicts": 0
+    },
+    {
+      "path": "tests/tutorial-labs-edu15-r12-workshop-internal.test.cjs",
+      "commonBase": "7bc7a93bfb031a7b5b635187f46fa2682af23035",
+      "lab": "7bc7a93bfb031a7b5b635187f46fa2682af23035",
+      "ana": "75e33ad73038ad2f941241f02112221f9355a270",
+      "after": "75e33ad73038ad2f941241f02112221f9355a270",
+      "resolution": "retain ANA additions"
+    },
+    {
+      "path": "tests/tutorial-labs-edu15-r12-workshop-launch.test.cjs",
+      "after": "1f9678b4263bd74403c5b78674881978eb55d86b",
+      "resolution": "exact LAB and ANA"
+    }
+  ],
+  "evidence": {
+    "checks": 50,
+    "method": "Exact line LCS three-way replay of both sources, 28 hunks, 6 feature markers, 14 inline script syntax checks",
+    "priorRun": {
+      "id": 49809411283,
+      "source": "1c3f43d5af044d74856b460a129db8250f53232e",
+      "package": "PASS",
+      "windowsEdge": "PASS",
+      "originalGates": "FAIL",
+      "appliesToProposal": false
+    }
+  },
+  "acceptance": {
+    "newActionsPermission": "USER_GRANTED",
+    "newRun": "NOT_RUN",
+    "reason": "Connected GitHub actions only support existing run reads and reruns; no dispatch for new candidate. ANA owner acceptance required.",
+    "fullRegression": "OPEN",
+    "native": "OPEN",
+    "cgi": "OPEN",
+    "legacyBranchPolicy": "OPEN"
+  },
+  "protocolBlob": "ffeb9f54ef49215c85fda98b6e2a6450e09262c1",
+  "publication": "proposal carrier only; no ANA registry or runtime write"
+}
