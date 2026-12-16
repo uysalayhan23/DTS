@@ -1,0 +1,38 @@
+{
+  "candidate": {
+    "commit": "386ece3a01c12f98a6e22c66eae46444aabd08eb",
+    "tree": "b87800328deb0f484ca4c4b7db77d0f704ff271f",
+    "parent": "0a07451c1e83bcddfe82f89071e9ce60656f7318"
+  },
+  "scope": [
+    {
+      "path": "dist/lab-k4/education/edu15-r12.html",
+      "before": {
+        "sha": "2ffffc35f61047628910db7f19f4c45c3380b6b5",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "92bc98e25efdd1a1114728c74eb7ad283785fb81",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "carrier": "docs/dts-integration/LAB/carriers/386ece3a01c12f98a6e22c66eae46444aabd08eb/92bc98e25efdd1a1114728c74eb7ad283785fb81.blob",
+      "anaStatus": "REVIEW_ANA_OVERLAY"
+    }
+  ],
+  "executedChecks": 1735,
+  "behaviorChecks": 1721,
+  "inlineScriptSyntax": 14,
+  "method": "Previous turn V8 exact functions; 224 phase scenarios, 32 plots, 11 invalid-to-valid recovery scenarios using synthetic nodes; 14 inline script compilation checks. Prior result retained, not rerun this turn.",
+  "anaReview": {
+    "commit": "fb7a998164413c8c7736acef96390e1f13d374fd",
+    "receivedLAB": "fef1eeb5882ecb3d74fac64561dd90f00fd0fae6",
+    "status": "REVIEW_PENDING",
+    "exact": 1,
+    "different": 2,
+    "scope": "Three source blobs observed at ANA candidate. Exact launch test needs no replay; HTML and internal test require three-way integration by ANA."
+  },
+  "nativeFullCGI": "NOT_RUN",
+  "protocolBlob": "ffeb9f54ef49215c85fda98b6e2a6450e09262c1"
+}
