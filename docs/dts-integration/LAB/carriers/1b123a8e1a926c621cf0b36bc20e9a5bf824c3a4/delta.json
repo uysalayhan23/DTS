@@ -1,0 +1,217 @@
+{
+  "schema": "dts-lab-incremental-delta-v1",
+  "base": {
+    "commit": "5219a58a1abf2e68e851911d8dfc880ac13168c8",
+    "tree": "9475c88203844b36c4801f1bbbe6a3b514983b64"
+  },
+  "candidate": {
+    "commit": "1b123a8e1a926c621cf0b36bc20e9a5bf824c3a4",
+    "tree": "895829a037c1bca2c6a609ea764c83b0adef1b3f",
+    "parent": "5219a58a1abf2e68e851911d8dfc880ac13168c8"
+  },
+  "scope": [
+    {
+      "path": "dist/lab-k4/education/edu15-r12.html",
+      "before": {
+        "sha": "6f9e53ea6825174b1ff4c36d267d22a114ed4eaa",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "55b4100d78e71bd02252ae1dfab7b4206a064b5a",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "carrier": "docs/dts-integration/LAB/carriers/1b123a8e1a926c621cf0b36bc20e9a5bf824c3a4/55b4100d78e71bd02252ae1dfab7b4206a064b5a.blob",
+      "anaStatus": "REVIEW_ANA_OVERLAY"
+    },
+    {
+      "path": "tests/tutorial-labs-edu15-r12-workshop-internal.test.cjs",
+      "before": {
+        "sha": "17ffafe89a2e3c18020b0b2e6dac0bf9689ea47e",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "6350068e5f5c929269d6b7371ecefecb18f79283",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "carrier": "docs/dts-integration/LAB/carriers/1b123a8e1a926c621cf0b36bc20e9a5bf824c3a4/6350068e5f5c929269d6b7371ecefecb18f79283.blob",
+      "anaStatus": "REVIEW_ANA_OVERLAY"
+    }
+  ],
+  "priorPending": [
+    {
+      "path": "dist/lab-k4/education/edu15-r12.html",
+      "before": {
+        "sha": "4e255ede00cb17bd3d206e7d15c2c126eab53430",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "6f9e53ea6825174b1ff4c36d267d22a114ed4eaa",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "carrier": "docs/dts-integration/LAB/carriers/5219a58a1abf2e68e851911d8dfc880ac13168c8/6f9e53ea6825174b1ff4c36d267d22a114ed4eaa.blob",
+      "anaBefore": null,
+      "anaStatus": "REVIEW_ANA_OVERLAY",
+      "mergeRecipes": null,
+      "priorMergeRecipes": {
+        "path": "docs/dts-integration/LAB/carriers/570a60b372ac746ca6be0ea5bc2d05713479aa2c/merge-recipes.json",
+        "blob": "450ed1f18d12b1e6d2efb8139b02557a65a25055",
+        "count": 29
+      },
+      "anaCandidateObserved": {
+        "commit": "f0f0b5b3296f0c80171c0d408bc2c9c1c7f37725",
+        "blob": "fb02836fc59090aa5c9475f7bbc37e9c43139434",
+        "status": "PREVIOUS_FEATURES_VERIFIED_NEW_DELTA_PENDING"
+      }
+    },
+    {
+      "path": "tests/tutorial-labs-edu15-r12-workshop-internal.test.cjs",
+      "before": {
+        "sha": "4f9ad0a4b45f324c8ba71c26a7aca79f61fb0468",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "17ffafe89a2e3c18020b0b2e6dac0bf9689ea47e",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "carrier": "docs/dts-integration/LAB/carriers/5219a58a1abf2e68e851911d8dfc880ac13168c8/17ffafe89a2e3c18020b0b2e6dac0bf9689ea47e.blob",
+      "anaBefore": null,
+      "anaStatus": "REVIEW_ANA_OVERLAY",
+      "mergeRecipes": null,
+      "anaCandidateObserved": {
+        "commit": "f0f0b5b3296f0c80171c0d408bc2c9c1c7f37725",
+        "blob": "57b6c23cc49378838f89ec0e3a6cf080556a48f0",
+        "status": "PREVIOUS_FEATURES_VERIFIED_NEW_DELTA_PENDING"
+      }
+    },
+    {
+      "path": "tests/tutorial-labs-edu15-r12-workshop-launch.test.cjs",
+      "before": {
+        "sha": "fea48e7eea8f740fdd6ddd1a99ee2509f6f9e191",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "1f9678b4263bd74403c5b78674881978eb55d86b",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "carrier": "docs/dts-integration/LAB/carriers/570a60b372ac746ca6be0ea5bc2d05713479aa2c/1f9678b4263bd74403c5b78674881978eb55d86b.blob",
+      "anaBefore": null,
+      "anaStatus": "OBSERVED_EXACT_ANA_CANDIDATE",
+      "anaCandidateObserved": {
+        "commit": "f0f0b5b3296f0c80171c0d408bc2c9c1c7f37725",
+        "blob": "1f9678b4263bd74403c5b78674881978eb55d86b",
+        "status": "exact"
+      }
+    }
+  ],
+  "cumulativePending": [
+    {
+      "path": "dist/lab-k4/education/edu15-r12.html",
+      "before": {
+        "sha": "4e255ede00cb17bd3d206e7d15c2c126eab53430",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "55b4100d78e71bd02252ae1dfab7b4206a064b5a",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "carrier": "docs/dts-integration/LAB/carriers/1b123a8e1a926c621cf0b36bc20e9a5bf824c3a4/55b4100d78e71bd02252ae1dfab7b4206a064b5a.blob",
+      "anaBefore": null,
+      "anaStatus": "REVIEW_ANA_OVERLAY",
+      "mergeRecipes": null,
+      "priorMergeRecipes": {
+        "path": "docs/dts-integration/LAB/carriers/570a60b372ac746ca6be0ea5bc2d05713479aa2c/merge-recipes.json",
+        "blob": "450ed1f18d12b1e6d2efb8139b02557a65a25055",
+        "count": 29
+      },
+      "anaCandidateObserved": {
+        "commit": "f0f0b5b3296f0c80171c0d408bc2c9c1c7f37725",
+        "blob": "fb02836fc59090aa5c9475f7bbc37e9c43139434",
+        "status": "PREVIOUS_FEATURES_VERIFIED_NEW_DELTA_PENDING"
+      }
+    },
+    {
+      "path": "tests/tutorial-labs-edu15-r12-workshop-internal.test.cjs",
+      "before": {
+        "sha": "4f9ad0a4b45f324c8ba71c26a7aca79f61fb0468",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "6350068e5f5c929269d6b7371ecefecb18f79283",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "carrier": "docs/dts-integration/LAB/carriers/1b123a8e1a926c621cf0b36bc20e9a5bf824c3a4/6350068e5f5c929269d6b7371ecefecb18f79283.blob",
+      "anaBefore": null,
+      "anaStatus": "REVIEW_ANA_OVERLAY",
+      "mergeRecipes": null,
+      "anaCandidateObserved": {
+        "commit": "f0f0b5b3296f0c80171c0d408bc2c9c1c7f37725",
+        "blob": "57b6c23cc49378838f89ec0e3a6cf080556a48f0",
+        "status": "PREVIOUS_FEATURES_VERIFIED_NEW_DELTA_PENDING"
+      }
+    },
+    {
+      "path": "tests/tutorial-labs-edu15-r12-workshop-launch.test.cjs",
+      "before": {
+        "sha": "fea48e7eea8f740fdd6ddd1a99ee2509f6f9e191",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "1f9678b4263bd74403c5b78674881978eb55d86b",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "carrier": "docs/dts-integration/LAB/carriers/570a60b372ac746ca6be0ea5bc2d05713479aa2c/1f9678b4263bd74403c5b78674881978eb55d86b.blob",
+      "anaBefore": null,
+      "anaStatus": "OBSERVED_EXACT_ANA_CANDIDATE",
+      "anaCandidateObserved": {
+        "commit": "f0f0b5b3296f0c80171c0d408bc2c9c1c7f37725",
+        "blob": "1f9678b4263bd74403c5b78674881978eb55d86b",
+        "status": "exact"
+      }
+    }
+  ],
+  "pendingCount": 3,
+  "conflicts": [
+    "dist/lab-k4/education/edu15-r12.html",
+    "tests/tutorial-labs-edu15-r12-workshop-internal.test.cjs"
+  ],
+  "anaChecked": "cb03636dc4d283b9f07b6f267555454844ad05b1",
+  "previousDelta": {
+    "path": "docs/dts-integration/LAB/carriers/5219a58a1abf2e68e851911d8dfc880ac13168c8/delta.json",
+    "blob": "d9e746c8d766740bb2a34e3a67ea41376be69db4",
+    "count": 2,
+    "pendingCount": 3
+  },
+  "features": [
+    "Transformer loss comparison rejects invalid selected or calculated measurement rows",
+    "Clear stale stacked graph, table, curve, meter, quiz and accessibility state",
+    "Restore valid comparison and true zero supply"
+  ],
+  "acceptance": "842 new assertions + 1448 prior regression assertions; 1006 separate scoped ANA review; native/full NOT_RUN",
+  "anaCandidateRead": "3f292937cb8b6fe373e6063578d3044c0b922e1b",
+  "anaReview": {
+    "commit": "3f292937cb8b6fe373e6063578d3044c0b922e1b",
+    "baseHtml": "61385376cff8369818ffa75f1f76ea133131ed5b",
+    "baseTest": "511e00baf1e061646740c3a76810a8f86c3f9a58",
+    "status": "REVIEW_PENDING",
+    "reverseExact": true,
+    "reversibleBlocks": 3,
+    "assertions": 1006,
+    "scope": "Cumulative transformer power balance and loss comparison only; in-memory overlay; ANA receipt still de4a7bfc593acb6ccea11fca85214cfb130f43f9"
+  }
+}
