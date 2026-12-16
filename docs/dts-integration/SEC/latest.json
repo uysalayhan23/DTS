@@ -4,23 +4,23 @@
   "owner": "Güvenlik sistemleri akademisi ve runtime",
   "status": "ADAY",
   "candidate": {
-    "commit": "3173c90aef22005d3d6a034189dcb20f68d1afc6",
-    "tree": "b0a533314634112277aeec96b6902b313d1c39a6",
-    "parent": "de694bd7d21d1984f488edf48a847c946eb62aad"
+    "commit": "8177775273adc6adff226f5ead41c4395792900b",
+    "tree": "a7340357adf36c282f6f445f60007a254c04f254",
+    "parent": "3173c90aef22005d3d6a034189dcb20f68d1afc6"
   },
-  "history": "docs/dts-integration/SEC/history/3173c90aef22005d3d6a034189dcb20f68d1afc6.json",
-  "historyBlob": "0735510c1eeb388dd7bb6dc7d57abc1fb487d284",
+  "history": "docs/dts-integration/SEC/history/8177775273adc6adff226f5ead41c4395792900b.json",
+  "historyBlob": "0596c7cda56470dfb7466b56b105b14919062d50",
   "deltaCount": 145,
   "base": {
     "commit": "762ba4eb1320c2cb7872257cf711b033be85d235",
     "tree": "8b752f592dccf10530cbe4873db30c9eff61c26d"
   },
   "receivedIn": null,
-  "next": "Existing SEC: improve fire equipment CGI and model-derived alarm/loop motion, terminal material and cable visibility; preserve ten rules, no new lab, native/full acceptance open.",
+  "next": "Existing SEC: improve fire equipment 3D surface realism and live model-derived animations; preserve ten rules, no new lab, native/full acceptance open.",
   "preservation": {
     "archive": null,
     "sha256": null,
-    "locator": "Prior cumulative anchors retained; three exact replacement carriers. Earlier unaffected anchors not reread in this turn.",
+    "locator": "Prior cumulative anchors retained; two exact replacement carriers. Earlier unaffected anchors not reread in this turn.",
     "manifest": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/manifest.json",
     "manifestBlob": "d0915979c471d95ef024dc52e68fe559a8bf1f06",
     "anchors": [
@@ -725,11 +725,6 @@
         "anchor": "docs/dts-integration/SEC/carriers/931c2a580b46a804f4d6d41ddd611beb930e25af/702e5fc6ef807a810e4c2d93c849551c7e580bb0.blob"
       },
       {
-        "path": "dist/security-academy-fire-3d.js",
-        "sha": "5ba68063ac62f02eefd9b1108be59eed7aa47ba7",
-        "anchor": "docs/dts-integration/SEC/carriers/c3a5606442e8a2f96120c1a6cb05436ee1278414/5ba68063ac62f02eefd9b1108be59eed7aa47ba7.blob"
-      },
-      {
         "path": "dist/security-studio.js",
         "sha": "3db18e77f32bac21a8a5f110b9e827d0d56bde27",
         "anchor": "docs/dts-integration/SEC/carriers/de694bd7d21d1984f488edf48a847c946eb62aad/3db18e77f32bac21a8a5f110b9e827d0d56bde27.blob"
@@ -740,14 +735,19 @@
         "anchor": "docs/dts-integration/SEC/carriers/3173c90aef22005d3d6a034189dcb20f68d1afc6/5fd5a720e68f8cfcc9a87dc7bb763d53af13be50.blob"
       },
       {
-        "path": "dist/security-studio.css",
-        "sha": "2fbb7ff8331a7aeef8af0e418d965b1108e0456e",
-        "anchor": "docs/dts-integration/SEC/carriers/3173c90aef22005d3d6a034189dcb20f68d1afc6/2fbb7ff8331a7aeef8af0e418d965b1108e0456e.blob"
-      },
-      {
         "path": "dist/security-animation-teaching.js",
         "sha": "8ceb2ef34119428a6eda4fe6ef6db91205697f79",
         "anchor": "docs/dts-integration/SEC/carriers/3173c90aef22005d3d6a034189dcb20f68d1afc6/8ceb2ef34119428a6eda4fe6ef6db91205697f79.blob"
+      },
+      {
+        "path": "dist/security-academy-fire-3d.js",
+        "sha": "628342ec285e93b59c0fc3c19483bace2cfdcfcf",
+        "anchor": "docs/dts-integration/SEC/carriers/8177775273adc6adff226f5ead41c4395792900b/628342ec285e93b59c0fc3c19483bace2cfdcfcf.blob"
+      },
+      {
+        "path": "dist/security-studio.css",
+        "sha": "d0697f221a7178cac4bfd42acdfceed83953cd3b",
+        "anchor": "docs/dts-integration/SEC/carriers/8177775273adc6adff226f5ead41c4395792900b/d0697f221a7178cac4bfd42acdfceed83953cd3b.blob"
       }
     ],
     "readback": "Candidate identities checked; carrier readback required after metadata commit.",
@@ -775,7 +775,7 @@
       }
     ]
   },
-  "incrementalDeltaCount": 3,
-  "previousCandidate": "de694bd7d21d1984f488edf48a847c946eb62aad",
+  "incrementalDeltaCount": 2,
+  "previousCandidate": "3173c90aef22005d3d6a034189dcb20f68d1afc6",
   "previousReceivedIn": null
 }
