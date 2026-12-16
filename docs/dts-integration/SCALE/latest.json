@@ -4,28 +4,28 @@
   "owner": "Fiziksel ölçüler, terminal geometrisi, kütüphane ve çalışma uzayı oranları",
   "status": "ADAY",
   "candidate": {
-    "commit": "b4e6feba827dff63a9584e494c1633ce1b90774d",
-    "tree": "7b5de50c35ebce57457c8768331c559c955f910c",
-    "parent": "d3940d8b43d1ec034ba8f24ea55ee344eb6cbdef"
+    "commit": "4b0105f8246c00a80e0aa9c6ba977c574805fffc",
+    "tree": "5fda60f9b923c21cc2eb0cc467f2db7a2a313e5b",
+    "parent": "b4e6feba827dff63a9584e494c1633ce1b90774d"
   },
   "base": {
     "commit": "b2c7d6534a0427d99fafa1db155d1d89fbbb820f",
     "tree": "076cd1de72c66111366f3b4627f65e412ffe80f4"
   },
-  "history": "docs/dts-integration/SCALE/history/b4e6feba827dff63a9584e494c1633ce1b90774d.json",
-  "historyBlob": "8c9d92c34d4295ce24ddf349604e325f0f53c201",
-  "previousCandidate": "d3940d8b43d1ec034ba8f24ea55ee344eb6cbdef",
-  "previousHistory": "docs/dts-integration/SCALE/history/d3940d8b43d1ec034ba8f24ea55ee344eb6cbdef.json",
-  "deltaCount": 16,
+  "history": "docs/dts-integration/SCALE/history/4b0105f8246c00a80e0aa9c6ba977c574805fffc.json",
+  "historyBlob": "101e501f2e4326e5511e68ca6e3bab5cd05e66d6",
+  "previousCandidate": "b4e6feba827dff63a9584e494c1633ce1b90774d",
+  "previousHistory": "docs/dts-integration/SCALE/history/b4e6feba827dff63a9584e494c1633ce1b90774d.json",
+  "deltaCount": 17,
   "delta": {
-    "path": "docs/dts-integration/SCALE/carriers/b4e6feba827dff63a9584e494c1633ce1b90774d/manifest.json",
-    "blob": "5e14b5a1571e97296200e7c23e34dd88d718f2ee"
+    "path": "docs/dts-integration/SCALE/carriers/4b0105f8246c00a80e0aa9c6ba977c574805fffc/manifest.json",
+    "blob": "2371052bc2cb694b3a905f216c4fb30bf6e8bfbb"
   },
   "preservation": {
-    "manifest": "docs/dts-integration/SCALE/carriers/b4e6feba827dff63a9584e494c1633ce1b90774d/manifest.json",
-    "previousManifest": "docs/dts-integration/SCALE/carriers/d3940d8b43d1ec034ba8f24ea55ee344eb6cbdef/manifest.json",
-    "scope": "14 previous carrier references unchanged; 14/14 B233 historical verification retained, not rerun; two new tested Python paths; 16 cumulative entries."
+    "manifest": "docs/dts-integration/SCALE/carriers/4b0105f8246c00a80e0aa9c6ba977c574805fffc/manifest.json",
+    "previousManifest": "docs/dts-integration/SCALE/carriers/b4e6feba827dff63a9584e494c1633ce1b90774d/manifest.json",
+    "scope": "15 of 16 previous cumulative carrier references unchanged, one superseded, one added. 17 cumulative entries; prior history retained. No full old carrier readback in B235."
   },
-  "scope": "B234: new read-only release ZIP CAD verification gate for repository-root and dist-root layouts; exact case-sensitive member identity, unsafe paths and duplicates, symlinks, sizes, raw SHA256/Git identities, DXF CRC/member hashes, deterministic STEP ZIP and metadata agreement. 13/13 executed local Python tests with real original CAD bytes and synthetic evidence fixtures, source/test Git blobs identical to tested files. No production ZIP/native/full acceptance. 439 metrics/352 historical links unchanged; 14 prior carriers retained; two added. B15 GitHub commit search and Library title search no exact archive. ANA 769 observed B226–228 in candidate history; B229–234 intake not confirmed.",
-  "next": "B235: ANA actual intake B229–234, exact STEP ZIP binary transfer or staging reconstruction, run strict prepackage and new release gate on actual offline ZIP, B15 original recovery, Windows/Edge/native/full acceptance. LOCKED and docs/dts-integration/PROTOCOL.md. Short prompt."
+  "scope": "B235: CAD release ZIP gate rejects Windows directory spelling aliases, file/directory prefix collisions, reserved device names, control/forbidden characters, empty path components, and nonregular file types. 23/23 Python local tests (10 new, 13 inherited) executed with original CAD bytes and synthetic evidence, exact source/test blob hashes matched. 439 metrics and 352 historical links not changed or rerun. B15 original archive still missing; standalone STEP ZIP upload not retried; production native/full acceptance open.",
+  "next": "B236: ANA intake B229–235, use strict B233 staging gate and B235 release gate on actual distribution ZIP, STEP ZIP durable transfer or reproducible staging, exact B15 recovery, real source improvements and native/full acceptance. LOCKED and docs/dts-integration/PROTOCOL.md. Short prompt."
 }

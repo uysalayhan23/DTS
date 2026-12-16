@@ -1,0 +1,83 @@
+{
+  "schema": "dts-lane-handoff-v1",
+  "lane": "SCALE",
+  "status": "ADAY",
+  "base": {
+    "commit": "b2c7d6534a0427d99fafa1db155d1d89fbbb820f",
+    "tree": "076cd1de72c66111366f3b4627f65e412ffe80f4"
+  },
+  "candidate": {
+    "commit": "4b0105f8246c00a80e0aa9c6ba977c574805fffc",
+    "tree": "5fda60f9b923c21cc2eb0cc467f2db7a2a313e5b",
+    "parent": "b4e6feba827dff63a9584e494c1633ce1b90774d"
+  },
+  "previousCandidate": "b4e6feba827dff63a9584e494c1633ce1b90774d",
+  "previousHistory": "docs/dts-integration/SCALE/history/b4e6feba827dff63a9584e494c1633ce1b90774d.json",
+  "scope": "B235: CAD release ZIP gate rejects Windows directory spelling aliases, file/directory prefix collisions, reserved device names, control/forbidden characters, empty path components, and nonregular file types. 23/23 Python local tests (10 new, 13 inherited) executed with original CAD bytes and synthetic evidence, exact source/test blob hashes matched. 439 metrics and 352 historical links not changed or rerun. B15 original archive still missing; standalone STEP ZIP upload not retried; production native/full acceptance open.",
+  "features": [
+    {
+      "id": "SCALE-B235-WINDOWS-PACKAGE-PATH-GATE",
+      "count": 1
+    }
+  ],
+  "delta": {
+    "path": "docs/dts-integration/SCALE/carriers/4b0105f8246c00a80e0aa9c6ba977c574805fffc/manifest.json",
+    "blob": "2371052bc2cb694b3a905f216c4fb30bf6e8bfbb"
+  },
+  "incrementalDeltaCount": 2,
+  "preservation": {
+    "manifest": "docs/dts-integration/SCALE/carriers/4b0105f8246c00a80e0aa9c6ba977c574805fffc/manifest.json",
+    "previousManifest": "docs/dts-integration/SCALE/carriers/b4e6feba827dff63a9584e494c1633ce1b90774d/manifest.json",
+    "scope": "15 of 16 previous cumulative carrier references unchanged, one superseded, one added. 17 cumulative entries; prior history retained. No full old carrier readback in B235."
+  },
+  "tests": {
+    "targeted": {
+      "pass": 23,
+      "total": 23,
+      "newCases": 10,
+      "inheritedCases": 13,
+      "method": "Local Python unittest on WindowsPathGateTest with original B232 CAD bytes; synthetic evidence; source/test hashes verified",
+      "replayPath": "qa/scale-remote/test_waz5_release_windows_paths.py",
+      "replayBlob": "00774f44f026fc2adaf666c83d23f118b595f3f0",
+      "sourceBlob": "d6eca6a5f2f855847264b2c1e7a5d243d1ec2d2c"
+    },
+    "historical": {
+      "metrics": 439,
+      "links": 352,
+      "B234Pass": 13,
+      "B233Pass": 15,
+      "B232Pass": 261
+    },
+    "native": "Windows/Edge NOT_RUN",
+    "full": "NOT_RUN",
+    "package": "Local CAD-only release fixture PASS; production offline ZIP NOT_RUN"
+  },
+  "ANAComparison": {
+    "candidate": "fb7a998164413c8c7736acef96390e1f13d374fd",
+    "physicalSource": "4e3ab8289116023f20ec0ff5ff1e1e0c06aa15cf",
+    "packageGate": "b86b66cb4ee0d515ba699f931dd03b0f0f564e9f",
+    "releaseGate": null,
+    "observed": "ANA current candidate source comparison; B235 release gate exact only if SHA matches d6eca6a5f2f855847264b2c1e7a5d243d1ec2d2c"
+  },
+  "recovery": {
+    "B15": {
+      "archive": "DTS-SCALE-01-R12-Butunlesme-15-ANA-Devir.zip",
+      "bytes": 919955,
+      "sha256": "32cc9b5eb01a89d7b2047e2153d515dc1b2bf107a01eaad2ac31db23aa48063e",
+      "status": "Original identifier unavailable in retrieved prior records; not recovered"
+    },
+    "CAD": {
+      "originalSTEPandDXF": "Previously durable original blobs and local B232 archive used in test.",
+      "stepZIP": "Deterministic reconstruction remains available from original STEP with B233 --prepare --require-evidence; standalone blob transport not retried; no production ZIP acceptance.",
+      "B15": "Prior context search confirmed missing original file identifier, no exact bytes. Reconstruction is not recovery."
+    }
+  },
+  "protocolBlob": "ffeb9f54ef49215c85fda98b6e2a6450e09262c1",
+  "integration": {
+    "entry": "ANA staging prepackage gate, then release gate in two layouts; no link activation",
+    "dashboardChange": false,
+    "storageMigration": false,
+    "dependencies": "Python standard library, B233 gate"
+  },
+  "next": "B236: ANA intake B229–235, use strict B233 staging gate and B235 release gate on actual distribution ZIP, STEP ZIP durable transfer or reproducible staging, exact B15 recovery, real source improvements and native/full acceptance. LOCKED and docs/dts-integration/PROTOCOL.md. Short prompt."
+}
