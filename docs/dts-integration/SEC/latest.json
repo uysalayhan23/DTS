@@ -4,23 +4,23 @@
   "owner": "Güvenlik sistemleri akademisi ve runtime",
   "status": "ADAY",
   "candidate": {
-    "commit": "db0a957a8e3f5ddb1e888bbc5bf978f58ebd7b56",
-    "tree": "63f71da7b3961a5b0d1a6455e2ac31ff8eeedf15",
-    "parent": "4432c818fbf0163e21ba669367baf17abab6112f"
+    "commit": "0af9c5da12b89cb94ced2cc19cf8c75692d16827",
+    "tree": "ef17271de83969479d242bd99682edce6122fce0",
+    "parent": "db0a957a8e3f5ddb1e888bbc5bf978f58ebd7b56"
   },
-  "history": "docs/dts-integration/SEC/history/db0a957a8e3f5ddb1e888bbc5bf978f58ebd7b56.json",
-  "historyBlob": "97326d2e2b91935d3d3432a729d5e77989ce5b51",
+  "history": "docs/dts-integration/SEC/history/0af9c5da12b89cb94ced2cc19cf8c75692d16827.json",
+  "historyBlob": "291a319380be02b1b110ca0c7864b74ea95c64e5",
   "deltaCount": 143,
   "base": {
     "commit": "762ba4eb1320c2cb7872257cf711b033be85d235",
     "tree": "8b752f592dccf10530cbe4873db30c9eff61c26d"
   },
   "receivedIn": null,
-  "next": "Existing labs only; next improve existing intrusion panel, keypad and siren connection visuals and causal animations; then existing access. Age 14, no new lab/module/menu. Minimal necessary checks, mandatory release gates unchanged.",
+  "next": "Existing labs only; next improve existing access controller, card reader, exit button and electric lock visual connection teaching and model-driven animation. Age 14, no new lab/module/menu. Minimal necessary checks, mandatory release gates unchanged.",
   "preservation": {
     "archive": null,
     "sha256": null,
-    "locator": "143/143 candidate identities matched; seven exact replacement carriers; previous anchors retained",
+    "locator": "143/143 candidate identities matched; four exact replacement carriers; previous anchors retained",
     "manifest": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/manifest.json",
     "manifestBlob": "d0915979c471d95ef024dc52e68fe559a8bf1f06",
     "anchors": [
@@ -721,66 +721,51 @@
       },
       {
         "path": "dist/security-intrusion-live-art.js",
-        "sha": "c2fb207b108db080b38353d2ba69777758d8c67e",
-        "anchor": "docs/dts-integration/SEC/carriers/db0a957a8e3f5ddb1e888bbc5bf978f58ebd7b56/c2fb207b108db080b38353d2ba69777758d8c67e.blob"
+        "sha": "d17adc4331ac41acb8d1be76a41ab51fc0ab9468",
+        "anchor": "docs/dts-integration/SEC/carriers/0af9c5da12b89cb94ced2cc19cf8c75692d16827/d17adc4331ac41acb8d1be76a41ab51fc0ab9468.blob"
       },
       {
         "path": "dist/security-intrusion.js",
-        "sha": "99d70fe5e6680fa37e994992dfdf39301e4bbd04",
-        "anchor": "docs/dts-integration/SEC/carriers/db0a957a8e3f5ddb1e888bbc5bf978f58ebd7b56/99d70fe5e6680fa37e994992dfdf39301e4bbd04.blob"
+        "sha": "d9c244be50f86d5a1dc274f333ac7a1a11fa776f",
+        "anchor": "docs/dts-integration/SEC/carriers/0af9c5da12b89cb94ced2cc19cf8c75692d16827/d9c244be50f86d5a1dc274f333ac7a1a11fa776f.blob"
       },
       {
         "path": "dist/security-intrusion.css",
-        "sha": "989284e1e887071b54bae50bfef608ef1a5796a1",
-        "anchor": "docs/dts-integration/SEC/carriers/db0a957a8e3f5ddb1e888bbc5bf978f58ebd7b56/989284e1e887071b54bae50bfef608ef1a5796a1.blob"
+        "sha": "aef61755c03c88244dee24ece9474c32a2728b4f",
+        "anchor": "docs/dts-integration/SEC/carriers/0af9c5da12b89cb94ced2cc19cf8c75692d16827/aef61755c03c88244dee24ece9474c32a2728b4f.blob"
       },
       {
         "path": "dist/security-animation-teaching.js",
-        "sha": "b990e013a5d911312235ef0117d02b02b18b044c",
-        "anchor": "docs/dts-integration/SEC/carriers/db0a957a8e3f5ddb1e888bbc5bf978f58ebd7b56/b990e013a5d911312235ef0117d02b02b18b044c.blob"
+        "sha": "ed6356ba7cf6d19a183b85db5d57b57a21203c99",
+        "anchor": "docs/dts-integration/SEC/carriers/0af9c5da12b89cb94ced2cc19cf8c75692d16827/ed6356ba7cf6d19a183b85db5d57b57a21203c99.blob"
       }
     ],
     "readback": "Candidate identities checked; carrier readback required after metadata commit.",
     "retentionRisk": "Original dangling candidate and complete late R27 archive not guaranteed; reconstruct cumulative delta from pinned base and exact anchors.",
     "incrementalAnchors": [
       {
-        "path": "dist/security-fire-live-art.js",
-        "sha": "ba308a4576542e9b73368417d8c06354d3c3050f",
-        "anchor": "docs/dts-integration/SEC/carriers/db0a957a8e3f5ddb1e888bbc5bf978f58ebd7b56/ba308a4576542e9b73368417d8c06354d3c3050f.blob"
-      },
-      {
-        "path": "dist/security-studio.js",
-        "sha": "b5ddc8116d49635e78b4566c354c8ed59663e183",
-        "anchor": "docs/dts-integration/SEC/carriers/db0a957a8e3f5ddb1e888bbc5bf978f58ebd7b56/b5ddc8116d49635e78b4566c354c8ed59663e183.blob"
-      },
-      {
-        "path": "dist/security-studio.css",
-        "sha": "746ee43aa7accf1c92a2c08b1748dcc95b5ea5a1",
-        "anchor": "docs/dts-integration/SEC/carriers/db0a957a8e3f5ddb1e888bbc5bf978f58ebd7b56/746ee43aa7accf1c92a2c08b1748dcc95b5ea5a1.blob"
-      },
-      {
         "path": "dist/security-intrusion-live-art.js",
-        "sha": "c2fb207b108db080b38353d2ba69777758d8c67e",
-        "anchor": "docs/dts-integration/SEC/carriers/db0a957a8e3f5ddb1e888bbc5bf978f58ebd7b56/c2fb207b108db080b38353d2ba69777758d8c67e.blob"
+        "sha": "d17adc4331ac41acb8d1be76a41ab51fc0ab9468",
+        "anchor": "docs/dts-integration/SEC/carriers/0af9c5da12b89cb94ced2cc19cf8c75692d16827/d17adc4331ac41acb8d1be76a41ab51fc0ab9468.blob"
       },
       {
         "path": "dist/security-intrusion.js",
-        "sha": "99d70fe5e6680fa37e994992dfdf39301e4bbd04",
-        "anchor": "docs/dts-integration/SEC/carriers/db0a957a8e3f5ddb1e888bbc5bf978f58ebd7b56/99d70fe5e6680fa37e994992dfdf39301e4bbd04.blob"
+        "sha": "d9c244be50f86d5a1dc274f333ac7a1a11fa776f",
+        "anchor": "docs/dts-integration/SEC/carriers/0af9c5da12b89cb94ced2cc19cf8c75692d16827/d9c244be50f86d5a1dc274f333ac7a1a11fa776f.blob"
       },
       {
         "path": "dist/security-intrusion.css",
-        "sha": "989284e1e887071b54bae50bfef608ef1a5796a1",
-        "anchor": "docs/dts-integration/SEC/carriers/db0a957a8e3f5ddb1e888bbc5bf978f58ebd7b56/989284e1e887071b54bae50bfef608ef1a5796a1.blob"
+        "sha": "aef61755c03c88244dee24ece9474c32a2728b4f",
+        "anchor": "docs/dts-integration/SEC/carriers/0af9c5da12b89cb94ced2cc19cf8c75692d16827/aef61755c03c88244dee24ece9474c32a2728b4f.blob"
       },
       {
         "path": "dist/security-animation-teaching.js",
-        "sha": "b990e013a5d911312235ef0117d02b02b18b044c",
-        "anchor": "docs/dts-integration/SEC/carriers/db0a957a8e3f5ddb1e888bbc5bf978f58ebd7b56/b990e013a5d911312235ef0117d02b02b18b044c.blob"
+        "sha": "ed6356ba7cf6d19a183b85db5d57b57a21203c99",
+        "anchor": "docs/dts-integration/SEC/carriers/0af9c5da12b89cb94ced2cc19cf8c75692d16827/ed6356ba7cf6d19a183b85db5d57b57a21203c99.blob"
       }
     ]
   },
-  "incrementalDeltaCount": 7,
-  "previousCandidate": "4432c818fbf0163e21ba669367baf17abab6112f",
+  "incrementalDeltaCount": 4,
+  "previousCandidate": "db0a957a8e3f5ddb1e888bbc5bf978f58ebd7b56",
   "previousReceivedIn": null
 }
