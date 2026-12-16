@@ -1,0 +1,163 @@
+{
+  "schema": "dts-sen-carrier-v1",
+  "candidate": {
+    "commit": "c50dc8d821b83fffc27344537e5a9a6a12f44458",
+    "tree": "53d15c7048dee3c4464076eacf023f89cb4513a8",
+    "parent": "b5a5d9e1ea25b65061d21807be09c0610edd9786"
+  },
+  "base": {
+    "commit": "3a34656e506f1a552c54946616288d322143faaa",
+    "tree": "ad2e92acda3f8e6aa340a1a511a06045b4fc0776"
+  },
+  "entries": [
+    {
+      "path": "dist/sensor-lab-sen14r23-model.js",
+      "before": {
+        "sha": "a1e9cac34a84543be9238f912d7d7a27094aac50",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "522c9f88c97f350efa0e5ede56bd8416d576a5d4",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anchor": "docs/dts-integration/SEN/carriers/c50dc8d821b83fffc27344537e5a9a6a12f44458/522c9f88c97f350efa0e5ede56bd8416d576a5d4.blob",
+      "sha256": "0a11ee1c979d4ed53371b6508f91aecbfc6ff172a4800d60acaf360bcc186164"
+    },
+    {
+      "path": "tests/sensor-lab-sen14r23-subsequent-ownership.test.cjs",
+      "before": {
+        "sha": "6c0dbdd932b0f03a0a9a3c3afbbf5a7a4b0c1124",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "b1394b0a4a64320d3d954c7e862d05a9e25fbbe0",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anchor": "docs/dts-integration/SEN/carriers/b5a5d9e1ea25b65061d21807be09c0610edd9786/b1394b0a4a64320d3d954c7e862d05a9e25fbbe0.blob",
+      "sha256": "a685518e3eefc4a2faeb04482c4819ca0a8e6ce73a9c1d772909c9ac846f10f6"
+    }
+  ],
+  "incremental": [
+    {
+      "path": "dist/sensor-lab-sen14r23-model.js",
+      "before": {
+        "sha": "4c535c0ac42e4ad663c6e3d93c881c7e853fe299",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "522c9f88c97f350efa0e5ede56bd8416d576a5d4",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anchor": "docs/dts-integration/SEN/carriers/c50dc8d821b83fffc27344537e5a9a6a12f44458/522c9f88c97f350efa0e5ede56bd8416d576a5d4.blob",
+      "sha256": "0a11ee1c979d4ed53371b6508f91aecbfc6ff172a4800d60acaf360bcc186164"
+    }
+  ],
+  "incrementalCount": 1,
+  "cumulativePendingCount": 2,
+  "previousReceipt": "3a34656e506f1a552c54946616288d322143faaa",
+  "pendingBase": {
+    "commit": "3a34656e506f1a552c54946616288d322143faaa",
+    "tree": "ad2e92acda3f8e6aa340a1a511a06045b4fc0776"
+  },
+  "previousManifest": "docs/dts-integration/SEN/carriers/b5a5d9e1ea25b65061d21807be09c0610edd9786/manifest.json",
+  "anaIntake": {
+    "candidate": "c3b18dab17a02de63a58579eaad13faa19bf6f7f",
+    "tree": "7c2136ed593f52f4f3b5cf7c95bac95c582d801a",
+    "receipt": "3a34656e506f1a552c54946616288d322143faaa",
+    "previousExact": 0,
+    "exact": 0,
+    "total": 2,
+    "actual": [
+      {
+        "path": "dist/sensor-lab-sen14r23-model.js",
+        "sha": "19bb591350c3941e3a18594a117ad37256f21c45"
+      },
+      {
+        "path": "tests/sensor-lab-sen14r23-subsequent-ownership.test.cjs",
+        "sha": "88eb968583238c41c4c6cd94a54c9a9e53874c2b"
+      }
+    ],
+    "verifiedIntermediate": {
+      "commit": "1ed6815ebb4029ac793c4175d24ddaff0962c888",
+      "tree": "6524210ee45c882521b7773ffe523af4c53420ed",
+      "exact": 2,
+      "total": 2
+    },
+    "status": "RECEIPT_RECONCILIATION_REQUIRED",
+    "note": "ANA 747 exact 2/2 V155 intermediate blobs, declared V153 remains; no adoption credit for V158."
+  },
+  "policy": {
+    "note": "NİHAİ LOCKED governs; historical V1.1 superseded, not active.",
+    "sha256": "33410d52eb6ae24d4633322521d34d70c772e3b09e8c2f8ba1ecdac3bbe3ea57",
+    "bytes": 13833
+  },
+  "verification": {
+    "method": "V8 isolated exact candidate model and original test, 16 loaded sources, synthetic fs/path/assert/DOM; not native Node",
+    "suites": [
+      {
+        "path": "tests/sensor-lab-sen14r23-subsequent-ownership.test.cjs",
+        "checks": 674,
+        "pass": 674
+      }
+    ],
+    "admissionExcerpt": {
+      "checks": 3,
+      "pass": 3,
+      "scope": "multi-role ordered omission, second omitted read fail closed, last descriptor observation edit cannot change private snapshot; exact source excerpt with blockedReplayKey wrapper"
+    },
+    "measurement": {
+      "fixture": "321 packets,79 decisions,20 repetitions per round, alternating order, synthetic Date.now elapsed milliseconds per 20 invocations",
+      "old": [
+        85,
+        82,
+        79,
+        77,
+        77,
+        81,
+        81
+      ],
+      "new": [
+        80,
+        79,
+        78,
+        77,
+        77,
+        77,
+        77
+      ],
+      "exactParity": 7,
+      "medianOld": 81,
+      "medianNew": 77,
+      "scope": "isolated synthetic not heap, not native/full"
+    },
+    "recovery": {
+      "previousHistorical": 2776,
+      "newPhysical": 0,
+      "cumulative": 2776,
+      "target": 2898,
+      "remaining": 122
+    },
+    "previousVerification": "docs/dts-integration/SEN/history/b5a5d9e1ea25b65061d21807be09c0610edd9786.json",
+    "limitations": [
+      "122 physical records remain; no new physical credit in V158; Library quota blocker previously reported, not cleared or retested.",
+      "Coordinated Proxy/ABA and final-observation mutations remain observable limits: a demonstrated final trap can edit foreign data but private baseline is unchanged; no full arbitrary Proxy authentication claim.",
+      "R23 full native, remaining 11 original regression suites, Windows/Edge, product check/gate/package/CRC, publication NOT_RUN; bulk harness tool-call limit; direct container GitHub DNS failure.",
+      "ANA 747 two actual V155 blobs exact 2/2; declared receipt still V153. ANA must reconcile; no ANA metadata or runtime edits.",
+      "Library V154–V158 durable Library uploads pending; no deletions. Git carrier only."
+    ]
+  },
+  "openGates": [
+    "122 physical records remain; no new physical credit in V158; Library quota blocker previously reported, not cleared or retested.",
+    "Coordinated Proxy/ABA and final-observation mutations remain observable limits: a demonstrated final trap can edit foreign data but private baseline is unchanged; no full arbitrary Proxy authentication claim.",
+    "R23 full native, remaining 11 original regression suites, Windows/Edge, product check/gate/package/CRC, publication NOT_RUN; bulk harness tool-call limit; direct container GitHub DNS failure.",
+    "ANA 747 two actual V155 blobs exact 2/2; declared receipt still V153. ANA must reconcile; no ANA metadata or runtime edits.",
+    "Library V154–V158 durable Library uploads pending; no deletions. Git carrier only."
+  ],
+  "next": "V159 continue exact physical recovery, remaining 11 original suites and full R23 native; ANA receipt reconciliation; permanent Library delivery; LOCKED."
+}
