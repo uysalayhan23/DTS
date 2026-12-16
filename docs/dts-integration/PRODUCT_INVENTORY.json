@@ -323,7 +323,7 @@
       "route": "dist/security-academy.html",
       "latestUnpublished": "See SEC/latest.json",
       "academyCandidate": "1b9657cd17f5947cf6b76ef7bca087c369203c86",
-      "receivedIn": "d9eb6e9ddacd2d6cc9b736ced4e3980f6a8bd08e",
+      "receivedIn": "d1b3a93f242991c6fdf23fc25d06acbd290011fc",
       "academyDeltaCount": 57,
       "runtimeR27": "3 resistor runtime paths received; late 444-source reconciliation open",
       "runtimeDeltaCount": 3,
@@ -354,6 +354,83 @@
         "native": "NOT_RUN"
       },
       "latestSECIntake": {
+        "source": "6416a91a60800226aac3f2bd84735f81ef46b53d",
+        "candidate": "d1b3a93f242991c6fdf23fc25d06acbd290011fc",
+        "history": "docs/dts-integration/ANA/history/d1b3a93f242991c6fdf23fc25d06acbd290011fc.json",
+        "exact": 12,
+        "adapted": 0,
+        "anchors": [
+          {
+            "path": "dist/security-academy-access-3d.js",
+            "sha": "70014b91f447003d4dfc80ea4ce1ebac15b17f8e",
+            "anchor": "docs/dts-integration/ANA/carriers/d1b3a93f242991c6fdf23fc25d06acbd290011fc/70014b91f447003d4dfc80ea4ce1ebac15b17f8e.blob"
+          },
+          {
+            "path": "dist/security-academy-fire-3d.js",
+            "sha": "5ba68063ac62f02eefd9b1108be59eed7aa47ba7",
+            "anchor": "docs/dts-integration/ANA/carriers/d1b3a93f242991c6fdf23fc25d06acbd290011fc/5ba68063ac62f02eefd9b1108be59eed7aa47ba7.blob"
+          },
+          {
+            "path": "dist/security-access-live-art.js",
+            "sha": "938ea8e75d273d798cd0c60d0ad3fd8fef816661",
+            "anchor": "docs/dts-integration/ANA/carriers/d1b3a93f242991c6fdf23fc25d06acbd290011fc/938ea8e75d273d798cd0c60d0ad3fd8fef816661.blob"
+          },
+          {
+            "path": "dist/security-access.css",
+            "sha": "fc24f60960440c41a320227061d146e5f9f78df0",
+            "anchor": "docs/dts-integration/ANA/carriers/d1b3a93f242991c6fdf23fc25d06acbd290011fc/fc24f60960440c41a320227061d146e5f9f78df0.blob"
+          },
+          {
+            "path": "dist/security-access.js",
+            "sha": "702e5fc6ef807a810e4c2d93c849551c7e580bb0",
+            "anchor": "docs/dts-integration/ANA/carriers/d1b3a93f242991c6fdf23fc25d06acbd290011fc/702e5fc6ef807a810e4c2d93c849551c7e580bb0.blob"
+          },
+          {
+            "path": "dist/security-animation-teaching.js",
+            "sha": "a9ee0a1302966761d604634c24dba6573d8bd132",
+            "anchor": "docs/dts-integration/ANA/carriers/d1b3a93f242991c6fdf23fc25d06acbd290011fc/a9ee0a1302966761d604634c24dba6573d8bd132.blob"
+          },
+          {
+            "path": "dist/security-fire-live-art.js",
+            "sha": "c390ec8e1fa9c97f5af322c1beb10f00612c086c",
+            "anchor": "docs/dts-integration/ANA/carriers/d1b3a93f242991c6fdf23fc25d06acbd290011fc/c390ec8e1fa9c97f5af322c1beb10f00612c086c.blob"
+          },
+          {
+            "path": "dist/security-intrusion-live-art.js",
+            "sha": "d17adc4331ac41acb8d1be76a41ab51fc0ab9468",
+            "anchor": "docs/dts-integration/ANA/carriers/d1b3a93f242991c6fdf23fc25d06acbd290011fc/d17adc4331ac41acb8d1be76a41ab51fc0ab9468.blob"
+          },
+          {
+            "path": "dist/security-intrusion.css",
+            "sha": "aef61755c03c88244dee24ece9474c32a2728b4f",
+            "anchor": "docs/dts-integration/ANA/carriers/d1b3a93f242991c6fdf23fc25d06acbd290011fc/aef61755c03c88244dee24ece9474c32a2728b4f.blob"
+          },
+          {
+            "path": "dist/security-intrusion.js",
+            "sha": "d9c244be50f86d5a1dc274f333ac7a1a11fa776f",
+            "anchor": "docs/dts-integration/ANA/carriers/d1b3a93f242991c6fdf23fc25d06acbd290011fc/d9c244be50f86d5a1dc274f333ac7a1a11fa776f.blob"
+          },
+          {
+            "path": "dist/security-studio.css",
+            "sha": "afbc86e40b8752ef8a2c9049ae392f9afdaec35f",
+            "anchor": "docs/dts-integration/ANA/carriers/d1b3a93f242991c6fdf23fc25d06acbd290011fc/afbc86e40b8752ef8a2c9049ae392f9afdaec35f.blob"
+          },
+          {
+            "path": "dist/security-studio.js",
+            "sha": "9d006c193b37b0017c325c6f27db467ac1a460e6",
+            "anchor": "docs/dts-integration/ANA/carriers/d1b3a93f242991c6fdf23fc25d06acbd290011fc/9d006c193b37b0017c325c6f27db467ac1a460e6.blob"
+          }
+        ],
+        "scope": "ANA 766 SEC cumulative exact intake: 12 runtime replacements, 5697 entries, zero unexpected changes. Six original V8 suites 56/56 callbacks and 497/497 assertions, including real CPU raster comparisons, fire/intrusion/access projection and animation teaching; 9 JS syntax and 123 local references, zero missing. Physical pinout, photorealistic CGI, native/full and release remain open."
+      },
+      "ANA731Intake": {
+        "candidate": "0098b0d55e462878a0d79581d943c6b829a5caaf",
+        "source": "8352815e32f00982e9f6a4e021496a3a06c2e211",
+        "paths": 9,
+        "scope": "ANA 731 SEC: cumulative exact intake from 2ba22d4e to 8352815e, 9 paths (1 runtime, 3 existing tests, 5 new tests including native fixture), zero conflict/deletion. 136/136 specialist cumulative source/anchor identities independently matched pinned live/candidate trees; 5654 prior entries unchanged, 5663 final files. 10 original suites 99/99 callbacks, 335/335 assertion calls, V8 exact integrated sources with synthetic DOM, node:test/assert/fs/path adapters; animation fixture partly stubbed, no native claim. First oversized 21-call regression batch excluded, split groups 62/178 and 37/157. R27 missing exact voice-speaker source and shared historical variants remain open. Frozen 728 241 static literal local src/href references, zero missing; BASLAT.bat inspected, not executed. No native/full/package/publication credit.",
+        "native": "NOT_RUN"
+      },
+      "previousSECIntake": {
         "source": "2ba22d4ade1101d8702e69b7f432eaf77419e01b",
         "candidate": "d9eb6e9ddacd2d6cc9b736ced4e3980f6a8bd08e",
         "history": "docs/dts-integration/ANA/history/d9eb6e9ddacd2d6cc9b736ced4e3980f6a8bd08e.json",
@@ -480,13 +557,7 @@
           "publication": "NOT_DONE"
         }
       },
-      "ANA731Intake": {
-        "candidate": "0098b0d55e462878a0d79581d943c6b829a5caaf",
-        "source": "8352815e32f00982e9f6a4e021496a3a06c2e211",
-        "paths": 9,
-        "scope": "ANA 731 SEC: cumulative exact intake from 2ba22d4e to 8352815e, 9 paths (1 runtime, 3 existing tests, 5 new tests including native fixture), zero conflict/deletion. 136/136 specialist cumulative source/anchor identities independently matched pinned live/candidate trees; 5654 prior entries unchanged, 5663 final files. 10 original suites 99/99 callbacks, 335/335 assertion calls, V8 exact integrated sources with synthetic DOM, node:test/assert/fs/path adapters; animation fixture partly stubbed, no native claim. First oversized 21-call regression batch excluded, split groups 62/178 and 37/157. R27 missing exact voice-speaker source and shared historical variants remain open. Frozen 728 241 static literal local src/href references, zero missing; BASLAT.bat inspected, not executed. No native/full/package/publication credit.",
-        "native": "NOT_RUN"
-      }
+      "source": "6416a91a60800226aac3f2bd84735f81ef46b53d"
     },
     {
       "id": "SCALE-COMMON",
@@ -797,6 +868,76 @@
     }
   ],
   "latestLaneIntake": {
+    "source": "6416a91a60800226aac3f2bd84735f81ef46b53d",
+    "candidate": "d1b3a93f242991c6fdf23fc25d06acbd290011fc",
+    "history": "docs/dts-integration/ANA/history/d1b3a93f242991c6fdf23fc25d06acbd290011fc.json",
+    "exact": 12,
+    "adapted": 0,
+    "anchors": [
+      {
+        "path": "dist/security-academy-access-3d.js",
+        "sha": "70014b91f447003d4dfc80ea4ce1ebac15b17f8e",
+        "anchor": "docs/dts-integration/ANA/carriers/d1b3a93f242991c6fdf23fc25d06acbd290011fc/70014b91f447003d4dfc80ea4ce1ebac15b17f8e.blob"
+      },
+      {
+        "path": "dist/security-academy-fire-3d.js",
+        "sha": "5ba68063ac62f02eefd9b1108be59eed7aa47ba7",
+        "anchor": "docs/dts-integration/ANA/carriers/d1b3a93f242991c6fdf23fc25d06acbd290011fc/5ba68063ac62f02eefd9b1108be59eed7aa47ba7.blob"
+      },
+      {
+        "path": "dist/security-access-live-art.js",
+        "sha": "938ea8e75d273d798cd0c60d0ad3fd8fef816661",
+        "anchor": "docs/dts-integration/ANA/carriers/d1b3a93f242991c6fdf23fc25d06acbd290011fc/938ea8e75d273d798cd0c60d0ad3fd8fef816661.blob"
+      },
+      {
+        "path": "dist/security-access.css",
+        "sha": "fc24f60960440c41a320227061d146e5f9f78df0",
+        "anchor": "docs/dts-integration/ANA/carriers/d1b3a93f242991c6fdf23fc25d06acbd290011fc/fc24f60960440c41a320227061d146e5f9f78df0.blob"
+      },
+      {
+        "path": "dist/security-access.js",
+        "sha": "702e5fc6ef807a810e4c2d93c849551c7e580bb0",
+        "anchor": "docs/dts-integration/ANA/carriers/d1b3a93f242991c6fdf23fc25d06acbd290011fc/702e5fc6ef807a810e4c2d93c849551c7e580bb0.blob"
+      },
+      {
+        "path": "dist/security-animation-teaching.js",
+        "sha": "a9ee0a1302966761d604634c24dba6573d8bd132",
+        "anchor": "docs/dts-integration/ANA/carriers/d1b3a93f242991c6fdf23fc25d06acbd290011fc/a9ee0a1302966761d604634c24dba6573d8bd132.blob"
+      },
+      {
+        "path": "dist/security-fire-live-art.js",
+        "sha": "c390ec8e1fa9c97f5af322c1beb10f00612c086c",
+        "anchor": "docs/dts-integration/ANA/carriers/d1b3a93f242991c6fdf23fc25d06acbd290011fc/c390ec8e1fa9c97f5af322c1beb10f00612c086c.blob"
+      },
+      {
+        "path": "dist/security-intrusion-live-art.js",
+        "sha": "d17adc4331ac41acb8d1be76a41ab51fc0ab9468",
+        "anchor": "docs/dts-integration/ANA/carriers/d1b3a93f242991c6fdf23fc25d06acbd290011fc/d17adc4331ac41acb8d1be76a41ab51fc0ab9468.blob"
+      },
+      {
+        "path": "dist/security-intrusion.css",
+        "sha": "aef61755c03c88244dee24ece9474c32a2728b4f",
+        "anchor": "docs/dts-integration/ANA/carriers/d1b3a93f242991c6fdf23fc25d06acbd290011fc/aef61755c03c88244dee24ece9474c32a2728b4f.blob"
+      },
+      {
+        "path": "dist/security-intrusion.js",
+        "sha": "d9c244be50f86d5a1dc274f333ac7a1a11fa776f",
+        "anchor": "docs/dts-integration/ANA/carriers/d1b3a93f242991c6fdf23fc25d06acbd290011fc/d9c244be50f86d5a1dc274f333ac7a1a11fa776f.blob"
+      },
+      {
+        "path": "dist/security-studio.css",
+        "sha": "afbc86e40b8752ef8a2c9049ae392f9afdaec35f",
+        "anchor": "docs/dts-integration/ANA/carriers/d1b3a93f242991c6fdf23fc25d06acbd290011fc/afbc86e40b8752ef8a2c9049ae392f9afdaec35f.blob"
+      },
+      {
+        "path": "dist/security-studio.js",
+        "sha": "9d006c193b37b0017c325c6f27db467ac1a460e6",
+        "anchor": "docs/dts-integration/ANA/carriers/d1b3a93f242991c6fdf23fc25d06acbd290011fc/9d006c193b37b0017c325c6f27db467ac1a460e6.blob"
+      }
+    ],
+    "scope": "ANA 766 SEC cumulative exact intake: 12 runtime replacements, 5697 entries, zero unexpected changes. Six original V8 suites 56/56 callbacks and 497/497 assertions, including real CPU raster comparisons, fire/intrusion/access projection and animation teaching; 9 JS syntax and 123 local references, zero missing. Physical pinout, photorealistic CGI, native/full and release remain open."
+  },
+  "previousLaneIntake": {
     "source": "c33e34da88e06eb8b0b3bb4c86919725fe8de214",
     "candidate": "1f80020bbd95a160a79f7c84e7b4db2afe483a28",
     "history": "docs/dts-integration/ANA/history/1f80020bbd95a160a79f7c84e7b4db2afe483a28.json",
@@ -820,60 +961,5 @@
       }
     ],
     "scope": "ANA 765 SEN V177 cumulative exact intake: three paths (two replacements, one addition), 5697 exact non-tree entries; no unrelated changes. 432/432 original V8 synthetic DOM checks; 16/16 literal local references; model unchanged. Existing capacitive/optical target, output logic, analog terminal and meter teaching; manufacturer evidence inherited. 82 historical records remain; photorealism, full parity, native/full and publication open."
-  },
-  "previousLaneIntake": {
-    "source": "edb1bbeaed04dc2d4786d9d2e6e6cd5a321d5b8e",
-    "candidate": "d6f484c40482e3b86e96d6064fde03476a644004",
-    "history": "docs/dts-integration/ANA/history/d6f484c40482e3b86e96d6064fde03476a644004.json",
-    "exact": 6,
-    "adapted": 3,
-    "anchors": [
-      {
-        "path": "dist/tutorial-mode.js",
-        "sha": "02468f9e597394216f01b3d875f576e2331d71e6",
-        "anchor": "docs/dts-integration/ANA/carriers/d6f484c40482e3b86e96d6064fde03476a644004/02468f9e597394216f01b3d875f576e2331d71e6.blob"
-      },
-      {
-        "path": "dist/tutorial-bootstrap.js",
-        "sha": "25361ce317dc23403fa2c53e88c5784e1f73365b",
-        "anchor": "docs/dts-integration/ANA/carriers/d6f484c40482e3b86e96d6064fde03476a644004/25361ce317dc23403fa2c53e88c5784e1f73365b.blob"
-      },
-      {
-        "path": "dist/index.html",
-        "sha": "52fc5394f0d9ce6c18b301dd586513d2839d3de3",
-        "anchor": "docs/dts-integration/ANA/carriers/d6f484c40482e3b86e96d6064fde03476a644004/52fc5394f0d9ce6c18b301dd586513d2839d3de3.blob"
-      },
-      {
-        "path": "dist/tutorial-b110-special-motor-source.js",
-        "sha": "593aa4d7573659704999882294429ff67d865be8",
-        "anchor": "docs/dts-integration/ANA/carriers/d6f484c40482e3b86e96d6064fde03476a644004/593aa4d7573659704999882294429ff67d865be8.blob"
-      },
-      {
-        "path": "dist/tutorial-b111-panel-plc-source.js",
-        "sha": "ba868642f08b76fdfb6ce5b8cc3302275b04554f",
-        "anchor": "docs/dts-integration/ANA/carriers/d6f484c40482e3b86e96d6064fde03476a644004/ba868642f08b76fdfb6ce5b8cc3302275b04554f.blob"
-      },
-      {
-        "path": "dist/tutorial-b112-timed-plc-source.js",
-        "sha": "fd2a51d1173b7e0f1bc1de49227d61d3a9681e95",
-        "anchor": "docs/dts-integration/ANA/carriers/d6f484c40482e3b86e96d6064fde03476a644004/fd2a51d1173b7e0f1bc1de49227d61d3a9681e95.blob"
-      },
-      {
-        "path": "dist/tutorial-b113-drive-plc-source.js",
-        "sha": "a1bf70d0cbbcb89b29c8745ef02e5bc734020015",
-        "anchor": "docs/dts-integration/ANA/carriers/d6f484c40482e3b86e96d6064fde03476a644004/a1bf70d0cbbcb89b29c8745ef02e5bc734020015.blob"
-      },
-      {
-        "path": "dist/tutorial-b114-motor-drive-source.js",
-        "sha": "3fe237bdfffd34079bb88f2f7a0f1e690874d4b0",
-        "anchor": "docs/dts-integration/ANA/carriers/d6f484c40482e3b86e96d6064fde03476a644004/3fe237bdfffd34079bb88f2f7a0f1e690874d4b0.blob"
-      },
-      {
-        "path": "dist/tutorial-b115-drive-panel-source.js",
-        "sha": "47454f3ccf60ab9fd7d4b40fd085c80b922e36ae",
-        "anchor": "docs/dts-integration/ANA/carriers/d6f484c40482e3b86e96d6064fde03476a644004/47454f3ccf60ab9fd7d4b40fd085c80b922e36ae.blob"
-      }
-    ],
-    "scope": "ANA 743 TUTORIAL B110–B115 six exact specialist source additions and three reversible ANA loader/cache adaptations. 77/77 source paths mapped; previous 71 unchanged, six new exact and six carrier identities. Independent V8 replay of six required earlier layers plus six new actual source layers, 3101/3101 checks, 328 ideal scenarios, 92 target lessons (12+16+16+16+16+16), 1564 other byId records unchanged within scoped replay; protected project/steps/title/kind/source metadata exact, previous quiz preserved, idempotence. Initial four-layer and incomplete predecessor probes missed project adaptations; corrected by actual topic-review M and practice-guide N, no failed attempts credited. Full ordered 77-layer execution/native/physical/topology/full product NOT_RUN. Specialist count 1431/1656, 225 remaining; zero new final acceptance."
   }
 }
