@@ -4,28 +4,28 @@
   "owner": "Fiziksel ölçüler, terminal geometrisi, kütüphane ve çalışma uzayı oranları",
   "status": "ADAY",
   "candidate": {
-    "commit": "f3a043435fc643d11d698febae3cc57933cfbd2d",
-    "tree": "c60e1aa06f5c2723f3bb0ea9b4454db825a0f97d",
-    "parent": "507d6e9e26347cabe85e1ed45e85a7673fdd29c6"
+    "commit": "2405dfa48e3f6d5fc4cd2f2a32bd627bd68ba56e",
+    "tree": "32f5d10eb2cdbaf0e0cd6da401e9dc5d57d6bc4c",
+    "parent": "f3a043435fc643d11d698febae3cc57933cfbd2d"
   },
   "base": {
     "commit": "b2c7d6534a0427d99fafa1db155d1d89fbbb820f",
     "tree": "076cd1de72c66111366f3b4627f65e412ffe80f4"
   },
-  "history": "docs/dts-integration/SCALE/history/f3a043435fc643d11d698febae3cc57933cfbd2d.json",
-  "historyBlob": "919d196e425987a98b434045b5a9c125192353b4",
-  "previousCandidate": "507d6e9e26347cabe85e1ed45e85a7673fdd29c6",
-  "previousHistory": "docs/dts-integration/SCALE/history/507d6e9e26347cabe85e1ed45e85a7673fdd29c6.json",
+  "history": "docs/dts-integration/SCALE/history/2405dfa48e3f6d5fc4cd2f2a32bd627bd68ba56e.json",
+  "historyBlob": "e18c17d33a9173ef989e30cd247514ce63de2080",
+  "previousCandidate": "f3a043435fc643d11d698febae3cc57933cfbd2d",
+  "previousHistory": "docs/dts-integration/SCALE/history/f3a043435fc643d11d698febae3cc57933cfbd2d.json",
   "deltaCount": 14,
   "delta": {
-    "path": "docs/dts-integration/SCALE/carriers/f3a043435fc643d11d698febae3cc57933cfbd2d/manifest.json",
-    "blob": "cb78c86b9fea5e890d25d75eab8dc3bf0652c8fb"
+    "path": "docs/dts-integration/SCALE/carriers/2405dfa48e3f6d5fc4cd2f2a32bd627bd68ba56e/manifest.json",
+    "blob": "1cc8eb8dcffcc3f2e63b47a8996629c6ba1dd201"
   },
   "preservation": {
-    "manifest": "docs/dts-integration/SCALE/carriers/f3a043435fc643d11d698febae3cc57933cfbd2d/manifest.json",
-    "previousManifest": "docs/dts-integration/SCALE/carriers/507d6e9e26347cabe85e1ed45e85a7673fdd29c6/manifest.json",
-    "scope": "14 cumulative exact carrier entries; 14 previous anchors verified at 4a635064d426d566714da3e53cf700fd45944bbb; prior history retained; one source update."
+    "manifest": "docs/dts-integration/SCALE/carriers/2405dfa48e3f6d5fc4cd2f2a32bd627bd68ba56e/manifest.json",
+    "previousManifest": "docs/dts-integration/SCALE/carriers/f3a043435fc643d11d698febae3cc57933cfbd2d/manifest.json",
+    "scope": "14 cumulative carrier entries; 14 previous anchors verified on pinned main 8f42732d0f989f7a27a0b3eab5be3bd138763121; previous history and anchors retained; one source update."
   },
-  "scope": "B213: SK 3240710 115 V AC RAL 7035. Manufacturer TR/EN HTML retrieved before implementation. 255×255×129 mm, installation 108 mm, cutout 224×224 mm. 35.5/38.2 W, 0.41/0.42 A, 2.361 kg, EAN 4028177998124, prefuse 4 A. Six metrics, bilingual report and SVG. 343 metrics, 256 links, 38 variants. B213 86/86, B212 replay 88/88. Same voltage and geometry do not imply equal airflow or interchangeability. No physical binding, fit, terminal coordinates, CAD or publication.",
-  "next": "B214 real development, historical recovery, ANA intake, terminal consistency, native/full/package gates. Verify manufacturer before candidate creation. Library quota unresolved. LOCKED."
+  "scope": "B214: SK 3244810 115 V AC EMC, RAL 7035. TR/EN manufacturer HTML verified before implementation. 323×323×156 mm, installation 136 mm, cutout 292×292 mm, 700/770 and 537/587 m³/h (chopped-fibre conditions only), 120.7/166.1 W, 1.06/1.47 A, 3.84 kg, EAN 4028177997851, 6 A prefuse, EN 61587-3 category 2. IP54/IP56 conditional only; no inferred IP55 or terminal type. Six documentary metrics, bilingual report and independent SVG. 349 metrics, 262 links, 39 variants. B214 73/73, B213 original pair replay 86/86; 159/159 actual V8 checks. No installed fit, coordinate, fabrication, physical binding, CAD or publication credit.",
+  "next": "B215 real development; ANA intake B212–B214, B15/STEP original recovery, terminal consistency, native/full/package gates remain open. Library quota previously blocked; not retried. PROTOCOL.md and LOCKED."
 }
