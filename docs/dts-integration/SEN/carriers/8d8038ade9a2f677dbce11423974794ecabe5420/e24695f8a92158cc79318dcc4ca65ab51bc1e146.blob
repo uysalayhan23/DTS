@@ -1,0 +1,477 @@
+(function(){'use strict';const M=window.SenModels,$=id=>document.getElementById(id),val=id=>$(id).value,num=id=>+val(id),chk=id=>$(id).checked,out=(id,v)=>$(id).textContent=v,fmt=(v,u='',n=2)=>v===null?'—':typeof v==='number'?v.toFixed(n)+(u?' '+u:''):v,bit=v=>v===null?'?':String(v);const watch=(ids,fn)=>ids.forEach(id=>$(id).addEventListener('input',fn));const txt=(x,y,t,s=13)=>`<text x="${x}" y="${y}" text-anchor="middle" font-size="${s}">${t}</text>`;const rect=(x,y,w,h,fill='#dce9ed')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="7" fill="${fill}" stroke="#718f9b"/>`;const line=(d,c='#66818e',flow=false)=>`<path d="${d}" stroke="${c}" class="wire"/>${flow?`<path d="${d}" class="flow"/>`:''}`;const led=(x,y,on)=>`<circle cx="${x}" cy="${y}" r="6" fill="${on?'#21c47c':'#879aa2'}" stroke="#6b838d"/>`;const status=(id,good,msg)=>{$(id).className='status '+(good?'good':'bad');out(id,msg)};
+const io=[['DI','Digital Input','Dijital giriş','Düğme / sensör → PLC','Dışarıdan gelen ON/OFF durumunu bit olarak algılar.'],['DO','Digital Output','Dijital çıkış','PLC → röle / valf','Komut sinyali verir. Çıkış akımı ve yük uyumu kontrol edilir.'],['AI','Analog Input','Analog giriş','Transmitter → PLC','Sürekli ölçümü ADC ile sayısallaştırır.'],['AO','Analog Output','Analog çıkış','PLC → sürücü','Sayısal referansı DAC ile gerilim veya akıma dönüştürür.']];$('io-cards').innerHTML=io.map(([a,b,c,d,e],i)=>`<article><b>${a}</b><h3>${c}</h3><small>${b}</small><svg viewBox="0 0 180 60" role="img" aria-label="${c} sinyal örneği"><path d="M12 7V50H170" stroke="#9eb1b9" fill="none"/><path d="${i<2?'M12 43H48V13H92V43H128V13H170':'M12 45C36 45 40 12 62 12S90 35 112 35 140 6 170 17'}" fill="none" stroke="${i<2?'#168078':'#347fb3'}" stroke-width="3"/></svg><strong>${d}</strong><p>${e}</p></article>`).join('');
+function tankRender(){const n=num('level'),limit=num('limit'),d=chk('di-wire'),a=chk('ai-wire'),s=M.tank(n,limit,d,a);out('level-label',n+'%');out('limit-label',limit+'%');out('tank-di',bit(s.di));out('tank-ma',fmt(s.ma,'mA'));out('tank-v',fmt(s.v,'V'));let h='<defs><linearGradient id="water" x2="0" y2="1"><stop stop-color="#78cde8"/><stop offset="1" stop-color="#3788b8"/></linearGradient></defs>';for(const [i,x] of [[0,55],[1,360]]){h+=txt(x+95,22,i?'Analog seviye sensörü':'Dijital eşik sensörü',15)+rect(x,50,190,190,'#e7f0f4')+`<rect x="${x+4}" y="${236-182*n/100}" width="182" height="${182*n/100}" fill="url(#water)"/>`;for(let j=0;j<=100;j+=25)h+=`<path d="M${x-7} ${236-182*j/100}h7" stroke="#617d87"/>`+txt(x-22,240-182*j/100,j+'%',10);h+=txt(x+95,260,n+'%',16);if(i===0){let y=236-182*limit/100;h+=`<path d="M${x} ${y}h190" stroke="#b77e22" stroke-dasharray="5 5"/>`+rect(x+178,y-9,39,18,'#829ba7')+led(x+205,y,n>=limit)+txt(x+95,y-7,'Eşik '+limit+'%',11)+line(`M${x+217} ${y}H286V50`,d?'#168078':'#a0a9ad',d&&!!s.di)+txt(280,39,'DI '+bit(s.di),12);}else{h+=rect(x+70,36,50,18,'#718e9b')+`<path class="field" d="M${x+85} 55V${Math.max(55,236-182*n/100)} M${x+105} 55V${Math.max(55,236-182*n/100)}" stroke="#2a86bb" stroke-width="2"/>`+line(`M${x+120} 45H587V104`,a?'#337eae':'#a0a9ad',a)+txt(582,119,a?fmt(s.ma,'mA'):'Kopuk',10);}}$('tank-svg').innerHTML=h;}
+watch(['level','limit','di-wire','ai-wire'],tankRender);
+function driveRender(){let n=num('speed'),mode=val('drive-mode'),s=M.drive(chk('run'),n,mode,chk('run-wire'),chk('ref-wire'));out('speed-label',n+'%');out('drive-di',s.di);out('drive-v',fmt(s.v,'V'));out('drive-hz',fmt(s.hz,'Hz',1));$('speed').disabled=mode==='digital';$('ref-wire').disabled=mode==='digital';let on=s.hz>0;let h=rect(20,20,110,115,'#aabfc8')+rect(34,33,82,33,'#253f48')+`<text x="75" y="55" text-anchor="middle" fill="white" style="fill:white" font-size="16">PLC</text>`+txt(75,88,'DO RUN')+txt(75,112,'AO REF')+rect(226,20,122,115,'#aabfc8')+rect(240,33,94,30,'#233d47')+`<text x="287" y="54" text-anchor="middle" style="fill:#a4ead2" font-size="16">${s.hz.toFixed(1)} Hz</text>`+txt(287,88,'Sürücü DI')+txt(287,112,'Sürücü AI')+line('M130 84H226','#168078',!!s.di)+line('M130 108H226',mode==='analog'&&s.valid?'#347fb3':'#a2adb2',mode==='analog'&&s.valid)+line('M348 72H433','#6e828a',on)+rect(433,38,135,70,'#7998a8')+`<circle cx="500" cy="73" r="29" fill="#4b7285" stroke="#adc2cc"/><g class="${on?'spin':''}" style="--period:${Math.max(.15,30/Math.max(1,s.hz))}s"><path d="M500 49V97M476 73H524" stroke="#d5e1e7" stroke-width="5"/></g>`+txt(500,128,'Motor')+rect(20,164,580,39,'#b8cbd3')+`<path d="M38 183H582" stroke="#367f8b" stroke-width="3" class="${on?'belt':''}" style="--period:${Math.max(.15,30/Math.max(1,s.hz))}s"/>`;for(let i=0;i<17;i++)h+=`<circle cx="${40+i*33}" cy="183" r="12" fill="none" stroke="#6d8995"/>`;h+=rect(90,133,58,30,'#d6b477')+rect(350,133,58,30,'#d6b477')+txt(310,230,on?'Konveyör hareket ediyor':!s.valid?'Referans kaybı · örnek güvenli duruş':'Konveyör durdu');$('drive-svg').innerHTML=h;}
+watch(['drive-mode','run','run-wire','ref-wire','speed'],driveRender);
+const questions=[['Ürün var mı?','DI'],['Kontaktörü çektir.','DO'],['Tankta kaç litre su var?','AI'],['Sürücüye %60 hız referansı gönder.','AO'],['Sensörün PNP çıkışından gelen bilgi PLC açısından nedir?','DI'],['PLC den sürücünün analog girişine giden sinyal PLC açısından nedir?','AO'],['Motor çalışıyor geri bildirimi.','DI'],['Basınç 7,3 bar.','AI']];$('quiz').innerHTML=questions.map(([q,a],i)=>`<div class="q"><label for="q${i}">${i+1}. ${q}</label> <select id="q${i}"><option value="">Seç</option>${['DI','DO','AI','AO'].map(x=>`<option>${x}</option>`).join('')}</select><span id="qa${i}"></span></div>`).join('');function quiz(){let score=0,done=0;questions.forEach(([q,a],i)=>{let v=val('q'+i);if(v)done++;if(v===a)score++;out('qa'+i,v?v===a?' ✓ Doğru':' ✗ Tekrar düşün':'');});out('quiz-result',`${score}/${questions.length} doğru · ${done} yanıtlandı`)}watch(questions.map((_,i)=>'q'+i),quiz);
+const dcPos={P:[65,36,'+24 V'],M:[65,264,'0 V'],BN:[205,78,'BN +'],BU:[205,221,'BU −'],BK:[358,112,'BK Q'],WH:[358,173,'WH Q̅'],DI:[450,112,'I0.0'],DI2:[450,173,'I0.1'],COM:[540,240,'COM'],A:[205,95,'A / +'],B:[358,145,'B / OUT'],X:[450,145,'DI / yük'],C:[540,240,'COM / dönüş'],L:[65,36,'24 V AC ~'],N:[65,264,'AC dönüş']};const aPos={P:[65,36,'+24 V'],M:[65,264,'0 V'],TXP:[205,75,'TX +'],TXM:[205,222,'TX −'],OUT:[358,113,'OUT +'],RET:[358,190,'OUT −'],AI:[450,113,'AI +'],REF:[540,240,'AI − / REF']};
+const colors={BN:'#a16b39',BU:'#307cc0',BK:'#303a40',WH:'#848f98',P:'#a16b39',M:'#307cc0',OUT:'#168078',RET:'#6b8690'};
+function wiringSvg(id,cfg,w,selected,good,opts){const pos=opts.analog?aPos:dcPos;let h=rect(12,12,108,276,'#e1e9ed')+txt(66,155,opts.ac?'AC KAYNAK':'DC KAYNAK',11)+rect(185,49,190,200,'#e1edef')+txt(280,69,opts.analog?'TRANSMITTER':opts.kind==='2ac'?'AC SENSÖR':'SENSÖR',13)+rect(430,76,170,182,'#e2eaf0')+txt(515,97,opts.analog?'PLC AI':opts.ac?'AC YÜK':'PLC DI',13);if(opts.analog){h+=txt(280,145,opts.kind==='2'?'Loop beslemeli':opts.kind==='3'?'Ortak referans':'İzole aktif çıkış',12)+txt(516,180,'Ölçüm devresi',12)+led(580,127,good);}else{h+=txt(280,145,opts.two?'Seri elektronik anahtar':opts.pol+' çıkış',12)+txt(280,162,opts.on?'İletim':'Kesim',12)+led(577,120,opts.bit===1);if(opts.four)h+=led(577,179,opts.bit2===1)+txt(517,204,'İkinci giriş',11);h+=txt(515,215,opts.ac?'RMS yük modeli':'Giriş eşiği',11);}for(const e of w){let[a,b]=e.split('|');if(!pos[a]||!pos[b])continue;let[x,y]=pos[a],[xx,yy]=pos[b],c=colors[a]||colors[b]||'#728692';let mid=(x+xx)/2;let route=`M${x} ${y}H${mid}V${yy}H${xx}`;if(e.includes('COM')&&(e.includes('P')||e.includes('M'))){const rail=e.includes('P')?'P':'M';const [rx,ry]=pos[rail],[cx,cy]=pos.COM;const edgeY=rail==='P'?18:280;route=`M${rx} ${ry}V${edgeY}H608V${cy}H${cx}`;}h+=line(route,c,good&&opts.flow&&cfg.edges.includes(e)&&(!opts.four||(!e.includes('BK')||opts.bit===1)&&(!e.includes('WH')||opts.bit2===1)));}for(const k of cfg.t){let[x,y,l]=pos[k];h+=`<g role="button" tabindex="0" aria-label="${l} terminali" class="terminal ${selected===k?'selected':''}" data-terminal="${k}"><circle cx="${x}" cy="${y}" r="10"/>${txt(x,y-15,l,11)}</g>`;}$(id).innerHTML=h;}
+function wireController(svgId,render,get,set){const el=$(svgId);function pick(k){let s=get();if(s.sel===null)s.sel=k;else{if(k!==s.sel){let edge=M.key(k,s.sel);s.w=s.w.includes(edge)?s.w.filter(x=>x!==edge):[...s.w,edge]}s.sel=null}set(s);render();}el.addEventListener('click',e=>{const g=e.target.closest('[data-terminal]');if(g)pick(g.dataset.terminal)});el.addEventListener('keydown',e=>{const g=e.target.closest('[data-terminal]');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();let k=g.dataset.terminal;pick(k);el.querySelector(`[data-terminal="${k}"]`)?.focus()}});}
+
+function digitalPathRender(s,kind,pol){
+ const svg=$('d-path-svg'),two=s.cfg.two,ac=s.cfg.ac,four=s.cfg.four;
+ const high=ac?'24 V AC ~':'+24 V',low=ac?'AC dönüş':'0 V (M)';
+ const rail=(x,y,label)=>txt(x,y,label,13);
+ const box=(x,y,w,h,label)=>rect(x,y,w,h,'#e1edf0')+txt(x+w/2,y+h/2+4,label,12);
+ const wire=(d,color,active=false)=>line(d,color,active);
+ const branch=(label,y,active,cut,loadLabel)=>{let p=pol==='PNP';
+  return (p?box(160,y-19,108,38,label):box(352,y-19,108,38,label))
+   +(p?box(352,y-19,108,38,loadLabel):box(160,y-19,108,38,loadLabel))
+   +wire('M60 '+y+'H160','#a16b39',active)
+   +wire('M268 '+y+'H352',label.startsWith('WH')?'#848f98':'#303a40',active)
+   +wire('M460 '+y+'H560','#307cc0',active)
+   +txt(310,y-12,cut?'KESİM':'İLETİM',10);
+ };
+ let h=rail(60,19,high)+rail(560,19,low)+wire('M60 30V208','#a16b39')+wire('M560 30V208','#307cc0');
+ if(two){
+  const flowing=s.valid&&s.current!==null&&s.current>0;
+  h+=box(145,78,140,52,ac?'2 telli AC sensör':'2 telli DC sensör')+box(365,78,125,52,ac?'Uygun AC yük':'PLC DI yükü')
+   +wire('M60 104H145','#a16b39',flowing)+wire('M285 104H365','#303a40',flowing)+wire('M490 104H560','#307cc0',flowing)
+   +txt(310,62,'Tek seri yol · besleme ve anahtarlama',13)+txt(310,155,s.valid?(s.on?'İletim':'Kesim / kaçak akım'):'Bağlantı doğrulanmadı',12)
+   +txt(310,185,s.valid?'Yük: '+fmt(s.voltage,ac?'V RMS':'V')+' · '+fmt(s.current,ac?'mA RMS':'mA'):'Ölçüm geçersiz',13);
+ }else{
+  h+=box(160,39,300,33,'Sensör elektroniği · BN / BU besleme')+wire('M60 55H160','#a16b39')+wire('M460 55H560','#307cc0');
+  h+=branch('BK · Q',111,s.valid&&s.bit===1,!s.on,'I0.0 yükü');
+  if(four)h+=branch('WH · Q̅',167,s.valid&&s.bit2===1,s.on,'I0.1 yükü');
+  h+=txt(310,203,pol==='PNP'?'COM → 0 V · PNP akım sağlar':'COM → +24 V · NPN akım çeker',13);
+ }
+ const note=!s.valid?'Üstteki bağlantı geçersiz. Alttaki şema yalnız doğru bağlantı örneğidir; etkin akım yolu yok.':two?(ac?'AC yük modeli; DC PLC giriş biti değildir. ':'Seri yük: sensör ve yük aynı akımı taşır. ')+(s.bit===null?'Giriş eşik bölgesinde, durum belirsiz.':s.bit!==+s.on?'Yük durumu sensör komutundan farklı: kaçak akım veya gerilim düşümünü incele.':'Yük durumu sensör komutuyla uyumlu.'):(four?'BK ve WH bu örnekte tamamlayıcıdır; gerçek 4 telli ürün katalogdan kontrol edilir. ':'')+'Sensör beslemesi ile yük akım yolu ayrı gösterilir. PLC girişleri: '+bit(s.bit)+(four?' / '+bit(s.bit2):'')+'.';
+ h+=txt(310,232,s.valid?'Doğru topoloji · temsili devre':'Doğru bağlantı örneği · mevcut kablolar geçersiz',12);
+ svg.innerHTML=h;svg.setAttribute('aria-label',note);out('d-path-note',note);
+}
+let ds={w:M.setup('3dc','PNP').edges,sel:null},prev=false;function dRender(){const kind=val('kind'),pol=val('pol'),distance=num('distance'),s=M.digital({kind,pol,contact:val('contact'),distance,previous:prev,wires:ds.w,leak:num('leak'),drop:num('drop'),load:num('load')});prev=s.detected;digitalPathRender(s,kind,pol);out('distance-label',distance+' mm');out('leak-label',num('leak').toFixed(1)+' mA');out('drop-label',num('drop')+' V');$('two-controls').hidden=!s.cfg.two;$('pol').disabled=s.cfg.two;out('d-state',(s.detected?'VAR':'YOK')+' / '+(s.on?'ON':'OFF'));out('d-bits',bit(s.bit)+(s.cfg.four?' / '+bit(s.bit2):''));out('d-voltage',fmt(s.voltage,s.cfg.ac?'V RMS':'V'));out('d-current',fmt(s.current,s.cfg.ac?'mA RMS':'mA'));$('d-secondary').hidden=!s.cfg.four;out('d-secondary',s.bit2===null?'Q2 ölçümü geçersiz.':'Q2 (WH) yük gerilimi: '+(s.bit2?23.5:0).toFixed(2)+' V · yük akımı: '+(s.bit2?5:0).toFixed(2)+' mA');status('d-status',s.valid&&s.bit!==null&&!(s.cfg.two&&s.bit!==+s.on),s.note);out('d-explain',s.cfg.two?'İki telli sensör yükle seri bağlanır. Kesimde kaçak akım, iletimde sensör gerilim düşümü vardır.':s.cfg.four?'Bu modelde BK ve WH tamamlayıcı çıkışlardır. Diğer dört telli ürünlerin işlevi katalogdan doğrulanır.':pol==='PNP'?'PNP: Q aktifken pozitif raydan girişe akım sağlar. COM 0 V.':'NPN: Q aktifken giriş akımını 0 V yönüne çeker. COM +24 V.');let x=300+distance*12;let h='<defs><linearGradient id="steel" x2="0" y2="1"><stop stop-color="#e3e9ec"/><stop offset=".5" stop-color="#829ba9"/><stop offset="1" stop-color="#cad6dc"/></linearGradient></defs><rect x="32" y="48" width="240" height="94" rx="7" fill="url(#steel)" stroke="#667e8b"/>';for(let i=0;i<25;i++)h+=`<path d="M${39+i*9} 51v88" stroke="#748e9a" opacity=".5"/>`;h+=rect(72,64,115,60,'#d7e7df')+txt(126,81,'Osilatör',11)+`<path d="M82 98q6-15 12 0t12 0t12 0t12 0t12 0t12 0" fill="none" stroke="#25816a" stroke-width="2"/>`+txt(126,119,'Çıkış katı',11)+`<rect x="209" y="53" width="58" height="84" rx="5" fill="#315467"/>`;for(let i=0;i<5;i++)h+=`<ellipse cx="${222+i*8}" cy="95" rx="7" ry="32" fill="none" stroke="#d59b59" stroke-width="3"/>`;h+=`<rect x="267" y="48" width="17" height="94" rx="4" fill="#208296"/>`;for(let r of [22,40,58])h+=`<path d="M284 ${95-r}Q${284+r*1.7} 95 284 ${95+r}" class="field" stroke="${s.detected?'#168d7c':'#5f9eb8'}" stroke-width="2" opacity="${s.detected?.9:.45}"/>`;h+=`<rect x="${x}" y="34" width="27" height="122" rx="3" fill="url(#steel)" stroke="#708692"/>`+led(47,58,s.valid&&s.on)+txt(x+13,25,'Metal',12)+txt(170,171,'Kesit · bobin / osilatör / çıkış katı',13)+txt(x+13,173,distance+' mm',12);$('sensor-svg').innerHTML=h;wiringSvg('digital-svg',s.cfg,ds.w,ds.sel,s.valid,{...s.cfg,kind,pol,on:s.on,bit:s.bit,bit2:s.bit2,flow:s.cfg.two?s.current>0:s.bit===1||s.bit2===1});}
+wireController('digital-svg',dRender,()=>ds,s=>ds=s);$('d-auto').onclick=()=>{ds={w:M.setup(val('kind'),val('pol')).edges,sel:null};dRender()};$('d-clear').onclick=()=>{ds={w:[],sel:null};dRender()};$('kind').addEventListener('input',()=>{ds={w:[],sel:null};dRender()});watch(['pol','contact','distance','leak','drop','load'],dRender);
+let as={w:M.analogSetup('2').edges,sel:null};
+function analogMeterPlan(k,s,mode,place){
+ const signal=k==='2'?'TXM':'OUT',signalEdge=M.key(signal,'AI');
+ const validMode=mode==='V'&&place==='parallel'||mode==='mA'&&place==='series'&&s.unit==='mA';
+ const on=s.ok&&validMode,series=on&&mode==='mA',parallel=on&&mode==='V';
+ const leads=series?[{e:'SERIES:SOURCE',a:signal,b:'DMM_MA'},{e:'SERIES:AI',a:'DMM_N',b:'AI'}]:parallel?[{e:'PARALLEL:AI',a:'AI',b:'DMM_V'},{e:'PARALLEL:REF',a:'REF',b:'DMM_N'}]:[];
+ return {signal,signalEdge,validMode,on,series,parallel,leads,red:mode==='V'?'DMM_V':'DMM_MA'};
+}
+function analogReference(k,s){
+ const pins=[['L+','M','FE','AI0+','AI0−','AI1+','AI1−'],['—','—','—','AI2+','AI2−','AI3+','AI3−']];
+ let h='<defs><linearGradient id="ref-metal" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#647784"/><stop offset=".22" stop-color="#e5ebee"/><stop offset=".5" stop-color="#b6c7ce"/><stop offset=".77" stop-color="#f4f7f8"/><stop offset="1" stop-color="#647784"/></linearGradient><linearGradient id="ref-poly" x2="0" y2="1"><stop stop-color="#667b86"/><stop offset="1" stop-color="#263a44"/></linearGradient></defs>';
+ h+=rect(12,18,270,210,'#edf2f3')+rect(300,18,307,210,'#edf2f3');
+ h+=txt(147,37,k==='2'?'SITRANS LH100 · 7MF1572':k==='3'?'ifm UGT583 · analog dal':'SITRANS LUT400 · DC model',12);
+ if(k==='2'){
+  h+='<g data-reference-device="LH100"><rect x="47" y="61" width="35" height="174.0" rx="7" fill="url(#ref-metal)" stroke="#637985" transform="translate(0 -18)"/><rect x="47" y="187" width="35" height="25" rx="4" fill="#35434a"/><path d="M53 198h23M53 203h23" stroke="#aab9bf" stroke-width="2"/><path d="M64.5 43V29" stroke="#25333b" stroke-width="7"/></g>';
+  h+=txt(154,66,'Ø23,4 × ~116,3 mm',11)+txt(174,85,'Kablolu dalgıç gövde',11);
+  const conductors=[['TXP','+ Kahverengi','#92613d'],['TXM','− Yeşil','#25814d'],['PE','Beyaz · eşpotansiyel','#ffffff']];
+  conductors.forEach(([id,label,color],i)=>{const yy=110+i*25;h+='<path data-reference-conductor="'+id+'" d="M108 '+yy+'h26" stroke="#687c84" stroke-width="6"/><path d="M108 '+yy+'h26" stroke="'+color+'" stroke-width="4"/>'+txt(199,yy+4,label,10);});
+  h+=txt(179,191,'Havalandırma borusu',10)+txt(179,207,'PE/siper model dışında',10);
+ }else if(k==='3'){
+  h+='<g data-reference-device="UGT583"><path d="M28 67l16 -9h66l-16 9z" fill="#c3d1d6" stroke="#71858e"/><path d="M94 67l16 -9v55l-16 9z" fill="#536c78" stroke="#71858e"/><rect x="28" y="67" width="66" height="55" rx="3" fill="url(#ref-poly)" stroke="#647b86"/><rect x="23" y="83" width="14" height="23" rx="4" fill="url(#ref-metal)" stroke="#74858e"/><ellipse cx="23" cy="94.5" rx="3.5" ry="11.5" fill="#c4c8ba"/><path d="M27 83v23m4 -23v23m4 -23v23" stroke="#677a83" stroke-width=".8"/><rect x="57" y="122" width="16" height="15" fill="url(#ref-metal)" stroke="#647b86"/><circle cx="78" cy="76" r="3" fill="#9baaa5"/><circle cx="86" cy="76" r="3" fill="#aaa89a"/></g>';
+  h+=txt(70,151,'53 × 20 × 37,7',9)+txt(70,165,'M18 / M12',10)+txt(184,57,'M12 · ön görünüş',10);
+  h+='<circle cx="181" cy="99" r="31" fill="#273c45" stroke="#91a5af" stroke-width="3"/><path d="M177 69v8h8v-8" fill="#91a5af"/>';
+  for(const [pin,id,x,y,lab] of [['1','TXP',193,87,'L+'],['2','OUT',169,87,'0–10 V'],['3','TXM',169,111,'L−'],['4','NC_DIGITAL',193,111,'Q']]){
+   h+='<circle data-tx-pin="'+pin+'" data-tx-model="'+id+'" cx="'+x+'" cy="'+y+'" r="5" fill="'+(pin==='4'?'#8c989d':'#d9be84')+'" stroke="#52636a"/>'+txt(x,y+3,pin,7);
+   h+=txt(pin==='1'||pin==='4'?232:137,y+3,lab,9);
+  }
+  h+=txt(147,183,'1 / 2 / 3: analog bağlantı',11)+txt(147,199,'4: dijital çıkış · kullanılmıyor',10)+txt(147,215,'10–30 V DC · yük ≥ 3 kΩ',10);
+ }else{
+  h+='<g data-reference-device="LUT400"><path d="M31 58l12 -8h206l-12 8z" fill="#d2dce0" stroke="#728891"/><path d="M237 58l12 -8v144l-12 8z" fill="#647982" stroke="#728891"/><rect x="31" y="58" width="206" height="144" rx="5" fill="url(#ref-poly)" stroke="#71838a"/><rect x="42" y="66" width="184" height="25" rx="3" fill="#c2d0d4" stroke="#657b86"/><rect x="49" y="70" width="170" height="17" fill="#314c55"/>'+'<text x="134" y="82" text-anchor="middle" font-size="10" fill="#e8f0f2">LUT400 · 10–32 V DC</text>'+'</g>';
+  h+=txt(134,104,'DC besleme',10)+txt(134,154,'mA OUT / HART',10);
+  for(const [pin,id,x,y,lab] of [['12','TXP',72,119,'+'],['13','TXM',134,119,'−'],['14','PE',196,119,'PE'],['22','OUT',72,170,'ACT +'],['23','RET',134,170,'ACT −'],['24','NC_PASSIVE',196,170,'PAS −']]){
+   h+='<g data-tx-pin="'+pin+'" data-tx-model="'+id+'"><rect x="'+(x-14)+'" y="'+(y-10)+'" width="28" height="20" rx="3" fill="'+(id==='PE'||id==='NC_PASSIVE'?'#c8d2d6':'#bce4d8')+'"/><circle cx="'+x+'" cy="'+y+'" r="5" fill="#b4a16b" stroke="#675938"/><path d="M'+(x-3)+' '+(y+2)+'l6 -4" stroke="#52646e"/></g>'+txt(x,y+3,pin,7)+txt(x,y+19,lab,10);
+  }
+  h+=txt(147,216,'Yalnız seçili terminal blokları',10);
+ }
+ h+=txt(453,37,'SM 1231 AI 4 × 13 bit',12)+txt(453,53,'6ES7231-4HD32-0XB0',10);
+ h+=rect(312,65,282,143,'url(#ref-poly)');
+ pins.forEach((row,r)=>{const y=91+r*78;h+=txt(324,y-14,r===0?'X10':'X11',10);
+ row.forEach((label,i)=>{const x=330+i*39,active=r===0&&(i===3||i===4);h+='<g data-reference-pin="'+(r===0?'X10':'X11')+'/'+(i+1)+'" data-reference-function="'+label+'"><rect x="'+(x-14)+'" y="'+(y-11)+'" width="28" height="22" rx="3" fill="'+(active?'#bce4d8':'#e7ecee')+'" stroke="#a9b7ba"/><circle cx="'+x+'" cy="'+y+'" r="4.5" fill="#b4a16b" stroke="#675938"/></g>'+txt(x,y+22,label,9)+txt(x,y-15,String(i+1),9);});});
+ h+=txt(453,220,'45 × 100 × 75 mm · klemens haritası',10);
+ $('a-reference-svg').innerHTML=h;
+ out('a-reference-note',(k==='2'?'LH100: TX+ kahverengi, TX− yeşil; beyaz eşpotansiyel ve havalandırma borusu ayrı. ':k==='3'?'UGT583: 1 → TX+, 3 → TX−, 2 → OUT; 4 dijital çıkış, bağlanmıyor. Gerçek cihaz 4 pinlidir; burada yalnız analog dalın 3 iletkeni kullanılır. Mesafe 60–800 mm, kör bölge 60 mm; ideal seviye ölçeği gerçek cihaz kalibrasyonu değildir. ': 'LUT400 DC: 12 → TX+, 13 → TX−, 22 → OUT+, 23 → OUT− (aktif çıkış). 14 PE ve transdüser bağlantısı model dışında; 24 pasif çıkış terminali bu örnekte kullanılmaz. Gerçek cihazın yalıtım özelliği bu referansla doğrulanmadı; ideal 4 telli model ayrı. ')+'AI+ → X10/4, AI− → X10/5. Gerçek modül X10/1 L+, X10/2 M, X10/3 FE ve uygun yapılandırma ister; bunlar temel eğitim modelinde varsayılır/gösterilmez. Akım girişi 270–290 Ω aralığındadır; mevcut 250 Ω eğitim yükü ayrı varsayımdır.');
+}
+function analogVisual(k,n,s){
+ const ma=s.unit==='mA',max=ma?20:10,y=v=>192-132*v/max,x=v=>330+255*v/100;
+ let h=rect(18,35,120,167,'#edf5f7')+`<rect x="23" y="${197-157*n/100}" width="110" height="${157*n/100}" fill="#64b6d4"/>`+(k==='2'?'<defs><linearGradient id="process-lh-metal"><stop stop-color="#687f89"/><stop offset=".28" stop-color="#eef4f6"/><stop offset=".65" stop-color="#a8bbc3"/><stop offset="1" stop-color="#566b75"/></linearGradient></defs><path d="M78 27V166" stroke="#273b45" stroke-width="4" fill="none"/><g data-process-probe="LH100"><rect x="74.5" y="158" width="7" height="34.8" rx="2" fill="url(#process-lh-metal)" stroke="#536d78"/><rect x="74.5" y="186" width="7" height="6.8" rx="1" fill="#283b44"/></g>':rect(52,19,52,23,'#6e929f'))+txt(78,14,k==='2'?'Dalgıç prob':'Seviye sensörü',11)+txt(78,221,n+'%',17);
+ for(const v of [0,50,100])h+=txt(155,201-157*v/100,v+'%',11);
+ h+=rect(188,66,110,78,'#dce9ed')+txt(243,87,k+' telli',13)+txt(243,108,s.ok?fmt(s.value,s.unit):'—',15)+txt(243,129,s.ok?'Geçerli AI':'Bağlantı hatası',10)+line(k==='2'?'M78 27H172V105H188':'M104 31H172V105H188','#708995');
+ h+=`<path d="M330 48V192H585" fill="none" stroke="#456672"/><path d="M330 ${y(ma?4:0)}L585 ${y(max)}" fill="none" stroke="#718f9b" stroke-width="2" stroke-dasharray="5 4"/>`;
+ for(const v of [0,50,100])h+=txt(x(v),208,v+'%',11);
+ for(const v of ma?[0,4,12,20]:[0,5,10])h+=txt(316,y(v)+4,v,11);
+ h+=txt(457,33,s.unit+' · ideal ilişki',12)+txt(457,230,'Seviye (%) · zaman değil',11);
+ if(s.ok)h+=`<circle data-analog-point="true" cx="${x(n)}" cy="${y(s.value)}" r="6" fill="#087e82" stroke="white" stroke-width="2"/>`;
+ $('a-process-svg').innerHTML=h;out('a-process-note',s.ok?'Tank '+n+'% → '+fmt(s.value,s.unit)+' → PLC '+s.level+'%. '+(ma?'4 mA geçerli sıfırdır.':'0 V geçerli sıfır olabilir.'):'Tank '+n+'% dolu; bağlantı geçersiz. PLC ölçümü bilinmiyor, sıfır kabul edilmez.');
+
+ const mode=val('meter-mode'),place=val('meter-place'),plan=analogMeterPlan(k,s,mode,place),validMode=plan.validMode;
+ const series=place==='series',active=plan.on;
+ // The reference drawing consumes the same canonical external edges as analog().
+ // Wrong meter exercises remain isolated; no short or invalid meter is energized.
+ const pos={P:[110,65],M:[110,185],TXP:[160,65],TXM:k==='2'?[315,65]:[160,185],OUT:[315,65],RET:[315,185],AI:[500,65],REF:[500,185]};
+ const signal=k==='2'?'TXM':'OUT',signalEdge=M.key(signal,'AI');
+ const label={P:'L+',M:'M',TXP:'TX+',TXM:'TX−',OUT:'OUT+',RET:'OUT−',AI:'AI+',REF:'AI−'};
+ const paths={};
+ paths[M.key('P','TXP')]='M110 65H160';
+ paths[M.key('M','TXM')]='M110 185H160';
+ paths[M.key('M','REF')]='M110 185V216H500V185';
+ paths[M.key('RET','REF')]='M315 185H500';
+ paths[signalEdge]='M315 65H500';
+ const wire=(d,key,color)=>'<path data-net-edge="'+key+'" d="'+d+'" stroke="'+color+'" stroke-width="2.5" fill="none"'+(s.ok?'':' stroke-dasharray="5 4"')+'/>';
+ const dot=(x,y)=>'<circle cx="'+x+'" cy="'+y+'" r="3" fill="#314c58"/>';
+ const meter=(x,y,letter)=>'<circle cx="'+x+'" cy="'+y+'" r="18" fill="white" stroke="#345764" stroke-width="2"/>'+txt(x,y+4,letter,15);
+ let g=txt(310,16,k==='2'?'2 telli · ortak seri besleme ve sinyal':k==='3'?'3 telli · ortak 0 V referans':'4 telli · ayrı besleme ve izole sinyal',13)
+ +rect(20,38,90,165,'#e1edf0')+txt(65,112,'24 V DC',12)
+ +rect(160,38,155,165,'#e1edf0')+txt(237,108,'Transmitter',13)
+ +rect(500,38,100,165,'#e1edf0')+txt(550,108,'PLC AI',13);
+ if(ma)g+='<path data-ai-load="250" d="M500 65H582V121h-5l10 6-10 6 10 6-5 4V185H500" fill="none" stroke="#345764" stroke-width="1.5"/>'+txt(546,156,'250 Ω',10);
+ else g+='<path data-ai-load="voltage" d="M500 65H582V112M582 148V185H500" fill="none" stroke="#345764" stroke-width="1.5"/><rect x="575" y="112" width="14" height="36" fill="#fff" stroke="#345764"/>'+txt(543,145,'Yüksek R',10);
+ for(const edge of s.cfg.edges){
+  if(!paths[edge])throw Error('Unknown analog edge '+edge);
+  const color=edge===M.key('P','TXP')?'#a16b39':edge===signalEdge?'#303a40':'#307cc0';
+  if(edge===signalEdge&&plan.series)g+=wire('M315 65H390',edge,color)+wire('M426 65H500',edge,color)+meter(408,65,'A')+txt(408,94,'mA · seri',11);
+  else g+=wire(paths[edge],edge,color);
+ }
+ if(plan.parallel)g+=wire('M500 65H466V107','METER:AI','#303a40')+meter(466,125,'V')+wire('M466 143V185H500','METER:REF','#307cc0')+dot(500,65)+dot(500,185)+txt(428,129,'V',11);
+ if(!plan.on)g+=meter(407,125,mode==='mA'?'A':'V')+txt(407,155,'Bağlanmadı',11);
+ for(const id of s.cfg.t){const [px,py]=pos[id];g+='<circle data-net-terminal="'+id+'" cx="'+px+'" cy="'+py+'" r="4" fill="#fff" stroke="#345764" stroke-width="2"/>'+txt(px+(id==='TXP'||id==='TXM'&&k!=='2'?20:id==='P'||id==='M'?-18:id==='AI'||id==='REF'?22:-22),py-10,label[id],10);}
+ if(k==='3')g+=dot(110,185);
+ if(!validMode)g+=txt(310,236,mode==='mA'&&place==='parallel'?'YANLIŞ · ampermetre paralel olmaz':mode==='V'&&series?'YANLIŞ · voltmetre seri olmaz':'Bu gerilim modelinde akım tanımlı değil',12);
+ else g+=txt(310,236,active?'Doğru ölçüm konumu · '+$('meter-read').textContent:'Doğru konum örneği · devre bağlantısı geçersiz',12);
+ g+=txt(310,30,plan.on?(mode==='V'?'Kırmızı: V · Siyah: COM':'Kırmızı: mA/µA · Siyah: COM'):'DMM probları bağlı değil',10);
+ $('a-meter-svg').innerHTML=g;out('a-path-note',$('meter-note').textContent+(!s.ok?' Şema yalnız doğru topoloji referansıdır; kesik çizgiler mevcut geçerli bağlantı değildir.':!validMode?' Hatalı ölçü aleti fiziksel devreye eklenmedi; AI değeri ideal temel devreye aittir.':''));
+
+}
+
+function analogBoard(k,n,s,wires){
+ // All equipment faces and wire endpoints share one three-dimensional coordinate system.
+ const pr=([x,y,z])=>[32+x+.36*y,42+z+.27*y];
+ const xy=p=>pr(p).map(v=>v.toFixed(2)).join(',');
+ const poly=(pts,fill,stroke='#71818a')=>'<polygon points="'+pts.map(xy).join(' ')+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width=".8"/>';
+ const cub=(x,y,z,w,d,h,colors)=>{
+  const A=[x,y,z],B=[x+w,y,z],C=[x+w,y+d,z],D=[x,y+d,z],E=[x,y,z+h],F=[x+w,y,z+h],G=[x+w,y+d,z+h];
+  return poly([A,B,C,D],colors[0])+poly([B,C,G,F],colors[2])+poly([A,B,F,E],colors[1]);
+ };
+ const at=(p,t,size=12,fill='#eaf0f3')=>{const [x,y]=pr(p);return '<text x="'+x+'" y="'+y+'" text-anchor="middle" font-size="'+size+'" fill="'+fill+'">'+t+'</text>';};
+ const terminals={DMM_A:[405,10,122],DMM_V:[451,10,122],DMM_MA:[405,10,149],DMM_N:[451,10,149],P:[78,10,145],M:[118,10,145],TXP:[229,10,145],TXM:[269,10,145],OUT:[309,10,145],RET:[349,10,145],AI:[521,10,145],REF:[561,10,145]};
+ const names={DMM_A:'A',DMM_V:'V',DMM_MA:'mA/µA',DMM_N:'COM',P:'L+',M:'M',TXP:'TX+',TXM:'TX−',OUT:'OUT+',RET:'OUT−',AI:'AI+',REF:'AI−'};
+ const face=['#d4e1e5','url(#ab-case)','#647985'];
+ const mode=val('meter-mode'),place=val('meter-place'),plan=analogMeterPlan(k,s,mode,place),meterOn=plan.on;
+ const meterSeries=plan.series,meterParallel=plan.parallel,signalEdge=plan.signalEdge;
+ let g='<defs><linearGradient id="ab-case" x2="0" y2="1"><stop stop-color="#a0b5bd"/><stop offset=".23" stop-color="#718895"/><stop offset="1" stop-color="#3b525e"/></linearGradient><linearGradient id="ab-metal"><stop stop-color="#a2adb3"/><stop offset=".35" stop-color="#eff5f7"/><stop offset=".7" stop-color="#778d99"/><stop offset="1" stop-color="#d5e0e5"/></linearGradient><linearGradient id="ab-wire"><stop stop-color="#d2dce0"/><stop offset="1" stop-color="#617783"/></linearGradient><linearGradient id="ab-dark" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#6b7c86"/><stop offset=".16" stop-color="#3d4b52"/><stop offset=".85" stop-color="#202e35"/><stop offset="1" stop-color="#465a65"/></linearGradient><linearGradient id="ab-screen" x2="0" y2="1"><stop stop-color="#283c43"/><stop offset=".45" stop-color="#13252b"/><stop offset="1" stop-color="#2d4b44"/></linearGradient><linearGradient id="ab-brass"><stop stop-color="#795e37"/><stop offset=".35" stop-color="#e9d4a1"/><stop offset=".7" stop-color="#9e8155"/><stop offset="1" stop-color="#ead9aa"/></linearGradient></defs>';
+ const backgroundIndex=g.length;
+ g+=cub(8,0,0,660,70,255,['#dfe6e8','#edf1f2','#b4c1c7']);
+ g+=cub(30,0,89,604,18,37,['#e7edf0','url(#ab-metal)','#92a6ae']);
+ for(const z of [93,121])g+=cub(30,0,z,604,5,4,['#e9eef0','#9aabb4','#6c808b']);
+ for(let x=35;x<630;x+=28)g+=poly([[x,0,104],[x+15,0,104],[x+15,0,109],[x,0,109]],'#637984','#637984');
+ g+=cub(46,0,20,110,44,140,face)+cub(204,0,20,176,44,140,['#bcc8ce','url(#ab-dark)','#536773'])+cub(490,0,20,110,44,140,['#c9d7db','url(#ab-dark)','#566a74']);
+ for(const [x,w] of [[46,110],[204,176],[490,110]]){g+=poly([[x+4,0,24],[x+w-4,0,24],[x+w-4,0,26],[x+4,0,26]],'#e3edf0','#e3edf0');g+=poly([[x+4,0,112],[x+w-4,0,112],[x+w-4,0,114],[x+4,0,114]],'#8297a0','#8297a0');}
+ g+=at([101,0,83],'24 V · eğitim',10)+at([292,0,49],k==='3'?'0–10 V':'4–20 mA',11)+at([545,0,49],'ANALOG IN',10);
+ g+=cub(383,0,25,92,30,147,['#ebcd65','#b89131','#816420'])+cub(390,0,33,78,5,130,['#687a80','url(#ab-dark)','#233640'])+cub(395,0,42,68,3,32,['#596d70','url(#ab-screen)','#264955']);
+ g+=at([429,0,62],meterOn?$('meter-read').textContent:'—',13,'#c5f2d8')+at([429,0,81],mode==='V'?'V DC':'mA DC',10);
+ {const [cx,cy]=pr([429,0,96]);g+='<circle cx="'+cx+'" cy="'+cy+'" r="13" fill="#172329" stroke="#a3b0b7" stroke-width="1.5"/><circle cx="'+cx+'" cy="'+cy+'" r="10" fill="#364950"/><path d="M'+cx+' '+(cy-9)+'v9l'+(mode==='V'?7:-7)+' 3" stroke="#e8eef0" stroke-width="2" fill="none"/>';}
+ for(const z of [42,48,54,60,66,72,78,84,90,96,102,108,114,120,126,132,138,144,150])g+=poly([[385,0,z],[389,0,z],[389,0,z+2],[385,0,z+2]],'#7d6326','#7d6326');
+ 
+ for(const [x,w] of [[46,110],[204,176],[490,110]]){for(let i=0;i<5;i++)g+=poly([[x+10+i*8,0,31],[x+13+i*8,0,31],[x+13+i*8,0,48],[x+10+i*8,0,48]],'#253d49','#253d49');g+=cub(x+8,0,114,w-16,7,43,['#b6c5cc','#263c46','#1a2d36']);}
+ g+=at([101,0,65],'24 V DC',13)+at([292,0,65],k+' telli TX',13)+at([545,0,65],'PLC AI',13);
+ g+=cub(222,0,77,140,4,28,['#3b626d','#132e39','#264955'])+cub(500,0,77,90,4,28,['#3b626d','#132e39','#264955']);
+ g+=at([292,0,96],s.ok?fmt(s.value,s.unit):'—',14,'#c5f2d8')+at([545,0,96],s.ok?s.level+'%':'—',14,'#c5f2d8');
+ // Actual student wiring, not a hidden automatic correct wiring overlay.
+ const uniq=[...new Set(wires)].filter(e=>{const [a,b]=e.split('|');return a!==b&&s.cfg.t.includes(a)&&s.cfg.t.includes(b);});
+ const order=s.cfg.edges;
+ const displayed=uniq.filter(e=>!(meterSeries&&e===signalEdge)).map(e=>({e,a:e.split('|')[0],b:e.split('|')[1],meter:false}));
+ displayed.push(...plan.leads.map(e=>({...e,meter:true})));
+ const baseHeight=Math.max(255,195+displayed.length*13);
+ if(baseHeight>255){const bg=cub(8,0,0,660,70,255,['#dfe6e8','#edf1f2','#b4c1c7']);g=g.slice(0,backgroundIndex)+cub(8,0,0,660,70,baseHeight,['#dfe6e8','#edf1f2','#b4c1c7'])+g.slice(backgroundIndex+bg.length);}
+ $('a-board-svg').setAttribute('viewBox','0 0 730 '+(baseHeight+80));
+ for(let i=0;i<displayed.length;i++){
+  const {e,a,b,meter}=displayed[i],A=terminals[a],B=terminals[b];
+  const lane=178+i*13,correct=meter||order.includes(e);
+  const color=meter?(a==='DMM_N'||b==='DMM_N'?'#303840':'#b64232'):!correct?'#b64b3b':e===M.key('P','TXP')?'#92613d':a==='M'||b==='M'||a==='RET'||b==='RET'?'#276ba8':'#303840';
+  const escapeJack=(id,p)=>id==='DMM_V'?[p[0]+15,p[1],p[2]+4]:p;
+  const ae=escapeJack(a,A),be=escapeJack(b,B);
+  const points=[A,...(ae!==A?[ae]:[]),[ae[0],ae[1],lane],[be[0],be[1],lane],...(be!==B?[be]:[]),B];
+  const d=points.map((pt,i)=>(i?'L':'M')+xy(pt)).join('');
+  g+='<path d="'+d+'" fill="none" stroke="#24343c" stroke-opacity=".30" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" transform="translate(1 2)"/><path '+(meter?'data-board-meter-edge':'data-board-edge')+'="'+e+'" data-board-a="'+a+'" data-board-b="'+b+'" d="'+d+'" fill="none" stroke="'+color+'" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><path d="'+d+'" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>';
+ }
+ for(const id of [...s.cfg.t,'DMM_A','DMM_V','DMM_MA','DMM_N']){
+  const [x,y]=pr(terminals[id]);
+  if(id.startsWith('DMM_')){const connected=plan.leads.some(e=>e.a===id||e.b===id);g+='<g data-board-meter-terminal="'+id+'"><circle cx="'+x+'" cy="'+y+'" r="8" fill="'+(id==='DMM_N'?'#28343c':'#b64132')+'" stroke="#9aaab0"/><circle cx="'+x+'" cy="'+y+'" r="4" fill="#101a20"/>'+(connected?'<circle cx="'+x+'" cy="'+y+'" r="5.5" fill="'+(id==='DMM_N'?'#303840':'#b64232')+'" stroke="#e0e5e7"/>':'')+'</g>'+at([terminals[id][0],10,terminals[id][2]-11],names[id],9,'#f1f5f7');continue;}
+  g+='<g data-board-terminal="'+id+'"><rect x="'+(x-12)+'" y="'+(y-13)+'" width="24" height="25" rx="3" fill="#1d303a" stroke="#9eafb7"/><circle cx="'+x+'" cy="'+y+'" r="7" fill="url(#ab-brass)" stroke="#253c47"/><path d="M'+(x-4)+' '+(y+3)+'l8 -6" stroke="#52646e" stroke-width="1.8"/></g>'+at([terminals[id][0],10,129],names[id],10,'#f1f5f7');
+ }
+ g+=at([308,0,baseHeight+25],s.ok?'Doğru bağlantı · canlı model değeri':'Bağlantı geçersiz · güvenilir ölçüm yok',14,'#27434f');
+ $('a-board-svg').innerHTML=g;
+ out('a-board-note',s.ok?'Tank '+n+'%: pano ve üst bağlantı çizimi aynı '+s.cfg.edges.length+' temel bağlantıyı paylaşıyor. AI '+fmt(s.value,s.unit)+'. '+(meterSeries?'DMM seri: doğrudan sinyal kablosu çıkarıldı. Kırmızı mA/µA, siyah COM.':meterParallel?'DMM paralel: AI+ ve AI− uçları arasında. Kırmızı V, siyah COM.':'DMM bağlı değil.'):'Pano yalnız yaptığın kabloları gösteriyor. '+uniq.length+' bağlantı mevcut; model geçerli ölçüm vermiyor.');
+}
+function aRender(){let k=val('a-kind'),n=num('a-level'),s=M.analog(k,n,as.w);out('a-level-label',n+'%');out('a-read',fmt(s.value,s.unit));out('a-scaled',s.level===null?'—':s.level+'%');out('a-explain',k==='2'?'24 V+ → TX+ → TX− → AI+ → AI− → 0 V. Seri akım döngüsü.':k==='3'?'Besleme +/−, OUT → AI+, AI referansı ortak 0 V.':'Besleme +/− ayrı; OUT+ → AI+, OUT− → AI−. İzole çıkış dönüşünü 0 V ile otomatik birleştirme.');status('a-status',s.ok,s.ok?'Doğru örnek bağlantı; ölçüm geçerli.':s.status==='SHORT'?'Besleme kısa devresi: deney durduruldu.':'Eksik/yanlış/fazladan kablo; geçerli ölçüm yok.');wiringSvg('analog-svg',s.cfg,as.w,as.sel,s.ok,{analog:true,kind:k,flow:k!=='3'});meterRender(s);analogVisual(k,n,s);analogBoard(k,n,s,as.w);analogReference(k,s);}
+wireController('analog-svg',aRender,()=>as,s=>as=s);$('a-auto').onclick=()=>{as={w:M.analogSetup(val('a-kind')).edges,sel:null};aRender()};$('a-clear').onclick=()=>{as={w:[],sel:null};aRender()};$('a-kind').addEventListener('input',()=>{as={w:[],sel:null};aRender()});watch(['a-level','meter-mode','meter-place'],aRender);function meterRender(s){const mode=val('meter-mode'),place=val('meter-place');let value=null,note='';if(mode==='mA'&&place==='parallel')note='Yanlış: akım kademesi paralel bağlanmaz. Gerçek cihazda kısa devre veya sigorta hasarı riski; deney ölçümü engelledi.';else if(mode==='V'&&place==='series')note='Yanlış: gerilim kademesi seri bağlanmaz; yüksek giriş direnci sinyal yolunu bozar.';else if(!s.ok)note='Bağlantı geçersiz: güvenilir ölçüm yok.';else if(mode==='mA'&&s.unit==='V')note='Bu 0–10 V girişin akımı modelde tanımlı değil; gerilim ölç.';else if(mode==='mA'){value=s.value;note='İdeal seri ampermetre: döngü akımı okunur.';}else{value=s.unit==='V'?s.value:s.value*.25;note=s.unit==='V'?'İdeal paralel voltmetre.':'Temsili 250 Ω ölçüm direnci: U = I × R; gerçek AI direnci modele bağlıdır.';}out('a-dmm-red-jack',mode==='V'?'● V':'● mA/µA');out('meter-read',value===null?'—':fmt(value,mode));out('meter-note',note);}
+function adcRender(){let v=num('adc-v'),b=num('bits'),s=M.adc(v,b);out('adc-v-label',fmt(v,'V'));out('adc-code',s.code+' / '+s.max);out('adc-step',(s.step*1000).toFixed(3)+' mV');out('dac-v',s.voltage.toFixed(5)+' V');out('adc-raw',s.raw);let h=rect(18,20,165,160,'#e5eef1')+rect(227,20,165,160,'#e5eef1')+rect(436,20,165,160,'#e5eef1')+txt(100,42,'Analog giriş',15)+txt(309,42,'ADC · '+b+' bit',15)+txt(519,42,'DAC çıkışı',15)+line('M183 100H227','#347fb3')+line('M392 100H436','#168078')+`<path d="M35 155V56M35 155H166 M453 155V56M453 155H584" stroke="#9db2bc" fill="none"/><path d="M35 ${155-v*9}H166" stroke="#347fb3" stroke-width="3"/><path d="M453 ${155-s.voltage*9}H584" stroke="#168078" stroke-width="3"/>`+txt(101,171,fmt(v,'V'))+txt(309,103,s.code,25)+txt(309,125,s.code.toString(2).padStart(b,'0'),10)+txt(519,171,s.voltage.toFixed(5)+' V')+txt(310,207,'Kuantalama hatası: '+(1000*(s.voltage-v)).toFixed(3)+' mV',13);$('adc-svg').innerHTML=h;}
+watch(['adc-v','bits'],adcRender);
+
+function atlasBeamCircuit(fault,q){
+ const tx=fault!=='tx-power',rx=fault!=='rx-power',wire=fault!=='q-open',valid=tx&&rx&&wire;
+ const pins=[['TX','1','L+',tx],['TX','3','M',true],['RX','1','L+',rx],['RX','3','M',true],['RX','4','Q',wire]];
+ const edges=pins.map(([d,n,net,connected])=>({d,n,net,connected}));
+ return {tx,rx,wire,valid,edges,plc:valid?Number(q):null};
+}
+function atlasBeamMeter(c,q,point,singleKind=null){
+ // Ideal PNP example, PLC input represented by a load to M.
+ // An isolated terminal or an unpowered output is not assumed to have a known voltage.
+ const nodes={supply:{v:24,label:'Besleme +24 V',x:180,y:27},tx:{v:c.tx?24:null,label:'Verici pin 1',x:64,y:27},rx:{v:c.rx?24:null,label:'Alıcı pin 1',x:64,y:78},q:{v:!c.rx?null:q?24:c.wire?0:null,label:'Alıcı pin 4 (Q)',x:64,y:97},plc:{v:!c.wire?0:!c.rx?null:q?24:0,label:'PLC giriş ucu',x:151,y:97}};
+ if(singleKind){Object.assign(nodes,{supply:{v:24,label:'Besleme +24 V',x:218,y:15},pin1:{v:c.plus?24:null,label:'Sensör pin 1',x:65,y:15},pin3:{v:c.returnConnected?0:null,label:'Sensör pin 3 (M)',x:65,y:50},across:{v:c.plus&&c.returnConnected?24:null,label:'Sensör pin 1 – pin 3',x:65,y:15},q:{v:!c.rx?null:q?24:c.wire?0:null,label:'Sensör pin 4 (Q)',x:65,y:32},plc:{v:!c.wire?0:!c.rx?null:q?24:0,label:'PLC giriş ucu',x:165,y:32}});}
+ const n=nodes[point]??nodes.plc;const physicalPin=(singleKind?{pin1:'S:1',pin3:'S:3',across:'S:1',q:'S:4'}:{tx:'TX:1',rx:'RX:1',q:'RX:4'})[point]??null;const referencePin=singleKind?(point==='across'||c.returnConnected&&point!=='pin3'?'S:3':null):'RX:3';const referenceLabel=singleKind&&point==='across'?'Sensör pin 3':'Kaynak M / 0 V';
+ const readout=n.v===null?'— V':n.v.toFixed(1)+' V';
+ const note=singleKind&&point==='across'?(n.v===null?'İki besleme ucundan biri kopuk. Bu model pin 1 ile pin 3 arasındaki gerilimi belirleyemez; kesin 0 V kabul etme.':'İki besleme ucu da bağlı. İdeal modelde sensörün kendi uçları arasında 24 V var; şimdi Q kablosunu kontrol et.'):singleKind&&!c.returnConnected&&point==='pin1'?'Kaynağa göre 24 V görülse bile sensörün M dönüşü kopuk; pin 1 ile pin 3 arasındaki besleme gerilimi doğrulanmış değildir.':n.v===null?'Bu uç için güvenilir gerilim hesaplanamıyor. Kopuk veya beslemesiz ucu otomatik olarak 0 V sayma.':point==='plc'&&!c.wire?'Yük M’ye bağlı; kopuk Q kablosu nedeniyle PLC girişinde ideal 0 V.':point==='q'&&!c.wire&&q?'Sensör Q ucu aktif, fakat PLC tarafına ulaşmıyor.':point==='supply'?'Besleme var olması, sensöre ulaştığını kanıtlamaz.':'Bu değer ideal 24 V eğitim devresine aittir.';
+ const panel='<div '+(singleKind?'data-single-meter="'+singleKind+'" data-single-point':'data-beam-meter')+'="'+point+'" data-meter-voltage="'+(n.v===null?'unknown':n.v)+'" data-meter-reference="'+(singleKind&&point==='across'?'sensor-pin3':'source-M')+'" style="border:1px solid #8399a7;border-radius:8px;padding:.55rem;margin:.45rem 0"><svg viewBox="0 0 240 104" role="img" aria-label="Sanal doğru gerilim voltmetresi"><defs><linearGradient id="meter-case-'+(singleKind??'beam')+'" x2="1" y2="1"><stop stop-color="#566675"/><stop offset="1" stop-color="#202b35"/></linearGradient></defs><rect x="62" y="5" width="116" height="82" rx="10" fill="url(#meter-case-'+(singleKind??'beam')+')" stroke="#15222d"/><rect x="75" y="14" width="90" height="27" rx="4" fill="#c5dfbe" stroke="#82977e"/><text x="120" y="33" text-anchor="middle" font-size="17" font-family="monospace" fill="#213d2d">'+readout+'</text><circle cx="120" cy="59" r="12" fill="#17232c" stroke="#7b909c"/><path d="M120 59l5 -8" stroke="#d6e0e4" stroke-width="2"/><circle cx="98" cy="79" r="4" fill="#18232d" stroke="#8898a2"/><circle cx="144" cy="79" r="4" fill="#b83b32" stroke="#ec8a7f"/><path d="M98 83V94H50" stroke="#26333d" stroke-width="3" fill="none"/><path d="M144 83V94H190" stroke="#c34235" stroke-width="3" fill="none"/>'+txt(42,102,singleKind&&point==='across'?'Pin 3 / COM':'M / COM',8)+txt(197,102,'V DC',8)+'</svg><b>'+n.label+' · '+readout+'</b><p>'+note+' Siyah COM: '+referenceLabel+'. Sanal ölçüm; fiziksel cihaz ölçümü değildir.</p></div>';
+ return {n,panel,point,physicalPin,referencePin,referenceLabel};
+}
+function atlasBeamWiring(c,q,meter){
+ const coords={TX:{1:[64,27],3:[64,47]},RX:{1:[64,78],3:[64,116],4:[64,97]}};
+ const end={TX:{1:[180,27],3:[218,47]},RX:{1:[180,78],3:[218,116],4:[151,97]}};
+ const color={ 'L+':'#97552e',M:'#287cc4',Q:'#25333c' };
+ let h='<svg viewBox="0 0 240 143" role="img" aria-label="O5S500 ve O5E500 ortak 24 V PNP bağlantısı"><rect x="8" y="16" width="56" height="39" rx="4" fill="#465967"/><rect x="8" y="67" width="56" height="58" rx="4" fill="#465967"/>'+txt(35,12,'Verici',9)+txt(35,64,'Alıcı',9)+'<path d="M180 14V78 M218 47V128" stroke="#8796a0" stroke-width="2" fill="none"/>'+txt(180,10,'+24 V',9)+txt(218,138,'M / 0 V',9);
+ for(const e of c.edges){const [x,y]=coords[e.d][e.n],[ex,ey]=end[e.d][e.n],mid=(x+ex)/2;
+ h+='<circle data-beam-pin="'+e.d+':'+e.n+'" data-net="'+e.net+'" cx="'+x+'" cy="'+y+'" r="3" fill="'+color[e.net]+'"/>'+txt(54,y+3,e.n,9)+'<path data-beam-edge="'+e.d+':'+e.n+'" data-connected="'+Number(e.connected)+'" d="M'+x+' '+y+'H'+(e.connected?ex:mid-5)+(e.connected?'':' M'+(mid+5)+' '+ey+'H'+ex)+'" stroke="'+color[e.net]+'" stroke-width="2" fill="none"/>';
+ if(!e.connected)h+='<path d="M'+(mid-4)+' '+(y-4)+'l8 8m0 -8l-8 8" stroke="#d84c3e" stroke-width="2"/>';
+ if(e.connected&&e.net==='Q'&&c.rx&&q)h+='<path data-beam-current="Q" d="M'+x+' '+y+'H'+ex+'" stroke="#ef9a28" stroke-width="2" stroke-dasharray="4 4" fill="none"><animate attributeName="stroke-dashoffset" from="8" to="0" dur=".5s" repeatCount="indefinite"/></path>';
+ if(e.connected&&e.net!=='Q')h+='<circle cx="'+ex+'" cy="'+ey+'" r="2.5" fill="'+color[e.net]+'"/>';
+ }
+ const loadOn=c.rx&&c.wire&&q;
+ h+='<rect data-beam-load="'+Number(loadOn)+'" x="143" y="101" width="16" height="10" fill="'+(loadOn?'#f2c978':'#d9e1e7')+'" stroke="#435762"/><path d="M151 97V101 M151 111V116H218" stroke="#354650" fill="none"/><circle cx="218" cy="116" r="2.5" fill="#287cc4"/>'+(loadOn?'<path data-beam-load-return="1" d="M151 97V101 M151 111V116H218" stroke="#ef9a28" stroke-width="2" stroke-dasharray="4 4" fill="none"><animate attributeName="stroke-dashoffset" from="8" to="0" dur=".5s" repeatCount="indefinite"/></path>':'')+txt(145,132,'PLC I / yük',9)+'<circle data-meter-probe="red" data-probe-point="'+meter.point+'" cx="'+meter.n.x+'" cy="'+meter.n.y+'" r="5.5" stroke="#d44a38" stroke-width="2" fill="none"/><circle data-meter-probe="black" cx="218" cy="116" r="5.5" stroke="#26333d" stroke-width="2" fill="none"/></svg>';
+ return h+'<p data-beam-load-explanation="'+Number(loadOn)+'">'+(loadOn?'PNP Q çıkışından PLC giriş yüküne ve kaynak M noktasına akım yolu tamamlanır. Turuncu hareket, geleneksel akım yönünü öğretir; akımın büyüklüğü değildir.':!c.rx?'Alıcı beslemesi kesik; Q ve yük akımı doğrulanamaz.':!c.wire?'Q kablosu kopuk: alıcının çıkışı aktif olsa bile PLC yüküne akım ulaşmaz.':'Q pasif: PLC giriş yükü üzerinden çıkış akımı gösterilmez.')+' Sensörün kendi besleme akımı, PLC giriş yükü akımından farklıdır. Eğitim devresi ideal PNP modelidir.</p>';
+}
+function atlasSocketView(k,edges,meter){
+ const groups=k==='beam'?['TX','RX']:['S'],color={1:'#a15b31',2:'#f4f3ec',3:'#267cc1',4:'#25333c'};
+ let h='<svg viewBox="0 0 240 122" role="img" aria-label="EVC001 dişi kablo yüzü ve damar eşlemesi"><defs><linearGradient id="socket-metal-'+k+'" x2="1" y2="1"><stop stop-color="#e6edf1"/><stop offset=".4" stop-color="#748590"/><stop offset=".62" stop-color="#d4e0e6"/><stop offset="1" stop-color="#53636d"/></linearGradient></defs>';
+ for(const [i,d] of groups.entries()){
+  const x=groups.length===1?120:60+i*120,y=45;
+  h+='<g data-socket-device="'+d+'" data-socket-model="EVC001" data-socket-face="female-key-up"><rect x="'+(x-12)+'" y="68" width="24" height="25" rx="5" fill="#e47d20" stroke="#985019"/><rect x="'+(x-5)+'" y="91" width="10" height="24" rx="3" fill="#28343c"/><circle cx="'+x+'" cy="'+y+'" r="31" fill="url(#socket-metal-'+k+')" stroke="#465761"/><circle cx="'+x+'" cy="'+y+'" r="24" fill="#26343c" stroke="#a4b3bd"/><path d="M'+(x-5)+' '+(y-24)+'h10v6h-10z" fill="#c4cfd5"/>'+txt(x,9,d==='TX'?'Verici kablosu':d==='RX'?'Alıcı kablosu':'Sensör kablosu',9);
+  for(const [n,dx,dy] of [['1',-11,-11],['2',11,-11],['3',11,11],['4',-11,11]]){
+   const e=edges.find(e=>e.d===d&&e.n===n),px=x+dx,py=y+dy;
+   h+='<circle data-socket-pin="'+d+':'+n+'" data-socket-net="'+(e?e.net:'NC')+'" data-socket-connected="'+Number(!!e?.connected)+'" cx="'+px+'" cy="'+py+'" r="5.5" fill="'+color[n]+'" stroke="#b9c7ce"/><circle cx="'+px+'" cy="'+py+'" r="2.7" fill="#17222a"/>'+txt(px,py-8,n,8);
+   if(meter&&(meter.physicalPin===d+':'+n||d+':'+n===meter.referencePin))h+='<circle data-socket-probe="'+(meter.physicalPin===d+':'+n?'red':'black')+'" data-socket-probe-pin="'+d+':'+n+'" cx="'+px+'" cy="'+py+'" r="8" fill="none" stroke="'+(meter.physicalPin===d+':'+n?'#ef6254':'#d6e5f0')+'" stroke-width="2"/>';
+  }
+  h+='</g>';
+ }
+ return h+'</svg><p>ifm EVC001 kablo yüzü: üstte 1–2, altta 4–3. Erkek yüzün aynasıdır; pin numarası değişmez. 1 kahverengi, 2 beyaz, 3 mavi, 4 siyah. Beyaz damar bu örneklerde kullanılmaz; vericide siyah da kullanılmaz. Bağlantı için enerjiyi kes; bu çizim sökülmüş yüzleri öğretir, canlı prob teması değildir. 4 kontaklı kablo, merkez konum kullanılmıyor. Geometri temsili.</p>';
+}
+function atlasConnectorView(k,edges,q,valid,meter=null){
+ const groups=k==='beam'?['TX','RX']:['S'];
+ const colors={'L+':'#a15b31',M:'#267cc1',Q:'#25333c'};
+ let h='<svg viewBox="0 0 240 156" role="img" aria-label="Temsili M12 bağlantı ve damar görünümü"><defs><linearGradient id="m12-'+k+'" x2="1" y2="1"><stop stop-color="#eef3f5"/><stop offset=".3" stop-color="#8b9ba5"/><stop offset=".52" stop-color="#d8e0e3"/><stop offset="1" stop-color="#485864"/></linearGradient></defs>';
+ for(const [i,d] of groups.entries()){
+ const x=groups.length===1?78:44+i*120,y=43,positions={1:[11,-11],2:[-11,-11],3:[-11,11],4:[11,11]};
+ h+='<g data-connector="'+d+'" data-face="male-key-up"><ellipse cx="'+(x+4)+'" cy="'+(y+6)+'" rx="32" ry="30" fill="#15232d" opacity=".2"/><circle cx="'+x+'" cy="'+y+'" r="30" fill="url(#m12-'+k+')" stroke="#465761"/><circle cx="'+x+'" cy="'+y+'" r="24" fill="#23323b" stroke="#b9c5cb"/><path d="M'+(x-5)+' '+(y-24)+'h10v6h-10z" fill="#b8c4ca"/>'+txt(x,9,d==='TX'?'Verici':d==='RX'?'Alıcı':'Sensör',10);
+ for(const n of ['1','2','3','4']){
+ const e=edges.find(e=>e.d===d&&e.n===n),[dx,dy]=positions[n],px=x+dx,py=y+dy;
+ h+='<circle data-physical-pin="'+d+':'+n+'" data-physical-net="'+(e?e.net:'NC')+'" data-physical-connected="'+Number(!!e?.connected)+'" cx="'+px+'" cy="'+py+'" r="5" fill="'+(e?'#caa65e':'#64747e')+'" stroke="#121d23"/>'+txt(px,py+3,n,7);
+ }
+ if(meter){
+  for(const [probe,pin] of [['red',meter.physicalPin],['black',meter.referencePin]]){
+   if(!pin||!pin.startsWith(d+':'))continue;
+   const [dx,dy]=positions[pin.split(':')[1]],px=x+dx,py=y+dy;
+   h+='<circle data-physical-probe="'+probe+'" data-probe-pin="'+pin+'" cx="'+px+'" cy="'+py+'" r="8" fill="none" stroke="'+(probe==='red'?'#ef6254':'#d6e5f0')+'" stroke-width="2.2"/>';
+  }
+ }
+ h+='</g>';
+ const used=edges.filter(e=>e.d===d);
+ for(const [j,e] of used.entries()){
+ const yy=89+j*20,xx=groups.length===1?34:5+i*120;
+ h+='<g data-physical-edge="'+d+':'+e.n+'" data-net="'+e.net+'" data-connected="'+Number(e.connected)+'">'+txt(xx+12,yy+3,e.n,9)+'<path d="M'+(xx+23)+' '+yy+'h'+(e.connected?37:14)+(e.connected?'':' m9 0h14')+'" stroke="'+colors[e.net]+'" stroke-width="5" stroke-linecap="round" fill="none"/>'+txt(xx+84,yy+3,e.net,9);
+ if(e.connected&&e.net==='Q'&&q)h+='<path data-physical-current="'+d+':'+e.n+'" d="M'+(xx+23)+' '+yy+'h37" stroke="#ef9a28" stroke-width="2" stroke-dasharray="4 4"><animate attributeName="stroke-dashoffset" from="8" to="0" dur=".5s" repeatCount="indefinite"/></path>';
+ h+='</g>';
+ }
+ }
+ const probeNote=meter?'<p data-probe-reference="'+(meter.physicalPin??'external')+'">'+(meter.physicalPin?'Kırmızı halka: '+meter.physicalPin+' ile aynı elektriksel uç.':'Kırmızı prob: '+meter.n.label+'; sensör konnektöründe değil.')+(meter.point==='across'?' Açık renkli halka: siyah COM probu sensör pin 3 ucundadır; kopuksa kaynak M ile aynı düğüm değildir.':meter.referencePin?' Açık renkli halka: siyah COM probunun M referansı ('+meter.referencePin+').':' Siyah COM probu kaynak M (0 V) klemensindedir; sensör pin 3 referans olarak işaretlenmez.')+' Bu eşleştirme sanaldır; gerçek ölçümde uygun M12 ölçüm adaptörü veya erişilebilir klemens kullanılır. Enerjili konnektörün çıplak pinlerine prob sokma.</p>':'';
+ return h+'</svg><p>M12 A erkek sensör yüzü, anahtar üstte: 2–1 / 3–4 (ifm çizimi). Kablo dişi yüzünde yatay ayna görüntüsü oluşur. Gövdeye göre açısal konum ve montaj geometrisi temsili.</p>'+probeNote+atlasSocketView(k,edges,meter);
+}
+// Approximate read-off from ifm O5H500-00 EN-GB 13.04.2023 p.4, white background only.
+ // These are educational graph estimates, not certified minimum clearances.
+function atlasBackgroundEstimate(distance,reflection,gap){
+ const limit=atlasDiffuseRange(reflection);
+ const points=reflection===.06?[[50,3],[200,4],[400,8],[600,28]]:reflection===.18?[[50,3],[200,4],[400,7],[600,19],[800,55],[900,85]]:[[50,3],[200,3],[400,5],[600,15],[800,30],[1000,50],[1200,83],[1400,120],[1600,150],[1800,180]];
+ if(!Number.isFinite(distance)||!Number.isFinite(gap)||gap<0||distance<50||distance>limit)return {estimate:null,status:'outside'};
+ let i=1;while(i<points.length-1&&distance>points[i][0])i++;
+ const [x0,y0]=points[i-1],[x1,y1]=points[i],estimate=Math.round(y0+(y1-y0)*(distance-x0)/(x1-x0));
+ // Visual read-off tolerance, not a manufacturer tolerance specification.
+ const status=gap<Math.max(0,estimate-10)?'risk':gap>estimate+10?'above':'near';
+ return {estimate,status};
+}
+function atlasDiffuseRange(reflection){return ({0.9:1800,0.18:900,0.06:600}[reflection])??600;}
+function atlasOpticalState(k,p,factor,reflection,light,fault){
+ const blocked=p>=25&&p<=75, distance=5+p*.45, diffDistance=50+p*17.5;
+ const cap=k==='cap',beam=k==='beam',diff=k==='diff';
+ const capOn=distance<=20*factor,received=diff?diffDistance<=atlasDiffuseRange(reflection):!blocked;
+ const detected=cap?capOn:diff?received:blocked;
+ let q=cap?capOn:light?received:!received;
+ const circuit=beam?atlasBeamCircuit(fault,q):null;
+ if(beam){const actualReceived=circuit.tx&&!blocked;q=circuit.rx&&(light?actualReceived:!actualReceived);}
+ return {blocked,distance,diffDistance,capOn,received,detected,q,circuit,diffLimit:atlasDiffuseRange(reflection)};
+}
+function atlasPositionCurve(k,p,factor,reflection,light,fault){
+ const at=n=>atlasOpticalState(k,n,factor,reflection,light,fault);
+ const current=at(p),valid=!current.circuit||current.circuit.valid;
+ if(!valid)return '';
+ const x=n=>22+1.96*n,y=q=>q?12:40;
+ const threshold=k==='cap'?(20*factor-5)/.45:k==='diff'?(atlasDiffuseRange(reflection)-50)/17.5:null;
+ const switches=k==='beam'||k==='retro'?[25,75]:threshold>0&&threshold<100?[threshold]:[];
+ let prev=at(0).q,d='M22 '+y(prev);
+ if(threshold===0){d+='V'+y(at(.00001).q);prev=at(.00001).q;}
+ for(const n of switches){const q=at(Math.min(100,n+.00001)).q;d+='H'+x(n).toFixed(4);if(q!==prev)d+='V'+y(q);prev=q;}
+ d+='H218';
+ return '<svg viewBox="0 0 240 66" role="img" aria-label="Konuma göre sayısal çıkış; zaman grafiği değildir"><path d="M22 8V43H218" stroke="#81919b" fill="none"/><path data-position-curve="'+k+'" d="'+d+'" stroke="#198477" stroke-width="2" fill="none"/><path data-position-cursor="'+p+'" d="M'+x(p)+' 8V43" stroke="#d18e39" stroke-dasharray="3 2"/><circle data-position-output="'+Number(current.q)+'" cx="'+x(p)+'" cy="'+y(current.q)+'" r="3.5" fill="#d18e39"/>'+txt(9,15,'1',9)+txt(9,43,'0',9)+txt(22,54,'0',9)+txt(218,54,'100',9)+txt(120,64,'Hedef konumu · zaman değil',9)+'</svg>';
+}
+const atlasPracticeCases={
+ 'cap-pvc':{k:'cap',p:0,material:'pvc',surface:'white',light:'light',fault:'none',ask:'q',question:'PVC hedef 5 mm uzakta. Bu eğitim modelinde Q çıkışı aktif mi?',why:'PVC için örnek eşik 4 mm; 5 mm bu eşiğin dışında.'},
+ 'beam-box':{k:'beam',p:50,material:'metal',surface:'white',light:'dark',fault:'none',ask:'q',question:'Kutu ışını kesiyor. Karanlıkta ON seçili. Alıcının Q çıkışı ne olur?',why:'Karanlıkta ON modunda ışık kesilince alıcı çıkışı aktif olur.'},
+ 'retro-clear':{k:'retro',p:0,material:'metal',surface:'white',light:'light',fault:'none',ask:'q',question:'Reflektörün önü açık. Aydınlıkta ON seçili. Q çıkışı ne olur?',why:'Reflektörden dönen ışık alıcıya ulaştığında Q aktif olur.'},
+ 'diff-black':{k:'diff',p:50,material:'metal',surface:'black',light:'light',fault:'none',ask:'q',question:'Siyah hedef 925 mm uzakta. Aydınlıkta ON modunda Q ne olur?',why:'Siyah hedef için 600 mm katalog üst sınırı bu örnekte aşılmıştır.'},
+ 'beam-open':{k:'beam',p:50,material:'metal',surface:'white',light:'dark',fault:'q-open',ask:'load',question:'Kutu ışını kesiyor ve alıcının Q kablosu kopuk. PLC giriş yükünden akım geçer mi?',why:'Alıcı Q aktif olabilir; kopuk kablo akım yolunu tamamlamaz.'}
+};
+function atlasPracticeQuestion(){
+ const c=atlasPracticeCases[val('atlas-practice')];
+ out('atlas-practice-question',c?c.question:'Durum seç.');
+ $('atlas-practice-answer').value='';
+ out('atlas-practice-result','');
+}
+function atlasPracticeApply(){
+ const c=atlasPracticeCases[val('atlas-practice')],answer=val('atlas-practice-answer');
+ if(!c||!['0','1'].includes(answer)){out('atlas-practice-result','Önce bir tahmin seç.');return;}
+ for(const [id,value] of Object.entries({'atlas-pos':c.p,'atlas-material':c.material,'atlas-reflect':c.surface,'atlas-light':c.light,'atlas-beam-fault':c.fault,'atlas-background-gap':250,'atlas-single-fault':'none'}))$(id).value=String(value);
+ atlasRender();
+ const factor={metal:1,water:1,glass:.4,pvc:.2}[c.material],reflection={white:.9,grey:.18,black:.06}[c.surface];
+ const s=atlasOpticalState(c.k,c.p,factor,reflection,c.light==='light',c.fault);
+ const actual=Number(c.ask==='load'?s.q&&s.circuit.rx&&s.circuit.wire:s.q);
+ out('atlas-practice-result',(Number(answer)===actual?'Doğru tahmin! ':'Bir daha düşün. ')+(c.ask==='load'?'Yük akımı: ':'Q: ')+actual+'. '+c.why+' Aşağıdaki ilgili deneyin LED, şema ve ölçüm bölümünü karşılaştır.');
+}
+const atlasDiagnosisPoints=['supply','pin1','pin3','across','q','plc'];
+const atlasDiagnosisLabels=['Kaynak +24 V','Sensör L+ (pin 1)','Sensör M (pin 3)','Sensörün iki besleme ucu','Sensör Q (pin 4)','PLC girişi'];
+function atlasDiagnosisNext(){
+ const i=atlasDiagnosisPoints.indexOf(val('atlas-single-meter'));
+ $('atlas-single-meter').value=atlasDiagnosisPoints[i===atlasDiagnosisPoints.length-1?0:i+1];
+ atlasRender();
+}
+function atlasDiagnosisGuide(k,state,meter){
+ if(!meter||k==='beam')return '';
+ const i=atlasDiagnosisPoints.indexOf(meter.point);
+ if(i<0)return '';
+ const label=atlasDiagnosisLabels[i],value=meter.n.v;
+ const hints=[
+ 'Önce kaynağın gerilimini kontrol et. Bu ölçüm yalnız kaynağı doğrular.',
+ value===24?'L+ ucu kaynak M’ye göre 24 V. M hattının sağlam olduğunu henüz bilmiyoruz.':'L+ ucunda kesin değer yok. Kahverengi kabloyu enerji kesikken kontrol et.',
+ value===0?'M ucu kaynak M ile aynı gerilimde. Bu ideal modelde dönüş bağlı.':'M ucunun gerilimi belirsiz. Mavi kablonun bağlantısını enerji kesikken kontrol et.',
+ value===24?'Sensörün iki besleme ucu arasında ideal 24 V var. Şimdi Q çıkışına geç.':'Besleme uçları arasındaki gerilim doğrulanamadı. Önce L+ ve M bağlantılarını incele.',
+ value===null?'Q ucunun gerilimi bilinmiyor. Besleme ve yük bağlantısını kontrol et.':value===24?'Q aktif. Aynı gerilimin PLC tarafına ulaşıp ulaşmadığını kontrol et.':'Q pasif. Hedef ve çıkış modunu kontrol et; tek başına arıza kanıtı değildir.',
+ value===null?'PLC giriş gerilimi bu modelde belirsiz. Önce besleme bağlantılarını kontrol et.':!state.singleWire?'Q kablosu kopuk; PLC girişindeki ideal 0 V sensör çıkışının pasif olduğunu kanıtlamaz.':value===24?'İdeal modelde aktif çıkış PLC girişine ulaşıyor.':'İdeal modelde PLC girişi 0 V. Hedef ve Q durumunu karşılaştır.'
+ ];
+ const stages=atlasDiagnosisLabels.map((name,j)=>'<span data-diagnosis-stage="'+j+'" data-selected="'+Number(i===j)+'" style="display:inline-block;padding:.3rem .45rem;margin:.12rem;border:1px solid #8399a7;border-radius:5px;'+(i===j?'font-weight:bold;border-width:2px;':'')+'">'+(j+1)+'. '+name+'</span>').join('');
+ return '<div data-diagnosis-guide="'+k+'" data-diagnosis-point="'+meter.point+'" data-diagnosis-index="'+i+'" style="border:1px solid #8399a7;border-radius:8px;padding:.55rem"><h4>Arızayı adım adım bul</h4>'+stages+'<p><b>'+label+': '+(value===null?'Belirsiz':value+' V')+'</b></p><p data-diagnosis-hint="'+i+'">'+hints[i]+'</p><p>Önce tahmin et, sonra şemadaki probları ve voltmetreyi karşılaştır. Bağlantıyı değiştirmeden önce enerjiyi kes. Gerçek ölçümde öğretmen gözetimi ve uygun ölçüm adaptörü gerekir.</p></div>';
+}
+function atlasStudentLesson(k,s,light,fault,bg){
+ const {detected,q,circuit,blocked}=s;
+ const kind={
+ cap:['Su seviyesini veya plastik parçayı temassız fark etmek.','Yakındaki madde elektrik alanını değiştirir.','Metal ve PVC seç; hedefi aynı yerde tut. Çıkış değişebilir. Eğitim eşikleri gerçek ayar değildir.'],
+ beam:['Konveyörden geçen kutuyu saymak.','Bir taraftan gönderilen ışık karşıdaki alıcıya ulaşır. Kutu araya girince ışık kesilir.','Hedefi 0, sonra 50 konumuna getir. Sağlam bağlantıda çıkış modunu değiştir ve Q’yu izle.'],
+ retro:['Konveyörde tek taraftan kutu algılamak.','Reflektör ışığı aynı sensöre geri gönderir. Kutu bu yolu keser.','Hedefi ışın yoluna sok. Dönüş ışığını ve LED’i izle.'],
+ diff:['Bir parçanın sensörün önünde bulunup bulunmadığını anlamak.','Sensör ışık gönderir; parçadan dönen ışığı değerlendirir.','Konumu 50 yap; beyaz ve siyah hedefi karşılaştır. Arka planı yaklaştır, ayrım uyarısını oku.']
+ }[k];
+ const optical=k!=='cap',beam=k==='beam',valid=beam?circuit.valid:s.singleWire&&s.singlePower;
+ const lightState=beam?circuit.tx?(blocked?'kesildi':'ulaşıyor'):'verici beslemesiz':k==='retro'?(blocked?'kesildi':'geri ulaşıyor'):detected?'algılama yeterli':'algılama yetersiz';
+ const physical=!beam&&!s.singlePower?'sensör beslemesiz; aktif algılama yok':optical?lightState:(detected?'eğitim eşiği aşıldı':'eğitim eşiği aşılmadı');
+ const qState=(beam&&!circuit.rx||!beam&&!s.singlePower)?'beslemesiz':q?'1 · aktif':'0 · pasif';
+ const load=(beam&&!circuit.rx||!beam&&!s.singlePower)?'enerjisiz':(beam&&!circuit.wire||!beam&&!s.singleWire)?'akım yok (Q kopuk)':q?'akım var':'akım yok';
+ const measure=valid?(q?'Yaklaşık 24 V':'Yaklaşık 0 V'):'Geçerli sensör ölçümü değil';
+ const chain=[['Neden',physical],['Q çıkışı',qState],['PLC yükü',load]];
+ const causal='<div data-causal-chain="'+k+'" style="display:flex;flex-wrap:wrap;gap:.3rem;margin:.4rem 0">'+chain.map(([name,value],i)=>'<div data-causal-node="'+i+'" style="flex:1;min-width:75px;border:1px solid #8399a7;border-radius:5px;padding:.35rem"><b>'+name+'</b><div>'+value+'</div></div>').join('')+'</div>';
+ const diagnosis=beam?({
+ none:'Yeşil verici LED’i beslemeyi, sarı alıcı LED’i Q çıkışını gösterir. İkisi aynı şey değildir.',
+ 'tx-power':'Vericinin yeşil LED’i söner. Alıcı karanlıkta ON ise Q aktif olabilir. Önce vericinin pin 1 beslemesini kontrol et.',
+ 'rx-power':'Alıcı beslemesizdir. Işık gelse de çıkış güvenilir değildir. Önce alıcının pin 1 beslemesini kontrol et.',
+ 'q-open':'Alıcının Q LED’i yanabilir ama yükten akım geçmez. Alıcının pin 4 ile PLC girişi arasını kontrol et.'
+ }[fault]??'Bağlantıyı doğrula.'):!s.singleReturn?'M dönüşü kopuk: pin 1 kaynağa göre 24 V gösterebilir ama bu, sensörün beslendiğini kanıtlamaz. Siyah prob kaynak M’deyken pin 3’ü ölç; bağlantıyı enerjiyi keserek kontrol et.':!s.singlePower?'Önce besleme +24 V noktasını, sonra sensör pin 1 ucunu ölç. Kopuk uçta kesin gerilim bilinmez; bağlantıyı enerjiyi keserek kontrol et.':!s.singleWire?'Pin 4 ile PLC girişi arasındaki kabloyu kontrol et; enerji kesilmeden bağlantıyı değiştirme.':k==='diff'&&bg.status!=='above'?'Arka plan ayrımı belirsiz veya hedef aralık dışında olabilir. Nominal Q gerçek cihaz garantisi değildir.':'Önce 24 V beslemeyi, sonra pin 4 ile PLC girişini kontrol et.';
+ const mode=optical?(light?'Aydınlıkta ON: algılanan ışık Q’yu açar.':'Karanlıkta ON: algılanan ışık olmadığında Q açılır.'):'Bu örnekte hedef algılanınca PNP Q açılır.';
+ const item=(name,value,key)=>'<div style="margin:.35rem 0" data-student-stage="'+key+'"><b>'+name+':</b> '+value+'</div>';
+ return '<div class="atlas-student" style="margin:.65rem 0;padding:.65rem;border:1px solid #8399a7;border-radius:8px;line-height:1.5" data-student-lesson="'+k+'" data-student-valid="'+Number(valid)+'"><h4>Adım adım öğren</h4>'+item('1. Nerede kullanılır?',kind[0],'use')+item('2. Nasıl çalışır?',kind[1],'principle')+item('3. Nasıl bağlanır?',beam?'Verici ve alıcı: kahverengi pin 1 +24 V, mavi pin 3 M. Alıcının siyah pin 4 ucu PLC girişine, girişin ortak ucu M’ye.':'Kahverengi pin 1 +24 V, mavi pin 3 M, siyah pin 4 PLC girişine. PNP örneğinde girişin ortak ucu M’ye.','wire')+item('4. Şu anda ne oluyor?',(optical?'Işık: ':'Elektrik alanı: ')+physical+'. '+mode,'cause')+item('5. Sonucu izle','Q: '+qState+'; yük: '+load+'.','result')+item('6. Sanal ölçüm',measure+'. Voltmetre: siyah prob M, kırmızı prob PLC girişi. Sağlam devredeki ideal eğitim değeridir; gerçek gerilim ölçümü değildir.','measure')+item('7. Arıza kontrolü',diagnosis,'fault')+item('8. Sen dene',kind[2],'practice') +causal+'</div>';
+}
+function atlasO5Mechanical(){
+ const s=1.25,x=20,y=18,w=46.8*s,h=56*s,fx=110,fw=18.2*s;
+ const hole=(xx,yy)=>'<circle data-o5-mount-hole="5" cx="'+xx+'" cy="'+yy+'" r="'+(2.5*s)+'" fill="#26343d" stroke="#c5d0d6" stroke-width=".8"/>';
+ return '<svg viewBox="0 0 240 135" role="img" aria-label="O5H500 ölçülü yan ve ön görünüş" data-o5-mechanical="O5H500" data-height-mm="56" data-width-mm="18.2" data-depth-mm="46.8" data-overall-mm="70.3" data-hole-pitch-mm="25"><defs><linearGradient id="o5h-mech" x2="0" y2="1"><stop stop-color="#9aabb5"/><stop offset=".45" stop-color="#465963"/><stop offset="1" stop-color="#23323b"/></linearGradient></defs><rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="2" fill="url(#o5h-mech)" stroke="#54636e"/><rect x="'+x+'" y="'+y+'" width="8" height="'+h+'" fill="#a8b6be" stroke="#657782"/>'+hole(x+6.4*s,y+6*s)+hole(x+6.4*s,y+31*s)+'<path d="M36 70l16 16m-10 -16l16 16m-10 -16l16 16" stroke="#a2b1b9" stroke-width="1.2"/><rect x="27" y="'+(y+h)+'" width="15" height="'+(14.3*s)+'" rx="2" fill="#a6b4bd" stroke="#495b65"/><path d="M27 93h15m-15 4h15m-15 4h15" stroke="#52636e"/><rect x="'+fx+'" y="'+y+'" width="'+fw+'" height="'+h+'" rx="2" fill="#9aabb5" stroke="#43555f"/><rect x="'+(fx+3)+'" y="'+(y+3)+'" width="'+(fw-6)+'" height="'+(h-6)+'" rx="2" fill="#412c2c" stroke="#c6d2d8"/><circle cx="'+(fx+fw/2)+'" cy="'+(y+19.5*s)+'" r="5" fill="#80483a" stroke="#bf8e71"/><circle cx="'+(fx+fw/2)+'" cy="'+(y+37*s)+'" r="5" fill="#a95d41" stroke="#e1a67a"/><path d="M20 10H78.5 M20 7V13 M78.5 7V13 M110 10H132.75 M110 7V13 M132.75 7V13 M87 18V88 M84 18H90 M84 88H90" stroke="#728898" fill="none"/>'+txt(49,7,'46,8',8)+txt(121,7,'18,2',8)+txt(97,54,'56',8)+txt(49,121,'Yan görünüş',9)+txt(122,121,'Ön görünüş',9)+txt(188,30,'M12 × 1',9)+txt(188,47,'Delik Ø5',9)+txt(188,64,'Aks 25 mm',9)+txt(188,81,'Toplam 70,3 mm',9)+'</svg><p>O5H500: gövde 56 × 18,2 × 46,8 mm; konnektör dahil çizim yüksekliği 70,3 mm. İki montaj deliği Ø5, merkezler arası 25 mm. M5 vida için üretici en fazla 2 Nm belirtir. PA gövde, paslanmaz çerçeve, PMMA ön pencere. Ölçülü eğitim çizimidir; özgün STEP veya fotogerçekçi model değildir.</p>';
+}
+function atlasRetroMechanical(state){
+ const s=1.25,x=20,y=18,w=46.8*s,h=56*s,fx=110,fw=18.2*s,cx=fx+fw/2;
+ const emit=state.singlePower,receive=emit&&state.received;
+ const lens=(role,offset,active)=>'<g data-retro-mech-lens="'+role+'" data-center-mm="'+offset+'" data-active="'+Number(active)+'"><circle cx="'+cx+'" cy="'+(y+offset*s)+'" r="6" fill="#1e272b" stroke="#8d9ba4"/><circle cx="'+cx+'" cy="'+(y+offset*s)+'" r="4.5" fill="'+(active?'#bd603c':'#503c38')+'"/><path d="M'+(cx-2)+' '+(y+offset*s-2)+'q2 -2 4 0" stroke="#eac8b6" fill="none"/></g>';
+ const hole=(offset)=>'<circle data-retro-mount-hole="5" cx="'+(x+6.4*s)+'" cy="'+(y+offset*s)+'" r="'+(2.5*s)+'" fill="#26343d" stroke="#a9bac4"/>';
+ return '<svg viewBox="0 0 240 138" role="img" aria-label="O5P500 ölçülü ön ve yan görünüş" data-retro-mechanical="O5P500" data-height-mm="56" data-width-mm="18.2" data-depth-mm="46.8" data-overall-mm="70.3" data-hole-pitch-mm="25"><defs><linearGradient id="o5p-mech" x2="0" y2="1"><stop stop-color="#9eafb8"/><stop offset=".45" stop-color="#465963"/><stop offset="1" stop-color="#23323b"/></linearGradient></defs><rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="2" fill="url(#o5p-mech)" stroke="#52636e"/><rect x="'+x+'" y="'+y+'" width="8" height="'+h+'" fill="#a8b6be" stroke="#657782"/>'+hole(6)+hole(31)+'<path d="M36 70l16 16m-10 -16l16 16m-10 -16l16 16" stroke="#a2b1b9" stroke-width="1.2"/><rect x="27" y="88" width="15" height="17.875" rx="2" fill="#a6b4bd" stroke="#495b65"/><path d="M27 93h15m-15 4h15m-15 4h15" stroke="#52636e"/><rect x="'+fx+'" y="'+y+'" width="'+fw+'" height="'+h+'" rx="2" fill="#a5b3bc" stroke="#43555f"/><rect x="'+(fx+3)+'" y="'+(y+3)+'" width="'+(fw-6)+'" height="'+(h-6)+'" rx="2" fill="#412c2c" stroke="#c6d2d8"/>'+lens('receiver',17,receive)+lens('transmitter',36.5,emit)+'<rect x="'+(cx-7.5)+'" y="88" width="15" height="17.875" rx="2" fill="#a6b4bd" stroke="#495b65"/><path d="M20 10H78.5 M20 7V13 M78.5 7V13 M110 10H132.75 M110 7V13 M132.75 7V13 M87 18V88 M84 18H90 M84 88H90" stroke="#728898" fill="none"/>'+txt(49,7,'46,8',8)+txt(121,7,'18,2',8)+txt(97,54,'56',8)+txt(49,121,'Yan görünüş',9)+txt(122,121,'Ön görünüş',9)+'<path d="M132.75 39.25H145 M132.75 63.625H145" stroke="#8497a3"/>'+txt(189,42,'Alıcı · 17 mm',9)+txt(189,66,'Verici · 36,5 mm',9)+txt(189,84,'Delik Ø5 / 25 mm',8)+txt(189,101,'M12 × 1',9)+'</svg><p data-retro-mechanical-teaching="1">Üst mercek alıcıdır, alt mercek vericidir. Işık reflektörden geri döner; kutu araya girerse alıcıya ulaşmaz. Mercek işaretleri eğitim modelindeki optik durumu gösterir, gerçek mercek parlaklığını ölçmez. PA gövde, paslanmaz çelik çerçeve, PMMA pencere; M5 montaj vidası sıkma torku 2 Nm altında olmalıdır. Ölçülü temsili çizimdir; özgün CAD değildir.</p>';
+}
+function atlasBeamMechanical(state){
+ const c=state.circuit,s=1.25,y=23,h=56*s,w=18.2*s,axis=y+17*s,tx=c.tx,rx=c.rx,received=tx&&rx&&!state.blocked;
+ const body=(x,tag,active,on,role)=>{
+ const cx=x+w/2;
+ return '<g data-beam-mechanical="'+tag+'" data-height-mm="56" data-width-mm="18.2" data-depth-mm="46.8" data-overall-mm="70.3" data-powered="'+Number(active)+'"><rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="2" fill="url(#beam-mech-steel)" stroke="#53636d"/><rect x="'+(x+3)+'" y="'+(y+3)+'" width="'+(w-6)+'" height="'+(h-6)+'" rx="2" fill="#423535" stroke="#c6d2d8"/><path d="M'+(x+5)+' '+(y+6)+'v'+(h-12)+'" stroke="#d2bdb2" opacity=".5"/><circle data-beam-mech-axis="'+role+'" data-center-mm="17" data-active="'+Number(role==='emit'?tx:received)+'" cx="'+cx+'" cy="'+axis+'" r="4" fill="'+((role==='emit'?tx:received)?'#ed8052':'#6d6060')+'" stroke="#e5c9b8"/><rect x="'+(cx-7.5)+'" y="'+(y+h)+'" width="15" height="17.875" rx="2" fill="url(#beam-mech-steel)" stroke="#495b65"/><path d="M'+(cx-7.5)+' 98h15m-15 4h15m-15 4h15" stroke="#52636e"/><circle data-beam-mech-indicator="'+tag+'" data-role="'+(role==='emit'?'power':'output')+'" data-on="'+Number(on)+'" cx="'+cx+'" cy="14" r="3.8" fill="'+(on?(role==='emit'?'#39c87b':'#ffcf48'):'#65747c')+'" stroke="#53636d"/>'+txt(cx,7,tag,9)+'</g>';
+ };
+ const end=state.blocked?120:188.625;
+ return '<svg viewBox="0 0 240 137" role="img" aria-label="O5S500 ve O5E500 ölçülü ön yüzleri ve ortak optik eksen" data-beam-mech-layout="front-pair" data-axis-offset-mm="17" data-distance-scaled="0"><defs><linearGradient id="beam-mech-steel" x2="0" y2="1"><stop stop-color="#e1e9ed"/><stop offset=".35" stop-color="#899ba7"/><stop offset=".65" stop-color="#becbd2"/><stop offset="1" stop-color="#536570"/></linearGradient></defs>'+body(40,'O5S500',tx,tx,'emit')+body(177.25,'O5E500',rx,rx&&state.q,'receive')+'<path d="M51.375 '+axis+'H188.625" stroke="#718493" stroke-dasharray="2 4" opacity=".55"/>'+(tx?'<path data-beam-mech-ray="1" d="M51.375 '+axis+'H'+end+'" stroke="#e96539" stroke-width="2" stroke-dasharray="5 3" fill="none"><animate attributeName="stroke-dashoffset" from="8" to="0" dur=".45s" repeatCount="indefinite"/></path>':'')+(state.blocked?'<rect data-beam-mech-obstacle="1" x="120" y="32" width="15" height="35" rx="2" fill="#788b95" stroke="#53636d"/>':'')+txt(120,78,'Optik eksen: 17 mm',9)+txt(120,90,'Gövde: 56 × 18,2 × 46,8 mm',9)+txt(120,122,'M12 × 1 · mesafe temsili',9)+txt(120,133,'LED göstergeleri ayrı şema işaretleridir',8)+'</svg><p data-beam-mechanical-teaching="1">İki sensörün optik ekseni üst kenardan 17 mm aşağıdadır; birbirlerine bakacak şekilde hizalanır. Ön yüzler burada karşılaştırma amacıyla yan yana gösterilir. Yeşil gösterge vericinin beslendiğini, sarı gösterge alıcının Q çıkışını anlatır. Işık ulaşsa bile alıcı beslemesizse Q doğrulanamaz. Gövde oranları üretici çizimine dayanır; mercek merkez işareti ve LED yerleşimi öğretim amaçlıdır. Özgün CAD değildir.</p>';
+}
+function atlasAdvanced(k,p,metal){
+ const cap=k==='cap',beam=k==='beam',retro=k==='retro',diff=k==='diff';
+ const material=$('atlas-material').value,light=$('atlas-light').value==='light';
+ const factor={metal:1,water:1,glass:.4,pvc:.2}[material]??.2;
+ const reflection={white:.9,grey:.18,black:.06}[$('atlas-reflect').value]??.9;
+ const fault=$('atlas-beam-fault').value;const state=atlasOpticalState(k,p,factor,reflection,light,fault);state.singleWire=beam||val('atlas-single-fault')!=='q-open';state.singlePlus=beam||val('atlas-single-fault')!=='power-open';state.singleReturn=beam||val('atlas-single-fault')!=='m-open';state.singlePower=state.singlePlus&&state.singleReturn;if(!state.singlePower)state.q=false;const {blocked,distance,diffDistance,capOn,received,detected,q,circuit,diffLimit}=state;
+ const model=cap?'KI5082':beam?'O5S500 / O5E500':retro?'O5P500':'O5H500';
+ const bodyColor=material==='metal'?'#aebdc5':material==='water'?'#69b9dc':material==='glass'?'#b4d9db':'#cba879';
+ let v='<defs><linearGradient id="metal-'+k+'" x2="0" y2="1"><stop stop-color="#e8eff2"/><stop offset=".22" stop-color="#8d9aa3"/><stop offset=".42" stop-color="#d7e0e4"/><stop offset=".68" stop-color="#697983"/><stop offset="1" stop-color="#394952"/></linearGradient><radialGradient id="glass-'+k+'"><stop stop-color="#fff1c7"/><stop offset=".32" stop-color="#df8759"/><stop offset=".7" stop-color="#762c28"/><stop offset="1" stop-color="#281c24"/></radialGradient><linearGradient id="body-'+k+'" x2="0" y2="1"><stop stop-color="#9bacb7"/><stop offset=".45" stop-color="#394a55"/><stop offset="1" stop-color="#182934"/></linearGradient><linearGradient id="lens-'+k+'"><stop stop-color="#772c24"/><stop offset=".5" stop-color="#ffb77b"/><stop offset="1" stop-color="#561d21"/></linearGradient></defs>';
+ const box=(x,y,w,h,tag)=>{
+ const tx=tag==='O5S500',powered=tx?circuit.tx:tag==='O5E500'?circuit.rx:state.singlePower,on=powered&&(tx||q),role=tx?'power':'output';
+ return '<g data-device="'+tag+'" data-surface="representational-PA-steel" data-device-powered="'+Number(powered)+'"><ellipse cx="'+(x+w/2+3)+'" cy="'+(y+h+4)+'" rx="'+(w/2+3)+'" ry="3" fill="#12202b" opacity=".22"/><path d="M'+x+' '+y+'l9 -7h'+w+'l-9 7z" fill="url(#metal-'+k+')"/><path d="M'+(x+w)+' '+y+'l9 -7v'+h+'l-9 7z" fill="#263741"/><rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="4" fill="url(#body-'+k+')" stroke="#14252f"/><path d="M'+(x+4)+' '+(y+4)+'h'+(w-8)+' M'+(x+3)+' '+(y+8)+'v'+(h-14)+'" stroke="#c6d2d9" opacity=".55" fill="none"/><path d="M'+(x+5)+' '+(y+h-4)+'h'+(w-10)+'" stroke="#10212b" stroke-width="2"/><rect x="'+(x+5)+'" y="'+(y+14)+'" width="18" height="12" rx="1.5" fill="#c5d0d5" opacity=".9"/>'+txt(x+14,y+22,tag.replace('O5','O5'),5)+'<circle cx="'+(x+w-9)+'" cy="'+(y+9)+'" r="5" fill="#1c2a31" stroke="#8a9ca4"/><circle data-status-led="'+tag+'" data-led-role="'+role+'" data-led-on="'+Number(on)+'" cx="'+(x+w-9)+'" cy="'+(y+9)+'" r="3.5" fill="'+(on?(tx?'#49d38a':'#ffcf48'):'#48565b')+'"/>'+(on?'<circle cx="'+(x+w-9)+'" cy="'+(y+9)+'" r="6" fill="none" stroke="'+(tx?'#49d38a':'#ffcf48')+'" opacity=".35"/>':'')+'</g>';
+ };
+ const optic=(x,y,r,role,active)=>'<g data-optic="'+role+'" data-optic-active="'+Number(active)+'"><circle cx="'+x+'" cy="'+y+'" r="'+(r+1)+'" fill="#19272e" stroke="#84949d" stroke-width=".8"/><circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="url(#'+(role==='emit'?'glass':'lens')+'-'+k+')" stroke="#24323c"/><path d="M'+(x-r*.55)+' '+(y-r*.35)+'q'+(r*.5)+' '+(-r*.65)+' '+r+' '+(-r*.15)+'" fill="none" stroke="#f5e5d5" stroke-width=".8" opacity=".6"/>'+(active?'<circle cx="'+x+'" cy="'+y+'" r="2" fill="'+(role==='emit'?'#ffb17a':'#ffe1a4')+'"/>':'')+'</g>';
+ const ray=(x1,y1,x2,y2,kind)=>'<path data-ray="'+kind+'" d="M'+x1+' '+y1+'L'+x2+' '+y2+'" stroke="#f05b34" stroke-width="2.5" fill="none" stroke-dasharray="6 3"><animate attributeName="stroke-dashoffset" from="9" to="0" dur=".45s" repeatCount="indefinite"/></path>';
+ const target=(x,y,w,h,c)=>'<g data-target="'+k+'"><path d="M'+x+' '+y+'l8 -5h'+w+'l-8 5z" fill="'+c+'" opacity=".75"/><rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="2" fill="'+c+'" stroke="#71808a"/><path d="M'+(x+w)+' '+y+'l8 -5v'+h+'l-8 5z" fill="#394650" opacity=".5"/></g>';
+ if(cap){
+  v+='<g data-device="KI5082" data-body-material="PBT" data-device-powered="'+Number(state.singlePower)+'" data-nominal-length-mm="90" data-thread-mm="30" data-thread-pitch-mm="1.5" data-body-length-mm="80" data-thread-length-mm="61" data-nut-material="PA" data-nut-width-mm="36" data-nut-thickness-mm="5" data-mounting="non-flush"><rect x="5" y="52" width="10" height="12" rx="2" fill="url(#metal-cap)" stroke="#4e606a"/><defs><linearGradient id="ki-pbt" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#e1c679"/><stop offset=".24" stop-color="#b99b50"/><stop offset=".62" stop-color="#a28543"/><stop offset="1" stop-color="#75602d"/></linearGradient><linearGradient id="ki-pa" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#c4ad6d"/><stop offset=".4" stop-color="#9f8548"/><stop offset="1" stop-color="#69542a"/></linearGradient></defs><rect data-cap-part="pbt-housing" x="15" y="43" width="80" height="30" rx="3" fill="url(#ki-pbt)" stroke="#75602d"/><rect x="17" y="44" width="76" height="6" rx="2" fill="#f5d889" opacity=".6"/><rect x="17" y="66" width="76" height="6" rx="2" fill="#54451e" opacity=".4"/><rect data-status-led="KI5082" data-led-role="output" data-led-on="'+Number(state.singlePower&&q)+'" x="15" y="43" width="4" height="30" fill="'+(q?'#ffcf48':'#b09b63')+'"/><rect data-cap-part="teach-buttons" data-material="TPE-U" x="23" y="48" width="10" height="20" rx="3" fill="#534a35" stroke="#b79f62"/><circle cx="28" cy="54" r="2.6" fill="#b3b5b4"/><circle cx="28" cy="62" r="2.6" fill="#b3b5b4"/><path d="M27 54h2m-1 -1v2m-1 7h2" stroke="#4d5558" stroke-width=".7"/>';
+  for(let t=34;t<94;t+=1.5)v+='<path data-cap-thread="1" d="M'+t+' 44v28" stroke="#6a582e" opacity=".45"/><path d="M'+(t+.55)+' 44v28" stroke="#e0c580" opacity=".3"/>';
+  for(const t of [54,59])v+='<g data-cap-nut="PA"><path data-locknut="true" d="M'+t+' 43l1 -3h3l1 3v30l-1 3h-3l-1 -3z" fill="url(#ki-pa)" stroke="#635128" stroke-width=".6"/><path d="M'+t+' 49h5m-5 18h5" stroke="#e5c989" opacity=".7"/></g>';
+  v+='<ellipse data-cap-part="sensing-face" cx="94" cy="58" rx="3" ry="15" fill="#dbc075" stroke="#80672f"/><path d="M95 47q2 11 0 22" stroke="#f5de9d" opacity=".8" fill="none"/></g>';v+='<path data-cap-dimension="overall-90" d="M5 21H95 M5 18V24 M95 18V24" stroke="#526b7a" fill="none"/>'+txt(50,17,'90 mm',9)+'<path data-cap-dimension="thread-61" d="M34 33H95 M34 30V36 M95 30V36" stroke="#526b7a" fill="none"/>'+txt(64,29,'61 mm diş',8);
+  const x=97+distance; for(let r of (state.singlePower?[13,25,38]:[]))v+='<path data-field="capacitive" d="M97 '+(58-r*.55)+' Q'+(97+r*(.8+factor))+' 58 97 '+(58+r*.55)+'" fill="none" stroke="#15998c" stroke-width="1.6" opacity="'+(capOn?.9:.45)+'"/>';
+  v+=target(x,34,23,48,bodyColor);
+ if(material==='water')v+='<g data-material-detail="water"><rect x="'+(x+3)+'" y="42" width="17" height="36" rx="2" fill="#479bc3" opacity=".65"/><path d="M'+(x+3)+' 42q4 -3 8 0t9 0" stroke="#d2f0ff" fill="none"/></g>';
+ if(material==='glass')v+='<path data-material-detail="glass" d="M'+(x+3)+' 77l15 -39m-11 39l15 -39" stroke="#e7f8ff" stroke-width="1.4" opacity=".8"/>';
+ if(material==='metal')v+='<path data-material-detail="metal" d="M'+(x+3)+' 37h17m-17 3h17m-17 3h17" stroke="#edf1f4" opacity=".7"/>';
+ if(material==='pvc')v+='<path data-material-detail="pvc" d="M'+(x+3)+' 37h17v40" stroke="#efe1c2" opacity=".6" fill="none"/>';
+ v+='<path data-cap-gap-mm="'+distance.toFixed(1)+'" d="M97 88H'+x+' M97 85V91 M'+x+' 85V91" stroke="#526b7a" stroke-width="1.2" fill="none"/>'+txt(120,100,distance.toFixed(1)+' mm · '+({metal:'metal',water:'su',glass:'cam',pvc:'PVC'}[material]??material),10);
+ }else{
+  v+=box(12,29,43,49,beam?'O5S500':model)+optic(53,55,8,'emit',beam?circuit.tx:state.singlePower);
+  if(!beam)v+=optic(53,39,6,'receive',state.singlePower&&received);
+  if(beam||retro){
+   const y=72-p*.68,x=116;v+=target(x,y,22,34,'#788b95');
+   if(beam)v+=box(185,29,43,49,'O5E500')+optic(193,55,8,'receive',circuit.rx&&circuit.tx&&!blocked);
+   else {
+   v+='<defs><radialGradient id="reflector-rim"><stop stop-color="#eef4f8"/><stop offset=".8" stop-color="#a1b1bd"/><stop offset="1" stop-color="#536672"/></radialGradient><pattern id="reflector-prisms" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M0 0H7L3.5 7Z" fill="#dbe4e9" stroke="#8597a6" stroke-width=".4"/><path d="M0 7L3.5 0 7 7Z" fill="#aebfc9" stroke="#f8fafc" stroke-width=".4"/></pattern></defs><g data-device="reflector" data-model="E20005" data-outer-dia-mm="84" data-active-dia-mm="80" data-depth-mm="7.7"><ellipse cx="208" cy="55" rx="13" ry="30" fill="#43545f" stroke="#293c46"/><ellipse cx="207" cy="55" rx="13" ry="30" fill="url(#reflector-rim)" stroke="#657985"/><ellipse cx="207" cy="55" rx="12.38" ry="28.57" fill="url(#reflector-prisms)" stroke="#a4b4be"/><ellipse data-mount-hole-mm="4" cx="207" cy="55" rx="1.2" ry="1.5" fill="#344650" stroke="#c8d1d5"/>'+txt(207,19,'E20005',8)+'</g>';
+   }
+   if(beam?circuit.tx:state.singlePower)v+=ray(53,55,blocked?x:(beam?193:194),55,'outgoing');
+   if(retro&&!blocked&&state.singlePower)v+='<path data-ray="return" data-optical-model="shared-external-axis" d="M194 55H76L53 39" stroke="#f05b34" stroke-width="2.5" fill="none" stroke-dasharray="3 6"><animate attributeName="stroke-dashoffset" from="0" to="9" dur=".45s" repeatCount="indefinite"/></path>';
+   if(retro)v+='<g data-lens-role="receiver"><circle cx="53" cy="39" r="2" fill="'+(received&&state.singlePower?'#ffe1a4':'#6e5151')+'"/>'+txt(34,22,'Alıcı',8)+'</g><g data-lens-role="transmitter">'+txt(35,87,'Verici',8)+'</g>';
+   v+=txt(120,100,!state.singlePower?'Sensör beslemesiz':beam&&!circuit.tx?'Verici enerjisiz':blocked?'Işık kesildi':'Işık alıcıya ulaşıyor',10);
+  }else{
+   const x=78+p*.90,gap=num('atlas-background-gap'),bg=atlasBackgroundEstimate(diffDistance,reflection,gap);
+   const bx=x+27+gap*.12;
+   v+='<g data-background="white" data-background-mode="illustrative" data-bg-gap-mm="'+gap+'" data-bg-status="'+bg.status+'"><path d="M'+(bx+6)+' 25l5 -4v66l-5 4z" fill="#bcc6cc"/><rect x="'+bx+'" y="25" width="6" height="66" fill="#e9edf0" stroke="#8c9ba4"/>'+txt(Math.min(216,bx),17,'Arka plan',8)+'</g>';
+   v+='<path data-bg-dimension="front-plane" d="M'+x+' 91H'+bx+' M'+x+' 88V94 M'+bx+' 88V94" stroke="#526b7a" fill="none"/>';
+   v+=target(x,30,25,55,reflection===.9?'#e7e6dd':reflection===.18?'#8b9299':'#23292d')+(state.singlePower?ray(53,55,x,55,'outgoing'):'');
+   if(received&&state.singlePower)v+=ray(x,55,53,39,'return');
+   else if(state.singlePower)v+='<path data-ray="weak-or-rejected" d="M'+x+' 55L53 39" stroke="#b17564" stroke-width="1.3" stroke-dasharray="2 5" opacity=".6" fill="none"/>';
+   v+=txt(120,100,Math.round(diffDistance)+' mm · '+(!state.singlePower?'beslemesiz':received?'algılama bölgesinde':'algılama bölgesi dışında'),10);
+  }
+ }
+ if(beam){
+ const shell=(x,d)=>'<g data-shell="'+d+'"><rect data-optical-frame="upper" x="'+x+'" y="30" width="12" height="16" rx="2" fill="#aab4be" stroke="#e8edf0"/><rect data-optical-frame="lower" x="'+x+'" y="64" width="12" height="13" rx="2" fill="#aab4be" stroke="#e8edf0"/><path d="M'+(x+2)+' 33v10 M'+(x+2)+' 67v7" stroke="#e7edf0" stroke-width="2"/><rect x="'+(x-16)+'" y="78" width="12" height="11" rx="2" fill="#929fa9" stroke="#2d3f49"/><path d="M'+(x-16)+' 81h12m-12 3h12m-12 3h12" stroke="#40535f"/></g>';
+ v+=shell(47,'TX')+shell(190,'RX');
+ v+=txt(33,22,'Verici',9)+txt(211,22,'Alıcı',9);
+ }
+ v+=txt(120,116,!state.singlePower?'Sensör beslemesiz · Q belirsiz':beam&&!circuit.valid?'PLC: deney kabulü geçersiz':'Q = '+(q?'1':'0')+' · '+(detected?'Hedef algılandı':'Hedef algılanmadı'),10);
+ const pin=cap?'M12 A: 1 L+, 3 L−, 4 OUT / IO-Link; 2 bağlantı çiziminde kullanılmıyor. PNP/NPN otomatik yük algılama; burada PNP örneği. M30 × 1,5 / 90 mm; PBT gövde, TPE-U tuşlar, PC LED penceresi. 20 mm nominal mesafe, eğitim eşiği temsili.':beam?'O5S500 verici: 1 L+, 3 M; O5E500 alıcı: 1 L+, 3 M, 4 PNP Q. 10–36 V DC; örnek 24 V. Pin 2 ve verici pin 4 bağlantı çiziminde kullanılmıyor. 56 × 18,2 × 46,8 mm gövde; PA, paslanmaz çelik çerçeve, PMMA.':'M12 A: 1 L+, 3 L−, 4 PNP Q; 2 bağlantı çiziminde kullanılmıyor.';
+ const signal='<svg viewBox="0 0 240 43" role="img" aria-label="Anlık çıkış"><path d="M12 34H228 M12 7V34" stroke="#81919b" fill="none"/><path data-q="'+(q?1:0)+'" d="M24 '+(q?10:30)+'H214" stroke="'+(q?'#168078':'#647581')+'" stroke-width="3"/>'+txt(120,9,q?'Q 1':'Q 0',9)+'</svg>';
+ const edges=beam?circuit.edges:[{d:'S',n:'1',net:'L+',connected:state.singlePlus},{d:'S',n:'4',net:'Q',connected:state.singleWire},{d:'S',n:'3',net:'M',connected:state.singleReturn}];const meter=beam?atlasBeamMeter(circuit,q,val('atlas-meter-point')):val('atlas-single-meter')==='off'?null:atlasBeamMeter({rx:state.singlePower,tx:state.singlePower,wire:state.singleWire,plus:state.singlePlus,returnConnected:state.singleReturn},q,val('atlas-single-meter'),k);const connector=atlasConnectorView(k,edges,q,!beam||circuit.valid,meter);let wiring=beam?atlasBeamWiring(circuit,q,meter):'<svg viewBox="0 0 240 65" role="img" aria-label="PNP bağlantı örneği"><rect x="9" y="6" width="56" height="50" rx="4" fill="#465967"/>'+edges.map(({n,net})=>[n,{1:15,4:32,3:50}[n],{"L+":"#995830",Q:"#222b32",M:"#2579bd"}[net],net==="M"?"L−":net]).map(([n,y,c,l])=>'<circle data-atlas-pin="'+n+'" cx="65" cy="'+y+'" r="3" fill="'+c+'"/><path d="'+(n==='1'&&!state.singlePlus?'M65 15H135 M145 15H218':n==='3'&&!state.singleReturn?'M65 50H110 M120 50H218':n==='4'&&!state.singleWire?'M65 32H110 M120 32H165':'M65 '+y+'H'+(n==='4'?165:218))+'" stroke="'+c+'" stroke-width="2"/>'+txt(53,y+3,n,9)+(n==='4'?txt(140,y-4,'Q',9):txt(229,y+3,l,9))).join('')+'<rect x="157" y="36" width="16" height="9" fill="#e2e8eb" stroke="#465967"/><path d="M165 32V36 M165 45V50" stroke="#263742" stroke-width="2"/><circle cx="165" cy="50" r="2.5" fill="#2579bd"/>'+ (q&&state.singleWire?'<path data-atlas-load-current="Q" d="M65 32H165V36 M165 45V50H218" stroke="#ef9a28" stroke-width="2" stroke-dasharray="4 4" fill="none"><animate attributeName="stroke-dashoffset" from="8" to="0" dur=".5s" repeatCount="indefinite"/></path>':'')+'</svg>';
+ if(!beam){const faultMark=!state.singleReturn?'<path data-single-break="M" d="M111 46l8 8m0 -8l-8 8" stroke="#d84c3e" stroke-width="2"/>':!state.singlePlus?'<path data-single-break="L+" d="M136 11l8 8m0 -8l-8 8" stroke="#d84c3e" stroke-width="2"/>':state.singleWire?'':'<path data-single-break="Q" d="M111 28l8 8m0 -8l-8 8" stroke="#d84c3e" stroke-width="2"/>';const probes=meter?'<circle data-single-probe="red" data-probe-point="'+meter.point+'" cx="'+meter.n.x+'" cy="'+meter.n.y+'" r="5.5" stroke="#d44a38" stroke-width="2" fill="none"/><circle data-single-probe="black" cx="'+(meter.point==='across'?65:218)+'" cy="50" r="5.5" stroke="#26333d" stroke-width="2" fill="none"/>':'';wiring=wiring.replace('</svg>',faultMark+probes+'</svg>');}
+ const gap=num('atlas-background-gap'),bg=atlasBackgroundEstimate(diffDistance,reflection,gap);const backgroundNote=diff?'<p data-bg-estimate="'+(bg.estimate??'outside')+'" data-bg-assessment="'+bg.status+'">Beyaz arka plan · hedef ön yüzü–arka plan: '+gap+' mm. '+(bg.estimate===null?'Hedef katalog aralığı dışında; eğri tahmini yapılmaz.':'Üretici eğrisinden yaklaşık '+bg.estimate+' mm; '+({risk:'ayrım yetersiz olabilir',near:'sınır bölgesi; sonuç belirsiz',above:'örnek ayrım, yaklaşık eğrinin üzerinde'}[bg.status])+'.')+' Q, nominal hedef algılama modelidir; bu değerlendirme gerçek çıkışı garanti etmez. Çizim ölçekli değildir.</p>':'';const teaching=cap?'<p data-cap-mechanical-teaching="1">M30 × 1,5: gövde çapı 30 mm, diş adımı 1,5 mm. İki PA somun, sensörü yerinde tutar; algılama yapmaz. KI5082 gömme montaj için değildir; algılama yüzünü çevreleyen metalden uzaklık üretici montaj kurallarına göre seçilir. Şekil oranlı eğitim çizimidir, özgün CAD değildir.</p>':retro?'<p data-retro-range-min-mm="75" data-retro-range-max-mm="10000" data-wavelength-nm="624" data-polarisation-filter="1">O5P500 + E20005: 75–10000 mm katalog aralığı, kırmızı ışık 624 nm. Alt mercek gönderir, üst mercek alır. Polarizasyon filtresi parlak cismin doğrudan yansıması ile prizmatik reflektör dönüşünü ayırt etmeye yardımcı olur. Işın yolu ve boyutlar temsili; gerçek optik ayar değildir.</p>':diff?'<p data-diff-limit="'+diffLimit+'" data-diff-detected="'+Number(detected)+'">O5H500: '+Math.round(diffDistance)+' mm; bu yüzey için katalog aralığı 50–'+diffLimit+' mm. Işık dönebilir fakat yeterli algılama olmayabilir. Arka plan bastırma, hedefi arkasındaki yüzeyden ayırır; çizimde arka plan temsili, gerçek asgari ayrım üretici eğrisinden belirlenir.</p>'+backgroundNote:'';return {v,connector,teaching:teaching+(diff?atlasO5Mechanical():retro?atlasRetroMechanical(state):beam?atlasBeamMechanical(state):''),meter:meter?meter.panel+atlasDiagnosisGuide(k,state,meter):'',student:atlasStudentLesson(k,state,light,fault,bg),positionCurve:state.singlePower?atlasPositionCurve(k,p,factor,reflection,light,fault):'',signal:!state.singlePower?'<p data-single-powered="0">Q: beslemesiz; doğrulanamaz. Gerilim modelinde belirsiz uçlar 0 V kabul edilmez.'+(!state.singleReturn?' M dönüşü kopuk; kaynak 0 V ile sensör pin 3 aynı düğüm değildir.':'')+'</p>':beam&&!circuit.valid?'<p data-plc-valid="0">PLC ölçümü geçersiz (eğitim arızası); alıcı çıkışı '+(circuit.rx?(q?'1':'0'):'enerjisiz; doğrulanamaz')+'.</p>':signal,wiring,pin,model,q,detected};
+}
+const atl=[['İndüktif','Metal hedef bobin alanını etkiler.','ind'],['Kapasitif','Elektrik alanı, hedefin dielektrik özelliği ile değişir.','cap'],['Karşılıklı optik','Hedef verici ile alıcı arasındaki ışığı keser.','beam'],['Reflektörlü optik','Reflektör dönüş ışığı hedefle kesilir.','retro'],['Cisimden yansımalı','Hedeften dönen ışık algılanır.','diff'],['Ultrasonik','Yankı gidiş-dönüş süresi ile mesafe bulunur.','ultra'],['Manyetik / Hall','Manyetik alan eşiği geçilince algılama olur.','mag']];function atlasRender(){out('atlas-practice-result','');const step=atlasDiagnosisPoints.indexOf(val('atlas-single-meter'));out('atlas-diagnosis-step',step<0?'Ölçümü başlatmak için sıradaki ölçüm noktasına geç.':(step+1)+' / 6 · '+atlasDiagnosisLabels[step]);let p=num('atlas-pos'),metal=chk('atlas-metal');out('atlas-pos-label',p+' / 100');$('atlas-grid').innerHTML=atl.map(([name,desc,k])=>{if(['cap','beam','retro','diff'].includes(k)){const a=atlasAdvanced(k,p,metal);return '<article data-atlas-kind="'+k+'" data-detected="'+Number(a.detected)+'" data-output="'+Number(a.q)+'"><svg viewBox="0 0 240 125" role="img" aria-label="'+name+' modeli">'+a.v+'</svg><h3>'+name+'</h3><p>'+desc+'</p><p>ifm '+a.model+' · temsili geometri</p>'+a.student+a.signal+a.positionCurve+a.teaching+a.wiring+a.meter+a.connector+'<p>'+a.pin+'</p></article>';}let near=p<=50,x=90+p*.95,blocked=p>=25&&p<=70;let on=k==='ind'?near&&metal:k==='beam'||k==='retro'?blocked:near;let h=rect(9,30,48,52,'#819faa')+led(20,40,on)+`<rect x="${x}" y="${(k==='beam'||k==='retro')&&!blocked?83:23}" width="20" height="${(k==='beam'||k==='retro')&&!blocked?17:66}" rx="3" fill="${metal?'#9cabb3':'#c9ab78'}" stroke="#7d9199"/>`;if(k==='beam'||k==='retro'){h+=rect(198,30,33,52,k==='retro'?'#c9d7dc':'#819faa')+`<path d="M57 50H${blocked?x:198}" stroke="#dc832d" stroke-width="3"/>`;if(k==='retro'&&!blocked)h+=`<path d="M198 50L57 68" stroke="#dc832d" fill="none" stroke-width="2"/>`;}else if(k==='diff'){h+=`<path d="M57 44L${x} 52${on?'L57 69':''}" stroke="#dc832d" fill="none" stroke-width="2"/>`;}else{for(let r of [15,28,43])h+=`<path d="M57 ${56-r*.6}Q${57+r*2} 56 57 ${56+r*.6}" class="field" stroke="${k==='ultra'?'#397db4':'#168078'}" stroke-width="2"/>`;if(k==='ultra')h+=txt(142,105,((50+p*5)*.001*2/343*1000).toFixed(2)+' ms / '+(50+p*5)+' mm',10);}h+=txt(120,119,on?'Algılandı':'Algılanmadı',11);return `<article><svg viewBox="0 0 240 125" role="img" aria-label="${name} modeli">${h}</svg><h3>${name}</h3><p>${desc}</p></article>`}).join('');}
+watch(['atlas-pos','atlas-metal','atlas-material','atlas-reflect','atlas-light','atlas-beam-fault','atlas-background-gap','atlas-meter-point','atlas-single-meter','atlas-single-fault'],atlasRender);watch(['atlas-practice'],atlasPracticeQuestion);watch(['atlas-practice-answer'],()=>out('atlas-practice-result',''));$('atlas-practice-apply').onclick=atlasPracticeApply;$('atlas-diagnosis-next').onclick=atlasDiagnosisNext;atlasPracticeQuestion();for(const b of document.querySelectorAll('[data-tab]'))b.onclick=()=>{for(const t of document.querySelectorAll('[data-tab]')){let active=t===b;t.setAttribute('aria-pressed',active);$(t.dataset.tab).hidden=!active;}};tankRender();driveRender();quiz();dRender();aRender();adcRender();atlasRender();})();

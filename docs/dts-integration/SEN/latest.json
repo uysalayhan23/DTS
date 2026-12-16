@@ -4,26 +4,26 @@
   "owner": "Sensör mühendisliği, deneyler, modeller, CGI",
   "status": "ADAY",
   "candidate": {
-    "commit": "2de04d93cfa305cfe90cadd625965358ecb93685",
-    "tree": "69222fdcf970615f438f723ff1a5502bebb8e739",
-    "parent": "cd7846c80d9efd31cf7d3ce3ddf9b34a1f6edcf0"
+    "commit": "8d8038ade9a2f677dbce11423974794ecabe5420",
+    "tree": "3af439d089067e30663a942ff4510d4316bd951e",
+    "parent": "2de04d93cfa305cfe90cadd625965358ecb93685"
   },
   "base": {
     "commit": "c08d2ceae65af5a23c3af31c1cb54bfb36efec41",
     "tree": "607dfcb28e81dfecf2a3114dd24bab8efaf04d79"
   },
-  "previousCandidate": "cd7846c80d9efd31cf7d3ce3ddf9b34a1f6edcf0",
-  "previousHistory": "docs/dts-integration/SEN/history/cd7846c80d9efd31cf7d3ce3ddf9b34a1f6edcf0.json",
-  "history": "docs/dts-integration/SEN/history/2de04d93cfa305cfe90cadd625965358ecb93685.json",
-  "historyBlob": "c99662656984fba18e2aea5a6d4de409fbe11de1",
+  "previousCandidate": "2de04d93cfa305cfe90cadd625965358ecb93685",
+  "previousHistory": "docs/dts-integration/SEN/history/2de04d93cfa305cfe90cadd625965358ecb93685.json",
+  "history": "docs/dts-integration/SEN/history/8d8038ade9a2f677dbce11423974794ecabe5420.json",
+  "historyBlob": "1869f327e45fa0236bb97ef37ca9dcf4e49eb8c3",
   "deltaCount": 3,
-  "deltaBlob": "c66ac560b99f06726a666062684788617563e8c3",
+  "deltaBlob": "0a94722a14380b5adbabde8002ce2212f1df0759",
   "cumulativePendingCount": 3,
   "receivedPreviousIn": "1b09534631d365dc739257abbca75e44949c70a7",
-  "scope": "V199 through-beam optical axis and dimensioned teaching, 3723 scoped checks; original CAD open",
+  "scope": "V200 through-beam PLC load and M return teaching, 3897 scoped checks; original CAD open",
   "preservation": {
-    "manifest": "docs/dts-integration/SEN/carriers/2de04d93cfa305cfe90cadd625965358ecb93685/manifest.json",
-    "manifestBlob": "c66ac560b99f06726a666062684788617563e8c3",
+    "manifest": "docs/dts-integration/SEN/carriers/8d8038ade9a2f677dbce11423974794ecabe5420/manifest.json",
+    "manifestBlob": "0a94722a14380b5adbabde8002ce2212f1df0759",
     "historicalCarrier": "docs/dts-integration/SEN/carriers/v48-original-html-recovery/manifest.json",
     "historicalCarrierBlob": "baed38b0a517acb1afc6141d3b612d599c551544",
     "v46Archive": "DTS-SEN-V46-Gecmis-Kazanimlar-Kurtarma.zip",
@@ -31,8 +31,8 @@
     "v46Readback": "NOT_VERIFIED",
     "sourceManifest": "docs/sen-recovery/candidates/r68-r16/manifest.json",
     "sourceManifestBlob": "4449627aedcd25db80687b264ee0ae2b1b5d48bc",
-    "previousManifest": "docs/dts-integration/SEN/carriers/cd7846c80d9efd31cf7d3ce3ddf9b34a1f6edcf0/manifest.json",
-    "previousManifestBlob": "a8f2d19248bb01e19e1f5c338cf15f48c7e78cae",
+    "previousManifest": "docs/dts-integration/SEN/carriers/2de04d93cfa305cfe90cadd625965358ecb93685/manifest.json",
+    "previousManifestBlob": "c66ac560b99f06726a666062684788617563e8c3",
     "physicalRecovery": {
       "name": "DTS-SEN-V157-Fiziksel-Kurtarma.zip",
       "attachmentId": "file_000000003cb482108c4f9d00103d70ed",
@@ -43,8 +43,8 @@
       "library": "BLOCKED:10396 bytes short",
       "exactNewGitBlob": 2
     },
-    "sourceSha256": "9610620a74c6300eca59333fcd8c59473940a88d03d2759a3cc2f57d17052a85",
-    "testSha256": "2e5d76e0ae17ec8fa9b7e400aa965691273301275ff0f93b9e0864d40e6ed350",
+    "sourceSha256": "f689a9936c89be6e1b33d3a4508d9da57bde87528bb32fb8174c71353d5b4fa8",
+    "testSha256": "bd238dba4ccc1a97ead40f687b5fd2a6506f6c718e0abacc90a4cd38c08384e3",
     "physicalRecoveryLatest": {
       "manifest": "docs/dts-integration/SEN/carriers/0486b0f720cca882fa7e31b0e553c25df7f9860c/manifest.json",
       "records": 9,
@@ -76,13 +76,13 @@
   },
   "openGates": [
     "82 historical records remain; prior carriers retained.",
-    "3723/3723 targeted synthetic DOM checks in JS harness; actual browser/full not run.",
-    "O5S500 and O5E500 13.04.2023 datasheet p1 visually inspected; 56 x 18.2 x 46.8 mm housing, 70.3 total height, common optical axis 17 mm below top, M12 x1. P2 text: transmitter green power LED, receiver yellow output LED. Front-face comparison is a representational teaching SVG with non-scale separation and symbolic LED markers, not CAD or measured optical intensity. 24 fault/mode/position combinations checked.",
-    "O5E500 PARTcommunity and O5S500 DigiKey TraceParts CAD listings found; no original binary acquired. Photorealism and native/student acceptance open.",
-    "ANA V199 intake pending; runtime not published.",
+    "3897/3897 targeted synthetic DOM checks in JS harness; actual browser/full not run.",
+    "Existing through-beam O5S500/O5E500 experiment: PLC load highlight and Q-to-load-to-M return animation, conventional current direction and distinction from sensor supply current, explicit fault explanation. 24 fault/mode/target combinations; ideal model not actual current magnitude. No new native visual or student acceptance.",
+    "Current main recursive tree (ee3a12a0, not truncated) contains no matching named KI5082/O5S500/O5E500/O5P500/O5H500/E20005/EVC001 CAD binary or ZIP paths; earlier catalogue references retained; original CAD and photorealism remain open.",
+    "ANA candidate fb7a998164413c8c7736acef96390e1f13d374fd has 0/3 exact V200 source identities; cumulative intake remains pending; runtime not published.",
     "Library quota not retested."
   ],
-  "next": "V200: existing age-14 sensor experiments, original CAD recovery, improve source-based visual fidelity and synchronized electrical connection, measurement and fault diagnosis; no new lab; both LOCKED standards.",
+  "next": "V201: existing age-14 experiments, original CAD recovery and source-based visual fidelity, electrical connection/measurement and fault reasoning, synchronized animations; no new lab; both LOCKED standards.",
   "incrementalDeltaCount": 2,
   "policy": {
     "note": "NİHAİ LOCKED governs; historical V1.1 superseded, not active.",
