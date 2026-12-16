@@ -4,31 +4,26 @@
   "owner": "Güvenlik sistemleri akademisi ve runtime",
   "status": "ADAY",
   "candidate": {
-    "commit": "0af9c5da12b89cb94ced2cc19cf8c75692d16827",
-    "tree": "ef17271de83969479d242bd99682edce6122fce0",
-    "parent": "db0a957a8e3f5ddb1e888bbc5bf978f58ebd7b56"
+    "commit": "e9c95b0d29357d5304be8d4c6995a53fc44bbb93",
+    "tree": "251ab5fcbb238caba0f74bf43dad194d1c6ea2d0",
+    "parent": "0af9c5da12b89cb94ced2cc19cf8c75692d16827"
   },
-  "history": "docs/dts-integration/SEC/history/0af9c5da12b89cb94ced2cc19cf8c75692d16827.json",
-  "historyBlob": "291a319380be02b1b110ca0c7864b74ea95c64e5",
-  "deltaCount": 143,
+  "history": "docs/dts-integration/SEC/history/e9c95b0d29357d5304be8d4c6995a53fc44bbb93.json",
+  "historyBlob": "515db5c9d50597f70234eb62c48e80e578a31435",
+  "deltaCount": 144,
   "base": {
     "commit": "762ba4eb1320c2cb7872257cf711b033be85d235",
     "tree": "8b752f592dccf10530cbe4873db30c9eff61c26d"
   },
   "receivedIn": null,
-  "next": "Existing labs only; next improve existing access controller, card reader, exit button and electric lock visual connection teaching and model-driven animation. Age 14, no new lab/module/menu. Minimal necessary checks, mandatory release gates unchanged.",
+  "next": "Existing SEC only: refine card reader, REX, contact and turnstile live state teaching and 3D/diagram parity; verify native visual acceptance and ANA intake, no new lab. User's 10 production requirements, PROTOCOL.md and NİHAİ LOCKED retained.",
   "preservation": {
     "archive": null,
     "sha256": null,
-    "locator": "143/143 candidate identities matched; four exact replacement carriers; previous anchors retained",
+    "locator": "Prior cumulative carriers retained; four new exact candidate blobs pinned to main; earlier untouched identities carried forward, not reverified this turn.",
     "manifest": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/manifest.json",
     "manifestBlob": "d0915979c471d95ef024dc52e68fe559a8bf1f06",
     "anchors": [
-      {
-        "path": "dist/security-academy-access-3d.js",
-        "sha": "d69d235023fc4e42b8ceb85cbd9270e5831a0930",
-        "anchor": "docs/dts-integration/SEC/carriers/a9caba46b3ebea6b5eeab02bb5847b532f3be318/d69d235023fc4e42b8ceb85cbd9270e5831a0930.blob"
-      },
       {
         "path": "dist/security-academy-access-exhibit.js",
         "sha": "86cb97ed316ee614d3c4088a7f49080e255bf9e3",
@@ -163,11 +158,6 @@
         "path": "dist/security-academy.js",
         "sha": "51bdc0573520f1a7cc1cf08cf09be9864ec2b6cb",
         "anchor": "docs/dts-integration/SEC/carriers/3bb433c6d93d6e947b8b82e7ff397cd0fcb69d3d/51bdc0573520f1a7cc1cf08cf09be9864ec2b6cb.blob"
-      },
-      {
-        "path": "dist/security-access.js",
-        "sha": "63647850f127965cb9dcc000e1b065bdd3df2ab5",
-        "anchor": "docs/dts-integration/SEC/carriers/73c8a720a2304e73f2f2a130cf11b00943e440f1/63647850f127965cb9dcc000e1b065bdd3df2ab5.blob"
       },
       {
         "path": "dist/security-comparison-lab.js",
@@ -735,9 +725,24 @@
         "anchor": "docs/dts-integration/SEC/carriers/0af9c5da12b89cb94ced2cc19cf8c75692d16827/aef61755c03c88244dee24ece9474c32a2728b4f.blob"
       },
       {
+        "path": "dist/security-academy-access-3d.js",
+        "sha": "5e50e5cbac8877135a0da0a16190c1b3543fe369",
+        "anchor": "docs/dts-integration/SEC/carriers/e9c95b0d29357d5304be8d4c6995a53fc44bbb93/5e50e5cbac8877135a0da0a16190c1b3543fe369.blob"
+      },
+      {
+        "path": "dist/security-access-live-art.js",
+        "sha": "f2c1c40a71c11ed9976b4736dbf19a76e7725cfe",
+        "anchor": "docs/dts-integration/SEC/carriers/e9c95b0d29357d5304be8d4c6995a53fc44bbb93/f2c1c40a71c11ed9976b4736dbf19a76e7725cfe.blob"
+      },
+      {
         "path": "dist/security-animation-teaching.js",
-        "sha": "ed6356ba7cf6d19a183b85db5d57b57a21203c99",
-        "anchor": "docs/dts-integration/SEC/carriers/0af9c5da12b89cb94ced2cc19cf8c75692d16827/ed6356ba7cf6d19a183b85db5d57b57a21203c99.blob"
+        "sha": "f35ef4e1d15a348db685f4825dd37539ca5c1e80",
+        "anchor": "docs/dts-integration/SEC/carriers/e9c95b0d29357d5304be8d4c6995a53fc44bbb93/f35ef4e1d15a348db685f4825dd37539ca5c1e80.blob"
+      },
+      {
+        "path": "dist/security-access.js",
+        "sha": "15b7f23269ff939949ec6de1247c49b200934815",
+        "anchor": "docs/dts-integration/SEC/carriers/e9c95b0d29357d5304be8d4c6995a53fc44bbb93/15b7f23269ff939949ec6de1247c49b200934815.blob"
       }
     ],
     "readback": "Candidate identities checked; carrier readback required after metadata commit.",
@@ -766,6 +771,6 @@
     ]
   },
   "incrementalDeltaCount": 4,
-  "previousCandidate": "db0a957a8e3f5ddb1e888bbc5bf978f58ebd7b56",
+  "previousCandidate": "0af9c5da12b89cb94ced2cc19cf8c75692d16827",
   "previousReceivedIn": null
 }
