@@ -1,0 +1,37 @@
+{
+  "candidate": {
+    "commit": "f75c07852f77de30f30497e2eb557900d086a60c",
+    "tree": "46a2845cb1f4d8cfee386827d7aa944f89d4d16c",
+    "parent": "ffb54c73d12a07ba662f864eea4e8b3fe95bfd7e"
+  },
+  "scope": [
+    {
+      "path": "dist/lab-k4/education/edu15-r12.html",
+      "before": {
+        "sha": "bbd1b5966aa1b3390bc1821b3699ae4b2d0084ad",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "627a5375822c2a2f5e7520eea318565bc4dd148f",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "carrier": "docs/dts-integration/LAB/carriers/f75c07852f77de30f30497e2eb557900d086a60c/627a5375822c2a2f5e7520eea318565bc4dd148f.blob",
+      "anaStatus": "REVIEW_ANA_OVERLAY"
+    }
+  ],
+  "executedChecks": 1030,
+  "behaviorAndMarkupChecks": 1016,
+  "inlineScriptSyntax": 14,
+  "method": "V8 isolated real current-frame and render functions; schematic markup generated with evidence predicate stubs; 8 model scenarios × 7 phase inputs, opposite return arrows, dashed overlay visibility, colors and width; open switch topology, no mutation of physical leads/contact; 14 inline script compilation checks",
+  "anaReview": {
+    "commit": "fb7a998164413c8c7736acef96390e1f13d374fd",
+    "receivedLAB": "fef1eeb5882ecb3d74fac64561dd90f00fd0fae6",
+    "baseHtml": "9cff1934c2053837ac03cc4b5ab54bb6b12d7cef",
+    "status": "REVIEW_PENDING",
+    "scope": "ANA latest read at 1845baf3 retains fef1eeb5 LAB receipt and fb7a9981 integrated candidate. Later LAB sources not established as received. No ANA-owned source or registry write."
+  },
+  "nativeFullCGI": "NOT_RUN",
+  "protocolBlob": "ffeb9f54ef49215c85fda98b6e2a6450e09262c1"
+}
