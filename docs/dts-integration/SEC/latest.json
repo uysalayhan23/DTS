@@ -4,19 +4,19 @@
   "owner": "Güvenlik sistemleri akademisi ve runtime",
   "status": "ADAY",
   "candidate": {
-    "commit": "ae2efcf648ec1114d7d44eabeeab165a52727a67",
-    "tree": "5144008994ac53dee9721b6d3cc8242609401470",
-    "parent": "0bcc6d520806a73f3726e89c126359070b6929b6"
+    "commit": "093154b3f0cabf268d5c1857789dfb6508e32e6e",
+    "tree": "44c1d65b744d082d1d8f984bc4ed20f4f245c546",
+    "parent": "ae2efcf648ec1114d7d44eabeeab165a52727a67"
   },
-  "history": "docs/dts-integration/SEC/history/ae2efcf648ec1114d7d44eabeeab165a52727a67.json",
-  "historyBlob": "d96b83d5141fb4713780a0d9a68ee4838df8fd83",
+  "history": "docs/dts-integration/SEC/history/093154b3f0cabf268d5c1857789dfb6508e32e6e.json",
+  "historyBlob": "d1cd12cd44d40ab3b793d0733c6d81bd61b8b8a6",
   "deltaCount": 139,
   "base": {
     "commit": "762ba4eb1320c2cb7872257cf711b033be85d235",
     "tree": "8b752f592dccf10530cbe4873db30c9eff61c26d"
   },
   "receivedIn": null,
-  "next": "Continue runtime proof hardening and observed ABA; measured adoption 25 ms target, native/full, R27 original recovery and ANA intake remain open",
+  "next": "Continue runtime read ownership and observed ABA, including CSV formatting boundary and other read APIs; measured adoption 25 ms target, native/full, R27 original recovery and ANA intake remain open",
   "preservation": {
     "archive": null,
     "sha256": null,
@@ -261,8 +261,8 @@
       },
       {
         "path": "dist/security-studio-model.js",
-        "sha": "17a1bc15fdadc52f6c641cf2d36ccd552041dd98",
-        "anchor": "docs/dts-integration/SEC/carriers/ae2efcf648ec1114d7d44eabeeab165a52727a67/17a1bc15fdadc52f6c641cf2d36ccd552041dd98.blob"
+        "sha": "fd212371b666596cca19e3e3bb984f36769905c6",
+        "anchor": "docs/dts-integration/SEC/carriers/093154b3f0cabf268d5c1857789dfb6508e32e6e/fd212371b666596cca19e3e3bb984f36769905c6.blob"
       },
       {
         "path": "dist/security-studio.js",
@@ -561,8 +561,8 @@
       },
       {
         "path": "tests/security-fire-managed-descriptor-performance.test.cjs",
-        "sha": "fd724751900ecd70168459049282d53f9daa3356",
-        "anchor": "docs/dts-integration/SEC/carriers/ae2efcf648ec1114d7d44eabeeab165a52727a67/fd724751900ecd70168459049282d53f9daa3356.blob"
+        "sha": "505c6eb649d1b5476cf6ffe06b519fec2f68a0d9",
+        "anchor": "docs/dts-integration/SEC/carriers/093154b3f0cabf268d5c1857789dfb6508e32e6e/505c6eb649d1b5476cf6ffe06b519fec2f68a0d9.blob"
       },
       {
         "path": "tests/security-fire-native-binding-recovery.browser.js",
@@ -720,22 +720,22 @@
         "anchor": "docs/dts-integration/SEC/carriers/40dc3428686c2faac60d569f7be294ec37959cf9/84f6d5799e277a277e5bb48e588bcd9c520257d2.blob"
       }
     ],
-    "readback": "Candidate identities verified; carrier and metadata remote readback required after publication.",
+    "readback": "Candidate tree identities verified; carrier and metadata remote readback required after publication.",
     "retentionRisk": "Original dangling candidate and complete late R27 archive not guaranteed; reconstruct cumulative delta from pinned base and exact anchors.",
     "incrementalAnchors": [
       {
         "path": "dist/security-studio-model.js",
-        "sha": "17a1bc15fdadc52f6c641cf2d36ccd552041dd98",
-        "anchor": "docs/dts-integration/SEC/carriers/ae2efcf648ec1114d7d44eabeeab165a52727a67/17a1bc15fdadc52f6c641cf2d36ccd552041dd98.blob"
+        "sha": "fd212371b666596cca19e3e3bb984f36769905c6",
+        "anchor": "docs/dts-integration/SEC/carriers/093154b3f0cabf268d5c1857789dfb6508e32e6e/fd212371b666596cca19e3e3bb984f36769905c6.blob"
       },
       {
         "path": "tests/security-fire-managed-descriptor-performance.test.cjs",
-        "sha": "fd724751900ecd70168459049282d53f9daa3356",
-        "anchor": "docs/dts-integration/SEC/carriers/ae2efcf648ec1114d7d44eabeeab165a52727a67/fd724751900ecd70168459049282d53f9daa3356.blob"
+        "sha": "505c6eb649d1b5476cf6ffe06b519fec2f68a0d9",
+        "anchor": "docs/dts-integration/SEC/carriers/093154b3f0cabf268d5c1857789dfb6508e32e6e/505c6eb649d1b5476cf6ffe06b519fec2f68a0d9.blob"
       }
     ]
   },
   "incrementalDeltaCount": 2,
-  "previousCandidate": "0bcc6d520806a73f3726e89c126359070b6929b6",
+  "previousCandidate": "ae2efcf648ec1114d7d44eabeeab165a52727a67",
   "previousReceivedIn": null
 }
