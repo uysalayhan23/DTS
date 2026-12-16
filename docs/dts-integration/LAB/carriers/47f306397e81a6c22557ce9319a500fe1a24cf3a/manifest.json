@@ -1,0 +1,44 @@
+{
+  "schema": "dts-lab-candidate-carrier-v1",
+  "candidate": {
+    "commit": "47f306397e81a6c22557ce9319a500fe1a24cf3a",
+    "tree": "4aa02107e2ef31d1a5707d4ef27dc207351a0082",
+    "parent": "6054492c4fa2b977377ebc797430041b9ed3407d"
+  },
+  "previousManifest": "docs/dts-integration/LAB/carriers/6054492c4fa2b977377ebc797430041b9ed3407d/manifest.json",
+  "previousManifestBlob": "418f32f9b19975b809946b682015dda4047c0775",
+  "originalVariantsPreserved": 89,
+  "entries": [
+    {
+      "path": "dist/lab-k4/education/edu15-r12.html",
+      "sha": "8df37c34cc714dedf0cd52fc316a97427ce657f5",
+      "mode": "100644",
+      "type": "blob",
+      "originalBlob": "4d1cf60dcfe0e9fa0facd1b367d9f5cc4102237d",
+      "carrier": "docs/dts-integration/LAB/carriers/47f306397e81a6c22557ce9319a500fe1a24cf3a/8df37c34cc714dedf0cd52fc316a97427ce657f5.blob"
+    },
+    {
+      "path": "tests/tutorial-labs-edu15-r12-workshop-internal.test.cjs",
+      "sha": "60df569cefaf1715e6402bd2139f81778190ea41",
+      "mode": "100644",
+      "type": "blob",
+      "originalBlob": "ab0e88e0ffb6ddd4b094a1e3e8ed789def1576a2",
+      "carrier": "docs/dts-integration/LAB/carriers/47f306397e81a6c22557ce9319a500fe1a24cf3a/60df569cefaf1715e6402bd2139f81778190ea41.blob"
+    }
+  ],
+  "archive": {
+    "name": "DTS-LAB-Gecmis-Kazanimlar-R11-R12-Kurtarma.zip",
+    "sha256": "532d25e3ab08e7cf0362cd51b4ac1546aabc4402c21d619b1e06fe525194fde8"
+  },
+  "anaOverlay": "Targeted reversible source review only; predecessor carriers retained",
+  "anaReview": {
+    "commit": "582bfc05dcf4803e2fcf4b8d7dd3e623d7d9a00f",
+    "baseHtml": "2da7d691069d87dcb8cb19ab26fbb29e5081ae80",
+    "baseTest": "00c00c02676aa5dc39b0b0dcf9e0cb2512d4e5ca",
+    "status": "REVIEW_PENDING",
+    "reverseExact": true,
+    "reversibleBlocks": 10,
+    "assertions": 2496,
+    "scope": "Cumulative incremental transformer overlay in memory; actual ANA receipt a1bc797ef37ca3579471c9f6ba1c5cd01951bc3b, new candidate not received"
+  }
+}

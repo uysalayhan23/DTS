@@ -1,0 +1,40 @@
+{
+  "candidate": {
+    "commit": "47f306397e81a6c22557ce9319a500fe1a24cf3a",
+    "tree": "4aa02107e2ef31d1a5707d4ef27dc207351a0082",
+    "parent": "6054492c4fa2b977377ebc797430041b9ed3407d"
+  },
+  "method": "V8 extracted source/test RED disabled control mutates then GREEN; prior 4402 assertions replayed; ten reversible incremental source blocks applied to ANA candidate",
+  "tests": 13,
+  "assertions": 4505,
+  "newAssertions": 103,
+  "previousAssertionsReplayed": 4402,
+  "result": "PASS_TARGETED",
+  "native": "NOT_RUN",
+  "full": "NOT_RUN",
+  "previousEvidence": {
+    "path": "docs/dts-integration/LAB/carriers/6054492c4fa2b977377ebc797430041b9ed3407d/evidence.json",
+    "blob": "8b022492863cb928e7405c132ec794e48197d257"
+  },
+  "anaReview": {
+    "commit": "582bfc05dcf4803e2fcf4b8d7dd3e623d7d9a00f",
+    "baseHtml": "2da7d691069d87dcb8cb19ab26fbb29e5081ae80",
+    "baseTest": "00c00c02676aa5dc39b0b0dcf9e0cb2512d4e5ca",
+    "status": "REVIEW_PENDING",
+    "reverseExact": true,
+    "reversibleBlocks": 10,
+    "assertions": 2496,
+    "scope": "Cumulative incremental transformer overlay in memory; actual ANA receipt a1bc797ef37ca3579471c9f6ba1c5cd01951bc3b, new candidate not received"
+  },
+  "priorAnaReview": {
+    "commit": "ec11e9c25574af98fb78fad392f030049b2e8ab9",
+    "baseHtml": "2da7d691069d87dcb8cb19ab26fbb29e5081ae80",
+    "baseTest": "00c00c02676aa5dc39b0b0dcf9e0cb2512d4e5ca",
+    "status": "REVIEW_PENDING",
+    "reverseExact": true,
+    "reversibleBlocks": 8,
+    "assertions": 2393,
+    "scope": "Cumulative incremental transformer overlay in memory; actual ANA receipt a1bc797ef37ca3579471c9f6ba1c5cd01951bc3b, new candidate not received"
+  },
+  "originalRecovery": "89 variants inherited through previous manifest; no new original recovery claimed"
+}
