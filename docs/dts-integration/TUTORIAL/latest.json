@@ -4,18 +4,18 @@
   "owner": "1686 dersin kaynak temelli toplu geliştirilmesi",
   "status": "ADAY",
   "candidate": {
-    "commit": "742ddf0cdd6a9fd3d66dab087bcc2cdd5cb381ac",
-    "tree": "ac4c85944b0d94ae7e4b76ddb4eebb9ad2829e81",
-    "parent": "d8613d6ebed666d50bf0910aac9b0c07599a1a3f"
+    "commit": "5489f5ab53c5b3298255317280a44786035b845b",
+    "tree": "9cfdafdc61486ea246c485865e7f3c75e2747c7f",
+    "parent": "742ddf0cdd6a9fd3d66dab087bcc2cdd5cb381ac"
   },
-  "history": "docs/dts-integration/TUTORIAL/history/742ddf0cdd6a9fd3d66dab087bcc2cdd5cb381ac.json",
-  "historyBlob": "d60e19f1c323a03157e00221ee749dc5d19391e3",
-  "deltaCount": 107,
+  "history": "docs/dts-integration/TUTORIAL/history/5489f5ab53c5b3298255317280a44786035b845b.json",
+  "historyBlob": "e838fdc997316f4e765f270cc1a91212ff6a0433",
+  "deltaCount": 108,
   "reportedUniqueDeveloped": 936,
   "actualSourceComparisonChangedCount": 936,
-  "previousCandidate": "d8613d6ebed666d50bf0910aac9b0c07599a1a3f",
+  "previousCandidate": "742ddf0cdd6a9fd3d66dab087bcc2cdd5cb381ac",
   "receivedIn": null,
-  "next": "B124: full ordered 85-layer replay via bounded source transfer; ANA intake B121–B123; 10–20 exact remaining 97 IDs, prioritize transistor and switching topics. NİHAİ LOCKED and docs/dts-integration/PROTOCOL.md unchanged.",
+  "next": "B125: full ordered 86-layer replay via bounded source transfer; ANA intake B121–B124; 10–20 exact remaining 81 IDs, prioritize clipping/clamping and opamp or sensor topics. NİHAİ LOCKED and docs/dts-integration/PROTOCOL.md unchanged.",
   "incrementalDeltaCount": 4,
   "previousReceivedIn": [
     "99297f1474177e9f9c850c6c1bf3e4f5367b43a0",
@@ -7958,6 +7958,107 @@
       "limitations": [
         "13 actual selected prior layers, not full ordered replay.",
         "Existing diagrams retained; ideal measurement concept practice, not physical instruments or actual textbook-page acceptance.",
+        "No final acceptance increment."
+      ]
+    },
+    "fullLoader": "NOT_RUN_TOOL_LIMIT",
+    "native": "NOT_RUN"
+  },
+  "batch124": {
+    "ids": [
+      "electronic-switching-outline-026",
+      "electronic-switching-outline-037",
+      "electronic-switching-outline-047",
+      "electronic-switching-outline-062",
+      "electronic-switching-outline-070",
+      "electronic-switching-outline-071",
+      "electronic-switching-outline-072",
+      "electronic-switching-outline-073",
+      "electronic-switching-outline-074",
+      "electronic-switching-outline-075",
+      "electronic-switching-outline-088",
+      "electronic-switching-outline-089",
+      "electronic-switching-outline-090",
+      "electronic-switching-outline-091",
+      "electronic-component-basics-outline-038",
+      "electronic-component-basics-outline-046"
+    ],
+    "changedIds": [
+      "electronic-switching-outline-026",
+      "electronic-switching-outline-037",
+      "electronic-switching-outline-047",
+      "electronic-switching-outline-062",
+      "electronic-switching-outline-070",
+      "electronic-switching-outline-071",
+      "electronic-switching-outline-072",
+      "electronic-switching-outline-073",
+      "electronic-switching-outline-074",
+      "electronic-switching-outline-075",
+      "electronic-switching-outline-088",
+      "electronic-switching-outline-089",
+      "electronic-switching-outline-090",
+      "electronic-switching-outline-091",
+      "electronic-component-basics-outline-038",
+      "electronic-component-basics-outline-046"
+    ],
+    "supplementalCandidateCount": 16,
+    "cumulativeSupplementalCandidateCount": 639,
+    "combinedCandidateCount": 1575,
+    "remaining": 81,
+    "sourceBasedAcceptedIncrement": 0,
+    "carrier": "docs/dts-integration/TUTORIAL/carriers/5489f5ab53c5b3298255317280a44786035b845b/9dd07ca02fdd3f3c42c5695aa6f9ea49c439169e.blob",
+    "sourceBlob": "9dd07ca02fdd3f3c42c5695aa6f9ea49c439169e",
+    "manifest": "docs/dts-integration/TUTORIAL/carriers/5489f5ab53c5b3298255317280a44786035b845b/manifest.json",
+    "manifestBlob": "e48bafa5f864bcdf22b0f21e5c95883cbfd2eefc",
+    "previousHistory": "docs/dts-integration/TUTORIAL/history/742ddf0cdd6a9fd3d66dab087bcc2cdd5cb381ac.json",
+    "previousHistoryBlob": "d60e19f1c323a03157e00221ee749dc5d19391e3",
+    "backlog": "docs/dts-integration/TUTORIAL/carriers/5489f5ab53c5b3298255317280a44786035b845b/B124-backlog.json",
+    "backlogBlob": "966d6d1716fcab294d71a3216f61663c8350a4b7",
+    "checks": {
+      "assertions": 1880,
+      "idealScenarios": 53,
+      "negativeInputs": 32,
+      "initialPriorMarkers": {
+        "121": 16,
+        "122": 0,
+        "123": 8
+      },
+      "initialPriorScenarios": 74,
+      "initialScope": "11 selected prior layers; omitted measurement dependencies; not full regression",
+      "correctedReplay": {
+        "assertions": 263,
+        "executedActualLayers": 17,
+        "markers": {
+          "121": 16,
+          "122": 16,
+          "123": 16,
+          "124": 16
+        },
+        "scenarios": {
+          "121": 50,
+          "122": 48,
+          "123": 48,
+          "124": 53
+        },
+        "graphChecks": 64,
+        "failures": 0
+      },
+      "registryById": 1656,
+      "unchangedOther": 1640,
+      "fullSourceLayers": 86,
+      "fullOrderedReplay": "NOT_RUN_TOOL_LIMIT_PREVIOUSLY_OBSERVED",
+      "candidateReadback": "4/4 source identities and compare commit four paths",
+      "syntax": "mode/bootstrap/source parsed",
+      "idempotence": "PASS",
+      "native": "NOT_RUN",
+      "browser": "NOT_RUN",
+      "physical": "NOT_RUN",
+      "sourcePage": "NOT_RUN",
+      "fullProduct": "NOT_RUN",
+      "numericTolerance": "1e-12 relative/absolute for finite numeric model values",
+      "limitations": [
+        "17 actual selected source layers in corrected replay; not full ordered replay.",
+        "Existing diagrams retained; ideal switching models, not physical circuit verification or actual textbook-page acceptance.",
         "No final acceptance increment."
       ]
     },
