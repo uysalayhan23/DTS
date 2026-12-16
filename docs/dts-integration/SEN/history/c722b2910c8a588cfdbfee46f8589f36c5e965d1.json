@@ -1,0 +1,412 @@
+{
+  "schema": "dts-sen-carrier-v1",
+  "candidate": {
+    "commit": "c722b2910c8a588cfdbfee46f8589f36c5e965d1",
+    "tree": "9842c7f34a8263008c12c552d4a935f1e8513f42",
+    "parent": "514f939be3f8fea69fff9669756ad3614f091b82"
+  },
+  "base": {
+    "commit": "c08d2ceae65af5a23c3af31c1cb54bfb36efec41",
+    "tree": "607dfcb28e81dfecf2a3114dd24bab8efaf04d79"
+  },
+  "entries": [
+    {
+      "path": "dist/sensor-lab.html",
+      "before": {
+        "sha": "ea26d50e3dcfb4592106d920c008f35d78604fb4",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "5a20c56a7466d7932951b3b0a8caed1213238ba7",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anchor": "docs/dts-integration/SEN/carriers/c722b2910c8a588cfdbfee46f8589f36c5e965d1/5a20c56a7466d7932951b3b0a8caed1213238ba7.blob",
+      "sha256": "9d0408349cbad2a75f2c3ee5cae7a6579e954272744ed9b8f1767c1bacaef4dd"
+    },
+    {
+      "path": "dist/sensor-lab.js",
+      "before": {
+        "sha": "690feae6a6d1471ffea928d63f543a826323f7a4",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "b7e0415c58021a8fc003e5e3fc4a7d0f50b8b084",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anchor": "docs/dts-integration/SEN/carriers/c722b2910c8a588cfdbfee46f8589f36c5e965d1/b7e0415c58021a8fc003e5e3fc4a7d0f50b8b084.blob",
+      "sha256": "64768de8e5eabc93cb576615d1d57c9a219512726e8bd0ecc23e65548d405f25"
+    },
+    {
+      "path": "tests/sensor-lab-digital-path.test.cjs",
+      "before": null,
+      "after": {
+        "sha": "6097b2da70cca8e8080e6b118c29f6df564aff34",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anchor": "docs/dts-integration/SEN/carriers/c722b2910c8a588cfdbfee46f8589f36c5e965d1/6097b2da70cca8e8080e6b118c29f6df564aff34.blob",
+      "sha256": "6f4cf22903808d2419367b0c4d46cdc567863866c7bbc7e8c3ce0d97b03254ed"
+    }
+  ],
+  "incremental": [
+    {
+      "path": "dist/sensor-lab.js",
+      "before": {
+        "sha": "9349880225f9aa03c140783d76555c09f4aa9499",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "b7e0415c58021a8fc003e5e3fc4a7d0f50b8b084",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anchor": "docs/dts-integration/SEN/carriers/c722b2910c8a588cfdbfee46f8589f36c5e965d1/b7e0415c58021a8fc003e5e3fc4a7d0f50b8b084.blob",
+      "sha256": "64768de8e5eabc93cb576615d1d57c9a219512726e8bd0ecc23e65548d405f25"
+    },
+    {
+      "path": "tests/sensor-lab-digital-path.test.cjs",
+      "before": {
+        "sha": "23332c22e3b06cb5bc5c2d6a40f5e0d14ee9961c",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "6097b2da70cca8e8080e6b118c29f6df564aff34",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anchor": "docs/dts-integration/SEN/carriers/c722b2910c8a588cfdbfee46f8589f36c5e965d1/6097b2da70cca8e8080e6b118c29f6df564aff34.blob",
+      "sha256": "6f4cf22903808d2419367b0c4d46cdc567863866c7bbc7e8c3ce0d97b03254ed"
+    }
+  ],
+  "incrementalCount": 2,
+  "cumulativePendingCount": 3,
+  "previousReceipt": "c08d2ceae65af5a23c3af31c1cb54bfb36efec41",
+  "pendingBase": {
+    "commit": "c08d2ceae65af5a23c3af31c1cb54bfb36efec41",
+    "tree": "607dfcb28e81dfecf2a3114dd24bab8efaf04d79"
+  },
+  "previousManifest": "docs/dts-integration/SEN/carriers/514f939be3f8fea69fff9669756ad3614f091b82/manifest.json",
+  "anaIntake": {
+    "candidate": "1b09534631d365dc739257abbca75e44949c70a7",
+    "receipt": "c08d2ceae65af5a23c3af31c1cb54bfb36efec41",
+    "previousExact": 4,
+    "exact": 0,
+    "total": 3,
+    "actual": [
+      {
+        "path": "dist/sensor-lab.html",
+        "sha": "ea26d50e3dcfb4592106d920c008f35d78604fb4"
+      },
+      {
+        "path": "dist/sensor-lab.js",
+        "sha": "690feae6a6d1471ffea928d63f543a826323f7a4"
+      },
+      {
+        "path": "tests/sensor-lab-digital-path.test.cjs",
+        "sha": null
+      }
+    ],
+    "status": "V181_PENDING",
+    "note": "ANA 760 V168 receipt four exact paths verified; V169–V170 three pending. New test absent in ANA (expected 404).",
+    "receivedEntries": [
+      {
+        "path": "dist/sensor-lab-sen14r23-model.js",
+        "sha": "3b1b1bf86b97046fe601d1796b94f22a2ac195be"
+      },
+      {
+        "path": "tests/sensor-lab-sen14r23-subsequent-ownership.test.cjs",
+        "sha": "bb512cd9a25080c4b3934d10191179de29638ba7"
+      },
+      {
+        "path": "dist/sensor-lab-sen01.html",
+        "sha": "c6d51266757c9a27c314e0b32a864c945ee48fa0"
+      },
+      {
+        "path": "tests/sensor-lab-sen01-pedagogy.test.cjs",
+        "sha": "2740d2e7b46b348c3e63b1eab6ad0c6ff8c4fc55"
+      }
+    ],
+    "deliveryObservedCandidate": "1f80020bbd95a160a79f7c84e7b4db2afe483a28",
+    "deliveryObservedReceipt": "c08d2ceae65af5a23c3af31c1cb54bfb36efec41",
+    "previousCandidate": "c33e34da88e06eb8b0b3bb4c86919725fe8de214",
+    "previousCandidateExact": 3,
+    "previousCandidateObserved": [
+      {
+        "path": "dist/sensor-lab.html",
+        "sha": "0712a802342c2bfd20542494b088900971a692df"
+      },
+      {
+        "path": "dist/sensor-lab.js",
+        "sha": "d214dd4abaa0ac246e0167b9590cc764698a6bf7"
+      },
+      {
+        "path": "tests/sensor-lab-digital-path.test.cjs",
+        "sha": "58162d0187f6b87b9a6ae9ab38144b13577c8221"
+      }
+    ]
+  },
+  "policy": {
+    "note": "NİHAİ LOCKED governs; historical V1.1 superseded, not active.",
+    "sha256": "33410d52eb6ae24d4633322521d34d70c772e3b09e8c2f8ba1ecdac3bbe3ea57",
+    "bytes": 13833
+  },
+  "verification": {
+    "method": "Exact HTML/JS/model and synthetic DOM test in JS harness",
+    "total": 773,
+    "suites": [
+      {
+        "path": "tests/sensor-lab-digital-path.test.cjs",
+        "checks": 773,
+        "pass": 773
+      }
+    ],
+    "coverage": [
+      "PNP/NPN topology and current paths, NO/NC and complementary Q/Q̅",
+      "2-wire DC leakage, voltage drop, ambiguous threshold, AC RMS load distinction",
+      "invalid wiring no animated valid path; existing analog, atlas and tabs smoke",
+      "2/3/4-wire analog 0/25/50/100% and ideal scale, live tank/graph, voltage parallel and current series, invalid instrument mode and disconnected wiring",
+      "exact canonical external edges and terminal identities 2/3/4 wire; isolated 4-wire return, series meter splits signal edge, parallel voltmeter spans AI pair, invalid meter disconnected, AI load attached, invalid reference dashed",
+      "projected equipment geometry, exact 2/3/4-wire terminal and actual student edge set; cable path endpoints equal terminal centers; live level/readout; clearing and invalid short wiring fail closed",
+      "parallel DMM across AI+/AI−; series DMM breaks direct signal wire and inserts two leads; endpoint positions; invalid modes and wiring disconnect meter; differentiated material and equipment geometry",
+      "manufacturer-referenced four DMM jack layout; V and mA/µA separate; COM common; A unused; shared meter plan; all cable routing points; invalid circuit disconnects meter in both drawings",
+      "SM1231 14 terminal reference mapping, LH100 conductor colors, model-specific probe geometry and generic 3/4-wire separation, 250 ohm vs documented input resistance and real module supply warning",
+      "UGT583 4 pin reference with 3-conductor analog branch and unused switching output; LUT400 DC supply, active output, PE and passive terminal distinctions; existing analog calculations unchanged",
+      "V177 capacitive material thresholds, optical light/dark Q modes, received/blocked distinction, target geometry boundary 0/24/25/50/75/76/100, diffuse reflectivity, pin mappings and unverified beam pins withheld",
+      "V178 verified O5 pair pins, 24V PNP circuit, TX/RX/Q interruption, dark-on response to TX loss, synchronized ray/output/LED",
+      "V179 shared terminal identity, connection state and cable color across capacitive/optical schematic and illustrative connector rendering; five through-beam edges in four fault states; NC pins withheld, synchronized output current; material shading",
+      "V180 five manufacturer M12 mating-face coordinate sets, 20 pins, 2 locknuts, PBT and dimensional reference; prior fault, target and output checks retained",
+      "V181 shared optical state and target-position Q curves, live cursor output, suppress curve on invalid wiring, cap visual gap and four material surfaces, ray-to-lens/target endpoints"
+    ],
+    "sen01Inherited": {
+      "candidate": "c08d2ceae65af5a23c3af31c1cb54bfb36efec41",
+      "total": 182,
+      "rerun": false
+    },
+    "r23Inherited": {
+      "candidate": "0486b0f720cca882fa7e31b0e553c25df7f9860c",
+      "total": 28024,
+      "suites": 12,
+      "rerun": false
+    },
+    "recovery": {
+      "previousHistorical": 2816,
+      "newPhysical": 0,
+      "cumulative": 2816,
+      "target": 2898,
+      "remaining": 82,
+      "previousRecovery": {
+        "manifest": "docs/dts-integration/SEN/carriers/0486b0f720cca882fa7e31b0e553c25df7f9860c/manifest.json",
+        "records": 9,
+        "bytes": 80767,
+        "remaining": 82,
+        "storage": "Git immutable carrier",
+        "library": "PENDING"
+      }
+    },
+    "previousVerification": "docs/dts-integration/SEN/history/514f939be3f8fea69fff9669756ad3614f091b82.json",
+    "limitations": [
+      "82 historical records remain; prior carriers retained.",
+      "773/773 targeted synthetic DOM checks in JS harness; real browser/full not run.",
+      "Original STEP not acquired: complete main tree search no matching named CAD assets; Library search no matching original asset surfaced; ifm portal has four exact catalogue records, CAD download UI not exposed as direct asset, container DNS resolution failed. O5S500 exact CAD listing not found.",
+      "SVG remains representational; no photorealistic CAD acceptance. Capacitive nominal gap rendered at one SVG unit/mm; material surface details and optical ray endpoints improved; physical calibration still not claimed.",
+      "ANA V181 intake pending; runtime not published.",
+      "Library quota not retested."
+    ],
+    "qualityAcceptance": {
+      "electrical": "SCOPED_PASS",
+      "terminalStandard": "FIVE_IFM_M12_KEY_UP_FACE_COORDINATES_VERIFIED",
+      "schematic3D": "SVG_PIN_NET_AND_FACE_COORDINATE_PASS_PHYSICAL_PARITY_OPEN",
+      "photorealism": "OPEN_NO_CAD_ASSET",
+      "state": "SCOPED_PASS",
+      "native": "NOT_RUN",
+      "sourceReference": [
+        {
+          "manufacturer": "Siemens",
+          "model": "SM 1231 AI 4 x 13 bit 6ES7231-4HD32-0XB0",
+          "url": "https://docs.tia.siemens.cloud/r/simatic_s7_1200_manual_collection_enus_20/technical-specifications/analog-signal-modules-sms/sm-1231-wiring-diagrams",
+          "scope": "Table 2 X10/X11 positions 1–7, X10/4 AI0+, X10/5 AI0−, L+/M/FE power and bonding not simulated"
+        },
+        {
+          "url": "https://docs.tia.siemens.cloud/r/simatic_s7_1200_manual_collection_enus_20/technical-specifications/analog-signal-modules-sms/sm-1231-analog-input-module-specifications",
+          "scope": "45 x 100 x 75 mm, current input >=270 and <290 ohm; generic 250 ohm educational model intentionally unchanged"
+        },
+        {
+          "manufacturer": "Siemens",
+          "model": "SITRANS LH100 7MF1572",
+          "url": "https://cache.industry.siemens.com/dl/files/740/109763740/att_973289/v1/A5E32588610-AAen_LH100_COI_en-US.pdf",
+          "scope": "2019 manual pages 19 and 31 visually inspected; brown +, green −, white equipotential conductor, vent, diameter 23.4 mm length approx 116.3 mm; proportional SVG probe, not CAD"
+        },
+        {
+          "manufacturer": "ifm",
+          "model": "UGT583",
+          "url": "https://media.ifm.com/dam/9a4e6965-ee17-4e16-be54-e71ef97d3d01/Original/UGT583-00_EN-GB.pdf",
+          "scope": "pages 1–3, pin 1 L+, 3 L−, 2 analog output, 4 switching output unused; 4-contact M12; three conductors for analog branch only; 10–30 V DC, >=3 kΩ, 60–800 mm, 60 mm blind zone. Page 3 visually inspected."
+        },
+        {
+          "manufacturer": "Siemens",
+          "model": "SITRANS LUT400 DC",
+          "url": "https://cache.industry.siemens.com/dl/files/806/109808806/att_1100251/v1/A5E33329501en_LUT400_OI.pdf",
+          "scope": "2021 instructions printed pages 39,43,45,46 visually inspected; DC 12+/13−/14 PE, active 22+/23−; passive pair 23+/24−; PE and transducer outside generic model; isolation not established. Reference geometry only."
+        },
+        {
+          "manufacturer": "ifm",
+          "model": "KI5082",
+          "url": "https://media.ifm.com/dam/553e586d-84b1-4c23-90d6-47a87c28cdcf/Original/KI5082-02_EN-GB.pdf",
+          "scope": "2024 datasheet page 3 visual check M12 A pin 1 L+, 3 L−, 4 OUT/IO-Link, PNP/NPN auto load detection, pin 2 not shown connected; 20 mm nominal, threshold illustrative"
+        },
+        {
+          "manufacturer": "ifm",
+          "model": "O5P500",
+          "url": "https://media.ifm.com/dam/16f79f27-c353-4310-b45e-d87c9725469d/Original/O5P500-00_BG-BG.pdf",
+          "scope": "2025 datasheet page 3 visual check 1 L+, 3 L−, 4 PNP; light/dark programmable"
+        },
+        {
+          "manufacturer": "ifm",
+          "model": "O5H500",
+          "url": "https://media.ifm.com/dam/aa884daa-e75e-45f6-b4d4-2c7bc3ac0b2b/Original/O5H500-00_EN-GB.pdf",
+          "scope": "2023 datasheet page 3 visual check 1 L+, 3 L−, 4 PNP; white/grey/black range references 1800/900/600 mm; idealized simulation"
+        },
+        {
+          "model": "O5S500",
+          "url": "https://media.ifm.com/dam/e8f22af3-dd27-483d-9db4-de6cb273ce3b/Original/O5S500-00_PT-BR.pdf",
+          "scope": "2023-04-13 pp1–2: 1 L+, 3 L−, green operation LED, 10–36 V, housing dimensions"
+        },
+        {
+          "model": "O5E500",
+          "url": "https://media.ifm.com/dam/6b5b9b23-b657-47a7-8132-33a7c9ac8f31/Original/O5E500-00_KO-KR.pdf",
+          "scope": "2023-04-13 pp1–3: 1 L+, 3 L−, 4 PNP, yellow Q LED, programmable light/dark"
+        },
+        {
+          "model": "KI5082",
+          "url": "https://media.ifm.com/dam/553e586d-84b1-4c23-90d6-47a87c28cdcf/Original/KI5082-02_EN-GB.pdf",
+          "scope": "11.04.2024 pp1,3 visually inspected: M30 x1.5, L90, body L80, thread L61, 2 nuts, LED ring, buttons; PBT/TPE-U/PC per p2 text; connector key up, 2–1/3–4."
+        },
+        {
+          "model": "O5S500",
+          "url": "https://media.ifm.com/dam/e8f22af3-dd27-483d-9db4-de6cb273ce3b/Original/O5S500-00_PT-BR.pdf",
+          "scope": "Page 2 visually inspected: M12 A face key-up, 2–1/3–4."
+        },
+        {
+          "model": "O5E500",
+          "url": "https://media.ifm.com/dam/6b5b9b23-b657-47a7-8132-33a7c9ac8f31/Original/O5E500-00_KO-KR.pdf",
+          "scope": "Page 2 visually inspected: M12 A face key-up, 2–1/3–4."
+        },
+        {
+          "model": "O5P500",
+          "url": "https://media.ifm.com/dam/16f79f27-c353-4310-b45e-d87c9725469d/Original/O5P500-00_BG-BG.pdf",
+          "scope": "Page 3 visually inspected: M12 A face key-up, 2–1/3–4."
+        },
+        {
+          "model": "O5H500",
+          "url": "https://media.ifm.com/dam/aa884daa-e75e-45f6-b4d4-2c7bc3ac0b2b/Original/O5H500-00_EN-GB.pdf",
+          "scope": "Page 3 visually inspected: M12 A face key-up, 2–1/3–4."
+        }
+      ],
+      "cadDiscovery": [
+        {
+          "model": "KI5082",
+          "url": "https://ifm.partcommunity.com/3d-cad-models/ki5082-all-level-sensors-ifm-electronic?info=ifm_electronic/200/200_020/200_020_020/200_020_020_020/200_020_020_020_040/ki5082.prj",
+          "status": "CATALOG_ONLY"
+        },
+        {
+          "model": "O5E500",
+          "url": "https://ifm.partcommunity.com/3d-cad-models/o5e500-rectangular-design-o5-for-factory-automation-ifm-electronic?info=ifm_electronic%2F200%2F200_010%2F200_010_020%2F200_010_020_010%2F200_010_020_010_001%2Fo5e500.prj",
+          "status": "CATALOG_ONLY"
+        },
+        {
+          "model": "O5P500",
+          "url": "https://ifm.partcommunity.com/3d-cad-models/o5p500-rectangular-design-o5-for-factory-automation-ifm-electronic?info=ifm_electronic%2F200%2F200_010%2F200_010_020%2F200_010_020_010%2F200_010_020_010_060%2Fo5p500.prj",
+          "status": "CATALOG_ONLY"
+        },
+        {
+          "model": "O5H500",
+          "url": "https://ifm.partcommunity.com/3d-cad-models/?catalog=ifm_electronic&part=O5H500",
+          "status": "CATALOG_ONLY"
+        },
+        {
+          "model": "O5S500",
+          "status": "EXACT_CAD_NOT_FOUND"
+        }
+      ]
+    }
+  },
+  "openGates": [
+    "82 historical records remain; prior carriers retained.",
+    "773/773 targeted synthetic DOM checks in JS harness; real browser/full not run.",
+    "Original STEP not acquired: complete main tree search no matching named CAD assets; Library search no matching original asset surfaced; ifm portal has four exact catalogue records, CAD download UI not exposed as direct asset, container DNS resolution failed. O5S500 exact CAD listing not found.",
+    "SVG remains representational; no photorealistic CAD acceptance. Capacitive nominal gap rendered at one SVG unit/mm; material surface details and optical ray endpoints improved; physical calibration still not claimed.",
+    "ANA V181 intake pending; runtime not published.",
+    "Library quota not retested."
+  ],
+  "next": "V182: existing capacitive/optical experiments; obtain original manufacturer STEP via permitted catalogue or existing source; improve real render and native acceptance without new lab; preserve both LOCKED standards.",
+  "pedagogyRule": {
+    "status": "LOCKED",
+    "version": "1.1",
+    "path": "docs/dts-integration/SEN/PEDAGOGY_LOCKED.md",
+    "blob": "5aa70c9982661696b955f9b8ad25e42108604828",
+    "sha256": "3fee851e11ea62ebf96e1a0fccff4d196af548d7918b4e5a59c03566d01ac54c",
+    "bytes": 4910,
+    "priority": "Existing labs only; no new labs, standalone experiment screens, routes, dashboard cards or parallel modules without explicit user approval."
+  },
+  "featureIds": [
+    "SEN-01",
+    "SEN01-AGE14-DIGITAL-PLOT",
+    "SEN01-AGE14-LOOP-PLOT",
+    "SEN01-AGE14-VOLTAGE-PLOT",
+    "SEN00-DIGITAL-PATH-VISUAL",
+    "SEN00-ANALOG-PROCESS-METER-VISUAL",
+    "SEN00-ANALOG-CANONICAL-NET-METER",
+    "SEN00-ANALOG-BOARD-PROJECTED-GEOMETRY",
+    "SEN00-ANALOG-BOARD-DMM-LEADS",
+    "SEN00-ANALOG-DMM-DISTINCT-JACKS",
+    "SEN00-ANALOG-LH100-SM1231-REFERENCE",
+    "SEN00-ANALOG-UGT583-LUT400-REFERENCE",
+    "SEN00-ATLAS-CAP-OPTICAL-MATERIAL-TARGET-Q",
+    "SEN00-ATLAS-O5-PAIR-NET-FAULT",
+    "SEN00-ATLAS-M12-SHARED-NET-VIEW",
+    "SEN00-ATLAS-M12-FACE-KI5082-PBT",
+    "SEN00-ATLAS-POSITION-CURVE-GAP-MATERIAL"
+  ],
+  "navigation": {
+    "existingEntry": "dist/sensor-lab.html existing atlas tab; all previous tabs retained",
+    "existingTabs": [
+      "digital",
+      "loop",
+      "voltage",
+      "atlas"
+    ],
+    "newRoute": false,
+    "return": "existing header link preserved",
+    "newLab": false,
+    "newCard": false
+  },
+  "dependencies": {
+    "new": [],
+    "existing": "sensor-models.js exact unchanged; existing sensor-lab HTML/JS, CSS"
+  },
+  "storage": {
+    "change": false
+  },
+  "offline": {
+    "network": false,
+    "package": "existing SEN01 HTML; new test not runtime asset; ANA package acceptance open"
+  },
+  "productionQualityRule": {
+    "status": "LOCKED",
+    "version": "1.0",
+    "path": "docs/dts-integration/SEN/PRODUCTION_QUALITY_LOCKED.md",
+    "blob": "f42f290591abda2bf4798f08c3ab8968ab479e1f",
+    "bytes": 4806,
+    "effective": "2026-12-16",
+    "scope": "All existing and future SEN lessons, experiments, animation and visuals",
+    "acceptance": "Electrical correctness, applicable standards, exact schematic/3D net-terminal mapping, synchronized state and narrative, photorealism, approved gain preservation; all must be verified. Candidate otherwise.",
+    "userApprovalRequiredForChange": true
+  },
+  "manifestBlob": "a79078e2a7fc99ed7124a8e608f99170ff873aac"
+}
