@@ -4,19 +4,19 @@
   "owner": "Güvenlik sistemleri akademisi ve runtime",
   "status": "ADAY",
   "candidate": {
-    "commit": "931c2a580b46a804f4d6d41ddd611beb930e25af",
-    "tree": "2d5c6891ff5507b3051a50b38417121b8dde8752",
-    "parent": "cb5263ab756a277f0633c0702e1b78ff9f3941a1"
+    "commit": "c092f720359161f296535bf4e6810d6736969075",
+    "tree": "0902b64e95647e71557b1fd0d074b5eb0307eda6",
+    "parent": "931c2a580b46a804f4d6d41ddd611beb930e25af"
   },
-  "history": "docs/dts-integration/SEC/history/931c2a580b46a804f4d6d41ddd611beb930e25af.json",
-  "historyBlob": "2e859096ed838dd9b43ff1c03cf42104f3a79286",
+  "history": "docs/dts-integration/SEC/history/c092f720359161f296535bf4e6810d6736969075.json",
+  "historyBlob": "c6e4e6a80fd01b6d6b32cd23947e45970ac267e0",
   "deltaCount": 145,
   "base": {
     "commit": "762ba4eb1320c2cb7872257cf711b033be85d235",
     "tree": "8b752f592dccf10530cbe4873db30c9eff61c26d"
   },
   "receivedIn": null,
-  "next": "Existing SEC: improve actual access visual clarity and motion lifecycle, reconcile cumulative ANA integration; retain ten rules, no new lab, full/native acceptance gates.",
+  "next": "Existing SEC: improve fire detection and manual alarm visual animation teaching and sliced studio rendering; preserve all access gains, ten rules, no new lab, full/native acceptance gates.",
   "preservation": {
     "archive": null,
     "sha256": null,
@@ -53,11 +53,6 @@
         "path": "dist/security-academy-device-3d.js",
         "sha": "8588f344db006339b50d19a20ef091cebadc27b9",
         "anchor": "docs/dts-integration/SEC/carriers/a9caba46b3ebea6b5eeab02bb5847b532f3be318/8588f344db006339b50d19a20ef091cebadc27b9.blob"
-      },
-      {
-        "path": "dist/security-academy-fire-3d.js",
-        "sha": "cbf0f26da2ed41430143d4f75dce1ddff0f1b661",
-        "anchor": "docs/dts-integration/SEC/carriers/a9caba46b3ebea6b5eeab02bb5847b532f3be318/cbf0f26da2ed41430143d4f75dce1ddff0f1b661.blob"
       },
       {
         "path": "dist/security-academy-foundations.js",
@@ -695,11 +690,6 @@
         "anchor": "docs/dts-integration/SEC/carriers/a6fa83b80abd4927cce138793e63ae44fae7b9d2/a83ee924bce1d736a4c42d3ed27693a718ad8394.blob"
       },
       {
-        "path": "dist/security-fire-live-art.js",
-        "sha": "ba308a4576542e9b73368417d8c06354d3c3050f",
-        "anchor": "docs/dts-integration/SEC/carriers/db0a957a8e3f5ddb1e888bbc5bf978f58ebd7b56/ba308a4576542e9b73368417d8c06354d3c3050f.blob"
-      },
-      {
         "path": "dist/security-studio.js",
         "sha": "b5ddc8116d49635e78b4566c354c8ed59663e183",
         "anchor": "docs/dts-integration/SEC/carriers/db0a957a8e3f5ddb1e888bbc5bf978f58ebd7b56/b5ddc8116d49635e78b4566c354c8ed59663e183.blob"
@@ -748,6 +738,16 @@
         "path": "dist/security-access.js",
         "sha": "702e5fc6ef807a810e4c2d93c849551c7e580bb0",
         "anchor": "docs/dts-integration/SEC/carriers/931c2a580b46a804f4d6d41ddd611beb930e25af/702e5fc6ef807a810e4c2d93c849551c7e580bb0.blob"
+      },
+      {
+        "path": "dist/security-academy-fire-3d.js",
+        "sha": "478dc8c64c71965f610e310b0766ed4abb579b4c",
+        "anchor": "docs/dts-integration/SEC/carriers/c092f720359161f296535bf4e6810d6736969075/478dc8c64c71965f610e310b0766ed4abb579b4c.blob"
+      },
+      {
+        "path": "dist/security-fire-live-art.js",
+        "sha": "4d830cc10631fe8e0bebc359c127dbea4bd6cb32",
+        "anchor": "docs/dts-integration/SEC/carriers/c092f720359161f296535bf4e6810d6736969075/4d830cc10631fe8e0bebc359c127dbea4bd6cb32.blob"
       }
     ],
     "readback": "Candidate identities checked; carrier readback required after metadata commit.",
@@ -776,6 +776,6 @@
     ]
   },
   "incrementalDeltaCount": 2,
-  "previousCandidate": "cb5263ab756a277f0633c0702e1b78ff9f3941a1",
+  "previousCandidate": "931c2a580b46a804f4d6d41ddd611beb930e25af",
   "previousReceivedIn": null
 }
