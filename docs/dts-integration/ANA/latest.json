@@ -4,9 +4,9 @@
   "owner": "Ana dashboard, alt menü bütünleşmesi, navigasyon, ortak depolama, paketleme ve yayın",
   "status": "BUTUNLESIK_ADAY",
   "candidate": {
-    "commit": "f592cbe2fe4d8ca878eccd8efd3b681ae2e52399",
-    "tree": "a349728e5e0fb758ce17d0a1fdc09e0ad00c8c20",
-    "parent": "70bbd01ac1908dd86e4349b45a160882f21c0f93",
+    "commit": "ec11e9c25574af98fb78fad392f030049b2e8ab9",
+    "tree": "a3da653c49f32f7806f3effa7d4624e752b37241",
+    "parent": "f592cbe2fe4d8ca878eccd8efd3b681ae2e52399",
     "status": "BUTUNLESIK_ADAY",
     "included": [
       "ANA R60 8-path overlay",
@@ -143,12 +143,13 @@
       "ANA 752 SCALE B204-B205 exact metadata and reversible cache revision; 221/221 checks, 295 metrics, 30 variants, 208 links, 14/14 carriers; shared Arduino retained.",
       "ANA 753 TUTORIAL B121–B125 five exact sources, 80 new lessons, full 87 ordered layers executed, 30130/30130 checks 830 scenarios; 1591 candidates 65 remain.",
       "ANA 754 LAB six source commits, 17 reversible blocks, 161/161 callbacks 5907/5907 checks, three exact specialist anchors.",
-      "ANA 755 SEN V160–V163 exact two-path intake, 27990/27990 checks, 19 historical exact carriers, 2795/2898 reported recovery."
+      "ANA 755 SEN V160–V163 exact two-path intake, 27990/27990 checks, 19 historical exact carriers, 2795/2898 reported recovery.",
+      "ANA 756 SEC seven cumulative commits, 139/139 source identities, 108/108 callbacks, 500/500 checks, SEN 19 historical anchors retained."
     ],
     "notPublished": true
   },
-  "history": "docs/dts-integration/ANA/history/f592cbe2fe4d8ca878eccd8efd3b681ae2e52399.json",
-  "next": "ANA 756 SEC cumulative intake, recovery, regression and durable delivery; preserve ANA 728 release priority and LOCKED.",
+  "history": "docs/dts-integration/ANA/history/ec11e9c25574af98fb78fad392f030049b2e8ab9.json",
+  "next": "ANA 757 SCALE cumulative intake, recovery, regression and durable delivery; preserve ANA 728 publication priority and LOCKED.",
   "deltaCount": 583,
   "base": {
     "commit": "9aef4d18cc50658548844fa9416f73ebcba7d9e1",
@@ -425,11 +426,11 @@
   "received": {
     "LAB": "a1bc797ef37ca3579471c9f6ba1c5cd01951bc3b",
     "SEN": "5810e7a423065ac25a4b25b0789d094c25d0b97d",
-    "SEC": "7e31a6d3558ee490a720b1aadc6734c3a3055fe8",
+    "SEC": "2f2e7db9ed821241de1c10c5f8a52d2bbe7b9136",
     "SCALE": "28f311b0e61ac74e96053045b422791fb739f3e7",
     "TUTORIAL": "ab1daaa485a3d20e2e33a12e93d97f1de0bf4505"
   },
-  "previousCandidate": "70bbd01ac1908dd86e4349b45a160882f21c0f93",
+  "previousCandidate": "f592cbe2fe4d8ca878eccd8efd3b681ae2e52399",
   "overlayOperations": 1066,
   "partialTUTORIAL": null,
   "tutorialReceipt": {
@@ -486,8 +487,8 @@
     },
     "delivery": "Only publish accepted exact candidate runtime and validated downloadable offline ZIP with CRC/hash and Windows/Edge evidence. No preview presented as active release.",
     "constraints": "No unapproved new Actions/rerun, Work, Codex, PR, branch, force-push or automation changes; PROTOCOL.md and NİHAİ LOCKED unchanged.",
-    "checkpoint": "ANA 755 frozen ANA 728 exact; mandatory gates open.",
-    "latestIntegratedCandidate": "f592cbe2fe4d8ca878eccd8efd3b681ae2e52399",
+    "checkpoint": "ANA 756 frozen ANA 728 exact; mandatory gates open.",
+    "latestIntegratedCandidate": "ec11e9c25574af98fb78fad392f030049b2e8ab9",
     "preflight": {
       "candidate": "f1c363debb91408f8b91ed318714f5af5a99eb19",
       "tree": "8bd84a20a080d13e4a1bf3a68475bbc47bb8ee14",
@@ -1929,5 +1930,145 @@
       "Library V154–V163 pending, quota not retested, no deletions."
     ],
     "next": "ANA 756 SEC cumulative intake, recovery, regression and durable delivery; preserve ANA 728 release priority and LOCKED."
+  },
+  "ana756": {
+    "schema": "dts-ana-candidate-delta-v1",
+    "lane": "ANA",
+    "candidate": {
+      "commit": "ec11e9c25574af98fb78fad392f030049b2e8ab9",
+      "tree": "a3da653c49f32f7806f3effa7d4624e752b37241",
+      "parent": "f592cbe2fe4d8ca878eccd8efd3b681ae2e52399"
+    },
+    "source": "2f2e7db9ed821241de1c10c5f8a52d2bbe7b9136",
+    "previousSEC": "7e31a6d3558ee490a720b1aadc6734c3a3055fe8",
+    "changes": [
+      {
+        "path": "dist/security-studio-model.js",
+        "before": "d37ae4966516a8b881b69094e220af312971cdca",
+        "after": "e8d3bf2a271c19341612a2362907917f25ae1c72",
+        "mode": "100644",
+        "type": "blob",
+        "specialistAnchor": "docs/dts-integration/SEC/carriers/2f2e7db9ed821241de1c10c5f8a52d2bbe7b9136/e8d3bf2a271c19341612a2362907917f25ae1c72.blob",
+        "anchor": "docs/dts-integration/ANA/carriers/ec11e9c25574af98fb78fad392f030049b2e8ab9/e8d3bf2a271c19341612a2362907917f25ae1c72.blob"
+      },
+      {
+        "path": "tests/security-fire-managed-descriptor-performance.test.cjs",
+        "before": "1aba4a22778acdf3a5d514895c78755d3bb50fb3",
+        "after": "ce034ddb06e52b36717153a5d845d8228e539c49",
+        "mode": "100644",
+        "type": "blob",
+        "specialistAnchor": "docs/dts-integration/SEC/carriers/2f2e7db9ed821241de1c10c5f8a52d2bbe7b9136/ce034ddb06e52b36717153a5d845d8228e539c49.blob",
+        "anchor": "docs/dts-integration/ANA/carriers/ec11e9c25574af98fb78fad392f030049b2e8ab9/ce034ddb06e52b36717153a5d845d8228e539c49.blob"
+      }
+    ],
+    "scope": "Seven cumulative commits, two exact source replacements, all 139 SEC manifest tree identities verified; two updated original carrier identities verified. No shared source overwrite.",
+    "regression": {
+      "suites": [
+        {
+          "name": "managed-descriptor-performance",
+          "cases": 86,
+          "passed": 86,
+          "checks": 397
+        },
+        {
+          "name": "journal-diagnostic-integrity",
+          "cases": 5,
+          "passed": 5,
+          "checks": 21
+        },
+        {
+          "name": "foreign-descriptor-stability",
+          "cases": 4,
+          "passed": 4,
+          "checks": 7
+        },
+        {
+          "name": "foreign-descriptor-boundary",
+          "cases": 3,
+          "passed": 3,
+          "checks": 5
+        },
+        {
+          "name": "persistent-release",
+          "cases": 4,
+          "passed": 4,
+          "checks": 8
+        },
+        {
+          "name": "failclosed-roundtrip",
+          "cases": 6,
+          "passed": 6,
+          "checks": 62
+        }
+      ],
+      "cases": 108,
+      "passed": 108,
+      "checks": 500,
+      "method": "Independent actual ANA candidate original callbacks in V8 with CommonJS/fs/path/assert adapters, not native."
+    },
+    "features": [
+      {
+        "id": "SEC-WEAK-ROOT-DEREF-INTRINSIC",
+        "description": "Capture WeakRef deref at module initialization for cold render and snapshot root identity; preserve reachable mutation and detached-node behavior."
+      },
+      {
+        "id": "SEC-SNAPSHOT-DESCRIPTOR-ONLY-FALLBACK",
+        "description": "Reject late accessor descriptors without invoking getters; capture and compare diagnostic evidence using private lists and captured descriptor/extensibility/equality operations. Custom-prototype fallback remains diagnostic only."
+      },
+      {
+        "id": "SEC-NESTED-LATCH-ROLLBACK",
+        "description": "Restore original loopAlarmGroups and zoneAlarms container descriptors, identity and prototype after failed runtime transactions; restore array length last, quarantine on irreversible extensibility or restoration failure."
+      },
+      {
+        "id": "SEC-ROOT-SHAPE-ROLLBACK",
+        "description": "Capture and restore project root prototype; quarantine the project and its managed aliases if root extensibility or prototype restoration is irreversible. Use captured operations. Scope is root shape and existing alarm rollback, not arbitrary foreign mutations."
+      },
+      {
+        "id": "SEC-QUARANTINE-ERROR-INTRINSICS",
+        "description": "Capture Error and AggregateError constructors; use private two-cause iterable instead of dynamic array iterator; report rollback failure using quarantine flag even for falsy thrown values."
+      },
+      {
+        "id": "SEC-EVENT-READ-OWNERSHIP",
+        "description": "Reject nonstring event category before coercion; bind event history filter admission and result generation to portable project revision, journal identity, seq and clock. CSV inherits filter admission protection. CSV formatting boundary remains open."
+      },
+      {
+        "id": "SEC-CSV-FORMATTING-OWNERSHIP",
+        "description": "Share event read guard across CSV formatting; capture primitive conversion and regex execution; escape quotes with indexed loop; reject nonprimitive cells; maintain BOM/CRLF, formula protection, exact normal output."
+      }
+    ],
+    "recovery": {
+      "newR27Originals": 0,
+      "verifiedSECSourceIdentities": 139,
+      "preservedSENHistorical": 19,
+      "scope": "R27 original 444-source reconciliation remains open; all 19 ANA SEN historical anchors independently rechecked before delivery."
+    },
+    "preserved": {
+      "SENChecks": 27990,
+      "SENHistorical": 19,
+      "LABChecks": 5907,
+      "TUTORIALLayers": 87,
+      "TUTORIALChecks": 30130,
+      "SCALEMetrics": 295,
+      "SCALEChecks": 221
+    },
+    "release": {
+      "candidate": "f1c363debb91408f8b91ed318714f5af5a99eb19",
+      "tree": "8bd84a20a080d13e4a1bf3a68475bbc47bb8ee14",
+      "status": "BLOCKED_BY_OPEN_MANDATORY_GATES"
+    },
+    "openGates": [
+      "full regression",
+      "check/gate/package/CRC",
+      "Windows/Edge native",
+      "Q1–Q4 physical/visual acceptance",
+      "late R27 original 444-source manifest / carrier reconciliation",
+      "ANA integration and publication"
+    ],
+    "blockers": [
+      "Quarantine error reporting hardened; 25 ms adoption not benchmarked; full/native/R27/ANA intake open. Library archive not yet verified.",
+      "Event filter ownership hardened; CSV formatting boundary and other read APIs remain open; 25 ms adoption not benchmarked; full/native/R27/ANA intake open. Library archive not yet verified.",
+      "CSV formatting hardened; history search conversion and other read APIs remain open; 25 ms adoption not benchmarked; full/native/R27/ANA intake open. Library archive not yet verified."
+    ],
+    "next": "ANA 757 SCALE cumulative intake, recovery, regression and durable delivery; preserve ANA 728 publication priority and LOCKED."
   }
 }
