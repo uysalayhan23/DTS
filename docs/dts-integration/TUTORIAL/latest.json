@@ -4,24 +4,20 @@
   "owner": "1686 dersin kaynak temelli toplu geliştirilmesi",
   "status": "ADAY",
   "candidate": {
-    "commit": "a61cca1342bd964ed3257ae0fecc0c75949f3337",
-    "tree": "0e280ba3a33b1fe2afc5878cb88b12749a3a264d",
-    "parent": "4df0680ca04b0f1e017f9ec75e8af5ee1fddb0a1"
+    "commit": "e1b051f880c03ab75d556f79425ab7ef353bd506",
+    "tree": "747d46f3b662c055c2c2ddfd9a7033e7204d8c31",
+    "parent": "a61cca1342bd964ed3257ae0fecc0c75949f3337"
   },
-  "history": "docs/dts-integration/TUTORIAL/history/a61cca1342bd964ed3257ae0fecc0c75949f3337.json",
-  "historyBlob": "faa20575769254dbfabf0869a815392f634c0f00",
+  "history": "docs/dts-integration/TUTORIAL/history/e1b051f880c03ab75d556f79425ab7ef353bd506.json",
+  "historyBlob": "cdee94a79f55d4d49f970ba150488df03decd35a",
   "deltaCount": 113,
   "reportedUniqueDeveloped": 936,
   "actualSourceComparisonChangedCount": 936,
-  "previousCandidate": "4df0680ca04b0f1e017f9ec75e8af5ee1fddb0a1",
+  "previousCandidate": "a61cca1342bd964ed3257ae0fecc0c75949f3337",
   "receivedIn": null,
-  "next": "B129 91-layer ordered replay and full regression, actual 17 marker coverage, ANA B126–B129 receipt, native/full gates. NİHAİ LOCKED, PROTOCOL.md.",
+  "next": "B129 1656/1656 candidate coverage achieved; preserve ANA richer SC307 variant; close remaining physical/source-page and native Windows/Edge/full product/check/gate/package/CRC gates with actual evidence, recover historical archives; no new features. NİHAİ LOCKED and PROTOCOL.md.",
   "incrementalDeltaCount": 4,
-  "previousReceivedIn": [
-    "99297f1474177e9f9c850c6c1bf3e4f5367b43a0",
-    "d6f484c40482e3b86e96d6064fde03476a644004",
-    "ef42a49658e72aac3ff560c9d83b327889ff3783"
-  ],
+  "previousReceivedIn": "f07d63e13db75e4b32d52281e48f88e95d5829ac",
   "preservation": {
     "previousHistory": "docs/dts-integration/TUTORIAL/history/595c0df1ae6f201845e2057670908107d3b41c28.json",
     "previousHistoryBlob": "19ae768fcf260fecebf0808e73bfde2a7e5dcf56",
@@ -8488,11 +8484,34 @@
     ],
     "provisionalCandidateCount": 1656,
     "remainingCandidateRecords": 0,
-    "fullReplayConfirmed": false,
+    "fullReplayConfirmed": true,
     "sourceBasedAcceptedIncrement": 0,
-    "manifest": "docs/dts-integration/TUTORIAL/carriers/a61cca1342bd964ed3257ae0fecc0c75949f3337/manifest.json",
-    "manifestBlob": "724c9490b1bf69d19bb9e0461c55e97c1fcc1b2a",
-    "report": "docs/dts-integration/TUTORIAL/carriers/a61cca1342bd964ed3257ae0fecc0c75949f3337/scoped-regression.json",
-    "reportBlob": "95b15c90313555846c34ecdb6b1fd1026f9280c7"
+    "manifest": "docs/dts-integration/TUTORIAL/carriers/e1b051f880c03ab75d556f79425ab7ef353bd506/manifest.json",
+    "manifestBlob": "24c7673035a8f40aa7211ac6b30223302e6ba26c",
+    "report": "docs/dts-integration/TUTORIAL/carriers/e1b051f880c03ab75d556f79425ab7ef353bd506/ordered-regression.json",
+    "reportBlob": "e25812955cc5336be6c8650cf13d1bd811e6d2bb",
+    "verifiedCandidateCount": 1656,
+    "anaReceipt": {
+      "candidate": "f07d63e13db75e4b32d52281e48f88e95d5829ac",
+      "source": "a61cca1342bd964ed3257ae0fecc0c75949f3337",
+      "sourceBlob": "0e205cb6ba82b5a6def606c95bfc6c88cf6a45dc",
+      "report": "docs/dts-integration/ANA/carriers/f07d63e13db75e4b32d52281e48f88e95d5829ac/ordered-regression.json",
+      "reportBlob": "aa5b1e0e360a62aac131d827fb02f1762691011b",
+      "orderedLayers": 91,
+      "checks": 37683,
+      "scenarios": 1033,
+      "scope": "ANA B126–B129 65 records; current repaired specialist guard identical to ANA, all 17 records identical except SC307 concept retains fuller prior explanation in ANA. Do not replace ANA variant. Receipt is for prior candidate adapted, not exact new candidate blob."
+    }
+  },
+  "anaReceipt": {
+    "candidate": "f07d63e13db75e4b32d52281e48f88e95d5829ac",
+    "source": "a61cca1342bd964ed3257ae0fecc0c75949f3337",
+    "sourceBlob": "0e205cb6ba82b5a6def606c95bfc6c88cf6a45dc",
+    "report": "docs/dts-integration/ANA/carriers/f07d63e13db75e4b32d52281e48f88e95d5829ac/ordered-regression.json",
+    "reportBlob": "aa5b1e0e360a62aac131d827fb02f1762691011b",
+    "orderedLayers": 91,
+    "checks": 37683,
+    "scenarios": 1033,
+    "scope": "ANA B126–B129 65 records; current repaired specialist guard identical to ANA, all 17 records identical except SC307 concept retains fuller prior explanation in ANA. Do not replace ANA variant. Receipt is for prior candidate adapted, not exact new candidate blob."
   }
 }
