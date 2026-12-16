@@ -4,19 +4,19 @@
   "owner": "Güvenlik sistemleri akademisi ve runtime",
   "status": "ADAY",
   "candidate": {
-    "commit": "ef7dfa2d1ddc1b6090651141d9329a7dcf6255b1",
-    "tree": "ba56b39702e6bf01267b46312ccecf1fdddff592",
-    "parent": "bd670db48da7fa7b0318c0daef02991e57b0734f"
+    "commit": "ebf5598097f793bf2827717be8f1789f67fca99c",
+    "tree": "dd002806dfc5e2ee0bbb854ecd4fe054037ce005",
+    "parent": "ef7dfa2d1ddc1b6090651141d9329a7dcf6255b1"
   },
-  "history": "docs/dts-integration/SEC/history/ef7dfa2d1ddc1b6090651141d9329a7dcf6255b1.json",
-  "historyBlob": "b29ea1abfb5dccd7ff56571960bf93f083ea7592",
+  "history": "docs/dts-integration/SEC/history/ebf5598097f793bf2827717be8f1789f67fca99c.json",
+  "historyBlob": "9f548f5adc38affc6914298db01a812c82e4b28a",
   "deltaCount": 148,
   "base": {
     "commit": "762ba4eb1320c2cb7872257cf711b033be85d235",
     "tree": "8b752f592dccf10530cbe4873db30c9eff61c26d"
   },
   "receivedIn": null,
-  "next": "Existing SEC: complete remaining ANA source behavior/lifecycle review and actual ANA intake, refine fire/other synchronized cutaways; native/full acceptance open; no new lab.",
+  "next": "Existing SEC: continue fire cutaway electrical evidence and reconcile ANA pending paths; native/full and physical acceptance open; no new lab.",
   "preservation": {
     "archive": null,
     "sha256": null,
@@ -490,11 +490,6 @@
         "anchor": "docs/dts-integration/SEC/carriers/92cb63543907bdca6e4a586b374e3a0e4f44cac5/12e2fdfadb9b8802511d9d219e83b23546923c4f.blob"
       },
       {
-        "path": "tests/security-fire-live-art.test.cjs",
-        "sha": "eb7acadb22feca9079372dd45c02f47cf69ea193",
-        "anchor": "docs/dts-integration/ANA/carriers/0ccb33787e269b4ae3753643adaf1f0ed3121afa/eb7acadb22feca9079372dd45c02f47cf69ea193.blob"
-      },
-      {
         "path": "tests/security-fire-live-select-admission.test.cjs",
         "sha": "54c3e84906643820d042b6ef9ada43ca63a8ef2e",
         "anchor": "docs/dts-integration/SEC/carriers/04d452d5f157e0f201fd86ccccbe5c5e64064841/54c3e84906643820d042b6ef9ada43ca63a8ef2e.blob"
@@ -685,19 +680,9 @@
         "anchor": "docs/dts-integration/SEC/carriers/de694bd7d21d1984f488edf48a847c946eb62aad/3db18e77f32bac21a8a5f110b9e827d0d56bde27.blob"
       },
       {
-        "path": "dist/security-fire-live-art.js",
-        "sha": "5fd5a720e68f8cfcc9a87dc7bb763d53af13be50",
-        "anchor": "docs/dts-integration/SEC/carriers/3173c90aef22005d3d6a034189dcb20f68d1afc6/5fd5a720e68f8cfcc9a87dc7bb763d53af13be50.blob"
-      },
-      {
         "path": "dist/security-academy-fire-3d.js",
         "sha": "628342ec285e93b59c0fc3c19483bace2cfdcfcf",
         "anchor": "docs/dts-integration/SEC/carriers/8177775273adc6adff226f5ead41c4395792900b/628342ec285e93b59c0fc3c19483bace2cfdcfcf.blob"
-      },
-      {
-        "path": "dist/security-studio.css",
-        "sha": "d0697f221a7178cac4bfd42acdfceed83953cd3b",
-        "anchor": "docs/dts-integration/SEC/carriers/8177775273adc6adff226f5ead41c4395792900b/d0697f221a7178cac4bfd42acdfceed83953cd3b.blob"
       },
       {
         "path": "dist/security-academy-access-3d.js",
@@ -763,41 +748,58 @@
         "path": "tests/security-animation-teaching.test.cjs",
         "sha": "1d94d43f6049bac0910fa2f8c07991b4cd2cd532",
         "anchor": "docs/dts-integration/SEC/carriers/ef7dfa2d1ddc1b6090651141d9329a7dcf6255b1/1d94d43f6049bac0910fa2f8c07991b4cd2cd532.blob"
+      },
+      {
+        "path": "dist/security-fire-live-art.js",
+        "sha": "9dc7566df0714ab48f7c9bf40948fea41bf1a884",
+        "anchor": "docs/dts-integration/SEC/carriers/ebf5598097f793bf2827717be8f1789f67fca99c/9dc7566df0714ab48f7c9bf40948fea41bf1a884.blob"
+      },
+      {
+        "path": "dist/security-studio.css",
+        "sha": "3addcdc8d0e398d2c6b3c3113111a6ac9077a0e6",
+        "anchor": "docs/dts-integration/SEC/carriers/ebf5598097f793bf2827717be8f1789f67fca99c/3addcdc8d0e398d2c6b3c3113111a6ac9077a0e6.blob"
+      },
+      {
+        "path": "tests/security-fire-live-art.test.cjs",
+        "sha": "bcdefd25b62085e4d289b63bd39da25abbe024bb",
+        "anchor": "docs/dts-integration/SEC/carriers/ebf5598097f793bf2827717be8f1789f67fca99c/bcdefd25b62085e4d289b63bd39da25abbe024bb.blob"
       }
     ],
     "readback": "Candidate identities checked; carrier readback required after metadata commit.",
     "retentionRisk": "Original dangling candidate and complete late R27 archive not guaranteed; reconstruct cumulative delta from pinned base and exact anchors.",
     "incrementalAnchors": [
       {
-        "path": "dist/security-animation-teaching.js",
-        "sha": "5ed749e2478cfd04f55e5883bf1a9431ee9948a6",
-        "anchor": "docs/dts-integration/SEC/carriers/ef7dfa2d1ddc1b6090651141d9329a7dcf6255b1/5ed749e2478cfd04f55e5883bf1a9431ee9948a6.blob"
+        "path": "dist/security-fire-live-art.js",
+        "sha": "9dc7566df0714ab48f7c9bf40948fea41bf1a884",
+        "anchor": "docs/dts-integration/SEC/carriers/ebf5598097f793bf2827717be8f1789f67fca99c/9dc7566df0714ab48f7c9bf40948fea41bf1a884.blob"
       },
       {
-        "path": "dist/security-intrusion-live-art.js",
-        "sha": "a817b8636430e627f3b923b1a9ffc01eef8210e9",
-        "anchor": "docs/dts-integration/SEC/carriers/ef7dfa2d1ddc1b6090651141d9329a7dcf6255b1/a817b8636430e627f3b923b1a9ffc01eef8210e9.blob"
+        "path": "dist/security-studio.css",
+        "sha": "3addcdc8d0e398d2c6b3c3113111a6ac9077a0e6",
+        "anchor": "docs/dts-integration/SEC/carriers/ebf5598097f793bf2827717be8f1789f67fca99c/3addcdc8d0e398d2c6b3c3113111a6ac9077a0e6.blob"
       },
       {
-        "path": "tests/security-animation-teaching.test.cjs",
-        "sha": "1d94d43f6049bac0910fa2f8c07991b4cd2cd532",
-        "anchor": "docs/dts-integration/SEC/carriers/ef7dfa2d1ddc1b6090651141d9329a7dcf6255b1/1d94d43f6049bac0910fa2f8c07991b4cd2cd532.blob"
+        "path": "tests/security-fire-live-art.test.cjs",
+        "sha": "bcdefd25b62085e4d289b63bd39da25abbe024bb",
+        "anchor": "docs/dts-integration/SEC/carriers/ebf5598097f793bf2827717be8f1789f67fca99c/bcdefd25b62085e4d289b63bd39da25abbe024bb.blob"
       }
     ]
   },
   "incrementalDeltaCount": 2,
-  "previousCandidate": "bd670db48da7fa7b0318c0daef02991e57b0734f",
+  "previousCandidate": "ef7dfa2d1ddc1b6090651141d9329a7dcf6255b1",
   "previousReceivedIn": null,
   "previousIntake": {
-    "candidate": "bd670db48da7fa7b0318c0daef02991e57b0734f",
+    "candidate": "ef7dfa2d1ddc1b6090651141d9329a7dcf6255b1",
     "observedAna": "fb7a998164413c8c7736acef96390e1f13d374fd",
     "receivedIn": null,
     "verification": {
       "counts": {
-        "DIFFERENT_REVIEW": 13,
-        "EXACT": 133,
+        "DIFFERENT_REVIEW": 15,
+        "EXACT": 131,
         "PENDING": 2
       },
+      "priorPending": 15,
+      "scope": "Full pinned ANA and SEC tree mode/type/blob comparison. Previous geometry and source review preserved; no new ANA receipt inferred.",
       "sourceReview": {
         "ana": "fb7a998164413c8c7736acef96390e1f13d374fd",
         "scope": "Five actual 3D module exports compared at prior SEC and ANA commits; exact JSON identity of each prior geometry object and state per supported lesson and pose 0/1, not raster/native lifecycle acceptance.",
