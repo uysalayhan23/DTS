@@ -4,28 +4,28 @@
   "owner": "Fiziksel ölçüler, terminal geometrisi, kütüphane ve çalışma uzayı oranları",
   "status": "ADAY",
   "candidate": {
-    "commit": "24c923845fcc057d0803ec561ee1a6e63d2211a9",
-    "tree": "db4a0d9a8b4e8c3936b62c59b3a60f53d3ece19c",
-    "parent": "4b0105f8246c00a80e0aa9c6ba977c574805fffc"
+    "commit": "d94cb6de63e7b5c22aaeeafd2a4aa645fc707cb9",
+    "tree": "5f18844fff87936d3f18dfb4e32480da6a9bd6e9",
+    "parent": "24c923845fcc057d0803ec561ee1a6e63d2211a9"
   },
   "base": {
     "commit": "b2c7d6534a0427d99fafa1db155d1d89fbbb820f",
     "tree": "076cd1de72c66111366f3b4627f65e412ffe80f4"
   },
-  "history": "docs/dts-integration/SCALE/history/24c923845fcc057d0803ec561ee1a6e63d2211a9.json",
-  "historyBlob": "0e99d7d1e4b3dbd088639b549a15145dee6b7cee",
-  "previousCandidate": "4b0105f8246c00a80e0aa9c6ba977c574805fffc",
-  "previousHistory": "docs/dts-integration/SCALE/history/4b0105f8246c00a80e0aa9c6ba977c574805fffc.json",
+  "history": "docs/dts-integration/SCALE/history/d94cb6de63e7b5c22aaeeafd2a4aa645fc707cb9.json",
+  "historyBlob": "131da3ad335a49db120b081663436ceda1bc804f",
+  "previousCandidate": "24c923845fcc057d0803ec561ee1a6e63d2211a9",
+  "previousHistory": "docs/dts-integration/SCALE/history/24c923845fcc057d0803ec561ee1a6e63d2211a9.json",
   "deltaCount": 19,
   "delta": {
-    "path": "docs/dts-integration/SCALE/carriers/24c923845fcc057d0803ec561ee1a6e63d2211a9/manifest.json",
-    "blob": "5547030f20ff973239911ac5af10c6e449746c61"
+    "path": "docs/dts-integration/SCALE/carriers/d94cb6de63e7b5c22aaeeafd2a4aa645fc707cb9/manifest.json",
+    "blob": "c6ee43cfafcd2d15195d75bcde837a25278e7330"
   },
   "preservation": {
-    "manifest": "docs/dts-integration/SCALE/carriers/24c923845fcc057d0803ec561ee1a6e63d2211a9/manifest.json",
-    "previousManifest": "docs/dts-integration/SCALE/carriers/4b0105f8246c00a80e0aa9c6ba977c574805fffc/manifest.json",
-    "scope": "17 previous cumulative carrier references unchanged; two added, 19 cumulative entries. Prior history retained; full old carrier readback not repeated."
+    "manifest": "docs/dts-integration/SCALE/carriers/d94cb6de63e7b5c22aaeeafd2a4aa645fc707cb9/manifest.json",
+    "previousManifest": "docs/dts-integration/SCALE/carriers/24c923845fcc057d0803ec561ee1a6e63d2211a9/manifest.json",
+    "scope": "19 cumulative entries; 18 unchanged prior references and one superseded source. All prior history retained. Full old carrier readback not repeated in B237."
   },
-  "scope": "B236: read-only release receipt binds CAD gate and all ZIP member CRCs to SHA256/bytes; rejects changed file or replaced archive path; no native/full acceptance assertion. 20/20 local Python tests (7 new and 13 inherited) on actual original CAD bytes with synthetic evidence. 439 metrics/352 links historical unchanged. STEP ZIP direct binary retry failed h2, blob GET 404; reproducible staging retained. B15 old associated HEAD inspected, not original archive. ANA uptake remains separate.",
-  "next": "B237: ANA intake B229–236 and actual release acceptance with strict staging, release gate and SHA256 receipt; exact B15 recovery only if new evidence, STEP ZIP standalone persistence if transport available. Real source improvements. LOCKED and docs/dts-integration/PROTOCOL.md. Short prompt."
+  "scope": "B237: actual physical reference comparison repair: block eight incompatible quantity pairs across six Rittal documentary bases (wall threshold/edge allowance, housing/cutout, housing/rail and distinct diameters), both directions; all 439 metric values, existing evidence, 54 variant reports TR/EN and SVG preserved. 478/478 executed V8 behavior assertions, no native/full. No new manufacturer claims. B15 and standalone STEP ZIP unresolved; previous exact original CAD and deterministic staging recipe retained, binary retry not repeated.",
+  "next": "B238: actual physical scale source improvement, ANA intake B229–237, native/full and actual release package acceptance, STEP ZIP durable transport or exact staging reconstruction, B15 original recovery if new evidence. LOCKED and docs/dts-integration/PROTOCOL.md. Short prompt."
 }
