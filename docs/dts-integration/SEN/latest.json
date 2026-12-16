@@ -4,26 +4,26 @@
   "owner": "Sensör mühendisliği, deneyler, modeller, CGI",
   "status": "ADAY",
   "candidate": {
-    "commit": "d0239e9fd489bcfc680dea008e8aa840e698cdff",
-    "tree": "10eba68e53462efe79bb1a4e9aaf420bdf6a613a",
-    "parent": "22b29eec0b6ba8b438aba1c891926bc356584d9e"
+    "commit": "5b892138981c4f3e81167a97e897d3e70f1c1f39",
+    "tree": "f9dd08988e81a39d504ce124537a2515110e7a28",
+    "parent": "d0239e9fd489bcfc680dea008e8aa840e698cdff"
   },
   "base": {
     "commit": "c08d2ceae65af5a23c3af31c1cb54bfb36efec41",
     "tree": "607dfcb28e81dfecf2a3114dd24bab8efaf04d79"
   },
-  "previousCandidate": "22b29eec0b6ba8b438aba1c891926bc356584d9e",
-  "previousHistory": "docs/dts-integration/SEN/history/22b29eec0b6ba8b438aba1c891926bc356584d9e.json",
-  "history": "docs/dts-integration/SEN/history/d0239e9fd489bcfc680dea008e8aa840e698cdff.json",
-  "historyBlob": "813dfbd3faf9c97b4156fd0e1f073eb883314b51",
+  "previousCandidate": "d0239e9fd489bcfc680dea008e8aa840e698cdff",
+  "previousHistory": "docs/dts-integration/SEN/history/d0239e9fd489bcfc680dea008e8aa840e698cdff.json",
+  "history": "docs/dts-integration/SEN/history/5b892138981c4f3e81167a97e897d3e70f1c1f39.json",
+  "historyBlob": "e775a419f7c6a7c076bba6c9adfe27d326a5d73a",
   "deltaCount": 3,
-  "deltaBlob": "a49e216ae19ff0c1af89691fe23547c092fef4b7",
+  "deltaBlob": "66b4a23bda8aa772a0e4cdedc59d0ed6fc05e15b",
   "cumulativePendingCount": 3,
   "receivedPreviousIn": "1b09534631d365dc739257abbca75e44949c70a7",
-  "scope": "V191 single-device L+ fault and measurement synchronization, 2285 scoped checks; original CAD open",
+  "scope": "V192 M return interruption, source-referenced meter and synchronized physical/schematic state; 2546 scoped checks; original CAD open",
   "preservation": {
-    "manifest": "docs/dts-integration/SEN/carriers/d0239e9fd489bcfc680dea008e8aa840e698cdff/manifest.json",
-    "manifestBlob": "a49e216ae19ff0c1af89691fe23547c092fef4b7",
+    "manifest": "docs/dts-integration/SEN/carriers/5b892138981c4f3e81167a97e897d3e70f1c1f39/manifest.json",
+    "manifestBlob": "66b4a23bda8aa772a0e4cdedc59d0ed6fc05e15b",
     "historicalCarrier": "docs/dts-integration/SEN/carriers/v48-original-html-recovery/manifest.json",
     "historicalCarrierBlob": "baed38b0a517acb1afc6141d3b612d599c551544",
     "v46Archive": "DTS-SEN-V46-Gecmis-Kazanimlar-Kurtarma.zip",
@@ -31,8 +31,8 @@
     "v46Readback": "NOT_VERIFIED",
     "sourceManifest": "docs/sen-recovery/candidates/r68-r16/manifest.json",
     "sourceManifestBlob": "4449627aedcd25db80687b264ee0ae2b1b5d48bc",
-    "previousManifest": "docs/dts-integration/SEN/carriers/22b29eec0b6ba8b438aba1c891926bc356584d9e/manifest.json",
-    "previousManifestBlob": "2be85e105e0a06d31b351e74228cc64d6221e8dd",
+    "previousManifest": "docs/dts-integration/SEN/carriers/d0239e9fd489bcfc680dea008e8aa840e698cdff/manifest.json",
+    "previousManifestBlob": "a49e216ae19ff0c1af89691fe23547c092fef4b7",
     "physicalRecovery": {
       "name": "DTS-SEN-V157-Fiziksel-Kurtarma.zip",
       "attachmentId": "file_000000003cb482108c4f9d00103d70ed",
@@ -43,8 +43,8 @@
       "library": "BLOCKED:10396 bytes short",
       "exactNewGitBlob": 2
     },
-    "sourceSha256": "04522d03256bfb35532fdd26401726cb19fa2247a54da80cf59f037042589d26",
-    "testSha256": "fe031a3a43d2a54a74332e0f991a74ce3b234c510fa89faf912e9c368556dfc0",
+    "sourceSha256": "0ee0773a54c3e1e35a5cf40da30fe1177726c9f109ca3aca5b7ea92127913803",
+    "testSha256": "c07608852eb5f5c3c0796df3fd6ea28e5b0ee092a52ed6653310fadd3b15abe3",
     "physicalRecoveryLatest": {
       "manifest": "docs/dts-integration/SEN/carriers/0486b0f720cca882fa7e31b0e553c25df7f9860c/manifest.json",
       "records": 9,
@@ -76,13 +76,13 @@
   },
   "openGates": [
     "82 historical records remain; prior carriers retained.",
-    "2285/2285 targeted synthetic DOM checks in JS harness; actual browser/full not run.",
-    "Existing KI5082, O5P500 and O5H500 experiments: L+ open fault, source vs sensor terminal meter distinction, unknown unpowered output voltage, pin/connector continuity, disabled field/ray/Q current and position graph, restored healthy state. Ideal teaching model; no actual electrical measurement or student/native visual acceptance. Internal numeric Q is inactive fallback during power loss; visible output explicitly unverified.",
-    "Original manufacturer CAD not acquired; earlier evidence retained, not revalidated this turn. Photorealistic mesh acceptance open.",
-    "ANA V191 intake pending; runtime not published.",
+    "2546/2546 targeted synthetic DOM checks in JS harness; actual browser/full not run.",
+    "Existing KI5082, O5P500 and O5H500 experiments: M return open, independent L+ and M continuity, source-referenced pin 3 measurement, correct external COM reference, blocked active field/ray and Q current animation. Ideal model; unpowered output voltage unknown. Physical electrical measurement, native visual and actual student acceptance remain open.",
+    "Original manufacturer CAD not acquired; prior evidence retained, not revalidated this turn. Photorealism open.",
+    "ANA V192 intake pending; runtime not published.",
     "Library quota not retested."
   ],
-  "next": "V192: existing age-14 sensor exercises; visual/electrical fault and measurement consistency, source CAD/photorealistic CGI and native acceptance; no new lab; preserve both LOCKED standards.",
+  "next": "V193: existing age-14 sensor experiments, verified CAD and visual quality, measurement and fault teaching with synchronized physical and schematic state; no new lab; both LOCKED standards.",
   "incrementalDeltaCount": 3,
   "policy": {
     "note": "NİHAİ LOCKED governs; historical V1.1 superseded, not active.",
