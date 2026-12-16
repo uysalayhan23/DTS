@@ -1,0 +1,40 @@
+{
+  "candidate": {
+    "commit": "fbe93d834aa340b6f2ea9da773dbc19b162cdb87",
+    "tree": "056cc66ad26903e30847e400f8580d7edf9df7ad",
+    "parent": "a1bc797ef37ca3579471c9f6ba1c5cd01951bc3b"
+  },
+  "method": "V8 extracted actual source/test RED missing requested level then GREEN; five prior source tests and characteristic/virtual test regression replayed; nine reversible source blocks applied to ANA candidate",
+  "tests": 8,
+  "assertions": 3719,
+  "newAssertions": 218,
+  "previousAssertionsReplayed": 3501,
+  "result": "PASS_TARGETED",
+  "native": "NOT_RUN",
+  "full": "NOT_RUN",
+  "previousEvidence": {
+    "path": "docs/dts-integration/LAB/carriers/a1bc797ef37ca3579471c9f6ba1c5cd01951bc3b/evidence.json",
+    "blob": "e270da2e0e30cfaa67e83a37c008501b0bcfe4e8"
+  },
+  "anaReview": {
+    "commit": "a138623aee99e545e5f07469cb208379a276adca",
+    "baseHtml": "61385376cff8369818ffa75f1f76ea133131ed5b",
+    "baseTest": "511e00baf1e061646740c3a76810a8f86c3f9a58",
+    "status": "REVIEW_PENDING",
+    "reverseExact": true,
+    "reversibleBlocks": 9,
+    "assertions": 1710,
+    "scope": "Cumulative transformer power, loss, characteristic, phasor and virtual test overlay in memory; ANA receipt still de4a7bfc593acb6ccea11fca85214cfb130f43f9"
+  },
+  "priorAnaReview": {
+    "commit": "0435b3fe910b43b3c2970956a2541828c8d2d97e",
+    "baseHtml": "61385376cff8369818ffa75f1f76ea133131ed5b",
+    "baseTest": "511e00baf1e061646740c3a76810a8f86c3f9a58",
+    "status": "REVIEW_PENDING",
+    "reverseExact": true,
+    "reversibleBlocks": 7,
+    "assertions": 1492,
+    "scope": "Cumulative transformer power, loss comparison, characteristic and phasor selection only; in-memory overlay; ANA receipt still de4a7bfc593acb6ccea11fca85214cfb130f43f9"
+  },
+  "originalRecovery": "89 variants inherited through previous manifest; no new original recovery claimed"
+}

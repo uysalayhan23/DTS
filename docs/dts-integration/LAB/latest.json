@@ -4,33 +4,33 @@
   "owner": "Motorlar ve transformatörler: deney, model, CGI ve pedagojik kaynaklar",
   "status": "ADAY",
   "candidate": {
-    "commit": "a1bc797ef37ca3579471c9f6ba1c5cd01951bc3b",
-    "tree": "3cbbd4f17170feb4547afc2c383964c1633b8ca7",
-    "parent": "61e37b99b670d5a02f437d23c47833b1a162df1f"
+    "commit": "fbe93d834aa340b6f2ea9da773dbc19b162cdb87",
+    "tree": "056cc66ad26903e30847e400f8580d7edf9df7ad",
+    "parent": "a1bc797ef37ca3579471c9f6ba1c5cd01951bc3b"
   },
-  "history": "docs/dts-integration/LAB/history/a1bc797ef37ca3579471c9f6ba1c5cd01951bc3b.json",
-  "previousCandidate": "61e37b99b670d5a02f437d23c47833b1a162df1f",
+  "history": "docs/dts-integration/LAB/history/fbe93d834aa340b6f2ea9da773dbc19b162cdb87.json",
+  "previousCandidate": "a1bc797ef37ca3579471c9f6ba1c5cd01951bc3b",
   "previousReceivedIn": "4c7f1052dd32a8ec418881ef49c6af9a3621dcb3",
   "previousK4DeltaCount": 62,
   "incrementalDeltaCount": 2,
   "deltaCount": 3,
   "delta": {
-    "path": "docs/dts-integration/LAB/carriers/a1bc797ef37ca3579471c9f6ba1c5cd01951bc3b/delta.json",
-    "blob": "6dc0a908f548c8cf08284a5f4beec855c7482353",
+    "path": "docs/dts-integration/LAB/carriers/fbe93d834aa340b6f2ea9da773dbc19b162cdb87/delta.json",
+    "blob": "ab2bdd2a471e5ebfe9254cd5b0e00f1c3eb16a97",
     "count": 2,
     "pendingCount": 3
   },
   "preservation": {
     "archive": "DTS-LAB-Gecmis-Kazanimlar-R11-R12-Kurtarma.zip",
     "sha256": "532d25e3ab08e7cf0362cd51b4ac1546aabc4402c21d619b1e06fe525194fde8",
-    "locator": "docs/dts-integration/LAB/carriers/a1bc797ef37ca3579471c9f6ba1c5cd01951bc3b/manifest.json",
-    "manifestBlob": "5bb5ad8f9e3c7e449310667d7c482016aae977db",
+    "locator": "docs/dts-integration/LAB/carriers/fbe93d834aa340b6f2ea9da773dbc19b162cdb87/manifest.json",
+    "manifestBlob": "43f819dd67e8472ab56921da8e86ea25c064d0db",
     "individualOriginalVariants": 89,
-    "previousManifest": "docs/dts-integration/LAB/carriers/61e37b99b670d5a02f437d23c47833b1a162df1f/manifest.json",
+    "previousManifest": "docs/dts-integration/LAB/carriers/a1bc797ef37ca3579471c9f6ba1c5cd01951bc3b/manifest.json",
     "readback": "Remote carrier and pointer verification required after update"
   },
   "receivedIn": null,
-  "next": "ANA cumulative motor power and transformer power/loss/characteristic/phasor intake, original recovery and full/native acceptance",
+  "next": "ANA cumulative motor power and transformer power/loss/characteristic/phasor/virtual test intake, original recovery and full/native acceptance",
   "openGates": [
     "Native Node, browser DOM, file://, iframe, focus, storage, CGI Q1–Q4, full regression/check/gate/package/CRC NOT_RUN",
     "R13–R54 and RECOVERY R19/R20 only on new original access evidence",
@@ -99,20 +99,31 @@
     "Transformer power budget 164/164 new + 1284/1284 prior power-flow replay; 320 actual transformer scenarios and 164/164 scoped ANA 750 review. New delta ANA receipt/full/native NOT_RUN. 89 originals inherited, no new recovery.",
     "Transformer loss comparison 842/842 new + 1448/1448 prior replay; 1006/1006 scoped ANA review. ANA receipt/full/native NOT_RUN. 89 originals inherited, no new recovery.",
     "Transformer phasor selection 326/326 new + 2290/2290 prior replay; 1332/1332 scoped ANA review. ANA receipt/full/native NOT_RUN. 89 originals inherited, no new recovery.",
-    "Transformer bounded input disclosure and main phasor invalidation 160/160 new + 2925/2925 prior replay; 1492/1492 scoped ANA review. ANA receipt/full/native NOT_RUN. 89 originals inherited, no new recovery."
+    "Transformer bounded input disclosure and main phasor invalidation 160/160 new + 2925/2925 prior replay; 1492/1492 scoped ANA review. ANA receipt/full/native NOT_RUN. 89 originals inherited, no new recovery.",
+    "Virtual transformer meter precision and bounded level 218/218 new + 3501/3501 prior replay; 1710/1710 scoped ANA review. ANA receipt/full/native NOT_RUN. 89 originals inherited, no new recovery."
   ],
   "pendingCount": 3,
   "evidence": {
-    "path": "docs/dts-integration/LAB/carriers/a1bc797ef37ca3579471c9f6ba1c5cd01951bc3b/evidence.json",
-    "blob": "e270da2e0e30cfaa67e83a37c008501b0bcfe4e8"
+    "path": "docs/dts-integration/LAB/carriers/fbe93d834aa340b6f2ea9da773dbc19b162cdb87/evidence.json",
+    "blob": "8b057ebd5b06ec5c8a751b5fd9d74b3aabf6d9f4"
   },
   "delivery": {
-    "expectedMain": "6434e406fcdc98c0f0c668be10d543d47641b67d",
-    "expectedMainTree": "971f4f91f4e37d6188ffc298114f2c56671ef47b",
+    "expectedMain": "c9a92eda12bdedea0802318477c428ac39387d91",
+    "expectedMainTree": "63bfb7736766d7d50ed9ed0895ea123384726284",
     "mode": "metadata-only",
     "force": false
   },
   "anaReview": {
+    "commit": "a138623aee99e545e5f07469cb208379a276adca",
+    "baseHtml": "61385376cff8369818ffa75f1f76ea133131ed5b",
+    "baseTest": "511e00baf1e061646740c3a76810a8f86c3f9a58",
+    "status": "REVIEW_PENDING",
+    "reverseExact": true,
+    "reversibleBlocks": 9,
+    "assertions": 1710,
+    "scope": "Cumulative transformer overlay in memory only, prior receipt unchanged"
+  },
+  "previousAnaReview": {
     "commit": "0435b3fe910b43b3c2970956a2541828c8d2d97e",
     "baseHtml": "61385376cff8369818ffa75f1f76ea133131ed5b",
     "baseTest": "511e00baf1e061646740c3a76810a8f86c3f9a58",
@@ -121,15 +132,5 @@
     "reversibleBlocks": 7,
     "assertions": 1492,
     "scope": "Cumulative transformer power, loss comparison, characteristic and phasor selection only; in-memory overlay; ANA receipt still de4a7bfc593acb6ccea11fca85214cfb130f43f9"
-  },
-  "previousAnaReview": {
-    "commit": "0435b3fe910b43b3c2970956a2541828c8d2d97e",
-    "baseHtml": "61385376cff8369818ffa75f1f76ea133131ed5b",
-    "baseTest": "511e00baf1e061646740c3a76810a8f86c3f9a58",
-    "status": "REVIEW_PENDING",
-    "reverseExact": true,
-    "reversibleBlocks": 5,
-    "assertions": 1332,
-    "scope": "Cumulative transformer power, loss comparison and phasor selection only; in-memory overlay; ANA receipt still de4a7bfc593acb6ccea11fca85214cfb130f43f9"
   }
 }

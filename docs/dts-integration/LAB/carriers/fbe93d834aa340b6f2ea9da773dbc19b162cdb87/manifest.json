@@ -1,0 +1,44 @@
+{
+  "schema": "dts-lab-candidate-carrier-v1",
+  "candidate": {
+    "commit": "fbe93d834aa340b6f2ea9da773dbc19b162cdb87",
+    "tree": "056cc66ad26903e30847e400f8580d7edf9df7ad",
+    "parent": "a1bc797ef37ca3579471c9f6ba1c5cd01951bc3b"
+  },
+  "previousManifest": "docs/dts-integration/LAB/carriers/a1bc797ef37ca3579471c9f6ba1c5cd01951bc3b/manifest.json",
+  "previousManifestBlob": "5bb5ad8f9e3c7e449310667d7c482016aae977db",
+  "originalVariantsPreserved": 89,
+  "entries": [
+    {
+      "path": "dist/lab-k4/education/edu15-r12.html",
+      "sha": "b9d8c0506ebcd78a4576c819114571e1c0e0d3b8",
+      "mode": "100644",
+      "type": "blob",
+      "originalBlob": "d1c7d1e916784ab8de7cb8e3291f258b1b805c8a",
+      "carrier": "docs/dts-integration/LAB/carriers/fbe93d834aa340b6f2ea9da773dbc19b162cdb87/b9d8c0506ebcd78a4576c819114571e1c0e0d3b8.blob"
+    },
+    {
+      "path": "tests/tutorial-labs-edu15-r12-workshop-internal.test.cjs",
+      "sha": "fe209c09bdfa1ae1244a8fabd123cb9aed0f6cb8",
+      "mode": "100644",
+      "type": "blob",
+      "originalBlob": "f023c934f8e7fd8b6a84b759e042451d1b6ef9bc",
+      "carrier": "docs/dts-integration/LAB/carriers/fbe93d834aa340b6f2ea9da773dbc19b162cdb87/fe209c09bdfa1ae1244a8fabd123cb9aed0f6cb8.blob"
+    }
+  ],
+  "archive": {
+    "name": "DTS-LAB-Gecmis-Kazanimlar-R11-R12-Kurtarma.zip",
+    "sha256": "532d25e3ab08e7cf0362cd51b4ac1546aabc4402c21d619b1e06fe525194fde8"
+  },
+  "anaOverlay": "Targeted reversible source review only; prior overlay carrier preserved through predecessor",
+  "anaReview": {
+    "commit": "a138623aee99e545e5f07469cb208379a276adca",
+    "baseHtml": "61385376cff8369818ffa75f1f76ea133131ed5b",
+    "baseTest": "511e00baf1e061646740c3a76810a8f86c3f9a58",
+    "status": "REVIEW_PENDING",
+    "reverseExact": true,
+    "reversibleBlocks": 9,
+    "assertions": 1710,
+    "scope": "Cumulative transformer power, loss, characteristic, phasor and virtual test overlay in memory; ANA receipt still de4a7bfc593acb6ccea11fca85214cfb130f43f9"
+  }
+}
