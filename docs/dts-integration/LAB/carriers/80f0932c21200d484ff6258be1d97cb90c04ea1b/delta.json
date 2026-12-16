@@ -1,0 +1,224 @@
+{
+  "schema": "dts-lab-incremental-delta-v1",
+  "base": {
+    "commit": "47f306397e81a6c22557ce9319a500fe1a24cf3a",
+    "tree": "4aa02107e2ef31d1a5707d4ef27dc207351a0082"
+  },
+  "candidate": {
+    "commit": "80f0932c21200d484ff6258be1d97cb90c04ea1b",
+    "tree": "ffcb9b036af49b09586b0f96dd0ec37ddf994401",
+    "parent": "47f306397e81a6c22557ce9319a500fe1a24cf3a"
+  },
+  "scope": [
+    {
+      "path": "dist/lab-k4/education/edu15-r12.html",
+      "before": {
+        "sha": "8df37c34cc714dedf0cd52fc316a97427ce657f5",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "a9c4c1ed5db737d37a6262fa78714b0ad07db334",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "carrier": "docs/dts-integration/LAB/carriers/80f0932c21200d484ff6258be1d97cb90c04ea1b/a9c4c1ed5db737d37a6262fa78714b0ad07db334.blob",
+      "anaStatus": "REVIEW_ANA_OVERLAY"
+    },
+    {
+      "path": "tests/tutorial-labs-edu15-r12-workshop-internal.test.cjs",
+      "before": {
+        "sha": "60df569cefaf1715e6402bd2139f81778190ea41",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "cca71cee4f6dca20c10b506a98e5db73b6381082",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "carrier": "docs/dts-integration/LAB/carriers/80f0932c21200d484ff6258be1d97cb90c04ea1b/cca71cee4f6dca20c10b506a98e5db73b6381082.blob",
+      "anaStatus": "REVIEW_ANA_OVERLAY"
+    }
+  ],
+  "priorPending": [
+    {
+      "path": "dist/lab-k4/education/edu15-r12.html",
+      "before": {
+        "sha": "4e255ede00cb17bd3d206e7d15c2c126eab53430",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "8df37c34cc714dedf0cd52fc316a97427ce657f5",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "carrier": "docs/dts-integration/LAB/carriers/47f306397e81a6c22557ce9319a500fe1a24cf3a/8df37c34cc714dedf0cd52fc316a97427ce657f5.blob",
+      "anaBefore": null,
+      "anaStatus": "REVIEW_ANA_OVERLAY",
+      "mergeRecipes": null,
+      "priorMergeRecipes": {
+        "path": "docs/dts-integration/LAB/carriers/570a60b372ac746ca6be0ea5bc2d05713479aa2c/merge-recipes.json",
+        "blob": "450ed1f18d12b1e6d2efb8139b02557a65a25055",
+        "count": 29
+      },
+      "anaCandidateObserved": {
+        "commit": "f0f0b5b3296f0c80171c0d408bc2c9c1c7f37725",
+        "blob": "fb02836fc59090aa5c9475f7bbc37e9c43139434",
+        "status": "PREVIOUS_FEATURES_VERIFIED_NEW_DELTA_PENDING"
+      }
+    },
+    {
+      "path": "tests/tutorial-labs-edu15-r12-workshop-internal.test.cjs",
+      "before": {
+        "sha": "4f9ad0a4b45f324c8ba71c26a7aca79f61fb0468",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "60df569cefaf1715e6402bd2139f81778190ea41",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "carrier": "docs/dts-integration/LAB/carriers/47f306397e81a6c22557ce9319a500fe1a24cf3a/60df569cefaf1715e6402bd2139f81778190ea41.blob",
+      "anaBefore": null,
+      "anaStatus": "REVIEW_ANA_OVERLAY",
+      "mergeRecipes": null,
+      "anaCandidateObserved": {
+        "commit": "f0f0b5b3296f0c80171c0d408bc2c9c1c7f37725",
+        "blob": "57b6c23cc49378838f89ec0e3a6cf080556a48f0",
+        "status": "PREVIOUS_FEATURES_VERIFIED_NEW_DELTA_PENDING"
+      }
+    },
+    {
+      "path": "tests/tutorial-labs-edu15-r12-workshop-launch.test.cjs",
+      "before": {
+        "sha": "fea48e7eea8f740fdd6ddd1a99ee2509f6f9e191",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "1f9678b4263bd74403c5b78674881978eb55d86b",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "carrier": "docs/dts-integration/LAB/carriers/570a60b372ac746ca6be0ea5bc2d05713479aa2c/1f9678b4263bd74403c5b78674881978eb55d86b.blob",
+      "anaBefore": null,
+      "anaStatus": "OBSERVED_EXACT_ANA_CANDIDATE",
+      "anaCandidateObserved": {
+        "commit": "f0f0b5b3296f0c80171c0d408bc2c9c1c7f37725",
+        "blob": "1f9678b4263bd74403c5b78674881978eb55d86b",
+        "status": "exact"
+      }
+    }
+  ],
+  "cumulativePending": [
+    {
+      "path": "dist/lab-k4/education/edu15-r12.html",
+      "before": {
+        "sha": "4e255ede00cb17bd3d206e7d15c2c126eab53430",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "a9c4c1ed5db737d37a6262fa78714b0ad07db334",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "carrier": "docs/dts-integration/LAB/carriers/80f0932c21200d484ff6258be1d97cb90c04ea1b/a9c4c1ed5db737d37a6262fa78714b0ad07db334.blob",
+      "anaBefore": null,
+      "anaStatus": "REVIEW_ANA_OVERLAY",
+      "mergeRecipes": null,
+      "priorMergeRecipes": {
+        "path": "docs/dts-integration/LAB/carriers/570a60b372ac746ca6be0ea5bc2d05713479aa2c/merge-recipes.json",
+        "blob": "450ed1f18d12b1e6d2efb8139b02557a65a25055",
+        "count": 29
+      },
+      "anaCandidateObserved": {
+        "commit": "f0f0b5b3296f0c80171c0d408bc2c9c1c7f37725",
+        "blob": "fb02836fc59090aa5c9475f7bbc37e9c43139434",
+        "status": "PREVIOUS_FEATURES_VERIFIED_NEW_DELTA_PENDING"
+      }
+    },
+    {
+      "path": "tests/tutorial-labs-edu15-r12-workshop-internal.test.cjs",
+      "before": {
+        "sha": "4f9ad0a4b45f324c8ba71c26a7aca79f61fb0468",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "cca71cee4f6dca20c10b506a98e5db73b6381082",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "carrier": "docs/dts-integration/LAB/carriers/80f0932c21200d484ff6258be1d97cb90c04ea1b/cca71cee4f6dca20c10b506a98e5db73b6381082.blob",
+      "anaBefore": null,
+      "anaStatus": "REVIEW_ANA_OVERLAY",
+      "mergeRecipes": null,
+      "anaCandidateObserved": {
+        "commit": "f0f0b5b3296f0c80171c0d408bc2c9c1c7f37725",
+        "blob": "57b6c23cc49378838f89ec0e3a6cf080556a48f0",
+        "status": "PREVIOUS_FEATURES_VERIFIED_NEW_DELTA_PENDING"
+      }
+    },
+    {
+      "path": "tests/tutorial-labs-edu15-r12-workshop-launch.test.cjs",
+      "before": {
+        "sha": "fea48e7eea8f740fdd6ddd1a99ee2509f6f9e191",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "1f9678b4263bd74403c5b78674881978eb55d86b",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "carrier": "docs/dts-integration/LAB/carriers/570a60b372ac746ca6be0ea5bc2d05713479aa2c/1f9678b4263bd74403c5b78674881978eb55d86b.blob",
+      "anaBefore": null,
+      "anaStatus": "OBSERVED_EXACT_ANA_CANDIDATE",
+      "anaCandidateObserved": {
+        "commit": "f0f0b5b3296f0c80171c0d408bc2c9c1c7f37725",
+        "blob": "1f9678b4263bd74403c5b78674881978eb55d86b",
+        "status": "exact"
+      }
+    }
+  ],
+  "pendingCount": 3,
+  "conflicts": [
+    "dist/lab-k4/education/edu15-r12.html",
+    "tests/tutorial-labs-edu15-r12-workshop-internal.test.cjs"
+  ],
+  "anaChecked": "10098a31c47e9c99613d327f134ed045ecaa20aa",
+  "previousDelta": {
+    "path": "docs/dts-integration/LAB/carriers/47f306397e81a6c22557ce9319a500fe1a24cf3a/delta.json",
+    "blob": "aa90d26c8daafa728fe36070b5b658d9de309963",
+    "count": 2,
+    "pendingCount": 3
+  },
+  "features": [
+    "LAB14 beginner guided visual paths for motor and transformer",
+    "Live 0/50/100 percent and selected load comparison using existing actual model; shared per-metric scale",
+    "Bounded metaphors, predict-observe-explain sequence, safety guidance"
+  ],
+  "acceptance": "118 new + 4505 prior = 4623 assertions; 2614 separate scoped ANA review; native/full NOT_RUN",
+  "anaCandidateRead": "f07d63e13db75e4b32d52281e48f88e95d5829ac",
+  "anaReview": {
+    "commit": "f07d63e13db75e4b32d52281e48f88e95d5829ac",
+    "baseHtml": "2da7d691069d87dcb8cb19ab26fbb29e5081ae80",
+    "baseTest": "00c00c02676aa5dc39b0b0dcf9e0cb2512d4e5ca",
+    "status": "REVIEW_PENDING",
+    "reverseExact": true,
+    "reversibleBlocks": 14,
+    "assertions": 2614,
+    "scope": "Cumulative incremental source overlay in memory; actual ANA receipt a1bc797ef37ca3579471c9f6ba1c5cd01951bc3b, new candidate not received"
+  },
+  "pedagogy": {
+    "userDirectionDate": "2026-12-16",
+    "audience": "14 yaş meslek lisesi öğrencisi",
+    "goal": "Motor ve transformatörleri, uygulanabilir bağlantı çeşitlerini, motor kontrol yöntemlerini, devreye bağlantıyı, yük altındaki değişimleri güçlü görseller ve canlı grafiklerle öğret. Yanlış kavramları önle, odaklanmayı ve pekiştirmeyi artır.",
+    "method": "Somut örnek → etiketli görsel → tahmin → tek değişkenli deney → canlı ölçüm/grafik → neden-sonuç açıklaması → pekiştirme. Metaforların geçerlilik sınırlarını açıkla. Model sınırları ve güvenli sanal çalışma; gerçek devre yalnız öğretmen gözetiminde. Mevcut deneyler ve ileri düzey içerik korunur.",
+    "next": "Önce mevcut bağlantı deneylerinin kapsam envanterini doğrula; üç faz motor Y/Δ uçları, etiket gerilimi ve doğru seçim için görsel öğrenme akışını güçlendir. Sonra motor kontrol yöntemleri, diğer motor tipleri, trafo sargı/seri-paralel/polarite/üç faz bağlantıları ve canlı yük davranışı. Kapsam tamamlandı iddiası yalnız gerçek uygulama ve kanıtla."
+  }
+}
