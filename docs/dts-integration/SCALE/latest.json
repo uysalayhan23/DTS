@@ -4,28 +4,28 @@
   "owner": "Fiziksel ölçüler, terminal geometrisi, kütüphane ve çalışma uzayı oranları",
   "status": "ADAY",
   "candidate": {
-    "commit": "7e73d86c2e4d1c95c48c98ebc2d873289013304b",
-    "tree": "479b6073c79c774b1066b3a6290b61c7ca28df1f",
-    "parent": "5dbd2372422950f4ed2f1728e86d183742bd9cae"
+    "commit": "f169090b1a284cf52f2e1927ea32b83c5a2f2f6f",
+    "tree": "794f9a071d3d5abd93ad6d100bb01c7f4db7e823",
+    "parent": "7e73d86c2e4d1c95c48c98ebc2d873289013304b"
   },
   "base": {
     "commit": "b2c7d6534a0427d99fafa1db155d1d89fbbb820f",
     "tree": "076cd1de72c66111366f3b4627f65e412ffe80f4"
   },
-  "history": "docs/dts-integration/SCALE/history/7e73d86c2e4d1c95c48c98ebc2d873289013304b.json",
-  "historyBlob": "9509e34cf8e9e6d31f3b600277ef0050dcecd068",
-  "previousCandidate": "5dbd2372422950f4ed2f1728e86d183742bd9cae",
-  "previousHistory": "docs/dts-integration/SCALE/history/5dbd2372422950f4ed2f1728e86d183742bd9cae.json",
+  "history": "docs/dts-integration/SCALE/history/f169090b1a284cf52f2e1927ea32b83c5a2f2f6f.json",
+  "historyBlob": "94c356051d8401e26a489214bc57712a8675cb13",
+  "previousCandidate": "7e73d86c2e4d1c95c48c98ebc2d873289013304b",
+  "previousHistory": "docs/dts-integration/SCALE/history/7e73d86c2e4d1c95c48c98ebc2d873289013304b.json",
   "deltaCount": 19,
   "delta": {
-    "path": "docs/dts-integration/SCALE/carriers/7e73d86c2e4d1c95c48c98ebc2d873289013304b/manifest.json",
-    "blob": "606944b366768430817d1c2a5046e26a286ce1c8"
+    "path": "docs/dts-integration/SCALE/carriers/f169090b1a284cf52f2e1927ea32b83c5a2f2f6f/manifest.json",
+    "blob": "80539da3066bc1887717152a6b9aee26768091c1"
   },
   "preservation": {
-    "manifest": "docs/dts-integration/SCALE/carriers/7e73d86c2e4d1c95c48c98ebc2d873289013304b/manifest.json",
-    "previousManifest": "docs/dts-integration/SCALE/carriers/5dbd2372422950f4ed2f1728e86d183742bd9cae/manifest.json",
+    "manifest": "docs/dts-integration/SCALE/carriers/f169090b1a284cf52f2e1927ea32b83c5a2f2f6f/manifest.json",
+    "previousManifest": "docs/dts-integration/SCALE/carriers/7e73d86c2e4d1c95c48c98ebc2d873289013304b/manifest.json",
     "scope": "19 cumulative entries, 18 unchanged and one superseded physical source; previous history retained; old anchors not all reread."
   },
-  "scope": "B245: corrected existing materialLayoutAudit for arbitrary rotation angles, using conservative axis-aligned bounds and preserving exact orthogonal behavior. 468 rotation/scale cases across 12 normalized definitions, 1263/1263 V8 assertions; independently rotated corner extrema and previously missed bounding-box overlap checked. All 714 metrics, registered records, normalized definitions, report and SVG outputs unchanged; 439 fan subset, 352 historical links +7 associations retained. No new manufacturer document review; no physical collision or fabrication acceptance.",
-  "next": "B246: actual physical scale and visual quality improvements, manufacturer verification, ANA B229–245 intake, native/full acceptance, STEP ZIP persistence or exact staging, B15 original recovery if new evidence. LOCKED and docs/dts-integration/PROTOCOL.md. Short prompt."
+  "scope": "B246: corrected false-positive rotated AABB warnings using nominal oriented rectangle separating-axis test, preserving orthogonal output and legacy AABB margin filter. Nonorthogonal overlap area explicitly labeled AABB estimate, not exact polygon or physical collision. 900 test placements against independent convex polygon clipping oracle, 126 false positives removed in test grid, 2483/2483 V8 assertions. All 714 metrics, records, reports and SVGs unchanged. 439 fan subset, 352 historical links +7 associations, 19 carriers retained. Exact manufacturer datasheet inaccessible; no new manufacturer verification claimed. Native/full/actual ZIP open.",
+  "next": "B247: physical scale and visual improvements, actual manufacturer verification, ANA B229–246 intake, native/full acceptance, STEP ZIP persistence or exact staging, B15 original recovery with new evidence. LOCKED and docs/dts-integration/PROTOCOL.md. Short prompt."
 }
