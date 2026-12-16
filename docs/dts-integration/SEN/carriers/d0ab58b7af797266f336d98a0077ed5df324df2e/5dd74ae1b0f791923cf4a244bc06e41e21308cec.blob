@@ -1,0 +1,170 @@
+(function(){'use strict';const M=window.SenModels,$=id=>document.getElementById(id),val=id=>$(id).value,num=id=>+val(id),chk=id=>$(id).checked,out=(id,v)=>$(id).textContent=v,fmt=(v,u='',n=2)=>v===null?'—':typeof v==='number'?v.toFixed(n)+(u?' '+u:''):v,bit=v=>v===null?'?':String(v);const watch=(ids,fn)=>ids.forEach(id=>$(id).addEventListener('input',fn));const txt=(x,y,t,s=13)=>`<text x="${x}" y="${y}" text-anchor="middle" font-size="${s}">${t}</text>`;const rect=(x,y,w,h,fill='#dce9ed')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="7" fill="${fill}" stroke="#718f9b"/>`;const line=(d,c='#66818e',flow=false)=>`<path d="${d}" stroke="${c}" class="wire"/>${flow?`<path d="${d}" class="flow"/>`:''}`;const led=(x,y,on)=>`<circle cx="${x}" cy="${y}" r="6" fill="${on?'#21c47c':'#879aa2'}" stroke="#6b838d"/>`;const status=(id,good,msg)=>{$(id).className='status '+(good?'good':'bad');out(id,msg)};
+const io=[['DI','Digital Input','Dijital giriş','Düğme / sensör → PLC','Dışarıdan gelen ON/OFF durumunu bit olarak algılar.'],['DO','Digital Output','Dijital çıkış','PLC → röle / valf','Komut sinyali verir. Çıkış akımı ve yük uyumu kontrol edilir.'],['AI','Analog Input','Analog giriş','Transmitter → PLC','Sürekli ölçümü ADC ile sayısallaştırır.'],['AO','Analog Output','Analog çıkış','PLC → sürücü','Sayısal referansı DAC ile gerilim veya akıma dönüştürür.']];$('io-cards').innerHTML=io.map(([a,b,c,d,e],i)=>`<article><b>${a}</b><h3>${c}</h3><small>${b}</small><svg viewBox="0 0 180 60" role="img" aria-label="${c} sinyal örneği"><path d="M12 7V50H170" stroke="#9eb1b9" fill="none"/><path d="${i<2?'M12 43H48V13H92V43H128V13H170':'M12 45C36 45 40 12 62 12S90 35 112 35 140 6 170 17'}" fill="none" stroke="${i<2?'#168078':'#347fb3'}" stroke-width="3"/></svg><strong>${d}</strong><p>${e}</p></article>`).join('');
+function tankRender(){const n=num('level'),limit=num('limit'),d=chk('di-wire'),a=chk('ai-wire'),s=M.tank(n,limit,d,a);out('level-label',n+'%');out('limit-label',limit+'%');out('tank-di',bit(s.di));out('tank-ma',fmt(s.ma,'mA'));out('tank-v',fmt(s.v,'V'));let h='<defs><linearGradient id="water" x2="0" y2="1"><stop stop-color="#78cde8"/><stop offset="1" stop-color="#3788b8"/></linearGradient></defs>';for(const [i,x] of [[0,55],[1,360]]){h+=txt(x+95,22,i?'Analog seviye sensörü':'Dijital eşik sensörü',15)+rect(x,50,190,190,'#e7f0f4')+`<rect x="${x+4}" y="${236-182*n/100}" width="182" height="${182*n/100}" fill="url(#water)"/>`;for(let j=0;j<=100;j+=25)h+=`<path d="M${x-7} ${236-182*j/100}h7" stroke="#617d87"/>`+txt(x-22,240-182*j/100,j+'%',10);h+=txt(x+95,260,n+'%',16);if(i===0){let y=236-182*limit/100;h+=`<path d="M${x} ${y}h190" stroke="#b77e22" stroke-dasharray="5 5"/>`+rect(x+178,y-9,39,18,'#829ba7')+led(x+205,y,n>=limit)+txt(x+95,y-7,'Eşik '+limit+'%',11)+line(`M${x+217} ${y}H286V50`,d?'#168078':'#a0a9ad',d&&!!s.di)+txt(280,39,'DI '+bit(s.di),12);}else{h+=rect(x+70,36,50,18,'#718e9b')+`<path class="field" d="M${x+85} 55V${Math.max(55,236-182*n/100)} M${x+105} 55V${Math.max(55,236-182*n/100)}" stroke="#2a86bb" stroke-width="2"/>`+line(`M${x+120} 45H587V104`,a?'#337eae':'#a0a9ad',a)+txt(582,119,a?fmt(s.ma,'mA'):'Kopuk',10);}}$('tank-svg').innerHTML=h;}
+watch(['level','limit','di-wire','ai-wire'],tankRender);
+function driveRender(){let n=num('speed'),mode=val('drive-mode'),s=M.drive(chk('run'),n,mode,chk('run-wire'),chk('ref-wire'));out('speed-label',n+'%');out('drive-di',s.di);out('drive-v',fmt(s.v,'V'));out('drive-hz',fmt(s.hz,'Hz',1));$('speed').disabled=mode==='digital';$('ref-wire').disabled=mode==='digital';let on=s.hz>0;let h=rect(20,20,110,115,'#aabfc8')+rect(34,33,82,33,'#253f48')+`<text x="75" y="55" text-anchor="middle" fill="white" style="fill:white" font-size="16">PLC</text>`+txt(75,88,'DO RUN')+txt(75,112,'AO REF')+rect(226,20,122,115,'#aabfc8')+rect(240,33,94,30,'#233d47')+`<text x="287" y="54" text-anchor="middle" style="fill:#a4ead2" font-size="16">${s.hz.toFixed(1)} Hz</text>`+txt(287,88,'Sürücü DI')+txt(287,112,'Sürücü AI')+line('M130 84H226','#168078',!!s.di)+line('M130 108H226',mode==='analog'&&s.valid?'#347fb3':'#a2adb2',mode==='analog'&&s.valid)+line('M348 72H433','#6e828a',on)+rect(433,38,135,70,'#7998a8')+`<circle cx="500" cy="73" r="29" fill="#4b7285" stroke="#adc2cc"/><g class="${on?'spin':''}" style="--period:${Math.max(.15,30/Math.max(1,s.hz))}s"><path d="M500 49V97M476 73H524" stroke="#d5e1e7" stroke-width="5"/></g>`+txt(500,128,'Motor')+rect(20,164,580,39,'#b8cbd3')+`<path d="M38 183H582" stroke="#367f8b" stroke-width="3" class="${on?'belt':''}" style="--period:${Math.max(.15,30/Math.max(1,s.hz))}s"/>`;for(let i=0;i<17;i++)h+=`<circle cx="${40+i*33}" cy="183" r="12" fill="none" stroke="#6d8995"/>`;h+=rect(90,133,58,30,'#d6b477')+rect(350,133,58,30,'#d6b477')+txt(310,230,on?'Konveyör hareket ediyor':!s.valid?'Referans kaybı · örnek güvenli duruş':'Konveyör durdu');$('drive-svg').innerHTML=h;}
+watch(['drive-mode','run','run-wire','ref-wire','speed'],driveRender);
+const questions=[['Ürün var mı?','DI'],['Kontaktörü çektir.','DO'],['Tankta kaç litre su var?','AI'],['Sürücüye %60 hız referansı gönder.','AO'],['Sensörün PNP çıkışından gelen bilgi PLC açısından nedir?','DI'],['PLC den sürücünün analog girişine giden sinyal PLC açısından nedir?','AO'],['Motor çalışıyor geri bildirimi.','DI'],['Basınç 7,3 bar.','AI']];$('quiz').innerHTML=questions.map(([q,a],i)=>`<div class="q"><label for="q${i}">${i+1}. ${q}</label> <select id="q${i}"><option value="">Seç</option>${['DI','DO','AI','AO'].map(x=>`<option>${x}</option>`).join('')}</select><span id="qa${i}"></span></div>`).join('');function quiz(){let score=0,done=0;questions.forEach(([q,a],i)=>{let v=val('q'+i);if(v)done++;if(v===a)score++;out('qa'+i,v?v===a?' ✓ Doğru':' ✗ Tekrar düşün':'');});out('quiz-result',`${score}/${questions.length} doğru · ${done} yanıtlandı`)}watch(questions.map((_,i)=>'q'+i),quiz);
+const dcPos={P:[65,36,'+24 V'],M:[65,264,'0 V'],BN:[205,78,'BN +'],BU:[205,221,'BU −'],BK:[358,112,'BK Q'],WH:[358,173,'WH Q̅'],DI:[450,112,'I0.0'],DI2:[450,173,'I0.1'],COM:[540,240,'COM'],A:[205,95,'A / +'],B:[358,145,'B / OUT'],X:[450,145,'DI / yük'],C:[540,240,'COM / dönüş'],L:[65,36,'24 V AC ~'],N:[65,264,'AC dönüş']};const aPos={P:[65,36,'+24 V'],M:[65,264,'0 V'],TXP:[205,75,'TX +'],TXM:[205,222,'TX −'],OUT:[358,113,'OUT +'],RET:[358,190,'OUT −'],AI:[450,113,'AI +'],REF:[540,240,'AI − / REF']};
+const colors={BN:'#a16b39',BU:'#307cc0',BK:'#303a40',WH:'#848f98',P:'#a16b39',M:'#307cc0',OUT:'#168078',RET:'#6b8690'};
+function wiringSvg(id,cfg,w,selected,good,opts){const pos=opts.analog?aPos:dcPos;let h=rect(12,12,108,276,'#e1e9ed')+txt(66,155,opts.ac?'AC KAYNAK':'DC KAYNAK',11)+rect(185,49,190,200,'#e1edef')+txt(280,69,opts.analog?'TRANSMITTER':opts.kind==='2ac'?'AC SENSÖR':'SENSÖR',13)+rect(430,76,170,182,'#e2eaf0')+txt(515,97,opts.analog?'PLC AI':opts.ac?'AC YÜK':'PLC DI',13);if(opts.analog){h+=txt(280,145,opts.kind==='2'?'Loop beslemeli':opts.kind==='3'?'Ortak referans':'İzole aktif çıkış',12)+txt(516,180,'Ölçüm devresi',12)+led(580,127,good);}else{h+=txt(280,145,opts.two?'Seri elektronik anahtar':opts.pol+' çıkış',12)+txt(280,162,opts.on?'İletim':'Kesim',12)+led(577,120,opts.bit===1);if(opts.four)h+=led(577,179,opts.bit2===1)+txt(517,204,'İkinci giriş',11);h+=txt(515,215,opts.ac?'RMS yük modeli':'Giriş eşiği',11);}for(const e of w){let[a,b]=e.split('|');if(!pos[a]||!pos[b])continue;let[x,y]=pos[a],[xx,yy]=pos[b],c=colors[a]||colors[b]||'#728692';let mid=(x+xx)/2;let route=`M${x} ${y}H${mid}V${yy}H${xx}`;if(e.includes('COM')&&(e.includes('P')||e.includes('M'))){const rail=e.includes('P')?'P':'M';const [rx,ry]=pos[rail],[cx,cy]=pos.COM;const edgeY=rail==='P'?18:280;route=`M${rx} ${ry}V${edgeY}H608V${cy}H${cx}`;}h+=line(route,c,good&&opts.flow&&cfg.edges.includes(e)&&(!opts.four||(!e.includes('BK')||opts.bit===1)&&(!e.includes('WH')||opts.bit2===1)));}for(const k of cfg.t){let[x,y,l]=pos[k];h+=`<g role="button" tabindex="0" aria-label="${l} terminali" class="terminal ${selected===k?'selected':''}" data-terminal="${k}"><circle cx="${x}" cy="${y}" r="10"/>${txt(x,y-15,l,11)}</g>`;}$(id).innerHTML=h;}
+function wireController(svgId,render,get,set){const el=$(svgId);function pick(k){let s=get();if(s.sel===null)s.sel=k;else{if(k!==s.sel){let edge=M.key(k,s.sel);s.w=s.w.includes(edge)?s.w.filter(x=>x!==edge):[...s.w,edge]}s.sel=null}set(s);render();}el.addEventListener('click',e=>{const g=e.target.closest('[data-terminal]');if(g)pick(g.dataset.terminal)});el.addEventListener('keydown',e=>{const g=e.target.closest('[data-terminal]');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();let k=g.dataset.terminal;pick(k);el.querySelector(`[data-terminal="${k}"]`)?.focus()}});}
+
+function digitalPathRender(s,kind,pol){
+ const svg=$('d-path-svg'),two=s.cfg.two,ac=s.cfg.ac,four=s.cfg.four;
+ const high=ac?'24 V AC ~':'+24 V',low=ac?'AC dönüş':'0 V (M)';
+ const rail=(x,y,label)=>txt(x,y,label,13);
+ const box=(x,y,w,h,label)=>rect(x,y,w,h,'#e1edf0')+txt(x+w/2,y+h/2+4,label,12);
+ const wire=(d,color,active=false)=>line(d,color,active);
+ const branch=(label,y,active,cut,loadLabel)=>{let p=pol==='PNP';
+  return (p?box(160,y-19,108,38,label):box(352,y-19,108,38,label))
+   +(p?box(352,y-19,108,38,loadLabel):box(160,y-19,108,38,loadLabel))
+   +wire('M60 '+y+'H160','#a16b39',active)
+   +wire('M268 '+y+'H352',label.startsWith('WH')?'#848f98':'#303a40',active)
+   +wire('M460 '+y+'H560','#307cc0',active)
+   +txt(310,y-12,cut?'KESİM':'İLETİM',10);
+ };
+ let h=rail(60,19,high)+rail(560,19,low)+wire('M60 30V208','#a16b39')+wire('M560 30V208','#307cc0');
+ if(two){
+  const flowing=s.valid&&s.current!==null&&s.current>0;
+  h+=box(145,78,140,52,ac?'2 telli AC sensör':'2 telli DC sensör')+box(365,78,125,52,ac?'Uygun AC yük':'PLC DI yükü')
+   +wire('M60 104H145','#a16b39',flowing)+wire('M285 104H365','#303a40',flowing)+wire('M490 104H560','#307cc0',flowing)
+   +txt(310,62,'Tek seri yol · besleme ve anahtarlama',13)+txt(310,155,s.valid?(s.on?'İletim':'Kesim / kaçak akım'):'Bağlantı doğrulanmadı',12)
+   +txt(310,185,s.valid?'Yük: '+fmt(s.voltage,ac?'V RMS':'V')+' · '+fmt(s.current,ac?'mA RMS':'mA'):'Ölçüm geçersiz',13);
+ }else{
+  h+=box(160,39,300,33,'Sensör elektroniği · BN / BU besleme')+wire('M60 55H160','#a16b39')+wire('M460 55H560','#307cc0');
+  h+=branch('BK · Q',111,s.valid&&s.bit===1,!s.on,'I0.0 yükü');
+  if(four)h+=branch('WH · Q̅',167,s.valid&&s.bit2===1,s.on,'I0.1 yükü');
+  h+=txt(310,203,pol==='PNP'?'COM → 0 V · PNP akım sağlar':'COM → +24 V · NPN akım çeker',13);
+ }
+ const note=!s.valid?'Üstteki bağlantı geçersiz. Alttaki şema yalnız doğru bağlantı örneğidir; etkin akım yolu yok.':two?(ac?'AC yük modeli; DC PLC giriş biti değildir. ':'Seri yük: sensör ve yük aynı akımı taşır. ')+(s.bit===null?'Giriş eşik bölgesinde, durum belirsiz.':s.bit!==+s.on?'Yük durumu sensör komutundan farklı: kaçak akım veya gerilim düşümünü incele.':'Yük durumu sensör komutuyla uyumlu.'):(four?'BK ve WH bu örnekte tamamlayıcıdır; gerçek 4 telli ürün katalogdan kontrol edilir. ':'')+'Sensör beslemesi ile yük akım yolu ayrı gösterilir. PLC girişleri: '+bit(s.bit)+(four?' / '+bit(s.bit2):'')+'.';
+ h+=txt(310,232,s.valid?'Doğru topoloji · temsili devre':'Doğru bağlantı örneği · mevcut kablolar geçersiz',12);
+ svg.innerHTML=h;svg.setAttribute('aria-label',note);out('d-path-note',note);
+}
+let ds={w:M.setup('3dc','PNP').edges,sel:null},prev=false;function dRender(){const kind=val('kind'),pol=val('pol'),distance=num('distance'),s=M.digital({kind,pol,contact:val('contact'),distance,previous:prev,wires:ds.w,leak:num('leak'),drop:num('drop'),load:num('load')});prev=s.detected;digitalPathRender(s,kind,pol);out('distance-label',distance+' mm');out('leak-label',num('leak').toFixed(1)+' mA');out('drop-label',num('drop')+' V');$('two-controls').hidden=!s.cfg.two;$('pol').disabled=s.cfg.two;out('d-state',(s.detected?'VAR':'YOK')+' / '+(s.on?'ON':'OFF'));out('d-bits',bit(s.bit)+(s.cfg.four?' / '+bit(s.bit2):''));out('d-voltage',fmt(s.voltage,s.cfg.ac?'V RMS':'V'));out('d-current',fmt(s.current,s.cfg.ac?'mA RMS':'mA'));$('d-secondary').hidden=!s.cfg.four;out('d-secondary',s.bit2===null?'Q2 ölçümü geçersiz.':'Q2 (WH) yük gerilimi: '+(s.bit2?23.5:0).toFixed(2)+' V · yük akımı: '+(s.bit2?5:0).toFixed(2)+' mA');status('d-status',s.valid&&s.bit!==null&&!(s.cfg.two&&s.bit!==+s.on),s.note);out('d-explain',s.cfg.two?'İki telli sensör yükle seri bağlanır. Kesimde kaçak akım, iletimde sensör gerilim düşümü vardır.':s.cfg.four?'Bu modelde BK ve WH tamamlayıcı çıkışlardır. Diğer dört telli ürünlerin işlevi katalogdan doğrulanır.':pol==='PNP'?'PNP: Q aktifken pozitif raydan girişe akım sağlar. COM 0 V.':'NPN: Q aktifken giriş akımını 0 V yönüne çeker. COM +24 V.');let x=300+distance*12;let h='<defs><linearGradient id="steel" x2="0" y2="1"><stop stop-color="#e3e9ec"/><stop offset=".5" stop-color="#829ba9"/><stop offset="1" stop-color="#cad6dc"/></linearGradient></defs><rect x="32" y="48" width="240" height="94" rx="7" fill="url(#steel)" stroke="#667e8b"/>';for(let i=0;i<25;i++)h+=`<path d="M${39+i*9} 51v88" stroke="#748e9a" opacity=".5"/>`;h+=rect(72,64,115,60,'#d7e7df')+txt(126,81,'Osilatör',11)+`<path d="M82 98q6-15 12 0t12 0t12 0t12 0t12 0t12 0" fill="none" stroke="#25816a" stroke-width="2"/>`+txt(126,119,'Çıkış katı',11)+`<rect x="209" y="53" width="58" height="84" rx="5" fill="#315467"/>`;for(let i=0;i<5;i++)h+=`<ellipse cx="${222+i*8}" cy="95" rx="7" ry="32" fill="none" stroke="#d59b59" stroke-width="3"/>`;h+=`<rect x="267" y="48" width="17" height="94" rx="4" fill="#208296"/>`;for(let r of [22,40,58])h+=`<path d="M284 ${95-r}Q${284+r*1.7} 95 284 ${95+r}" class="field" stroke="${s.detected?'#168d7c':'#5f9eb8'}" stroke-width="2" opacity="${s.detected?.9:.45}"/>`;h+=`<rect x="${x}" y="34" width="27" height="122" rx="3" fill="url(#steel)" stroke="#708692"/>`+led(47,58,s.valid&&s.on)+txt(x+13,25,'Metal',12)+txt(170,171,'Kesit · bobin / osilatör / çıkış katı',13)+txt(x+13,173,distance+' mm',12);$('sensor-svg').innerHTML=h;wiringSvg('digital-svg',s.cfg,ds.w,ds.sel,s.valid,{...s.cfg,kind,pol,on:s.on,bit:s.bit,bit2:s.bit2,flow:s.cfg.two?s.current>0:s.bit===1||s.bit2===1});}
+wireController('digital-svg',dRender,()=>ds,s=>ds=s);$('d-auto').onclick=()=>{ds={w:M.setup(val('kind'),val('pol')).edges,sel:null};dRender()};$('d-clear').onclick=()=>{ds={w:[],sel:null};dRender()};$('kind').addEventListener('input',()=>{ds={w:[],sel:null};dRender()});watch(['pol','contact','distance','leak','drop','load'],dRender);
+let as={w:M.analogSetup('2').edges,sel:null};
+function analogMeterPlan(k,s,mode,place){
+ const signal=k==='2'?'TXM':'OUT',signalEdge=M.key(signal,'AI');
+ const validMode=mode==='V'&&place==='parallel'||mode==='mA'&&place==='series'&&s.unit==='mA';
+ const on=s.ok&&validMode,series=on&&mode==='mA',parallel=on&&mode==='V';
+ const leads=series?[{e:'SERIES:SOURCE',a:signal,b:'DMM_MA'},{e:'SERIES:AI',a:'DMM_N',b:'AI'}]:parallel?[{e:'PARALLEL:AI',a:'AI',b:'DMM_V'},{e:'PARALLEL:REF',a:'REF',b:'DMM_N'}]:[];
+ return {signal,signalEdge,validMode,on,series,parallel,leads,red:mode==='V'?'DMM_V':'DMM_MA'};
+}
+function analogVisual(k,n,s){
+ const ma=s.unit==='mA',max=ma?20:10,y=v=>192-132*v/max,x=v=>330+255*v/100;
+ let h=rect(18,35,120,167,'#edf5f7')+`<rect x="23" y="${197-157*n/100}" width="110" height="${157*n/100}" fill="#64b6d4"/>`+rect(52,19,52,23,'#6e929f')+txt(78,14,'Seviye sensörü',11)+txt(78,221,n+'%',17);
+ for(const v of [0,50,100])h+=txt(155,201-157*v/100,v+'%',11);
+ h+=rect(188,66,110,78,'#dce9ed')+txt(243,87,k+' telli',13)+txt(243,108,s.ok?fmt(s.value,s.unit):'—',15)+txt(243,129,s.ok?'Geçerli AI':'Bağlantı hatası',10)+line('M104 31H172V105H188','#708995');
+ h+=`<path d="M330 48V192H585" fill="none" stroke="#456672"/><path d="M330 ${y(ma?4:0)}L585 ${y(max)}" fill="none" stroke="#718f9b" stroke-width="2" stroke-dasharray="5 4"/>`;
+ for(const v of [0,50,100])h+=txt(x(v),208,v+'%',11);
+ for(const v of ma?[0,4,12,20]:[0,5,10])h+=txt(316,y(v)+4,v,11);
+ h+=txt(457,33,s.unit+' · ideal ilişki',12)+txt(457,230,'Seviye (%) · zaman değil',11);
+ if(s.ok)h+=`<circle data-analog-point="true" cx="${x(n)}" cy="${y(s.value)}" r="6" fill="#087e82" stroke="white" stroke-width="2"/>`;
+ $('a-process-svg').innerHTML=h;out('a-process-note',s.ok?'Tank '+n+'% → '+fmt(s.value,s.unit)+' → PLC '+s.level+'%. '+(ma?'4 mA geçerli sıfırdır.':'0 V geçerli sıfır olabilir.'):'Tank '+n+'% dolu; bağlantı geçersiz. PLC ölçümü bilinmiyor, sıfır kabul edilmez.');
+
+ const mode=val('meter-mode'),place=val('meter-place'),plan=analogMeterPlan(k,s,mode,place),validMode=plan.validMode;
+ const series=place==='series',active=plan.on;
+ // The reference drawing consumes the same canonical external edges as analog().
+ // Wrong meter exercises remain isolated; no short or invalid meter is energized.
+ const pos={P:[110,65],M:[110,185],TXP:[160,65],TXM:k==='2'?[315,65]:[160,185],OUT:[315,65],RET:[315,185],AI:[500,65],REF:[500,185]};
+ const signal=k==='2'?'TXM':'OUT',signalEdge=M.key(signal,'AI');
+ const label={P:'L+',M:'M',TXP:'TX+',TXM:'TX−',OUT:'OUT+',RET:'OUT−',AI:'AI+',REF:'AI−'};
+ const paths={};
+ paths[M.key('P','TXP')]='M110 65H160';
+ paths[M.key('M','TXM')]='M110 185H160';
+ paths[M.key('M','REF')]='M110 185V216H500V185';
+ paths[M.key('RET','REF')]='M315 185H500';
+ paths[signalEdge]='M315 65H500';
+ const wire=(d,key,color)=>'<path data-net-edge="'+key+'" d="'+d+'" stroke="'+color+'" stroke-width="2.5" fill="none"'+(s.ok?'':' stroke-dasharray="5 4"')+'/>';
+ const dot=(x,y)=>'<circle cx="'+x+'" cy="'+y+'" r="3" fill="#314c58"/>';
+ const meter=(x,y,letter)=>'<circle cx="'+x+'" cy="'+y+'" r="18" fill="white" stroke="#345764" stroke-width="2"/>'+txt(x,y+4,letter,15);
+ let g=txt(310,16,k==='2'?'2 telli · ortak seri besleme ve sinyal':k==='3'?'3 telli · ortak 0 V referans':'4 telli · ayrı besleme ve izole sinyal',13)
+ +rect(20,38,90,165,'#e1edf0')+txt(65,112,'24 V DC',12)
+ +rect(160,38,155,165,'#e1edf0')+txt(237,108,'Transmitter',13)
+ +rect(500,38,100,165,'#e1edf0')+txt(550,108,'PLC AI',13);
+ if(ma)g+='<path data-ai-load="250" d="M500 65H582V121h-5l10 6-10 6 10 6-5 4V185H500" fill="none" stroke="#345764" stroke-width="1.5"/>'+txt(546,156,'250 Ω',10);
+ else g+='<path data-ai-load="voltage" d="M500 65H582V112M582 148V185H500" fill="none" stroke="#345764" stroke-width="1.5"/><rect x="575" y="112" width="14" height="36" fill="#fff" stroke="#345764"/>'+txt(543,145,'Yüksek R',10);
+ for(const edge of s.cfg.edges){
+  if(!paths[edge])throw Error('Unknown analog edge '+edge);
+  const color=edge===M.key('P','TXP')?'#a16b39':edge===signalEdge?'#303a40':'#307cc0';
+  if(edge===signalEdge&&plan.series)g+=wire('M315 65H390',edge,color)+wire('M426 65H500',edge,color)+meter(408,65,'A')+txt(408,94,'mA · seri',11);
+  else g+=wire(paths[edge],edge,color);
+ }
+ if(plan.parallel)g+=wire('M500 65H466V107','METER:AI','#303a40')+meter(466,125,'V')+wire('M466 143V185H500','METER:REF','#307cc0')+dot(500,65)+dot(500,185)+txt(428,129,'V',11);
+ if(!plan.on)g+=meter(407,125,mode==='mA'?'A':'V')+txt(407,155,'Bağlanmadı',11);
+ for(const id of s.cfg.t){const [px,py]=pos[id];g+='<circle data-net-terminal="'+id+'" cx="'+px+'" cy="'+py+'" r="4" fill="#fff" stroke="#345764" stroke-width="2"/>'+txt(px+(id==='TXP'||id==='TXM'&&k!=='2'?20:id==='P'||id==='M'?-18:id==='AI'||id==='REF'?22:-22),py-10,label[id],10);}
+ if(k==='3')g+=dot(110,185);
+ if(!validMode)g+=txt(310,236,mode==='mA'&&place==='parallel'?'YANLIŞ · ampermetre paralel olmaz':mode==='V'&&series?'YANLIŞ · voltmetre seri olmaz':'Bu gerilim modelinde akım tanımlı değil',12);
+ else g+=txt(310,236,active?'Doğru ölçüm konumu · '+$('meter-read').textContent:'Doğru konum örneği · devre bağlantısı geçersiz',12);
+ g+=txt(310,30,plan.on?(mode==='V'?'Kırmızı: V · Siyah: COM':'Kırmızı: mA/µA · Siyah: COM'):'DMM probları bağlı değil',10);
+ $('a-meter-svg').innerHTML=g;out('a-path-note',$('meter-note').textContent+(!s.ok?' Şema yalnız doğru topoloji referansıdır; kesik çizgiler mevcut geçerli bağlantı değildir.':!validMode?' Hatalı ölçü aleti fiziksel devreye eklenmedi; AI değeri ideal temel devreye aittir.':''));
+
+}
+
+function analogBoard(k,n,s,wires){
+ // All equipment faces and wire endpoints share one three-dimensional coordinate system.
+ const pr=([x,y,z])=>[32+x+.36*y,42+z+.27*y];
+ const xy=p=>pr(p).map(v=>v.toFixed(2)).join(',');
+ const poly=(pts,fill,stroke='#71818a')=>'<polygon points="'+pts.map(xy).join(' ')+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width=".8"/>';
+ const cub=(x,y,z,w,d,h,colors)=>{
+  const A=[x,y,z],B=[x+w,y,z],C=[x+w,y+d,z],D=[x,y+d,z],E=[x,y,z+h],F=[x+w,y,z+h],G=[x+w,y+d,z+h];
+  return poly([A,B,C,D],colors[0])+poly([B,C,G,F],colors[2])+poly([A,B,F,E],colors[1]);
+ };
+ const at=(p,t,size=12,fill='#eaf0f3')=>{const [x,y]=pr(p);return '<text x="'+x+'" y="'+y+'" text-anchor="middle" font-size="'+size+'" fill="'+fill+'">'+t+'</text>';};
+ const terminals={DMM_A:[405,10,122],DMM_V:[451,10,122],DMM_MA:[405,10,149],DMM_N:[451,10,149],P:[78,10,145],M:[118,10,145],TXP:[229,10,145],TXM:[269,10,145],OUT:[309,10,145],RET:[349,10,145],AI:[521,10,145],REF:[561,10,145]};
+ const names={DMM_A:'A',DMM_V:'V',DMM_MA:'mA/µA',DMM_N:'COM',P:'L+',M:'M',TXP:'TX+',TXM:'TX−',OUT:'OUT+',RET:'OUT−',AI:'AI+',REF:'AI−'};
+ const face=['#d4e1e5','url(#ab-case)','#647985'];
+ const mode=val('meter-mode'),place=val('meter-place'),plan=analogMeterPlan(k,s,mode,place),meterOn=plan.on;
+ const meterSeries=plan.series,meterParallel=plan.parallel,signalEdge=plan.signalEdge;
+ let g='<defs><linearGradient id="ab-case" x2="0" y2="1"><stop stop-color="#a0b5bd"/><stop offset=".23" stop-color="#718895"/><stop offset="1" stop-color="#3b525e"/></linearGradient><linearGradient id="ab-metal"><stop stop-color="#a2adb3"/><stop offset=".35" stop-color="#eff5f7"/><stop offset=".7" stop-color="#778d99"/><stop offset="1" stop-color="#d5e0e5"/></linearGradient><linearGradient id="ab-wire"><stop stop-color="#d2dce0"/><stop offset="1" stop-color="#617783"/></linearGradient><linearGradient id="ab-dark" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#6b7c86"/><stop offset=".16" stop-color="#3d4b52"/><stop offset=".85" stop-color="#202e35"/><stop offset="1" stop-color="#465a65"/></linearGradient><linearGradient id="ab-screen" x2="0" y2="1"><stop stop-color="#283c43"/><stop offset=".45" stop-color="#13252b"/><stop offset="1" stop-color="#2d4b44"/></linearGradient><linearGradient id="ab-brass"><stop stop-color="#795e37"/><stop offset=".35" stop-color="#e9d4a1"/><stop offset=".7" stop-color="#9e8155"/><stop offset="1" stop-color="#ead9aa"/></linearGradient></defs>';
+ const backgroundIndex=g.length;
+ g+=cub(8,0,0,660,70,255,['#dfe6e8','#edf1f2','#b4c1c7']);
+ g+=cub(30,0,89,604,18,37,['#e7edf0','url(#ab-metal)','#92a6ae']);
+ for(const z of [93,121])g+=cub(30,0,z,604,5,4,['#e9eef0','#9aabb4','#6c808b']);
+ for(let x=35;x<630;x+=28)g+=poly([[x,0,104],[x+15,0,104],[x+15,0,109],[x,0,109]],'#637984','#637984');
+ g+=cub(46,0,20,110,44,140,face)+cub(204,0,20,176,44,140,['#bcc8ce','url(#ab-dark)','#536773'])+cub(490,0,20,110,44,140,['#c9d7db','url(#ab-dark)','#566a74']);
+ for(const [x,w] of [[46,110],[204,176],[490,110]]){g+=poly([[x+4,0,24],[x+w-4,0,24],[x+w-4,0,26],[x+4,0,26]],'#e3edf0','#e3edf0');g+=poly([[x+4,0,112],[x+w-4,0,112],[x+w-4,0,114],[x+4,0,114]],'#8297a0','#8297a0');}
+ g+=at([101,0,83],'24 V · eğitim',10)+at([292,0,49],k==='3'?'0–10 V':'4–20 mA',11)+at([545,0,49],'ANALOG IN',10);
+ g+=cub(383,0,25,92,30,147,['#ebcd65','#b89131','#816420'])+cub(390,0,33,78,5,130,['#687a80','url(#ab-dark)','#233640'])+cub(395,0,42,68,3,32,['#596d70','url(#ab-screen)','#264955']);
+ g+=at([429,0,62],meterOn?$('meter-read').textContent:'—',13,'#c5f2d8')+at([429,0,81],mode==='V'?'V DC':'mA DC',10);
+ {const [cx,cy]=pr([429,0,96]);g+='<circle cx="'+cx+'" cy="'+cy+'" r="13" fill="#172329" stroke="#a3b0b7" stroke-width="1.5"/><circle cx="'+cx+'" cy="'+cy+'" r="10" fill="#364950"/><path d="M'+cx+' '+(cy-9)+'v9l'+(mode==='V'?7:-7)+' 3" stroke="#e8eef0" stroke-width="2" fill="none"/>';}
+ for(const z of [42,48,54,60,66,72,78,84,90,96,102,108,114,120,126,132,138,144,150])g+=poly([[385,0,z],[389,0,z],[389,0,z+2],[385,0,z+2]],'#7d6326','#7d6326');
+ 
+ for(const [x,w] of [[46,110],[204,176],[490,110]]){for(let i=0;i<5;i++)g+=poly([[x+10+i*8,0,31],[x+13+i*8,0,31],[x+13+i*8,0,48],[x+10+i*8,0,48]],'#253d49','#253d49');g+=cub(x+8,0,114,w-16,7,43,['#b6c5cc','#263c46','#1a2d36']);}
+ g+=at([101,0,65],'24 V DC',13)+at([292,0,65],k+' telli TX',13)+at([545,0,65],'PLC AI',13);
+ g+=cub(222,0,77,140,4,28,['#3b626d','#132e39','#264955'])+cub(500,0,77,90,4,28,['#3b626d','#132e39','#264955']);
+ g+=at([292,0,96],s.ok?fmt(s.value,s.unit):'—',14,'#c5f2d8')+at([545,0,96],s.ok?s.level+'%':'—',14,'#c5f2d8');
+ // Actual student wiring, not a hidden automatic correct wiring overlay.
+ const uniq=[...new Set(wires)].filter(e=>{const [a,b]=e.split('|');return a!==b&&s.cfg.t.includes(a)&&s.cfg.t.includes(b);});
+ const order=s.cfg.edges;
+ const displayed=uniq.filter(e=>!(meterSeries&&e===signalEdge)).map(e=>({e,a:e.split('|')[0],b:e.split('|')[1],meter:false}));
+ displayed.push(...plan.leads.map(e=>({...e,meter:true})));
+ const baseHeight=Math.max(255,195+displayed.length*13);
+ if(baseHeight>255){const bg=cub(8,0,0,660,70,255,['#dfe6e8','#edf1f2','#b4c1c7']);g=g.slice(0,backgroundIndex)+cub(8,0,0,660,70,baseHeight,['#dfe6e8','#edf1f2','#b4c1c7'])+g.slice(backgroundIndex+bg.length);}
+ $('a-board-svg').setAttribute('viewBox','0 0 730 '+(baseHeight+80));
+ for(let i=0;i<displayed.length;i++){
+  const {e,a,b,meter}=displayed[i],A=terminals[a],B=terminals[b];
+  const lane=178+i*13,correct=meter||order.includes(e);
+  const color=meter?(a==='DMM_N'||b==='DMM_N'?'#303840':'#b64232'):!correct?'#b64b3b':e===M.key('P','TXP')?'#92613d':a==='M'||b==='M'||a==='RET'||b==='RET'?'#276ba8':'#303840';
+  const escapeJack=(id,p)=>id==='DMM_V'?[p[0]+15,p[1],p[2]+4]:p;
+  const ae=escapeJack(a,A),be=escapeJack(b,B);
+  const points=[A,...(ae!==A?[ae]:[]),[ae[0],ae[1],lane],[be[0],be[1],lane],...(be!==B?[be]:[]),B];
+  const d=points.map((pt,i)=>(i?'L':'M')+xy(pt)).join('');
+  g+='<path d="'+d+'" fill="none" stroke="#24343c" stroke-opacity=".30" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" transform="translate(1 2)"/><path '+(meter?'data-board-meter-edge':'data-board-edge')+'="'+e+'" data-board-a="'+a+'" data-board-b="'+b+'" d="'+d+'" fill="none" stroke="'+color+'" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><path d="'+d+'" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>';
+ }
+ for(const id of [...s.cfg.t,'DMM_A','DMM_V','DMM_MA','DMM_N']){
+  const [x,y]=pr(terminals[id]);
+  if(id.startsWith('DMM_')){const connected=plan.leads.some(e=>e.a===id||e.b===id);g+='<g data-board-meter-terminal="'+id+'"><circle cx="'+x+'" cy="'+y+'" r="8" fill="'+(id==='DMM_N'?'#28343c':'#b64132')+'" stroke="#9aaab0"/><circle cx="'+x+'" cy="'+y+'" r="4" fill="#101a20"/>'+(connected?'<circle cx="'+x+'" cy="'+y+'" r="5.5" fill="'+(id==='DMM_N'?'#303840':'#b64232')+'" stroke="#e0e5e7"/>':'')+'</g>'+at([terminals[id][0],10,terminals[id][2]-11],names[id],9,'#f1f5f7');continue;}
+  g+='<g data-board-terminal="'+id+'"><rect x="'+(x-12)+'" y="'+(y-13)+'" width="24" height="25" rx="3" fill="#1d303a" stroke="#9eafb7"/><circle cx="'+x+'" cy="'+y+'" r="7" fill="url(#ab-brass)" stroke="#253c47"/><path d="M'+(x-4)+' '+(y+3)+'l8 -6" stroke="#52646e" stroke-width="1.8"/></g>'+at([terminals[id][0],10,129],names[id],10,'#f1f5f7');
+ }
+ g+=at([308,0,baseHeight+25],s.ok?'Doğru bağlantı · canlı model değeri':'Bağlantı geçersiz · güvenilir ölçüm yok',14,'#27434f');
+ $('a-board-svg').innerHTML=g;
+ out('a-board-note',s.ok?'Tank '+n+'%: pano ve üst bağlantı çizimi aynı '+s.cfg.edges.length+' temel bağlantıyı paylaşıyor. AI '+fmt(s.value,s.unit)+'. '+(meterSeries?'DMM seri: doğrudan sinyal kablosu çıkarıldı. Kırmızı mA/µA, siyah COM.':meterParallel?'DMM paralel: AI+ ve AI− uçları arasında. Kırmızı V, siyah COM.':'DMM bağlı değil.'):'Pano yalnız yaptığın kabloları gösteriyor. '+uniq.length+' bağlantı mevcut; model geçerli ölçüm vermiyor.');
+}
+function aRender(){let k=val('a-kind'),n=num('a-level'),s=M.analog(k,n,as.w);out('a-level-label',n+'%');out('a-read',fmt(s.value,s.unit));out('a-scaled',s.level===null?'—':s.level+'%');out('a-explain',k==='2'?'24 V+ → TX+ → TX− → AI+ → AI− → 0 V. Seri akım döngüsü.':k==='3'?'Besleme +/−, OUT → AI+, AI referansı ortak 0 V.':'Besleme +/− ayrı; OUT+ → AI+, OUT− → AI−. İzole çıkış dönüşünü 0 V ile otomatik birleştirme.');status('a-status',s.ok,s.ok?'Doğru örnek bağlantı; ölçüm geçerli.':s.status==='SHORT'?'Besleme kısa devresi: deney durduruldu.':'Eksik/yanlış/fazladan kablo; geçerli ölçüm yok.');wiringSvg('analog-svg',s.cfg,as.w,as.sel,s.ok,{analog:true,kind:k,flow:k!=='3'});meterRender(s);analogVisual(k,n,s);analogBoard(k,n,s,as.w);}
+wireController('analog-svg',aRender,()=>as,s=>as=s);$('a-auto').onclick=()=>{as={w:M.analogSetup(val('a-kind')).edges,sel:null};aRender()};$('a-clear').onclick=()=>{as={w:[],sel:null};aRender()};$('a-kind').addEventListener('input',()=>{as={w:[],sel:null};aRender()});watch(['a-level','meter-mode','meter-place'],aRender);function meterRender(s){const mode=val('meter-mode'),place=val('meter-place');let value=null,note='';if(mode==='mA'&&place==='parallel')note='Yanlış: akım kademesi paralel bağlanmaz. Gerçek cihazda kısa devre veya sigorta hasarı riski; deney ölçümü engelledi.';else if(mode==='V'&&place==='series')note='Yanlış: gerilim kademesi seri bağlanmaz; yüksek giriş direnci sinyal yolunu bozar.';else if(!s.ok)note='Bağlantı geçersiz: güvenilir ölçüm yok.';else if(mode==='mA'&&s.unit==='V')note='Bu 0–10 V girişin akımı modelde tanımlı değil; gerilim ölç.';else if(mode==='mA'){value=s.value;note='İdeal seri ampermetre: döngü akımı okunur.';}else{value=s.unit==='V'?s.value:s.value*.25;note=s.unit==='V'?'İdeal paralel voltmetre.':'Temsili 250 Ω ölçüm direnci: U = I × R; gerçek AI direnci modele bağlıdır.';}out('a-dmm-red-jack',mode==='V'?'● V':'● mA/µA');out('meter-read',value===null?'—':fmt(value,mode));out('meter-note',note);}
+function adcRender(){let v=num('adc-v'),b=num('bits'),s=M.adc(v,b);out('adc-v-label',fmt(v,'V'));out('adc-code',s.code+' / '+s.max);out('adc-step',(s.step*1000).toFixed(3)+' mV');out('dac-v',s.voltage.toFixed(5)+' V');out('adc-raw',s.raw);let h=rect(18,20,165,160,'#e5eef1')+rect(227,20,165,160,'#e5eef1')+rect(436,20,165,160,'#e5eef1')+txt(100,42,'Analog giriş',15)+txt(309,42,'ADC · '+b+' bit',15)+txt(519,42,'DAC çıkışı',15)+line('M183 100H227','#347fb3')+line('M392 100H436','#168078')+`<path d="M35 155V56M35 155H166 M453 155V56M453 155H584" stroke="#9db2bc" fill="none"/><path d="M35 ${155-v*9}H166" stroke="#347fb3" stroke-width="3"/><path d="M453 ${155-s.voltage*9}H584" stroke="#168078" stroke-width="3"/>`+txt(101,171,fmt(v,'V'))+txt(309,103,s.code,25)+txt(309,125,s.code.toString(2).padStart(b,'0'),10)+txt(519,171,s.voltage.toFixed(5)+' V')+txt(310,207,'Kuantalama hatası: '+(1000*(s.voltage-v)).toFixed(3)+' mV',13);$('adc-svg').innerHTML=h;}
+watch(['adc-v','bits'],adcRender);
+const atl=[['İndüktif','Metal hedef bobin alanını etkiler.','ind'],['Kapasitif','Elektrik alanı, hedefin dielektrik özelliği ile değişir.','cap'],['Karşılıklı optik','Hedef verici ile alıcı arasındaki ışığı keser.','beam'],['Reflektörlü optik','Reflektör dönüş ışığı hedefle kesilir.','retro'],['Cisimden yansımalı','Hedeften dönen ışık algılanır.','diff'],['Ultrasonik','Yankı gidiş-dönüş süresi ile mesafe bulunur.','ultra'],['Manyetik / Hall','Manyetik alan eşiği geçilince algılama olur.','mag']];function atlasRender(){let p=num('atlas-pos'),metal=chk('atlas-metal');out('atlas-pos-label',p+' / 100');$('atlas-grid').innerHTML=atl.map(([name,desc,k])=>{let near=p<=50,x=90+p*.95,blocked=p>=25&&p<=70;let on=k==='ind'?near&&metal:k==='beam'||k==='retro'?blocked:near;let h=rect(9,30,48,52,'#819faa')+led(20,40,on)+`<rect x="${x}" y="${(k==='beam'||k==='retro')&&!blocked?83:23}" width="20" height="${(k==='beam'||k==='retro')&&!blocked?17:66}" rx="3" fill="${metal?'#9cabb3':'#c9ab78'}" stroke="#7d9199"/>`;if(k==='beam'||k==='retro'){h+=rect(198,30,33,52,k==='retro'?'#c9d7dc':'#819faa')+`<path d="M57 50H${blocked?x:198}" stroke="#dc832d" stroke-width="3"/>`;if(k==='retro'&&!blocked)h+=`<path d="M198 50L57 68" stroke="#dc832d" fill="none" stroke-width="2"/>`;}else if(k==='diff'){h+=`<path d="M57 44L${x} 52${on?'L57 69':''}" stroke="#dc832d" fill="none" stroke-width="2"/>`;}else{for(let r of [15,28,43])h+=`<path d="M57 ${56-r*.6}Q${57+r*2} 56 57 ${56+r*.6}" class="field" stroke="${k==='ultra'?'#397db4':'#168078'}" stroke-width="2"/>`;if(k==='ultra')h+=txt(142,105,((50+p*5)*.001*2/343*1000).toFixed(2)+' ms / '+(50+p*5)+' mm',10);}h+=txt(120,119,on?'Algılandı':'Algılanmadı',11);return `<article><svg viewBox="0 0 240 125" role="img" aria-label="${name} modeli">${h}</svg><h3>${name}</h3><p>${desc}</p></article>`}).join('');}
+watch(['atlas-pos','atlas-metal'],atlasRender);for(const b of document.querySelectorAll('[data-tab]'))b.onclick=()=>{for(const t of document.querySelectorAll('[data-tab]')){let active=t===b;t.setAttribute('aria-pressed',active);$(t.dataset.tab).hidden=!active;}};tankRender();driveRender();quiz();dRender();aRender();adcRender();atlasRender();})();
