@@ -4,19 +4,19 @@
   "owner": "Güvenlik sistemleri akademisi ve runtime",
   "status": "ADAY",
   "candidate": {
-    "commit": "955babdc80fa650e0b5c3b880141e7e18c27f023",
-    "tree": "8092fc1ae2c01b1ec5c40573e550f22d142549b4",
-    "parent": "724e26cabd589701a3ba432b34d2b8ccae7688f6"
+    "commit": "469dc6cde0d5d357e725467d148dc67577eadf62",
+    "tree": "69f75e86bf5439e3acd6d316b693624083a92fe7",
+    "parent": "955babdc80fa650e0b5c3b880141e7e18c27f023"
   },
-  "history": "docs/dts-integration/SEC/history/955babdc80fa650e0b5c3b880141e7e18c27f023.json",
-  "historyBlob": "8401494dd8632924664296b0df87d51867b7c970",
+  "history": "docs/dts-integration/SEC/history/469dc6cde0d5d357e725467d148dc67577eadf62.json",
+  "historyBlob": "ab257841d42b8d32c67a0e3afbcac1ef1b0d1b6f",
   "deltaCount": 145,
   "base": {
     "commit": "762ba4eb1320c2cb7872257cf711b033be85d235",
     "tree": "8b752f592dccf10530cbe4873db30c9eff61c26d"
   },
   "receivedIn": null,
-  "next": "Existing SEC: refine access and intrusion equipment CGI materials and model-derived educational motion; preserve ten rules, no new lab, native/full acceptance open.",
+  "next": "Existing SEC: improve intrusion panel, PIR and siren cutaway materials and model-derived motion; preserve ten rules, no new lab, native/full acceptance open.",
   "preservation": {
     "archive": null,
     "sha256": null,
@@ -690,19 +690,9 @@
         "anchor": "docs/dts-integration/SEC/carriers/a6fa83b80abd4927cce138793e63ae44fae7b9d2/a83ee924bce1d736a4c42d3ed27693a718ad8394.blob"
       },
       {
-        "path": "dist/security-intrusion-live-art.js",
-        "sha": "d17adc4331ac41acb8d1be76a41ab51fc0ab9468",
-        "anchor": "docs/dts-integration/SEC/carriers/0af9c5da12b89cb94ced2cc19cf8c75692d16827/d17adc4331ac41acb8d1be76a41ab51fc0ab9468.blob"
-      },
-      {
         "path": "dist/security-intrusion.js",
         "sha": "d9c244be50f86d5a1dc274f333ac7a1a11fa776f",
         "anchor": "docs/dts-integration/SEC/carriers/0af9c5da12b89cb94ced2cc19cf8c75692d16827/d9c244be50f86d5a1dc274f333ac7a1a11fa776f.blob"
-      },
-      {
-        "path": "dist/security-intrusion.css",
-        "sha": "aef61755c03c88244dee24ece9474c32a2728b4f",
-        "anchor": "docs/dts-integration/SEC/carriers/0af9c5da12b89cb94ced2cc19cf8c75692d16827/aef61755c03c88244dee24ece9474c32a2728b4f.blob"
       },
       {
         "path": "dist/security-access.js",
@@ -748,6 +738,16 @@
         "path": "dist/security-access.css",
         "sha": "acfbe804177c0bd9c3cd1e4b0c4c39f86fbe4ae3",
         "anchor": "docs/dts-integration/SEC/carriers/955babdc80fa650e0b5c3b880141e7e18c27f023/acfbe804177c0bd9c3cd1e4b0c4c39f86fbe4ae3.blob"
+      },
+      {
+        "path": "dist/security-intrusion-live-art.js",
+        "sha": "3a8f094c995800bd8bce304e1fa23d872e921af6",
+        "anchor": "docs/dts-integration/SEC/carriers/469dc6cde0d5d357e725467d148dc67577eadf62/3a8f094c995800bd8bce304e1fa23d872e921af6.blob"
+      },
+      {
+        "path": "dist/security-intrusion.css",
+        "sha": "a566218150d43832c27be1e97f6437e313d869bb",
+        "anchor": "docs/dts-integration/SEC/carriers/469dc6cde0d5d357e725467d148dc67577eadf62/a566218150d43832c27be1e97f6437e313d869bb.blob"
       }
     ],
     "readback": "Candidate identities checked; carrier readback required after metadata commit.",
@@ -776,6 +776,6 @@
     ]
   },
   "incrementalDeltaCount": 2,
-  "previousCandidate": "724e26cabd589701a3ba432b34d2b8ccae7688f6",
+  "previousCandidate": "955babdc80fa650e0b5c3b880141e7e18c27f023",
   "previousReceivedIn": null
 }
