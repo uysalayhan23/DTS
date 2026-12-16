@@ -4,26 +4,26 @@
   "owner": "Sensör mühendisliği, deneyler, modeller, CGI",
   "status": "ADAY",
   "candidate": {
-    "commit": "f44a80845be4c2674a55b1426038609a27fcce03",
-    "tree": "c0f951c6f7fe848f4ae33a0ed9f5ab0f3102a5cd",
-    "parent": "8d8038ade9a2f677dbce11423974794ecabe5420"
+    "commit": "901c31f57ce37d3280b0b1391a28afaaa1c779c8",
+    "tree": "cc7d1b6289f645aebb42ada1bb653a60a41ce936",
+    "parent": "f44a80845be4c2674a55b1426038609a27fcce03"
   },
   "base": {
     "commit": "514f939be3f8fea69fff9669756ad3614f091b82",
     "tree": "aafe9fca6e0ead076921f1b8600d2eb36ca30aa9"
   },
-  "previousCandidate": "8d8038ade9a2f677dbce11423974794ecabe5420",
-  "previousHistory": "docs/dts-integration/SEN/history/8d8038ade9a2f677dbce11423974794ecabe5420.json",
-  "history": "docs/dts-integration/SEN/history/f44a80845be4c2674a55b1426038609a27fcce03.json",
-  "historyBlob": "0ffec5831d81bbb4ef6a757a2b307f1f8b4f698d",
+  "previousCandidate": "f44a80845be4c2674a55b1426038609a27fcce03",
+  "previousHistory": "docs/dts-integration/SEN/history/f44a80845be4c2674a55b1426038609a27fcce03.json",
+  "history": "docs/dts-integration/SEN/history/901c31f57ce37d3280b0b1391a28afaaa1c779c8.json",
+  "historyBlob": "efb0f69a36c0b37d2958b11d349f57f8fb228a95",
   "deltaCount": 3,
-  "deltaBlob": "a5a3b96f0555be2f21324ef5122e964e86e3dc6e",
+  "deltaBlob": "0739221c52288adcc0ae4b25a56ebcc1b15a6841",
   "cumulativePendingCount": 3,
   "receivedPreviousIn": "fb7a998164413c8c7736acef96390e1f13d374fd",
-  "scope": "V201 separate beam supply/load current, V180 receipt reconciled, 4305 scoped checks; original CAD open",
+  "scope": "V202 single-device supply and PLC load current parity, 5097 scoped checks; original CAD open",
   "preservation": {
-    "manifest": "docs/dts-integration/SEN/carriers/f44a80845be4c2674a55b1426038609a27fcce03/manifest.json",
-    "manifestBlob": "a5a3b96f0555be2f21324ef5122e964e86e3dc6e",
+    "manifest": "docs/dts-integration/SEN/carriers/901c31f57ce37d3280b0b1391a28afaaa1c779c8/manifest.json",
+    "manifestBlob": "0739221c52288adcc0ae4b25a56ebcc1b15a6841",
     "historicalCarrier": "docs/dts-integration/SEN/carriers/v48-original-html-recovery/manifest.json",
     "historicalCarrierBlob": "baed38b0a517acb1afc6141d3b612d599c551544",
     "v46Archive": "DTS-SEN-V46-Gecmis-Kazanimlar-Kurtarma.zip",
@@ -31,8 +31,8 @@
     "v46Readback": "NOT_VERIFIED",
     "sourceManifest": "docs/sen-recovery/candidates/r68-r16/manifest.json",
     "sourceManifestBlob": "4449627aedcd25db80687b264ee0ae2b1b5d48bc",
-    "previousManifest": "docs/dts-integration/SEN/carriers/8d8038ade9a2f677dbce11423974794ecabe5420/manifest.json",
-    "previousManifestBlob": "0a94722a14380b5adbabde8002ce2212f1df0759",
+    "previousManifest": "docs/dts-integration/SEN/carriers/f44a80845be4c2674a55b1426038609a27fcce03/manifest.json",
+    "previousManifestBlob": "a5a3b96f0555be2f21324ef5122e964e86e3dc6e",
     "physicalRecovery": {
       "name": "DTS-SEN-V157-Fiziksel-Kurtarma.zip",
       "attachmentId": "file_000000003cb482108c4f9d00103d70ed",
@@ -43,8 +43,8 @@
       "library": "BLOCKED:10396 bytes short",
       "exactNewGitBlob": 2
     },
-    "sourceSha256": "a0eb9ed5ee87bf02d70e33007e60d9cd2257ef86213b5fb093aec26559c2f874",
-    "testSha256": "f73e4090a43314228410bae0adc732f46f62544437148fdd6b85e17925846d85",
+    "sourceSha256": "118046de2d300d260557e9cd4def6c1ae3c91174cdae250272f95e6585964e7f",
+    "testSha256": "cd3dc32a3d1d74c8052d5656fda25ebfedcd1d60dd04b91da85b0c172e0ac996",
     "physicalRecoveryLatest": {
       "manifest": "docs/dts-integration/SEN/carriers/0486b0f720cca882fa7e31b0e553c25df7f9860c/manifest.json",
       "records": 9,
@@ -76,13 +76,13 @@
   },
   "openGates": [
     "82 historical records remain; prior carriers retained.",
-    "4305/4305 targeted synthetic DOM checks in JS harness; actual browser/full not run.",
-    "Existing through-beam O5S500/O5E500 experiment: separate turquoise internal/supply return circuit and orange PLC load path with conventional current direction, electrical continuity and connector parity. 24 fault/mode/target combinations. Ideal qualitative model, not measured or additive current magnitudes; no new native visual or student acceptance.",
-    "Prior manufacturer references preserved; no original CAD acquired or newly verified; photorealism remains open.",
-    "ANA fb7a998164413c8c7736acef96390e1f13d374fd exact V180 receipt 3/3, unchanged sensor-models.js; Git compare V180...V201 ahead 21 behind 0; cumulative three replacement paths rebased to verified V180 source identities (V168 baseline retained in prior immutable manifest). V201 exact 0/3, pending ANA intake; no runtime publication.",
+    "5097/5097 targeted synthetic DOM checks in JS harness; actual browser/full not run.",
+    "Existing KI5082/O5P500/O5H500 experiments: separate qualitative turquoise supply and orange PLC load paths, supply current direction, load highlight and physical connector parity across 72 fault/mode/position/device cases. Ideal teaching model, not current magnitude. No new native visual/student acceptance.",
+    "Prior manufacturer CAD catalogue references retained; no original binary acquired this turn; photorealism remains open.",
+    "Concurrent V201 candidate already delivered; V202 extends its actual source and 4305 checks, not stale V200. ANA fb7a998164413c8c7736acef96390e1f13d374fd matches 3/3 receipt baseline and 0/3 V202 replacement identities. Pending ANA intake; runtime not published.",
     "Library quota not retested."
   ],
-  "next": "V202: existing age-14 sensor experiments; recover original CAD and improve optical/mechanical visual fidelity, connection, measurements and synchronized animation; ANA V180→V201 intake pending; no new lab; both LOCKED standards.",
+  "next": "V203: existing age-14 sensor experiments, original CAD recovery, source-based visual fidelity and synchronized connection, measurement and fault reasoning; ANA three-source intake; no new lab; both LOCKED standards.",
   "incrementalDeltaCount": 2,
   "policy": {
     "note": "NİHAİ LOCKED governs; historical V1.1 superseded, not active.",
