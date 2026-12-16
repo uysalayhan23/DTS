@@ -4,19 +4,19 @@
   "owner": "Güvenlik sistemleri akademisi ve runtime",
   "status": "ADAY",
   "candidate": {
-    "commit": "8177775273adc6adff226f5ead41c4395792900b",
-    "tree": "a7340357adf36c282f6f445f60007a254c04f254",
-    "parent": "3173c90aef22005d3d6a034189dcb20f68d1afc6"
+    "commit": "724e26cabd589701a3ba432b34d2b8ccae7688f6",
+    "tree": "9fbef80830a7e53364b021343769b7337007baf2",
+    "parent": "8177775273adc6adff226f5ead41c4395792900b"
   },
-  "history": "docs/dts-integration/SEC/history/8177775273adc6adff226f5ead41c4395792900b.json",
-  "historyBlob": "0596c7cda56470dfb7466b56b105b14919062d50",
+  "history": "docs/dts-integration/SEC/history/724e26cabd589701a3ba432b34d2b8ccae7688f6.json",
+  "historyBlob": "de698cc1188d46d369b18998259364a722c81511",
   "deltaCount": 145,
   "base": {
     "commit": "762ba4eb1320c2cb7872257cf711b033be85d235",
     "tree": "8b752f592dccf10530cbe4873db30c9eff61c26d"
   },
   "receivedIn": null,
-  "next": "Existing SEC: improve fire equipment 3D surface realism and live model-derived animations; preserve ten rules, no new lab, native/full acceptance open.",
+  "next": "Existing SEC: improve existing access equipment CGI materials and model-derived educational motion; preserve ten rules, no new lab, native/full acceptance open.",
   "preservation": {
     "archive": null,
     "sha256": null,
@@ -710,16 +710,6 @@
         "anchor": "docs/dts-integration/SEC/carriers/eab5d6c3a8f71c2795829d0bc14fa34a3f270b0d/fc24f60960440c41a320227061d146e5f9f78df0.blob"
       },
       {
-        "path": "dist/security-access-live-art.js",
-        "sha": "938ea8e75d273d798cd0c60d0ad3fd8fef816661",
-        "anchor": "docs/dts-integration/SEC/carriers/f8ad7d23640a948f5ce50cda59be44768d9a1d84/938ea8e75d273d798cd0c60d0ad3fd8fef816661.blob"
-      },
-      {
-        "path": "dist/security-academy-access-3d.js",
-        "sha": "70014b91f447003d4dfc80ea4ce1ebac15b17f8e",
-        "anchor": "docs/dts-integration/SEC/carriers/931c2a580b46a804f4d6d41ddd611beb930e25af/70014b91f447003d4dfc80ea4ce1ebac15b17f8e.blob"
-      },
-      {
         "path": "dist/security-access.js",
         "sha": "702e5fc6ef807a810e4c2d93c849551c7e580bb0",
         "anchor": "docs/dts-integration/SEC/carriers/931c2a580b46a804f4d6d41ddd611beb930e25af/702e5fc6ef807a810e4c2d93c849551c7e580bb0.blob"
@@ -748,6 +738,16 @@
         "path": "dist/security-studio.css",
         "sha": "d0697f221a7178cac4bfd42acdfceed83953cd3b",
         "anchor": "docs/dts-integration/SEC/carriers/8177775273adc6adff226f5ead41c4395792900b/d0697f221a7178cac4bfd42acdfceed83953cd3b.blob"
+      },
+      {
+        "path": "dist/security-academy-access-3d.js",
+        "sha": "ee2cca08437a9edd358c35ff4c1df803f4a98ea6",
+        "anchor": "docs/dts-integration/SEC/carriers/724e26cabd589701a3ba432b34d2b8ccae7688f6/ee2cca08437a9edd358c35ff4c1df803f4a98ea6.blob"
+      },
+      {
+        "path": "dist/security-access-live-art.js",
+        "sha": "7b4acc79b9bd5b8e293835239c135640cb4540a7",
+        "anchor": "docs/dts-integration/SEC/carriers/724e26cabd589701a3ba432b34d2b8ccae7688f6/7b4acc79b9bd5b8e293835239c135640cb4540a7.blob"
       }
     ],
     "readback": "Candidate identities checked; carrier readback required after metadata commit.",
@@ -776,6 +776,6 @@
     ]
   },
   "incrementalDeltaCount": 2,
-  "previousCandidate": "3173c90aef22005d3d6a034189dcb20f68d1afc6",
+  "previousCandidate": "8177775273adc6adff226f5ead41c4395792900b",
   "previousReceivedIn": null
 }
