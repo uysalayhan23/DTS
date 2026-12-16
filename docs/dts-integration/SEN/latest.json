@@ -4,26 +4,26 @@
   "owner": "Sensör mühendisliği, deneyler, modeller, CGI",
   "status": "ADAY",
   "candidate": {
-    "commit": "0486b0f720cca882fa7e31b0e553c25df7f9860c",
-    "tree": "9e8a287e242b6afddd60ade9c7606c47fac0e2ba",
-    "parent": "23946b5f7db41a580f83e067c0ef5e7eb53a65b5"
+    "commit": "c3eca80ddf0516ad13fd3c1205c5ba8dc1788dce",
+    "tree": "51f1bb76f137f6a697daef260d88b07bf1e55342",
+    "parent": "0486b0f720cca882fa7e31b0e553c25df7f9860c"
   },
   "base": {
     "commit": "5810e7a423065ac25a4b25b0789d094c25d0b97d",
     "tree": "b3ada81d7c17e3211c9a1b8002c53440ac7700c5"
   },
-  "previousCandidate": "23946b5f7db41a580f83e067c0ef5e7eb53a65b5",
-  "previousHistory": "docs/dts-integration/SEN/history/23946b5f7db41a580f83e067c0ef5e7eb53a65b5.json",
-  "history": "docs/dts-integration/SEN/history/0486b0f720cca882fa7e31b0e553c25df7f9860c.json",
-  "historyBlob": "3fd329d159f3892754fc35245aa9d6aebe59225a",
-  "deltaCount": 2,
-  "deltaBlob": "a83fae871bd4e74d4cb950465d365d6814985608",
-  "cumulativePendingCount": 2,
+  "previousCandidate": "0486b0f720cca882fa7e31b0e553c25df7f9860c",
+  "previousHistory": "docs/dts-integration/SEN/history/0486b0f720cca882fa7e31b0e553c25df7f9860c.json",
+  "history": "docs/dts-integration/SEN/history/c3eca80ddf0516ad13fd3c1205c5ba8dc1788dce.json",
+  "historyBlob": "01bfd9f14fb0c3a1081d5116f79c0404cb5695b6",
+  "deltaCount": 4,
+  "deltaBlob": "1203fada8a9245bb5219a151559375e3357b6ca9",
+  "cumulativePendingCount": 4,
   "receivedPreviousIn": "f592cbe2fe4d8ca878eccd8efd3b681ae2e52399",
-  "scope": "V166 capture isFrozen, 28024/28024 V8, nine historical records, 82 remaining",
+  "scope": "V167 age-14 pedagogy LOCKED; existing SEN01 BERO/digital, loop, voltage visual graphs and prediction; 159/159 targeted checks",
   "preservation": {
-    "manifest": "docs/dts-integration/SEN/carriers/0486b0f720cca882fa7e31b0e553c25df7f9860c/manifest.json",
-    "manifestBlob": "a83fae871bd4e74d4cb950465d365d6814985608",
+    "manifest": "docs/dts-integration/SEN/carriers/c3eca80ddf0516ad13fd3c1205c5ba8dc1788dce/manifest.json",
+    "manifestBlob": "1203fada8a9245bb5219a151559375e3357b6ca9",
     "historicalCarrier": "docs/dts-integration/SEN/carriers/v48-original-html-recovery/manifest.json",
     "historicalCarrierBlob": "baed38b0a517acb1afc6141d3b612d599c551544",
     "v46Archive": "DTS-SEN-V46-Gecmis-Kazanimlar-Kurtarma.zip",
@@ -31,8 +31,8 @@
     "v46Readback": "NOT_VERIFIED",
     "sourceManifest": "docs/sen-recovery/candidates/r68-r16/manifest.json",
     "sourceManifestBlob": "4449627aedcd25db80687b264ee0ae2b1b5d48bc",
-    "previousManifest": "docs/dts-integration/SEN/carriers/23946b5f7db41a580f83e067c0ef5e7eb53a65b5/manifest.json",
-    "previousManifestBlob": "987e350889d03bd5ac4c9f64ac0b998633b5450b",
+    "previousManifest": "docs/dts-integration/SEN/carriers/0486b0f720cca882fa7e31b0e553c25df7f9860c/manifest.json",
+    "previousManifestBlob": "a83fae871bd4e74d4cb950465d365d6814985608",
     "physicalRecovery": {
       "name": "DTS-SEN-V157-Fiziksel-Kurtarma.zip",
       "attachmentId": "file_000000003cb482108c4f9d00103d70ed",
@@ -52,20 +52,38 @@
       "remaining": 82,
       "storage": "Git immutable carrier",
       "library": "PENDING"
+    },
+    "pedagogyRule": {
+      "status": "LOCKED",
+      "version": "1.0",
+      "path": "docs/dts-integration/SEN/PEDAGOGY_LOCKED.md",
+      "blob": "a966f0c98a692ac358356d5f504ec5f8205d74f0",
+      "sha256": "a04823ad15c7dac5a9ae73b93fcd832af0baf7baead74109551bd1d175a77e8a",
+      "bytes": 4246,
+      "priority": "Student-visible improvements to existing sensor lessons first; engineering, recovery and acceptance obligations preserved."
     }
   },
   "openGates": [
-    "82 historical records remain; nine original blobs recovered; historical shared code not activated.",
-    "Coordinated Proxy/ABA, arbitrary global tampering, compromised initial builtins and final observation remain open.",
-    "R23 native Node/Windows/Edge and full product gate not run; 12 scoped V8 suites passed.",
-    "ANA V163 actual 2/2 exact observed; V164–V166 pending two paths; no ANA writes.",
-    "Library V154–V166 pending, quota not retested, no deletions."
+    "82 historical physical records remain; no new recovery credit in V167, V166 carrier preserved.",
+    "R23 12 suites 28024/28024 inherited on unchanged exact model/test, not rerun; native/full, ABA and global-tamper limitations unchanged.",
+    "SEN01 targeted exact inline runtime 159/159 V8 synthetic DOM checks; real browser visual layout, Windows/Edge, full product/package gates not run.",
+    "ANA V163 received, exact R23 pair and SEN01 original page verified on f07d63e13db75e4b32d52281e48f88e95d5829ac; four cumulative paths pending; no ANA writes or runtime publication.",
+    "Library V154–V167 pending, prior quota not retested; no deletions."
   ],
-  "next": "V167 actual runtime, 82 remaining physical recovery, ABA, native, ANA, Library; LOCKED.",
+  "next": "V168: follow SEN/PEDAGOGY_LOCKED.md; improve existing BERO and 2/3/4-wire connection lessons with actual circuit and signal feedback, then sensor atlas/physical experiments; preserve R23 and recovery obligations, ANA intake, NİHAİ LOCKED and PROTOCOL.md.",
   "incrementalDeltaCount": 2,
   "policy": {
     "note": "NİHAİ LOCKED governs; historical V1.1 superseded, not active.",
     "sha256": "33410d52eb6ae24d4633322521d34d70c772e3b09e8c2f8ba1ecdac3bbe3ea57",
     "bytes": 13833
+  },
+  "pedagogyRule": {
+    "status": "LOCKED",
+    "version": "1.0",
+    "path": "docs/dts-integration/SEN/PEDAGOGY_LOCKED.md",
+    "blob": "a966f0c98a692ac358356d5f504ec5f8205d74f0",
+    "sha256": "a04823ad15c7dac5a9ae73b93fcd832af0baf7baead74109551bd1d175a77e8a",
+    "bytes": 4246,
+    "priority": "Student-visible improvements to existing sensor lessons first; engineering, recovery and acceptance obligations preserved."
   }
 }
