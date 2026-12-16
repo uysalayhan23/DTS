@@ -4,26 +4,26 @@
   "owner": "Sensör mühendisliği, deneyler, modeller, CGI",
   "status": "ADAY",
   "candidate": {
-    "commit": "9a80d5a5c6d9ef62a1ccb00f2486dd7bdcb1ae58",
-    "tree": "77a39d59b1f1fa3ba463804e96999492c125349b",
-    "parent": "f23dedca14449c1e74638197bc1b1ca13870d70b"
+    "commit": "514f939be3f8fea69fff9669756ad3614f091b82",
+    "tree": "aafe9fca6e0ead076921f1b8600d2eb36ca30aa9",
+    "parent": "9a80d5a5c6d9ef62a1ccb00f2486dd7bdcb1ae58"
   },
   "base": {
     "commit": "c08d2ceae65af5a23c3af31c1cb54bfb36efec41",
     "tree": "607dfcb28e81dfecf2a3114dd24bab8efaf04d79"
   },
-  "previousCandidate": "f23dedca14449c1e74638197bc1b1ca13870d70b",
-  "previousHistory": "docs/dts-integration/SEN/history/f23dedca14449c1e74638197bc1b1ca13870d70b.json",
-  "history": "docs/dts-integration/SEN/history/9a80d5a5c6d9ef62a1ccb00f2486dd7bdcb1ae58.json",
-  "historyBlob": "524ebbac5d0929bfa3f0b7f4ebcac81ebf40bd30",
+  "previousCandidate": "9a80d5a5c6d9ef62a1ccb00f2486dd7bdcb1ae58",
+  "previousHistory": "docs/dts-integration/SEN/history/9a80d5a5c6d9ef62a1ccb00f2486dd7bdcb1ae58.json",
+  "history": "docs/dts-integration/SEN/history/514f939be3f8fea69fff9669756ad3614f091b82.json",
+  "historyBlob": "86fc301673858386c157fcd3307bf97c1be7823f",
   "deltaCount": 3,
-  "deltaBlob": "4bae3e6feeb692caa1dc4110a063c4d270363b72",
+  "deltaBlob": "e95be4a1cf8cebf5fe8880b28a4064b307405480",
   "cumulativePendingCount": 3,
   "receivedPreviousIn": "1b09534631d365dc739257abbca75e44949c70a7",
-  "scope": "V179 shared connector/schematic pin and cable states, material shading, 603 scoped checks",
+  "scope": "V180 verified M12 orientation and KI5082 PBT nominal geometry; 675 scoped checks; CAD not acquired",
   "preservation": {
-    "manifest": "docs/dts-integration/SEN/carriers/9a80d5a5c6d9ef62a1ccb00f2486dd7bdcb1ae58/manifest.json",
-    "manifestBlob": "4bae3e6feeb692caa1dc4110a063c4d270363b72",
+    "manifest": "docs/dts-integration/SEN/carriers/514f939be3f8fea69fff9669756ad3614f091b82/manifest.json",
+    "manifestBlob": "e95be4a1cf8cebf5fe8880b28a4064b307405480",
     "historicalCarrier": "docs/dts-integration/SEN/carriers/v48-original-html-recovery/manifest.json",
     "historicalCarrierBlob": "baed38b0a517acb1afc6141d3b612d599c551544",
     "v46Archive": "DTS-SEN-V46-Gecmis-Kazanimlar-Kurtarma.zip",
@@ -31,8 +31,8 @@
     "v46Readback": "NOT_VERIFIED",
     "sourceManifest": "docs/sen-recovery/candidates/r68-r16/manifest.json",
     "sourceManifestBlob": "4449627aedcd25db80687b264ee0ae2b1b5d48bc",
-    "previousManifest": "docs/dts-integration/SEN/carriers/f23dedca14449c1e74638197bc1b1ca13870d70b/manifest.json",
-    "previousManifestBlob": "dfa27036c4585014901587a2aaa678c49019cf76",
+    "previousManifest": "docs/dts-integration/SEN/carriers/9a80d5a5c6d9ef62a1ccb00f2486dd7bdcb1ae58/manifest.json",
+    "previousManifestBlob": "4bae3e6feeb692caa1dc4110a063c4d270363b72",
     "physicalRecovery": {
       "name": "DTS-SEN-V157-Fiziksel-Kurtarma.zip",
       "attachmentId": "file_000000003cb482108c4f9d00103d70ed",
@@ -43,8 +43,8 @@
       "library": "BLOCKED:10396 bytes short",
       "exactNewGitBlob": 2
     },
-    "sourceSha256": "0da26547914a6f60d2ffa9ec3f949a822b194720db6edca14f97bf264f03974d",
-    "testSha256": "6b9709e928d99541a0a9edc3a2cddc23c117deec2a9368cd8f20f477c1f0af7a",
+    "sourceSha256": "3a033bcfc896703dd70ba79da1c3d49931fe902aee9c2e37af8273f583feac16",
+    "testSha256": "448ff42768adf8da1764d3b89f743246e7df621cb544da05d8e4ecd218713a85",
     "physicalRecoveryLatest": {
       "manifest": "docs/dts-integration/SEN/carriers/0486b0f720cca882fa7e31b0e553c25df7f9860c/manifest.json",
       "records": 9,
@@ -76,12 +76,13 @@
   },
   "openGates": [
     "82 historical records remain; prior carriers retained.",
-    "603/603 targeted synthetic DOM checks in JS harness; real browser/full not run.",
-    "Shared schematic and connector pin/net/connected states verified in markup. M12 face arrangement illustrative; physical installation and photorealistic CAD acceptance open.",
-    "ANA V177 exact receipt 3/3 observed; V178/V179 pending; no runtime publication.",
+    "675/675 targeted synthetic DOM checks in JS harness; actual browser/full not run.",
+    "All five ifm male M12 A key-up mating-face pin coordinates corrected from visual datasheets; actual installed connector orientation and dimensional mesh parity open.",
+    "KI5082 nominal 90 mm x M30 x1.5, PBT housing, LED ring, programming buttons, two nuts and M12 connector represented in SVG; no manufacturer CAD mesh acquired or rendered. Product/STEP catalogue entries located, no downloaded asset verified.",
+    "ANA V180 receipt pending; runtime not published; previous receipt preserved.",
     "Library quota not retested."
   ],
-  "next": "V180: existing capacitive and optical experiments: manufacturer connector orientation and real CAD/photo geometry, synchronized visual current paths and native acceptance; no new lab; both LOCKED standards.",
+  "next": "V181: acquire and validate original manufacturer CAD/STEP for existing cap/optical sensors or recover exact existing source, integrate verified mesh geometry and terminal/current sync; no new lab; both LOCKED standards.",
   "incrementalDeltaCount": 2,
   "policy": {
     "note": "NİHAİ LOCKED governs; historical V1.1 superseded, not active.",
