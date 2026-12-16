@@ -1,0 +1,63 @@
+{
+  "schema": "dts-ana-candidate-delta-v1",
+  "lane": "ANA",
+  "candidate": {
+    "commit": "c3b18dab17a02de63a58579eaad13faa19bf6f7f",
+    "tree": "7c2136ed593f52f4f3b5cf7c95bac95c582d801a",
+    "parent": "d53058c320edd9cc9f61ba89a8aef5c70b47059f"
+  },
+  "source": "7f196242b302636d2271fc80a71ec98b19ca3d0f",
+  "previousScale": "bceae2474378066406a81cfac70887db305251ef",
+  "changes": [
+    {
+      "path": "dist/physical-metadata.js",
+      "before": "94af4e3a420203825a47a27f1fb06f546cd0a7e0",
+      "after": "dca858b484bbd31814b3797c507e59d1a32671d1",
+      "mode": "100644",
+      "type": "blob",
+      "anchor": "docs/dts-integration/ANA/carriers/c3b18dab17a02de63a58579eaad13faa19bf6f7f/dca858b484bbd31814b3797c507e59d1a32671d1.blob"
+    },
+    {
+      "path": "dist/index.html",
+      "before": "52fc5394f0d9ce6c18b301dd586513d2839d3de3",
+      "after": "c06d5883ef3a5765628a8df199d4b96d0b80bb92",
+      "mode": "100644",
+      "type": "blob",
+      "anchor": "docs/dts-integration/ANA/carriers/c3b18dab17a02de63a58579eaad13faa19bf6f7f/c06d5883ef3a5765628a8df199d4b96d0b80bb92.blob"
+    }
+  ],
+  "scope": "B199-B203 exact cumulative physical metadata; reversible index cache revision only; 14/14 specialist anchors and 13/14 source identities; existing shared ANA Arduino variant retained.",
+  "evidence": {
+    "scale": {
+      "batches": [
+        79,
+        79,
+        80,
+        81,
+        82
+      ],
+      "checks": 401,
+      "pass": 401,
+      "method": "Exact adjacent source versions and original specialist regression source executed in V8; no native/full claim",
+      "metrics": 283,
+      "variants": 28,
+      "linkedMetrics": 196
+    },
+    "recovery": "14/14 specialist anchors verified; B15/direct STEP ZIP recovery and independent native/physical acceptance remain open. No new historical archive recovery claimed.",
+    "tutorial": {
+      "total": 77,
+      "prepared": 60,
+      "executed": 0,
+      "scope": "60 prepared layers from ANA746, remaining 17 source collection retried in 5- and 3-file groups; h2 protocol errors; full ordered execution NOT_RUN.",
+      "chunks": [
+        "5b3e20debd25fda3220434c665574f986c7681e5",
+        "4dfbde0e2faca1fbe7c748e45c442079c746b22d",
+        "a561a7a9c0150533427efc17d8ec10a758df169d",
+        "1a9feb54b5dca25ae89c67f8ee3f25e799616b4d",
+        "563608bac3da31ad322ad66f44d7037c06817065"
+      ]
+    },
+    "release": "ANA 728 frozen release unchanged; full/native/check/package/CRC/Windows/Edge/CGI gates open."
+  },
+  "next": "ANA 748 TUTORIAL cumulative real intake and recovery; resume B115 ordered replay, prioritize ANA 728 frozen release gates; PROTOCOL.md and NİHAİ LOCKED."
+}
