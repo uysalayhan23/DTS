@@ -4,19 +4,19 @@
   "owner": "Motorlar ve transformatörler: deney, model, CGI ve pedagojik kaynaklar",
   "status": "ADAY",
   "candidate": {
-    "commit": "117cdcbe1056e2840fae7707bf2ffd4500d18d09",
-    "tree": "f94c5adfd0a44f1172ed2a6b754920101936508d",
-    "parent": "f75c07852f77de30f30497e2eb557900d086a60c"
+    "commit": "0a07451c1e83bcddfe82f89071e9ce60656f7318",
+    "tree": "039f59893b9f4342b496d7b4ba06fa8d1672d6f6",
+    "parent": "117cdcbe1056e2840fae7707bf2ffd4500d18d09"
   },
-  "history": "docs/dts-integration/LAB/history/117cdcbe1056e2840fae7707bf2ffd4500d18d09.json",
-  "previousCandidate": "f75c07852f77de30f30497e2eb557900d086a60c",
+  "history": "docs/dts-integration/LAB/history/0a07451c1e83bcddfe82f89071e9ce60656f7318.json",
+  "previousCandidate": "117cdcbe1056e2840fae7707bf2ffd4500d18d09",
   "previousReceivedIn": "4c7f1052dd32a8ec418881ef49c6af9a3621dcb3",
   "previousK4DeltaCount": 62,
   "incrementalDeltaCount": 1,
   "deltaCount": 3,
   "delta": {
-    "path": "docs/dts-integration/LAB/carriers/117cdcbe1056e2840fae7707bf2ffd4500d18d09/delta.json",
-    "blob": "913d73f94a3d9238215be22dc92246eea99b11a2",
+    "path": "docs/dts-integration/LAB/carriers/0a07451c1e83bcddfe82f89071e9ce60656f7318/delta.json",
+    "blob": "38b2ea153f821101f52dadf5649a5a96a1f5c26d",
     "count": 1,
     "pendingCount": 3
   },
@@ -30,7 +30,7 @@
     "readback": "Prior manifest preserved; new exact source carrier recorded"
   },
   "receivedIn": null,
-  "next": "Mevcut trafo kesitindeki sargı ve nüve malzeme görsellerini geliştir; ANA alımı uzlaştır.",
+  "next": "Mevcut motor/trafo görsel-şema ve canlı animasyon uyumunu geliştir; ANA alımı uzlaştır.",
   "openGates": [
     "Native Node, browser DOM, file://, iframe, focus, storage, CGI Q1–Q4, full regression/check/gate/package/CRC NOT_RUN",
     "R13–R54 and RECOVERY R19/R20 only on new original access evidence",
@@ -132,15 +132,16 @@
     "7dac4a4d: 221 scoped checks PASS; native/full/CGI and ANA receipt NOT_RUN",
     "ffb54c73: 894 scoped V8 checks PASS; native/full/CGI and ANA receipt open",
     "f75c0785: 1030 scoped V8 checks PASS; native/full/CGI and ANA receipt open",
-    "117cdcbe: 231 scoped V8 checks PASS; native/full/CGI and ANA receipt open"
+    "117cdcbe: 231 scoped V8 checks PASS; native/full/CGI and ANA receipt open",
+    "0a07451c: 299 scoped V8 checks PASS; native/full/CGI and ANA receipt open"
   ],
   "pendingCount": 3,
   "evidence": {
-    "path": "docs/dts-integration/LAB/carriers/117cdcbe1056e2840fae7707bf2ffd4500d18d09/evidence.json",
-    "blob": "8eafdd86571b96e4aa601746005b7f2d60045c43"
+    "path": "docs/dts-integration/LAB/carriers/0a07451c1e83bcddfe82f89071e9ce60656f7318/evidence.json",
+    "blob": "2171320256cec0ff458af878682242ea935c2fd0"
   },
   "delivery": {
-    "expectedMain": "2e18ffaf3fbd30637b18ed5a6910883f5b62b659",
+    "expectedMain": "283bee91e89c9fa73fb5c99abd082a7998622bdc",
     "mode": "metadata-only",
     "force": false
   },
@@ -153,9 +154,8 @@
   "previousAnaReview": {
     "commit": "fb7a998164413c8c7736acef96390e1f13d374fd",
     "receivedLAB": "fef1eeb5882ecb3d74fac64561dd90f00fd0fae6",
-    "baseHtml": "9cff1934c2053837ac03cc4b5ab54bb6b12d7cef",
     "status": "REVIEW_PENDING",
-    "scope": "ANA latest read at 1845baf3 retains fef1eeb5 LAB receipt and fb7a9981 integrated candidate. Later LAB sources not established as received. No ANA-owned source or registry write."
+    "scope": "ANA current pointer and LAB receipt compared; new candidate receipt not established. No ANA-owned source or registry write."
   },
   "pedagogy": {
     "userDirectionDate": "2026-12-16",
@@ -169,16 +169,16 @@
     {
       "path": "dist/lab-k4/education/edu15-r12.html",
       "before": {
-        "sha": "627a5375822c2a2f5e7520eea318565bc4dd148f",
-        "mode": "100644",
-        "type": "blob"
-      },
-      "after": {
         "sha": "3100bb25b7295dd01f0e88f3d13ac860915622d5",
         "mode": "100644",
         "type": "blob"
       },
-      "carrier": "docs/dts-integration/LAB/carriers/117cdcbe1056e2840fae7707bf2ffd4500d18d09/3100bb25b7295dd01f0e88f3d13ac860915622d5.blob",
+      "after": {
+        "sha": "2ffffc35f61047628910db7f19f4c45c3380b6b5",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "carrier": "docs/dts-integration/LAB/carriers/0a07451c1e83bcddfe82f89071e9ce60656f7318/2ffffc35f61047628910db7f19f4c45c3380b6b5.blob",
       "anaStatus": "REVIEW_ANA_OVERLAY"
     }
   ],
