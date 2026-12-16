@@ -4,23 +4,23 @@
   "owner": "Güvenlik sistemleri akademisi ve runtime",
   "status": "ADAY",
   "candidate": {
-    "commit": "4e43acf4a0191bcd17ce810c6a97c106690f87a5",
-    "tree": "1faf2d515c7c3b8c4ec0cccc3b2180e97c9127fa",
-    "parent": "c3a5606442e8a2f96120c1a6cb05436ee1278414"
+    "commit": "6416a91a60800226aac3f2bd84735f81ef46b53d",
+    "tree": "0aae6d73c1f5dcceabad1f98717fc88931befa78",
+    "parent": "4e43acf4a0191bcd17ce810c6a97c106690f87a5"
   },
-  "history": "docs/dts-integration/SEC/history/4e43acf4a0191bcd17ce810c6a97c106690f87a5.json",
-  "historyBlob": "36f2ac59b17d772f2940800ab7b131c880a402a4",
+  "history": "docs/dts-integration/SEC/history/6416a91a60800226aac3f2bd84735f81ef46b53d.json",
+  "historyBlob": "14c2251bdf3a66ca908d8994ee8c91e9a6d7155b",
   "deltaCount": 145,
   "base": {
     "commit": "762ba4eb1320c2cb7872257cf711b033be85d235",
     "tree": "8b752f592dccf10530cbe4873db30c9eff61c26d"
   },
   "receivedIn": null,
-  "next": "Existing SEC: reconcile teaching wording with actual sound/flash silence behavior and improve fire notification visual teaching; preserve prior CGI, ten rules, no new lab, full/native acceptance gates.",
+  "next": "Existing SEC: improve verified fire output and detector animation clarity, panel status and CGI material detail; retain ten rules, no new lab, native/full acceptance open.",
   "preservation": {
     "archive": null,
     "sha256": null,
-    "locator": "Prior cumulative anchors retained; three exact replacement carriers. Earlier unaffected anchors not reread in this turn.",
+    "locator": "Prior cumulative anchors retained; four exact replacement carriers. Earlier unaffected anchors not reread in this turn.",
     "manifest": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/manifest.json",
     "manifestBlob": "d0915979c471d95ef024dc52e68fe559a8bf1f06",
     "anchors": [
@@ -690,11 +690,6 @@
         "anchor": "docs/dts-integration/SEC/carriers/a6fa83b80abd4927cce138793e63ae44fae7b9d2/a83ee924bce1d736a4c42d3ed27693a718ad8394.blob"
       },
       {
-        "path": "dist/security-studio.js",
-        "sha": "b5ddc8116d49635e78b4566c354c8ed59663e183",
-        "anchor": "docs/dts-integration/SEC/carriers/db0a957a8e3f5ddb1e888bbc5bf978f58ebd7b56/b5ddc8116d49635e78b4566c354c8ed59663e183.blob"
-      },
-      {
         "path": "dist/security-intrusion-live-art.js",
         "sha": "d17adc4331ac41acb8d1be76a41ab51fc0ab9468",
         "anchor": "docs/dts-integration/SEC/carriers/0af9c5da12b89cb94ced2cc19cf8c75692d16827/d17adc4331ac41acb8d1be76a41ab51fc0ab9468.blob"
@@ -736,18 +731,23 @@
       },
       {
         "path": "dist/security-fire-live-art.js",
-        "sha": "ce738255b6b7d5dd37a5e6a755300e7e043ab24b",
-        "anchor": "docs/dts-integration/SEC/carriers/4e43acf4a0191bcd17ce810c6a97c106690f87a5/ce738255b6b7d5dd37a5e6a755300e7e043ab24b.blob"
+        "sha": "c390ec8e1fa9c97f5af322c1beb10f00612c086c",
+        "anchor": "docs/dts-integration/SEC/carriers/6416a91a60800226aac3f2bd84735f81ef46b53d/c390ec8e1fa9c97f5af322c1beb10f00612c086c.blob"
       },
       {
         "path": "dist/security-studio.css",
-        "sha": "35d195457b620322a2bcb80361fa3e7c2e998fe4",
-        "anchor": "docs/dts-integration/SEC/carriers/4e43acf4a0191bcd17ce810c6a97c106690f87a5/35d195457b620322a2bcb80361fa3e7c2e998fe4.blob"
+        "sha": "afbc86e40b8752ef8a2c9049ae392f9afdaec35f",
+        "anchor": "docs/dts-integration/SEC/carriers/6416a91a60800226aac3f2bd84735f81ef46b53d/afbc86e40b8752ef8a2c9049ae392f9afdaec35f.blob"
       },
       {
         "path": "dist/security-animation-teaching.js",
-        "sha": "ba46a90819f237304e7a67cc4ffd60ae4486de2e",
-        "anchor": "docs/dts-integration/SEC/carriers/4e43acf4a0191bcd17ce810c6a97c106690f87a5/ba46a90819f237304e7a67cc4ffd60ae4486de2e.blob"
+        "sha": "a9ee0a1302966761d604634c24dba6573d8bd132",
+        "anchor": "docs/dts-integration/SEC/carriers/6416a91a60800226aac3f2bd84735f81ef46b53d/a9ee0a1302966761d604634c24dba6573d8bd132.blob"
+      },
+      {
+        "path": "dist/security-studio.js",
+        "sha": "9d006c193b37b0017c325c6f27db467ac1a460e6",
+        "anchor": "docs/dts-integration/SEC/carriers/6416a91a60800226aac3f2bd84735f81ef46b53d/9d006c193b37b0017c325c6f27db467ac1a460e6.blob"
       }
     ],
     "readback": "Candidate identities checked; carrier readback required after metadata commit.",
@@ -775,7 +775,7 @@
       }
     ]
   },
-  "incrementalDeltaCount": 3,
-  "previousCandidate": "c3a5606442e8a2f96120c1a6cb05436ee1278414",
+  "incrementalDeltaCount": 4,
+  "previousCandidate": "4e43acf4a0191bcd17ce810c6a97c106690f87a5",
   "previousReceivedIn": null
 }
