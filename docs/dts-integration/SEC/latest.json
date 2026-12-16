@@ -4,19 +4,19 @@
   "owner": "Güvenlik sistemleri akademisi ve runtime",
   "status": "ADAY",
   "candidate": {
-    "commit": "de694bd7d21d1984f488edf48a847c946eb62aad",
-    "tree": "fccb261694faa8333354a87763aa9caaaaab37b1",
-    "parent": "0da69007a9e5b2d652841046f9e5cf8188eac980"
+    "commit": "3173c90aef22005d3d6a034189dcb20f68d1afc6",
+    "tree": "b0a533314634112277aeec96b6902b313d1c39a6",
+    "parent": "de694bd7d21d1984f488edf48a847c946eb62aad"
   },
-  "history": "docs/dts-integration/SEC/history/de694bd7d21d1984f488edf48a847c946eb62aad.json",
-  "historyBlob": "b811f5c2fc4388d4beee2adcad765d8d43de5524",
+  "history": "docs/dts-integration/SEC/history/3173c90aef22005d3d6a034189dcb20f68d1afc6.json",
+  "historyBlob": "0735510c1eeb388dd7bb6dc7d57abc1fb487d284",
   "deltaCount": 145,
   "base": {
     "commit": "762ba4eb1320c2cb7872257cf711b033be85d235",
     "tree": "8b752f592dccf10530cbe4873db30c9eff61c26d"
   },
   "receivedIn": null,
-  "next": "Existing SEC: verify actual conductor color mapping and improve cable cutaway materials and model-derived signal teaching; retain ten rules, no new lab, native/full acceptance open.",
+  "next": "Existing SEC: improve fire equipment CGI and model-derived alarm/loop motion, terminal material and cable visibility; preserve ten rules, no new lab, native/full acceptance open.",
   "preservation": {
     "archive": null,
     "sha256": null,
@@ -730,24 +730,24 @@
         "anchor": "docs/dts-integration/SEC/carriers/c3a5606442e8a2f96120c1a6cb05436ee1278414/5ba68063ac62f02eefd9b1108be59eed7aa47ba7.blob"
       },
       {
-        "path": "dist/security-animation-teaching.js",
-        "sha": "a9ee0a1302966761d604634c24dba6573d8bd132",
-        "anchor": "docs/dts-integration/SEC/carriers/6416a91a60800226aac3f2bd84735f81ef46b53d/a9ee0a1302966761d604634c24dba6573d8bd132.blob"
-      },
-      {
-        "path": "dist/security-fire-live-art.js",
-        "sha": "a612c75ea21a594d7bb10b2e8acef15e47de0fdd",
-        "anchor": "docs/dts-integration/SEC/carriers/de694bd7d21d1984f488edf48a847c946eb62aad/a612c75ea21a594d7bb10b2e8acef15e47de0fdd.blob"
-      },
-      {
-        "path": "dist/security-studio.css",
-        "sha": "19b55ff81142c7c7a997a8c6d8fbc2f0f7a351e1",
-        "anchor": "docs/dts-integration/SEC/carriers/de694bd7d21d1984f488edf48a847c946eb62aad/19b55ff81142c7c7a997a8c6d8fbc2f0f7a351e1.blob"
-      },
-      {
         "path": "dist/security-studio.js",
         "sha": "3db18e77f32bac21a8a5f110b9e827d0d56bde27",
         "anchor": "docs/dts-integration/SEC/carriers/de694bd7d21d1984f488edf48a847c946eb62aad/3db18e77f32bac21a8a5f110b9e827d0d56bde27.blob"
+      },
+      {
+        "path": "dist/security-fire-live-art.js",
+        "sha": "5fd5a720e68f8cfcc9a87dc7bb763d53af13be50",
+        "anchor": "docs/dts-integration/SEC/carriers/3173c90aef22005d3d6a034189dcb20f68d1afc6/5fd5a720e68f8cfcc9a87dc7bb763d53af13be50.blob"
+      },
+      {
+        "path": "dist/security-studio.css",
+        "sha": "2fbb7ff8331a7aeef8af0e418d965b1108e0456e",
+        "anchor": "docs/dts-integration/SEC/carriers/3173c90aef22005d3d6a034189dcb20f68d1afc6/2fbb7ff8331a7aeef8af0e418d965b1108e0456e.blob"
+      },
+      {
+        "path": "dist/security-animation-teaching.js",
+        "sha": "8ceb2ef34119428a6eda4fe6ef6db91205697f79",
+        "anchor": "docs/dts-integration/SEC/carriers/3173c90aef22005d3d6a034189dcb20f68d1afc6/8ceb2ef34119428a6eda4fe6ef6db91205697f79.blob"
       }
     ],
     "readback": "Candidate identities checked; carrier readback required after metadata commit.",
@@ -776,6 +776,6 @@
     ]
   },
   "incrementalDeltaCount": 3,
-  "previousCandidate": "0da69007a9e5b2d652841046f9e5cf8188eac980",
+  "previousCandidate": "de694bd7d21d1984f488edf48a847c946eb62aad",
   "previousReceivedIn": null
 }
