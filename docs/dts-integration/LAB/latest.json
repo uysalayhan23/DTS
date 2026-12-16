@@ -4,19 +4,19 @@
   "owner": "Motorlar ve transformatörler: deney, model, CGI ve pedagojik kaynaklar",
   "status": "ADAY",
   "candidate": {
-    "commit": "58b13f9b28ae9c6661bd06ff607695dc9bad60e5",
-    "tree": "d067cea42de4d7853120145fc5fb56597a4fd34f",
-    "parent": "2bcab54f2e06c7c54c50199308f1094788cc5db1"
+    "commit": "7dac4a4d19af57817aff74934fd5d77e9fe3c9da",
+    "tree": "31adcc6df66bdf4e724fae68fd97baf47f0499c4",
+    "parent": "38835681d75191337890bbbe4939a717153e78e2"
   },
-  "history": "docs/dts-integration/LAB/history/58b13f9b28ae9c6661bd06ff607695dc9bad60e5.json",
-  "previousCandidate": "2bcab54f2e06c7c54c50199308f1094788cc5db1",
+  "history": "docs/dts-integration/LAB/history/7dac4a4d19af57817aff74934fd5d77e9fe3c9da.json",
+  "previousCandidate": "38835681d75191337890bbbe4939a717153e78e2",
   "previousReceivedIn": "4c7f1052dd32a8ec418881ef49c6af9a3621dcb3",
   "previousK4DeltaCount": 62,
   "incrementalDeltaCount": 1,
   "deltaCount": 3,
   "delta": {
-    "path": "docs/dts-integration/LAB/carriers/58b13f9b28ae9c6661bd06ff607695dc9bad60e5/delta.json",
-    "blob": "55df96c51964bcc542c5c98cabd840c3491c14e5",
+    "path": "docs/dts-integration/LAB/carriers/7dac4a4d19af57817aff74934fd5d77e9fe3c9da/delta.json",
+    "blob": "3384c5dd3379aba1c7e8ad4e0c9c0c6769cf09ae",
     "count": 1,
     "pendingCount": 3
   },
@@ -30,7 +30,7 @@
     "readback": "Prior manifest preserved; new exact source carrier recorded"
   },
   "receivedIn": null,
-  "next": "Mevcut motor ve trafo görsellerinin elektriksel uyumunu geliştir.",
+  "next": "Mevcut motor/trafo CGI ve canlı bağlantı görsellerini geliştir; ANA alımı uzlaştır.",
   "openGates": [
     "Native Node, browser DOM, file://, iframe, focus, storage, CGI Q1–Q4, full regression/check/gate/package/CRC NOT_RUN",
     "R13–R54 and RECOVERY R19/R20 only on new original access evidence",
@@ -127,37 +127,27 @@
     "4fe5244f: 31 isolated JS checks PASS; native/full/CGI and ANA adoption NOT_RUN",
     "9a628dcf: 58 isolated JS checks PASS; native/full/CGI and ANA adoption NOT_RUN",
     "2bcab54f: 104 isolated JS checks PASS; native/full/CGI and ANA adoption NOT_RUN",
-    "58b13f9b: 81 isolated markup checks PASS; native/full/CGI and ANA adoption NOT_RUN"
+    "58b13f9b: 81 isolated markup checks PASS; native/full/CGI and ANA adoption NOT_RUN",
+    "38835681: 104 reported prior checks not rerun; source preserved; ANA receipt not verified",
+    "7dac4a4d: 221 scoped checks PASS; native/full/CGI and ANA receipt NOT_RUN"
   ],
   "pendingCount": 3,
   "evidence": {
-    "path": "docs/dts-integration/LAB/carriers/58b13f9b28ae9c6661bd06ff607695dc9bad60e5/evidence.json",
-    "blob": "dd5c0192a1c9c24941c5d7cfec369b575a85ff08"
+    "path": "docs/dts-integration/LAB/carriers/7dac4a4d19af57817aff74934fd5d77e9fe3c9da/evidence.json",
+    "blob": "064c3ba88eb6c4579a2845a9844a1b2a2f261115"
   },
   "delivery": {
-    "expectedMain": "8ea738a1e094339b22b7b1234de685a0414b903a",
+    "expectedMain": "b8e61431d35312706dd02e99f242299063979d5c",
     "mode": "metadata-only",
     "force": false
   },
   "anaReview": {
-    "commit": "f07d63e13db75e4b32d52281e48f88e95d5829ac",
-    "baseHtml": "2da7d691069d87dcb8cb19ab26fbb29e5081ae80",
-    "baseTest": "00c00c02676aa5dc39b0b0dcf9e0cb2512d4e5ca",
     "status": "REVIEW_PENDING",
-    "reverseExact": true,
-    "reversibleBlocks": 14,
-    "assertions": 2667,
-    "scope": "New candidate not received"
+    "scope": "New candidate not verified in ANA"
   },
   "previousAnaReview": {
-    "commit": "f07d63e13db75e4b32d52281e48f88e95d5829ac",
-    "baseHtml": "2da7d691069d87dcb8cb19ab26fbb29e5081ae80",
-    "baseTest": "00c00c02676aa5dc39b0b0dcf9e0cb2512d4e5ca",
     "status": "REVIEW_PENDING",
-    "reverseExact": true,
-    "reversibleBlocks": 14,
-    "assertions": 2614,
-    "scope": "Cumulative incremental source overlay in memory; actual ANA receipt a1bc797ef37ca3579471c9f6ba1c5cd01951bc3b, new candidate not received"
+    "scope": "New candidate not verified in ANA"
   },
   "pedagogy": {
     "userDirectionDate": "2026-12-16",
@@ -166,5 +156,23 @@
     "method": "Somut örnek → etiketli görsel → tahmin → tek değişkenli deney → canlı ölçüm/grafik → neden-sonuç açıklaması → pekiştirme. Metaforların geçerlilik sınırlarını açıkla. Model sınırları ve güvenli sanal çalışma; gerçek devre yalnız öğretmen gözetiminde. Mevcut deneyler ve ileri düzey içerik korunur.",
     "next": "Mevcut motor kontrol ve trafo deneylerinin görsellerini zenginleştir; motor yol verme ve dönüş yönü, trafo sargı oranı, polarite ve yük animasyonlarını mevcut ekranlarda öğret. Yeni bağımsız laboratuvar yok.",
     "scopeLock": "Yalnız mevcut Motorlar ve Transformatörler laboratuvarlarını görselleştir. Yeni laboratuvar, bağımsız simülatör, menü veya kart oluşturma. Mevcut devre, animasyon ve ölçüm modellerini birbirine bağla."
-  }
+  },
+  "scope": [
+    {
+      "path": "dist/lab-k4/education/edu15-r12.html",
+      "before": {
+        "sha": "845e02a88869486fee79977bc38175765684fc41",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "0469cefc275f4d595d000df021e4e0b4f2f557e9",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "carrier": "docs/dts-integration/LAB/carriers/7dac4a4d19af57817aff74934fd5d77e9fe3c9da/0469cefc275f4d595d000df021e4e0b4f2f557e9.blob",
+      "anaStatus": "REVIEW_ANA_OVERLAY"
+    }
+  ],
+  "offline": "No new dependencies, storage or navigation changes"
 }
