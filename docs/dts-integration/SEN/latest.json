@@ -4,26 +4,26 @@
   "owner": "Sensör mühendisliği, deneyler, modeller, CGI",
   "status": "ADAY",
   "candidate": {
-    "commit": "eddffb2235c1aa0337a03086ee70ab001d5160c7",
-    "tree": "690444d4a82e7bae14c46204a45cbb5a5a9e601e",
-    "parent": "845492bc874ce20d31ccc3e584541ffa09fd1325"
+    "commit": "cd7846c80d9efd31cf7d3ce3ddf9b34a1f6edcf0",
+    "tree": "0cd8e7d15acfc481cbef642515167ce1d6990ddd",
+    "parent": "eddffb2235c1aa0337a03086ee70ab001d5160c7"
   },
   "base": {
     "commit": "c08d2ceae65af5a23c3af31c1cb54bfb36efec41",
     "tree": "607dfcb28e81dfecf2a3114dd24bab8efaf04d79"
   },
-  "previousCandidate": "845492bc874ce20d31ccc3e584541ffa09fd1325",
-  "previousHistory": "docs/dts-integration/SEN/history/845492bc874ce20d31ccc3e584541ffa09fd1325.json",
-  "history": "docs/dts-integration/SEN/history/eddffb2235c1aa0337a03086ee70ab001d5160c7.json",
-  "historyBlob": "b18cfa538570dd15a8c85f868e44ed08da53ad8c",
+  "previousCandidate": "eddffb2235c1aa0337a03086ee70ab001d5160c7",
+  "previousHistory": "docs/dts-integration/SEN/history/eddffb2235c1aa0337a03086ee70ab001d5160c7.json",
+  "history": "docs/dts-integration/SEN/history/cd7846c80d9efd31cf7d3ce3ddf9b34a1f6edcf0.json",
+  "historyBlob": "a4df788812c532e87370a2feae7af8aebd54ac64",
   "deltaCount": 3,
-  "deltaBlob": "da1e987fc32e060554f827f8db63c8836d5a7790",
+  "deltaBlob": "a8f2d19248bb01e19e1f5c338cf15f48c7e78cae",
   "cumulativePendingCount": 3,
   "receivedPreviousIn": "1b09534631d365dc739257abbca75e44949c70a7",
-  "scope": "V197 O5H500 dimensioned mechanical teaching; 3315 scoped checks; original CAD open",
+  "scope": "V198 O5P500 dimensioned mechanical and synchronized optical teaching; 3435 scoped checks; original CAD open",
   "preservation": {
-    "manifest": "docs/dts-integration/SEN/carriers/eddffb2235c1aa0337a03086ee70ab001d5160c7/manifest.json",
-    "manifestBlob": "da1e987fc32e060554f827f8db63c8836d5a7790",
+    "manifest": "docs/dts-integration/SEN/carriers/cd7846c80d9efd31cf7d3ce3ddf9b34a1f6edcf0/manifest.json",
+    "manifestBlob": "a8f2d19248bb01e19e1f5c338cf15f48c7e78cae",
     "historicalCarrier": "docs/dts-integration/SEN/carriers/v48-original-html-recovery/manifest.json",
     "historicalCarrierBlob": "baed38b0a517acb1afc6141d3b612d599c551544",
     "v46Archive": "DTS-SEN-V46-Gecmis-Kazanimlar-Kurtarma.zip",
@@ -31,8 +31,8 @@
     "v46Readback": "NOT_VERIFIED",
     "sourceManifest": "docs/sen-recovery/candidates/r68-r16/manifest.json",
     "sourceManifestBlob": "4449627aedcd25db80687b264ee0ae2b1b5d48bc",
-    "previousManifest": "docs/dts-integration/SEN/carriers/845492bc874ce20d31ccc3e584541ffa09fd1325/manifest.json",
-    "previousManifestBlob": "55906a0ddac3a772c6bafc3c8aa001ff36431256",
+    "previousManifest": "docs/dts-integration/SEN/carriers/eddffb2235c1aa0337a03086ee70ab001d5160c7/manifest.json",
+    "previousManifestBlob": "da1e987fc32e060554f827f8db63c8836d5a7790",
     "physicalRecovery": {
       "name": "DTS-SEN-V157-Fiziksel-Kurtarma.zip",
       "attachmentId": "file_000000003cb482108c4f9d00103d70ed",
@@ -43,8 +43,8 @@
       "library": "BLOCKED:10396 bytes short",
       "exactNewGitBlob": 2
     },
-    "sourceSha256": "d5ed541a863cf9f11306174bb0ff0227c50e241aa9e5d5716487d1eb023ca00a",
-    "testSha256": "0c14dfa23b649ecc8bcca27f6286ca61eec4ce526266b60ae92ac1a9d2b35e7c",
+    "sourceSha256": "91801d770ba1b453f9f1088977918c7a7e265b47da1cd82fc570ee9fac9688b3",
+    "testSha256": "fff194fd8cfde04b659eb6ea9c01b2d97d2d4615cf73d4b306335da8199913f9",
     "physicalRecoveryLatest": {
       "manifest": "docs/dts-integration/SEN/carriers/0486b0f720cca882fa7e31b0e553c25df7f9860c/manifest.json",
       "records": 9,
@@ -76,13 +76,13 @@
   },
   "openGates": [
     "82 historical records remain; prior carriers retained.",
-    "3315/3315 targeted synthetic DOM checks in JS harness; actual browser/full not run.",
-    "O5H500 manufacturer datasheet p1 visually checked, p2 material text checked; educational proportioned side/front views, 56 x 18.2 x 46.8 mm housing, 70.3 overall, M12 x1, Ø5 mounting holes at 25 mm pitch, M5 max 2 Nm. Representational SVG, not a CAD model. First source-anchor attempt aborted before mutation.",
-    "O5H500 PARTcommunity and O5P500 TraceParts catalog listings reconfirmed; no original binary acquired. Photorealism and native/student acceptance open.",
-    "ANA V197 intake pending; runtime not published.",
+    "3435/3435 targeted synthetic DOM checks in JS harness; actual browser/full not run.",
+    "O5P500 manufacturer 08.07.2025 datasheet pp1,3 visually inspected: 56 x 18.2 x 46.8 mm, 70.3 overall, M12 x1, mounting holes Ø5 at 25 mm pitch, receiver above transmitter, lens center offsets 17 and 36.5 mm. Page 2 text: PA, stainless, TPU, PMMA; M5 torque <2 Nm. Proportioned SVG and live lens role markers, not original CAD or measured optical brightness.",
+    "TraceParts lists STEP AP203/AP214/AP242 and OBJ; registration and reCAPTCHA present, no original binary acquired. Photorealism and native/student acceptance open.",
+    "ANA V198 intake pending; runtime not published.",
     "Library quota not retested."
   ],
-  "next": "V198: existing age-14 experiments, original CAD recovery and source-based optical/mechanical fidelity, electrical connection/measurement and fault reasoning, synchronized animations; no new lab; both LOCKED standards.",
+  "next": "V199: existing age-14 experiments, original CAD recovery and source-based optical/mechanical fidelity, electrical connection/measurement and fault reasoning, synchronized animations; no new lab; both LOCKED standards.",
   "incrementalDeltaCount": 2,
   "policy": {
     "note": "NİHAİ LOCKED governs; historical V1.1 superseded, not active.",
