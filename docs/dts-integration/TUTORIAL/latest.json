@@ -4,22 +4,23 @@
   "owner": "1686 dersin kaynak temelli toplu geliştirilmesi",
   "status": "ADAY",
   "candidate": {
-    "commit": "0e4f3546871ce979721371e388b6325f22933067",
-    "tree": "8051f693915e5fe591a0e6ffabe23c27c04aa328",
-    "parent": "d56a0bc79c6503d4ea0172f354765a6e1136af36"
+    "commit": "44e3158c88764a07b73863f2e995d37e622c7400",
+    "tree": "4687fda33cbc062c1d9d50ca6a158a7b985da5e2",
+    "parent": "0e4f3546871ce979721371e388b6325f22933067"
   },
-  "history": "docs/dts-integration/TUTORIAL/history/0e4f3546871ce979721371e388b6325f22933067.json",
-  "historyBlob": "7feafc58c14908faf0f2b94baaab57e7668420d7",
-  "deltaCount": 104,
+  "history": "docs/dts-integration/TUTORIAL/history/44e3158c88764a07b73863f2e995d37e622c7400.json",
+  "historyBlob": "ddf1ca56e04b5cab746e2bc41332d3e0f15552db",
+  "deltaCount": 105,
   "reportedUniqueDeveloped": 936,
   "actualSourceComparisonChangedCount": 936,
-  "previousCandidate": "d56a0bc79c6503d4ea0172f354765a6e1136af36",
+  "previousCandidate": "0e4f3546871ce979721371e388b6325f22933067",
   "receivedIn": null,
-  "next": "B121: full 82-layer ordered regression and ANA intake; 10–20 new exact remaining 145 IDs; NİHAİ LOCKED and PROTOCOL.md unchanged.",
+  "next": "B122: complete full ordered 83-layer replay via bounded source-transfer batches; reconcile 1655 array/1656 byId; ANA intake; 10–20 exact remaining 129 IDs; NİHAİ LOCKED and PROTOCOL.md unchanged.",
   "incrementalDeltaCount": 4,
   "previousReceivedIn": [
     "99297f1474177e9f9c850c6c1bf3e4f5367b43a0",
-    "d6f484c40482e3b86e96d6064fde03476a644004"
+    "d6f484c40482e3b86e96d6064fde03476a644004",
+    "ef42a49658e72aac3ff560c9d83b327889ff3783"
   ],
   "preservation": {
     "previousHistory": "docs/dts-integration/TUTORIAL/history/595c0df1ae6f201845e2057670908107d3b41c28.json",
@@ -7718,6 +7719,81 @@
       ]
     },
     "fullLoader": "NOT_RUN",
+    "native": "NOT_RUN"
+  },
+  "batch121": {
+    "ids": [
+      "motor-start-speed-outline-040",
+      "motor-start-speed-outline-041",
+      "motor-start-speed-outline-042",
+      "motor-start-speed-outline-043",
+      "motor-start-speed-outline-044",
+      "motor-start-speed-outline-047",
+      "motor-start-speed-outline-048",
+      "motor-start-speed-outline-049",
+      "motor-start-speed-outline-050",
+      "motor-direct-power-outline-254",
+      "motor-direct-power-outline-255",
+      "motor-direct-power-outline-256",
+      "motor-direct-power-outline-257",
+      "motor-direct-power-outline-258",
+      "motor-direct-power-outline-259",
+      "motor-direct-power-outline-260"
+    ],
+    "changedIds": [
+      "motor-start-speed-outline-040",
+      "motor-start-speed-outline-041",
+      "motor-start-speed-outline-042",
+      "motor-start-speed-outline-043",
+      "motor-start-speed-outline-044",
+      "motor-start-speed-outline-047",
+      "motor-start-speed-outline-048",
+      "motor-start-speed-outline-049",
+      "motor-start-speed-outline-050",
+      "motor-direct-power-outline-254",
+      "motor-direct-power-outline-255",
+      "motor-direct-power-outline-256",
+      "motor-direct-power-outline-257",
+      "motor-direct-power-outline-258",
+      "motor-direct-power-outline-259",
+      "motor-direct-power-outline-260"
+    ],
+    "supplementalCandidateCount": 16,
+    "cumulativeSupplementalCandidateCount": 591,
+    "combinedCandidateCount": 1527,
+    "remaining": 129,
+    "sourceBasedAcceptedIncrement": 0,
+    "carrier": "docs/dts-integration/TUTORIAL/carriers/44e3158c88764a07b73863f2e995d37e622c7400/9a48152e14804e9044567d1eb259a32963f2c74c.blob",
+    "sourceBlob": "9a48152e14804e9044567d1eb259a32963f2c74c",
+    "manifest": "docs/dts-integration/TUTORIAL/carriers/44e3158c88764a07b73863f2e995d37e622c7400/manifest.json",
+    "manifestBlob": "546f0422a2fb7fd5ac15fd23f7265faca39dc9cc",
+    "previousHistory": "docs/dts-integration/TUTORIAL/history/0e4f3546871ce979721371e388b6325f22933067.json",
+    "previousHistoryBlob": "7feafc58c14908faf0f2b94baaab57e7668420d7",
+    "backlog": "docs/dts-integration/TUTORIAL/carriers/44e3158c88764a07b73863f2e995d37e622c7400/B121-backlog.json",
+    "backlogBlob": "eecd95914e73f45cb096deb603f17fb922ee64bb",
+    "checks": {
+      "assertions": 1787,
+      "idealScenarios": 50,
+      "registryById": 1656,
+      "unchangedOther": 1640,
+      "executedPriorLayers": 9,
+      "fullSourceLayers": 83,
+      "fullOrderedReplay": "BLOCKED_TOOL_CALL_LIMIT",
+      "candidateReadback": "4/4 exact",
+      "syntax": "mode/bootstrap/source parsed",
+      "idempotence": "PASS",
+      "native": "NOT_RUN",
+      "browser": "NOT_RUN",
+      "physical": "NOT_RUN",
+      "sourcePage": "NOT_RUN",
+      "fullProduct": "NOT_RUN",
+      "limitations": [
+        "9 prior source layers executed, not full order; full replay attempt exceeded tool-call limit.",
+        "Existing diagrams retained, source-outline-bound ideal models; no physical wiring or operating approval.",
+        "No final acceptance increment; 1655 array / 1656 byId discrepancy inherited."
+      ]
+    },
+    "fullLoader": "BLOCKED_TOOL_CALL_LIMIT",
     "native": "NOT_RUN"
   }
 }
