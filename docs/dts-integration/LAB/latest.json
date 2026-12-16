@@ -4,19 +4,19 @@
   "owner": "Motorlar ve transformatörler: deney, model, CGI ve pedagojik kaynaklar",
   "status": "ADAY",
   "candidate": {
-    "commit": "72007dbb05732016eca1d38f25754692618bc88d",
-    "tree": "6a16b397773690b4cf4def31f7290376d3069c06",
-    "parent": "28b8591cb833f5a3b994f55c30090645649a8d30"
+    "commit": "e287c4428bb15327ba3dc0617dd9913abc611b98",
+    "tree": "e9a1c8c890a1d702d7d095342ffb8b252af2a2b4",
+    "parent": "72007dbb05732016eca1d38f25754692618bc88d"
   },
-  "history": "docs/dts-integration/LAB/history/72007dbb05732016eca1d38f25754692618bc88d.json",
-  "previousCandidate": "28b8591cb833f5a3b994f55c30090645649a8d30",
+  "history": "docs/dts-integration/LAB/history/e287c4428bb15327ba3dc0617dd9913abc611b98.json",
+  "previousCandidate": "72007dbb05732016eca1d38f25754692618bc88d",
   "previousReceivedIn": "4c7f1052dd32a8ec418881ef49c6af9a3621dcb3",
   "previousK4DeltaCount": 62,
   "incrementalDeltaCount": 1,
   "deltaCount": 3,
   "delta": {
-    "path": "docs/dts-integration/LAB/carriers/72007dbb05732016eca1d38f25754692618bc88d/delta.json",
-    "blob": "4f54c575bdde43a2d9edd16a44ab1793e0fa1f2f",
+    "path": "docs/dts-integration/LAB/carriers/e287c4428bb15327ba3dc0617dd9913abc611b98/delta.json",
+    "blob": "d1ab112cf38f3d621449a6e33e6731c5c8dddbe5",
     "count": 1,
     "pendingCount": 3
   },
@@ -30,7 +30,7 @@
     "readback": "Prior manifest preserved; new exact source carrier recorded"
   },
   "receivedIn": null,
-  "next": "Mevcut motor ve trafo animasyonlarını canlı ölçümlerle eşleştir; yeni laboratuvar yok.",
+  "next": "Mevcut motor ve trafo bağlantı ve animasyonlarının elektriksel uyumunu geliştir.",
   "openGates": [
     "Native Node, browser DOM, file://, iframe, focus, storage, CGI Q1–Q4, full regression/check/gate/package/CRC NOT_RUN",
     "R13–R54 and RECOVERY R19/R20 only on new original access evidence",
@@ -108,15 +108,16 @@
     "Loss action evidence 103/103 new + 4402/4402 prior replay; 2496/2496 scoped ANA review. Actual ANA receipt a1bc797ef37ca3579471c9f6ba1c5cd01951bc3b; new receipt/full/native NOT_RUN. 89 originals inherited, no new recovery.",
     "LAB14 pedagogy guide 118/118 new + 4505/4505 prior replay; 2614/2614 scoped ANA review. Actual ANA receipt a1bc797ef37ca3579471c9f6ba1c5cd01951bc3b; new receipt/full/native NOT_RUN. 89 originals inherited, no new recovery.",
     "Existing lab connection views 53/53 new + 4623/4623 prior replay; 2667/2667 scoped ANA review. Actual ANA receipt a1bc797ef37ca3579471c9f6ba1c5cd01951bc3b; new receipt/full/native NOT_RUN. 89 originals inherited, no new recovery.",
-    "72007dbb: 11 isolated JS checks PASS; native/full/CGI and ANA adoption NOT_RUN"
+    "72007dbb: 11 isolated JS checks PASS; native/full/CGI and ANA adoption NOT_RUN",
+    "e287c442: 9 isolated JS checks PASS; native/full/CGI and ANA adoption NOT_RUN"
   ],
   "pendingCount": 3,
   "evidence": {
-    "path": "docs/dts-integration/LAB/carriers/72007dbb05732016eca1d38f25754692618bc88d/evidence.json",
-    "blob": "8ddec53d53128588e29ab316823303f6a83ab582"
+    "path": "docs/dts-integration/LAB/carriers/e287c4428bb15327ba3dc0617dd9913abc611b98/evidence.json",
+    "blob": "3bb33de1c669e133fe25b2536543534e84dfeb73"
   },
   "delivery": {
-    "expectedMain": "22a6e798f44714dc12e2a6a0d19d2e53910493d7",
+    "expectedMain": "c03e9c95a02823f3c5cb0d99052a305600e24c21",
     "mode": "metadata-only",
     "force": false
   },
