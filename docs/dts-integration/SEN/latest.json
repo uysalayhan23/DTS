@@ -4,26 +4,26 @@
   "owner": "Sensör mühendisliği, deneyler, modeller, CGI",
   "status": "ADAY",
   "candidate": {
-    "commit": "6d8fd82b90d24979a4dc2aa0d287ec94b7e8981a",
-    "tree": "49baa6fe2b3a71f921f4135bc934f61a5d1dc0fa",
-    "parent": "47c288ed11fb83d11ca196ebd62a25a15c8e541e"
+    "commit": "752679771085d261a8fd3121749d3c267674d8de",
+    "tree": "a550c98ce87e36ac0f70f6a9cee1951646003b1a",
+    "parent": "6d8fd82b90d24979a4dc2aa0d287ec94b7e8981a"
   },
   "base": {
     "commit": "c08d2ceae65af5a23c3af31c1cb54bfb36efec41",
     "tree": "607dfcb28e81dfecf2a3114dd24bab8efaf04d79"
   },
-  "previousCandidate": "47c288ed11fb83d11ca196ebd62a25a15c8e541e",
-  "previousHistory": "docs/dts-integration/SEN/history/47c288ed11fb83d11ca196ebd62a25a15c8e541e.json",
-  "history": "docs/dts-integration/SEN/history/6d8fd82b90d24979a4dc2aa0d287ec94b7e8981a.json",
-  "historyBlob": "43c5c70dcebbc62d09f6a9095909a1512811bfba",
+  "previousCandidate": "6d8fd82b90d24979a4dc2aa0d287ec94b7e8981a",
+  "previousHistory": "docs/dts-integration/SEN/history/6d8fd82b90d24979a4dc2aa0d287ec94b7e8981a.json",
+  "history": "docs/dts-integration/SEN/history/752679771085d261a8fd3121749d3c267674d8de.json",
+  "historyBlob": "31d5325264ab4d968784f3ab413c4d4e600fc642",
   "deltaCount": 3,
-  "deltaBlob": "a4b0a5cb4a73776f64137895933db1fd590d693f",
+  "deltaBlob": "1a8d79c3414535d3659c2d8c53c45becc045262e",
   "cumulativePendingCount": 3,
   "receivedPreviousIn": "1b09534631d365dc739257abbca75e44949c70a7",
-  "scope": "V186 age-14 prediction and actual model comparison, causal chain, 1114 scoped checks; original CAD open",
+  "scope": "V187 five selectable virtual measurement points and fault-aware probe teaching, 1198 scoped checks; original CAD open",
   "preservation": {
-    "manifest": "docs/dts-integration/SEN/carriers/6d8fd82b90d24979a4dc2aa0d287ec94b7e8981a/manifest.json",
-    "manifestBlob": "a4b0a5cb4a73776f64137895933db1fd590d693f",
+    "manifest": "docs/dts-integration/SEN/carriers/752679771085d261a8fd3121749d3c267674d8de/manifest.json",
+    "manifestBlob": "1a8d79c3414535d3659c2d8c53c45becc045262e",
     "historicalCarrier": "docs/dts-integration/SEN/carriers/v48-original-html-recovery/manifest.json",
     "historicalCarrierBlob": "baed38b0a517acb1afc6141d3b612d599c551544",
     "v46Archive": "DTS-SEN-V46-Gecmis-Kazanimlar-Kurtarma.zip",
@@ -31,8 +31,8 @@
     "v46Readback": "NOT_VERIFIED",
     "sourceManifest": "docs/sen-recovery/candidates/r68-r16/manifest.json",
     "sourceManifestBlob": "4449627aedcd25db80687b264ee0ae2b1b5d48bc",
-    "previousManifest": "docs/dts-integration/SEN/carriers/47c288ed11fb83d11ca196ebd62a25a15c8e541e/manifest.json",
-    "previousManifestBlob": "669606bc7d48fb3fea85a3a57bcc0c844fa83677",
+    "previousManifest": "docs/dts-integration/SEN/carriers/6d8fd82b90d24979a4dc2aa0d287ec94b7e8981a/manifest.json",
+    "previousManifestBlob": "a4b0a5cb4a73776f64137895933db1fd590d693f",
     "physicalRecovery": {
       "name": "DTS-SEN-V157-Fiziksel-Kurtarma.zip",
       "attachmentId": "file_000000003cb482108c4f9d00103d70ed",
@@ -43,8 +43,8 @@
       "library": "BLOCKED:10396 bytes short",
       "exactNewGitBlob": 2
     },
-    "sourceSha256": "d28381acc45e72425e1964c6ec0dad58b190f59bd0069d8f7b9209dc9e499c52",
-    "testSha256": "5e2ea64a7cfed4502ddf3d54c8dbebb43e12be00dcc29fb8d220c40bbabf1287",
+    "sourceSha256": "efa9044a99e1f2df62c33a7c265356df0bfba1a27fc48c9a0237ae7c2263f66d",
+    "testSha256": "61eddd7d4eefd2254c183c9de8224f312b9e9bf3cbea5f483a7e8983039c6bc0",
     "physicalRecoveryLatest": {
       "manifest": "docs/dts-integration/SEN/carriers/0486b0f720cca882fa7e31b0e553c25df7f9860c/manifest.json",
       "records": 9,
@@ -76,13 +76,13 @@
   },
   "openGates": [
     "82 historical records remain; prior carriers retained.",
-    "1114/1114 targeted synthetic DOM checks in JS harness; actual browser/full not run.",
-    "Five prediction scenarios embedded in existing SEN00 atlas; correct and incorrect responses, live model application, reset stale feedback, three-node cause/Q/load chain verified. No real student usability or native render acceptance.",
-    "Original CAD not acquired; earlier CAD evidence retained, not revalidated this turn. Photorealistic mesh acceptance open; V186 improves pedagogy and visual causal explanation, not photorealism.",
-    "ANA V186 intake pending; runtime not published.",
+    "1198/1198 targeted synthetic DOM checks in JS harness; actual browser/full not run.",
+    "Five selectable ideal voltage measurement points in existing through-beam PNP exercise; schematic probe rings, virtual meter drawing, uncertain floating/unpowered terminals and load-side Q-open distinction. Ideal model only; not measured hardware, not actual PLC input characteristic or certified diagnostic values. Native visual usability and student acceptance open.",
+    "Original manufacturer CAD not acquired; prior evidence retained, not revalidated this turn. Photorealistic mesh acceptance open; V187 adds representational meter rendering.",
+    "ANA V187 intake pending; runtime not published.",
     "Library quota not retested."
   ],
-  "next": "V187: age-14 existing experiments; visual cause/terminal/measurement consistency and verified manufacturer CAD/CGI refinement, fault reasoning and native acceptance; no new lab; both LOCKED standards.",
+  "next": "V188: improve existing age-14 sensor experiments with terminal and probe visual matching, safe measurement and diagnosis, source CAD/photorealistic CGI and native acceptance; no new lab; both LOCKED standards.",
   "incrementalDeltaCount": 3,
   "policy": {
     "note": "NİHAİ LOCKED governs; historical V1.1 superseded, not active.",
