@@ -4,28 +4,28 @@
   "owner": "Fiziksel ölçüler, terminal geometrisi, kütüphane ve çalışma uzayı oranları",
   "status": "ADAY",
   "candidate": {
-    "commit": "5dbd2372422950f4ed2f1728e86d183742bd9cae",
-    "tree": "25af91dc5f35e49a0d3530eb40a8bffb44ba4b11",
-    "parent": "76c8a453f671db29b52bc83ecb4a5d3f42441634"
+    "commit": "7e73d86c2e4d1c95c48c98ebc2d873289013304b",
+    "tree": "479b6073c79c774b1066b3a6290b61c7ca28df1f",
+    "parent": "5dbd2372422950f4ed2f1728e86d183742bd9cae"
   },
   "base": {
     "commit": "b2c7d6534a0427d99fafa1db155d1d89fbbb820f",
     "tree": "076cd1de72c66111366f3b4627f65e412ffe80f4"
   },
-  "history": "docs/dts-integration/SCALE/history/5dbd2372422950f4ed2f1728e86d183742bd9cae.json",
-  "historyBlob": "602c12ac2041231ceda9c5865c0a5de423e9b442",
-  "previousCandidate": "76c8a453f671db29b52bc83ecb4a5d3f42441634",
-  "previousHistory": "docs/dts-integration/SCALE/history/76c8a453f671db29b52bc83ecb4a5d3f42441634.json",
+  "history": "docs/dts-integration/SCALE/history/7e73d86c2e4d1c95c48c98ebc2d873289013304b.json",
+  "historyBlob": "9509e34cf8e9e6d31f3b600277ef0050dcecd068",
+  "previousCandidate": "5dbd2372422950f4ed2f1728e86d183742bd9cae",
+  "previousHistory": "docs/dts-integration/SCALE/history/5dbd2372422950f4ed2f1728e86d183742bd9cae.json",
   "deltaCount": 19,
   "delta": {
-    "path": "docs/dts-integration/SCALE/carriers/5dbd2372422950f4ed2f1728e86d183742bd9cae/manifest.json",
-    "blob": "92fd5c1366e4a7396b652df817cca2cb029deba9"
+    "path": "docs/dts-integration/SCALE/carriers/7e73d86c2e4d1c95c48c98ebc2d873289013304b/manifest.json",
+    "blob": "606944b366768430817d1c2a5046e26a286ce1c8"
   },
   "preservation": {
-    "manifest": "docs/dts-integration/SCALE/carriers/5dbd2372422950f4ed2f1728e86d183742bd9cae/manifest.json",
-    "previousManifest": "docs/dts-integration/SCALE/carriers/76c8a453f671db29b52bc83ecb4a5d3f42441634/manifest.json",
+    "manifest": "docs/dts-integration/SCALE/carriers/7e73d86c2e4d1c95c48c98ebc2d873289013304b/manifest.json",
+    "previousManifest": "docs/dts-integration/SCALE/carriers/5dbd2372422950f4ed2f1728e86d183742bd9cae/manifest.json",
     "scope": "19 cumulative entries, 18 unchanged and one superseded physical source; previous history retained; old anchors not all reread."
   },
-  "scope": "B244: ORDEL HMT-R/HMT-T separate manual and catalogue reference drawings at 2 units/mm; catalogue circles and axial rectangles drawn from previously verified evidence, split labels and expanded viewBox. Existing locked base rectangles, metrics and reports unchanged. 803/803 executed V8 checks across 13 mapped definitions; 714 metrics, 439 fan subset, 352 historical links +7 new associations retained. Manufacturer source evidence inherited B239/B240, not freshly reviewed; native/full/actual ZIP acceptance open.",
-  "next": "B245: improve physical scale and existing visual quality, fresh manufacturer evidence where necessary, ANA B229–244 intake, actual native/full release acceptance, STEP ZIP persistence or exact staging, B15 original recovery if new evidence. LOCKED and docs/dts-integration/PROTOCOL.md. Short prompt."
+  "scope": "B245: corrected existing materialLayoutAudit for arbitrary rotation angles, using conservative axis-aligned bounds and preserving exact orthogonal behavior. 468 rotation/scale cases across 12 normalized definitions, 1263/1263 V8 assertions; independently rotated corner extrema and previously missed bounding-box overlap checked. All 714 metrics, registered records, normalized definitions, report and SVG outputs unchanged; 439 fan subset, 352 historical links +7 associations retained. No new manufacturer document review; no physical collision or fabrication acceptance.",
+  "next": "B246: actual physical scale and visual quality improvements, manufacturer verification, ANA B229–245 intake, native/full acceptance, STEP ZIP persistence or exact staging, B15 original recovery if new evidence. LOCKED and docs/dts-integration/PROTOCOL.md. Short prompt."
 }
