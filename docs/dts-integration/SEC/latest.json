@@ -4,23 +4,23 @@
   "owner": "Güvenlik sistemleri akademisi ve runtime",
   "status": "ADAY",
   "candidate": {
-    "commit": "f8ad7d23640a948f5ce50cda59be44768d9a1d84",
-    "tree": "96a26ee0abae871f57e6a80d63952f256e94d606",
-    "parent": "eab5d6c3a8f71c2795829d0bc14fa34a3f270b0d"
+    "commit": "a7fc86714a35b1b7177f3be7dedcd11d7f0ee9b1",
+    "tree": "e2e3295eff7032771ea0456b28b1daea926213e4",
+    "parent": "f8ad7d23640a948f5ce50cda59be44768d9a1d84"
   },
-  "history": "docs/dts-integration/SEC/history/f8ad7d23640a948f5ce50cda59be44768d9a1d84.json",
-  "historyBlob": "2a4438e962ae1992d0e1d53a7978149a12a329e0",
+  "history": "docs/dts-integration/SEC/history/a7fc86714a35b1b7177f3be7dedcd11d7f0ee9b1.json",
+  "historyBlob": "8cb59109f08f2a1849e9296ea826bdb94d0c1cd8",
   "deltaCount": 145,
   "base": {
     "commit": "762ba4eb1320c2cb7872257cf711b033be85d235",
     "tree": "8b752f592dccf10530cbe4873db30c9eff61c26d"
   },
   "receivedIn": null,
-  "next": "SEC existing access: improve 3D material depth and explicit synchronized visual teaching, reconcile ANA shared teaching file with prior gains; no new labs; preserve production standard and native/full acceptance gates.",
+  "next": "Existing SEC: verify 3D studio render responsiveness and visual quality; reconcile ANA shared teaching and access geometry paths; retain 10 rules, no new lab and native/full acceptance gates.",
   "preservation": {
     "archive": null,
     "sha256": null,
-    "locator": "Previous cumulative anchors retained; three exact replacement carriers. Unchanged anchors not reread in this turn.",
+    "locator": "Prior cumulative anchors retained; one exact replacement carrier. Earlier unaffected anchors not reread in this turn.",
     "manifest": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/manifest.json",
     "manifestBlob": "d0915979c471d95ef024dc52e68fe559a8bf1f06",
     "anchors": [
@@ -725,11 +725,6 @@
         "anchor": "docs/dts-integration/SEC/carriers/0af9c5da12b89cb94ced2cc19cf8c75692d16827/aef61755c03c88244dee24ece9474c32a2728b4f.blob"
       },
       {
-        "path": "dist/security-academy-access-3d.js",
-        "sha": "5e50e5cbac8877135a0da0a16190c1b3543fe369",
-        "anchor": "docs/dts-integration/SEC/carriers/e9c95b0d29357d5304be8d4c6995a53fc44bbb93/5e50e5cbac8877135a0da0a16190c1b3543fe369.blob"
-      },
-      {
         "path": "dist/security-access.css",
         "sha": "fc24f60960440c41a320227061d146e5f9f78df0",
         "anchor": "docs/dts-integration/SEC/carriers/eab5d6c3a8f71c2795829d0bc14fa34a3f270b0d/fc24f60960440c41a320227061d146e5f9f78df0.blob"
@@ -748,6 +743,11 @@
         "path": "dist/security-access.js",
         "sha": "720c4829b9e2d45bd4596c82de169ff5676b2001",
         "anchor": "docs/dts-integration/SEC/carriers/f8ad7d23640a948f5ce50cda59be44768d9a1d84/720c4829b9e2d45bd4596c82de169ff5676b2001.blob"
+      },
+      {
+        "path": "dist/security-academy-access-3d.js",
+        "sha": "51c73c337da757c11591956118ec0cac999db198",
+        "anchor": "docs/dts-integration/SEC/carriers/a7fc86714a35b1b7177f3be7dedcd11d7f0ee9b1/51c73c337da757c11591956118ec0cac999db198.blob"
       }
     ],
     "readback": "Candidate identities checked; carrier readback required after metadata commit.",
@@ -775,7 +775,7 @@
       }
     ]
   },
-  "incrementalDeltaCount": 3,
-  "previousCandidate": "eab5d6c3a8f71c2795829d0bc14fa34a3f270b0d",
+  "incrementalDeltaCount": 1,
+  "previousCandidate": "f8ad7d23640a948f5ce50cda59be44768d9a1d84",
   "previousReceivedIn": null
 }
