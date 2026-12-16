@@ -4,33 +4,33 @@
   "owner": "Motorlar ve transformatörler: deney, model, CGI ve pedagojik kaynaklar",
   "status": "ADAY",
   "candidate": {
-    "commit": "177db85cd956b63a17d410c03a5a467fb56c6493",
-    "tree": "49f577155a2f1d14296424d2cc8fd067faffeb88",
-    "parent": "de4a7bfc593acb6ccea11fca85214cfb130f43f9"
+    "commit": "c7f8805a4bcd1e784bb7109ac530d86fc9e11248",
+    "tree": "fa8b9223dd5ab08b9b73c2ed4aceb5aad4d43970",
+    "parent": "177db85cd956b63a17d410c03a5a467fb56c6493"
   },
-  "history": "docs/dts-integration/LAB/history/177db85cd956b63a17d410c03a5a467fb56c6493.json",
-  "previousCandidate": "de4a7bfc593acb6ccea11fca85214cfb130f43f9",
+  "history": "docs/dts-integration/LAB/history/c7f8805a4bcd1e784bb7109ac530d86fc9e11248.json",
+  "previousCandidate": "177db85cd956b63a17d410c03a5a467fb56c6493",
   "previousReceivedIn": "4c7f1052dd32a8ec418881ef49c6af9a3621dcb3",
   "previousK4DeltaCount": 62,
   "incrementalDeltaCount": 2,
   "deltaCount": 3,
   "delta": {
-    "path": "docs/dts-integration/LAB/carriers/177db85cd956b63a17d410c03a5a467fb56c6493/delta.json",
-    "blob": "2e32d5b883bc50d766523dad085d616a09d018a4",
+    "path": "docs/dts-integration/LAB/carriers/c7f8805a4bcd1e784bb7109ac530d86fc9e11248/delta.json",
+    "blob": "33bbce1dbda55c21140d48d699b63c93f548b5da",
     "count": 2,
     "pendingCount": 3
   },
   "preservation": {
     "archive": "DTS-LAB-Gecmis-Kazanimlar-R11-R12-Kurtarma.zip",
     "sha256": "532d25e3ab08e7cf0362cd51b4ac1546aabc4402c21d619b1e06fe525194fde8",
-    "locator": "docs/dts-integration/LAB/carriers/177db85cd956b63a17d410c03a5a467fb56c6493/manifest.json",
-    "manifestBlob": "5541c79467601f09c4b2b1fa684f891c18fba3e9",
+    "locator": "docs/dts-integration/LAB/carriers/c7f8805a4bcd1e784bb7109ac530d86fc9e11248/manifest.json",
+    "manifestBlob": "eda9667bff6e7d49be3bfe3ab91c5edec0204666",
     "individualOriginalVariants": 89,
-    "previousManifest": "docs/dts-integration/LAB/carriers/de4a7bfc593acb6ccea11fca85214cfb130f43f9/manifest.json",
+    "previousManifest": "docs/dts-integration/LAB/carriers/177db85cd956b63a17d410c03a5a467fb56c6493/manifest.json",
     "readback": "Verify remote after expected-HEAD update"
   },
   "receivedIn": null,
-  "next": "ANA intake reversible reviewed overlay and new rotor lag delta; full/native and original recovery",
+  "next": "ANA intake reviewed rotor lag overlay and power-flow delta; full/native and original recovery",
   "openGates": [
     "Native Node, browser DOM, file://, iframe, focus, storage, CGI Q1–Q4, full regression/check/gate/package/CRC NOT_RUN",
     "R13–R54 and RECOVERY R19/R20 only on new original access evidence",
@@ -94,53 +94,55 @@
     "Starter 285/285 new + 910/910 prior V8 targeted PASS; ANA candidate sources readable but independent overlay/full/native NOT_RUN",
     "Prior ANA candidate 153/153 cases and 3013/3013 V8 assertions PASS; new torque-slip 29/29 + prior 1195/1195 targeted PASS; new overlay/full/native open",
     "Motor load 35/35 new +1224/1224 prior V8 targeted PASS; ANA overlay timeout, full/native open",
-    "Rotor lag 54/54 new +1259/1259 prior V8 targeted PASS; prior ANA overlay 155/155 cases and 3077/3077 distinct assertions PASS; ANA acceptance of overlay/new delta and full/native open"
+    "Rotor lag 54/54 new +1259/1259 prior V8 targeted PASS; prior ANA overlay 155/155 cases and 3077/3077 distinct assertions PASS; ANA acceptance of overlay/new delta and full/native open",
+    "Power flow 1284/1284 new +1313/1313 prior V8 targeted PASS; prior ANA overlay 156/156 cases and 3131/3131 distinct assertions PASS; new overlay/full/native open"
   ],
   "pendingCount": 3,
   "evidence": {
-    "path": "docs/dts-integration/LAB/carriers/177db85cd956b63a17d410c03a5a467fb56c6493/evidence.json",
-    "blob": "393621d9a69e9a6a438ef6fea2aa1f5c8bbd1891"
+    "path": "docs/dts-integration/LAB/carriers/c7f8805a4bcd1e784bb7109ac530d86fc9e11248/evidence.json",
+    "blob": "c777db0f65b8bc1c773ecd92736e408acdf7a8e9"
   },
   "delivery": {
-    "expectedMain": "c8b01582159b2ad5f3123eaa39711f1fc3ab2319",
-    "expectedMainTree": "d881dc374a1e7387f1cce6b47b4c56b3371cc472",
+    "expectedMain": "42abad4a6b6416ea234c4cd49197ba5597ce3156",
+    "expectedMainTree": "a8bac95f6c02efa223f9ad1f20b0355fbc0b5f80",
     "mode": "metadata-only",
     "force": false
   },
   "anaReview": {
-    "commit": "d760b673b8c5863804165d8735cb0633d55fd582",
-    "tree": "1a84cd400e48fb5c13589bc571f9278f2a6ed4df",
-    "parent": "ef42a49658e72aac3ff560c9d83b327889ff3783",
-    "labThrough": "de4a7bfc593acb6ccea11fca85214cfb130f43f9",
+    "commit": "0f434a8ad512d1aeddadbdcf40202476e0bb8561",
+    "tree": "5c3f7ff658ab486794d4b470f3ec9ac23f596623",
+    "parent": "a13592e31a0aad161a2ecd2d569d0dedf309c4c6",
+    "labThrough": "177db85cd956b63a17d410c03a5a467fb56c6493",
     "notPublished": true,
     "sourceReverseExact": true,
     "other14ScriptsExact": true,
     "testPrefixExact": true,
+    "previousReviewSourcesExactInParent": true,
     "entries": [
       {
         "path": "dist/lab-k4/education/edu15-r12.html",
-        "before": "fb02836fc59090aa5c9475f7bbc37e9c43139434",
-        "sha": "61385376cff8369818ffa75f1f76ea133131ed5b",
-        "carrier": "docs/dts-integration/LAB/carriers/177db85cd956b63a17d410c03a5a467fb56c6493/61385376cff8369818ffa75f1f76ea133131ed5b.blob"
+        "before": "61385376cff8369818ffa75f1f76ea133131ed5b",
+        "sha": "0c68e4ce85ad887b00a5cebaefb96fdd684d72d4",
+        "carrier": "docs/dts-integration/LAB/carriers/c7f8805a4bcd1e784bb7109ac530d86fc9e11248/0c68e4ce85ad887b00a5cebaefb96fdd684d72d4.blob"
       },
       {
         "path": "tests/tutorial-labs-edu15-r12-workshop-internal.test.cjs",
-        "before": "57b6c23cc49378838f89ec0e3a6cf080556a48f0",
-        "sha": "511e00baf1e061646740c3a76810a8f86c3f9a58",
-        "carrier": "docs/dts-integration/LAB/carriers/177db85cd956b63a17d410c03a5a467fb56c6493/511e00baf1e061646740c3a76810a8f86c3f9a58.blob"
+        "before": "511e00baf1e061646740c3a76810a8f86c3f9a58",
+        "sha": "7b7e5dc729d81f1a1c2327b9f4aab57bc4c04107",
+        "carrier": "docs/dts-integration/LAB/carriers/c7f8805a4bcd1e784bb7109ac530d86fc9e11248/7b7e5dc729d81f1a1c2327b9f4aab57bc4c04107.blob"
       }
     ],
     "internal": {
-      "cases": 127,
-      "assertions": 2812,
+      "cases": 128,
+      "assertions": 2866,
       "segments": [
         {
           "cases": 64,
           "assertions": 1250
         },
         {
-          "cases": 63,
-          "assertions": 1564,
+          "cases": 64,
+          "assertions": 1618,
           "duplicateTopLevel": 2
         }
       ]
@@ -149,8 +151,8 @@
       "cases": 28,
       "assertions": 265
     },
-    "totalCases": 155,
-    "totalAssertions": 3077,
+    "totalCases": 156,
+    "totalAssertions": 3131,
     "native": "NOT_RUN",
     "full": "NOT_RUN"
   }
