@@ -4,26 +4,26 @@
   "owner": "Sensör mühendisliği, deneyler, modeller, CGI",
   "status": "ADAY",
   "candidate": {
-    "commit": "6ed193732460193c399c1e33f2ac73342f168054",
-    "tree": "60c0e2e9d46e618096d38699400e1a232e91560e",
-    "parent": "b4e5e384d8fbeb0c33030300fb75476a2c97a8d7"
+    "commit": "559a22231058468da9424e08a2dab385a448b2c4",
+    "tree": "bdd9ad241e0ca96664e257a2e8f13c800a075202",
+    "parent": "6ed193732460193c399c1e33f2ac73342f168054"
   },
   "base": {
-    "commit": "3a34656e506f1a552c54946616288d322143faaa",
-    "tree": "ad2e92acda3f8e6aa340a1a511a06045b4fc0776"
+    "commit": "b4e5e384d8fbeb0c33030300fb75476a2c97a8d7",
+    "tree": "9cc1cb5dc52b3525b0ec9f841b3b9116c07909d6"
   },
-  "previousCandidate": "b4e5e384d8fbeb0c33030300fb75476a2c97a8d7",
-  "previousHistory": "docs/dts-integration/SEN/history/b4e5e384d8fbeb0c33030300fb75476a2c97a8d7.json",
-  "history": "docs/dts-integration/SEN/history/6ed193732460193c399c1e33f2ac73342f168054.json",
-  "historyBlob": "3daf929c779ec3ed0ec8e2f0109791f98dcbd40a",
+  "previousCandidate": "6ed193732460193c399c1e33f2ac73342f168054",
+  "previousHistory": "docs/dts-integration/SEN/history/6ed193732460193c399c1e33f2ac73342f168054.json",
+  "history": "docs/dts-integration/SEN/history/559a22231058468da9424e08a2dab385a448b2c4.json",
+  "historyBlob": "a06c49ba03214ceba41455227bb3e32f2074ca65",
   "deltaCount": 2,
-  "deltaBlob": "9ff133f1bbbea190b15500c53e1cbdac92636425",
+  "deltaBlob": "6235eb94c677f0350d618b9cbd828e3f5a6926a4",
   "cumulativePendingCount": 2,
-  "receivedPreviousIn": "f0f0b5b3296f0c80171c0d408bc2c9c1c7f37725",
-  "scope": "V160 skip unset omission bits with captured intrinsic; 12 scoped suites 27948/27948 PASS; four exact historical records recovered, 118 remain",
+  "receivedPreviousIn": "23f6520725901049215f6bb9667f60b10a74e1ac",
+  "scope": "V161 captured omission membership intrinsic, RED/GREEN, 12 scoped suites 27956/27956 PASS; four exact historical records, 114 remaining; ANA V159 receipt reconciled",
   "preservation": {
-    "manifest": "docs/dts-integration/SEN/carriers/6ed193732460193c399c1e33f2ac73342f168054/manifest.json",
-    "manifestBlob": "9ff133f1bbbea190b15500c53e1cbdac92636425",
+    "manifest": "docs/dts-integration/SEN/carriers/559a22231058468da9424e08a2dab385a448b2c4/manifest.json",
+    "manifestBlob": "6235eb94c677f0350d618b9cbd828e3f5a6926a4",
     "historicalCarrier": "docs/dts-integration/SEN/carriers/v48-original-html-recovery/manifest.json",
     "historicalCarrierBlob": "baed38b0a517acb1afc6141d3b612d599c551544",
     "v46Archive": "DTS-SEN-V46-Gecmis-Kazanimlar-Kurtarma.zip",
@@ -31,8 +31,8 @@
     "v46Readback": "NOT_VERIFIED",
     "sourceManifest": "docs/sen-recovery/candidates/r68-r16/manifest.json",
     "sourceManifestBlob": "4449627aedcd25db80687b264ee0ae2b1b5d48bc",
-    "previousManifest": "docs/dts-integration/SEN/carriers/b4e5e384d8fbeb0c33030300fb75476a2c97a8d7/manifest.json",
-    "previousManifestBlob": "4121293548dc3418676a09bbe1f3f449dd146379",
+    "previousManifest": "docs/dts-integration/SEN/carriers/6ed193732460193c399c1e33f2ac73342f168054/manifest.json",
+    "previousManifestBlob": "9ff133f1bbbea190b15500c53e1cbdac92636425",
     "physicalRecovery": {
       "name": "DTS-SEN-V157-Fiziksel-Kurtarma.zip",
       "attachmentId": "file_000000003cb482108c4f9d00103d70ed",
@@ -43,26 +43,26 @@
       "library": "BLOCKED:10396 bytes short",
       "exactNewGitBlob": 2
     },
-    "sourceSha256": "33ed787845fe3d0a7426cbc28184364f1a1c0a2670a585b5f84c05f381dc3ee0",
-    "testSha256": "bd7127165806bb7d6ab9f5f6b27afd4dc4f9c596c615066afdcb66b7b96546e3",
+    "sourceSha256": "033894c961cf53a2398b3c32c94e98c618e08165b8584e043e2dff211e51aa86",
+    "testSha256": "45d6a449ec623cd6f7b1746a92ddf27bfcaf23e952610e9a3650bde22bf7c9d8",
     "physicalRecoveryLatest": {
-      "manifest": "docs/dts-integration/SEN/carriers/6ed193732460193c399c1e33f2ac73342f168054/manifest.json",
+      "manifest": "docs/dts-integration/SEN/carriers/559a22231058468da9424e08a2dab385a448b2c4/manifest.json",
       "records": 4,
-      "bytes": 30188,
-      "remaining": 118,
+      "bytes": 40041,
+      "remaining": 114,
       "storage": "Git immutable carrier",
       "library": "PENDING"
     }
   },
   "openGates": [
-    "118 physical records remain (inherited 2776 + four exact original Git blobs); shared recovery only, not activated; Library quota not cleared.",
-    "Coordinated Proxy/ABA and final-observation limits remain; captured clz32 intrinsic under trusted initial builtins assumption.",
-    "R23 full native, Windows/Edge, product check/gate/package/CRC, publication NOT_RUN; direct container GitHub DNS failure reproduced. All 12 scoped V8 suites passed.",
-    "ANA observed candidate a13592e31a0aad161a2ecd2d569d0dedf309c4c6: actual V155 blobs exact 2/2; declared V153 receipt, reconciliation pending; latest ANA pointer at delivery recorded separately.",
-    "Library V154–V160 pending; no deletions; Git source carriers preserved."
+    "114 historical physical records remain (2780 + four exact original Git blobs); shared HTML/CSS recovery only, not activated; Library quota previously reported, not retested.",
+    "Coordinated Proxy/ABA and final-observation limits remain; V161 blocks replacement of omission membership includes after module initialization, not arbitrary global tampering; trusted initial builtins assumed.",
+    "R23 full native Node, Windows/Edge, product check/gate/package/CRC and publication not run in V161. All 12 scoped V8 suites passed.",
+    "ANA observed V159 receipt and source identities 2/2 exact; V153/V155 mismatch reconciled, V160/V161 pending 2 paths. No ANA writes.",
+    "Library V154–V161 pending; no deletions; Git immutable carriers."
   ],
-  "next": "V161 recover 118 remaining original records; actual runtime development, ABA, R23 native, ANA reconciliation and Library delivery; LOCKED.",
-  "incrementalDeltaCount": 1,
+  "next": "V162 recover 114 remaining original records; real runtime development, ABA, R23 native, ANA V161 intake, Library delivery; LOCKED.",
+  "incrementalDeltaCount": 2,
   "policy": {
     "note": "NİHAİ LOCKED governs; historical V1.1 superseded, not active.",
     "sha256": "33410d52eb6ae24d4633322521d34d70c772e3b09e8c2f8ba1ecdac3bbe3ea57",
