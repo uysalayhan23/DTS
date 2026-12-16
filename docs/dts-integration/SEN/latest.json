@@ -4,26 +4,26 @@
   "owner": "Sensör mühendisliği, deneyler, modeller, CGI",
   "status": "ADAY",
   "candidate": {
-    "commit": "c722b2910c8a588cfdbfee46f8589f36c5e965d1",
-    "tree": "9842c7f34a8263008c12c552d4a935f1e8513f42",
-    "parent": "514f939be3f8fea69fff9669756ad3614f091b82"
+    "commit": "1693393ed8c2ec1fba644023f9d888e898fc9849",
+    "tree": "dbb98de2d18a079056e282acac8e06d094da8bb2",
+    "parent": "c722b2910c8a588cfdbfee46f8589f36c5e965d1"
   },
   "base": {
     "commit": "c08d2ceae65af5a23c3af31c1cb54bfb36efec41",
     "tree": "607dfcb28e81dfecf2a3114dd24bab8efaf04d79"
   },
-  "previousCandidate": "514f939be3f8fea69fff9669756ad3614f091b82",
-  "previousHistory": "docs/dts-integration/SEN/history/514f939be3f8fea69fff9669756ad3614f091b82.json",
-  "history": "docs/dts-integration/SEN/history/c722b2910c8a588cfdbfee46f8589f36c5e965d1.json",
-  "historyBlob": "8e8dc7416c18d8675d89efac8f8a76480b68e1d3",
+  "previousCandidate": "c722b2910c8a588cfdbfee46f8589f36c5e965d1",
+  "previousHistory": "docs/dts-integration/SEN/history/c722b2910c8a588cfdbfee46f8589f36c5e965d1.json",
+  "history": "docs/dts-integration/SEN/history/1693393ed8c2ec1fba644023f9d888e898fc9849.json",
+  "historyBlob": "424d916ccc171c5f636af3c688bf4c03021a0417",
   "deltaCount": 3,
-  "deltaBlob": "a79078e2a7fc99ed7124a8e608f99170ff873aac",
+  "deltaBlob": "a890e7e571a9a31135b77cfd67cc50dba2dcfc76",
   "cumulativePendingCount": 3,
   "receivedPreviousIn": "1b09534631d365dc739257abbca75e44949c70a7",
-  "scope": "V181 shared optical state, position-Q curve, nominal gap and material visuals; 773 scoped checks; STEP blocked",
+  "scope": "V182 O5H500 detection limits and illustrative background, exact Q threshold curves; 838 scoped checks; original CAD not acquired",
   "preservation": {
-    "manifest": "docs/dts-integration/SEN/carriers/c722b2910c8a588cfdbfee46f8589f36c5e965d1/manifest.json",
-    "manifestBlob": "a79078e2a7fc99ed7124a8e608f99170ff873aac",
+    "manifest": "docs/dts-integration/SEN/carriers/1693393ed8c2ec1fba644023f9d888e898fc9849/manifest.json",
+    "manifestBlob": "a890e7e571a9a31135b77cfd67cc50dba2dcfc76",
     "historicalCarrier": "docs/dts-integration/SEN/carriers/v48-original-html-recovery/manifest.json",
     "historicalCarrierBlob": "baed38b0a517acb1afc6141d3b612d599c551544",
     "v46Archive": "DTS-SEN-V46-Gecmis-Kazanimlar-Kurtarma.zip",
@@ -31,8 +31,8 @@
     "v46Readback": "NOT_VERIFIED",
     "sourceManifest": "docs/sen-recovery/candidates/r68-r16/manifest.json",
     "sourceManifestBlob": "4449627aedcd25db80687b264ee0ae2b1b5d48bc",
-    "previousManifest": "docs/dts-integration/SEN/carriers/514f939be3f8fea69fff9669756ad3614f091b82/manifest.json",
-    "previousManifestBlob": "e95be4a1cf8cebf5fe8880b28a4064b307405480",
+    "previousManifest": "docs/dts-integration/SEN/carriers/c722b2910c8a588cfdbfee46f8589f36c5e965d1/manifest.json",
+    "previousManifestBlob": "a79078e2a7fc99ed7124a8e608f99170ff873aac",
     "physicalRecovery": {
       "name": "DTS-SEN-V157-Fiziksel-Kurtarma.zip",
       "attachmentId": "file_000000003cb482108c4f9d00103d70ed",
@@ -43,8 +43,8 @@
       "library": "BLOCKED:10396 bytes short",
       "exactNewGitBlob": 2
     },
-    "sourceSha256": "64768de8e5eabc93cb576615d1d57c9a219512726e8bd0ecc23e65548d405f25",
-    "testSha256": "6f4cf22903808d2419367b0c4d46cdc567863866c7bbc7e8c3ce0d97b03254ed",
+    "sourceSha256": "4de54362b8b8ba7a0c9b309e86a87b7d0f7c315779f686e9504ff62532b02eb6",
+    "testSha256": "fc9da2f9635b82e2b8ea3dc9b7701b6ce2d0ef956ae7346f284ce7a10c3bb425",
     "physicalRecoveryLatest": {
       "manifest": "docs/dts-integration/SEN/carriers/0486b0f720cca882fa7e31b0e553c25df7f9860c/manifest.json",
       "records": 9,
@@ -76,13 +76,13 @@
   },
   "openGates": [
     "82 historical records remain; prior carriers retained.",
-    "773/773 targeted synthetic DOM checks in JS harness; real browser/full not run.",
-    "Original STEP not acquired: complete main tree search no matching named CAD assets; Library search no matching original asset surfaced; ifm portal has four exact catalogue records, CAD download UI not exposed as direct asset, container DNS resolution failed. O5S500 exact CAD listing not found.",
-    "SVG remains representational; no photorealistic CAD acceptance. Capacitive nominal gap rendered at one SVG unit/mm; material surface details and optical ray endpoints improved; physical calibration still not claimed.",
-    "ANA V181 intake pending; runtime not published.",
+    "838/838 targeted synthetic DOM checks in JS harness; real browser/full not run. First run failed on white endpoint expectation; corrected bounded endpoint and rerun passed.",
+    "O5H500 manufacturer 13.04.2023 datasheet pages 2–4 reviewed, page 3–4 screenshots checked; confirmed range 50–1800/900/600 mm and background separation chart; actual background minimum separation not numerically modeled, visual illustration only.",
+    "TraceParts KI5082 manufacturer listing confirms STEP AP203/AP214/AP242 choices; no original binary acquired. Previous CAD discovery retained; photorealism and CAD mesh acceptance open.",
+    "ANA V182 intake pending; runtime not published.",
     "Library quota not retested."
   ],
-  "next": "V182: existing capacitive/optical experiments; obtain original manufacturer STEP via permitted catalogue or existing source; improve real render and native acceptance without new lab; preserve both LOCKED standards.",
+  "next": "V183: recover original manufacturer CAD via permitted download or existing exact source; refine existing optical and capacitive visuals, physical terminal/current synchronization and native acceptance without new lab; preserve both LOCKED standards.",
   "incrementalDeltaCount": 2,
   "policy": {
     "note": "NİHAİ LOCKED governs; historical V1.1 superseded, not active.",
