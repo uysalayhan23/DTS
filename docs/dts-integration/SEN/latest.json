@@ -4,26 +4,26 @@
   "owner": "Sensör mühendisliği, deneyler, modeller, CGI",
   "status": "ADAY",
   "candidate": {
-    "commit": "f23dedca14449c1e74638197bc1b1ca13870d70b",
-    "tree": "e6aa5d1cd2493d81203b59afbcd9c98ec5a37410",
-    "parent": "c33e34da88e06eb8b0b3bb4c86919725fe8de214"
+    "commit": "9a80d5a5c6d9ef62a1ccb00f2486dd7bdcb1ae58",
+    "tree": "77a39d59b1f1fa3ba463804e96999492c125349b",
+    "parent": "f23dedca14449c1e74638197bc1b1ca13870d70b"
   },
   "base": {
     "commit": "c08d2ceae65af5a23c3af31c1cb54bfb36efec41",
     "tree": "607dfcb28e81dfecf2a3114dd24bab8efaf04d79"
   },
-  "previousCandidate": "c33e34da88e06eb8b0b3bb4c86919725fe8de214",
-  "previousHistory": "docs/dts-integration/SEN/history/c33e34da88e06eb8b0b3bb4c86919725fe8de214.json",
-  "history": "docs/dts-integration/SEN/history/f23dedca14449c1e74638197bc1b1ca13870d70b.json",
-  "historyBlob": "ff625b26109bbae4af3fcbcb32c39e10994ff617",
+  "previousCandidate": "f23dedca14449c1e74638197bc1b1ca13870d70b",
+  "previousHistory": "docs/dts-integration/SEN/history/f23dedca14449c1e74638197bc1b1ca13870d70b.json",
+  "history": "docs/dts-integration/SEN/history/9a80d5a5c6d9ef62a1ccb00f2486dd7bdcb1ae58.json",
+  "historyBlob": "524ebbac5d0929bfa3f0b7f4ebcac81ebf40bd30",
   "deltaCount": 3,
-  "deltaBlob": "dfa27036c4585014901587a2aaa678c49019cf76",
+  "deltaBlob": "4bae3e6feeb692caa1dc4110a063c4d270363b72",
   "cumulativePendingCount": 3,
   "receivedPreviousIn": "1b09534631d365dc739257abbca75e44949c70a7",
-  "scope": "V178 documented O5 pair, PNP and fault state, 497 scoped checks",
+  "scope": "V179 shared connector/schematic pin and cable states, material shading, 603 scoped checks",
   "preservation": {
-    "manifest": "docs/dts-integration/SEN/carriers/f23dedca14449c1e74638197bc1b1ca13870d70b/manifest.json",
-    "manifestBlob": "dfa27036c4585014901587a2aaa678c49019cf76",
+    "manifest": "docs/dts-integration/SEN/carriers/9a80d5a5c6d9ef62a1ccb00f2486dd7bdcb1ae58/manifest.json",
+    "manifestBlob": "4bae3e6feeb692caa1dc4110a063c4d270363b72",
     "historicalCarrier": "docs/dts-integration/SEN/carriers/v48-original-html-recovery/manifest.json",
     "historicalCarrierBlob": "baed38b0a517acb1afc6141d3b612d599c551544",
     "v46Archive": "DTS-SEN-V46-Gecmis-Kazanimlar-Kurtarma.zip",
@@ -31,8 +31,8 @@
     "v46Readback": "NOT_VERIFIED",
     "sourceManifest": "docs/sen-recovery/candidates/r68-r16/manifest.json",
     "sourceManifestBlob": "4449627aedcd25db80687b264ee0ae2b1b5d48bc",
-    "previousManifest": "docs/dts-integration/SEN/carriers/c33e34da88e06eb8b0b3bb4c86919725fe8de214/manifest.json",
-    "previousManifestBlob": "0b7e3afb4fc340505f357fb598678fd8d77a66c6",
+    "previousManifest": "docs/dts-integration/SEN/carriers/f23dedca14449c1e74638197bc1b1ca13870d70b/manifest.json",
+    "previousManifestBlob": "dfa27036c4585014901587a2aaa678c49019cf76",
     "physicalRecovery": {
       "name": "DTS-SEN-V157-Fiziksel-Kurtarma.zip",
       "attachmentId": "file_000000003cb482108c4f9d00103d70ed",
@@ -43,8 +43,8 @@
       "library": "BLOCKED:10396 bytes short",
       "exactNewGitBlob": 2
     },
-    "sourceSha256": "93366bce08892c676a2a25f5764c5a216353379f062829136ee1665e4563b7f9",
-    "testSha256": "745d19d32d4b7c2a50e7da6371b524446e4f535e7e2b235c6d469b04df0b4f42",
+    "sourceSha256": "0da26547914a6f60d2ffa9ec3f949a822b194720db6edca14f97bf264f03974d",
+    "testSha256": "6b9709e928d99541a0a9edc3a2cddc23c117deec2a9368cd8f20f477c1f0af7a",
     "physicalRecoveryLatest": {
       "manifest": "docs/dts-integration/SEN/carriers/0486b0f720cca882fa7e31b0e553c25df7f9860c/manifest.json",
       "records": 9,
@@ -75,14 +75,14 @@
     }
   },
   "openGates": [
-    "82 historical records remain; old carriers retained.",
-    "497/497 targeted synthetic DOM checks in JS harness; native/full not run.",
-    "O5S500/O5E500 selected pins verified; SVG material/connector details only, photorealistic CAD and full physical net parity open.",
-    "ANA receipt for V178 pending; no runtime publication.",
+    "82 historical records remain; prior carriers retained.",
+    "603/603 targeted synthetic DOM checks in JS harness; real browser/full not run.",
+    "Shared schematic and connector pin/net/connected states verified in markup. M12 face arrangement illustrative; physical installation and photorealistic CAD acceptance open.",
+    "ANA V177 exact receipt 3/3 observed; V178/V179 pending; no runtime publication.",
     "Library quota not retested."
   ],
-  "next": "V179: existing capacitive/optical atlas CGI, physical pin/net matching and native acceptance; no new lab; both LOCKED standards.",
-  "incrementalDeltaCount": 3,
+  "next": "V180: existing capacitive and optical experiments: manufacturer connector orientation and real CAD/photo geometry, synchronized visual current paths and native acceptance; no new lab; both LOCKED standards.",
+  "incrementalDeltaCount": 2,
   "policy": {
     "note": "NİHAİ LOCKED governs; historical V1.1 superseded, not active.",
     "sha256": "33410d52eb6ae24d4633322521d34d70c772e3b09e8c2f8ba1ecdac3bbe3ea57",
