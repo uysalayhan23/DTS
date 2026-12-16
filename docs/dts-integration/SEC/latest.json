@@ -4,23 +4,23 @@
   "owner": "Güvenlik sistemleri akademisi ve runtime",
   "status": "ADAY",
   "candidate": {
-    "commit": "c092f720359161f296535bf4e6810d6736969075",
-    "tree": "0902b64e95647e71557b1fd0d074b5eb0307eda6",
-    "parent": "931c2a580b46a804f4d6d41ddd611beb930e25af"
+    "commit": "c3a5606442e8a2f96120c1a6cb05436ee1278414",
+    "tree": "82c3471bab8e170b118ec9228028c374db1d256c",
+    "parent": "c092f720359161f296535bf4e6810d6736969075"
   },
-  "history": "docs/dts-integration/SEC/history/c092f720359161f296535bf4e6810d6736969075.json",
-  "historyBlob": "c6e4e6a80fd01b6d6b32cd23947e45970ac267e0",
+  "history": "docs/dts-integration/SEC/history/c3a5606442e8a2f96120c1a6cb05436ee1278414.json",
+  "historyBlob": "5ac90c0628bcecb2d58825ae9e5e44c369d3314e",
   "deltaCount": 145,
   "base": {
     "commit": "762ba4eb1320c2cb7872257cf711b033be85d235",
     "tree": "8b752f592dccf10530cbe4873db30c9eff61c26d"
   },
   "receivedIn": null,
-  "next": "Existing SEC: improve fire detection and manual alarm visual animation teaching and sliced studio rendering; preserve all access gains, ten rules, no new lab, full/native acceptance gates.",
+  "next": "Existing SEC: refine fire panel and siren notification cause/effect presentation; preserve prior CGI, ten rules, no new lab, full/native acceptance gates.",
   "preservation": {
     "archive": null,
     "sha256": null,
-    "locator": "Prior cumulative anchors retained; two exact replacement carriers. Earlier unaffected anchors not reread in this turn.",
+    "locator": "Prior cumulative anchors retained; four exact replacement carriers. Earlier unaffected anchors not reread in this turn.",
     "manifest": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/manifest.json",
     "manifestBlob": "d0915979c471d95ef024dc52e68fe559a8bf1f06",
     "anchors": [
@@ -695,11 +695,6 @@
         "anchor": "docs/dts-integration/SEC/carriers/db0a957a8e3f5ddb1e888bbc5bf978f58ebd7b56/b5ddc8116d49635e78b4566c354c8ed59663e183.blob"
       },
       {
-        "path": "dist/security-studio.css",
-        "sha": "746ee43aa7accf1c92a2c08b1748dcc95b5ea5a1",
-        "anchor": "docs/dts-integration/SEC/carriers/db0a957a8e3f5ddb1e888bbc5bf978f58ebd7b56/746ee43aa7accf1c92a2c08b1748dcc95b5ea5a1.blob"
-      },
-      {
         "path": "dist/security-intrusion-live-art.js",
         "sha": "d17adc4331ac41acb8d1be76a41ab51fc0ab9468",
         "anchor": "docs/dts-integration/SEC/carriers/0af9c5da12b89cb94ced2cc19cf8c75692d16827/d17adc4331ac41acb8d1be76a41ab51fc0ab9468.blob"
@@ -725,11 +720,6 @@
         "anchor": "docs/dts-integration/SEC/carriers/f8ad7d23640a948f5ce50cda59be44768d9a1d84/938ea8e75d273d798cd0c60d0ad3fd8fef816661.blob"
       },
       {
-        "path": "dist/security-animation-teaching.js",
-        "sha": "05e3d88c12465de22d3acf10be8f360438a7439a",
-        "anchor": "docs/dts-integration/SEC/carriers/f8ad7d23640a948f5ce50cda59be44768d9a1d84/05e3d88c12465de22d3acf10be8f360438a7439a.blob"
-      },
-      {
         "path": "dist/security-academy-access-3d.js",
         "sha": "70014b91f447003d4dfc80ea4ce1ebac15b17f8e",
         "anchor": "docs/dts-integration/SEC/carriers/931c2a580b46a804f4d6d41ddd611beb930e25af/70014b91f447003d4dfc80ea4ce1ebac15b17f8e.blob"
@@ -741,13 +731,23 @@
       },
       {
         "path": "dist/security-academy-fire-3d.js",
-        "sha": "478dc8c64c71965f610e310b0766ed4abb579b4c",
-        "anchor": "docs/dts-integration/SEC/carriers/c092f720359161f296535bf4e6810d6736969075/478dc8c64c71965f610e310b0766ed4abb579b4c.blob"
+        "sha": "5ba68063ac62f02eefd9b1108be59eed7aa47ba7",
+        "anchor": "docs/dts-integration/SEC/carriers/c3a5606442e8a2f96120c1a6cb05436ee1278414/5ba68063ac62f02eefd9b1108be59eed7aa47ba7.blob"
       },
       {
         "path": "dist/security-fire-live-art.js",
-        "sha": "4d830cc10631fe8e0bebc359c127dbea4bd6cb32",
-        "anchor": "docs/dts-integration/SEC/carriers/c092f720359161f296535bf4e6810d6736969075/4d830cc10631fe8e0bebc359c127dbea4bd6cb32.blob"
+        "sha": "ccc1f827ab0cc67dee6f4ebe8a998437354cfdc9",
+        "anchor": "docs/dts-integration/SEC/carriers/c3a5606442e8a2f96120c1a6cb05436ee1278414/ccc1f827ab0cc67dee6f4ebe8a998437354cfdc9.blob"
+      },
+      {
+        "path": "dist/security-studio.css",
+        "sha": "5419a3f05982e317843c7ceb7e7eefa2837b43d6",
+        "anchor": "docs/dts-integration/SEC/carriers/c3a5606442e8a2f96120c1a6cb05436ee1278414/5419a3f05982e317843c7ceb7e7eefa2837b43d6.blob"
+      },
+      {
+        "path": "dist/security-animation-teaching.js",
+        "sha": "abe009da2c20d7c04ec821b8fddffa0be8d087f3",
+        "anchor": "docs/dts-integration/SEC/carriers/c3a5606442e8a2f96120c1a6cb05436ee1278414/abe009da2c20d7c04ec821b8fddffa0be8d087f3.blob"
       }
     ],
     "readback": "Candidate identities checked; carrier readback required after metadata commit.",
@@ -775,7 +775,7 @@
       }
     ]
   },
-  "incrementalDeltaCount": 2,
-  "previousCandidate": "931c2a580b46a804f4d6d41ddd611beb930e25af",
+  "incrementalDeltaCount": 4,
+  "previousCandidate": "c092f720359161f296535bf4e6810d6736969075",
   "previousReceivedIn": null
 }
