@@ -1,0 +1,217 @@
+{
+  "schema": "dts-lab-incremental-delta-v1",
+  "base": {
+    "commit": "61e37b99b670d5a02f437d23c47833b1a162df1f",
+    "tree": "252ca44f74d803f2e437a119018a4f21b76212ce"
+  },
+  "candidate": {
+    "commit": "a1bc797ef37ca3579471c9f6ba1c5cd01951bc3b",
+    "tree": "3cbbd4f17170feb4547afc2c383964c1633b8ca7",
+    "parent": "61e37b99b670d5a02f437d23c47833b1a162df1f"
+  },
+  "scope": [
+    {
+      "path": "dist/lab-k4/education/edu15-r12.html",
+      "before": {
+        "sha": "83dcabb8eba71561d9bc42698aac0107371a0b3e",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "d1c7d1e916784ab8de7cb8e3291f258b1b805c8a",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "carrier": "docs/dts-integration/LAB/carriers/a1bc797ef37ca3579471c9f6ba1c5cd01951bc3b/d1c7d1e916784ab8de7cb8e3291f258b1b805c8a.blob",
+      "anaStatus": "REVIEW_ANA_OVERLAY"
+    },
+    {
+      "path": "tests/tutorial-labs-edu15-r12-workshop-internal.test.cjs",
+      "before": {
+        "sha": "4527aa83c65669461ba952386041ba211445f28e",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "f023c934f8e7fd8b6a84b759e042451d1b6ef9bc",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "carrier": "docs/dts-integration/LAB/carriers/a1bc797ef37ca3579471c9f6ba1c5cd01951bc3b/f023c934f8e7fd8b6a84b759e042451d1b6ef9bc.blob",
+      "anaStatus": "REVIEW_ANA_OVERLAY"
+    }
+  ],
+  "priorPending": [
+    {
+      "path": "dist/lab-k4/education/edu15-r12.html",
+      "before": {
+        "sha": "4e255ede00cb17bd3d206e7d15c2c126eab53430",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "83dcabb8eba71561d9bc42698aac0107371a0b3e",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "carrier": "docs/dts-integration/LAB/carriers/61e37b99b670d5a02f437d23c47833b1a162df1f/83dcabb8eba71561d9bc42698aac0107371a0b3e.blob",
+      "anaBefore": null,
+      "anaStatus": "REVIEW_ANA_OVERLAY",
+      "mergeRecipes": null,
+      "priorMergeRecipes": {
+        "path": "docs/dts-integration/LAB/carriers/570a60b372ac746ca6be0ea5bc2d05713479aa2c/merge-recipes.json",
+        "blob": "450ed1f18d12b1e6d2efb8139b02557a65a25055",
+        "count": 29
+      },
+      "anaCandidateObserved": {
+        "commit": "f0f0b5b3296f0c80171c0d408bc2c9c1c7f37725",
+        "blob": "fb02836fc59090aa5c9475f7bbc37e9c43139434",
+        "status": "PREVIOUS_FEATURES_VERIFIED_NEW_DELTA_PENDING"
+      }
+    },
+    {
+      "path": "tests/tutorial-labs-edu15-r12-workshop-internal.test.cjs",
+      "before": {
+        "sha": "4f9ad0a4b45f324c8ba71c26a7aca79f61fb0468",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "4527aa83c65669461ba952386041ba211445f28e",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "carrier": "docs/dts-integration/LAB/carriers/61e37b99b670d5a02f437d23c47833b1a162df1f/4527aa83c65669461ba952386041ba211445f28e.blob",
+      "anaBefore": null,
+      "anaStatus": "REVIEW_ANA_OVERLAY",
+      "mergeRecipes": null,
+      "anaCandidateObserved": {
+        "commit": "f0f0b5b3296f0c80171c0d408bc2c9c1c7f37725",
+        "blob": "57b6c23cc49378838f89ec0e3a6cf080556a48f0",
+        "status": "PREVIOUS_FEATURES_VERIFIED_NEW_DELTA_PENDING"
+      }
+    },
+    {
+      "path": "tests/tutorial-labs-edu15-r12-workshop-launch.test.cjs",
+      "before": {
+        "sha": "fea48e7eea8f740fdd6ddd1a99ee2509f6f9e191",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "1f9678b4263bd74403c5b78674881978eb55d86b",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "carrier": "docs/dts-integration/LAB/carriers/570a60b372ac746ca6be0ea5bc2d05713479aa2c/1f9678b4263bd74403c5b78674881978eb55d86b.blob",
+      "anaBefore": null,
+      "anaStatus": "OBSERVED_EXACT_ANA_CANDIDATE",
+      "anaCandidateObserved": {
+        "commit": "f0f0b5b3296f0c80171c0d408bc2c9c1c7f37725",
+        "blob": "1f9678b4263bd74403c5b78674881978eb55d86b",
+        "status": "exact"
+      }
+    }
+  ],
+  "cumulativePending": [
+    {
+      "path": "dist/lab-k4/education/edu15-r12.html",
+      "before": {
+        "sha": "4e255ede00cb17bd3d206e7d15c2c126eab53430",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "d1c7d1e916784ab8de7cb8e3291f258b1b805c8a",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "carrier": "docs/dts-integration/LAB/carriers/a1bc797ef37ca3579471c9f6ba1c5cd01951bc3b/d1c7d1e916784ab8de7cb8e3291f258b1b805c8a.blob",
+      "anaBefore": null,
+      "anaStatus": "REVIEW_ANA_OVERLAY",
+      "mergeRecipes": null,
+      "priorMergeRecipes": {
+        "path": "docs/dts-integration/LAB/carriers/570a60b372ac746ca6be0ea5bc2d05713479aa2c/merge-recipes.json",
+        "blob": "450ed1f18d12b1e6d2efb8139b02557a65a25055",
+        "count": 29
+      },
+      "anaCandidateObserved": {
+        "commit": "f0f0b5b3296f0c80171c0d408bc2c9c1c7f37725",
+        "blob": "fb02836fc59090aa5c9475f7bbc37e9c43139434",
+        "status": "PREVIOUS_FEATURES_VERIFIED_NEW_DELTA_PENDING"
+      }
+    },
+    {
+      "path": "tests/tutorial-labs-edu15-r12-workshop-internal.test.cjs",
+      "before": {
+        "sha": "4f9ad0a4b45f324c8ba71c26a7aca79f61fb0468",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "f023c934f8e7fd8b6a84b759e042451d1b6ef9bc",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "carrier": "docs/dts-integration/LAB/carriers/a1bc797ef37ca3579471c9f6ba1c5cd01951bc3b/f023c934f8e7fd8b6a84b759e042451d1b6ef9bc.blob",
+      "anaBefore": null,
+      "anaStatus": "REVIEW_ANA_OVERLAY",
+      "mergeRecipes": null,
+      "anaCandidateObserved": {
+        "commit": "f0f0b5b3296f0c80171c0d408bc2c9c1c7f37725",
+        "blob": "57b6c23cc49378838f89ec0e3a6cf080556a48f0",
+        "status": "PREVIOUS_FEATURES_VERIFIED_NEW_DELTA_PENDING"
+      }
+    },
+    {
+      "path": "tests/tutorial-labs-edu15-r12-workshop-launch.test.cjs",
+      "before": {
+        "sha": "fea48e7eea8f740fdd6ddd1a99ee2509f6f9e191",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "1f9678b4263bd74403c5b78674881978eb55d86b",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "carrier": "docs/dts-integration/LAB/carriers/570a60b372ac746ca6be0ea5bc2d05713479aa2c/1f9678b4263bd74403c5b78674881978eb55d86b.blob",
+      "anaBefore": null,
+      "anaStatus": "OBSERVED_EXACT_ANA_CANDIDATE",
+      "anaCandidateObserved": {
+        "commit": "f0f0b5b3296f0c80171c0d408bc2c9c1c7f37725",
+        "blob": "1f9678b4263bd74403c5b78674881978eb55d86b",
+        "status": "exact"
+      }
+    }
+  ],
+  "pendingCount": 3,
+  "conflicts": [
+    "dist/lab-k4/education/edu15-r12.html",
+    "tests/tutorial-labs-edu15-r12-workshop-internal.test.cjs"
+  ],
+  "anaChecked": "6434e406fcdc98c0f0c668be10d543d47641b67d",
+  "previousDelta": {
+    "path": "docs/dts-integration/LAB/carriers/61e37b99b670d5a02f437d23c47833b1a162df1f/delta.json",
+    "blob": "be7d7aba94a9e5217134e1ad2e62199f22078032",
+    "count": 2,
+    "pendingCount": 3
+  },
+  "features": [
+    "Transformer characteristic preserves requested and effective values and discloses clamping",
+    "Three transformer views expose bounded model status",
+    "Main phasor invalidation clears geometry and markers; valid and zero load recovery"
+  ],
+  "acceptance": "160 new assertions + 2616 prior replay + 309 characteristic regression; 1492 separate scoped ANA review; native/full NOT_RUN",
+  "anaCandidateRead": "0435b3fe910b43b3c2970956a2541828c8d2d97e",
+  "anaReview": {
+    "commit": "0435b3fe910b43b3c2970956a2541828c8d2d97e",
+    "baseHtml": "61385376cff8369818ffa75f1f76ea133131ed5b",
+    "baseTest": "511e00baf1e061646740c3a76810a8f86c3f9a58",
+    "status": "REVIEW_PENDING",
+    "reverseExact": true,
+    "reversibleBlocks": 7,
+    "assertions": 1492,
+    "scope": "Cumulative transformer power, loss comparison, characteristic and phasor selection only; in-memory overlay; ANA receipt still de4a7bfc593acb6ccea11fca85214cfb130f43f9"
+  }
+}

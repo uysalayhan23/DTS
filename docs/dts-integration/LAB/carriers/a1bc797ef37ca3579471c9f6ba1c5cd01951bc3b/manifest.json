@@ -1,0 +1,44 @@
+{
+  "schema": "dts-lab-candidate-carrier-v1",
+  "candidate": {
+    "commit": "a1bc797ef37ca3579471c9f6ba1c5cd01951bc3b",
+    "tree": "3cbbd4f17170feb4547afc2c383964c1633b8ca7",
+    "parent": "61e37b99b670d5a02f437d23c47833b1a162df1f"
+  },
+  "previousManifest": "docs/dts-integration/LAB/carriers/61e37b99b670d5a02f437d23c47833b1a162df1f/manifest.json",
+  "previousManifestBlob": "2bb03c3e343510314db1c1636698f4d9e5eaa2b7",
+  "originalVariantsPreserved": 89,
+  "entries": [
+    {
+      "path": "dist/lab-k4/education/edu15-r12.html",
+      "sha": "d1c7d1e916784ab8de7cb8e3291f258b1b805c8a",
+      "mode": "100644",
+      "type": "blob",
+      "originalBlob": "83dcabb8eba71561d9bc42698aac0107371a0b3e",
+      "carrier": "docs/dts-integration/LAB/carriers/a1bc797ef37ca3579471c9f6ba1c5cd01951bc3b/d1c7d1e916784ab8de7cb8e3291f258b1b805c8a.blob"
+    },
+    {
+      "path": "tests/tutorial-labs-edu15-r12-workshop-internal.test.cjs",
+      "sha": "f023c934f8e7fd8b6a84b759e042451d1b6ef9bc",
+      "mode": "100644",
+      "type": "blob",
+      "originalBlob": "4527aa83c65669461ba952386041ba211445f28e",
+      "carrier": "docs/dts-integration/LAB/carriers/a1bc797ef37ca3579471c9f6ba1c5cd01951bc3b/f023c934f8e7fd8b6a84b759e042451d1b6ef9bc.blob"
+    }
+  ],
+  "archive": {
+    "name": "DTS-LAB-Gecmis-Kazanimlar-R11-R12-Kurtarma.zip",
+    "sha256": "532d25e3ab08e7cf0362cd51b4ac1546aabc4402c21d619b1e06fe525194fde8"
+  },
+  "anaOverlay": "Targeted reversible source review only; prior overlay carrier preserved through predecessor",
+  "anaReview": {
+    "commit": "0435b3fe910b43b3c2970956a2541828c8d2d97e",
+    "baseHtml": "61385376cff8369818ffa75f1f76ea133131ed5b",
+    "baseTest": "511e00baf1e061646740c3a76810a8f86c3f9a58",
+    "status": "REVIEW_PENDING",
+    "reverseExact": true,
+    "reversibleBlocks": 7,
+    "assertions": 1492,
+    "scope": "Cumulative transformer power, loss comparison, characteristic and phasor selection only; in-memory overlay; ANA receipt still de4a7bfc593acb6ccea11fca85214cfb130f43f9"
+  }
+}
