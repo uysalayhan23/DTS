@@ -4,28 +4,28 @@
   "owner": "Fiziksel ölçüler, terminal geometrisi, kütüphane ve çalışma uzayı oranları",
   "status": "ADAY",
   "candidate": {
-    "commit": "a53c08926375f0a337af474bd5af54da0c35db2f",
-    "tree": "9d84d198d1a76a0cf86afccbb4ea7f5a6f76ed4d",
-    "parent": "c28639b97c38f0b979b58d91c556df078e281827"
+    "commit": "fa8d933df4e699e51c8f728fa43af8112e26dc8e",
+    "tree": "ef67f0b132a447bab8b5739af37198e34d376937",
+    "parent": "a53c08926375f0a337af474bd5af54da0c35db2f"
   },
   "base": {
     "commit": "b2c7d6534a0427d99fafa1db155d1d89fbbb820f",
     "tree": "076cd1de72c66111366f3b4627f65e412ffe80f4"
   },
-  "history": "docs/dts-integration/SCALE/history/a53c08926375f0a337af474bd5af54da0c35db2f.json",
-  "historyBlob": "ef7dc5ea0a251235b2bdff08a8fdc27a77deb1cc",
-  "previousCandidate": "c28639b97c38f0b979b58d91c556df078e281827",
-  "previousHistory": "docs/dts-integration/SCALE/history/c28639b97c38f0b979b58d91c556df078e281827.json",
+  "history": "docs/dts-integration/SCALE/history/fa8d933df4e699e51c8f728fa43af8112e26dc8e.json",
+  "historyBlob": "87b345621d85d250def3554505ef02fb6dccc908",
+  "previousCandidate": "a53c08926375f0a337af474bd5af54da0c35db2f",
+  "previousHistory": "docs/dts-integration/SCALE/history/a53c08926375f0a337af474bd5af54da0c35db2f.json",
   "deltaCount": 14,
   "delta": {
-    "path": "docs/dts-integration/SCALE/carriers/a53c08926375f0a337af474bd5af54da0c35db2f/manifest.json",
-    "blob": "956c0750334538c025be9536fe995c8dd37ab62d"
+    "path": "docs/dts-integration/SCALE/carriers/fa8d933df4e699e51c8f728fa43af8112e26dc8e/manifest.json",
+    "blob": "3fc379587ae4651bbd947eddce9a7c68846c7c58"
   },
   "preservation": {
-    "manifest": "docs/dts-integration/SCALE/carriers/a53c08926375f0a337af474bd5af54da0c35db2f/manifest.json",
-    "previousManifest": "docs/dts-integration/SCALE/carriers/c28639b97c38f0b979b58d91c556df078e281827/manifest.json",
-    "scope": "14 cumulative entries; all 14 previous anchors verified on pinned main 4d36dac90d6b18f0d035889d664edc8743afbdf9; prior history and anchors retained; one source update."
+    "manifest": "docs/dts-integration/SCALE/carriers/fa8d933df4e699e51c8f728fa43af8112e26dc8e/manifest.json",
+    "previousManifest": "docs/dts-integration/SCALE/carriers/a53c08926375f0a337af474bd5af54da0c35db2f/manifest.json",
+    "scope": "14 cumulative entries; 13 previous carrier references unchanged, prior manifest and history retained. This turn did not re-read all historic binary anchors."
   },
-  "scope": "B230: independent manufacturer HTML recheck of SK 3239810 and SK 3238810 (TR/com-EN/US). Nominal geometry, ratings, airflow, mass, EAN and conditional IP data agree with stored B228/B229 data. Add conditional NEMA types 12 with chopped fibre; types 3,3R,4,4X with chopped fibre plus hose-proof hood. No installed protection or inferred IP/NEMA equivalence. B216–B227 twelve prior catalogue records retain all raw fields and historical review claims, but explicitly mark independent recheck pending; B228/B229 two rechecked in B230. Report evidence and SVG labels distinguish review state. 439 metrics, 352 links, 54 variants unchanged. B230 281/281 and original B229 pair 93/93 = 374/374 executed checks. No physical binding, coordinate, fabrication, CAD, native or runtime publication credit.",
-  "next": "B231 independent catalogue recheck of remaining B216–227 records and source corrections where supported; ANA intake B226–230, B15/STEP original recovery, native/full/package gates. Library quota previously blocked; not retried. LOCKED and docs/dts-integration/PROTOCOL.md."
+  "scope": "B231: twelve exact article manufacturer HTML technical tables independently reviewed (B216–227); add conditional NEMA type 12 with chopped fibre and type 3/3R with hood; 4/4X only for ten non-EC articles. Preserve nominal dimensions/airflow/electrical raw fields and unresolved power/voltage/depth conflicts; no physical acceptance. 170 static source assertions executed; historical 439 metrics,352 links,54 variants and B230 374 checks not rerun.",
+  "next": "B232: ANA intake B226–231, targeted runtime and native/full/package gates, recover B15/STEP original bytes and verify cumulative carrier anchors. LOCKED and docs/dts-integration/PROTOCOL.md. Short continuation prompt."
 }
