@@ -4,23 +4,23 @@
   "owner": "Güvenlik sistemleri akademisi ve runtime",
   "status": "ADAY",
   "candidate": {
-    "commit": "c19ec0b8d930c29b731ad1a0bb7fe907871c840b",
-    "tree": "e1f4f3c7292ad6f75f39b28e10569375c8426ca6",
-    "parent": "bba36577793228ca8ac588e916dae154c9ea53b7"
+    "commit": "a6fa83b80abd4927cce138793e63ae44fae7b9d2",
+    "tree": "516eead4b405fc5e3fcbeeb17d88df7ae6b79028",
+    "parent": "c19ec0b8d930c29b731ad1a0bb7fe907871c840b"
   },
-  "history": "docs/dts-integration/SEC/history/c19ec0b8d930c29b731ad1a0bb7fe907871c840b.json",
-  "historyBlob": "b5092f9d3dfc00db4d9e72015e605055b076fc1c",
-  "deltaCount": 139,
+  "history": "docs/dts-integration/SEC/history/a6fa83b80abd4927cce138793e63ae44fae7b9d2.json",
+  "historyBlob": "3040d1190765ddf1a80f2fae31b11da64859357e",
+  "deltaCount": 140,
   "base": {
     "commit": "762ba4eb1320c2cb7872257cf711b033be85d235",
     "tree": "8b752f592dccf10530cbe4873db30c9eff61c26d"
   },
   "receivedIn": null,
-  "next": "Continue runtime read APIs and observed ABA; measured adoption 25 ms target, native/full, R27 original recovery and ANA intake remain open",
+  "next": "Education-first: improve project canvas device visuals and live manual call point/siren animations, terminal highlights and guided wiring. Age 14, minimal targeted checks per iteration; keep mandatory release gates and all existing gains. Other runtime, full/native, 25 ms and R27 original recovery remain open.",
   "preservation": {
     "archive": null,
     "sha256": null,
-    "locator": "139/139 candidate identities matched; two exact replacement carriers, previous anchors retained",
+    "locator": "140/140 candidate identities matched; three exact replacement carriers; previous anchors retained",
     "manifest": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/manifest.json",
     "manifestBlob": "d0915979c471d95ef024dc52e68fe559a8bf1f06",
     "anchors": [
@@ -258,16 +258,6 @@
         "path": "dist/security-studio-guided-ui.js",
         "sha": "518d7b2a2eeeb225948914e2bd38dc6ac4d3de64",
         "anchor": "docs/dts-integration/SEC/carriers/1155afa3a8d9aea6e924d9e53652690bb4e10a63/518d7b2a2eeeb225948914e2bd38dc6ac4d3de64.blob"
-      },
-      {
-        "path": "dist/security-studio-model.js",
-        "sha": "026418938ea06bcd465348c360e5cdf8c795524f",
-        "anchor": "docs/dts-integration/SEC/carriers/c19ec0b8d930c29b731ad1a0bb7fe907871c840b/026418938ea06bcd465348c360e5cdf8c795524f.blob"
-      },
-      {
-        "path": "dist/security-studio.js",
-        "sha": "a28021917f95d44ef52f40531a69d5e3add82419",
-        "anchor": "docs/dts-integration/SEC/carriers/ac9d8b3488cf5aab56faa6ae94718218c5f0c5d7/a28021917f95d44ef52f40531a69d5e3add82419.blob"
       },
       {
         "path": "dist/security-transfer-lab.js",
@@ -718,24 +708,44 @@
         "path": "tests/security-workshop-model-evidence-integrity.test.cjs",
         "sha": "84f6d5799e277a277e5bb48e588bcd9c520257d2",
         "anchor": "docs/dts-integration/SEC/carriers/40dc3428686c2faac60d569f7be294ec37959cf9/84f6d5799e277a277e5bb48e588bcd9c520257d2.blob"
+      },
+      {
+        "path": "dist/security-studio-model.js",
+        "sha": "e8ba2dbc4f499485513f6421fcd41fe08a86d095",
+        "anchor": "docs/dts-integration/SEC/carriers/a6fa83b80abd4927cce138793e63ae44fae7b9d2/e8ba2dbc4f499485513f6421fcd41fe08a86d095.blob"
+      },
+      {
+        "path": "dist/security-studio.js",
+        "sha": "5ae0b7aa301581ebaef61405d7fe5e62c69755ac",
+        "anchor": "docs/dts-integration/SEC/carriers/a6fa83b80abd4927cce138793e63ae44fae7b9d2/5ae0b7aa301581ebaef61405d7fe5e62c69755ac.blob"
+      },
+      {
+        "path": "dist/security-studio.html",
+        "sha": "a83ee924bce1d736a4c42d3ed27693a718ad8394",
+        "anchor": "docs/dts-integration/SEC/carriers/a6fa83b80abd4927cce138793e63ae44fae7b9d2/a83ee924bce1d736a4c42d3ed27693a718ad8394.blob"
       }
     ],
-    "readback": "Candidate tree identities verified; carrier and metadata remote readback required after publication.",
+    "readback": "Candidate identities checked; carrier readback required after metadata commit.",
     "retentionRisk": "Original dangling candidate and complete late R27 archive not guaranteed; reconstruct cumulative delta from pinned base and exact anchors.",
     "incrementalAnchors": [
       {
         "path": "dist/security-studio-model.js",
-        "sha": "026418938ea06bcd465348c360e5cdf8c795524f",
-        "anchor": "docs/dts-integration/SEC/carriers/c19ec0b8d930c29b731ad1a0bb7fe907871c840b/026418938ea06bcd465348c360e5cdf8c795524f.blob"
+        "sha": "e8ba2dbc4f499485513f6421fcd41fe08a86d095",
+        "anchor": "docs/dts-integration/SEC/carriers/a6fa83b80abd4927cce138793e63ae44fae7b9d2/e8ba2dbc4f499485513f6421fcd41fe08a86d095.blob"
       },
       {
-        "path": "tests/security-fire-managed-descriptor-performance.test.cjs",
-        "sha": "89ada78b5d2e97983b1778d9cac0d48cc2b3ceba",
-        "anchor": "docs/dts-integration/SEC/carriers/c19ec0b8d930c29b731ad1a0bb7fe907871c840b/89ada78b5d2e97983b1778d9cac0d48cc2b3ceba.blob"
+        "path": "dist/security-studio.js",
+        "sha": "5ae0b7aa301581ebaef61405d7fe5e62c69755ac",
+        "anchor": "docs/dts-integration/SEC/carriers/a6fa83b80abd4927cce138793e63ae44fae7b9d2/5ae0b7aa301581ebaef61405d7fe5e62c69755ac.blob"
+      },
+      {
+        "path": "dist/security-studio.html",
+        "sha": "a83ee924bce1d736a4c42d3ed27693a718ad8394",
+        "anchor": "docs/dts-integration/SEC/carriers/a6fa83b80abd4927cce138793e63ae44fae7b9d2/a83ee924bce1d736a4c42d3ed27693a718ad8394.blob"
       }
     ]
   },
-  "incrementalDeltaCount": 2,
-  "previousCandidate": "bba36577793228ca8ac588e916dae154c9ea53b7",
+  "incrementalDeltaCount": 3,
+  "previousCandidate": "c19ec0b8d930c29b731ad1a0bb7fe907871c840b",
   "previousReceivedIn": null
 }
