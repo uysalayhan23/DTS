@@ -4,26 +4,26 @@
   "owner": "Sensör mühendisliği, deneyler, modeller, CGI",
   "status": "ADAY",
   "candidate": {
-    "commit": "5c0988b703cf5012363c41d41dac9c3394d69e97",
-    "tree": "5981f58337a234c35ed698a05d56f2798ef3717d",
-    "parent": "5810e7a423065ac25a4b25b0789d094c25d0b97d"
+    "commit": "23946b5f7db41a580f83e067c0ef5e7eb53a65b5",
+    "tree": "2bd5f201dd3a1f5699b1b83635ca5ff68dc925a9",
+    "parent": "5c0988b703cf5012363c41d41dac9c3394d69e97"
   },
   "base": {
-    "commit": "b4e5e384d8fbeb0c33030300fb75476a2c97a8d7",
-    "tree": "9cc1cb5dc52b3525b0ec9f841b3b9116c07909d6"
+    "commit": "5810e7a423065ac25a4b25b0789d094c25d0b97d",
+    "tree": "b3ada81d7c17e3211c9a1b8002c53440ac7700c5"
   },
-  "previousCandidate": "5810e7a423065ac25a4b25b0789d094c25d0b97d",
-  "previousHistory": "docs/dts-integration/SEN/history/5810e7a423065ac25a4b25b0789d094c25d0b97d.json",
-  "history": "docs/dts-integration/SEN/history/5c0988b703cf5012363c41d41dac9c3394d69e97.json",
-  "historyBlob": "da8822906399512bd4e1da729e5c661f34b059c2",
+  "previousCandidate": "5c0988b703cf5012363c41d41dac9c3394d69e97",
+  "previousHistory": "docs/dts-integration/SEN/history/5c0988b703cf5012363c41d41dac9c3394d69e97.json",
+  "history": "docs/dts-integration/SEN/history/23946b5f7db41a580f83e067c0ef5e7eb53a65b5.json",
+  "historyBlob": "beb5eb7d3fbaf92581f2a2e97a933e4a497f7ab1",
   "deltaCount": 2,
-  "deltaBlob": "f398a9bf1631d77484e09751139a966062da6fc3",
+  "deltaBlob": "987e350889d03bd5ac4c9f64ac0b998633b5450b",
   "cumulativePendingCount": 2,
-  "receivedPreviousIn": "3f292937cb8b6fe373e6063578d3044c0b922e1b",
-  "scope": "V164 capture Object.create, 28004/28004 V8, six historical records, 97 remaining",
+  "receivedPreviousIn": "f592cbe2fe4d8ca878eccd8efd3b681ae2e52399",
+  "scope": "V165 capture defineProperty, 28014/28014 V8, six historical records, 91 remaining, ANA V163 exact",
   "preservation": {
-    "manifest": "docs/dts-integration/SEN/carriers/5c0988b703cf5012363c41d41dac9c3394d69e97/manifest.json",
-    "manifestBlob": "f398a9bf1631d77484e09751139a966062da6fc3",
+    "manifest": "docs/dts-integration/SEN/carriers/23946b5f7db41a580f83e067c0ef5e7eb53a65b5/manifest.json",
+    "manifestBlob": "987e350889d03bd5ac4c9f64ac0b998633b5450b",
     "historicalCarrier": "docs/dts-integration/SEN/carriers/v48-original-html-recovery/manifest.json",
     "historicalCarrierBlob": "baed38b0a517acb1afc6141d3b612d599c551544",
     "v46Archive": "DTS-SEN-V46-Gecmis-Kazanimlar-Kurtarma.zip",
@@ -31,8 +31,8 @@
     "v46Readback": "NOT_VERIFIED",
     "sourceManifest": "docs/sen-recovery/candidates/r68-r16/manifest.json",
     "sourceManifestBlob": "4449627aedcd25db80687b264ee0ae2b1b5d48bc",
-    "previousManifest": "docs/dts-integration/SEN/carriers/5810e7a423065ac25a4b25b0789d094c25d0b97d/manifest.json",
-    "previousManifestBlob": "b4f14f0144e5b04aef6a086154e4fb3c90a8ddcf",
+    "previousManifest": "docs/dts-integration/SEN/carriers/5c0988b703cf5012363c41d41dac9c3394d69e97/manifest.json",
+    "previousManifestBlob": "f398a9bf1631d77484e09751139a966062da6fc3",
     "physicalRecovery": {
       "name": "DTS-SEN-V157-Fiziksel-Kurtarma.zip",
       "attachmentId": "file_000000003cb482108c4f9d00103d70ed",
@@ -43,25 +43,25 @@
       "library": "BLOCKED:10396 bytes short",
       "exactNewGitBlob": 2
     },
-    "sourceSha256": "d177c829ed2bcb8f5f2ffd3587dcf4a04921c1aeaec3685efac636612d3840cb",
-    "testSha256": "7ff0bbeae472a5b2c97d88b29d4feb5e1fc1c1f5a87d5a123ceb8207e6104885",
+    "sourceSha256": "da5369f84e363db194eef159dcb3ffa8e6451a52999cfe4e39cc6af908e6f3e5",
+    "testSha256": "8877350ac4690cfba5e46ad6d74a0058ff4ca92ef7d5ff1420c5d05d4dcd7efc",
     "physicalRecoveryLatest": {
-      "manifest": "docs/dts-integration/SEN/carriers/5c0988b703cf5012363c41d41dac9c3394d69e97/manifest.json",
+      "manifest": "docs/dts-integration/SEN/carriers/23946b5f7db41a580f83e067c0ef5e7eb53a65b5/manifest.json",
       "records": 6,
-      "bytes": 94225,
-      "remaining": 97,
+      "bytes": 411296,
+      "remaining": 91,
       "storage": "Git immutable carrier",
       "library": "PENDING"
     }
   },
   "openGates": [
-    "97 historical records remain; six exact original Git blobs recovered, shared runtime not activated.",
+    "91 historical records remain; six exact original Git blobs recovered, shared runtime not activated.",
     "Coordinated Proxy/ABA, arbitrary global tampering, compromised initial builtins and final observation remain open.",
     "R23 native Node/Windows/Edge and full product gate not run; 12 scoped V8 suites passed.",
-    "ANA V159 actual 2/2 exact observed; V160–V164 pending two paths; no ANA writes.",
-    "Library V154–V164 pending, quota not retested, no deletions."
+    "ANA V163 actual 2/2 exact observed; V164–V165 pending two paths; no ANA writes.",
+    "Library V154–V165 pending, quota not retested, no deletions."
   ],
-  "next": "V165 actual runtime, 97 remaining physical recovery, ABA, native, ANA, Library; LOCKED.",
+  "next": "V166 actual runtime, 91 remaining physical recovery, ABA, native, ANA, Library; LOCKED.",
   "incrementalDeltaCount": 2,
   "policy": {
     "note": "NİHAİ LOCKED governs; historical V1.1 superseded, not active.",
