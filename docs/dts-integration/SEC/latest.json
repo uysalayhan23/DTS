@@ -4,23 +4,23 @@
   "owner": "Güvenlik sistemleri akademisi ve runtime",
   "status": "ADAY",
   "candidate": {
-    "commit": "19c6c43261254794a9b78d66bab4725f78633ca8",
-    "tree": "0b7656762c679bda8bfbc6368a6b49fcf5e9d77b",
-    "parent": "d6faff680053d8447a6768bd6d1eee4f41770339"
+    "commit": "46bd71f0ca36f5c02953a230f17aa81e9ddef80f",
+    "tree": "f298dfe580e24955dc4b1e7dc8e9c14ea15a1c33",
+    "parent": "19c6c43261254794a9b78d66bab4725f78633ca8"
   },
-  "history": "docs/dts-integration/SEC/history/19c6c43261254794a9b78d66bab4725f78633ca8.json",
-  "historyBlob": "987135c0aded1ea85f4c36436495962fa80f8980",
+  "history": "docs/dts-integration/SEC/history/46bd71f0ca36f5c02953a230f17aa81e9ddef80f.json",
+  "historyBlob": "58ff098c54baa0376cc1122a0dadb6806ce3b20d",
   "deltaCount": 145,
   "base": {
     "commit": "762ba4eb1320c2cb7872257cf711b033be85d235",
     "tree": "8b752f592dccf10530cbe4873db30c9eff61c26d"
   },
   "receivedIn": null,
-  "next": "Existing SEC: improve existing panel and transducer 3D educational render quality and model-derived motion; preserve ten rules, no new lab, native/full acceptance open.",
+  "next": "Existing SEC: improve keypad and live educational connection/state visuals, existing 3D materials and model-derived motion; preserve ten rules, no new lab, native/full acceptance open.",
   "preservation": {
     "archive": null,
     "sha256": null,
-    "locator": "Prior cumulative anchors retained; one exact replacement carrier. Earlier unaffected anchors not reread in this turn.",
+    "locator": "Prior cumulative anchors retained; two exact replacement carriers. Earlier unaffected anchors not reread in this turn.",
     "manifest": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/manifest.json",
     "manifestBlob": "d0915979c471d95ef024dc52e68fe559a8bf1f06",
     "anchors": [
@@ -100,11 +100,6 @@
         "anchor": "docs/dts-integration/SEC/carriers/3bb433c6d93d6e947b8b82e7ff397cd0fcb69d3d/47fe7298e7f403e7c5fa926e356b80c855c4c003.blob"
       },
       {
-        "path": "dist/security-academy-panel-modules-3d.js",
-        "sha": "8c005c08117f9d30fbbf0a3e959446afc23f2caf",
-        "anchor": "docs/dts-integration/SEC/carriers/a9caba46b3ebea6b5eeab02bb5847b532f3be318/8c005c08117f9d30fbbf0a3e959446afc23f2caf.blob"
-      },
-      {
         "path": "dist/security-academy-pir-cutaway.js",
         "sha": "0a71ff29262566d8d8261acb9855ad98d46c1205",
         "anchor": "docs/dts-integration/SEC/carriers/5205333b963e54e45d406ca7cb96c294d4478f95/0a71ff29262566d8d8261acb9855ad98d46c1205.blob"
@@ -133,11 +128,6 @@
         "path": "dist/security-academy-teaching.js",
         "sha": "ccb0055947dd2b6f3810066eadaaf359f56bb628",
         "anchor": "docs/dts-integration/SEC/carriers/e416d7b19a4eb6df22ff06f3d9191411fe0964f9/ccb0055947dd2b6f3810066eadaaf359f56bb628.blob"
-      },
-      {
-        "path": "dist/security-academy-transducer-3d.js",
-        "sha": "ff948c41508f78c99b2ef5deae406d81e00b7e37",
-        "anchor": "docs/dts-integration/SEC/carriers/a9caba46b3ebea6b5eeab02bb5847b532f3be318/ff948c41508f78c99b2ef5deae406d81e00b7e37.blob"
       },
       {
         "path": "dist/security-academy.html",
@@ -748,6 +738,16 @@
         "path": "dist/security-academy-sensor-3d.js",
         "sha": "e506b063b657c2e3dae0d7cbff74b87a3b96b6f4",
         "anchor": "docs/dts-integration/SEC/carriers/19c6c43261254794a9b78d66bab4725f78633ca8/e506b063b657c2e3dae0d7cbff74b87a3b96b6f4.blob"
+      },
+      {
+        "path": "dist/security-academy-panel-modules-3d.js",
+        "sha": "d0ece0301d372b16def45ddd06992106385dd198",
+        "anchor": "docs/dts-integration/SEC/carriers/46bd71f0ca36f5c02953a230f17aa81e9ddef80f/d0ece0301d372b16def45ddd06992106385dd198.blob"
+      },
+      {
+        "path": "dist/security-academy-transducer-3d.js",
+        "sha": "6c622f7ddfb30a8a871bb3fab0c5f285bc399fc5",
+        "anchor": "docs/dts-integration/SEC/carriers/46bd71f0ca36f5c02953a230f17aa81e9ddef80f/6c622f7ddfb30a8a871bb3fab0c5f285bc399fc5.blob"
       }
     ],
     "readback": "Candidate identities checked; carrier readback required after metadata commit.",
@@ -775,7 +775,7 @@
       }
     ]
   },
-  "incrementalDeltaCount": 1,
-  "previousCandidate": "d6faff680053d8447a6768bd6d1eee4f41770339",
+  "incrementalDeltaCount": 2,
+  "previousCandidate": "19c6c43261254794a9b78d66bab4725f78633ca8",
   "previousReceivedIn": null
 }
