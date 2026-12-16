@@ -1,0 +1,289 @@
+{
+  "schema": "dts-sen-carrier-v1",
+  "candidate": {
+    "commit": "0486b0f720cca882fa7e31b0e553c25df7f9860c",
+    "tree": "9e8a287e242b6afddd60ade9c7606c47fac0e2ba",
+    "parent": "23946b5f7db41a580f83e067c0ef5e7eb53a65b5"
+  },
+  "base": {
+    "commit": "5810e7a423065ac25a4b25b0789d094c25d0b97d",
+    "tree": "b3ada81d7c17e3211c9a1b8002c53440ac7700c5"
+  },
+  "entries": [
+    {
+      "path": "dist/sensor-lab-sen14r23-model.js",
+      "before": {
+        "sha": "c91e0925f32f34964e07d62e28a7505a0460cae2",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "3b1b1bf86b97046fe601d1796b94f22a2ac195be",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anchor": "docs/dts-integration/SEN/carriers/0486b0f720cca882fa7e31b0e553c25df7f9860c/3b1b1bf86b97046fe601d1796b94f22a2ac195be.blob",
+      "sha256": "1341a27d828cd4be34bb8b5f50c0ea468294f79dbbfc1dd51013edd8a47cd6c4"
+    },
+    {
+      "path": "tests/sensor-lab-sen14r23-subsequent-ownership.test.cjs",
+      "before": {
+        "sha": "320d61656b60f1d63f1d93f02da7a454fd9615a8",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "bb512cd9a25080c4b3934d10191179de29638ba7",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anchor": "docs/dts-integration/SEN/carriers/0486b0f720cca882fa7e31b0e553c25df7f9860c/bb512cd9a25080c4b3934d10191179de29638ba7.blob",
+      "sha256": "9ea4f3b75e340aa817adbac8af4d63036d010c5316fdb52d833d4402c0bed995"
+    }
+  ],
+  "incremental": [
+    {
+      "path": "dist/sensor-lab-sen14r23-model.js",
+      "before": {
+        "sha": "93cb74c3a8163fdac7daefde9205f8e519d0a197",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "3b1b1bf86b97046fe601d1796b94f22a2ac195be",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anchor": "docs/dts-integration/SEN/carriers/0486b0f720cca882fa7e31b0e553c25df7f9860c/3b1b1bf86b97046fe601d1796b94f22a2ac195be.blob",
+      "sha256": "1341a27d828cd4be34bb8b5f50c0ea468294f79dbbfc1dd51013edd8a47cd6c4"
+    },
+    {
+      "path": "tests/sensor-lab-sen14r23-subsequent-ownership.test.cjs",
+      "before": {
+        "sha": "0f9dba06b1b3308ee28ed15be5faf12b3b188510",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "bb512cd9a25080c4b3934d10191179de29638ba7",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anchor": "docs/dts-integration/SEN/carriers/0486b0f720cca882fa7e31b0e553c25df7f9860c/bb512cd9a25080c4b3934d10191179de29638ba7.blob",
+      "sha256": "9ea4f3b75e340aa817adbac8af4d63036d010c5316fdb52d833d4402c0bed995"
+    }
+  ],
+  "incrementalCount": 2,
+  "cumulativePendingCount": 2,
+  "previousReceipt": "5810e7a423065ac25a4b25b0789d094c25d0b97d",
+  "pendingBase": {
+    "commit": "5810e7a423065ac25a4b25b0789d094c25d0b97d",
+    "tree": "b3ada81d7c17e3211c9a1b8002c53440ac7700c5"
+  },
+  "previousManifest": "docs/dts-integration/SEN/carriers/23946b5f7db41a580f83e067c0ef5e7eb53a65b5/manifest.json",
+  "anaIntake": {
+    "candidate": "582bfc05dcf4803e2fcf4b8d7dd3e623d7d9a00f",
+    "receipt": "5810e7a423065ac25a4b25b0789d094c25d0b97d",
+    "previousExact": 2,
+    "exact": 0,
+    "total": 2,
+    "actual": [
+      {
+        "path": "dist/sensor-lab-sen14r23-model.js",
+        "sha": "c91e0925f32f34964e07d62e28a7505a0460cae2"
+      },
+      {
+        "path": "tests/sensor-lab-sen14r23-subsequent-ownership.test.cjs",
+        "sha": "320d61656b60f1d63f1d93f02da7a454fd9615a8"
+      }
+    ],
+    "status": "PREVIOUS_RECEIPT_RECONCILED_NEW_DELTA_PENDING",
+    "deliveryObservedCandidate": "f07d63e13db75e4b32d52281e48f88e95d5829ac",
+    "deliveryObservedReceipt": "5810e7a423065ac25a4b25b0789d094c25d0b97d",
+    "note": "V163 exact 2/2, V164–V166 delta pending"
+  },
+  "policy": {
+    "note": "NİHAİ LOCKED governs; historical V1.1 superseded, not active.",
+    "sha256": "33410d52eb6ae24d4633322521d34d70c772e3b09e8c2f8ba1ecdac3bbe3ea57",
+    "bytes": 13833
+  },
+  "verification": {
+    "method": "V8 isolated exact sources; original suites synthetic fs/path/assert/DOM adapters; not native",
+    "suites": [
+      {
+        "path": "tests/sensor-lab-sen14r23-subsequent-ownership.test.cjs",
+        "checks": 774,
+        "pass": 774
+      },
+      {
+        "path": "tests/sensor-lab-sen14r23-late-numeric-replay.test.cjs",
+        "checks": 62,
+        "pass": 62
+      },
+      {
+        "path": "tests/sensor-lab-sen14r23-terminal-ui-collision.test.cjs",
+        "checks": 48,
+        "pass": 48
+      },
+      {
+        "path": "tests/sensor-lab-sen14r23-post-decision-evidence.test.cjs",
+        "checks": 32,
+        "pass": 32
+      },
+      {
+        "path": "tests/sensor-lab-sen14r23-terminal-chronology.test.cjs",
+        "checks": 128,
+        "pass": 128
+      },
+      {
+        "path": "tests/sensor-lab-sen14r23-variant-integrity.test.cjs",
+        "checks": 36,
+        "pass": 36
+      },
+      {
+        "path": "tests/sensor-lab-sen14r23-source-metadata.test.cjs",
+        "checks": 246,
+        "pass": 246
+      },
+      {
+        "path": "tests/sensor-lab-sen14r23-structure-guard.test.cjs",
+        "checks": 290,
+        "pass": 290
+      },
+      {
+        "path": "tests/sensor-lab-sen14r23-evidence-integrity.test.cjs",
+        "checks": 4306,
+        "pass": 4306
+      },
+      {
+        "path": "tests/sensor-lab-sen14r23-packet-input.test.cjs",
+        "checks": 2237,
+        "pass": 2237
+      },
+      {
+        "path": "tests/sensor-lab-sen14r23-schedule-ownership.test.cjs",
+        "checks": 11330,
+        "pass": 11330
+      },
+      {
+        "path": "tests/sensor-lab-sen14r23-source-evidence.test.cjs",
+        "checks": 8535,
+        "pass": 8535
+      }
+    ],
+    "total": 28024,
+    "newAssertions": 10,
+    "redGreen": {
+      "v165": "RED assertion 384 genuinely frozen replay parameters",
+      "v166": "774/774; capture Object.isFrozen at initialization, genuine frozen replay parameters and verified terminal replay"
+    },
+    "recovery": {
+      "previousHistorical": 2807,
+      "newPhysical": 9,
+      "cumulative": 2816,
+      "target": 2898,
+      "remaining": 82,
+      "bytes": 80767,
+      "queueBlob": "d0b155a24f1ca19c76b105da4e862aacc34d6ee1",
+      "newRecords": [
+        {
+          "path": "docs/dts-recovery/candidates/energy38-r2/energy37r9-scan.js.txt",
+          "sha": "86ec10203fce5f755133ea2749b47b74a3b53014",
+          "bytes": 20555,
+          "sha256": "b8b9a5f89589fbbd5cca9d676fc7b6db3e9929eff9f054711c90d4f2fb442e1b",
+          "anchor": "docs/dts-integration/SEN/carriers/0486b0f720cca882fa7e31b0e553c25df7f9860c/physical/86ec10203fce5f755133ea2749b47b74a3b53014.blob",
+          "mode": "100644",
+          "type": "blob"
+        },
+        {
+          "path": "docs/dts-recovery/candidates/energy38-r2/evidence.json",
+          "sha": "c9eadc03ca4166a28c24c84c890abf76fb004e75",
+          "bytes": 1792,
+          "sha256": "714efe134058f7f04a3396a2396e90d07d15329f5fb999ca6f931fd6e8a5cf9b",
+          "anchor": "docs/dts-integration/SEN/carriers/0486b0f720cca882fa7e31b0e553c25df7f9860c/physical/c9eadc03ca4166a28c24c84c890abf76fb004e75.blob",
+          "mode": "100644",
+          "type": "blob"
+        },
+        {
+          "path": "docs/dts-recovery/candidates/energy38-r2/trace-test.cjs.txt",
+          "sha": "0817c3a431c290af972a3b2032899ca9b3737d53",
+          "bytes": 2131,
+          "sha256": "efedd460b6220fa08abdc8217f3b916cab8943938217ce000a0af45a41811345",
+          "anchor": "docs/dts-integration/SEN/carriers/0486b0f720cca882fa7e31b0e553c25df7f9860c/physical/0817c3a431c290af972a3b2032899ca9b3737d53.blob",
+          "mode": "100644",
+          "type": "blob"
+        },
+        {
+          "path": "docs/dts-recovery/candidates/energy38-r3/energy37r9-scan.js.txt",
+          "sha": "a60f8284d0b2d96cc80442cac83f7838e7a25a0e",
+          "bytes": 20793,
+          "sha256": "a124ff394a7b87c5388fe00cc19c048dd895e63e93089e080a0dc2e1df7ef5a4",
+          "anchor": "docs/dts-integration/SEN/carriers/0486b0f720cca882fa7e31b0e553c25df7f9860c/physical/a60f8284d0b2d96cc80442cac83f7838e7a25a0e.blob",
+          "mode": "100644",
+          "type": "blob"
+        },
+        {
+          "path": "docs/dts-recovery/candidates/energy38-r3/evidence.json",
+          "sha": "9221137b6cf5eba506f68c8e1cb44cfee61220d4",
+          "bytes": 3648,
+          "sha256": "dd2cc35250a5aebfa0cdcacd6cb987a6aff3897b1ed5ea364e412bf56d873371",
+          "anchor": "docs/dts-integration/SEN/carriers/0486b0f720cca882fa7e31b0e553c25df7f9860c/physical/9221137b6cf5eba506f68c8e1cb44cfee61220d4.blob",
+          "mode": "100644",
+          "type": "blob"
+        },
+        {
+          "path": "docs/dts-recovery/candidates/energy38-r3/integration-test.cjs.txt",
+          "sha": "d400c2f0248c1a65fd760887957ce8c5c7717017",
+          "bytes": 2190,
+          "sha256": "6e5d43489ce378e402e9014059293a17396f4ca19eb9d77b92abbd220efe40e9",
+          "anchor": "docs/dts-integration/SEN/carriers/0486b0f720cca882fa7e31b0e553c25df7f9860c/physical/d400c2f0248c1a65fd760887957ce8c5c7717017.blob",
+          "mode": "100644",
+          "type": "blob"
+        },
+        {
+          "path": "docs/dts-recovery/candidates/energy38-r4/energy37r9-scan.js.txt",
+          "sha": "4cbdd46c97ab296ee4e27af9cd1a1eddf23bfaa7",
+          "bytes": 24110,
+          "sha256": "178b3ba9383bb63aeef660b1f54d0d660ed7af624a05b5003bac25d473bac21e",
+          "anchor": "docs/dts-integration/SEN/carriers/0486b0f720cca882fa7e31b0e553c25df7f9860c/physical/4cbdd46c97ab296ee4e27af9cd1a1eddf23bfaa7.blob",
+          "mode": "100644",
+          "type": "blob"
+        },
+        {
+          "path": "docs/dts-recovery/candidates/energy38-r4/evidence.json",
+          "sha": "c7fcc162420bd53812dbd2de3c3b47265d844257",
+          "bytes": 3358,
+          "sha256": "19882e55cd7d740737b7b1182e40a48681885be3978af9175c94a9e8f1e2163a",
+          "anchor": "docs/dts-integration/SEN/carriers/0486b0f720cca882fa7e31b0e553c25df7f9860c/physical/c7fcc162420bd53812dbd2de3c3b47265d844257.blob",
+          "mode": "100644",
+          "type": "blob"
+        },
+        {
+          "path": "docs/dts-recovery/candidates/energy38-r4/timing-test.cjs.txt",
+          "sha": "b94bb9c87a2ae6c008495949df02e0f3036072a3",
+          "bytes": 2190,
+          "sha256": "a68237f64aedf45fd33bcf1d005b137a28b455f8c80c73b0d071d0fac277a6c7",
+          "anchor": "docs/dts-integration/SEN/carriers/0486b0f720cca882fa7e31b0e553c25df7f9860c/physical/b94bb9c87a2ae6c008495949df02e0f3036072a3.blob",
+          "mode": "100644",
+          "type": "blob"
+        }
+      ]
+    },
+    "previousVerification": "docs/dts-integration/SEN/history/23946b5f7db41a580f83e067c0ef5e7eb53a65b5.json",
+    "limitations": [
+      "82 historical records remain; nine original blobs recovered; historical shared code not activated.",
+      "Coordinated Proxy/ABA, arbitrary global tampering, compromised initial builtins and final observation remain open.",
+      "R23 native Node/Windows/Edge and full product gate not run; 12 scoped V8 suites passed.",
+      "ANA V163 actual 2/2 exact observed; V164–V166 pending two paths; no ANA writes.",
+      "Library V154–V166 pending, quota not retested, no deletions."
+    ]
+  },
+  "openGates": [
+    "82 historical records remain; nine original blobs recovered; historical shared code not activated.",
+    "Coordinated Proxy/ABA, arbitrary global tampering, compromised initial builtins and final observation remain open.",
+    "R23 native Node/Windows/Edge and full product gate not run; 12 scoped V8 suites passed.",
+    "ANA V163 actual 2/2 exact observed; V164–V166 pending two paths; no ANA writes.",
+    "Library V154–V166 pending, quota not retested, no deletions."
+  ],
+  "next": "V167 actual runtime, 82 remaining physical recovery, ABA, native, ANA, Library; LOCKED."
+}

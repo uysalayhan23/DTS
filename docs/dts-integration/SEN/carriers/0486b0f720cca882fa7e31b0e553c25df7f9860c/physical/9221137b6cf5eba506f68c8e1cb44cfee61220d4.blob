@@ -1,0 +1,138 @@
+{
+  "scope": "Actual GitHub R4/R5/R8/R9 JavaScript modules loaded in isolated JS runtime; real advance() integration, not DOM/Node full regression",
+  "head": "3cc3bd591471091c28e2551ccf9a0d5cca03e8ab",
+  "baseBlobs": [
+    {
+      "path": "dist/energy37r4-loop.js",
+      "sha": "96b4c80d7b37d5e6f90ed94886b0ee2f46e44eec"
+    },
+    {
+      "path": "dist/energy37r5-control.js",
+      "sha": "89d25216a1bc95f2319d9511d8ae3f220516638d"
+    },
+    {
+      "path": "dist/energy37r8-clock.js",
+      "sha": "0b6f8c4480ce0312e23e845a10015092c5ba06e0"
+    },
+    {
+      "path": "dist/energy37r9-scan.js",
+      "sha": "85135fbd7c064bc0b4aeaca9e621de834e2af71d"
+    },
+    {
+      "path": "docs/dts-recovery/candidates/energy38-r2/energy37r9-scan.js.txt",
+      "sha": "86ec10203fce5f755133ea2749b47b74a3b53014"
+    }
+  ],
+  "before": [
+    {
+      "name": "actual ADC event survives repeated solve at t=0",
+      "pass": false,
+      "error": "Error: assertion"
+    },
+    {
+      "name": "actual delivery and PLC scan survive repeated solve at t=350",
+      "pass": false,
+      "error": "Error: assertion"
+    },
+    {
+      "name": "actual repeated solve does not integrate twice",
+      "pass": true
+    },
+    {
+      "name": "fault clears control and records current quality",
+      "pass": true
+    },
+    {
+      "name": "trace records distinct ADC packet PLC sequence numbers",
+      "pass": false,
+      "error": "Error: assertion"
+    },
+    {
+      "name": "trace preserves original consumed sample age",
+      "pass": false,
+      "error": "Error: assertion"
+    },
+    {
+      "name": "trace exposes missing data and latch after link loss",
+      "pass": false,
+      "error": "Error: assertion"
+    },
+    {
+      "name": "history cap remains 240",
+      "pass": true
+    }
+  ],
+  "prior": [
+    {
+      "name": "actual ADC event survives repeated solve at t=0",
+      "pass": true
+    },
+    {
+      "name": "actual delivery and PLC scan survive repeated solve at t=350",
+      "pass": true
+    },
+    {
+      "name": "actual repeated solve does not integrate twice",
+      "pass": true
+    },
+    {
+      "name": "fault clears control and records current quality",
+      "pass": true
+    },
+    {
+      "name": "trace records distinct ADC packet PLC sequence numbers",
+      "pass": false,
+      "error": "Error: assertion"
+    },
+    {
+      "name": "trace preserves original consumed sample age",
+      "pass": false,
+      "error": "Error: assertion"
+    },
+    {
+      "name": "trace exposes missing data and latch after link loss",
+      "pass": false,
+      "error": "Error: assertion"
+    },
+    {
+      "name": "history cap remains 240",
+      "pass": true
+    }
+  ],
+  "after": [
+    {
+      "name": "actual ADC event survives repeated solve at t=0",
+      "pass": true
+    },
+    {
+      "name": "actual delivery and PLC scan survive repeated solve at t=350",
+      "pass": true
+    },
+    {
+      "name": "actual repeated solve does not integrate twice",
+      "pass": true
+    },
+    {
+      "name": "fault clears control and records current quality",
+      "pass": true
+    },
+    {
+      "name": "trace records distinct ADC packet PLC sequence numbers",
+      "pass": true
+    },
+    {
+      "name": "trace preserves original consumed sample age",
+      "pass": true
+    },
+    {
+      "name": "trace exposes missing data and latch after link loss",
+      "pass": true
+    },
+    {
+      "name": "history cap remains 240",
+      "pass": true
+    }
+  ],
+  "activation": "candidate only",
+  "unresolved": "historical unpublished candidates and original archives not fully reconciled; browser and full regression NOT_RUN"
+}

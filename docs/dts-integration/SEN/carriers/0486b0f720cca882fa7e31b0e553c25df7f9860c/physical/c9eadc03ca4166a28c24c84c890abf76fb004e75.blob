@@ -1,0 +1,76 @@
+{
+  "scope": "isolated actual replacement helper executed in JS; full R9 advance/Node/browser/regression NOT_RUN",
+  "base": "67cec22c5ae0e5e9a88848824604704410ea646a",
+  "head": "024087bef24d75c57f2d03293d4dbf3e9ec40e8f",
+  "sourceBlob": "85135fbd7c064bc0b4aeaca9e621de834e2af71d",
+  "red": [
+    {
+      "name": "ADC marker survives duplicate time",
+      "pass": false
+    },
+    {
+      "name": "transfer marker survives duplicate time",
+      "pass": false
+    },
+    {
+      "name": "PLC marker survives duplicate time",
+      "pass": false
+    },
+    {
+      "name": "different events accumulate at same time",
+      "pass": false
+    },
+    {
+      "name": "latest quality and command retained",
+      "pass": true
+    },
+    {
+      "name": "markers never carry into next timestamp",
+      "pass": true
+    },
+    {
+      "name": "bounded history",
+      "pass": true
+    },
+    {
+      "name": "previous row object not mutated",
+      "pass": true
+    }
+  ],
+  "green": [
+    {
+      "name": "ADC marker survives duplicate time",
+      "pass": true
+    },
+    {
+      "name": "transfer marker survives duplicate time",
+      "pass": true
+    },
+    {
+      "name": "PLC marker survives duplicate time",
+      "pass": true
+    },
+    {
+      "name": "different events accumulate at same time",
+      "pass": true
+    },
+    {
+      "name": "latest quality and command retained",
+      "pass": true
+    },
+    {
+      "name": "markers never carry into next timestamp",
+      "pass": true
+    },
+    {
+      "name": "bounded history",
+      "pass": true
+    },
+    {
+      "name": "previous row object not mutated",
+      "pass": true
+    }
+  ],
+  "activation": "NOT_AUTHORIZED; candidate only",
+  "history": "unpublished candidates and R2/R3 original archives not fully reconciled"
+}
