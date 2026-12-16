@@ -1,0 +1,36 @@
+{
+  "candidate": {
+    "commit": "117cdcbe1056e2840fae7707bf2ffd4500d18d09",
+    "tree": "f94c5adfd0a44f1172ed2a6b754920101936508d",
+    "parent": "f75c07852f77de30f30497e2eb557900d086a60c"
+  },
+  "scope": [
+    {
+      "path": "dist/lab-k4/education/edu15-r12.html",
+      "before": {
+        "sha": "627a5375822c2a2f5e7520eea318565bc4dd148f",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "3100bb25b7295dd01f0e88f3d13ac860915622d5",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "carrier": "docs/dts-integration/LAB/carriers/117cdcbe1056e2840fae7707bf2ffd4500d18d09/3100bb25b7295dd01f0e88f3d13ac860915622d5.blob",
+      "anaStatus": "REVIEW_ANA_OVERLAY"
+    }
+  ],
+  "executedChecks": 231,
+  "markupChecks": 217,
+  "inlineScriptSyntax": 14,
+  "method": "V8 real SVG generation for 18 motor type/pole combinations; fixed housing fins and laminations, rotor shaft material, air gap, labels, original rotor structure, pole count and finite markup; 14 inline script compilation checks. No actual image raster or browser render.",
+  "anaReview": {
+    "commit": "fb7a998164413c8c7736acef96390e1f13d374fd",
+    "receivedLAB": "fef1eeb5882ecb3d74fac64561dd90f00fd0fae6",
+    "status": "REVIEW_PENDING",
+    "scope": "ANA current pointer and LAB receipt compared; new candidate receipt not established. No ANA-owned source or registry write."
+  },
+  "nativeFullCGI": "NOT_RUN",
+  "protocolBlob": "ffeb9f54ef49215c85fda98b6e2a6450e09262c1"
+}
