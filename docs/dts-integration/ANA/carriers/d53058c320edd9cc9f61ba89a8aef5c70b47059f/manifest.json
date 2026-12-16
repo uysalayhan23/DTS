@@ -1,0 +1,54 @@
+{
+  "schema": "dts-ana-candidate-delta-v1",
+  "lane": "ANA",
+  "candidate": {
+    "commit": "d53058c320edd9cc9f61ba89a8aef5c70b47059f",
+    "tree": "b750c5de113b6259ad49103bbb54b2be55e776ef",
+    "parent": "f0f0b5b3296f0c80171c0d408bc2c9c1c7f37725"
+  },
+  "source": "2ea68fb7be0b84637d2ecd6b15e7a794b85f6e72",
+  "previousSec": "836632a3b2166ce2d216d285e79cb3400cae348a",
+  "changes": [
+    {
+      "path": "dist/security-studio-model.js",
+      "before": "1fc32db3892ef52f8d9dab1e56a66b2250a4674d",
+      "after": "8b2c1406903252a2fce296866f7c97f1168372b5",
+      "mode": "100644",
+      "type": "blob",
+      "anchor": "docs/dts-integration/ANA/carriers/d53058c320edd9cc9f61ba89a8aef5c70b47059f/8b2c1406903252a2fce296866f7c97f1168372b5.blob"
+    },
+    {
+      "path": "tests/security-fire-managed-descriptor-performance.test.cjs",
+      "before": "dd53690a4e162af0293b81b44ca421865f217786",
+      "after": "58485fd91547b00ac3f452b4f47f4c89c133ae4c",
+      "mode": "100644",
+      "type": "blob",
+      "anchor": "docs/dts-integration/ANA/carriers/d53058c320edd9cc9f61ba89a8aef5c70b47059f/58485fd91547b00ac3f452b4f47f4c89c133ae4c.blob"
+    }
+  ],
+  "scope": "8 commit cumulative SEC intake, 2 exact replacements, 137 unchanged SEC paths, 139/139 specialist carriers verified on live tree; no conflicting shared changes.",
+  "evidence": {
+    "sec": {
+      "callbacks": 50,
+      "checks": 229,
+      "pass": 50,
+      "method": "V8 CommonJS node:test/assert adapter on actual ANA 746 candidate and five dependency/test sources; no native or full product credit"
+    },
+    "recovery": "139/139 exact specialist anchors confirmed. R27 late 444 source reconciliation and original voice/speaker remain open; no new historical recovery claim.",
+    "tutorial": {
+      "total": 77,
+      "prepared": 60,
+      "executed": 0,
+      "scope": "ordered source reads in 12-file batches; temporary Git blobs not guaranteed retained; last 17 source collection h2 protocol failure",
+      "chunks": [
+        "5b3e20debd25fda3220434c665574f986c7681e5",
+        "4dfbde0e2faca1fbe7c748e45c442079c746b22d",
+        "a561a7a9c0150533427efc17d8ec10a758df169d",
+        "1a9feb54b5dca25ae89c67f8ee3f25e799616b4d",
+        "563608bac3da31ad322ad66f44d7037c06817065"
+      ]
+    },
+    "release": "ANA 728 frozen release priority unchanged; full/native/check/package/CRC/Windows/Edge/CGI gates open."
+  },
+  "next": "ANA 747 SCALE cumulative exact intake and recovery; finish B115 ordered replay using 60 prepared layers and remaining 17; native/full release gates; ANA 728 priority; LOCKED."
+}
