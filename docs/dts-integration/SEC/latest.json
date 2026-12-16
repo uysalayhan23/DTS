@@ -4,19 +4,19 @@
   "owner": "Güvenlik sistemleri akademisi ve runtime",
   "status": "ADAY",
   "candidate": {
-    "commit": "724e26cabd589701a3ba432b34d2b8ccae7688f6",
-    "tree": "9fbef80830a7e53364b021343769b7337007baf2",
-    "parent": "8177775273adc6adff226f5ead41c4395792900b"
+    "commit": "955babdc80fa650e0b5c3b880141e7e18c27f023",
+    "tree": "8092fc1ae2c01b1ec5c40573e550f22d142549b4",
+    "parent": "724e26cabd589701a3ba432b34d2b8ccae7688f6"
   },
-  "history": "docs/dts-integration/SEC/history/724e26cabd589701a3ba432b34d2b8ccae7688f6.json",
-  "historyBlob": "de698cc1188d46d369b18998259364a722c81511",
+  "history": "docs/dts-integration/SEC/history/955babdc80fa650e0b5c3b880141e7e18c27f023.json",
+  "historyBlob": "8401494dd8632924664296b0df87d51867b7c970",
   "deltaCount": 145,
   "base": {
     "commit": "762ba4eb1320c2cb7872257cf711b033be85d235",
     "tree": "8b752f592dccf10530cbe4873db30c9eff61c26d"
   },
   "receivedIn": null,
-  "next": "Existing SEC: improve existing access equipment CGI materials and model-derived educational motion; preserve ten rules, no new lab, native/full acceptance open.",
+  "next": "Existing SEC: refine access and intrusion equipment CGI materials and model-derived educational motion; preserve ten rules, no new lab, native/full acceptance open.",
   "preservation": {
     "archive": null,
     "sha256": null,
@@ -705,11 +705,6 @@
         "anchor": "docs/dts-integration/SEC/carriers/0af9c5da12b89cb94ced2cc19cf8c75692d16827/aef61755c03c88244dee24ece9474c32a2728b4f.blob"
       },
       {
-        "path": "dist/security-access.css",
-        "sha": "fc24f60960440c41a320227061d146e5f9f78df0",
-        "anchor": "docs/dts-integration/SEC/carriers/eab5d6c3a8f71c2795829d0bc14fa34a3f270b0d/fc24f60960440c41a320227061d146e5f9f78df0.blob"
-      },
-      {
         "path": "dist/security-access.js",
         "sha": "702e5fc6ef807a810e4c2d93c849551c7e580bb0",
         "anchor": "docs/dts-integration/SEC/carriers/931c2a580b46a804f4d6d41ddd611beb930e25af/702e5fc6ef807a810e4c2d93c849551c7e580bb0.blob"
@@ -746,8 +741,13 @@
       },
       {
         "path": "dist/security-access-live-art.js",
-        "sha": "7b4acc79b9bd5b8e293835239c135640cb4540a7",
-        "anchor": "docs/dts-integration/SEC/carriers/724e26cabd589701a3ba432b34d2b8ccae7688f6/7b4acc79b9bd5b8e293835239c135640cb4540a7.blob"
+        "sha": "af2bde06ec2bdb87b9a94f2a50b1429f32522390",
+        "anchor": "docs/dts-integration/SEC/carriers/955babdc80fa650e0b5c3b880141e7e18c27f023/af2bde06ec2bdb87b9a94f2a50b1429f32522390.blob"
+      },
+      {
+        "path": "dist/security-access.css",
+        "sha": "acfbe804177c0bd9c3cd1e4b0c4c39f86fbe4ae3",
+        "anchor": "docs/dts-integration/SEC/carriers/955babdc80fa650e0b5c3b880141e7e18c27f023/acfbe804177c0bd9c3cd1e4b0c4c39f86fbe4ae3.blob"
       }
     ],
     "readback": "Candidate identities checked; carrier readback required after metadata commit.",
@@ -776,6 +776,6 @@
     ]
   },
   "incrementalDeltaCount": 2,
-  "previousCandidate": "8177775273adc6adff226f5ead41c4395792900b",
+  "previousCandidate": "724e26cabd589701a3ba432b34d2b8ccae7688f6",
   "previousReceivedIn": null
 }
