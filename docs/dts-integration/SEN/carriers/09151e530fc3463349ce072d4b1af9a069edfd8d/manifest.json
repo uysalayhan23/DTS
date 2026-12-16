@@ -1,0 +1,256 @@
+{
+  "schema": "dts-sen-carrier-v1",
+  "candidate": {
+    "commit": "09151e530fc3463349ce072d4b1af9a069edfd8d",
+    "tree": "93d69e7e7a4d6d3ea07bbb1b066809c544e64ae4",
+    "parent": "559a22231058468da9424e08a2dab385a448b2c4"
+  },
+  "base": {
+    "commit": "b4e5e384d8fbeb0c33030300fb75476a2c97a8d7",
+    "tree": "9cc1cb5dc52b3525b0ec9f841b3b9116c07909d6"
+  },
+  "entries": [
+    {
+      "path": "dist/sensor-lab-sen14r23-model.js",
+      "before": {
+        "sha": "522c9f88c97f350efa0e5ede56bd8416d576a5d4",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "bb2353905e7f0a01bc0fec49f4132e53fd4810c7",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anchor": "docs/dts-integration/SEN/carriers/09151e530fc3463349ce072d4b1af9a069edfd8d/bb2353905e7f0a01bc0fec49f4132e53fd4810c7.blob",
+      "sha256": "fb7edf7a24efb37df230a17deb15f6b7bc31da8f7a5bcbbc32e1b990bbe9fba6"
+    },
+    {
+      "path": "tests/sensor-lab-sen14r23-subsequent-ownership.test.cjs",
+      "before": {
+        "sha": "423cf4d8f74cd7786b2a3bc99a7d49f924dc8162",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "738b24ce8659d24c179a25d4c905e594e2430fe0",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anchor": "docs/dts-integration/SEN/carriers/09151e530fc3463349ce072d4b1af9a069edfd8d/738b24ce8659d24c179a25d4c905e594e2430fe0.blob",
+      "sha256": "9088995ae5cd2ef1794c5a7f58e14d29241f6bffef2cb704ef709703b181691e"
+    }
+  ],
+  "incremental": [
+    {
+      "path": "dist/sensor-lab-sen14r23-model.js",
+      "before": {
+        "sha": "4224e7d393756d765ea24c5e108887ec9cd5e4e9",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "bb2353905e7f0a01bc0fec49f4132e53fd4810c7",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anchor": "docs/dts-integration/SEN/carriers/09151e530fc3463349ce072d4b1af9a069edfd8d/bb2353905e7f0a01bc0fec49f4132e53fd4810c7.blob",
+      "sha256": "fb7edf7a24efb37df230a17deb15f6b7bc31da8f7a5bcbbc32e1b990bbe9fba6"
+    },
+    {
+      "path": "tests/sensor-lab-sen14r23-subsequent-ownership.test.cjs",
+      "before": {
+        "sha": "3c1372f6d50dff941373f87f54a14a6ad693161a",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "738b24ce8659d24c179a25d4c905e594e2430fe0",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "anchor": "docs/dts-integration/SEN/carriers/09151e530fc3463349ce072d4b1af9a069edfd8d/738b24ce8659d24c179a25d4c905e594e2430fe0.blob",
+      "sha256": "9088995ae5cd2ef1794c5a7f58e14d29241f6bffef2cb704ef709703b181691e"
+    }
+  ],
+  "incrementalCount": 2,
+  "cumulativePendingCount": 2,
+  "previousReceipt": "b4e5e384d8fbeb0c33030300fb75476a2c97a8d7",
+  "pendingBase": {
+    "commit": "b4e5e384d8fbeb0c33030300fb75476a2c97a8d7",
+    "tree": "9cc1cb5dc52b3525b0ec9f841b3b9116c07909d6"
+  },
+  "previousManifest": "docs/dts-integration/SEN/carriers/559a22231058468da9424e08a2dab385a448b2c4/manifest.json",
+  "anaIntake": {
+    "candidate": "3f292937cb8b6fe373e6063578d3044c0b922e1b",
+    "receipt": "b4e5e384d8fbeb0c33030300fb75476a2c97a8d7",
+    "previousExact": 2,
+    "exact": 0,
+    "total": 2,
+    "actual": [
+      {
+        "path": "dist/sensor-lab-sen14r23-model.js",
+        "sha": "522c9f88c97f350efa0e5ede56bd8416d576a5d4"
+      },
+      {
+        "path": "tests/sensor-lab-sen14r23-subsequent-ownership.test.cjs",
+        "sha": "423cf4d8f74cd7786b2a3bc99a7d49f924dc8162"
+      }
+    ],
+    "status": "PREVIOUS_RECEIPT_RECONCILED_NEW_DELTA_PENDING",
+    "deliveryObservedCandidate": "0435b3fe910b43b3c2970956a2541828c8d2d97e",
+    "deliveryObservedReceipt": "b4e5e384d8fbeb0c33030300fb75476a2c97a8d7",
+    "note": "V159 receipt confirmed with exact model and test; V160–V162 cumulative pending delta remains."
+  },
+  "policy": {
+    "note": "NİHAİ LOCKED governs; historical V1.1 superseded, not active.",
+    "sha256": "33410d52eb6ae24d4633322521d34d70c772e3b09e8c2f8ba1ecdac3bbe3ea57",
+    "bytes": 13833
+  },
+  "verification": {
+    "method": "V8 isolated exact sources; 12 original suites with synthetic fs/path/assert/DOM adapters; not native",
+    "suites": [
+      {
+        "path": "tests/sensor-lab-sen14r23-subsequent-ownership.test.cjs",
+        "checks": 728,
+        "pass": 728
+      },
+      {
+        "path": "tests/sensor-lab-sen14r23-late-numeric-replay.test.cjs",
+        "checks": 62,
+        "pass": 62
+      },
+      {
+        "path": "tests/sensor-lab-sen14r23-terminal-ui-collision.test.cjs",
+        "checks": 48,
+        "pass": 48
+      },
+      {
+        "path": "tests/sensor-lab-sen14r23-post-decision-evidence.test.cjs",
+        "checks": 32,
+        "pass": 32
+      },
+      {
+        "path": "tests/sensor-lab-sen14r23-terminal-chronology.test.cjs",
+        "checks": 128,
+        "pass": 128
+      },
+      {
+        "path": "tests/sensor-lab-sen14r23-variant-integrity.test.cjs",
+        "checks": 36,
+        "pass": 36
+      },
+      {
+        "path": "tests/sensor-lab-sen14r23-source-metadata.test.cjs",
+        "checks": 246,
+        "pass": 246
+      },
+      {
+        "path": "tests/sensor-lab-sen14r23-structure-guard.test.cjs",
+        "checks": 290,
+        "pass": 290
+      },
+      {
+        "path": "tests/sensor-lab-sen14r23-evidence-integrity.test.cjs",
+        "checks": 4306,
+        "pass": 4306
+      },
+      {
+        "path": "tests/sensor-lab-sen14r23-packet-input.test.cjs",
+        "checks": 2237,
+        "pass": 2237
+      },
+      {
+        "path": "tests/sensor-lab-sen14r23-schedule-ownership.test.cjs",
+        "checks": 11330,
+        "pass": 11330
+      },
+      {
+        "path": "tests/sensor-lab-sen14r23-source-evidence.test.cjs",
+        "checks": 8535,
+        "pass": 8535
+      }
+    ],
+    "total": 27978,
+    "newAssertions": 22,
+    "redGreen": {
+      "v161": "expanded suite fails at assertion 356: V162 run; isolated excerpt produces unfrozen root, packets, packet and status after freeze replacement",
+      "firstAttempt": "admission-only patch fails same run assertion; discarded",
+      "v162": "728/728 PASS; all 117 R23 freeze callsites use initial captured intrinsic",
+      "scope": "controlled replacement restored in finally; dependency internals not hardened"
+    },
+    "recovery": {
+      "previousHistorical": 2784,
+      "newPhysical": 5,
+      "cumulative": 2789,
+      "target": 2898,
+      "remaining": 109,
+      "bytes": 52899,
+      "queueBlob": "d0b155a24f1ca19c76b105da4e862aacc34d6ee1",
+      "newRecords": [
+        {
+          "path": "dist/energy37r4-loop.js",
+          "sha": "96b4c80d7b37d5e6f90ed94886b0ee2f46e44eec",
+          "bytes": 15524,
+          "sha256": "21790bf0713cffc4fb6debd69ef968ac6548279146487c818f47e79194e57178",
+          "anchor": "docs/dts-integration/SEN/carriers/09151e530fc3463349ce072d4b1af9a069edfd8d/physical/96b4c80d7b37d5e6f90ed94886b0ee2f46e44eec.blob",
+          "mode": "100644",
+          "type": "blob"
+        },
+        {
+          "path": "dist/energy37r5-control.js",
+          "sha": "89d25216a1bc95f2319d9511d8ae3f220516638d",
+          "bytes": 19302,
+          "sha256": "f8070f1bb384481c974f2fcbb929f9d391b6cc1c68b7bb8f180eeb242e58c991",
+          "anchor": "docs/dts-integration/SEN/carriers/09151e530fc3463349ce072d4b1af9a069edfd8d/physical/89d25216a1bc95f2319d9511d8ae3f220516638d.blob",
+          "mode": "100644",
+          "type": "blob"
+        },
+        {
+          "path": "tests/dts-energy37r4-loop.test.cjs",
+          "sha": "677f9b6746ceef0f6f5cdafc5f10a78f40096e0b",
+          "bytes": 5962,
+          "sha256": "720127b8a368eb78a4df25c2bb9a8d7205b24cd883089d8da60c624d90bd22f3",
+          "anchor": "docs/dts-integration/SEN/carriers/09151e530fc3463349ce072d4b1af9a069edfd8d/physical/677f9b6746ceef0f6f5cdafc5f10a78f40096e0b.blob",
+          "mode": "100644",
+          "type": "blob"
+        },
+        {
+          "path": "tests/dts-energy37r5-control.test.cjs",
+          "sha": "2b1f9e3e40b68ba8c119b44d5de07a75b0873bef",
+          "bytes": 7177,
+          "sha256": "c09d2b11a79df50c2d4d3e4dbb565c94485b1167ee9d97f3980c2ee2475bf978",
+          "anchor": "docs/dts-integration/SEN/carriers/09151e530fc3463349ce072d4b1af9a069edfd8d/physical/2b1f9e3e40b68ba8c119b44d5de07a75b0873bef.blob",
+          "mode": "100644",
+          "type": "blob"
+        },
+        {
+          "path": "tests/security-transfer-lab.test.cjs",
+          "sha": "f39250589d15655906717ef778413ab98eaf569e",
+          "bytes": 4934,
+          "sha256": "1a2c700c48e4a0bf6ff56c8d92b669279fa99980751d195283f0a27c1ef4a702",
+          "anchor": "docs/dts-integration/SEN/carriers/09151e530fc3463349ce072d4b1af9a069edfd8d/physical/f39250589d15655906717ef778413ab98eaf569e.blob",
+          "mode": "100644",
+          "type": "blob"
+        }
+      ],
+      "duplicateCheck": "V153 queue plus prior V154–V161 recovery identities excluded"
+    },
+    "previousVerification": "docs/dts-integration/SEN/history/559a22231058468da9424e08a2dab385a448b2c4.json",
+    "limitations": [
+      "109 historical physical records remain (2784 + five exact original Git blobs); shared runtime/test recovery only, not activated; Library quota previously reported, not retested.",
+      "Coordinated Proxy/ABA, final-observation and arbitrary global tampering remain open; V162 captures freeze throughout R23, not dependencies or compromised initial builtins.",
+      "R23 full native Node, Windows/Edge, product check/gate/package/CRC and publication not run in V162. All 12 scoped V8 suites passed.",
+      "ANA observed V159 receipt and source identities 2/2 exact; V160–V162 pending two paths. No ANA writes.",
+      "Library V154–V162 pending; no deletions; Git immutable carriers."
+    ]
+  },
+  "openGates": [
+    "109 historical physical records remain (2784 + five exact original Git blobs); shared runtime/test recovery only, not activated; Library quota previously reported, not retested.",
+    "Coordinated Proxy/ABA, final-observation and arbitrary global tampering remain open; V162 captures freeze throughout R23, not dependencies or compromised initial builtins.",
+    "R23 full native Node, Windows/Edge, product check/gate/package/CRC and publication not run in V162. All 12 scoped V8 suites passed.",
+    "ANA observed V159 receipt and source identities 2/2 exact; V160–V162 pending two paths. No ANA writes.",
+    "Library V154–V162 pending; no deletions; Git immutable carriers."
+  ],
+  "next": "V163 recover 109 remaining original records; real runtime development, ABA, R23 native, ANA V162 intake, Library delivery; LOCKED."
+}
