@@ -4,23 +4,23 @@
   "owner": "Güvenlik sistemleri akademisi ve runtime",
   "status": "ADAY",
   "candidate": {
-    "commit": "a6fa83b80abd4927cce138793e63ae44fae7b9d2",
-    "tree": "516eead4b405fc5e3fcbeeb17d88df7ae6b79028",
-    "parent": "c19ec0b8d930c29b731ad1a0bb7fe907871c840b"
+    "commit": "18c52058f56da87acf26c08e9d233d713ea5d1f7",
+    "tree": "f154f08e1c3d9b58dde242b60d02213f1c9867ce",
+    "parent": "a6fa83b80abd4927cce138793e63ae44fae7b9d2"
   },
-  "history": "docs/dts-integration/SEC/history/a6fa83b80abd4927cce138793e63ae44fae7b9d2.json",
-  "historyBlob": "3040d1190765ddf1a80f2fae31b11da64859357e",
-  "deltaCount": 140,
+  "history": "docs/dts-integration/SEC/history/18c52058f56da87acf26c08e9d233d713ea5d1f7.json",
+  "historyBlob": "cf3a8cacaa21aef1025066afc376e1aaad4fc96f",
+  "deltaCount": 141,
   "base": {
     "commit": "762ba4eb1320c2cb7872257cf711b033be85d235",
     "tree": "8b752f592dccf10530cbe4873db30c9eff61c26d"
   },
   "receivedIn": null,
-  "next": "Education-first: improve project canvas device visuals and live manual call point/siren animations, terminal highlights and guided wiring. Age 14, minimal targeted checks per iteration; keep mandatory release gates and all existing gains. Other runtime, full/native, 25 ms and R27 original recovery remain open.",
+  "next": "Existing labs only; no new laboratory, module, menu or unnecessary features. Next improve existing fire detector/base/panel visual terminal guidance and causal animation, age 14. Minimal necessary checks, preserve mandatory release gates and prior gains; full/native, 25 ms and R27 recovery open.",
   "preservation": {
     "archive": null,
     "sha256": null,
-    "locator": "140/140 candidate identities matched; three exact replacement carriers; previous anchors retained",
+    "locator": "141/141 candidate identities matched; four exact replacement carriers; previous anchors retained",
     "manifest": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/manifest.json",
     "manifestBlob": "d0915979c471d95ef024dc52e68fe559a8bf1f06",
     "anchors": [
@@ -170,11 +170,6 @@
         "anchor": "docs/dts-integration/SEC/carriers/73c8a720a2304e73f2f2a130cf11b00943e440f1/63647850f127965cb9dcc000e1b065bdd3df2ab5.blob"
       },
       {
-        "path": "dist/security-animation-teaching.js",
-        "sha": "725ae65ee9230cc298a2e33f02315c6e94ea58fc",
-        "anchor": "docs/dts-integration/SEC/carriers/eedefc6a62c9dc4fae29a1152b41b7291b73a15b/725ae65ee9230cc298a2e33f02315c6e94ea58fc.blob"
-      },
-      {
         "path": "dist/security-comparison-lab.js",
         "sha": "87e542227ba0ca768051a046d1d181a17289ef46",
         "anchor": "docs/dts-integration/SEC/carriers/40dc3428686c2faac60d569f7be294ec37959cf9/87e542227ba0ca768051a046d1d181a17289ef46.blob"
@@ -198,11 +193,6 @@
         "path": "dist/security-fire-education.js",
         "sha": "d6206497de8e8812c1638df416274244ec3a54e1",
         "anchor": "docs/dts-integration/SEC/carriers/1155afa3a8d9aea6e924d9e53652690bb4e10a63/d6206497de8e8812c1638df416274244ec3a54e1.blob"
-      },
-      {
-        "path": "dist/security-fire-live-art.js",
-        "sha": "051df444754dd0a7a13be7da04c268f1f5a00dfc",
-        "anchor": "docs/dts-integration/SEC/carriers/e5e2486a61ae90e311641b354efafb9a7b3964c7/051df444754dd0a7a13be7da04c268f1f5a00dfc.blob"
       },
       {
         "path": "dist/security-guided-experiment.js",
@@ -715,37 +705,57 @@
         "anchor": "docs/dts-integration/SEC/carriers/a6fa83b80abd4927cce138793e63ae44fae7b9d2/e8ba2dbc4f499485513f6421fcd41fe08a86d095.blob"
       },
       {
-        "path": "dist/security-studio.js",
-        "sha": "5ae0b7aa301581ebaef61405d7fe5e62c69755ac",
-        "anchor": "docs/dts-integration/SEC/carriers/a6fa83b80abd4927cce138793e63ae44fae7b9d2/5ae0b7aa301581ebaef61405d7fe5e62c69755ac.blob"
-      },
-      {
         "path": "dist/security-studio.html",
         "sha": "a83ee924bce1d736a4c42d3ed27693a718ad8394",
         "anchor": "docs/dts-integration/SEC/carriers/a6fa83b80abd4927cce138793e63ae44fae7b9d2/a83ee924bce1d736a4c42d3ed27693a718ad8394.blob"
+      },
+      {
+        "path": "dist/security-fire-live-art.js",
+        "sha": "75152d9aab8549a62a9b6a0a5944d4ff953e5cb2",
+        "anchor": "docs/dts-integration/SEC/carriers/18c52058f56da87acf26c08e9d233d713ea5d1f7/75152d9aab8549a62a9b6a0a5944d4ff953e5cb2.blob"
+      },
+      {
+        "path": "dist/security-studio.js",
+        "sha": "d5277b3209daadc6fc1fe3f7cfb8b3f190e3d3d1",
+        "anchor": "docs/dts-integration/SEC/carriers/18c52058f56da87acf26c08e9d233d713ea5d1f7/d5277b3209daadc6fc1fe3f7cfb8b3f190e3d3d1.blob"
+      },
+      {
+        "path": "dist/security-studio.css",
+        "sha": "cc5e44643d18d9f4501c1ee9b5e25bc12dd3243a",
+        "anchor": "docs/dts-integration/SEC/carriers/18c52058f56da87acf26c08e9d233d713ea5d1f7/cc5e44643d18d9f4501c1ee9b5e25bc12dd3243a.blob"
+      },
+      {
+        "path": "dist/security-animation-teaching.js",
+        "sha": "5a2e4c3d2b799574335154c926a870d58086e23d",
+        "anchor": "docs/dts-integration/SEC/carriers/18c52058f56da87acf26c08e9d233d713ea5d1f7/5a2e4c3d2b799574335154c926a870d58086e23d.blob"
       }
     ],
     "readback": "Candidate identities checked; carrier readback required after metadata commit.",
     "retentionRisk": "Original dangling candidate and complete late R27 archive not guaranteed; reconstruct cumulative delta from pinned base and exact anchors.",
     "incrementalAnchors": [
       {
-        "path": "dist/security-studio-model.js",
-        "sha": "e8ba2dbc4f499485513f6421fcd41fe08a86d095",
-        "anchor": "docs/dts-integration/SEC/carriers/a6fa83b80abd4927cce138793e63ae44fae7b9d2/e8ba2dbc4f499485513f6421fcd41fe08a86d095.blob"
+        "path": "dist/security-fire-live-art.js",
+        "sha": "75152d9aab8549a62a9b6a0a5944d4ff953e5cb2",
+        "anchor": "docs/dts-integration/SEC/carriers/18c52058f56da87acf26c08e9d233d713ea5d1f7/75152d9aab8549a62a9b6a0a5944d4ff953e5cb2.blob"
       },
       {
         "path": "dist/security-studio.js",
-        "sha": "5ae0b7aa301581ebaef61405d7fe5e62c69755ac",
-        "anchor": "docs/dts-integration/SEC/carriers/a6fa83b80abd4927cce138793e63ae44fae7b9d2/5ae0b7aa301581ebaef61405d7fe5e62c69755ac.blob"
+        "sha": "d5277b3209daadc6fc1fe3f7cfb8b3f190e3d3d1",
+        "anchor": "docs/dts-integration/SEC/carriers/18c52058f56da87acf26c08e9d233d713ea5d1f7/d5277b3209daadc6fc1fe3f7cfb8b3f190e3d3d1.blob"
       },
       {
-        "path": "dist/security-studio.html",
-        "sha": "a83ee924bce1d736a4c42d3ed27693a718ad8394",
-        "anchor": "docs/dts-integration/SEC/carriers/a6fa83b80abd4927cce138793e63ae44fae7b9d2/a83ee924bce1d736a4c42d3ed27693a718ad8394.blob"
+        "path": "dist/security-studio.css",
+        "sha": "cc5e44643d18d9f4501c1ee9b5e25bc12dd3243a",
+        "anchor": "docs/dts-integration/SEC/carriers/18c52058f56da87acf26c08e9d233d713ea5d1f7/cc5e44643d18d9f4501c1ee9b5e25bc12dd3243a.blob"
+      },
+      {
+        "path": "dist/security-animation-teaching.js",
+        "sha": "5a2e4c3d2b799574335154c926a870d58086e23d",
+        "anchor": "docs/dts-integration/SEC/carriers/18c52058f56da87acf26c08e9d233d713ea5d1f7/5a2e4c3d2b799574335154c926a870d58086e23d.blob"
       }
     ]
   },
-  "incrementalDeltaCount": 3,
-  "previousCandidate": "c19ec0b8d930c29b731ad1a0bb7fe907871c840b",
+  "incrementalDeltaCount": 4,
+  "previousCandidate": "a6fa83b80abd4927cce138793e63ae44fae7b9d2",
   "previousReceivedIn": null
 }
