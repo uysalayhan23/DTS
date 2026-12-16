@@ -4,26 +4,26 @@
   "owner": "Sensör mühendisliği, deneyler, modeller, CGI",
   "status": "ADAY",
   "candidate": {
-    "commit": "8650c9033306068f4d24f3a7de46674b6002f36b",
-    "tree": "bbc81b428b1652dd0cb06dcc28095a3d6165ff1e",
-    "parent": "950ec2bf122b4ba8de0ac6500afccc8d88166178"
+    "commit": "3787e65a04061e5f35cf4fb4ed7216b4b07d09eb",
+    "tree": "e0a19c80108144e0c003f2756cdd4c57959cf861",
+    "parent": "8650c9033306068f4d24f3a7de46674b6002f36b"
   },
   "base": {
     "commit": "c08d2ceae65af5a23c3af31c1cb54bfb36efec41",
     "tree": "607dfcb28e81dfecf2a3114dd24bab8efaf04d79"
   },
-  "previousCandidate": "950ec2bf122b4ba8de0ac6500afccc8d88166178",
-  "previousHistory": "docs/dts-integration/SEN/history/950ec2bf122b4ba8de0ac6500afccc8d88166178.json",
-  "history": "docs/dts-integration/SEN/history/8650c9033306068f4d24f3a7de46674b6002f36b.json",
-  "historyBlob": "329798da06c4b011af51fe0d367ebb80825367d6",
+  "previousCandidate": "8650c9033306068f4d24f3a7de46674b6002f36b",
+  "previousHistory": "docs/dts-integration/SEN/history/8650c9033306068f4d24f3a7de46674b6002f36b.json",
+  "history": "docs/dts-integration/SEN/history/3787e65a04061e5f35cf4fb4ed7216b4b07d09eb.json",
+  "historyBlob": "32d0e4f76e093b4c2ff2c4284066e0b933dafcb6",
   "deltaCount": 3,
-  "deltaBlob": "59f9dd74bfca4a39eeaf387630deadf0bd89d4dc",
+  "deltaBlob": "6309d2e0d0854029855721e232f195019cb638fa",
   "cumulativePendingCount": 3,
   "receivedPreviousIn": "1b09534631d365dc739257abbca75e44949c70a7",
-  "scope": "V194 guided six-step voltage fault diagnosis, three existing sensors, 3184 scoped checks; original CAD open",
+  "scope": "V195 representative optical housing and lens/LED synchronized state, 3251 scoped checks; original CAD open",
   "preservation": {
-    "manifest": "docs/dts-integration/SEN/carriers/8650c9033306068f4d24f3a7de46674b6002f36b/manifest.json",
-    "manifestBlob": "59f9dd74bfca4a39eeaf387630deadf0bd89d4dc",
+    "manifest": "docs/dts-integration/SEN/carriers/3787e65a04061e5f35cf4fb4ed7216b4b07d09eb/manifest.json",
+    "manifestBlob": "6309d2e0d0854029855721e232f195019cb638fa",
     "historicalCarrier": "docs/dts-integration/SEN/carriers/v48-original-html-recovery/manifest.json",
     "historicalCarrierBlob": "baed38b0a517acb1afc6141d3b612d599c551544",
     "v46Archive": "DTS-SEN-V46-Gecmis-Kazanimlar-Kurtarma.zip",
@@ -31,8 +31,8 @@
     "v46Readback": "NOT_VERIFIED",
     "sourceManifest": "docs/sen-recovery/candidates/r68-r16/manifest.json",
     "sourceManifestBlob": "4449627aedcd25db80687b264ee0ae2b1b5d48bc",
-    "previousManifest": "docs/dts-integration/SEN/carriers/950ec2bf122b4ba8de0ac6500afccc8d88166178/manifest.json",
-    "previousManifestBlob": "a43f8dc418a7fa1220f428f4b880f56adf436e2a",
+    "previousManifest": "docs/dts-integration/SEN/carriers/8650c9033306068f4d24f3a7de46674b6002f36b/manifest.json",
+    "previousManifestBlob": "59f9dd74bfca4a39eeaf387630deadf0bd89d4dc",
     "physicalRecovery": {
       "name": "DTS-SEN-V157-Fiziksel-Kurtarma.zip",
       "attachmentId": "file_000000003cb482108c4f9d00103d70ed",
@@ -43,8 +43,8 @@
       "library": "BLOCKED:10396 bytes short",
       "exactNewGitBlob": 2
     },
-    "sourceSha256": "3f537a1d6ea2685f70c9a254873438e1341e1d4330c2e3a4aac326414c157a65",
-    "testSha256": "3db8ef26ce9389b6cba002b6742b72d7d52f5f1cfdea8d05bffcb220745ab10b",
+    "sourceSha256": "277d21a3e0ae00d8de1502272a99ac5c64197e8d2ea96e92c95f790dbf354b45",
+    "testSha256": "8718c5506f0576ffa03f61b38ba07c333f4ba0545bb5b5cc578a10704b90a953",
     "physicalRecoveryLatest": {
       "manifest": "docs/dts-integration/SEN/carriers/0486b0f720cca882fa7e31b0e553c25df7f9860c/manifest.json",
       "records": 9,
@@ -76,14 +76,14 @@
   },
   "openGates": [
     "82 historical records remain; prior carriers retained.",
-    "3184/3184 targeted synthetic DOM checks in JS harness; actual browser/full not run.",
-    "Three existing KI5082/O5P500/O5H500 exercises: six-step guided voltage diagnosis reuses selected meter, model-derived values and physical/schematic probe state; four fault configurations, manual selection, next-step cycling and context hints. Ideal teaching model; student and native acceptance open.",
-    "Original manufacturer CAD not acquired; earlier evidence retained, not revalidated this turn. Photorealism open; V194 prioritizes guided diagnosis rather than CGI.",
-    "ANA V194 intake pending; runtime not published.",
+    "3251/3251 targeted synthetic DOM checks in JS harness; actual browser/full not run.",
+    "Existing KI5082 and O5 optical exercises: housing surface shading, edge highlights, labels, lens bezel and reflection detail, explicit powered/LED/optic state attributes. Transmitter power and receiver output distinct. Representational SVG, not manufacturer CAD or photorealistic render. No native visual/student acceptance.",
+    "Original manufacturer CAD not acquired; earlier evidence retained, not revalidated this turn. Photorealism open.",
+    "ANA V195 intake pending; runtime not published.",
     "Library quota not retested."
   ],
-  "next": "V195: existing age-14 sensor exercises, verified CAD and visual fidelity, electrical connection/measurement and fault reasoning, synchronized animations; no new lab; both LOCKED standards.",
-  "incrementalDeltaCount": 3,
+  "next": "V196: existing age-14 sensor exercises, verified CAD and visual fidelity, electrical connection/measurement and fault reasoning, synchronized animations; no new lab; both LOCKED standards.",
+  "incrementalDeltaCount": 2,
   "policy": {
     "note": "NİHAİ LOCKED governs; historical V1.1 superseded, not active.",
     "sha256": "33410d52eb6ae24d4633322521d34d70c772e3b09e8c2f8ba1ecdac3bbe3ea57",
