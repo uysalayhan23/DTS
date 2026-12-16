@@ -4,26 +4,26 @@
   "owner": "Sensör mühendisliği, deneyler, modeller, CGI",
   "status": "ADAY",
   "candidate": {
-    "commit": "615554356e0895770d371ee3bca9d7554887d105",
-    "tree": "39e9060961c1a79882aef5f5d963aecff307bdc7",
-    "parent": "752679771085d261a8fd3121749d3c267674d8de"
+    "commit": "9b02d6b9dd168c6d28213cef1c312fbf6bdc3c2d",
+    "tree": "fb9bcca3051b3f91212cdba11a9e032c32b4f560",
+    "parent": "615554356e0895770d371ee3bca9d7554887d105"
   },
   "base": {
     "commit": "c08d2ceae65af5a23c3af31c1cb54bfb36efec41",
     "tree": "607dfcb28e81dfecf2a3114dd24bab8efaf04d79"
   },
-  "previousCandidate": "752679771085d261a8fd3121749d3c267674d8de",
-  "previousHistory": "docs/dts-integration/SEN/history/752679771085d261a8fd3121749d3c267674d8de.json",
-  "history": "docs/dts-integration/SEN/history/615554356e0895770d371ee3bca9d7554887d105.json",
-  "historyBlob": "a5c80a3c285876f17929ed264fb4235c635014c9",
+  "previousCandidate": "615554356e0895770d371ee3bca9d7554887d105",
+  "previousHistory": "docs/dts-integration/SEN/history/615554356e0895770d371ee3bca9d7554887d105.json",
+  "history": "docs/dts-integration/SEN/history/9b02d6b9dd168c6d28213cef1c312fbf6bdc3c2d.json",
+  "historyBlob": "0429e79978d69815f51615b186b2b40d5d1162c3",
   "deltaCount": 3,
-  "deltaBlob": "ade3b3ab6628d658c3ab45d3aa29637c41631c2b",
+  "deltaBlob": "f6b43c1e24067bdf467324e80a9264c5b56fb184",
   "cumulativePendingCount": 3,
   "receivedPreviousIn": "1b09534631d365dc739257abbca75e44949c70a7",
-  "scope": "V188 physical M12 probe correspondence, safe adapter teaching and optical lens frame, 1373 scoped checks; original CAD open",
+  "scope": "V189 EVC001 female socket and male pin/probe/fault parity, 1838 scoped checks; original CAD open",
   "preservation": {
-    "manifest": "docs/dts-integration/SEN/carriers/615554356e0895770d371ee3bca9d7554887d105/manifest.json",
-    "manifestBlob": "ade3b3ab6628d658c3ab45d3aa29637c41631c2b",
+    "manifest": "docs/dts-integration/SEN/carriers/9b02d6b9dd168c6d28213cef1c312fbf6bdc3c2d/manifest.json",
+    "manifestBlob": "f6b43c1e24067bdf467324e80a9264c5b56fb184",
     "historicalCarrier": "docs/dts-integration/SEN/carriers/v48-original-html-recovery/manifest.json",
     "historicalCarrierBlob": "baed38b0a517acb1afc6141d3b612d599c551544",
     "v46Archive": "DTS-SEN-V46-Gecmis-Kazanimlar-Kurtarma.zip",
@@ -31,8 +31,8 @@
     "v46Readback": "NOT_VERIFIED",
     "sourceManifest": "docs/sen-recovery/candidates/r68-r16/manifest.json",
     "sourceManifestBlob": "4449627aedcd25db80687b264ee0ae2b1b5d48bc",
-    "previousManifest": "docs/dts-integration/SEN/carriers/752679771085d261a8fd3121749d3c267674d8de/manifest.json",
-    "previousManifestBlob": "1a8d79c3414535d3659c2d8c53c45becc045262e",
+    "previousManifest": "docs/dts-integration/SEN/carriers/615554356e0895770d371ee3bca9d7554887d105/manifest.json",
+    "previousManifestBlob": "ade3b3ab6628d658c3ab45d3aa29637c41631c2b",
     "physicalRecovery": {
       "name": "DTS-SEN-V157-Fiziksel-Kurtarma.zip",
       "attachmentId": "file_000000003cb482108c4f9d00103d70ed",
@@ -43,8 +43,8 @@
       "library": "BLOCKED:10396 bytes short",
       "exactNewGitBlob": 2
     },
-    "sourceSha256": "31408605b713a90662b6038f51181c8b6b12e1f617aa81afe6228566592382ae",
-    "testSha256": "d53e4e3b03dbb240d91d52c4ddfd3e2d456dc87cf0374ffa7ead6367ae04b12b",
+    "sourceSha256": "18157858d3b52627b167b2ea3ffb77da99337d096e2ab8c85f1b5cc97d824357",
+    "testSha256": "34c0f3f3e0497cb13429e0fbae11a9f05c75632a0d4ed45abc807a153ad72ba7",
     "physicalRecoveryLatest": {
       "manifest": "docs/dts-integration/SEN/carriers/0486b0f720cca882fa7e31b0e553c25df7f9860c/manifest.json",
       "records": 9,
@@ -76,13 +76,13 @@
   },
   "openGates": [
     "82 historical records remain; prior carriers retained.",
-    "1373/1373 targeted synthetic DOM checks in JS harness; actual browser/full not run. Initial source anchor and syntax errors corrected before successful regression and commit.",
-    "Five through-beam measurement selections now align schematic and M12 pin highlights where applicable; external supply/PLC not falsely mapped to sensor pin. COM mapped to RX:3. Safe measurement adapter warning; educational representation only. Lens frames no longer cover optical lens centers. Student acceptance and native visual usability open.",
-    "Original manufacturer CAD not acquired; prior evidence retained, not revalidated this turn. Photorealistic mesh acceptance open.",
-    "ANA V187 source identities not equal to checked ANA candidate fb7a9981; V188 intake pending; runtime not published.",
+    "1838/1838 targeted synthetic DOM checks in JS harness; actual browser/full not run.",
+    "EVC001 ifm datasheet 13.04.2023 page 2 screenshot reviewed: A-coded four contacts, female pin layout 1–2/4–3 key-up and BN/WH/BU/BK; drawing shows center position 5 but four wired contacts only. Representational socket, mirrored coordinates, pin/net/fault/probe correspondence, safe de-energized viewing; not a CAD mesh or live access guide. Student acceptance and native visual usability open.",
+    "Original manufacturer CAD not acquired; earlier CAD evidence retained, not revalidated this turn. Photorealism open.",
+    "ANA V189 intake pending; runtime not published.",
     "Library quota not retested."
   ],
-  "next": "V189: age-14 existing sensor experiments, physical probe/terminal correspondence and diagnostic learning, manufacturer CAD and photorealistic CGI, animation synchronization; no new lab; preserve both LOCKED standards.",
+  "next": "V190: existing sensor experiments, age-14 terminal/cable/measurement and fault teaching, verified manufacturer CAD and photorealistic CGI, synchronized animation; no new lab; both LOCKED standards.",
   "incrementalDeltaCount": 2,
   "policy": {
     "note": "NİHAİ LOCKED governs; historical V1.1 superseded, not active.",
