@@ -1,0 +1,418 @@
+{
+  "schema": "dts-tutorial-ordered-regression-v1",
+  "candidate": {
+    "commit": "4df0680ca04b0f1e017f9ec75e8af5ee1fddb0a1",
+    "tree": "d002dc09b729b8bda4d61b936aedbc8eab84a4cc",
+    "parent": "bf9f871b960a24f1b2e42d07800de81397f54ee8"
+  },
+  "loaderBlob": "64c97589cf4e5b5c56e7e661981ef56974b5efe4",
+  "executed": 90,
+  "expected": 90,
+  "checks": 14518,
+  "pass": 14518,
+  "scenarios": 400,
+  "markers": 128,
+  "batches": {
+    "121": {
+      "markers": 16,
+      "scenarios": 50
+    },
+    "122": {
+      "markers": 16,
+      "scenarios": 48
+    },
+    "123": {
+      "markers": 16,
+      "scenarios": 48
+    },
+    "124": {
+      "markers": 16,
+      "scenarios": 53
+    },
+    "125": {
+      "markers": 16,
+      "scenarios": 49
+    },
+    "126": {
+      "markers": 16,
+      "scenarios": 49
+    },
+    "127": {
+      "markers": 16,
+      "scenarios": 55
+    },
+    "128": {
+      "markers": 16,
+      "scenarios": 48
+    }
+  },
+  "registry": 1656,
+  "array": 1655,
+  "sourceMap": [
+    {
+      "path": "dist/tutorial-lessons.js",
+      "sha": "37217f36e7e7f205b897de81cce2082d0a7c371a"
+    },
+    {
+      "path": "dist/tutorial-expanded-lessons.js",
+      "sha": "953775872dbc43fdc9c0f3a74f090f6d97b10e13"
+    },
+    {
+      "path": "dist/tutorial-source-outline.js",
+      "sha": "899bda6b10b2a8c8cc5b277dfa7722e745d1a207"
+    },
+    {
+      "path": "dist/tutorial-pedagogy.js",
+      "sha": "d4865e5dbb951e04e4effcd93bbf0c75d717d7bd"
+    },
+    {
+      "path": "dist/tutorial-measurement-batch-a.js",
+      "sha": "24f94716f976494824dedec129459493fe4c4a79"
+    },
+    {
+      "path": "dist/tutorial-measurement-batch-b.js",
+      "sha": "09ea672819d3a30642a0ee3b8e400dbecf8914d2"
+    },
+    {
+      "path": "dist/tutorial-measurement-native-batch-p.js",
+      "sha": "9dbccb712ca6d152d4e3a9cd486e59e4fe045307"
+    },
+    {
+      "path": "dist/tutorial-measurement-batch-c.js",
+      "sha": "e2dfeaef42b6d888e029f56845cd95dd1fe49132"
+    },
+    {
+      "path": "dist/tutorial-measurement-batch-d.js",
+      "sha": "e3c736156fae63df0b4c85714ea9a04b2744e7f1"
+    },
+    {
+      "path": "dist/tutorial-dc-batch-e.js",
+      "sha": "869b63d16304c3ba433ab1788ae25ef407860ca9"
+    },
+    {
+      "path": "dist/tutorial-dc-native-batch-o.js",
+      "sha": "96abc76cc413f712370bb5c799e39added57a474"
+    },
+    {
+      "path": "dist/tutorial-control-batch-f.js",
+      "sha": "99f01227983f258ad4e15c733160f377dffcf4a1"
+    },
+    {
+      "path": "dist/tutorial-timer-batch-g.js",
+      "sha": "60937bd145e24d8c2939752c9d62f7e7eddc7bdb"
+    },
+    {
+      "path": "dist/tutorial-installation-batch-h.js",
+      "sha": "374536a7086fc3a618f467c51381f2412fba0dee"
+    },
+    {
+      "path": "dist/tutorial-installation-pe-batch-q.js",
+      "sha": "3ab56a02056204de48c00363fa27acb9979791ab"
+    },
+    {
+      "path": "dist/tutorial-installation-safety-batch-r.js",
+      "sha": "06ef982c566a710019dbefa1ae82d2c91e94df89"
+    },
+    {
+      "path": "dist/tutorial-installation-source-batch-s.js",
+      "sha": "7818acc859c4ee1c23b6b924598cf9f1ad9e8225"
+    },
+    {
+      "path": "dist/tutorial-installation-systems-batch-t.js",
+      "sha": "c0cb7392828640d798147eb93a75954c140cd3a5"
+    },
+    {
+      "path": "dist/tutorial-next-batch-i.js",
+      "sha": "f1a7c24d7f280bc49e07462236a8f12833db282a"
+    },
+    {
+      "path": "dist/tutorial-sensor-batch-j.js",
+      "sha": "0a94b134eb390c349e81be7d23ba2ec375b53976"
+    },
+    {
+      "path": "dist/tutorial-motor-batch-k.js",
+      "sha": "740ab37a99af6c1ad00a45e506cc6d25482961b1"
+    },
+    {
+      "path": "dist/tutorial-dual-dc-batch-l.js",
+      "sha": "0f5dc1bad2c22c197e3bea0c2b56bc37f8f8e6e5"
+    },
+    {
+      "path": "dist/tutorial-topic-review-batch-m.js",
+      "sha": "1fe562567cbb821ff58dc3c254a4da93a8addb94"
+    },
+    {
+      "path": "dist/tutorial-practice-guide-batch-n.js",
+      "sha": "8265fbe3c3f2f2775f07f5a7ab00a5e02aa54885"
+    },
+    {
+      "path": "dist/tutorial-switching-relay-source-batch-u.js",
+      "sha": "a1bcf1d7a370e6f0c10ec46f6c8d7229d4618dcb"
+    },
+    {
+      "path": "dist/tutorial-switching-semiconductors-batch-v.js",
+      "sha": "5baa6d986c2db4144c00d1966162a65478c30c05"
+    },
+    {
+      "path": "dist/tutorial-sensor-source-batch-w.js",
+      "sha": "c1f1535e7ddf87a83aca597dcb2d58c3e2a6fc96"
+    },
+    {
+      "path": "dist/tutorial-sensor-followup-batch-x.js",
+      "sha": "4c6c760fee4ab7e805217b93b2923d7e45988c64"
+    },
+    {
+      "path": "dist/tutorial-opamp-source-batch-y.js",
+      "sha": "1cc964d088735d51c0fb2455cf908dc00caf07e9"
+    },
+    {
+      "path": "dist/tutorial-oscillator-source-batch-z.js",
+      "sha": "f8d3a8075c2456c7b1746068b8527944c9efcba1"
+    },
+    {
+      "path": "dist/tutorial-oscillator-filter-truth-batch-aa.js",
+      "sha": "f7f0507817fb8fe72f8284a9e3e27ffcea28c85e"
+    },
+    {
+      "path": "dist/tutorial-oscillator-continuation-batch-ab.js",
+      "sha": "ae79b87bbdc8c7d9628eb7c9f1ff65beb9bcc864"
+    },
+    {
+      "path": "dist/tutorial-filter-source-batch-ac.js",
+      "sha": "cebc054c2bfd3fea2fb38a316bc2d25a8cc45273"
+    },
+    {
+      "path": "dist/tutorial-active-filter-wired-batch-ag.js",
+      "sha": "f6b19b3883fcc79ab5b700f1d99f161de034a3af"
+    },
+    {
+      "path": "dist/tutorial-modulation-concepts-batch-ad.js",
+      "sha": "61f061c43c88cd1d2f02a883ecc691f84bb7693b"
+    },
+    {
+      "path": "dist/tutorial-oscillator-temrin-truth-batch-ae.js",
+      "sha": "17176aece78f3c5f15a4dfd1b1ecc9a488e3bec0"
+    },
+    {
+      "path": "dist/tutorial-ne555-filter-concepts-batch-af.js",
+      "sha": "db7faaa121e2455814cd33f13e005ccbd7d81eb9"
+    },
+    {
+      "path": "dist/tutorial-retrospective-bjt-temrin-batch-ah.js",
+      "sha": "1f69eb9c888fe8c3d872506fd42ed20a29be1861"
+    },
+    {
+      "path": "dist/tutorial-clipper-dc-sweep-batch-ai.js",
+      "sha": "47b4a8b22b06e4586756a2dd7c8c15cafe25f338"
+    },
+    {
+      "path": "dist/tutorial-schmitt-hysteresis-batch-aj.js",
+      "sha": "609122a706b1448aef5aa3e1bc9c8d5a60a8aed3"
+    },
+    {
+      "path": "dist/tutorial-precision-rectifier-dc-batch-ak.js",
+      "sha": "bab708e93080627c59b74d6cda51fdb02e3856ff"
+    },
+    {
+      "path": "dist/tutorial-opamp-dc-probe-batch-al.js",
+      "sha": "98eabce5712d21ddca3df43c0e8a399e6b13c5ed"
+    },
+    {
+      "path": "dist/tutorial-curriculum.js",
+      "sha": "a054c05f9a7c4d49cb7d1b19014beed756844926"
+    },
+    {
+      "path": "dist/tutorial-source-first20-specific.js",
+      "sha": "7942dd2c2c28f8423388c18edcea6ed166be44bf"
+    },
+    {
+      "path": "dist/tutorial-grounding-first10-specific.js",
+      "sha": "d447540bdfc9f386e93099841801544cc877aadc"
+    },
+    {
+      "path": "dist/tutorial-installation-first10-specific.js",
+      "sha": "7bd4eaa2fa824cab2af61d74e8180245b1642c56"
+    },
+    {
+      "path": "dist/tutorial-next50-guidance.js",
+      "sha": "ad713567a9d4bd6e0fe49fd0f943c242326529dc"
+    },
+    {
+      "path": "dist/tutorial-sensor-first20-stories.js",
+      "sha": "a4cf9a79a551be8977f73c553fddafa4a71da791"
+    },
+    {
+      "path": "dist/tutorial-sc163-sc182-stories.js",
+      "sha": "e7b08fac990b2862d74bd822f8a04349877df912"
+    },
+    {
+      "path": "dist/tutorial-sc183-sc202-stories.js",
+      "sha": "fa1f5f4f13c34e2736fde41c1b6a8822789566c7"
+    },
+    {
+      "path": "dist/tutorial-sc203-sc222-specific.js",
+      "sha": "0649485cc6e087f3d2341d9aece03d9454611344"
+    },
+    {
+      "path": "dist/tutorial-sc223-sc242-stories.js",
+      "sha": "51c6f14b339c9a0a278bdcadc2ce14f616690cb3"
+    },
+    {
+      "path": "dist/tutorial-sc243-sc262-specific.js",
+      "sha": "3c23b18004a3bdfc8752779a60c4c868a3fb8e64"
+    },
+    {
+      "path": "dist/tutorial-sc263-sc282-stories.js",
+      "sha": "f4a57886487314f8bb6f7cf6ad9012d831864d33"
+    },
+    {
+      "path": "dist/tutorial-sc263-on-delay-repair.js",
+      "sha": "39ed7be911c832c0d73f58bbef4cda11142e67c5"
+    },
+    {
+      "path": "dist/tutorial-sc271-stop-rearm.js",
+      "sha": "adbe4b03056497da89267914764364388fa0586a"
+    },
+    {
+      "path": "dist/tutorial-sc305-stop-rearm.js",
+      "sha": "8a08ee7d91b6ff6fd47658ff8067a7701cffc43c"
+    },
+    {
+      "path": "dist/tutorial-sc307-master-guard.js",
+      "sha": "bcf69b53ed01fd45a474f15b441a7570114703e7"
+    },
+    {
+      "path": "dist/tutorial-sc380-selector-interlock.js",
+      "sha": "b03439d6287e4ffa3676a38a018b4a2230f60065"
+    },
+    {
+      "path": "dist/tutorial-sc379-relay-seal.js",
+      "sha": "341630ea249d57fb1bd572fdb6661106404e43b0"
+    },
+    {
+      "path": "dist/tutorial-a23-practice-repair.js",
+      "sha": "cd8010644b224612fcfede8ebc4ccac10874f18d"
+    },
+    {
+      "path": "dist/tutorial-b100-motor-source.js",
+      "sha": "1caad0502b9ff77f08d4990d692160afa0794c3b"
+    },
+    {
+      "path": "dist/tutorial-b101-motor-sequence-source.js",
+      "sha": "58a675fef49eaee9b2ffb2d6727c494dbe688ec2"
+    },
+    {
+      "path": "dist/tutorial-b102-plc-motor-source.js",
+      "sha": "71211e5e1423dafc667d569f59cd2bdc76315528"
+    },
+    {
+      "path": "dist/tutorial-b103-motor-protection-source.js",
+      "sha": "50248be7c6f3deba6a93d88a4ac72ef68182081d"
+    },
+    {
+      "path": "dist/tutorial-b104-source.js",
+      "sha": "2616e5cbda709618927e2d0255356bbca90d88ca"
+    },
+    {
+      "path": "dist/tutorial-b105-motor-control-source.js",
+      "sha": "701c0439b8d065ea91a36f99be42f51494ac36cf"
+    },
+    {
+      "path": "dist/tutorial-b106-motor-theory-source.js",
+      "sha": "6dec787a2c21ae728c6f5ffde682e00f36fcd026"
+    },
+    {
+      "path": "dist/tutorial-b107-motor-concepts-source.js",
+      "sha": "89cc85cfa39e0d2e593bdf232e8f07ef8e33aa5b"
+    },
+    {
+      "path": "dist/tutorial-b108-motor-start-source.js",
+      "sha": "6725af3f96952739c2707ffbc8af647904a8b1ff"
+    },
+    {
+      "path": "dist/tutorial-b109-motor-braking-source.js",
+      "sha": "f6427082f750f23f89a409ff34a5e28428f46934"
+    },
+    {
+      "path": "dist/tutorial-b110-special-motor-source.js",
+      "sha": "593aa4d7573659704999882294429ff67d865be8"
+    },
+    {
+      "path": "dist/tutorial-b111-panel-plc-source.js",
+      "sha": "ba868642f08b76fdfb6ce5b8cc3302275b04554f"
+    },
+    {
+      "path": "dist/tutorial-b112-timed-plc-source.js",
+      "sha": "fd2a51d1173b7e0f1bc1de49227d61d3a9681e95"
+    },
+    {
+      "path": "dist/tutorial-b113-drive-plc-source.js",
+      "sha": "a1bf70d0cbbcb89b29c8745ef02e5bc734020015"
+    },
+    {
+      "path": "dist/tutorial-b114-motor-drive-source.js",
+      "sha": "3fe237bdfffd34079bb88f2f7a0f1e690874d4b0"
+    },
+    {
+      "path": "dist/tutorial-b115-drive-panel-source.js",
+      "sha": "47454f3ccf60ab9fd7d4b40fd085c80b922e36ae"
+    },
+    {
+      "path": "dist/tutorial-b116-power-switchgear-source.js",
+      "sha": "a4d424defc8fa458e9d949d8f49c29130956a1a5"
+    },
+    {
+      "path": "dist/tutorial-b117-switchgear-arrester-source.js",
+      "sha": "40127927be0db9fcb619fdf7b38b815dc291d1d5"
+    },
+    {
+      "path": "dist/tutorial-b118-distribution-motor-source.js",
+      "sha": "a2eb8f4e0830af6a226d714cb52f7a787add2d1d"
+    },
+    {
+      "path": "dist/tutorial-b119-control-diagram-source.js",
+      "sha": "d965d6cafb4e70146ea59b7b54a4e5448f090d9a"
+    },
+    {
+      "path": "dist/tutorial-b120-timer-motor-types-source.js",
+      "sha": "5e80f01bb7773f34390dc28c56f0663a691de585"
+    },
+    {
+      "path": "dist/tutorial-b121-motor-start-control-source.js",
+      "sha": "9a48152e14804e9044567d1eb259a32963f2c74c"
+    },
+    {
+      "path": "dist/tutorial-b122-measurement-source.js",
+      "sha": "6236f7e62ffac3fe659661e7bf22f4ce232b0ab7"
+    },
+    {
+      "path": "dist/tutorial-b123-power-lcr-source.js",
+      "sha": "aff5d4102fc8a47781840dc4981d8fba82fee3c6"
+    },
+    {
+      "path": "dist/tutorial-b124-switching-bjt-source.js",
+      "sha": "9dd07ca02fdd3f3c42c5695aa6f9ea49c439169e"
+    },
+    {
+      "path": "dist/tutorial-b125-signal-sensor-source.js",
+      "sha": "a1f97508fa88dc079e308acd57be97aa7bbb7b6d"
+    },
+    {
+      "path": "dist/tutorial-b126-sensor-measurement-installation-source.js",
+      "sha": "664c28e872bed1d6c6e5f4299e7c0f2774adf28c"
+    },
+    {
+      "path": "dist/tutorial-b127-motor-command-source.js",
+      "sha": "7ae4b28f2c9bed2a4421e0f5090955d1369c5f59"
+    },
+    {
+      "path": "dist/tutorial-b128-installation-protection-source.js",
+      "sha": "7e8393005df59aa2181a13899d2fe6f781ff0185"
+    }
+  ],
+  "anaExactMatch": 87,
+  "anaReport": "docs/dts-integration/ANA/carriers/a138623aee99e545e5f07469cb208379a276adca/ordered-regression.json",
+  "anaReportBlob": "86d91d7569901fdf79597b14e3be7171c30cae9d",
+  "method": "All 90 actual candidate source files fetched at pinned commit and executed in loader order, bounded temporary blob packs and direct large-file reads. B121–B128 per-batch marker, frozen API, graph, mutated graph rejection, pedagogy, prior retention, scenario, null rejection, non-target JSON equality, repeat idempotence; 87 earlier ordered identities exactly matched ANA report. Initial transport and scoped replay attempts not credited.",
+  "limitations": "Not all historical negative suites or native/browser/physical/full product/source-page acceptance."
+}
