@@ -4,18 +4,18 @@
   "owner": "1686 dersin kaynak temelli toplu geliştirilmesi",
   "status": "ADAY",
   "candidate": {
-    "commit": "44e3158c88764a07b73863f2e995d37e622c7400",
-    "tree": "4687fda33cbc062c1d9d50ca6a158a7b985da5e2",
-    "parent": "0e4f3546871ce979721371e388b6325f22933067"
+    "commit": "d8613d6ebed666d50bf0910aac9b0c07599a1a3f",
+    "tree": "7ed97af303efeb5b4105236a0987f09109c0f2c4",
+    "parent": "44e3158c88764a07b73863f2e995d37e622c7400"
   },
-  "history": "docs/dts-integration/TUTORIAL/history/44e3158c88764a07b73863f2e995d37e622c7400.json",
-  "historyBlob": "ddf1ca56e04b5cab746e2bc41332d3e0f15552db",
-  "deltaCount": 105,
+  "history": "docs/dts-integration/TUTORIAL/history/d8613d6ebed666d50bf0910aac9b0c07599a1a3f.json",
+  "historyBlob": "4723aeb00d299f572be83b924c161c072b742e99",
+  "deltaCount": 106,
   "reportedUniqueDeveloped": 936,
   "actualSourceComparisonChangedCount": 936,
-  "previousCandidate": "0e4f3546871ce979721371e388b6325f22933067",
+  "previousCandidate": "44e3158c88764a07b73863f2e995d37e622c7400",
   "receivedIn": null,
-  "next": "B122: complete full ordered 83-layer replay via bounded source-transfer batches; reconcile 1655 array/1656 byId; ANA intake; 10–20 exact remaining 129 IDs; NİHAİ LOCKED and PROTOCOL.md unchanged.",
+  "next": "B123: complete full ordered 84-layer replay via bounded source transfer; ANA intake B121/B122; 10–20 exact remaining 113 IDs, prioritize measurement power/LCR and other source-grounded topics. NİHAİ LOCKED and docs/dts-integration/PROTOCOL.md unchanged.",
   "incrementalDeltaCount": 4,
   "previousReceivedIn": [
     "99297f1474177e9f9c850c6c1bf3e4f5367b43a0",
@@ -7794,6 +7794,94 @@
       ]
     },
     "fullLoader": "BLOCKED_TOOL_CALL_LIMIT",
+    "native": "NOT_RUN"
+  },
+  "batch122": {
+    "ids": [
+      "measurement-workshop-outline-014",
+      "measurement-workshop-outline-015",
+      "measurement-workshop-outline-018",
+      "measurement-workshop-outline-019",
+      "measurement-workshop-outline-020",
+      "measurement-workshop-outline-021",
+      "measurement-workshop-outline-022",
+      "measurement-workshop-outline-025",
+      "measurement-workshop-outline-026",
+      "measurement-workshop-outline-027",
+      "measurement-workshop-outline-028",
+      "measurement-workshop-outline-029",
+      "measurement-workshop-outline-030",
+      "measurement-workshop-outline-031",
+      "measurement-workshop-outline-032",
+      "measurement-workshop-outline-033"
+    ],
+    "changedIds": [
+      "measurement-workshop-outline-014",
+      "measurement-workshop-outline-015",
+      "measurement-workshop-outline-018",
+      "measurement-workshop-outline-019",
+      "measurement-workshop-outline-020",
+      "measurement-workshop-outline-021",
+      "measurement-workshop-outline-022",
+      "measurement-workshop-outline-025",
+      "measurement-workshop-outline-026",
+      "measurement-workshop-outline-027",
+      "measurement-workshop-outline-028",
+      "measurement-workshop-outline-029",
+      "measurement-workshop-outline-030",
+      "measurement-workshop-outline-031",
+      "measurement-workshop-outline-032",
+      "measurement-workshop-outline-033"
+    ],
+    "supplementalCandidateCount": 16,
+    "cumulativeSupplementalCandidateCount": 607,
+    "combinedCandidateCount": 1543,
+    "remaining": 113,
+    "sourceBasedAcceptedIncrement": 0,
+    "carrier": "docs/dts-integration/TUTORIAL/carriers/d8613d6ebed666d50bf0910aac9b0c07599a1a3f/6236f7e62ffac3fe659661e7bf22f4ce232b0ab7.blob",
+    "sourceBlob": "6236f7e62ffac3fe659661e7bf22f4ce232b0ab7",
+    "manifest": "docs/dts-integration/TUTORIAL/carriers/d8613d6ebed666d50bf0910aac9b0c07599a1a3f/manifest.json",
+    "manifestBlob": "9be0442f39a21e3c79d55132887baebf561cbbd8",
+    "previousHistory": "docs/dts-integration/TUTORIAL/history/44e3158c88764a07b73863f2e995d37e622c7400.json",
+    "previousHistoryBlob": "ddf1ca56e04b5cab746e2bc41332d3e0f15552db",
+    "backlog": "docs/dts-integration/TUTORIAL/carriers/d8613d6ebed666d50bf0910aac9b0c07599a1a3f/B122-backlog.json",
+    "backlogBlob": "400233a72252c4055112e0ae05c1d74e74b7a50d",
+    "checks": {
+      "assertions": 1835,
+      "idealScenarios": 48,
+      "priorB121Scenarios": 50,
+      "priorB121Markers": 16,
+      "registryById": 1656,
+      "unchangedOther": 1640,
+      "executedPriorLayers": 12,
+      "fullSourceLayers": 84,
+      "fullOrderedReplay": "NOT_RUN_TOOL_LIMIT_PREVIOUSLY_OBSERVED",
+      "candidateReadback": "4/4 source identities and compare commit four paths",
+      "syntax": "mode/bootstrap/source parsed",
+      "idempotence": "PASS",
+      "native": "NOT_RUN",
+      "browser": "NOT_RUN",
+      "physical": "NOT_RUN",
+      "sourcePage": "NOT_RUN",
+      "fullProduct": "NOT_RUN",
+      "numericTolerance": "1e-12 relative/absolute for finite numeric model values",
+      "registryReconciliation": {
+        "status": "EXPLAINED_BY_DESIGN_NOT_CHANGED",
+        "array": 1655,
+        "byId": 1656,
+        "supplemental": [
+          "dc-battery-types-rich"
+        ],
+        "source": "dist/tutorial-pedagogy.js",
+        "proof": "Explicit source comment says rich battery comparison page excluded from official 10-lesson DC list and reachable from series battery lesson; assigned to byId and supplementalLessons. No array mutation."
+      },
+      "limitations": [
+        "12 actual selected prior layers, not full ordered replay.",
+        "Existing diagrams retained; ideal measurement concept practice, not physical instruments or actual textbook-page acceptance.",
+        "No final acceptance increment."
+      ]
+    },
+    "fullLoader": "NOT_RUN_TOOL_LIMIT",
     "native": "NOT_RUN"
   }
 }

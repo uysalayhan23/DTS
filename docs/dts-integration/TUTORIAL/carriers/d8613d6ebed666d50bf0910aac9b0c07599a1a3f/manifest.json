@@ -1,0 +1,75 @@
+{
+  "schema": "dts-tutorial-carrier-v1",
+  "candidate": {
+    "commit": "d8613d6ebed666d50bf0910aac9b0c07599a1a3f",
+    "tree": "7ed97af303efeb5b4105236a0987f09109c0f2c4",
+    "parent": "44e3158c88764a07b73863f2e995d37e622c7400"
+  },
+  "sources": [
+    {
+      "path": "dist/tutorial-b122-measurement-source.js",
+      "blob": "6236f7e62ffac3fe659661e7bf22f4ce232b0ab7",
+      "carrier": "docs/dts-integration/TUTORIAL/carriers/d8613d6ebed666d50bf0910aac9b0c07599a1a3f/6236f7e62ffac3fe659661e7bf22f4ce232b0ab7.blob"
+    },
+    {
+      "path": "dist/tutorial-mode.js",
+      "blob": "192273294bfeffeaef880b013b86f302b3e4a67f",
+      "carrier": "docs/dts-integration/TUTORIAL/carriers/d8613d6ebed666d50bf0910aac9b0c07599a1a3f/192273294bfeffeaef880b013b86f302b3e4a67f.blob"
+    },
+    {
+      "path": "dist/tutorial-bootstrap.js",
+      "blob": "049180c6283135b7df939d4f60cc6d3346878271",
+      "carrier": "docs/dts-integration/TUTORIAL/carriers/d8613d6ebed666d50bf0910aac9b0c07599a1a3f/049180c6283135b7df939d4f60cc6d3346878271.blob"
+    },
+    {
+      "path": "dist/index.html",
+      "blob": "5ac5eeff0dd8d90fdd0403d2fcb9a17a266badf2",
+      "carrier": "docs/dts-integration/TUTORIAL/carriers/d8613d6ebed666d50bf0910aac9b0c07599a1a3f/5ac5eeff0dd8d90fdd0403d2fcb9a17a266badf2.blob"
+    }
+  ],
+  "backlog": {
+    "path": "docs/dts-integration/TUTORIAL/carriers/d8613d6ebed666d50bf0910aac9b0c07599a1a3f/B122-backlog.json",
+    "blob": "400233a72252c4055112e0ae05c1d74e74b7a50d"
+  },
+  "checks": {
+    "assertions": 1835,
+    "idealScenarios": 48,
+    "priorB121Scenarios": 50,
+    "priorB121Markers": 16,
+    "registryById": 1656,
+    "unchangedOther": 1640,
+    "executedPriorLayers": 12,
+    "fullSourceLayers": 84,
+    "fullOrderedReplay": "NOT_RUN_TOOL_LIMIT_PREVIOUSLY_OBSERVED",
+    "candidateReadback": "4/4 source identities and compare commit four paths",
+    "syntax": "mode/bootstrap/source parsed",
+    "idempotence": "PASS",
+    "native": "NOT_RUN",
+    "browser": "NOT_RUN",
+    "physical": "NOT_RUN",
+    "sourcePage": "NOT_RUN",
+    "fullProduct": "NOT_RUN",
+    "numericTolerance": "1e-12 relative/absolute for finite numeric model values",
+    "registryReconciliation": {
+      "status": "EXPLAINED_BY_DESIGN_NOT_CHANGED",
+      "array": 1655,
+      "byId": 1656,
+      "supplemental": [
+        "dc-battery-types-rich"
+      ],
+      "source": "dist/tutorial-pedagogy.js",
+      "proof": "Explicit source comment says rich battery comparison page excluded from official 10-lesson DC list and reachable from series battery lesson; assigned to byId and supplementalLessons. No array mutation."
+    },
+    "limitations": [
+      "12 actual selected prior layers, not full ordered replay.",
+      "Existing diagrams retained; ideal measurement concept practice, not physical instruments or actual textbook-page acceptance.",
+      "No final acceptance increment."
+    ]
+  },
+  "anaPriorReceipt": {
+    "candidate": "ef42a49658e72aac3ff560c9d83b327889ff3783",
+    "source": "0e4f3546871ce979721371e388b6325f22933067",
+    "status": "Latest observed ANA receipt; B121/B122 not confirmed received"
+  },
+  "publication": "metadata only; no runtime publication"
+}
