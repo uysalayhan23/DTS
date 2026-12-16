@@ -4,23 +4,23 @@
   "owner": "Güvenlik sistemleri akademisi ve runtime",
   "status": "ADAY",
   "candidate": {
-    "commit": "d6faff680053d8447a6768bd6d1eee4f41770339",
-    "tree": "8647dae79a3af73649f60568fb23a700a50a90bf",
-    "parent": "469dc6cde0d5d357e725467d148dc67577eadf62"
+    "commit": "19c6c43261254794a9b78d66bab4725f78633ca8",
+    "tree": "0b7656762c679bda8bfbc6368a6b49fcf5e9d77b",
+    "parent": "d6faff680053d8447a6768bd6d1eee4f41770339"
   },
-  "history": "docs/dts-integration/SEC/history/d6faff680053d8447a6768bd6d1eee4f41770339.json",
-  "historyBlob": "3babafe24de804be5c2b0a82b01224bfd27d4cae",
+  "history": "docs/dts-integration/SEC/history/19c6c43261254794a9b78d66bab4725f78633ca8.json",
+  "historyBlob": "987135c0aded1ea85f4c36436495962fa80f8980",
   "deltaCount": 145,
   "base": {
     "commit": "762ba4eb1320c2cb7872257cf711b033be85d235",
     "tree": "8b752f592dccf10530cbe4873db30c9eff61c26d"
   },
   "receivedIn": null,
-  "next": "Existing SEC: improve intrusion equipment 3D realism and model-derived motion; preserve ten rules, no new lab, native/full acceptance open.",
+  "next": "Existing SEC: improve existing panel and transducer 3D educational render quality and model-derived motion; preserve ten rules, no new lab, native/full acceptance open.",
   "preservation": {
     "archive": null,
     "sha256": null,
-    "locator": "Prior cumulative anchors retained; three exact replacement carriers. Earlier unaffected anchors not reread in this turn.",
+    "locator": "Prior cumulative anchors retained; one exact replacement carrier. Earlier unaffected anchors not reread in this turn.",
     "manifest": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/manifest.json",
     "manifestBlob": "d0915979c471d95ef024dc52e68fe559a8bf1f06",
     "anchors": [
@@ -128,11 +128,6 @@
         "path": "dist/security-academy-reed-cutaway.js",
         "sha": "75328f57a647bb439926bd5ce3e38b93924084a5",
         "anchor": "docs/dts-integration/SEC/carriers/f81516f9deae97f0648ac8ba874b02240a9285fa/75328f57a647bb439926bd5ce3e38b93924084a5.blob"
-      },
-      {
-        "path": "dist/security-academy-sensor-3d.js",
-        "sha": "23f917faa41095d6bf62dc8c85c57bf915d91b74",
-        "anchor": "docs/dts-integration/SEC/carriers/a9caba46b3ebea6b5eeab02bb5847b532f3be318/23f917faa41095d6bf62dc8c85c57bf915d91b74.blob"
       },
       {
         "path": "dist/security-academy-teaching.js",
@@ -748,6 +743,11 @@
         "path": "dist/security-animation-teaching.js",
         "sha": "2e9b63943e457f24a68d920a3c81618f302fe9c0",
         "anchor": "docs/dts-integration/SEC/carriers/d6faff680053d8447a6768bd6d1eee4f41770339/2e9b63943e457f24a68d920a3c81618f302fe9c0.blob"
+      },
+      {
+        "path": "dist/security-academy-sensor-3d.js",
+        "sha": "e506b063b657c2e3dae0d7cbff74b87a3b96b6f4",
+        "anchor": "docs/dts-integration/SEC/carriers/19c6c43261254794a9b78d66bab4725f78633ca8/e506b063b657c2e3dae0d7cbff74b87a3b96b6f4.blob"
       }
     ],
     "readback": "Candidate identities checked; carrier readback required after metadata commit.",
@@ -775,7 +775,7 @@
       }
     ]
   },
-  "incrementalDeltaCount": 3,
-  "previousCandidate": "469dc6cde0d5d357e725467d148dc67577eadf62",
+  "incrementalDeltaCount": 1,
+  "previousCandidate": "d6faff680053d8447a6768bd6d1eee4f41770339",
   "previousReceivedIn": null
 }
