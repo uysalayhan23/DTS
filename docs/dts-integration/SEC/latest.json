@@ -4,23 +4,23 @@
   "owner": "Güvenlik sistemleri akademisi ve runtime",
   "status": "ADAY",
   "candidate": {
-    "commit": "51cdae87cf47cd0d96540a1eed648d074c20d840",
-    "tree": "f8003a6d97f15e6a46f159b6b93f77bd9e3becd7",
-    "parent": "0bd443490c01d7d9b409c9cf59baf43fc518b5e5"
+    "commit": "bd670db48da7fa7b0318c0daef02991e57b0734f",
+    "tree": "e85f51195609ebe7251a426920fe70bb571f780a",
+    "parent": "51cdae87cf47cd0d96540a1eed648d074c20d840"
   },
-  "history": "docs/dts-integration/SEC/history/51cdae87cf47cd0d96540a1eed648d074c20d840.json",
-  "historyBlob": "0c612a8b08337b9ad05401a272b760524ffbd7e2",
-  "deltaCount": 146,
+  "history": "docs/dts-integration/SEC/history/bd670db48da7fa7b0318c0daef02991e57b0734f.json",
+  "historyBlob": "f31b179caef750d499bc3f1220f62709179adec4",
+  "deltaCount": 147,
   "base": {
     "commit": "762ba4eb1320c2cb7872257cf711b033be85d235",
     "tree": "8b752f592dccf10530cbe4873db30c9eff61c26d"
   },
   "receivedIn": null,
-  "next": "Existing SEC: resolve remaining ANA differing paths by source comparison; continue model-synchronized CGI refinement; native/full acceptance open; no new lab.",
+  "next": "Existing SEC: ANA apply verified prefix extensions, review 8 non-prefix replacements, intake new access sources; continue synchronized visuals; native/full acceptance open; no new lab.",
   "preservation": {
     "archive": null,
     "sha256": null,
-    "locator": "Existing cumulative carriers plus three exact new source/test blobs on main; no new ZIP.",
+    "locator": "Previous cumulative carriers plus four exact source/test carriers; no ZIP produced.",
     "manifest": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/manifest.json",
     "manifestBlob": "d0915979c471d95ef024dc52e68fe559a8bf1f06",
     "anchors": [
@@ -680,11 +680,6 @@
         "anchor": "docs/dts-integration/SEC/carriers/0af9c5da12b89cb94ced2cc19cf8c75692d16827/d9c244be50f86d5a1dc274f333ac7a1a11fa776f.blob"
       },
       {
-        "path": "dist/security-access.js",
-        "sha": "702e5fc6ef807a810e4c2d93c849551c7e580bb0",
-        "anchor": "docs/dts-integration/SEC/carriers/931c2a580b46a804f4d6d41ddd611beb930e25af/702e5fc6ef807a810e4c2d93c849551c7e580bb0.blob"
-      },
-      {
         "path": "dist/security-studio.js",
         "sha": "3db18e77f32bac21a8a5f110b9e827d0d56bde27",
         "anchor": "docs/dts-integration/SEC/carriers/de694bd7d21d1984f488edf48a847c946eb62aad/3db18e77f32bac21a8a5f110b9e827d0d56bde27.blob"
@@ -708,16 +703,6 @@
         "path": "dist/security-academy-access-3d.js",
         "sha": "ee2cca08437a9edd358c35ff4c1df803f4a98ea6",
         "anchor": "docs/dts-integration/SEC/carriers/724e26cabd589701a3ba432b34d2b8ccae7688f6/ee2cca08437a9edd358c35ff4c1df803f4a98ea6.blob"
-      },
-      {
-        "path": "dist/security-access-live-art.js",
-        "sha": "af2bde06ec2bdb87b9a94f2a50b1429f32522390",
-        "anchor": "docs/dts-integration/SEC/carriers/955babdc80fa650e0b5c3b880141e7e18c27f023/af2bde06ec2bdb87b9a94f2a50b1429f32522390.blob"
-      },
-      {
-        "path": "dist/security-access.css",
-        "sha": "acfbe804177c0bd9c3cd1e4b0c4c39f86fbe4ae3",
-        "anchor": "docs/dts-integration/SEC/carriers/955babdc80fa650e0b5c3b880141e7e18c27f023/acfbe804177c0bd9c3cd1e4b0c4c39f86fbe4ae3.blob"
       },
       {
         "path": "dist/security-animation-teaching.js",
@@ -753,41 +738,86 @@
         "path": "tests/security-intrusion-live-art.test.cjs",
         "sha": "cf91b88e726850afdd27d34df2f50958eea5c649",
         "anchor": "docs/dts-integration/SEC/carriers/51cdae87cf47cd0d96540a1eed648d074c20d840/cf91b88e726850afdd27d34df2f50958eea5c649.blob"
+      },
+      {
+        "path": "dist/security-access-live-art.js",
+        "sha": "d0548ce7ccf6348b45cb67942474453f6a7e87ec",
+        "anchor": "docs/dts-integration/SEC/carriers/bd670db48da7fa7b0318c0daef02991e57b0734f/d0548ce7ccf6348b45cb67942474453f6a7e87ec.blob"
+      },
+      {
+        "path": "dist/security-access.css",
+        "sha": "009961e3de3d40e70d42d3a3c03199c3db754f72",
+        "anchor": "docs/dts-integration/SEC/carriers/bd670db48da7fa7b0318c0daef02991e57b0734f/009961e3de3d40e70d42d3a3c03199c3db754f72.blob"
+      },
+      {
+        "path": "dist/security-access.js",
+        "sha": "0002cb340c02f3ca42e20b65db918be7aef2ad98",
+        "anchor": "docs/dts-integration/SEC/carriers/bd670db48da7fa7b0318c0daef02991e57b0734f/0002cb340c02f3ca42e20b65db918be7aef2ad98.blob"
+      },
+      {
+        "path": "tests/security-access-live-art.test.cjs",
+        "sha": "de303c108f720bfe43da55d0f1263ea99bed53e4",
+        "anchor": "docs/dts-integration/SEC/carriers/bd670db48da7fa7b0318c0daef02991e57b0734f/de303c108f720bfe43da55d0f1263ea99bed53e4.blob"
       }
     ],
     "readback": "Candidate identities checked; carrier readback required after metadata commit.",
     "retentionRisk": "Original dangling candidate and complete late R27 archive not guaranteed; reconstruct cumulative delta from pinned base and exact anchors.",
     "incrementalAnchors": [
       {
-        "path": "dist/security-intrusion-live-art.js",
-        "sha": "b5f6f403a7f90e6d9f5fc40e4bc71ebb19983fce",
-        "anchor": "docs/dts-integration/SEC/carriers/51cdae87cf47cd0d96540a1eed648d074c20d840/b5f6f403a7f90e6d9f5fc40e4bc71ebb19983fce.blob"
+        "path": "dist/security-access-live-art.js",
+        "sha": "d0548ce7ccf6348b45cb67942474453f6a7e87ec",
+        "anchor": "docs/dts-integration/SEC/carriers/bd670db48da7fa7b0318c0daef02991e57b0734f/d0548ce7ccf6348b45cb67942474453f6a7e87ec.blob"
       },
       {
-        "path": "dist/security-intrusion.css",
-        "sha": "ecfa5a5cdd630f9654dd2156cb580cf765eca6e7",
-        "anchor": "docs/dts-integration/SEC/carriers/51cdae87cf47cd0d96540a1eed648d074c20d840/ecfa5a5cdd630f9654dd2156cb580cf765eca6e7.blob"
+        "path": "dist/security-access.css",
+        "sha": "009961e3de3d40e70d42d3a3c03199c3db754f72",
+        "anchor": "docs/dts-integration/SEC/carriers/bd670db48da7fa7b0318c0daef02991e57b0734f/009961e3de3d40e70d42d3a3c03199c3db754f72.blob"
       },
       {
-        "path": "tests/security-intrusion-live-art.test.cjs",
-        "sha": "cf91b88e726850afdd27d34df2f50958eea5c649",
-        "anchor": "docs/dts-integration/SEC/carriers/51cdae87cf47cd0d96540a1eed648d074c20d840/cf91b88e726850afdd27d34df2f50958eea5c649.blob"
+        "path": "dist/security-access.js",
+        "sha": "0002cb340c02f3ca42e20b65db918be7aef2ad98",
+        "anchor": "docs/dts-integration/SEC/carriers/bd670db48da7fa7b0318c0daef02991e57b0734f/0002cb340c02f3ca42e20b65db918be7aef2ad98.blob"
+      },
+      {
+        "path": "tests/security-access-live-art.test.cjs",
+        "sha": "de303c108f720bfe43da55d0f1263ea99bed53e4",
+        "anchor": "docs/dts-integration/SEC/carriers/bd670db48da7fa7b0318c0daef02991e57b0734f/de303c108f720bfe43da55d0f1263ea99bed53e4.blob"
       }
     ]
   },
   "incrementalDeltaCount": 2,
-  "previousCandidate": "0bd443490c01d7d9b409c9cf59baf43fc518b5e5",
+  "previousCandidate": "51cdae87cf47cd0d96540a1eed648d074c20d840",
   "previousReceivedIn": null,
   "previousIntake": {
-    "candidate": "0bd443490c01d7d9b409c9cf59baf43fc518b5e5",
+    "candidate": "51cdae87cf47cd0d96540a1eed648d074c20d840",
     "observedAna": "fb7a998164413c8c7736acef96390e1f13d374fd",
     "receivedIn": null,
     "verification": {
-      "scope": "Recursive ANA tree compared against all cumulative delta entries; exact vs pending vs different; differing entries require content review before ANA intake",
       "counts": {
-        "DIFFERENT_REVIEW": 11,
-        "EXACT": 134,
-        "PENDING": 1
+        "DIFFERENT_REVIEW": 12,
+        "EXACT": 133,
+        "PENDING": 2
+      },
+      "sourceReview": {
+        "ana": "fb7a998164413c8c7736acef96390e1f13d374fd",
+        "scope": "All 12 earlier differing/pending paths read at actual SEC and ANA refs; 4 exact prior-prefix extensions, 8 non-prefix replacements reviewed for renderer lifecycle, lesson explanation and visual state changes; non-prefix semantic acceptance remains open. Not an ANA receipt or publish.",
+        "prefixPreserved": [
+          "dist/security-studio.css",
+          "dist/security-intrusion.css",
+          "dist/security-access.css",
+          "tests/security-intrusion-live-art.test.cjs"
+        ],
+        "reviewedNonPrefix": [
+          "dist/security-academy-access-3d.js",
+          "dist/security-academy-fire-3d.js",
+          "dist/security-academy-panel-modules-3d.js",
+          "dist/security-academy-sensor-3d.js",
+          "dist/security-academy-transducer-3d.js",
+          "dist/security-animation-teaching.js",
+          "dist/security-intrusion-live-art.js",
+          "dist/security-access-live-art.js"
+        ],
+        "notes": "Five 3D replacements include additive decorative finish plus guarded displayPixels and renderSliced lifecycle; animation teaching differs in PIR/door text; intrusion and access artwork contain expanded model status and terminal evidence. Need ANA ownership/semantic and native acceptance; preserve both variants. Access CSS prior prefix preserved by append."
       }
     }
   }
