@@ -4,23 +4,23 @@
   "owner": "Güvenlik sistemleri akademisi ve runtime",
   "status": "ADAY",
   "candidate": {
-    "commit": "cb5263ab756a277f0633c0702e1b78ff9f3941a1",
-    "tree": "e1d18ebbd53b8561f62cda7a6f129cd1b48b2014",
-    "parent": "a7fc86714a35b1b7177f3be7dedcd11d7f0ee9b1"
+    "commit": "931c2a580b46a804f4d6d41ddd611beb930e25af",
+    "tree": "2d5c6891ff5507b3051a50b38417121b8dde8752",
+    "parent": "cb5263ab756a277f0633c0702e1b78ff9f3941a1"
   },
-  "history": "docs/dts-integration/SEC/history/cb5263ab756a277f0633c0702e1b78ff9f3941a1.json",
-  "historyBlob": "d29047c90d0065eb20d3f74339c0a14dcbad55be",
+  "history": "docs/dts-integration/SEC/history/931c2a580b46a804f4d6d41ddd611beb930e25af.json",
+  "historyBlob": "2e859096ed838dd9b43ff1c03cf42104f3a79286",
   "deltaCount": 145,
   "base": {
     "commit": "762ba4eb1320c2cb7872257cf711b033be85d235",
     "tree": "8b752f592dccf10530cbe4873db30c9eff61c26d"
   },
   "receivedIn": null,
-  "next": "Existing SEC: improve render lifecycle and cache responsiveness without changing image quality; reconcile ANA shared teaching and access geometry paths; retain 10 rules, no new lab and native/full acceptance gates.",
+  "next": "Existing SEC: improve actual access visual clarity and motion lifecycle, reconcile cumulative ANA integration; retain ten rules, no new lab, full/native acceptance gates.",
   "preservation": {
     "archive": null,
     "sha256": null,
-    "locator": "Prior cumulative anchors retained; one exact replacement carrier. Earlier unaffected anchors not reread in this turn.",
+    "locator": "Prior cumulative anchors retained; two exact replacement carriers. Earlier unaffected anchors not reread in this turn.",
     "manifest": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/manifest.json",
     "manifestBlob": "d0915979c471d95ef024dc52e68fe559a8bf1f06",
     "anchors": [
@@ -740,14 +740,14 @@
         "anchor": "docs/dts-integration/SEC/carriers/f8ad7d23640a948f5ce50cda59be44768d9a1d84/05e3d88c12465de22d3acf10be8f360438a7439a.blob"
       },
       {
-        "path": "dist/security-access.js",
-        "sha": "720c4829b9e2d45bd4596c82de169ff5676b2001",
-        "anchor": "docs/dts-integration/SEC/carriers/f8ad7d23640a948f5ce50cda59be44768d9a1d84/720c4829b9e2d45bd4596c82de169ff5676b2001.blob"
+        "path": "dist/security-academy-access-3d.js",
+        "sha": "70014b91f447003d4dfc80ea4ce1ebac15b17f8e",
+        "anchor": "docs/dts-integration/SEC/carriers/931c2a580b46a804f4d6d41ddd611beb930e25af/70014b91f447003d4dfc80ea4ce1ebac15b17f8e.blob"
       },
       {
-        "path": "dist/security-academy-access-3d.js",
-        "sha": "b1a81674371cff8bda5a8eee79a1ec591fd1895a",
-        "anchor": "docs/dts-integration/SEC/carriers/cb5263ab756a277f0633c0702e1b78ff9f3941a1/b1a81674371cff8bda5a8eee79a1ec591fd1895a.blob"
+        "path": "dist/security-access.js",
+        "sha": "702e5fc6ef807a810e4c2d93c849551c7e580bb0",
+        "anchor": "docs/dts-integration/SEC/carriers/931c2a580b46a804f4d6d41ddd611beb930e25af/702e5fc6ef807a810e4c2d93c849551c7e580bb0.blob"
       }
     ],
     "readback": "Candidate identities checked; carrier readback required after metadata commit.",
@@ -775,7 +775,7 @@
       }
     ]
   },
-  "incrementalDeltaCount": 1,
-  "previousCandidate": "a7fc86714a35b1b7177f3be7dedcd11d7f0ee9b1",
+  "incrementalDeltaCount": 2,
+  "previousCandidate": "cb5263ab756a277f0633c0702e1b78ff9f3941a1",
   "previousReceivedIn": null
 }
