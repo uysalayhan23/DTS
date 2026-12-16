@@ -4,28 +4,28 @@
   "owner": "Fiziksel ölçüler, terminal geometrisi, kütüphane ve çalışma uzayı oranları",
   "status": "ADAY",
   "candidate": {
-    "commit": "f169090b1a284cf52f2e1927ea32b83c5a2f2f6f",
-    "tree": "794f9a071d3d5abd93ad6d100bb01c7f4db7e823",
-    "parent": "7e73d86c2e4d1c95c48c98ebc2d873289013304b"
+    "commit": "abe2deb40d933bd0c7bf607327a33d216d8f3e34",
+    "tree": "5ffabcc8814145055e5811728c5509ecc8b170ac",
+    "parent": "f169090b1a284cf52f2e1927ea32b83c5a2f2f6f"
   },
   "base": {
     "commit": "b2c7d6534a0427d99fafa1db155d1d89fbbb820f",
     "tree": "076cd1de72c66111366f3b4627f65e412ffe80f4"
   },
-  "history": "docs/dts-integration/SCALE/history/f169090b1a284cf52f2e1927ea32b83c5a2f2f6f.json",
-  "historyBlob": "94c356051d8401e26a489214bc57712a8675cb13",
-  "previousCandidate": "7e73d86c2e4d1c95c48c98ebc2d873289013304b",
-  "previousHistory": "docs/dts-integration/SCALE/history/7e73d86c2e4d1c95c48c98ebc2d873289013304b.json",
+  "history": "docs/dts-integration/SCALE/history/abe2deb40d933bd0c7bf607327a33d216d8f3e34.json",
+  "historyBlob": "2d1583f1d1577db3faf9e4400b25f728b08db4ae",
+  "previousCandidate": "f169090b1a284cf52f2e1927ea32b83c5a2f2f6f",
+  "previousHistory": "docs/dts-integration/SCALE/history/f169090b1a284cf52f2e1927ea32b83c5a2f2f6f.json",
   "deltaCount": 19,
   "delta": {
-    "path": "docs/dts-integration/SCALE/carriers/f169090b1a284cf52f2e1927ea32b83c5a2f2f6f/manifest.json",
-    "blob": "80539da3066bc1887717152a6b9aee26768091c1"
+    "path": "docs/dts-integration/SCALE/carriers/abe2deb40d933bd0c7bf607327a33d216d8f3e34/manifest.json",
+    "blob": "77022092e9cb84d991a1b6d9c05351bcc25efb6b"
   },
   "preservation": {
-    "manifest": "docs/dts-integration/SCALE/carriers/f169090b1a284cf52f2e1927ea32b83c5a2f2f6f/manifest.json",
-    "previousManifest": "docs/dts-integration/SCALE/carriers/7e73d86c2e4d1c95c48c98ebc2d873289013304b/manifest.json",
-    "scope": "19 cumulative entries, 18 unchanged and one superseded physical source; previous history retained; old anchors not all reread."
+    "manifest": "docs/dts-integration/SCALE/carriers/abe2deb40d933bd0c7bf607327a33d216d8f3e34/manifest.json",
+    "previousManifest": "docs/dts-integration/SCALE/carriers/f169090b1a284cf52f2e1927ea32b83c5a2f2f6f/manifest.json",
+    "scope": "19 cumulative entries, 18 unchanged and one superseded physical source; prior history retained; B246 six-file readback passed, all historical anchors not rechecked."
   },
-  "scope": "B246: corrected false-positive rotated AABB warnings using nominal oriented rectangle separating-axis test, preserving orthogonal output and legacy AABB margin filter. Nonorthogonal overlap area explicitly labeled AABB estimate, not exact polygon or physical collision. 900 test placements against independent convex polygon clipping oracle, 126 false positives removed in test grid, 2483/2483 V8 assertions. All 714 metrics, records, reports and SVGs unchanged. 439 fan subset, 352 historical links +7 associations, 19 carriers retained. Exact manufacturer datasheet inaccessible; no new manufacturer verification claimed. Native/full/actual ZIP open.",
-  "next": "B247: physical scale and visual improvements, actual manufacturer verification, ANA B229–246 intake, native/full acceptance, STEP ZIP persistence or exact staging, B15 original recovery with new evidence. LOCKED and docs/dts-integration/PROTOCOL.md. Short prompt."
+  "scope": "B247: exact nominal rotated rectangle intersection area (local-frame polygon clipping) added to existing layout audit with explicit area basis; legacy AABB field, warning/count and orthogonal output retained. 900 placements and 389 area oracle comparisons, 1936/1936 V8 assertions; 714 metrics, 439 fan metrics, 352 historical links +7 associations, 19 carriers retained. B246 6/6 readback complete. Exact Siemens source inaccessible, no fresh manufacturer verification. No 3D collision proof or browser/full/package acceptance.",
+  "next": "B248: actual physical scale/visual improvement, manufacturer verification, ANA B229–247 intake, native/full acceptance, STEP ZIP persistence or exact staging, B15 original recovery with new evidence. LOCKED and docs/dts-integration/PROTOCOL.md. Short prompt."
 }

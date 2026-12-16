@@ -1,0 +1,75 @@
+{
+  "schema": "dts-lane-handoff-v1",
+  "lane": "SCALE",
+  "status": "ADAY",
+  "base": {
+    "commit": "b2c7d6534a0427d99fafa1db155d1d89fbbb820f",
+    "tree": "076cd1de72c66111366f3b4627f65e412ffe80f4"
+  },
+  "candidate": {
+    "commit": "abe2deb40d933bd0c7bf607327a33d216d8f3e34",
+    "tree": "5ffabcc8814145055e5811728c5509ecc8b170ac",
+    "parent": "f169090b1a284cf52f2e1927ea32b83c5a2f2f6f"
+  },
+  "previousCandidate": "f169090b1a284cf52f2e1927ea32b83c5a2f2f6f",
+  "previousHistory": "docs/dts-integration/SCALE/history/f169090b1a284cf52f2e1927ea32b83c5a2f2f6f.json",
+  "scope": "B247: exact nominal rotated rectangle intersection area (local-frame polygon clipping) added to existing layout audit with explicit area basis; legacy AABB field, warning/count and orthogonal output retained. 900 placements and 389 area oracle comparisons, 1936/1936 V8 assertions; 714 metrics, 439 fan metrics, 352 historical links +7 associations, 19 carriers retained. B246 6/6 readback complete. Exact Siemens source inaccessible, no fresh manufacturer verification. No 3D collision proof or browser/full/package acceptance.",
+  "features": [
+    {
+      "id": "SCALE-B247-NOMINAL-INTERSECTION-AREA",
+      "count": 1
+    }
+  ],
+  "delta": {
+    "path": "docs/dts-integration/SCALE/carriers/abe2deb40d933bd0c7bf607327a33d216d8f3e34/manifest.json",
+    "blob": "77022092e9cb84d991a1b6d9c05351bcc25efb6b"
+  },
+  "incrementalDeltaCount": 1,
+  "preservation": {
+    "manifest": "docs/dts-integration/SCALE/carriers/abe2deb40d933bd0c7bf607327a33d216d8f3e34/manifest.json",
+    "previousManifest": "docs/dts-integration/SCALE/carriers/f169090b1a284cf52f2e1927ea32b83c5a2f2f6f/manifest.json",
+    "scope": "19 cumulative entries, 18 unchanged and one superseded physical source; prior history retained; B246 six-file readback passed, all historical anchors not rechecked."
+  },
+  "tests": {
+    "targeted": {
+      "pass": 1936,
+      "total": 1936,
+      "geometryCases": 900,
+      "areaComparisons": 389,
+      "method": "V8 old/new source replay; independent vertex/edge intersection and centroid sorting oracle; prior count/bounds/fields unchanged; identical rectangles and large coordinate translation; 13 mapped reference metrics/report/SVG preservation",
+      "replayPath": "docs/dts-integration/SCALE/carriers/abe2deb40d933bd0c7bf607327a33d216d8f3e34/B247-regression.js",
+      "replayBlob": "a0691019ff39bd5710f774037a42894503cc367c"
+    },
+    "metrics": {
+      "fan": 439,
+      "registeredAcross13": 714
+    },
+    "historical": {
+      "links": 352,
+      "newLinks": 7,
+      "B246Pass": 2483,
+      "B246Readback": 6
+    },
+    "native": "NOT_RUN",
+    "full": "NOT_RUN",
+    "package": "Production ZIP NOT_RUN"
+  },
+  "ANAComparison": {
+    "candidate": "fb7a998164413c8c7736acef96390e1f13d374fd",
+    "physicalSource": "4e3ab8289116023f20ec0ff5ff1e1e0c06aa15cf",
+    "releaseReceipt": null,
+    "B247": "not adopted"
+  },
+  "recovery": {
+    "B15": "No new original evidence",
+    "CAD": "Original STEP/DXF durable; deterministic staging retained; standalone ZIP transfer not retried"
+  },
+  "protocolBlob": "ffeb9f54ef49215c85fda98b6e2a6450e09262c1",
+  "integration": {
+    "entry": "Existing materialLayoutAudit; additive area fields for rotated pairs",
+    "dashboardChange": false,
+    "storageMigration": false,
+    "offline": "Pure JS, no dependencies"
+  },
+  "next": "B248: actual physical scale/visual improvement, manufacturer verification, ANA B229–247 intake, native/full acceptance, STEP ZIP persistence or exact staging, B15 original recovery with new evidence. LOCKED and docs/dts-integration/PROTOCOL.md. Short prompt."
+}
