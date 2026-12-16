@@ -1,0 +1,68 @@
+{
+  "schema": "dts-lane-handoff-v1",
+  "lane": "SCALE",
+  "status": "ADAY",
+  "base": {
+    "commit": "b2c7d6534a0427d99fafa1db155d1d89fbbb820f",
+    "tree": "076cd1de72c66111366f3b4627f65e412ffe80f4"
+  },
+  "candidate": {
+    "commit": "c2f4b68b5005953506a9cd90319a4e285308c65a",
+    "tree": "5d4afb1f0ed9a8e6acbbb0bf9ac93d632b66bc0d",
+    "parent": "23ec7c7b9931cc4d95dc2471335d1ea5f0290e28"
+  },
+  "previousCandidate": "23ec7c7b9931cc4d95dc2471335d1ea5f0290e28",
+  "previousHistory": "docs/dts-integration/SCALE/history/23ec7c7b9931cc4d95dc2471335d1ea5f0290e28.json",
+  "scope": "B239: four manufacturer PDF page images inspected; ORDEL HMT-R manual 45x20 mm, HMT-T manual 44x20 mm; both catalogue sheets 44x16 mm. Existing manual nominal geometry and locked dimensions unchanged; conflicting catalogue dimensions exposed in existing SVG reference labels and evidence record; no physical variant selected. Derived diameter difference no longer compared as actual diameter (two distinct pairs, both directions). 779/779 executed V8 checks; 13 definitions and 707 self comparisons; existing metric records preserved, 439 fan metrics and historical 352 links. Native/full/package acceptance not run; B15/STEP standalone unresolved.",
+  "features": [
+    {
+      "id": "SCALE-B239-ORDEL-SOURCE-DISCREPANCY",
+      "count": 2
+    }
+  ],
+  "delta": {
+    "path": "docs/dts-integration/SCALE/carriers/c2f4b68b5005953506a9cd90319a4e285308c65a/manifest.json",
+    "blob": "90286cedafa42264377fb56c66f120d8a6184be4"
+  },
+  "incrementalDeltaCount": 1,
+  "preservation": {
+    "manifest": "docs/dts-integration/SCALE/carriers/c2f4b68b5005953506a9cd90319a4e285308c65a/manifest.json",
+    "previousManifest": "docs/dts-integration/SCALE/carriers/23ec7c7b9931cc4d95dc2471335d1ea5f0290e28/manifest.json",
+    "scope": "19 cumulative entries; 18 unchanged prior references, one superseded physical source. Previous history retained; full carrier readback not repeated."
+  },
+  "tests": {
+    "targeted": {
+      "pass": 779,
+      "total": 779,
+      "method": "V8 actual source replay, 13 definitions, preserved data, same-metric comparisons, manufacturer discrepancies in existing SVG, two blocked pair comparisons in both directions",
+      "replayPath": "docs/dts-integration/SCALE/carriers/c2f4b68b5005953506a9cd90319a4e285308c65a/B239-regression.js",
+      "replayBlob": "82792fc2a347204714cf3f7bc66d49e7a2432927"
+    },
+    "historical": {
+      "metrics": 439,
+      "links": 352,
+      "B238Pass": 948
+    },
+    "native": "NOT_RUN",
+    "full": "NOT_RUN",
+    "package": "Production ZIP NOT_RUN"
+  },
+  "ANAComparison": {
+    "candidate": "fb7a998164413c8c7736acef96390e1f13d374fd",
+    "physicalSource": "4e3ab8289116023f20ec0ff5ff1e1e0c06aa15cf",
+    "releaseReceipt": null,
+    "B239": "not adopted"
+  },
+  "recovery": {
+    "B15": "No new original bytes; no repeated futile search",
+    "CAD": "Durable raw STEP/DXF and deterministic staging recipe retained; standalone ZIP transport not retried"
+  },
+  "protocolBlob": "ffeb9f54ef49215c85fda98b6e2a6450e09262c1",
+  "integration": {
+    "entry": "Existing material inspection reference/compare API and SVG",
+    "dashboardChange": false,
+    "storageMigration": false,
+    "offline": "Pure JS; no dependencies"
+  },
+  "next": "B240: actual physical scale and manufacturer evidence improvement, ANA B229–239 intake, native/full actual release acceptance, STEP ZIP durable transport or exact staging reconstruction, B15 recovery only with original evidence. LOCKED and docs/dts-integration/PROTOCOL.md. Short prompt."
+}
