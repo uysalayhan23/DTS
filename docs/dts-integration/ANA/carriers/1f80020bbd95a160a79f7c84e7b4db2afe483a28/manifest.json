@@ -1,0 +1,117 @@
+{
+  "schema": "dts-ana-candidate-delta-v1",
+  "lane": "ANA",
+  "candidate": {
+    "commit": "1f80020bbd95a160a79f7c84e7b4db2afe483a28",
+    "tree": "a4422b3fb81eaf2b13cd9a25ab821de3faa0b14e",
+    "parent": "a88d1c84c55a36bd327347179f160ca9571421c2"
+  },
+  "source": "c33e34da88e06eb8b0b3bb4c86919725fe8de214",
+  "previousSEN": "c08d2ceae65af5a23c3af31c1cb54bfb36efec41",
+  "changes": [
+    {
+      "path": "dist/sensor-lab.html",
+      "before": "ea26d50e3dcfb4592106d920c008f35d78604fb4",
+      "after": "0712a802342c2bfd20542494b088900971a692df",
+      "mode": "100644",
+      "type": "blob",
+      "anchor": "docs/dts-integration/ANA/carriers/1f80020bbd95a160a79f7c84e7b4db2afe483a28/0712a802342c2bfd20542494b088900971a692df.blob",
+      "sourceAnchor": "docs/dts-integration/SEN/carriers/c33e34da88e06eb8b0b3bb4c86919725fe8de214/0712a802342c2bfd20542494b088900971a692df.blob",
+      "sha256": "a2f57528d9ca5b043236b34d7323fe2378e2f9e6acc4f5640f2805bfb588e84b"
+    },
+    {
+      "path": "dist/sensor-lab.js",
+      "before": "690feae6a6d1471ffea928d63f543a826323f7a4",
+      "after": "d214dd4abaa0ac246e0167b9590cc764698a6bf7",
+      "mode": "100644",
+      "type": "blob",
+      "anchor": "docs/dts-integration/ANA/carriers/1f80020bbd95a160a79f7c84e7b4db2afe483a28/d214dd4abaa0ac246e0167b9590cc764698a6bf7.blob",
+      "sourceAnchor": "docs/dts-integration/SEN/carriers/c33e34da88e06eb8b0b3bb4c86919725fe8de214/d214dd4abaa0ac246e0167b9590cc764698a6bf7.blob",
+      "sha256": "3254c5bf5feaff99f88d0973cf774644c9c6c5e2a55ffaa42e57398b5eb0a111"
+    },
+    {
+      "path": "tests/sensor-lab-digital-path.test.cjs",
+      "before": null,
+      "after": "58162d0187f6b87b9a6ae9ab38144b13577c8221",
+      "mode": "100644",
+      "type": "blob",
+      "anchor": "docs/dts-integration/ANA/carriers/1f80020bbd95a160a79f7c84e7b4db2afe483a28/58162d0187f6b87b9a6ae9ab38144b13577c8221.blob",
+      "sourceAnchor": "docs/dts-integration/SEN/carriers/c33e34da88e06eb8b0b3bb4c86919725fe8de214/58162d0187f6b87b9a6ae9ab38144b13577c8221.blob",
+      "sha256": "7855c4c26812e390da1fd80b2cecb3a3b4617a6ecf0909b225f0082a2ab5bbf3"
+    }
+  ],
+  "scope": "ANA 765 SEN V177 cumulative exact intake: three paths (two replacements, one addition), 5697 exact non-tree entries; no unrelated changes. 432/432 original V8 synthetic DOM checks; 16/16 literal local references; model unchanged. Existing capacitive/optical target, output logic, analog terminal and meter teaching; manufacturer evidence inherited. 82 historical records remain; photorealism, full parity, native/full and publication open.",
+  "regression": {
+    "candidate": "1f80020bbd95a160a79f7c84e7b4db2afe483a28",
+    "source": "c33e34da88e06eb8b0b3bb4c86919725fe8de214",
+    "method": "Original exact SEN test using V8 CommonJS, assert, fs/path and original synthetic DOM; source/test/model identity verified on integrated tree.",
+    "checks": 432,
+    "pass": 432,
+    "tree": {
+      "before": 5696,
+      "after": 5697,
+      "added": 1,
+      "replaced": 2,
+      "deleted": 0,
+      "unexpected": 0
+    },
+    "localReferences": 16,
+    "missing": 0,
+    "model": "13ec47ac665728143be9e870e6be4301b4545734",
+    "native": "NOT_RUN",
+    "full": "NOT_RUN",
+    "cgi": "OPEN",
+    "labPrior": 7316,
+    "labRerun": false,
+    "hubLinkLiteral": true,
+    "limitations": [
+      "82 historical records remain; previous immutable carriers retained; no new recovery credit.",
+      "432/432 targeted synthetic DOM checks using exact JS/HTML/model and test in JS harness; no actual browser run. R23 and SEN01 inherited, not rerun.",
+      "KI5082, O5P500 and O5H500 documented selected pin mappings; O5S500/O5E500 terminal diagrams not verified. Capacitive thresholds and geometry illustrative, not device calibration; PNP example only.",
+      "SVG material shading, target motion and animated optical rays are representational; photorealistic CGI, full netlist/3D parity and native acceptance open.",
+      "Library prior quota not retested.",
+      "Full product, Windows/Edge, physical and ANA 728 release gates remain open; prior LAB 7316 checks preserved as historical evidence, not rerun."
+    ]
+  },
+  "recovery": {
+    "manifest": "docs/dts-integration/SEN/carriers/c33e34da88e06eb8b0b3bb4c86919725fe8de214/manifest.json",
+    "manifestBlob": "0b7e3afb4fc340505f357fb598678fd8d77a66c6",
+    "historicalManifest": "docs/dts-integration/SEN/carriers/v48-original-html-recovery/manifest.json",
+    "historicalManifestBlob": "baed38b0a517acb1afc6141d3b612d599c551544",
+    "sourceManifest": "docs/sen-recovery/candidates/r68-r16/manifest.json",
+    "sourceManifestBlob": "4449627aedcd25db80687b264ee0ae2b1b5d48bc",
+    "physicalManifest": "docs/dts-integration/SEN/carriers/0486b0f720cca882fa7e31b0e553c25df7f9860c/manifest.json",
+    "physicalManifestBlob": "a83fae871bd4e74d4cb950465d365d6814985608",
+    "reportedRecovered": 2816,
+    "remaining": 82,
+    "newHistoricalArchive": 0
+  },
+  "preserved": {
+    "SENChecks": 28206,
+    "SENHistorical": 21,
+    "SECChecks": 732,
+    "SECIdentities": 143,
+    "SCALEMetrics": 355,
+    "SCALELinks": 268,
+    "SCALEChecks": 379,
+    "TUTORIALCandidates": 1656,
+    "TUTORIALLayers": 91,
+    "TUTORIALRepairs": 18,
+    "TUTORIALChecks": 1776,
+    "TUTORIALPedagogy": "FAIL_OPEN",
+    "LABChecks": 7316
+  },
+  "release": {
+    "candidate": "f1c363debb91408f8b91ed318714f5af5a99eb19",
+    "status": "BLOCKED_BY_OPEN_MANDATORY_GATES"
+  },
+  "openGates": [
+    "82 historical records remain; previous immutable carriers retained; no new recovery credit.",
+    "432/432 targeted synthetic DOM checks using exact JS/HTML/model and test in JS harness; no actual browser run. R23 and SEN01 inherited, not rerun.",
+    "KI5082, O5P500 and O5H500 documented selected pin mappings; O5S500/O5E500 terminal diagrams not verified. Capacitive thresholds and geometry illustrative, not device calibration; PNP example only.",
+    "SVG material shading, target motion and animated optical rays are representational; photorealistic CGI, full netlist/3D parity and native acceptance open.",
+    "Library prior quota not retested.",
+    "Full product, Windows/Edge, physical and ANA 728 release gates remain open; prior LAB 7316 checks preserved as historical evidence, not rerun."
+  ],
+  "next": "ANA 766 SEC cumulative integration, original recovery, actual regression and durable delivery; preserve ANA 728 release priority, PROTOCOL.md and NİHAİ LOCKED."
+}
