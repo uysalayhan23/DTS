@@ -4,26 +4,26 @@
   "owner": "Sensör mühendisliği, deneyler, modeller, CGI",
   "status": "ADAY",
   "candidate": {
-    "commit": "43f1faec288c627d7e04a4fde0c7efb4b2c3b6db",
-    "tree": "acfec05c203c28e44b15ad24d5b433e485e29933",
-    "parent": "66095172e503a5253d5485df3cf2d71d87f6bde2"
+    "commit": "31d2c878798a2274ace71ff8dad83aca3e0d5ed2",
+    "tree": "d61b9d39b78ea4fc84406604ee5b8ef7ccaf73e3",
+    "parent": "43f1faec288c627d7e04a4fde0c7efb4b2c3b6db"
   },
   "base": {
     "commit": "c08d2ceae65af5a23c3af31c1cb54bfb36efec41",
     "tree": "607dfcb28e81dfecf2a3114dd24bab8efaf04d79"
   },
-  "previousCandidate": "66095172e503a5253d5485df3cf2d71d87f6bde2",
-  "previousHistory": "docs/dts-integration/SEN/history/66095172e503a5253d5485df3cf2d71d87f6bde2.json",
-  "history": "docs/dts-integration/SEN/history/43f1faec288c627d7e04a4fde0c7efb4b2c3b6db.json",
-  "historyBlob": "d4b2805d59d382515ae3994b67a2a6e6d5d79320",
+  "previousCandidate": "43f1faec288c627d7e04a4fde0c7efb4b2c3b6db",
+  "previousHistory": "docs/dts-integration/SEN/history/43f1faec288c627d7e04a4fde0c7efb4b2c3b6db.json",
+  "history": "docs/dts-integration/SEN/history/31d2c878798a2274ace71ff8dad83aca3e0d5ed2.json",
+  "historyBlob": "161763b47c9f3af137d1cc46ced3d70acb5c2aae",
   "deltaCount": 3,
-  "deltaBlob": "a6de705fb7a6080aedc3abcbf4f71cb25d5a90cb",
+  "deltaBlob": "cab77c7b6e3f6ce30d17f1d13a2964f5e366e2e3",
   "cumulativePendingCount": 3,
   "receivedPreviousIn": "1b09534631d365dc739257abbca75e44949c70a7",
-  "scope": "V172 existing analog board projected 3D geometry and model-bound actual wiring, 243/243 scoped checks; photorealistic gates open",
+  "scope": "V173 existing analog board material detail, DMM actual measurement lead projection, 300/300 scoped checks; photorealistic gates open",
   "preservation": {
-    "manifest": "docs/dts-integration/SEN/carriers/43f1faec288c627d7e04a4fde0c7efb4b2c3b6db/manifest.json",
-    "manifestBlob": "a6de705fb7a6080aedc3abcbf4f71cb25d5a90cb",
+    "manifest": "docs/dts-integration/SEN/carriers/31d2c878798a2274ace71ff8dad83aca3e0d5ed2/manifest.json",
+    "manifestBlob": "cab77c7b6e3f6ce30d17f1d13a2964f5e366e2e3",
     "historicalCarrier": "docs/dts-integration/SEN/carriers/v48-original-html-recovery/manifest.json",
     "historicalCarrierBlob": "baed38b0a517acb1afc6141d3b612d599c551544",
     "v46Archive": "DTS-SEN-V46-Gecmis-Kazanimlar-Kurtarma.zip",
@@ -31,8 +31,8 @@
     "v46Readback": "NOT_VERIFIED",
     "sourceManifest": "docs/sen-recovery/candidates/r68-r16/manifest.json",
     "sourceManifestBlob": "4449627aedcd25db80687b264ee0ae2b1b5d48bc",
-    "previousManifest": "docs/dts-integration/SEN/carriers/66095172e503a5253d5485df3cf2d71d87f6bde2/manifest.json",
-    "previousManifestBlob": "447b738035748a95f5f164b9408cc29503af3dfc",
+    "previousManifest": "docs/dts-integration/SEN/carriers/43f1faec288c627d7e04a4fde0c7efb4b2c3b6db/manifest.json",
+    "previousManifestBlob": "a6de705fb7a6080aedc3abcbf4f71cb25d5a90cb",
     "physicalRecovery": {
       "name": "DTS-SEN-V157-Fiziksel-Kurtarma.zip",
       "attachmentId": "file_000000003cb482108c4f9d00103d70ed",
@@ -77,12 +77,12 @@
   "openGates": [
     "82 historical records remain; prior carriers retained, no new recovery credit.",
     "R23 and SEN01 unchanged; prior scoped results inherited, not rerun.",
-    "SEN00 243/243 targeted synthetic DOM checks, 89 additional. Model-bound projected board with actual student edges and tested projected endpoint positions. Generic functional terminal labels, not manufacturer pin or dimensions.",
-    "Photorealistic 3D CGI, verified manufacturer CAD/terminal specification, actual browser visual quality, exact complete 3D acceptance and user approval remain OPEN. Meter remains separate reference schematic. No final lesson acceptance.",
-    "ANA V168 receipt observed; V169–V172 three cumulative paths pending; no direct runtime publication.",
+    "SEN00 300/300 targeted synthetic DOM checks, 57 additional. Initial regression fixture had stale meter mode; corrected fixture initialization. No browser run.",
+    "Generic projected SVG components, refined rail/material/terminal and DMM geometry; no manufacturer pin/dimension verification or photorealistic CGI approval. Scoped base and meter wiring geometry tested, full 3D and state acceptance open.",
+    "ANA V168 receipt observed; V169–V173 three cumulative paths pending; no runtime publication.",
     "Library prior quota not retested."
   ],
-  "next": "V173: improve existing analog board component realism, manufacturer-specific verified terminal mapping and measurement path parity, then existing capacitive/optical. No new lab. Both LOCKED rules and PROTOCOL.md.",
+  "next": "V174: existing analog panel manufacturer terminal evidence and component realism, then existing capacitive/optical. No new lab. Both LOCKED rules and PROTOCOL.md.",
   "incrementalDeltaCount": 3,
   "policy": {
     "note": "NİHAİ LOCKED governs; historical V1.1 superseded, not active.",
