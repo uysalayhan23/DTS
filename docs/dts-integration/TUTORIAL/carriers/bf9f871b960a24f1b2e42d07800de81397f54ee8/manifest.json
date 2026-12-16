@@ -1,0 +1,88 @@
+{
+  "schema": "dts-tutorial-carrier-v1",
+  "candidate": {
+    "commit": "bf9f871b960a24f1b2e42d07800de81397f54ee8",
+    "tree": "140d856bdb5a4e627e3a81783906919a48216183",
+    "parent": "d3ebea691bb36d31160d8e8107095a751da8d99d"
+  },
+  "sources": [
+    {
+      "path": "dist/tutorial-b127-motor-command-source.js",
+      "blob": "7ae4b28f2c9bed2a4421e0f5090955d1369c5f59",
+      "carrier": "docs/dts-integration/TUTORIAL/carriers/bf9f871b960a24f1b2e42d07800de81397f54ee8/7ae4b28f2c9bed2a4421e0f5090955d1369c5f59.blob"
+    },
+    {
+      "path": "dist/tutorial-mode.js",
+      "blob": "1dae5b52bbecff798f6058fe308f2164472f0a53",
+      "carrier": "docs/dts-integration/TUTORIAL/carriers/bf9f871b960a24f1b2e42d07800de81397f54ee8/1dae5b52bbecff798f6058fe308f2164472f0a53.blob"
+    },
+    {
+      "path": "dist/tutorial-bootstrap.js",
+      "blob": "8aebef373f5174422719e2eadde617d6959956ea",
+      "carrier": "docs/dts-integration/TUTORIAL/carriers/bf9f871b960a24f1b2e42d07800de81397f54ee8/8aebef373f5174422719e2eadde617d6959956ea.blob"
+    },
+    {
+      "path": "dist/index.html",
+      "blob": "bec15e3d322d53bab39cc491b8e273f6fca98984",
+      "carrier": "docs/dts-integration/TUTORIAL/carriers/bf9f871b960a24f1b2e42d07800de81397f54ee8/bec15e3d322d53bab39cc491b8e273f6fca98984.blob"
+    }
+  ],
+  "backlog": {
+    "path": "docs/dts-integration/TUTORIAL/carriers/bf9f871b960a24f1b2e42d07800de81397f54ee8/B127-backlog.json",
+    "blob": "56c6cf8c5528e675e19a67714434eae7cecc8f9c"
+  },
+  "checks": {
+    "assertions": 1808,
+    "idealScenarios": 55,
+    "negativeInputs": 32,
+    "initialPriorLayers": 13,
+    "replay": {
+      "assertions": 464,
+      "executedActualLayers": 20,
+      "markers": {
+        "121": 16,
+        "122": 16,
+        "123": 16,
+        "124": 16,
+        "125": 16,
+        "126": 16,
+        "127": 16
+      },
+      "scenarios": {
+        "121": 50,
+        "122": 48,
+        "123": 48,
+        "124": 53,
+        "125": 49,
+        "126": 49,
+        "127": 55
+      },
+      "graphChecks": 112,
+      "failures": 0
+    },
+    "registryById": 1656,
+    "unchangedOther": 1640,
+    "fullSourceLayers": 89,
+    "fullOrderedReplay": "NOT_RUN_TOOL_LIMIT",
+    "candidateReadback": "4/4 source identities and compare commit four paths",
+    "syntax": "mode/bootstrap/source parsed",
+    "idempotence": "PASS",
+    "native": "NOT_RUN",
+    "browser": "NOT_RUN",
+    "physical": "NOT_RUN",
+    "sourcePage": "NOT_RUN",
+    "fullProduct": "NOT_RUN",
+    "numericTolerance": "1e-12 relative/absolute for finite numeric model values",
+    "limitations": [
+      "Replay discovery call exceeded tool limit; fixed known source list succeeded. 20 actual selected layers, not full ordered replay.",
+      "Existing diagrams retained; ideal command/calculation models, not physical circuit verification or actual textbook-page acceptance.",
+      "No final acceptance increment."
+    ]
+  },
+  "anaPriorReceipt": {
+    "candidate": "a138623aee99e545e5f07469cb208379a276adca",
+    "source": "0e4f3546871ce979721371e388b6325f22933067",
+    "status": "Latest observed ANA record; B121–B127 intake not confirmed"
+  },
+  "publication": "metadata only; no runtime publication"
+}
