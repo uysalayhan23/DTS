@@ -1,0 +1,78 @@
+{
+  "schema": "dts-ana-candidate-delta-v1",
+  "lane": "ANA",
+  "candidate": {
+    "commit": "0435b3fe910b43b3c2970956a2541828c8d2d97e",
+    "tree": "31bb2cb7ec05c0fb010a1be6a68e835e6c5fb47e",
+    "parent": "3f292937cb8b6fe373e6063578d3044c0b922e1b"
+  },
+  "source": "28f311b0e61ac74e96053045b422791fb739f3e7",
+  "changes": [
+    {
+      "path": "dist/physical-metadata.js",
+      "before": "dca858b484bbd31814b3797c507e59d1a32671d1",
+      "after": "80c28c92823c6ddc21a56c14c0d859a4a18c5266",
+      "mode": "100644",
+      "type": "blob",
+      "anchor": "docs/dts-integration/ANA/carriers/0435b3fe910b43b3c2970956a2541828c8d2d97e/80c28c92823c6ddc21a56c14c0d859a4a18c5266.blob"
+    },
+    {
+      "path": "dist/index.html",
+      "before": "0090a34242bd57f91ae32eabf095b939bc575a69",
+      "after": "27b0e1a77bc65eb7446578cc28e65ea0b5bb0f81",
+      "mode": "100644",
+      "type": "blob",
+      "anchor": "docs/dts-integration/ANA/carriers/0435b3fe910b43b3c2970956a2541828c8d2d97e/27b0e1a77bc65eb7446578cc28e65ea0b5bb0f81.blob"
+    }
+  ],
+  "scope": "B204-B205 exact metadata, reversible index cache revision; shared Arduino retained.",
+  "identities": {
+    "specialistAnchors": "14/14",
+    "integrated": "13/14",
+    "retainedSharedArduino": "42d5d95c283992b319e4e6e7dcea882e5ef1c802"
+  },
+  "regression": {
+    "B204": "83/83",
+    "B205": "84/84",
+    "inspector": "54/54",
+    "pass": 221,
+    "total": 221,
+    "method": "Actual adjacent-stage V8 replays and final ANA synthetic DOM/window adapter; initial missing global attempts excluded."
+  },
+  "reference": {
+    "metricsBefore": 283,
+    "metricsAfter": 295,
+    "variants": 30,
+    "linkedMetrics": 208,
+    "articles": [
+      "3239700",
+      "3237724"
+    ],
+    "physicalBindingAllowed": false,
+    "coordinateCredit": 0,
+    "sourceReview": "Inherited specialist HTML; not independently rereviewed."
+  },
+  "recovery": "14 exact carrier identities, no new original CAD; B15/direct STEP ZIP and Library quota open.",
+  "preserved": {
+    "SEC": 139,
+    "SENChecks": 27948,
+    "LABChecks": 3077,
+    "TUTORIALLayers": 82,
+    "TUTORIALChecks": 20024,
+    "index": {
+      "listed": 1655,
+      "supplemental": 1,
+      "byId": 1656
+    }
+  },
+  "release": {
+    "candidate": "f1c363debb91408f8b91ed318714f5af5a99eb19",
+    "tree": "8bd84a20a080d13e4a1bf3a68475bbc47bb8ee14",
+    "status": "BLOCKED_BY_OPEN_MANDATORY_GATES"
+  },
+  "openGates": [
+    "native/full/check/gate/package/CRC/Windows Edge/CGI Q1-Q4",
+    "B15 original ZIP, direct STEP ZIP, terminal consistency, physical mounting datum"
+  ],
+  "next": "ANA 753 TUTORIAL cumulative intake, ordered regression, recovery and durable delivery; preserve ANA 728 release priority and LOCKED."
+}
