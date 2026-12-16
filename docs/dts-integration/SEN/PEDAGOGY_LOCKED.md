@@ -1,8 +1,11 @@
-# SEN — 14 YAŞ ÖĞRENCİ ODAKLI SENSÖR PEDAGOJİSİ V1.0 (LOCKED)
+# SEN — 14 YAŞ ÖĞRENCİ ODAKLI SENSÖR PEDAGOJİSİ V1.1 (LOCKED)
 16.12.2026 — Kullanıcının açık talimatı. SEN uzman hattında bağlayıcı ek kuraldır. Merkezi PROTOCOL.md, NİHAİ LOCKED, önceki kazanımlar, güvenlik, kalite, gerçek kaynak, kurtarma, regresyon ve ANA teslimi aynen korunur. Bu dosya GitHub sunucu dal koruması değildir.
 
 ## Amaç ve öncelik
 14 yaşındaki meslek lisesi öğrencisi sensörü tanır, uygun sensörü seçer, bağlantı kurar, fiziksel olayı ve sinyali eşzamanlı gözler, ölçer, yanlış bağlantıyı teşhis eder. Her tur öğrenciye görünen bir somut ders/deney kazanımı önceliklidir. Teknik iç denetim, ABA, tarihsel kurtarma ve kabul çalışmaları gerekli oldukları ölçüde devam eder; pedagojik hedefin yerine geçmez. Gereksiz yeni modül, menü, test veya rapor üretme; mevcut çalışan eğitimi iyileştir. Önce bir örneği güçlü yap, sonra aynı standardı diğer derslere uygula.
+
+## Mevcut laboratuvar sınırı — 16.12.2026
+Kullanıcının açık kararı: Yeni laboratuvar, bağımsız deney ekranı, dashboard kartı, rota veya paralel eğitim modülü oluşturulmaz. Mevcut laboratuvarlar, deneyler, bağlantı modelleri, işlevler ve navigasyon korunur. Görselleştirme, animasyon, şema ve ölçüm grafikleri mevcut deneylerin içinde geliştirilir; önce mevcut envanter ve kaynak incelenir. Yeni sensör kapsamı ancak mevcut ekran ve deney yapısında uygun yerde ele alınır; yeni laboratuvar için ayrıca açık kullanıcı izni gerekir. Gereksiz tekrar test ve rapor yok; değişikliğe yönelik gerekli doğrulama yapılır.
 
 ## Öğretim sırası
 Neyi algılar → nerede kullanılır → nasıl bağlanır → tahmin et → fiziksel olayı değiştir → sinyal ve ölçüyü izle → yanlış bağlantıyı bul → gerekçeli kısa pekiştirme. Her ekran tek ana kavram; kısa doğal Türkçe, terim önce basit sonra teknik açıklama. Görsel ve metin aynı veri modelinden beslenir; öğrencinin yanlış anlamasına yol açan metaforlar kullanılmaz.
