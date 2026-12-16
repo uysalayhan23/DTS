@@ -4,26 +4,26 @@
   "owner": "Sensör mühendisliği, deneyler, modeller, CGI",
   "status": "ADAY",
   "candidate": {
-    "commit": "845492bc874ce20d31ccc3e584541ffa09fd1325",
-    "tree": "1205615faf1145b1d30627d86266e78d9fce5472",
-    "parent": "3787e65a04061e5f35cf4fb4ed7216b4b07d09eb"
+    "commit": "eddffb2235c1aa0337a03086ee70ab001d5160c7",
+    "tree": "690444d4a82e7bae14c46204a45cbb5a5a9e601e",
+    "parent": "845492bc874ce20d31ccc3e584541ffa09fd1325"
   },
   "base": {
     "commit": "c08d2ceae65af5a23c3af31c1cb54bfb36efec41",
     "tree": "607dfcb28e81dfecf2a3114dd24bab8efaf04d79"
   },
-  "previousCandidate": "3787e65a04061e5f35cf4fb4ed7216b4b07d09eb",
-  "previousHistory": "docs/dts-integration/SEN/history/3787e65a04061e5f35cf4fb4ed7216b4b07d09eb.json",
-  "history": "docs/dts-integration/SEN/history/845492bc874ce20d31ccc3e584541ffa09fd1325.json",
-  "historyBlob": "50d169b90dfc89a0e4ff44930e1a4308f814a6c2",
+  "previousCandidate": "845492bc874ce20d31ccc3e584541ffa09fd1325",
+  "previousHistory": "docs/dts-integration/SEN/history/845492bc874ce20d31ccc3e584541ffa09fd1325.json",
+  "history": "docs/dts-integration/SEN/history/eddffb2235c1aa0337a03086ee70ab001d5160c7.json",
+  "historyBlob": "b18cfa538570dd15a8c85f868e44ed08da53ad8c",
   "deltaCount": 3,
-  "deltaBlob": "55906a0ddac3a772c6bafc3c8aa001ff36431256",
+  "deltaBlob": "da1e987fc32e060554f827f8db63c8836d5a7790",
   "cumulativePendingCount": 3,
   "receivedPreviousIn": "1b09534631d365dc739257abbca75e44949c70a7",
-  "scope": "V196 KI5082 mechanical proportions and material teaching; 3295 scoped checks; original CAD open",
+  "scope": "V197 O5H500 dimensioned mechanical teaching; 3315 scoped checks; original CAD open",
   "preservation": {
-    "manifest": "docs/dts-integration/SEN/carriers/845492bc874ce20d31ccc3e584541ffa09fd1325/manifest.json",
-    "manifestBlob": "55906a0ddac3a772c6bafc3c8aa001ff36431256",
+    "manifest": "docs/dts-integration/SEN/carriers/eddffb2235c1aa0337a03086ee70ab001d5160c7/manifest.json",
+    "manifestBlob": "da1e987fc32e060554f827f8db63c8836d5a7790",
     "historicalCarrier": "docs/dts-integration/SEN/carriers/v48-original-html-recovery/manifest.json",
     "historicalCarrierBlob": "baed38b0a517acb1afc6141d3b612d599c551544",
     "v46Archive": "DTS-SEN-V46-Gecmis-Kazanimlar-Kurtarma.zip",
@@ -31,8 +31,8 @@
     "v46Readback": "NOT_VERIFIED",
     "sourceManifest": "docs/sen-recovery/candidates/r68-r16/manifest.json",
     "sourceManifestBlob": "4449627aedcd25db80687b264ee0ae2b1b5d48bc",
-    "previousManifest": "docs/dts-integration/SEN/carriers/3787e65a04061e5f35cf4fb4ed7216b4b07d09eb/manifest.json",
-    "previousManifestBlob": "6309d2e0d0854029855721e232f195019cb638fa",
+    "previousManifest": "docs/dts-integration/SEN/carriers/845492bc874ce20d31ccc3e584541ffa09fd1325/manifest.json",
+    "previousManifestBlob": "55906a0ddac3a772c6bafc3c8aa001ff36431256",
     "physicalRecovery": {
       "name": "DTS-SEN-V157-Fiziksel-Kurtarma.zip",
       "attachmentId": "file_000000003cb482108c4f9d00103d70ed",
@@ -43,8 +43,8 @@
       "library": "BLOCKED:10396 bytes short",
       "exactNewGitBlob": 2
     },
-    "sourceSha256": "e2ea03a443744b7ddf7a2ce03b94925accbf3fe9e2d994c3a9a9f878f3a4c72c",
-    "testSha256": "12062b56af813096f852f712fae59849da72cc04885ebbc1893772eb594511d7",
+    "sourceSha256": "d5ed541a863cf9f11306174bb0ff0227c50e241aa9e5d5716487d1eb023ca00a",
+    "testSha256": "0c14dfa23b649ecc8bcca27f6286ca61eec4ce526266b60ae92ac1a9d2b35e7c",
     "physicalRecoveryLatest": {
       "manifest": "docs/dts-integration/SEN/carriers/0486b0f720cca882fa7e31b0e553c25df7f9860c/manifest.json",
       "records": 9,
@@ -76,13 +76,13 @@
   },
   "openGates": [
     "82 historical records remain; prior carriers retained.",
-    "3295/3295 targeted synthetic DOM checks in JS harness; actual browser/full not run.",
-    "KI5082 manufacturer drawing visually checked pp1,3: dimensions 90 overall, 80 body, 61 threaded, M30 x1.5, two nuts 36 wrench size and 5 thickness. Current PDF text specifies PBT housing/cover, TPE-U buttons, PC LED window and PA nuts. PDF rendered footer and extracted revision date differ; no revision date asserted. Representational SVG body gradients, thread relief, nut profile and dimension lines; not manufacturer CAD or photorealistic render. Mounting teaching added; exact installation clearance not modeled.",
-    "Original manufacturer CAD not acquired; KI5082 PARTcommunity listing reconfirmed but no STEP downloaded. Photorealism and native/student acceptance open.",
-    "ANA V196 intake pending; runtime not published.",
+    "3315/3315 targeted synthetic DOM checks in JS harness; actual browser/full not run.",
+    "O5H500 manufacturer datasheet p1 visually checked, p2 material text checked; educational proportioned side/front views, 56 x 18.2 x 46.8 mm housing, 70.3 overall, M12 x1, Ø5 mounting holes at 25 mm pitch, M5 max 2 Nm. Representational SVG, not a CAD model. First source-anchor attempt aborted before mutation.",
+    "O5H500 PARTcommunity and O5P500 TraceParts catalog listings reconfirmed; no original binary acquired. Photorealism and native/student acceptance open.",
+    "ANA V197 intake pending; runtime not published.",
     "Library quota not retested."
   ],
-  "next": "V197: existing age-14 sensor experiments, original CAD recovery and source-based mechanical/optical fidelity, electrical connection/measurement and fault reasoning, synchronized animations; no new lab; both LOCKED standards.",
+  "next": "V198: existing age-14 experiments, original CAD recovery and source-based optical/mechanical fidelity, electrical connection/measurement and fault reasoning, synchronized animations; no new lab; both LOCKED standards.",
   "incrementalDeltaCount": 2,
   "policy": {
     "note": "NİHAİ LOCKED governs; historical V1.1 superseded, not active.",
