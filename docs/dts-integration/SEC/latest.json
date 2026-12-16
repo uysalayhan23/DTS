@@ -4,23 +4,23 @@
   "owner": "Güvenlik sistemleri akademisi ve runtime",
   "status": "ADAY",
   "candidate": {
-    "commit": "469dc6cde0d5d357e725467d148dc67577eadf62",
-    "tree": "69f75e86bf5439e3acd6d316b693624083a92fe7",
-    "parent": "955babdc80fa650e0b5c3b880141e7e18c27f023"
+    "commit": "d6faff680053d8447a6768bd6d1eee4f41770339",
+    "tree": "8647dae79a3af73649f60568fb23a700a50a90bf",
+    "parent": "469dc6cde0d5d357e725467d148dc67577eadf62"
   },
-  "history": "docs/dts-integration/SEC/history/469dc6cde0d5d357e725467d148dc67577eadf62.json",
-  "historyBlob": "ab257841d42b8d32c67a0e3afbcac1ef1b0d1b6f",
+  "history": "docs/dts-integration/SEC/history/d6faff680053d8447a6768bd6d1eee4f41770339.json",
+  "historyBlob": "3babafe24de804be5c2b0a82b01224bfd27d4cae",
   "deltaCount": 145,
   "base": {
     "commit": "762ba4eb1320c2cb7872257cf711b033be85d235",
     "tree": "8b752f592dccf10530cbe4873db30c9eff61c26d"
   },
   "receivedIn": null,
-  "next": "Existing SEC: improve intrusion panel, PIR and siren cutaway materials and model-derived motion; preserve ten rules, no new lab, native/full acceptance open.",
+  "next": "Existing SEC: improve intrusion equipment 3D realism and model-derived motion; preserve ten rules, no new lab, native/full acceptance open.",
   "preservation": {
     "archive": null,
     "sha256": null,
-    "locator": "Prior cumulative anchors retained; two exact replacement carriers. Earlier unaffected anchors not reread in this turn.",
+    "locator": "Prior cumulative anchors retained; three exact replacement carriers. Earlier unaffected anchors not reread in this turn.",
     "manifest": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/manifest.json",
     "manifestBlob": "d0915979c471d95ef024dc52e68fe559a8bf1f06",
     "anchors": [
@@ -710,11 +710,6 @@
         "anchor": "docs/dts-integration/SEC/carriers/3173c90aef22005d3d6a034189dcb20f68d1afc6/5fd5a720e68f8cfcc9a87dc7bb763d53af13be50.blob"
       },
       {
-        "path": "dist/security-animation-teaching.js",
-        "sha": "8ceb2ef34119428a6eda4fe6ef6db91205697f79",
-        "anchor": "docs/dts-integration/SEC/carriers/3173c90aef22005d3d6a034189dcb20f68d1afc6/8ceb2ef34119428a6eda4fe6ef6db91205697f79.blob"
-      },
-      {
         "path": "dist/security-academy-fire-3d.js",
         "sha": "628342ec285e93b59c0fc3c19483bace2cfdcfcf",
         "anchor": "docs/dts-integration/SEC/carriers/8177775273adc6adff226f5ead41c4395792900b/628342ec285e93b59c0fc3c19483bace2cfdcfcf.blob"
@@ -741,13 +736,18 @@
       },
       {
         "path": "dist/security-intrusion-live-art.js",
-        "sha": "3a8f094c995800bd8bce304e1fa23d872e921af6",
-        "anchor": "docs/dts-integration/SEC/carriers/469dc6cde0d5d357e725467d148dc67577eadf62/3a8f094c995800bd8bce304e1fa23d872e921af6.blob"
+        "sha": "673e4b540cbb8523b3ff16abcd1b0090a1ba114a",
+        "anchor": "docs/dts-integration/SEC/carriers/d6faff680053d8447a6768bd6d1eee4f41770339/673e4b540cbb8523b3ff16abcd1b0090a1ba114a.blob"
       },
       {
         "path": "dist/security-intrusion.css",
-        "sha": "a566218150d43832c27be1e97f6437e313d869bb",
-        "anchor": "docs/dts-integration/SEC/carriers/469dc6cde0d5d357e725467d148dc67577eadf62/a566218150d43832c27be1e97f6437e313d869bb.blob"
+        "sha": "e00ecdb52ab08f264ccd6334f72b67ae13664752",
+        "anchor": "docs/dts-integration/SEC/carriers/d6faff680053d8447a6768bd6d1eee4f41770339/e00ecdb52ab08f264ccd6334f72b67ae13664752.blob"
+      },
+      {
+        "path": "dist/security-animation-teaching.js",
+        "sha": "2e9b63943e457f24a68d920a3c81618f302fe9c0",
+        "anchor": "docs/dts-integration/SEC/carriers/d6faff680053d8447a6768bd6d1eee4f41770339/2e9b63943e457f24a68d920a3c81618f302fe9c0.blob"
       }
     ],
     "readback": "Candidate identities checked; carrier readback required after metadata commit.",
@@ -775,7 +775,7 @@
       }
     ]
   },
-  "incrementalDeltaCount": 2,
-  "previousCandidate": "955babdc80fa650e0b5c3b880141e7e18c27f023",
+  "incrementalDeltaCount": 3,
+  "previousCandidate": "469dc6cde0d5d357e725467d148dc67577eadf62",
   "previousReceivedIn": null
 }
