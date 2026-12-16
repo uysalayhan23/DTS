@@ -4,26 +4,26 @@
   "owner": "Sensör mühendisliği, deneyler, modeller, CGI",
   "status": "ADAY",
   "candidate": {
-    "commit": "3f2de260ade35c612d2e0aea4d15591e634b40af",
-    "tree": "0786a2b0cb679bc85fe08b7cd265c18ad9feee41",
-    "parent": "6c5edba1ea1c55dca4ac4caffab31fb8bf1b9e6c"
+    "commit": "c33e34da88e06eb8b0b3bb4c86919725fe8de214",
+    "tree": "24dcc996f211204afdc7d99f398328ff021038bf",
+    "parent": "3f2de260ade35c612d2e0aea4d15591e634b40af"
   },
   "base": {
     "commit": "c08d2ceae65af5a23c3af31c1cb54bfb36efec41",
     "tree": "607dfcb28e81dfecf2a3114dd24bab8efaf04d79"
   },
-  "previousCandidate": "6c5edba1ea1c55dca4ac4caffab31fb8bf1b9e6c",
-  "previousHistory": "docs/dts-integration/SEN/history/6c5edba1ea1c55dca4ac4caffab31fb8bf1b9e6c.json",
-  "history": "docs/dts-integration/SEN/history/3f2de260ade35c612d2e0aea4d15591e634b40af.json",
-  "historyBlob": "f97cf976a09ea06e697cf44773e14b26ac468d72",
+  "previousCandidate": "3f2de260ade35c612d2e0aea4d15591e634b40af",
+  "previousHistory": "docs/dts-integration/SEN/history/3f2de260ade35c612d2e0aea4d15591e634b40af.json",
+  "history": "docs/dts-integration/SEN/history/c33e34da88e06eb8b0b3bb4c86919725fe8de214.json",
+  "historyBlob": "dc912023285a245f01aae15428167842e0e42927",
   "deltaCount": 3,
-  "deltaBlob": "9a3c7e8f2fe4f961f597b3f6024f175c4d39172b",
+  "deltaBlob": "0b7e3afb4fc340505f357fb598678fd8d77a66c6",
   "cumulativePendingCount": 3,
   "receivedPreviousIn": "1b09534631d365dc739257abbca75e44949c70a7",
-  "scope": "V176 UGT583 and LUT400 manufacturer reference geometry and mapping; 381/381 scoped; CGI gates open",
+  "scope": "V177 existing capacitive and optical atlas target geometry, material/reflectivity, Q and manufacturer references; 432/432 scoped; CGI gates open",
   "preservation": {
-    "manifest": "docs/dts-integration/SEN/carriers/3f2de260ade35c612d2e0aea4d15591e634b40af/manifest.json",
-    "manifestBlob": "9a3c7e8f2fe4f961f597b3f6024f175c4d39172b",
+    "manifest": "docs/dts-integration/SEN/carriers/c33e34da88e06eb8b0b3bb4c86919725fe8de214/manifest.json",
+    "manifestBlob": "0b7e3afb4fc340505f357fb598678fd8d77a66c6",
     "historicalCarrier": "docs/dts-integration/SEN/carriers/v48-original-html-recovery/manifest.json",
     "historicalCarrierBlob": "baed38b0a517acb1afc6141d3b612d599c551544",
     "v46Archive": "DTS-SEN-V46-Gecmis-Kazanimlar-Kurtarma.zip",
@@ -31,8 +31,8 @@
     "v46Readback": "NOT_VERIFIED",
     "sourceManifest": "docs/sen-recovery/candidates/r68-r16/manifest.json",
     "sourceManifestBlob": "4449627aedcd25db80687b264ee0ae2b1b5d48bc",
-    "previousManifest": "docs/dts-integration/SEN/carriers/6c5edba1ea1c55dca4ac4caffab31fb8bf1b9e6c/manifest.json",
-    "previousManifestBlob": "e8bc0c47b6a149c99895565052e4ecb8cfffa138",
+    "previousManifest": "docs/dts-integration/SEN/carriers/3f2de260ade35c612d2e0aea4d15591e634b40af/manifest.json",
+    "previousManifestBlob": "9a3c7e8f2fe4f961f597b3f6024f175c4d39172b",
     "physicalRecovery": {
       "name": "DTS-SEN-V157-Fiziksel-Kurtarma.zip",
       "attachmentId": "file_000000003cb482108c4f9d00103d70ed",
@@ -43,8 +43,8 @@
       "library": "BLOCKED:10396 bytes short",
       "exactNewGitBlob": 2
     },
-    "sourceSha256": "1341a27d828cd4be34bb8b5f50c0ea468294f79dbbfc1dd51013edd8a47cd6c4",
-    "testSha256": "9ea4f3b75e340aa817adbac8af4d63036d010c5316fdb52d833d4402c0bed995",
+    "sourceSha256": "3254c5bf5feaff99f88d0973cf774644c9c6c5e2a55ffaa42e57398b5eb0a111",
+    "testSha256": "7855c4c26812e390da1fd80b2cecb3a3b4617a6ecf0909b225f0082a2ab5bbf3",
     "physicalRecoveryLatest": {
       "manifest": "docs/dts-integration/SEN/carriers/0486b0f720cca882fa7e31b0e553c25df7f9860c/manifest.json",
       "records": 9,
@@ -75,15 +75,14 @@
     }
   },
   "openGates": [
-    "82 historical records remain; previous carriers retained, no new recovery credit.",
-    "R23 and SEN01 unchanged; previous scoped results inherited, not rerun.",
-    "SEN00 381/381 targeted synthetic DOM checks, 14 additional. Actual browser run not performed.",
-    "UGT583 analog three-conductor branch and LUT400 separately supplied active output documented; real devices not identical to generic models. LUT400 isolation not verified, PE and transducer outside model. Full installation and calibration acceptance open.",
-    "Full manufacturer CAD and photorealistic CGI quality open; no final acceptance.",
-    "ANA V168 receipt observed; V169–V176 three cumulative paths pending, no runtime publication.",
+    "82 historical records remain; previous immutable carriers retained; no new recovery credit.",
+    "432/432 targeted synthetic DOM checks using exact JS/HTML/model and test in JS harness; no actual browser run. R23 and SEN01 inherited, not rerun.",
+    "KI5082, O5P500 and O5H500 documented selected pin mappings; O5S500/O5E500 terminal diagrams not verified. Capacitive thresholds and geometry illustrative, not device calibration; PNP example only.",
+    "SVG material shading, target motion and animated optical rays are representational; photorealistic CGI, full netlist/3D parity and native acceptance open.",
+    "ANA receipt pending for three cumulative paths; no runtime publication.",
     "Library prior quota not retested."
   ],
-  "next": "V177: existing capacitive and optical experiments: documented manufacturer terminals and material/target/beam geometry; retain all analog improvements and both LOCKED rules, no new lab.",
+  "next": "V178: existing capacitive/optical atlas remaining manufacturer emitter/receiver terminal verification, photorealistic CGI and synchronized signal/connection refinement; retain both LOCKED standards, no new lab.",
   "incrementalDeltaCount": 3,
   "policy": {
     "note": "NİHAİ LOCKED governs; historical V1.1 superseded, not active.",
