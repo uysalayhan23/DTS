@@ -4,26 +4,26 @@
   "owner": "Sensör mühendisliği, deneyler, modeller, CGI",
   "status": "ADAY",
   "candidate": {
-    "commit": "6c5edba1ea1c55dca4ac4caffab31fb8bf1b9e6c",
-    "tree": "42267fd1a33eb92a8e679209cb9d29c3d55be788",
-    "parent": "d0ab58b7af797266f336d98a0077ed5df324df2e"
+    "commit": "3f2de260ade35c612d2e0aea4d15591e634b40af",
+    "tree": "0786a2b0cb679bc85fe08b7cd265c18ad9feee41",
+    "parent": "6c5edba1ea1c55dca4ac4caffab31fb8bf1b9e6c"
   },
   "base": {
     "commit": "c08d2ceae65af5a23c3af31c1cb54bfb36efec41",
     "tree": "607dfcb28e81dfecf2a3114dd24bab8efaf04d79"
   },
-  "previousCandidate": "d0ab58b7af797266f336d98a0077ed5df324df2e",
-  "previousHistory": "docs/dts-integration/SEN/history/d0ab58b7af797266f336d98a0077ed5df324df2e.json",
-  "history": "docs/dts-integration/SEN/history/6c5edba1ea1c55dca4ac4caffab31fb8bf1b9e6c.json",
-  "historyBlob": "b0eb6b5d07564fc133c2144facc2fc7acb27082f",
+  "previousCandidate": "6c5edba1ea1c55dca4ac4caffab31fb8bf1b9e6c",
+  "previousHistory": "docs/dts-integration/SEN/history/6c5edba1ea1c55dca4ac4caffab31fb8bf1b9e6c.json",
+  "history": "docs/dts-integration/SEN/history/3f2de260ade35c612d2e0aea4d15591e634b40af.json",
+  "historyBlob": "f97cf976a09ea06e697cf44773e14b26ac468d72",
   "deltaCount": 3,
-  "deltaBlob": "e8bc0c47b6a149c99895565052e4ecb8cfffa138",
+  "deltaBlob": "9a3c7e8f2fe4f961f597b3f6024f175c4d39172b",
   "cumulativePendingCount": 3,
   "receivedPreviousIn": "1b09534631d365dc739257abbca75e44949c70a7",
-  "scope": "V175 LH100 and SM1231 verified reference geometry and terminal mapping; 367/367 scoped; actual model distinct; CGI gates open",
+  "scope": "V176 UGT583 and LUT400 manufacturer reference geometry and mapping; 381/381 scoped; CGI gates open",
   "preservation": {
-    "manifest": "docs/dts-integration/SEN/carriers/6c5edba1ea1c55dca4ac4caffab31fb8bf1b9e6c/manifest.json",
-    "manifestBlob": "e8bc0c47b6a149c99895565052e4ecb8cfffa138",
+    "manifest": "docs/dts-integration/SEN/carriers/3f2de260ade35c612d2e0aea4d15591e634b40af/manifest.json",
+    "manifestBlob": "9a3c7e8f2fe4f961f597b3f6024f175c4d39172b",
     "historicalCarrier": "docs/dts-integration/SEN/carriers/v48-original-html-recovery/manifest.json",
     "historicalCarrierBlob": "baed38b0a517acb1afc6141d3b612d599c551544",
     "v46Archive": "DTS-SEN-V46-Gecmis-Kazanimlar-Kurtarma.zip",
@@ -31,8 +31,8 @@
     "v46Readback": "NOT_VERIFIED",
     "sourceManifest": "docs/sen-recovery/candidates/r68-r16/manifest.json",
     "sourceManifestBlob": "4449627aedcd25db80687b264ee0ae2b1b5d48bc",
-    "previousManifest": "docs/dts-integration/SEN/carriers/d0ab58b7af797266f336d98a0077ed5df324df2e/manifest.json",
-    "previousManifestBlob": "08a680911d2a3bd1ec74186f0e6797f1c03669c5",
+    "previousManifest": "docs/dts-integration/SEN/carriers/6c5edba1ea1c55dca4ac4caffab31fb8bf1b9e6c/manifest.json",
+    "previousManifestBlob": "e8bc0c47b6a149c99895565052e4ecb8cfffa138",
     "physicalRecovery": {
       "name": "DTS-SEN-V157-Fiziksel-Kurtarma.zip",
       "attachmentId": "file_000000003cb482108c4f9d00103d70ed",
@@ -75,15 +75,15 @@
     }
   },
   "openGates": [
-    "82 historical records remain; prior carriers retained; no new recovery credit.",
+    "82 historical records remain; previous carriers retained, no new recovery credit.",
     "R23 and SEN01 unchanged; previous scoped results inherited, not rerun.",
-    "SEN00 367/367 targeted synthetic DOM checks; 48 additional. No actual browser run.",
-    "LH100 2-wire and SM1231 documented reference mapping and geometry ratios; reference comparison is not manufacturer full wiring, module supply/FE, probe bonding/vent and real input impedance not simulated. Three- and four-wire transmitter generic examples remain.",
-    "Full manufacturer CAD, exact physical 3D and photorealistic visual acceptance open; no final acceptance.",
-    "ANA V168 receipt observed; V169–V175 three cumulative paths pending; no runtime publication.",
+    "SEN00 381/381 targeted synthetic DOM checks, 14 additional. Actual browser run not performed.",
+    "UGT583 analog three-conductor branch and LUT400 separately supplied active output documented; real devices not identical to generic models. LUT400 isolation not verified, PE and transducer outside model. Full installation and calibration acceptance open.",
+    "Full manufacturer CAD and photorealistic CGI quality open; no final acceptance.",
+    "ANA V168 receipt observed; V169–V176 three cumulative paths pending, no runtime publication.",
     "Library prior quota not retested."
   ],
-  "next": "V176: existing analog 3/4-wire transmitter manufacturer mapping and improved component geometry, then existing capacitive/optical. Preserve generic model separation and both LOCKED rules. No new lab.",
+  "next": "V177: existing capacitive and optical experiments: documented manufacturer terminals and material/target/beam geometry; retain all analog improvements and both LOCKED rules, no new lab.",
   "incrementalDeltaCount": 3,
   "policy": {
     "note": "NİHAİ LOCKED governs; historical V1.1 superseded, not active.",
