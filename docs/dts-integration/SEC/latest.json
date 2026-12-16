@@ -4,23 +4,23 @@
   "owner": "Güvenlik sistemleri akademisi ve runtime",
   "status": "ADAY",
   "candidate": {
-    "commit": "bd670db48da7fa7b0318c0daef02991e57b0734f",
-    "tree": "e85f51195609ebe7251a426920fe70bb571f780a",
-    "parent": "51cdae87cf47cd0d96540a1eed648d074c20d840"
+    "commit": "ef7dfa2d1ddc1b6090651141d9329a7dcf6255b1",
+    "tree": "ba56b39702e6bf01267b46312ccecf1fdddff592",
+    "parent": "bd670db48da7fa7b0318c0daef02991e57b0734f"
   },
-  "history": "docs/dts-integration/SEC/history/bd670db48da7fa7b0318c0daef02991e57b0734f.json",
-  "historyBlob": "f31b179caef750d499bc3f1220f62709179adec4",
-  "deltaCount": 147,
+  "history": "docs/dts-integration/SEC/history/ef7dfa2d1ddc1b6090651141d9329a7dcf6255b1.json",
+  "historyBlob": "b29ea1abfb5dccd7ff56571960bf93f083ea7592",
+  "deltaCount": 148,
   "base": {
     "commit": "762ba4eb1320c2cb7872257cf711b033be85d235",
     "tree": "8b752f592dccf10530cbe4873db30c9eff61c26d"
   },
   "receivedIn": null,
-  "next": "Existing SEC: ANA apply verified prefix extensions, review 8 non-prefix replacements, intake new access sources; continue synchronized visuals; native/full acceptance open; no new lab.",
+  "next": "Existing SEC: complete remaining ANA source behavior/lifecycle review and actual ANA intake, refine fire/other synchronized cutaways; native/full acceptance open; no new lab.",
   "preservation": {
     "archive": null,
     "sha256": null,
-    "locator": "Previous cumulative carriers plus four exact source/test carriers; no ZIP produced.",
+    "locator": "Previous cumulative carriers plus three exact source/test carriers; no ZIP produced.",
     "manifest": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/manifest.json",
     "manifestBlob": "d0915979c471d95ef024dc52e68fe559a8bf1f06",
     "anchors": [
@@ -705,11 +705,6 @@
         "anchor": "docs/dts-integration/SEC/carriers/724e26cabd589701a3ba432b34d2b8ccae7688f6/ee2cca08437a9edd358c35ff4c1df803f4a98ea6.blob"
       },
       {
-        "path": "dist/security-animation-teaching.js",
-        "sha": "2e9b63943e457f24a68d920a3c81618f302fe9c0",
-        "anchor": "docs/dts-integration/SEC/carriers/d6faff680053d8447a6768bd6d1eee4f41770339/2e9b63943e457f24a68d920a3c81618f302fe9c0.blob"
-      },
-      {
         "path": "dist/security-academy-sensor-3d.js",
         "sha": "e506b063b657c2e3dae0d7cbff74b87a3b96b6f4",
         "anchor": "docs/dts-integration/SEC/carriers/19c6c43261254794a9b78d66bab4725f78633ca8/e506b063b657c2e3dae0d7cbff74b87a3b96b6f4.blob"
@@ -723,11 +718,6 @@
         "path": "dist/security-academy-transducer-3d.js",
         "sha": "6c622f7ddfb30a8a871bb3fab0c5f285bc399fc5",
         "anchor": "docs/dts-integration/SEC/carriers/46bd71f0ca36f5c02953a230f17aa81e9ddef80f/6c622f7ddfb30a8a871bb3fab0c5f285bc399fc5.blob"
-      },
-      {
-        "path": "dist/security-intrusion-live-art.js",
-        "sha": "b5f6f403a7f90e6d9f5fc40e4bc71ebb19983fce",
-        "anchor": "docs/dts-integration/SEC/carriers/51cdae87cf47cd0d96540a1eed648d074c20d840/b5f6f403a7f90e6d9f5fc40e4bc71ebb19983fce.blob"
       },
       {
         "path": "dist/security-intrusion.css",
@@ -758,66 +748,123 @@
         "path": "tests/security-access-live-art.test.cjs",
         "sha": "de303c108f720bfe43da55d0f1263ea99bed53e4",
         "anchor": "docs/dts-integration/SEC/carriers/bd670db48da7fa7b0318c0daef02991e57b0734f/de303c108f720bfe43da55d0f1263ea99bed53e4.blob"
+      },
+      {
+        "path": "dist/security-animation-teaching.js",
+        "sha": "5ed749e2478cfd04f55e5883bf1a9431ee9948a6",
+        "anchor": "docs/dts-integration/SEC/carriers/ef7dfa2d1ddc1b6090651141d9329a7dcf6255b1/5ed749e2478cfd04f55e5883bf1a9431ee9948a6.blob"
+      },
+      {
+        "path": "dist/security-intrusion-live-art.js",
+        "sha": "a817b8636430e627f3b923b1a9ffc01eef8210e9",
+        "anchor": "docs/dts-integration/SEC/carriers/ef7dfa2d1ddc1b6090651141d9329a7dcf6255b1/a817b8636430e627f3b923b1a9ffc01eef8210e9.blob"
+      },
+      {
+        "path": "tests/security-animation-teaching.test.cjs",
+        "sha": "1d94d43f6049bac0910fa2f8c07991b4cd2cd532",
+        "anchor": "docs/dts-integration/SEC/carriers/ef7dfa2d1ddc1b6090651141d9329a7dcf6255b1/1d94d43f6049bac0910fa2f8c07991b4cd2cd532.blob"
       }
     ],
     "readback": "Candidate identities checked; carrier readback required after metadata commit.",
     "retentionRisk": "Original dangling candidate and complete late R27 archive not guaranteed; reconstruct cumulative delta from pinned base and exact anchors.",
     "incrementalAnchors": [
       {
-        "path": "dist/security-access-live-art.js",
-        "sha": "d0548ce7ccf6348b45cb67942474453f6a7e87ec",
-        "anchor": "docs/dts-integration/SEC/carriers/bd670db48da7fa7b0318c0daef02991e57b0734f/d0548ce7ccf6348b45cb67942474453f6a7e87ec.blob"
+        "path": "dist/security-animation-teaching.js",
+        "sha": "5ed749e2478cfd04f55e5883bf1a9431ee9948a6",
+        "anchor": "docs/dts-integration/SEC/carriers/ef7dfa2d1ddc1b6090651141d9329a7dcf6255b1/5ed749e2478cfd04f55e5883bf1a9431ee9948a6.blob"
       },
       {
-        "path": "dist/security-access.css",
-        "sha": "009961e3de3d40e70d42d3a3c03199c3db754f72",
-        "anchor": "docs/dts-integration/SEC/carriers/bd670db48da7fa7b0318c0daef02991e57b0734f/009961e3de3d40e70d42d3a3c03199c3db754f72.blob"
+        "path": "dist/security-intrusion-live-art.js",
+        "sha": "a817b8636430e627f3b923b1a9ffc01eef8210e9",
+        "anchor": "docs/dts-integration/SEC/carriers/ef7dfa2d1ddc1b6090651141d9329a7dcf6255b1/a817b8636430e627f3b923b1a9ffc01eef8210e9.blob"
       },
       {
-        "path": "dist/security-access.js",
-        "sha": "0002cb340c02f3ca42e20b65db918be7aef2ad98",
-        "anchor": "docs/dts-integration/SEC/carriers/bd670db48da7fa7b0318c0daef02991e57b0734f/0002cb340c02f3ca42e20b65db918be7aef2ad98.blob"
-      },
-      {
-        "path": "tests/security-access-live-art.test.cjs",
-        "sha": "de303c108f720bfe43da55d0f1263ea99bed53e4",
-        "anchor": "docs/dts-integration/SEC/carriers/bd670db48da7fa7b0318c0daef02991e57b0734f/de303c108f720bfe43da55d0f1263ea99bed53e4.blob"
+        "path": "tests/security-animation-teaching.test.cjs",
+        "sha": "1d94d43f6049bac0910fa2f8c07991b4cd2cd532",
+        "anchor": "docs/dts-integration/SEC/carriers/ef7dfa2d1ddc1b6090651141d9329a7dcf6255b1/1d94d43f6049bac0910fa2f8c07991b4cd2cd532.blob"
       }
     ]
   },
   "incrementalDeltaCount": 2,
-  "previousCandidate": "51cdae87cf47cd0d96540a1eed648d074c20d840",
+  "previousCandidate": "bd670db48da7fa7b0318c0daef02991e57b0734f",
   "previousReceivedIn": null,
   "previousIntake": {
-    "candidate": "51cdae87cf47cd0d96540a1eed648d074c20d840",
+    "candidate": "bd670db48da7fa7b0318c0daef02991e57b0734f",
     "observedAna": "fb7a998164413c8c7736acef96390e1f13d374fd",
     "receivedIn": null,
     "verification": {
       "counts": {
-        "DIFFERENT_REVIEW": 12,
+        "DIFFERENT_REVIEW": 13,
         "EXACT": 133,
         "PENDING": 2
       },
       "sourceReview": {
         "ana": "fb7a998164413c8c7736acef96390e1f13d374fd",
-        "scope": "All 12 earlier differing/pending paths read at actual SEC and ANA refs; 4 exact prior-prefix extensions, 8 non-prefix replacements reviewed for renderer lifecycle, lesson explanation and visual state changes; non-prefix semantic acceptance remains open. Not an ANA receipt or publish.",
-        "prefixPreserved": [
-          "dist/security-studio.css",
-          "dist/security-intrusion.css",
-          "dist/security-access.css",
-          "tests/security-intrusion-live-art.test.cjs"
+        "scope": "Five actual 3D module exports compared at prior SEC and ANA commits; exact JSON identity of each prior geometry object and state per supported lesson and pose 0/1, not raster/native lifecycle acceptance.",
+        "geometry": [
+          {
+            "path": "dist/security-academy-access-3d.js",
+            "cases": 12,
+            "retained": 360,
+            "added": 10,
+            "missing": 0,
+            "states": 12
+          },
+          {
+            "path": "dist/security-academy-fire-3d.js",
+            "cases": 8,
+            "retained": 288,
+            "added": 36,
+            "missing": 0,
+            "states": 8
+          },
+          {
+            "path": "dist/security-academy-panel-modules-3d.js",
+            "cases": 18,
+            "retained": 642,
+            "added": 32,
+            "missing": 0,
+            "states": 18
+          },
+          {
+            "path": "dist/security-academy-sensor-3d.js",
+            "cases": 6,
+            "retained": 216,
+            "added": 28,
+            "missing": 0,
+            "states": 6
+          },
+          {
+            "path": "dist/security-academy-transducer-3d.js",
+            "cases": 8,
+            "retained": 320,
+            "added": 10,
+            "missing": 0,
+            "states": 8
+          }
         ],
-        "reviewedNonPrefix": [
-          "dist/security-academy-access-3d.js",
-          "dist/security-academy-fire-3d.js",
-          "dist/security-academy-panel-modules-3d.js",
-          "dist/security-academy-sensor-3d.js",
-          "dist/security-academy-transducer-3d.js",
-          "dist/security-animation-teaching.js",
-          "dist/security-intrusion-live-art.js",
-          "dist/security-access-live-art.js"
-        ],
-        "notes": "Five 3D replacements include additive decorative finish plus guarded displayPixels and renderSliced lifecycle; animation teaching differs in PIR/door text; intrusion and access artwork contain expanded model status and terminal evidence. Need ANA ownership/semantic and native acceptance; preserve both variants. Access CSS prior prefix preserved by append."
+        "accessUI": "Compared actual source lines against ANA; only render and renderLive differ; prior live ownership retained, model-derived endpoint evidence and per-view SVG namespaces added. No native UI execution.",
+        "previousSourceReview": {
+          "ana": "fb7a998164413c8c7736acef96390e1f13d374fd",
+          "scope": "All 12 earlier differing/pending paths read at actual SEC and ANA refs; 4 exact prior-prefix extensions, 8 non-prefix replacements reviewed for renderer lifecycle, lesson explanation and visual state changes; non-prefix semantic acceptance remains open. Not an ANA receipt or publish.",
+          "prefixPreserved": [
+            "dist/security-studio.css",
+            "dist/security-intrusion.css",
+            "dist/security-access.css",
+            "tests/security-intrusion-live-art.test.cjs"
+          ],
+          "reviewedNonPrefix": [
+            "dist/security-academy-access-3d.js",
+            "dist/security-academy-fire-3d.js",
+            "dist/security-academy-panel-modules-3d.js",
+            "dist/security-academy-sensor-3d.js",
+            "dist/security-academy-transducer-3d.js",
+            "dist/security-animation-teaching.js",
+            "dist/security-intrusion-live-art.js",
+            "dist/security-access-live-art.js"
+          ],
+          "notes": "Five 3D replacements include additive decorative finish plus guarded displayPixels and renderSliced lifecycle; animation teaching differs in PIR/door text; intrusion and access artwork contain expanded model status and terminal evidence. Need ANA ownership/semantic and native acceptance; preserve both variants. Access CSS prior prefix preserved by append."
+        }
       }
     }
   }
