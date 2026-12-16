@@ -1,0 +1,116 @@
+{
+  "schema": "dts-ana-candidate-delta-v1",
+  "lane": "ANA",
+  "candidate": {
+    "commit": "f07d63e13db75e4b32d52281e48f88e95d5829ac",
+    "tree": "da2d3bf0758f609b51e662d9f35f09a057209ea8",
+    "parent": "582bfc05dcf4803e2fcf4b8d7dd3e623d7d9a00f"
+  },
+  "source": "a61cca1342bd964ed3257ae0fecc0c75949f3337",
+  "previousTutorial": "ab1daaa485a3d20e2e33a12e93d97f1de0bf4505",
+  "changes": [
+    {
+      "path": "dist/tutorial-b126-sensor-measurement-installation-source.js",
+      "before": null,
+      "after": "664c28e872bed1d6c6e5f4299e7c0f2774adf28c",
+      "mode": "100644",
+      "type": "blob",
+      "specialistBlob": "664c28e872bed1d6c6e5f4299e7c0f2774adf28c",
+      "specialistAnchor": "docs/dts-integration/TUTORIAL/carriers/d3ebea691bb36d31160d8e8107095a751da8d99d/664c28e872bed1d6c6e5f4299e7c0f2774adf28c.blob",
+      "anchor": "docs/dts-integration/ANA/carriers/f07d63e13db75e4b32d52281e48f88e95d5829ac/664c28e872bed1d6c6e5f4299e7c0f2774adf28c.blob"
+    },
+    {
+      "path": "dist/tutorial-b127-motor-command-source.js",
+      "before": null,
+      "after": "7ae4b28f2c9bed2a4421e0f5090955d1369c5f59",
+      "mode": "100644",
+      "type": "blob",
+      "specialistBlob": "7ae4b28f2c9bed2a4421e0f5090955d1369c5f59",
+      "specialistAnchor": "docs/dts-integration/TUTORIAL/carriers/bf9f871b960a24f1b2e42d07800de81397f54ee8/7ae4b28f2c9bed2a4421e0f5090955d1369c5f59.blob",
+      "anchor": "docs/dts-integration/ANA/carriers/f07d63e13db75e4b32d52281e48f88e95d5829ac/7ae4b28f2c9bed2a4421e0f5090955d1369c5f59.blob"
+    },
+    {
+      "path": "dist/tutorial-b128-installation-protection-source.js",
+      "before": null,
+      "after": "7e8393005df59aa2181a13899d2fe6f781ff0185",
+      "mode": "100644",
+      "type": "blob",
+      "specialistBlob": "7e8393005df59aa2181a13899d2fe6f781ff0185",
+      "specialistAnchor": "docs/dts-integration/TUTORIAL/carriers/4df0680ca04b0f1e017f9ec75e8af5ee1fddb0a1/7e8393005df59aa2181a13899d2fe6f781ff0185.blob",
+      "anchor": "docs/dts-integration/ANA/carriers/f07d63e13db75e4b32d52281e48f88e95d5829ac/7e8393005df59aa2181a13899d2fe6f781ff0185.blob"
+    },
+    {
+      "path": "dist/tutorial-b129-final-registry-source.js",
+      "before": null,
+      "after": "0e205cb6ba82b5a6def606c95bfc6c88cf6a45dc",
+      "mode": "100644",
+      "type": "blob",
+      "specialistBlob": "752edcdc9bd935eb427b0dbea56a37086364be08",
+      "specialistAnchor": "docs/dts-integration/TUTORIAL/carriers/a61cca1342bd964ed3257ae0fecc0c75949f3337/752edcdc9bd935eb427b0dbea56a37086364be08.blob",
+      "anchor": "docs/dts-integration/ANA/carriers/f07d63e13db75e4b32d52281e48f88e95d5829ac/0e205cb6ba82b5a6def606c95bfc6c88cf6a45dc.blob"
+    },
+    {
+      "path": "dist/tutorial-mode.js",
+      "before": "f909d9fb31914092edff697fdc3396c84b27699a",
+      "after": "233cba6e134474d46824f1d9f9343911614d6ae4",
+      "mode": "100644",
+      "type": "blob",
+      "anchor": "docs/dts-integration/ANA/carriers/f07d63e13db75e4b32d52281e48f88e95d5829ac/233cba6e134474d46824f1d9f9343911614d6ae4.blob"
+    },
+    {
+      "path": "dist/tutorial-bootstrap.js",
+      "before": "1299a53a4fbc1dd7d0cab75a6dbf2e0368712195",
+      "after": "cf5a0b1d9e79a6014fe8e59287165cef755358b2",
+      "mode": "100644",
+      "type": "blob",
+      "anchor": "docs/dts-integration/ANA/carriers/f07d63e13db75e4b32d52281e48f88e95d5829ac/cf5a0b1d9e79a6014fe8e59287165cef755358b2.blob"
+    },
+    {
+      "path": "dist/index.html",
+      "before": "d5cb2ce48ddfd85962cdf898ce84418a18a8306a",
+      "after": "b98666089456d2a9c5d3058a9944247e7fef2c41",
+      "mode": "100644",
+      "type": "blob",
+      "anchor": "docs/dts-integration/ANA/carriers/f07d63e13db75e4b32d52281e48f88e95d5829ac/b98666089456d2a9c5d3058a9944247e7fef2c41.blob"
+    }
+  ],
+  "scope": "B126–B129 65 remaining candidate records: three exact source additions and one reversible B129 record adaptation for SC307, plus three loader/cache adaptations. Four all-target marker guards. 91 source identities and execution.",
+  "evidence": {
+    "tutorial": {
+      "executed": 91,
+      "checks": 37683,
+      "pass": 37683,
+      "scenarios": 1033,
+      "candidateCount": 1656,
+      "remaining": 0,
+      "newLessons": 65,
+      "report": "docs/dts-integration/ANA/carriers/f07d63e13db75e4b32d52281e48f88e95d5829ac/ordered-regression.json",
+      "arrayCount": 1655,
+      "byId": 1656,
+      "supplemental": [
+        "dc-battery-types-rich"
+      ],
+      "sourceBasedAcceptedIncrement": 0,
+      "method": "91 actual source layers executed sequentially in V8 in ANA loader order; 91/91 candidate tree source identities verified. B110–B129 per-target marker/title/kind/docs/topics/project/steps, frozen API, all ideal scenarios with 1e-12 finite tolerance, graph endpoints/component identity, non-target JSON identity, idempotence and registry counts; final marker counts all correct. B129 additionally SC307 forward contact and prior explanation preservation. Not native loader/browser or full product."
+    },
+    "recovery": "Previous 87 ordered layers preserved and re-executed; four original new carrier identities verified; one prior circuit guard retained. No new historical native archive recovered."
+  },
+  "preserved": {
+    "SCALEMetrics": 331,
+    "SCALEChecks": 570,
+    "SEC": 139,
+    "SECChecks": 500,
+    "SENChecks": 27990,
+    "SENHistorical": 19,
+    "LABChecks": 5907
+  },
+  "release": {
+    "candidate": "f1c363debb91408f8b91ed318714f5af5a99eb19",
+    "tree": "8bd84a20a080d13e4a1bf3a68475bbc47bb8ee14",
+    "status": "BLOCKED_BY_OPEN_MANDATORY_GATES"
+  },
+  "openGates": [
+    "Native Windows/Edge and actual loader, full product/check/gate/package/CRC, CGI Q1-Q4, physical/topology/textbook-page verification, historical archives, Library quota"
+  ],
+  "next": "ANA 759 LAB cumulative intake, actual regression and recovery; preserve ANA 728 publication priority and LOCKED."
+}
