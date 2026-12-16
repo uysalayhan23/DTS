@@ -4,19 +4,19 @@
   "owner": "Güvenlik sistemleri akademisi ve runtime",
   "status": "ADAY",
   "candidate": {
-    "commit": "46bd71f0ca36f5c02953a230f17aa81e9ddef80f",
-    "tree": "f298dfe580e24955dc4b1e7dc8e9c14ea15a1c33",
-    "parent": "19c6c43261254794a9b78d66bab4725f78633ca8"
+    "commit": "0bd443490c01d7d9b409c9cf59baf43fc518b5e5",
+    "tree": "3d47751a5413f21c8d83f6ec49c156576a4ca3f0",
+    "parent": "46bd71f0ca36f5c02953a230f17aa81e9ddef80f"
   },
-  "history": "docs/dts-integration/SEC/history/46bd71f0ca36f5c02953a230f17aa81e9ddef80f.json",
-  "historyBlob": "58ff098c54baa0376cc1122a0dadb6806ce3b20d",
+  "history": "docs/dts-integration/SEC/history/0bd443490c01d7d9b409c9cf59baf43fc518b5e5.json",
+  "historyBlob": "09e7b2b11b8f6cbf0120e81ea8920917f88749a9",
   "deltaCount": 145,
   "base": {
     "commit": "762ba4eb1320c2cb7872257cf711b033be85d235",
     "tree": "8b752f592dccf10530cbe4873db30c9eff61c26d"
   },
   "receivedIn": null,
-  "next": "Existing SEC: improve keypad and live educational connection/state visuals, existing 3D materials and model-derived motion; preserve ten rules, no new lab, native/full acceptance open.",
+  "next": "Existing SEC: refine electrical attachment and live status rendering, reconcile ANA receipt and preserve ten rules; no new lab; native/full acceptance open.",
   "preservation": {
     "archive": null,
     "sha256": null,
@@ -720,16 +720,6 @@
         "anchor": "docs/dts-integration/SEC/carriers/955babdc80fa650e0b5c3b880141e7e18c27f023/acfbe804177c0bd9c3cd1e4b0c4c39f86fbe4ae3.blob"
       },
       {
-        "path": "dist/security-intrusion-live-art.js",
-        "sha": "673e4b540cbb8523b3ff16abcd1b0090a1ba114a",
-        "anchor": "docs/dts-integration/SEC/carriers/d6faff680053d8447a6768bd6d1eee4f41770339/673e4b540cbb8523b3ff16abcd1b0090a1ba114a.blob"
-      },
-      {
-        "path": "dist/security-intrusion.css",
-        "sha": "e00ecdb52ab08f264ccd6334f72b67ae13664752",
-        "anchor": "docs/dts-integration/SEC/carriers/d6faff680053d8447a6768bd6d1eee4f41770339/e00ecdb52ab08f264ccd6334f72b67ae13664752.blob"
-      },
-      {
         "path": "dist/security-animation-teaching.js",
         "sha": "2e9b63943e457f24a68d920a3c81618f302fe9c0",
         "anchor": "docs/dts-integration/SEC/carriers/d6faff680053d8447a6768bd6d1eee4f41770339/2e9b63943e457f24a68d920a3c81618f302fe9c0.blob"
@@ -748,6 +738,16 @@
         "path": "dist/security-academy-transducer-3d.js",
         "sha": "6c622f7ddfb30a8a871bb3fab0c5f285bc399fc5",
         "anchor": "docs/dts-integration/SEC/carriers/46bd71f0ca36f5c02953a230f17aa81e9ddef80f/6c622f7ddfb30a8a871bb3fab0c5f285bc399fc5.blob"
+      },
+      {
+        "path": "dist/security-intrusion-live-art.js",
+        "sha": "f1e8f41ae78c1742eb2114476901365de2a591c2",
+        "anchor": "docs/dts-integration/SEC/carriers/0bd443490c01d7d9b409c9cf59baf43fc518b5e5/f1e8f41ae78c1742eb2114476901365de2a591c2.blob"
+      },
+      {
+        "path": "dist/security-intrusion.css",
+        "sha": "0d4579737094b6d05790c6efed1db4d9cd3211ae",
+        "anchor": "docs/dts-integration/SEC/carriers/0bd443490c01d7d9b409c9cf59baf43fc518b5e5/0d4579737094b6d05790c6efed1db4d9cd3211ae.blob"
       }
     ],
     "readback": "Candidate identities checked; carrier readback required after metadata commit.",
@@ -776,6 +776,6 @@
     ]
   },
   "incrementalDeltaCount": 2,
-  "previousCandidate": "19c6c43261254794a9b78d66bab4725f78633ca8",
+  "previousCandidate": "46bd71f0ca36f5c02953a230f17aa81e9ddef80f",
   "previousReceivedIn": null
 }
