@@ -1,0 +1,65 @@
+import hashlib, unittest, zipfile
+from unittest.mock import patch
+from test_waz5_release_gate import ReleaseGateTest as Base
+import waz5_release_receipt as r
+
+
+class ReceiptTest(Base):
+    def test_receipt_identity(self):
+        self.data['dist/other.txt'] = b'other'
+        self.pack()
+        before = self.zip.read_bytes()
+        receipt = r.verify_receipt(self.zip, expected_sha256=hashlib.sha256(before).hexdigest())
+        self.assertEqual(receipt['archive'], {'bytes':len(before), 'sha256':hashlib.sha256(before).hexdigest()})
+        self.assertEqual(receipt['fileCount'], 6)
+        self.assertTrue(receipt['wholeArchiveCRC'])
+        self.assertFalse(receipt['nativeAcceptance'])
+        self.assertFalse(receipt['fullApplicationAcceptance'])
+        self.assertEqual(self.zip.read_bytes(), before)
+
+    def test_wrong_expected_sha(self):
+        self.pack()
+        with self.assertRaises(ValueError): r.verify_receipt(self.zip, expected_sha256='0'*64)
+
+    def test_non_cad_crc(self):
+        self.data['dist/other.txt'] = b'CRC sentinel unique'
+        self.pack()
+        data = self.zip.read_bytes()
+        self.assertEqual(data.count(b'CRC sentinel unique'), 1)
+        self.zip.write_bytes(data.replace(b'CRC sentinel unique', b'CRC altered! unique'))
+        with self.assertRaises((ValueError, zipfile.BadZipFile)): r.verify_receipt(self.zip)
+
+    def test_dist_root_receipt(self):
+        self.data = {k[5:]:v for k,v in self.data.items()}
+        self.pack()
+        self.assertEqual(r.verify_receipt(self.zip, True)['cad']['layout'], 'dist-root')
+
+    def test_changed_during_verification(self):
+        self.pack()
+        real = r.release.verify_release
+        def mutate(stream, dist_root):
+            result = real(stream, dist_root)
+            with self.zip.open('ab') as f: f.write(b'changed')
+            return result
+        with patch.object(r.release,'verify_release',side_effect=mutate):
+            with self.assertRaises(ValueError): r.verify_receipt(self.zip)
+
+    def test_replaced_path(self):
+        self.pack()
+        real = r.release.verify_release
+        def replace(stream, dist_root):
+            result = real(stream, dist_root)
+            copy = self.zip.with_suffix('.new')
+            copy.write_bytes(self.zip.read_bytes())
+            copy.replace(self.zip)
+            return result
+        with patch.object(r.release,'verify_release',side_effect=replace):
+            with self.assertRaises(ValueError): r.verify_receipt(self.zip)
+
+    def test_symlink_archive(self):
+        self.pack()
+        alias = self.zip.with_suffix('.alias')
+        alias.symlink_to(self.zip)
+        with self.assertRaises(ValueError): r.verify_receipt(alias)
+
+if __name__ == '__main__': unittest.main(verbosity=2)

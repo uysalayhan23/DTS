@@ -4,28 +4,28 @@
   "owner": "Fiziksel ölçüler, terminal geometrisi, kütüphane ve çalışma uzayı oranları",
   "status": "ADAY",
   "candidate": {
-    "commit": "4b0105f8246c00a80e0aa9c6ba977c574805fffc",
-    "tree": "5fda60f9b923c21cc2eb0cc467f2db7a2a313e5b",
-    "parent": "b4e6feba827dff63a9584e494c1633ce1b90774d"
+    "commit": "24c923845fcc057d0803ec561ee1a6e63d2211a9",
+    "tree": "db4a0d9a8b4e8c3936b62c59b3a60f53d3ece19c",
+    "parent": "4b0105f8246c00a80e0aa9c6ba977c574805fffc"
   },
   "base": {
     "commit": "b2c7d6534a0427d99fafa1db155d1d89fbbb820f",
     "tree": "076cd1de72c66111366f3b4627f65e412ffe80f4"
   },
-  "history": "docs/dts-integration/SCALE/history/4b0105f8246c00a80e0aa9c6ba977c574805fffc.json",
-  "historyBlob": "101e501f2e4326e5511e68ca6e3bab5cd05e66d6",
-  "previousCandidate": "b4e6feba827dff63a9584e494c1633ce1b90774d",
-  "previousHistory": "docs/dts-integration/SCALE/history/b4e6feba827dff63a9584e494c1633ce1b90774d.json",
-  "deltaCount": 17,
+  "history": "docs/dts-integration/SCALE/history/24c923845fcc057d0803ec561ee1a6e63d2211a9.json",
+  "historyBlob": "0e99d7d1e4b3dbd088639b549a15145dee6b7cee",
+  "previousCandidate": "4b0105f8246c00a80e0aa9c6ba977c574805fffc",
+  "previousHistory": "docs/dts-integration/SCALE/history/4b0105f8246c00a80e0aa9c6ba977c574805fffc.json",
+  "deltaCount": 19,
   "delta": {
-    "path": "docs/dts-integration/SCALE/carriers/4b0105f8246c00a80e0aa9c6ba977c574805fffc/manifest.json",
-    "blob": "2371052bc2cb694b3a905f216c4fb30bf6e8bfbb"
+    "path": "docs/dts-integration/SCALE/carriers/24c923845fcc057d0803ec561ee1a6e63d2211a9/manifest.json",
+    "blob": "5547030f20ff973239911ac5af10c6e449746c61"
   },
   "preservation": {
-    "manifest": "docs/dts-integration/SCALE/carriers/4b0105f8246c00a80e0aa9c6ba977c574805fffc/manifest.json",
-    "previousManifest": "docs/dts-integration/SCALE/carriers/b4e6feba827dff63a9584e494c1633ce1b90774d/manifest.json",
-    "scope": "15 of 16 previous cumulative carrier references unchanged, one superseded, one added. 17 cumulative entries; prior history retained. No full old carrier readback in B235."
+    "manifest": "docs/dts-integration/SCALE/carriers/24c923845fcc057d0803ec561ee1a6e63d2211a9/manifest.json",
+    "previousManifest": "docs/dts-integration/SCALE/carriers/4b0105f8246c00a80e0aa9c6ba977c574805fffc/manifest.json",
+    "scope": "17 previous cumulative carrier references unchanged; two added, 19 cumulative entries. Prior history retained; full old carrier readback not repeated."
   },
-  "scope": "B235: CAD release ZIP gate rejects Windows directory spelling aliases, file/directory prefix collisions, reserved device names, control/forbidden characters, empty path components, and nonregular file types. 23/23 Python local tests (10 new, 13 inherited) executed with original CAD bytes and synthetic evidence, exact source/test blob hashes matched. 439 metrics and 352 historical links not changed or rerun. B15 original archive still missing; standalone STEP ZIP upload not retried; production native/full acceptance open.",
-  "next": "B236: ANA intake B229–235, use strict B233 staging gate and B235 release gate on actual distribution ZIP, STEP ZIP durable transfer or reproducible staging, exact B15 recovery, real source improvements and native/full acceptance. LOCKED and docs/dts-integration/PROTOCOL.md. Short prompt."
+  "scope": "B236: read-only release receipt binds CAD gate and all ZIP member CRCs to SHA256/bytes; rejects changed file or replaced archive path; no native/full acceptance assertion. 20/20 local Python tests (7 new and 13 inherited) on actual original CAD bytes with synthetic evidence. 439 metrics/352 links historical unchanged. STEP ZIP direct binary retry failed h2, blob GET 404; reproducible staging retained. B15 old associated HEAD inspected, not original archive. ANA uptake remains separate.",
+  "next": "B237: ANA intake B229–236 and actual release acceptance with strict staging, release gate and SHA256 receipt; exact B15 recovery only if new evidence, STEP ZIP standalone persistence if transport available. Real source improvements. LOCKED and docs/dts-integration/PROTOCOL.md. Short prompt."
 }
