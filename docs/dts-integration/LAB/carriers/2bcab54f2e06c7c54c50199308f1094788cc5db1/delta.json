@@ -1,0 +1,180 @@
+{
+  "schema": "dts-lab-incremental-delta-v1",
+  "base": {
+    "commit": "9a628dcfde2435b32bbe3fb89c4b27550686d4b0",
+    "tree": "7c12de78a299f583b75c8db7454083f121e9d5fa"
+  },
+  "candidate": {
+    "commit": "2bcab54f2e06c7c54c50199308f1094788cc5db1",
+    "tree": "a40504e9e9feeec2158925ff2125fcdd39539204",
+    "parent": "9a628dcfde2435b32bbe3fb89c4b27550686d4b0"
+  },
+  "scope": [
+    {
+      "path": "dist/lab-k4/education/edu15-r12.html",
+      "before": {
+        "sha": "efada0ff8f19b195d6408c03d82bbd68e9c4ce14",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "a4bd236c0cb70bf3eba9f1c71902dda300855902",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "carrier": "docs/dts-integration/LAB/carriers/2bcab54f2e06c7c54c50199308f1094788cc5db1/a4bd236c0cb70bf3eba9f1c71902dda300855902.blob",
+      "anaStatus": "REVIEW_ANA_OVERLAY"
+    }
+  ],
+  "priorPending": [
+    {
+      "path": "dist/lab-k4/education/edu15-r12.html",
+      "before": {
+        "sha": "4e255ede00cb17bd3d206e7d15c2c126eab53430",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "efada0ff8f19b195d6408c03d82bbd68e9c4ce14",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "carrier": "docs/dts-integration/LAB/carriers/9a628dcfde2435b32bbe3fb89c4b27550686d4b0/efada0ff8f19b195d6408c03d82bbd68e9c4ce14.blob",
+      "anaBefore": null,
+      "anaStatus": "REVIEW_ANA_OVERLAY",
+      "mergeRecipes": null,
+      "priorMergeRecipes": {
+        "path": "docs/dts-integration/LAB/carriers/570a60b372ac746ca6be0ea5bc2d05713479aa2c/merge-recipes.json",
+        "blob": "450ed1f18d12b1e6d2efb8139b02557a65a25055",
+        "count": 29
+      },
+      "anaCandidateObserved": {
+        "commit": "f0f0b5b3296f0c80171c0d408bc2c9c1c7f37725",
+        "blob": "fb02836fc59090aa5c9475f7bbc37e9c43139434",
+        "status": "PREVIOUS_FEATURES_VERIFIED_NEW_DELTA_PENDING"
+      }
+    },
+    {
+      "path": "tests/tutorial-labs-edu15-r12-workshop-internal.test.cjs",
+      "before": {
+        "sha": "4f9ad0a4b45f324c8ba71c26a7aca79f61fb0468",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "7bc7a93bfb031a7b5b635187f46fa2682af23035",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "carrier": "docs/dts-integration/LAB/carriers/28b8591cb833f5a3b994f55c30090645649a8d30/7bc7a93bfb031a7b5b635187f46fa2682af23035.blob",
+      "anaBefore": null,
+      "anaStatus": "REVIEW_ANA_OVERLAY",
+      "mergeRecipes": null,
+      "anaCandidateObserved": {
+        "commit": "f0f0b5b3296f0c80171c0d408bc2c9c1c7f37725",
+        "blob": "57b6c23cc49378838f89ec0e3a6cf080556a48f0",
+        "status": "PREVIOUS_FEATURES_VERIFIED_NEW_DELTA_PENDING"
+      }
+    },
+    {
+      "path": "tests/tutorial-labs-edu15-r12-workshop-launch.test.cjs",
+      "before": {
+        "sha": "fea48e7eea8f740fdd6ddd1a99ee2509f6f9e191",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "1f9678b4263bd74403c5b78674881978eb55d86b",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "carrier": "docs/dts-integration/LAB/carriers/570a60b372ac746ca6be0ea5bc2d05713479aa2c/1f9678b4263bd74403c5b78674881978eb55d86b.blob",
+      "anaBefore": null,
+      "anaStatus": "OBSERVED_EXACT_ANA_CANDIDATE",
+      "anaCandidateObserved": {
+        "commit": "f0f0b5b3296f0c80171c0d408bc2c9c1c7f37725",
+        "blob": "1f9678b4263bd74403c5b78674881978eb55d86b",
+        "status": "exact"
+      }
+    }
+  ],
+  "cumulativePending": [
+    {
+      "path": "dist/lab-k4/education/edu15-r12.html",
+      "before": {
+        "sha": "4e255ede00cb17bd3d206e7d15c2c126eab53430",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "a4bd236c0cb70bf3eba9f1c71902dda300855902",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "carrier": "docs/dts-integration/LAB/carriers/2bcab54f2e06c7c54c50199308f1094788cc5db1/a4bd236c0cb70bf3eba9f1c71902dda300855902.blob",
+      "anaBefore": null,
+      "anaStatus": "REVIEW_ANA_OVERLAY",
+      "mergeRecipes": null,
+      "priorMergeRecipes": {
+        "path": "docs/dts-integration/LAB/carriers/570a60b372ac746ca6be0ea5bc2d05713479aa2c/merge-recipes.json",
+        "blob": "450ed1f18d12b1e6d2efb8139b02557a65a25055",
+        "count": 29
+      },
+      "anaCandidateObserved": {
+        "commit": "f0f0b5b3296f0c80171c0d408bc2c9c1c7f37725",
+        "blob": "fb02836fc59090aa5c9475f7bbc37e9c43139434",
+        "status": "PREVIOUS_FEATURES_VERIFIED_NEW_DELTA_PENDING"
+      }
+    },
+    {
+      "path": "tests/tutorial-labs-edu15-r12-workshop-internal.test.cjs",
+      "before": {
+        "sha": "4f9ad0a4b45f324c8ba71c26a7aca79f61fb0468",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "7bc7a93bfb031a7b5b635187f46fa2682af23035",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "carrier": "docs/dts-integration/LAB/carriers/28b8591cb833f5a3b994f55c30090645649a8d30/7bc7a93bfb031a7b5b635187f46fa2682af23035.blob",
+      "anaBefore": null,
+      "anaStatus": "REVIEW_ANA_OVERLAY",
+      "mergeRecipes": null,
+      "anaCandidateObserved": {
+        "commit": "f0f0b5b3296f0c80171c0d408bc2c9c1c7f37725",
+        "blob": "57b6c23cc49378838f89ec0e3a6cf080556a48f0",
+        "status": "PREVIOUS_FEATURES_VERIFIED_NEW_DELTA_PENDING"
+      }
+    },
+    {
+      "path": "tests/tutorial-labs-edu15-r12-workshop-launch.test.cjs",
+      "before": {
+        "sha": "fea48e7eea8f740fdd6ddd1a99ee2509f6f9e191",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "after": {
+        "sha": "1f9678b4263bd74403c5b78674881978eb55d86b",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "carrier": "docs/dts-integration/LAB/carriers/570a60b372ac746ca6be0ea5bc2d05713479aa2c/1f9678b4263bd74403c5b78674881978eb55d86b.blob",
+      "anaBefore": null,
+      "anaStatus": "OBSERVED_EXACT_ANA_CANDIDATE",
+      "anaCandidateObserved": {
+        "commit": "f0f0b5b3296f0c80171c0d408bc2c9c1c7f37725",
+        "blob": "1f9678b4263bd74403c5b78674881978eb55d86b",
+        "status": "exact"
+      }
+    }
+  ],
+  "pendingCount": 3,
+  "previousDelta": {
+    "path": "docs/dts-integration/LAB/carriers/9a628dcfde2435b32bbe3fb89c4b27550686d4b0/delta.json",
+    "blob": "685a7f973fb2b388d89a9c88aa8012a712b8ce70",
+    "count": 1,
+    "pendingCount": 3
+  }
+}
