@@ -1,0 +1,72 @@
+{
+  "schema": "dts-lane-handoff-v1",
+  "lane": "SCALE",
+  "status": "ADAY",
+  "base": {
+    "commit": "b2c7d6534a0427d99fafa1db155d1d89fbbb820f",
+    "tree": "076cd1de72c66111366f3b4627f65e412ffe80f4"
+  },
+  "candidate": {
+    "commit": "76c8a453f671db29b52bc83ecb4a5d3f42441634",
+    "tree": "07c780b8087b7d24585b32eda7ccc0fb2bf3c851",
+    "parent": "a05d71c7b6e669e827c04c237098b8313787aa7c"
+  },
+  "previousCandidate": "a05d71c7b6e669e827c04c237098b8313787aa7c",
+  "previousHistory": "docs/dts-integration/SCALE/history/a05d71c7b6e669e827c04c237098b8313787aa7c.json",
+  "scope": "B243: WAZ5 manufacturer exact article HTML rechecked, separates manufacturer length/width/depth from educational front projection axis. Existing SVG labels and bilingual report warnings clarify unresolved physical height/common mounting datum; explicit 2 scene units/mm and expanded viewBox. 798/798 executed V8 assertions across 13 definitions; 714 metrics, previous rectangle geometry, existing reports except targeted warning, 439 fan metrics, 352 historical links +7 associations preserved. Native/full/production ZIP open; no geometry or manufacturing approval.",
+  "features": [
+    {
+      "id": "SCALE-B243-WAZ5-AXIS-CLARITY",
+      "count": 1
+    }
+  ],
+  "delta": {
+    "path": "docs/dts-integration/SCALE/carriers/76c8a453f671db29b52bc83ecb4a5d3f42441634/manifest.json",
+    "blob": "1acebe556eb3df4415a1fa8699c8fdb3798617d6"
+  },
+  "incrementalDeltaCount": 1,
+  "preservation": {
+    "manifest": "docs/dts-integration/SCALE/carriers/76c8a453f671db29b52bc83ecb4a5d3f42441634/manifest.json",
+    "previousManifest": "docs/dts-integration/SCALE/carriers/a05d71c7b6e669e827c04c237098b8313787aa7c/manifest.json",
+    "scope": "19 cumulative entries, 18 unchanged and one superseded physical source; previous history retained; old anchors not all reread."
+  },
+  "tests": {
+    "targeted": {
+      "pass": 798,
+      "total": 798,
+      "method": "Executed V8 old/new source, 13 mapped definitions, 714 self comparisons, exact existing metrics and WAZ5 rectangle geometry, localized report warnings and expanded viewBox",
+      "replayPath": "docs/dts-integration/SCALE/carriers/76c8a453f671db29b52bc83ecb4a5d3f42441634/B243-regression.js",
+      "replayBlob": "dbe157d6348110649c1df5ec310424cb2c04fd4a"
+    },
+    "metrics": {
+      "fan": 439,
+      "registeredAcross13": 714
+    },
+    "historical": {
+      "links": 352,
+      "newLinks": 7,
+      "B242Pass": 798
+    },
+    "native": "NOT_RUN",
+    "full": "NOT_RUN",
+    "package": "Production ZIP NOT_RUN"
+  },
+  "ANAComparison": {
+    "candidate": "fb7a998164413c8c7736acef96390e1f13d374fd",
+    "physicalSource": "4e3ab8289116023f20ec0ff5ff1e1e0c06aa15cf",
+    "releaseReceipt": null,
+    "B243": "not adopted"
+  },
+  "recovery": {
+    "B15": "No new original evidence",
+    "CAD": "Original STEP/DXF durable; deterministic staging retained; standalone ZIP transport not retried"
+  },
+  "protocolBlob": "ffeb9f54ef49215c85fda98b6e2a6450e09262c1",
+  "integration": {
+    "entry": "Existing registeredProductEnvelopeMarkup and materialInspectionReport",
+    "dashboardChange": false,
+    "storageMigration": false,
+    "offline": "Pure JS, no new dependencies"
+  },
+  "next": "B244: improve existing physical scale and visual quality with manufacturer evidence, ANA B229–243 intake, actual native/full release acceptance, STEP ZIP persistence or exact staging, B15 original recovery if new evidence. LOCKED and docs/dts-integration/PROTOCOL.md. Short prompt."
+}
