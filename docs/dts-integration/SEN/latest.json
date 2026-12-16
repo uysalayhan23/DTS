@@ -61,6 +61,17 @@
       "sha256": "3fee851e11ea62ebf96e1a0fccff4d196af548d7918b4e5a59c03566d01ac54c",
       "bytes": 4910,
       "priority": "Existing labs only; no new labs, standalone experiment screens, routes, dashboard cards or parallel modules without explicit user approval."
+    },
+    "productionQualityRule": {
+      "status": "LOCKED",
+      "version": "1.0",
+      "path": "docs/dts-integration/SEN/PRODUCTION_QUALITY_LOCKED.md",
+      "blob": "f42f290591abda2bf4798f08c3ab8968ab479e1f",
+      "bytes": 4806,
+      "effective": "2026-12-16",
+      "scope": "All existing and future SEN lessons, experiments, animation and visuals",
+      "acceptance": "Electrical correctness, applicable standards, exact schematic/3D net-terminal mapping, synchronized state and narrative, photorealism, approved gain preservation; all must be verified. Candidate otherwise.",
+      "userApprovalRequiredForChange": true
     }
   },
   "openGates": [
@@ -68,9 +79,10 @@
     "R23 28024/28024 and SEN01 182/182 inherited on unchanged sources, not rerun. ABA/native limitations remain.",
     "SEN00 exact runtime and model 122/122 synthetic DOM checks (41 digital +81 analog); functional SVG only; actual browser visual layout, Windows/Edge and full product gate not run.",
     "ANA 760 V168 receipt 4/4 exact; V169–V170 three cumulative paths pending, no direct runtime publication.",
-    "Library V154–V170 pending; quota not retested."
+    "Library V154–V170 pending; quota not retested.",
+    "Mandatory production quality acceptance added by user 2026-12-16. V170 and earlier functional SVG candidates are NOT accepted as photorealistic CGI or verified schematic-to-3D parity; review before final acceptance."
   ],
-  "next": "V171: improve existing sensor atlas physical models, especially capacitive and optical target behavior; no new labs or routes; PEDAGOGY_LOCKED V1.1, PROTOCOL.md and NİHAİ LOCKED preserved.",
+  "next": "V171: apply PRODUCTION_QUALITY_LOCKED V1.0 and PEDAGOGY_LOCKED V1.1 inside existing SEN labs. First check and correct V170 analog schematic/terminal/3D alignment and visual quality, then existing capacitive/optical models. No new labs. Preserve all approved gains, PROTOCOL.md and NİHAİ LOCKED.",
   "incrementalDeltaCount": 3,
   "policy": {
     "note": "NİHAİ LOCKED governs; historical V1.1 superseded, not active.",
@@ -85,5 +97,16 @@
     "sha256": "3fee851e11ea62ebf96e1a0fccff4d196af548d7918b4e5a59c03566d01ac54c",
     "bytes": 4910,
     "priority": "Existing labs only; no new labs, standalone experiment screens, routes, dashboard cards or parallel modules without explicit user approval."
+  },
+  "productionQualityRule": {
+    "status": "LOCKED",
+    "version": "1.0",
+    "path": "docs/dts-integration/SEN/PRODUCTION_QUALITY_LOCKED.md",
+    "blob": "f42f290591abda2bf4798f08c3ab8968ab479e1f",
+    "bytes": 4806,
+    "effective": "2026-12-16",
+    "scope": "All existing and future SEN lessons, experiments, animation and visuals",
+    "acceptance": "Electrical correctness, applicable standards, exact schematic/3D net-terminal mapping, synchronized state and narrative, photorealism, approved gain preservation; all must be verified. Candidate otherwise.",
+    "userApprovalRequiredForChange": true
   }
 }
