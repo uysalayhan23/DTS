@@ -1,0 +1,43 @@
+{
+  "schema": "dts-lab-candidate-carrier-v1",
+  "candidate": {
+    "commit": "5219a58a1abf2e68e851911d8dfc880ac13168c8",
+    "tree": "9475c88203844b36c4801f1bbbe6a3b514983b64",
+    "parent": "c7f8805a4bcd1e784bb7109ac530d86fc9e11248"
+  },
+  "previousManifest": "docs/dts-integration/LAB/carriers/c7f8805a4bcd1e784bb7109ac530d86fc9e11248/manifest.json",
+  "previousManifestBlob": "eda9667bff6e7d49be3bfe3ab91c5edec0204666",
+  "originalVariantsPreserved": 89,
+  "entries": [
+    {
+      "path": "dist/lab-k4/education/edu15-r12.html",
+      "sha": "6f9e53ea6825174b1ff4c36d267d22a114ed4eaa",
+      "mode": "100644",
+      "type": "blob",
+      "originalBlob": "3975e64b2798c10fe2a9fd20af15302813999aa8",
+      "carrier": "docs/dts-integration/LAB/carriers/5219a58a1abf2e68e851911d8dfc880ac13168c8/6f9e53ea6825174b1ff4c36d267d22a114ed4eaa.blob"
+    },
+    {
+      "path": "tests/tutorial-labs-edu15-r12-workshop-internal.test.cjs",
+      "sha": "17ffafe89a2e3c18020b0b2e6dac0bf9689ea47e",
+      "mode": "100644",
+      "type": "blob",
+      "originalBlob": "14a852b2692fdca2efb8f4ce29fb14bebc4c5053",
+      "carrier": "docs/dts-integration/LAB/carriers/5219a58a1abf2e68e851911d8dfc880ac13168c8/17ffafe89a2e3c18020b0b2e6dac0bf9689ea47e.blob"
+    }
+  ],
+  "archive": {
+    "name": "DTS-LAB-Gecmis-Kazanimlar-R11-R12-Kurtarma.zip",
+    "sha256": "532d25e3ab08e7cf0362cd51b4ac1546aabc4402c21d619b1e06fe525194fde8"
+  },
+  "anaOverlay": "Targeted reversible source review only; prior overlay carrier preserved through predecessor",
+  "anaReview": {
+    "commit": "3f292937cb8b6fe373e6063578d3044c0b922e1b",
+    "baseHtml": "61385376cff8369818ffa75f1f76ea133131ed5b",
+    "baseTest": "511e00baf1e061646740c3a76810a8f86c3f9a58",
+    "status": "REVIEW_PENDING",
+    "reverseExact": true,
+    "assertions": 164,
+    "scope": "Only transformer power model and renderer; prior power-flow delta not integrated; no ANA receipt"
+  }
+}
