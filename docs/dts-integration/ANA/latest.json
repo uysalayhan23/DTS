@@ -4,9 +4,9 @@
   "owner": "Ana dashboard, alt menü bütünleşmesi, navigasyon, ortak depolama, paketleme ve yayın",
   "status": "BUTUNLESIK_ADAY",
   "candidate": {
-    "commit": "2ae76a2aab282a62e4203b4a54c660b0b0d71309",
-    "tree": "2778b78fbe14b71a5bdee1a6fd164ab6d876e418",
-    "parent": "f07d63e13db75e4b32d52281e48f88e95d5829ac",
+    "commit": "1b09534631d365dc739257abbca75e44949c70a7",
+    "tree": "5c029b7c556a323f4fec322bb1ff3ab43b5242fd",
+    "parent": "2ae76a2aab282a62e4203b4a54c660b0b0d71309",
     "status": "BUTUNLESIK_ADAY",
     "included": [
       "ANA R60 8-path overlay",
@@ -147,12 +147,13 @@
       "ANA 756 SEC seven cumulative commits, 139/139 source identities, 108/108 callbacks, 500/500 checks, SEN 19 historical anchors retained.",
       "ANA 757 SCALE B206–B211 exact source, reversible cache revision, 570/570 checks, 331 metrics, 36 variants, 244 evidence links, 14/14 carriers; shared Arduino retained.",
       "ANA 758 TUTORIAL B126–B129 65 candidate records; 91 ordered layers, 37683/37683 checks, 1033 scenarios; 1656 candidates, zero remaining; SC307 retained.",
-      "ANA 759 LAB14: two reversible cumulative source overlays; 168/168 targeted cases, 7029/7029 distinct assertions; native/full open."
+      "ANA 759 LAB14: two reversible cumulative source overlays; 168/168 targeted cases, 7029/7029 distinct assertions; native/full open.",
+      "ANA 760 SEN V168 four exact source paths; 13 original suites 28206/28206, 21 historical carriers preserved; native/full open."
     ],
     "notPublished": true
   },
-  "history": "docs/dts-integration/ANA/history/2ae76a2aab282a62e4203b4a54c660b0b0d71309.json",
-  "next": "ANA 760 SEN cumulative intake, actual regression and recovery; preserve ANA 728 publication priority and LOCKED.",
+  "history": "docs/dts-integration/ANA/history/1b09534631d365dc739257abbca75e44949c70a7.json",
+  "next": "ANA 761 SEC cumulative intake, actual regression, recovery and durable delivery; preserve ANA 728 publication priority and LOCKED.",
   "deltaCount": 583,
   "base": {
     "commit": "9aef4d18cc50658548844fa9416f73ebcba7d9e1",
@@ -340,7 +341,7 @@
       ],
       "scope": "10 changes, 1 addition, 9 replacements; 5478 files, 295 distinct source paths, 320 overlay operations; 6/6 V8 syntax readback; 206 static local references 0 missing; native NOT_RUN"
     },
-    "latestIntake": "docs/dts-integration/ANA/history/2ae76a2aab282a62e4203b4a54c660b0b0d71309.json",
+    "latestIntake": "docs/dts-integration/ANA/history/1b09534631d365dc739257abbca75e44949c70a7.json",
     "previousIntake": {
       "source": "bceae2474378066406a81cfac70887db305251ef",
       "candidate": "ec6c01a815087a7e741c083f6db6f09054138533",
@@ -369,18 +370,18 @@
       "baseCount": 5245,
       "candidateCount": 5669
     },
-    "latestCarrier": "docs/dts-integration/ANA/carriers/2ae76a2aab282a62e4203b4a54c660b0b0d71309/",
-    "latestCandidate": "2ae76a2aab282a62e4203b4a54c660b0b0d71309"
+    "latestCarrier": "docs/dts-integration/ANA/carriers/1b09534631d365dc739257abbca75e44949c70a7/",
+    "latestCandidate": "1b09534631d365dc739257abbca75e44949c70a7"
   },
   "received": {
     "LAB": "80f0932c21200d484ff6258be1d97cb90c04ea1b",
-    "SEN": "5810e7a423065ac25a4b25b0789d094c25d0b97d",
+    "SEN": "c08d2ceae65af5a23c3af31c1cb54bfb36efec41",
     "SEC": "2f2e7db9ed821241de1c10c5f8a52d2bbe7b9136",
     "SCALE": "eef0b817e95bf373ae3aebbcb5ce250c0e0a8b3c",
     "TUTORIAL": "a61cca1342bd964ed3257ae0fecc0c75949f3337"
   },
-  "previousCandidate": "f07d63e13db75e4b32d52281e48f88e95d5829ac",
-  "overlayOperations": 1068,
+  "previousCandidate": "2ae76a2aab282a62e4203b4a54c660b0b0d71309",
+  "overlayOperations": 1072,
   "partialTUTORIAL": null,
   "tutorialReceipt": {
     "source": "a61cca1342bd964ed3257ae0fecc0c75949f3337",
@@ -436,8 +437,8 @@
     },
     "delivery": "Only publish accepted exact candidate runtime and validated downloadable offline ZIP with CRC/hash and Windows/Edge evidence. No preview presented as active release.",
     "constraints": "No unapproved new Actions/rerun, Work, Codex, PR, branch, force-push or automation changes; PROTOCOL.md and NİHAİ LOCKED unchanged.",
-    "checkpoint": "ANA 759 frozen ANA 728 exact reference retained; mandatory gates open.",
-    "latestIntegratedCandidate": "2ae76a2aab282a62e4203b4a54c660b0b0d71309",
+    "checkpoint": "ANA 760 frozen ANA 728 reference retained; mandatory gates open.",
+    "latestIntegratedCandidate": "1b09534631d365dc739257abbca75e44949c70a7",
     "preflight": {
       "candidate": "f1c363debb91408f8b91ed318714f5af5a99eb19",
       "tree": "8bd84a20a080d13e4a1bf3a68475bbc47bb8ee14",
@@ -2372,5 +2373,380 @@
       "No active runtime publication"
     ],
     "next": "ANA 760 SEN cumulative intake, actual regression and recovery; preserve ANA 728 publication priority and LOCKED."
+  },
+  "ana760": {
+    "schema": "dts-ana-candidate-delta-v1",
+    "lane": "ANA",
+    "candidate": {
+      "commit": "1b09534631d365dc739257abbca75e44949c70a7",
+      "tree": "5c029b7c556a323f4fec322bb1ff3ab43b5242fd",
+      "parent": "2ae76a2aab282a62e4203b4a54c660b0b0d71309"
+    },
+    "source": "c08d2ceae65af5a23c3af31c1cb54bfb36efec41",
+    "previousSEN": "5810e7a423065ac25a4b25b0789d094c25d0b97d",
+    "changes": [
+      {
+        "path": "dist/sensor-lab-sen14r23-model.js",
+        "before": "c91e0925f32f34964e07d62e28a7505a0460cae2",
+        "after": "3b1b1bf86b97046fe601d1796b94f22a2ac195be",
+        "mode": "100644",
+        "type": "blob",
+        "specialistAnchor": "docs/dts-integration/SEN/carriers/0486b0f720cca882fa7e31b0e553c25df7f9860c/3b1b1bf86b97046fe601d1796b94f22a2ac195be.blob",
+        "anchor": "docs/dts-integration/ANA/carriers/1b09534631d365dc739257abbca75e44949c70a7/3b1b1bf86b97046fe601d1796b94f22a2ac195be.blob"
+      },
+      {
+        "path": "tests/sensor-lab-sen14r23-subsequent-ownership.test.cjs",
+        "before": "320d61656b60f1d63f1d93f02da7a454fd9615a8",
+        "after": "bb512cd9a25080c4b3934d10191179de29638ba7",
+        "mode": "100644",
+        "type": "blob",
+        "specialistAnchor": "docs/dts-integration/SEN/carriers/0486b0f720cca882fa7e31b0e553c25df7f9860c/bb512cd9a25080c4b3934d10191179de29638ba7.blob",
+        "anchor": "docs/dts-integration/ANA/carriers/1b09534631d365dc739257abbca75e44949c70a7/bb512cd9a25080c4b3934d10191179de29638ba7.blob"
+      },
+      {
+        "path": "dist/sensor-lab-sen01.html",
+        "before": "19e5aff9bb228fc62a0b6770dea8c9284a761a24",
+        "after": "c6d51266757c9a27c314e0b32a864c945ee48fa0",
+        "mode": "100644",
+        "type": "blob",
+        "specialistAnchor": "docs/dts-integration/SEN/carriers/c08d2ceae65af5a23c3af31c1cb54bfb36efec41/c6d51266757c9a27c314e0b32a864c945ee48fa0.blob",
+        "anchor": "docs/dts-integration/ANA/carriers/1b09534631d365dc739257abbca75e44949c70a7/c6d51266757c9a27c314e0b32a864c945ee48fa0.blob"
+      },
+      {
+        "path": "tests/sensor-lab-sen01-pedagogy.test.cjs",
+        "before": null,
+        "after": "2740d2e7b46b348c3e63b1eab6ad0c6ff8c4fc55",
+        "mode": "100644",
+        "type": "blob",
+        "specialistAnchor": "docs/dts-integration/SEN/carriers/c08d2ceae65af5a23c3af31c1cb54bfb36efec41/2740d2e7b46b348c3e63b1eab6ad0c6ff8c4fc55.blob",
+        "anchor": "docs/dts-integration/ANA/carriers/1b09534631d365dc739257abbca75e44949c70a7/2740d2e7b46b348c3e63b1eab6ad0c6ff8c4fc55.blob"
+      }
+    ],
+    "scope": "V164–V168 four exact cumulative source paths, existing SEN01 pressure gauge, digital supply/PLC, tank scale, 4–20 mA and 0–10 V visuals, R23 subsequent ownership. No new laboratory or route. V169 arrived after snapshot and remains pending.",
+    "regression": {
+      "candidate": "1b09534631d365dc739257abbca75e44949c70a7",
+      "tree": "5c029b7c556a323f4fec322bb1ff3ab43b5242fd",
+      "source": "c08d2ceae65af5a23c3af31c1cb54bfb36efec41",
+      "suites": [
+        {
+          "path": "tests/sensor-lab-sen01-pedagogy.test.cjs",
+          "checks": 182,
+          "pass": 182
+        },
+        {
+          "path": "tests/sensor-lab-sen14r23-subsequent-ownership.test.cjs",
+          "checks": 774,
+          "pass": 774
+        },
+        {
+          "path": "tests/sensor-lab-sen14r23-late-numeric-replay.test.cjs",
+          "checks": 62,
+          "pass": 62
+        },
+        {
+          "path": "tests/sensor-lab-sen14r23-terminal-ui-collision.test.cjs",
+          "checks": 48,
+          "pass": 48
+        },
+        {
+          "path": "tests/sensor-lab-sen14r23-post-decision-evidence.test.cjs",
+          "checks": 32,
+          "pass": 32
+        },
+        {
+          "path": "tests/sensor-lab-sen14r23-terminal-chronology.test.cjs",
+          "checks": 128,
+          "pass": 128
+        },
+        {
+          "path": "tests/sensor-lab-sen14r23-variant-integrity.test.cjs",
+          "checks": 36,
+          "pass": 36
+        },
+        {
+          "path": "tests/sensor-lab-sen14r23-source-metadata.test.cjs",
+          "checks": 246,
+          "pass": 246
+        },
+        {
+          "path": "tests/sensor-lab-sen14r23-structure-guard.test.cjs",
+          "checks": 290,
+          "pass": 290
+        },
+        {
+          "path": "tests/sensor-lab-sen14r23-evidence-integrity.test.cjs",
+          "checks": 4306,
+          "pass": 4306
+        },
+        {
+          "path": "tests/sensor-lab-sen14r23-packet-input.test.cjs",
+          "checks": 2237,
+          "pass": 2237
+        },
+        {
+          "path": "tests/sensor-lab-sen14r23-schedule-ownership.test.cjs",
+          "checks": 11330,
+          "pass": 11330
+        },
+        {
+          "path": "tests/sensor-lab-sen14r23-source-evidence.test.cjs",
+          "checks": 8535,
+          "pass": 8535
+        }
+      ],
+      "checks": 28206,
+      "pass": 28206,
+      "method": "Actual pinned ANA candidate original suites in bounded V8 CommonJS/fs/path/assert adapters; SEN01 test-provided synthetic DOM, no native browser. First excessive tool call batch excluded.",
+      "native": "NOT_RUN",
+      "full": "NOT_RUN",
+      "report": "docs/dts-integration/ANA/carriers/1b09534631d365dc739257abbca75e44949c70a7/regression.json"
+    },
+    "recovery": {
+      "prior": 2795,
+      "cumulative": 2816,
+      "target": 2898,
+      "remaining": 82,
+      "verifiedNewSincePriorANA": 21,
+      "records": [
+        {
+          "path": "dist/design-library.js",
+          "sha": "7b15bacf5bb4125b475297654e11267bf412eb4c",
+          "bytes": 7711,
+          "sha256": "53da0ba35a123336f3f8113ccf2fa299a84d3658aa56cd241aad3b64d06d0bd6",
+          "anchor": "docs/dts-integration/SEN/carriers/5c0988b703cf5012363c41d41dac9c3394d69e97/physical/7b15bacf5bb4125b475297654e11267bf412eb4c.blob",
+          "mode": "100644",
+          "type": "blob",
+          "anaAnchor": "docs/dts-integration/ANA/carriers/1b09534631d365dc739257abbca75e44949c70a7/historical/7b15bacf5bb4125b475297654e11267bf412eb4c.blob"
+        },
+        {
+          "path": "dist/energy37r9-scan.js",
+          "sha": "85135fbd7c064bc0b4aeaca9e621de834e2af71d",
+          "bytes": 20324,
+          "sha256": "1c0ae3b4dc96b12e4ea78bbc634bfb689ccd749e762c90f97ecb498aadd37a8c",
+          "anchor": "docs/dts-integration/SEN/carriers/5c0988b703cf5012363c41d41dac9c3394d69e97/physical/85135fbd7c064bc0b4aeaca9e621de834e2af71d.blob",
+          "mode": "100644",
+          "type": "blob",
+          "anaAnchor": "docs/dts-integration/ANA/carriers/1b09534631d365dc739257abbca75e44949c70a7/historical/85135fbd7c064bc0b4aeaca9e621de834e2af71d.blob"
+        },
+        {
+          "path": "dist/norms.js",
+          "sha": "2d377b4f716c9401e490e66ead7901cf518df8da",
+          "bytes": 25385,
+          "sha256": "cd5a357cf874be0b844412a15b7a1e7d941caa1ff3d2f56c0085a78d7fb684a6",
+          "anchor": "docs/dts-integration/SEN/carriers/5c0988b703cf5012363c41d41dac9c3394d69e97/physical/2d377b4f716c9401e490e66ead7901cf518df8da.blob",
+          "mode": "100644",
+          "type": "blob",
+          "anaAnchor": "docs/dts-integration/ANA/carriers/1b09534631d365dc739257abbca75e44949c70a7/historical/2d377b4f716c9401e490e66ead7901cf518df8da.blob"
+        },
+        {
+          "path": "dist/studio.js",
+          "sha": "54cf6c1ef64c525517e47e92d2ee327bb91be003",
+          "bytes": 26063,
+          "sha256": "225200345e3143f82204a2a97f39bd3dca020f5220d391bf3999b317b745b609",
+          "anchor": "docs/dts-integration/SEN/carriers/5c0988b703cf5012363c41d41dac9c3394d69e97/physical/54cf6c1ef64c525517e47e92d2ee327bb91be003.blob",
+          "mode": "100644",
+          "type": "blob",
+          "anaAnchor": "docs/dts-integration/ANA/carriers/1b09534631d365dc739257abbca75e44949c70a7/historical/54cf6c1ef64c525517e47e92d2ee327bb91be003.blob"
+        },
+        {
+          "path": "dist/teach-center36.js",
+          "sha": "c027a0094f9152ce48752f9a8bfd0c1ca1cab598",
+          "bytes": 8374,
+          "sha256": "b7327d9c037bb9fd8945f7c13aded07cf7d74a9c82b29a2cbf937bb2fb22f678",
+          "anchor": "docs/dts-integration/SEN/carriers/5c0988b703cf5012363c41d41dac9c3394d69e97/physical/c027a0094f9152ce48752f9a8bfd0c1ca1cab598.blob",
+          "mode": "100644",
+          "type": "blob",
+          "anaAnchor": "docs/dts-integration/ANA/carriers/1b09534631d365dc739257abbca75e44949c70a7/historical/c027a0094f9152ce48752f9a8bfd0c1ca1cab598.blob"
+        },
+        {
+          "path": "tests/dts-energy37r9-scan.test.cjs",
+          "sha": "8fe1f388c8053b4b823ef16d49b35c51596aad5b",
+          "bytes": 6368,
+          "sha256": "139ed4de987109fb12d5fc4fbbd955b823c24842763394be33becdaeb8cd8a25",
+          "anchor": "docs/dts-integration/SEN/carriers/5c0988b703cf5012363c41d41dac9c3394d69e97/physical/8fe1f388c8053b4b823ef16d49b35c51596aad5b.blob",
+          "mode": "100644",
+          "type": "blob",
+          "anaAnchor": "docs/dts-integration/ANA/carriers/1b09534631d365dc739257abbca75e44949c70a7/historical/8fe1f388c8053b4b823ef16d49b35c51596aad5b.blob"
+        },
+        {
+          "path": "dist/app.js",
+          "sha": "ab5de52067b28f1050a228709d9af0c5e20a694a",
+          "bytes": 223837,
+          "sha256": "c6c8ac6f7ad200326fdaf09d8cc2b5f46141a974389bdda92d211b9d1fc33d03",
+          "anchor": "docs/dts-integration/SEN/carriers/23946b5f7db41a580f83e067c0ef5e7eb53a65b5/physical/ab5de52067b28f1050a228709d9af0c5e20a694a.blob",
+          "mode": "100644",
+          "type": "blob",
+          "anaAnchor": "docs/dts-integration/ANA/carriers/1b09534631d365dc739257abbca75e44949c70a7/historical/ab5de52067b28f1050a228709d9af0c5e20a694a.blob"
+        },
+        {
+          "path": "dist/sensor-lab-sen14.html",
+          "sha": "846160e2eddc439f32e00727b86358fd0156b450",
+          "bytes": 4110,
+          "sha256": "613f6ee9ee1223a032431e6540c6a6aaf65968802190d7475ab90f781c3aa996",
+          "anchor": "docs/dts-integration/SEN/carriers/23946b5f7db41a580f83e067c0ef5e7eb53a65b5/physical/846160e2eddc439f32e00727b86358fd0156b450.blob",
+          "mode": "100644",
+          "type": "blob",
+          "anaAnchor": "docs/dts-integration/ANA/carriers/1b09534631d365dc739257abbca75e44949c70a7/historical/846160e2eddc439f32e00727b86358fd0156b450.blob"
+        },
+        {
+          "path": "dist/sensor-lab-sen14r2.html",
+          "sha": "0ddb1e98d8b82ec4993d08f02a358bf44f8c4787",
+          "bytes": 5039,
+          "sha256": "0a4426c51f2753dc661525b269697e7c3cfe44fe043fcd4d0e0796956016663d",
+          "anchor": "docs/dts-integration/SEN/carriers/23946b5f7db41a580f83e067c0ef5e7eb53a65b5/physical/0ddb1e98d8b82ec4993d08f02a358bf44f8c4787.blob",
+          "mode": "100644",
+          "type": "blob",
+          "anaAnchor": "docs/dts-integration/ANA/carriers/1b09534631d365dc739257abbca75e44949c70a7/historical/0ddb1e98d8b82ec4993d08f02a358bf44f8c4787.blob"
+        },
+        {
+          "path": "dist/sensor-lab-sen14r3.html",
+          "sha": "33e45665095e1dc332c7a824b618d3fa017066e1",
+          "bytes": 3521,
+          "sha256": "288623410b5be9a493f89e872582550aabdd1c27ffd4a4c4c9c6f4cb2755605f",
+          "anchor": "docs/dts-integration/SEN/carriers/23946b5f7db41a580f83e067c0ef5e7eb53a65b5/physical/33e45665095e1dc332c7a824b618d3fa017066e1.blob",
+          "mode": "100644",
+          "type": "blob",
+          "anaAnchor": "docs/dts-integration/ANA/carriers/1b09534631d365dc739257abbca75e44949c70a7/historical/33e45665095e1dc332c7a824b618d3fa017066e1.blob"
+        },
+        {
+          "path": "dist/simulation.js",
+          "sha": "d2c41987b90d0be4a35af307e8b105d4af160cd1",
+          "bytes": 139310,
+          "sha256": "877c425b3ced6fe0a8b95690048c118d83ec46d058ad0f039778774ced209c1c",
+          "anchor": "docs/dts-integration/SEN/carriers/23946b5f7db41a580f83e067c0ef5e7eb53a65b5/physical/d2c41987b90d0be4a35af307e8b105d4af160cd1.blob",
+          "mode": "100644",
+          "type": "blob",
+          "anaAnchor": "docs/dts-integration/ANA/carriers/1b09534631d365dc739257abbca75e44949c70a7/historical/d2c41987b90d0be4a35af307e8b105d4af160cd1.blob"
+        },
+        {
+          "path": "tests/runtime-package-sen13r6-inventory.json",
+          "sha": "387ff8a25a620fa68bf784bbd4a5fbf9096ae174",
+          "bytes": 35479,
+          "sha256": "04fcf4ae05a9dbb90113d76af45e4fe58785b4f818d013c85a800e3733278008",
+          "anchor": "docs/dts-integration/SEN/carriers/23946b5f7db41a580f83e067c0ef5e7eb53a65b5/physical/387ff8a25a620fa68bf784bbd4a5fbf9096ae174.blob",
+          "mode": "100644",
+          "type": "blob",
+          "anaAnchor": "docs/dts-integration/ANA/carriers/1b09534631d365dc739257abbca75e44949c70a7/historical/387ff8a25a620fa68bf784bbd4a5fbf9096ae174.blob"
+        },
+        {
+          "path": "docs/dts-recovery/candidates/energy38-r2/energy37r9-scan.js.txt",
+          "sha": "86ec10203fce5f755133ea2749b47b74a3b53014",
+          "bytes": 20555,
+          "sha256": "b8b9a5f89589fbbd5cca9d676fc7b6db3e9929eff9f054711c90d4f2fb442e1b",
+          "anchor": "docs/dts-integration/SEN/carriers/0486b0f720cca882fa7e31b0e553c25df7f9860c/physical/86ec10203fce5f755133ea2749b47b74a3b53014.blob",
+          "mode": "100644",
+          "type": "blob",
+          "anaAnchor": "docs/dts-integration/ANA/carriers/1b09534631d365dc739257abbca75e44949c70a7/historical/86ec10203fce5f755133ea2749b47b74a3b53014.blob"
+        },
+        {
+          "path": "docs/dts-recovery/candidates/energy38-r2/evidence.json",
+          "sha": "c9eadc03ca4166a28c24c84c890abf76fb004e75",
+          "bytes": 1792,
+          "sha256": "714efe134058f7f04a3396a2396e90d07d15329f5fb999ca6f931fd6e8a5cf9b",
+          "anchor": "docs/dts-integration/SEN/carriers/0486b0f720cca882fa7e31b0e553c25df7f9860c/physical/c9eadc03ca4166a28c24c84c890abf76fb004e75.blob",
+          "mode": "100644",
+          "type": "blob",
+          "anaAnchor": "docs/dts-integration/ANA/carriers/1b09534631d365dc739257abbca75e44949c70a7/historical/c9eadc03ca4166a28c24c84c890abf76fb004e75.blob"
+        },
+        {
+          "path": "docs/dts-recovery/candidates/energy38-r2/trace-test.cjs.txt",
+          "sha": "0817c3a431c290af972a3b2032899ca9b3737d53",
+          "bytes": 2131,
+          "sha256": "efedd460b6220fa08abdc8217f3b916cab8943938217ce000a0af45a41811345",
+          "anchor": "docs/dts-integration/SEN/carriers/0486b0f720cca882fa7e31b0e553c25df7f9860c/physical/0817c3a431c290af972a3b2032899ca9b3737d53.blob",
+          "mode": "100644",
+          "type": "blob",
+          "anaAnchor": "docs/dts-integration/ANA/carriers/1b09534631d365dc739257abbca75e44949c70a7/historical/0817c3a431c290af972a3b2032899ca9b3737d53.blob"
+        },
+        {
+          "path": "docs/dts-recovery/candidates/energy38-r3/energy37r9-scan.js.txt",
+          "sha": "a60f8284d0b2d96cc80442cac83f7838e7a25a0e",
+          "bytes": 20793,
+          "sha256": "a124ff394a7b87c5388fe00cc19c048dd895e63e93089e080a0dc2e1df7ef5a4",
+          "anchor": "docs/dts-integration/SEN/carriers/0486b0f720cca882fa7e31b0e553c25df7f9860c/physical/a60f8284d0b2d96cc80442cac83f7838e7a25a0e.blob",
+          "mode": "100644",
+          "type": "blob",
+          "anaAnchor": "docs/dts-integration/ANA/carriers/1b09534631d365dc739257abbca75e44949c70a7/historical/a60f8284d0b2d96cc80442cac83f7838e7a25a0e.blob"
+        },
+        {
+          "path": "docs/dts-recovery/candidates/energy38-r3/evidence.json",
+          "sha": "9221137b6cf5eba506f68c8e1cb44cfee61220d4",
+          "bytes": 3648,
+          "sha256": "dd2cc35250a5aebfa0cdcacd6cb987a6aff3897b1ed5ea364e412bf56d873371",
+          "anchor": "docs/dts-integration/SEN/carriers/0486b0f720cca882fa7e31b0e553c25df7f9860c/physical/9221137b6cf5eba506f68c8e1cb44cfee61220d4.blob",
+          "mode": "100644",
+          "type": "blob",
+          "anaAnchor": "docs/dts-integration/ANA/carriers/1b09534631d365dc739257abbca75e44949c70a7/historical/9221137b6cf5eba506f68c8e1cb44cfee61220d4.blob"
+        },
+        {
+          "path": "docs/dts-recovery/candidates/energy38-r3/integration-test.cjs.txt",
+          "sha": "d400c2f0248c1a65fd760887957ce8c5c7717017",
+          "bytes": 2190,
+          "sha256": "6e5d43489ce378e402e9014059293a17396f4ca19eb9d77b92abbd220efe40e9",
+          "anchor": "docs/dts-integration/SEN/carriers/0486b0f720cca882fa7e31b0e553c25df7f9860c/physical/d400c2f0248c1a65fd760887957ce8c5c7717017.blob",
+          "mode": "100644",
+          "type": "blob",
+          "anaAnchor": "docs/dts-integration/ANA/carriers/1b09534631d365dc739257abbca75e44949c70a7/historical/d400c2f0248c1a65fd760887957ce8c5c7717017.blob"
+        },
+        {
+          "path": "docs/dts-recovery/candidates/energy38-r4/energy37r9-scan.js.txt",
+          "sha": "4cbdd46c97ab296ee4e27af9cd1a1eddf23bfaa7",
+          "bytes": 24110,
+          "sha256": "178b3ba9383bb63aeef660b1f54d0d660ed7af624a05b5003bac25d473bac21e",
+          "anchor": "docs/dts-integration/SEN/carriers/0486b0f720cca882fa7e31b0e553c25df7f9860c/physical/4cbdd46c97ab296ee4e27af9cd1a1eddf23bfaa7.blob",
+          "mode": "100644",
+          "type": "blob",
+          "anaAnchor": "docs/dts-integration/ANA/carriers/1b09534631d365dc739257abbca75e44949c70a7/historical/4cbdd46c97ab296ee4e27af9cd1a1eddf23bfaa7.blob"
+        },
+        {
+          "path": "docs/dts-recovery/candidates/energy38-r4/evidence.json",
+          "sha": "c7fcc162420bd53812dbd2de3c3b47265d844257",
+          "bytes": 3358,
+          "sha256": "19882e55cd7d740737b7b1182e40a48681885be3978af9175c94a9e8f1e2163a",
+          "anchor": "docs/dts-integration/SEN/carriers/0486b0f720cca882fa7e31b0e553c25df7f9860c/physical/c7fcc162420bd53812dbd2de3c3b47265d844257.blob",
+          "mode": "100644",
+          "type": "blob",
+          "anaAnchor": "docs/dts-integration/ANA/carriers/1b09534631d365dc739257abbca75e44949c70a7/historical/c7fcc162420bd53812dbd2de3c3b47265d844257.blob"
+        },
+        {
+          "path": "docs/dts-recovery/candidates/energy38-r4/timing-test.cjs.txt",
+          "sha": "b94bb9c87a2ae6c008495949df02e0f3036072a3",
+          "bytes": 2190,
+          "sha256": "a68237f64aedf45fd33bcf1d005b137a28b455f8c80c73b0d071d0fac277a6c7",
+          "anchor": "docs/dts-integration/SEN/carriers/0486b0f720cca882fa7e31b0e553c25df7f9860c/physical/b94bb9c87a2ae6c008495949df02e0f3036072a3.blob",
+          "mode": "100644",
+          "type": "blob",
+          "anaAnchor": "docs/dts-integration/ANA/carriers/1b09534631d365dc739257abbca75e44949c70a7/historical/b94bb9c87a2ae6c008495949df02e0f3036072a3.blob"
+        }
+      ],
+      "method": "Exact pinned main carrier directory SHA and size verification, inherited SHA256 not recalculated; archived only."
+    },
+    "pedagogyRule": {
+      "status": "LOCKED",
+      "version": "1.1",
+      "path": "docs/dts-integration/SEN/PEDAGOGY_LOCKED.md",
+      "blob": "5aa70c9982661696b955f9b8ad25e42108604828",
+      "sha256": "3fee851e11ea62ebf96e1a0fccff4d196af548d7918b4e5a59c03566d01ac54c",
+      "bytes": 4910,
+      "priority": "Existing labs only; no new labs, standalone experiment screens, routes, dashboard cards or parallel modules without explicit user approval."
+    },
+    "preserved": {
+      "LABChecks": 7029,
+      "TUTORIALCandidates": 1656,
+      "TUTORIALLayers": 91,
+      "TUTORIALChecks": 37683,
+      "SCALEMetrics": 331,
+      "SCALEChecks": 570,
+      "SECChecks": 500
+    },
+    "release": {
+      "candidate": "f1c363debb91408f8b91ed318714f5af5a99eb19",
+      "status": "BLOCKED_BY_OPEN_MANDATORY_GATES"
+    },
+    "openGates": [
+      "Native/full/check/gate/package/CRC/Windows Edge/CGI",
+      "82 historical records remain; Library pending"
+    ],
+    "next": "ANA 761 SEC cumulative intake, actual regression, recovery and durable delivery; preserve ANA 728 publication priority and LOCKED."
   }
 }

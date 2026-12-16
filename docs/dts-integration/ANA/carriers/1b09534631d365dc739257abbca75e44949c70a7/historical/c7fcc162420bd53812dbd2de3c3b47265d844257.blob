@@ -1,0 +1,123 @@
+{
+  "scope": "Actual R4/R5/R8 and R3/R4 candidate modules executed in isolated JS; model and SVG path generation, browser DOM NOT_RUN",
+  "head": "87069706b581235faaa5972a52c2cc7e280f523b",
+  "tree": "e9b4495a4526aafef017d628e3141611f3891350",
+  "base": "cb351fe228997209f11ce9ef47e66a61f48f1cdb",
+  "sourceBlobs": [
+    {
+      "path": "dist/energy37r4-loop.js",
+      "sha": "96b4c80d7b37d5e6f90ed94886b0ee2f46e44eec"
+    },
+    {
+      "path": "dist/energy37r5-control.js",
+      "sha": "89d25216a1bc95f2319d9511d8ae3f220516638d"
+    },
+    {
+      "path": "dist/energy37r8-clock.js",
+      "sha": "0b6f8c4480ce0312e23e845a10015092c5ba06e0"
+    },
+    {
+      "path": "dist/energy37r9-scan.js",
+      "sha": "85135fbd7c064bc0b4aeaca9e621de834e2af71d"
+    },
+    {
+      "path": "docs/dts-recovery/candidates/energy38-r3/energy37r9-scan.js.txt",
+      "sha": "a60f8284d0b2d96cc80442cac83f7838e7a25a0e"
+    }
+  ],
+  "before": [
+    {
+      "name": "actual acquisition transport delay",
+      "pass": false,
+      "error": "TypeError: E.timingDiagnostics is not a function"
+    },
+    {
+      "name": "actual PLC queue wait",
+      "pass": false,
+      "error": "TypeError: E.timingDiagnostics is not a function"
+    },
+    {
+      "name": "remaining age budget",
+      "pass": false,
+      "error": "TypeError: E.timingDiagnostics is not a function"
+    },
+    {
+      "name": "startup missing age not zero",
+      "pass": false,
+      "error": "TypeError: E.timingDiagnostics is not a function"
+    },
+    {
+      "name": "link loss reports latch and no stale packet",
+      "pass": false,
+      "error": "TypeError: E.timingDiagnostics is not a function"
+    },
+    {
+      "name": "actual trace creates independent event paths",
+      "pass": false,
+      "error": "TypeError: E.timingPlot is not a function"
+    },
+    {
+      "name": "age graph gaps and finite seconds scale",
+      "pass": false,
+      "error": "TypeError: E.timingPlot is not a function"
+    },
+    {
+      "name": "watchdog threshold remains visible",
+      "pass": false,
+      "error": "TypeError: E.timingPlot is not a function"
+    },
+    {
+      "name": "higher observed age extends scale without clipping",
+      "pass": false,
+      "error": "TypeError: E.timingPlot is not a function"
+    },
+    {
+      "name": "R2 markers preserved on duplicate time",
+      "pass": true
+    }
+  ],
+  "after": [
+    {
+      "name": "actual acquisition transport delay",
+      "pass": true
+    },
+    {
+      "name": "actual PLC queue wait",
+      "pass": true
+    },
+    {
+      "name": "remaining age budget",
+      "pass": true
+    },
+    {
+      "name": "startup missing age not zero",
+      "pass": true
+    },
+    {
+      "name": "link loss reports latch and no stale packet",
+      "pass": true
+    },
+    {
+      "name": "actual trace creates independent event paths",
+      "pass": true
+    },
+    {
+      "name": "age graph gaps and finite seconds scale",
+      "pass": true
+    },
+    {
+      "name": "watchdog threshold remains visible",
+      "pass": true
+    },
+    {
+      "name": "higher observed age extends scale without clipping",
+      "pass": true
+    },
+    {
+      "name": "R2 markers preserved on duplicate time",
+      "pass": true
+    }
+  ],
+  "activation": "candidate only",
+  "unresolved": "full regression and historical archive reconciliation not completed"
+}
