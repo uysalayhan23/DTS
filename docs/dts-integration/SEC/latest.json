@@ -4,19 +4,19 @@
   "owner": "Güvenlik sistemleri akademisi ve runtime",
   "status": "ADAY",
   "candidate": {
-    "commit": "fa11a06556d4f51e44257adb924d8484de0f01e0",
-    "tree": "48b4a6c7bb90d9fa537d49deecb226513e3c1be2",
-    "parent": "7e31a6d3558ee490a720b1aadc6734c3a3055fe8"
+    "commit": "3163eff9cc3738da3131454c04806d5d7d24bfa3",
+    "tree": "421d9d1c9733e3ae51274f455ae07ff78ec4973d",
+    "parent": "fa11a06556d4f51e44257adb924d8484de0f01e0"
   },
-  "history": "docs/dts-integration/SEC/history/fa11a06556d4f51e44257adb924d8484de0f01e0.json",
-  "historyBlob": "e7512eaa0c4d65f690bcecef863b69f99ebb6063",
+  "history": "docs/dts-integration/SEC/history/3163eff9cc3738da3131454c04806d5d7d24bfa3.json",
+  "historyBlob": "5da2a4161049a3e6b9fc5ac1b12ff76b652113b9",
   "deltaCount": 139,
   "base": {
     "commit": "762ba4eb1320c2cb7872257cf711b033be85d235",
     "tree": "8b752f592dccf10530cbe4873db30c9eff61c26d"
   },
   "receivedIn": null,
-  "next": "Continue remaining captured intrinsic / observed ABA hardening; measured adoption 25 ms target, native/full, R27 original recovery and ANA intake remain open",
+  "next": "Continue runtime proof hardening and observed ABA; measured adoption 25 ms target, native/full, R27 original recovery and ANA intake remain open",
   "preservation": {
     "archive": null,
     "sha256": null,
@@ -261,8 +261,8 @@
       },
       {
         "path": "dist/security-studio-model.js",
-        "sha": "795ef9b0d0dac818a4c3b947e8ca66579139d557",
-        "anchor": "docs/dts-integration/SEC/carriers/fa11a06556d4f51e44257adb924d8484de0f01e0/795ef9b0d0dac818a4c3b947e8ca66579139d557.blob"
+        "sha": "1a5ab1a896dc35536331a48b969b466220351c58",
+        "anchor": "docs/dts-integration/SEC/carriers/3163eff9cc3738da3131454c04806d5d7d24bfa3/1a5ab1a896dc35536331a48b969b466220351c58.blob"
       },
       {
         "path": "dist/security-studio.js",
@@ -561,8 +561,8 @@
       },
       {
         "path": "tests/security-fire-managed-descriptor-performance.test.cjs",
-        "sha": "e86fba1d70679f88ee150052a8cd8f8de060c533",
-        "anchor": "docs/dts-integration/SEC/carriers/fa11a06556d4f51e44257adb924d8484de0f01e0/e86fba1d70679f88ee150052a8cd8f8de060c533.blob"
+        "sha": "2de714374fa6194ddd1a0ee690b458668e16c990",
+        "anchor": "docs/dts-integration/SEC/carriers/3163eff9cc3738da3131454c04806d5d7d24bfa3/2de714374fa6194ddd1a0ee690b458668e16c990.blob"
       },
       {
         "path": "tests/security-fire-native-binding-recovery.browser.js",
@@ -725,17 +725,17 @@
     "incrementalAnchors": [
       {
         "path": "dist/security-studio-model.js",
-        "sha": "795ef9b0d0dac818a4c3b947e8ca66579139d557",
-        "anchor": "docs/dts-integration/SEC/carriers/fa11a06556d4f51e44257adb924d8484de0f01e0/795ef9b0d0dac818a4c3b947e8ca66579139d557.blob"
+        "sha": "1a5ab1a896dc35536331a48b969b466220351c58",
+        "anchor": "docs/dts-integration/SEC/carriers/3163eff9cc3738da3131454c04806d5d7d24bfa3/1a5ab1a896dc35536331a48b969b466220351c58.blob"
       },
       {
         "path": "tests/security-fire-managed-descriptor-performance.test.cjs",
-        "sha": "e86fba1d70679f88ee150052a8cd8f8de060c533",
-        "anchor": "docs/dts-integration/SEC/carriers/fa11a06556d4f51e44257adb924d8484de0f01e0/e86fba1d70679f88ee150052a8cd8f8de060c533.blob"
+        "sha": "2de714374fa6194ddd1a0ee690b458668e16c990",
+        "anchor": "docs/dts-integration/SEC/carriers/3163eff9cc3738da3131454c04806d5d7d24bfa3/2de714374fa6194ddd1a0ee690b458668e16c990.blob"
       }
     ]
   },
   "incrementalDeltaCount": 2,
-  "previousCandidate": "7e31a6d3558ee490a720b1aadc6734c3a3055fe8",
+  "previousCandidate": "fa11a06556d4f51e44257adb924d8484de0f01e0",
   "previousReceivedIn": null
 }
