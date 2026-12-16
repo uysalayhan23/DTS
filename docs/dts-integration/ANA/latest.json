@@ -4,9 +4,9 @@
   "owner": "Ana dashboard, alt menü bütünleşmesi, navigasyon, ortak depolama, paketleme ve yayın",
   "status": "BUTUNLESIK_ADAY",
   "candidate": {
-    "commit": "23f6520725901049215f6bb9667f60b10a74e1ac",
-    "tree": "9503588d98729936c3e17550e133bebc30d19ea2",
-    "parent": "a13592e31a0aad161a2ecd2d569d0dedf309c4c6",
+    "commit": "3f292937cb8b6fe373e6063578d3044c0b922e1b",
+    "tree": "384e5e56f26d3b539483207dec34e5fd55fbe8ab",
+    "parent": "23f6520725901049215f6bb9667f60b10a74e1ac",
     "status": "BUTUNLESIK_ADAY",
     "included": [
       "ANA R60 8-path overlay",
@@ -138,12 +138,13 @@
       "ANA 747 SCALE B199-B203 exact metadata and reversible index revision; 401/401 independent adjacent-source checks; 283 metrics, 28 variants, 196 evidence links. 14/14 anchors, 13/14 source identities; shared Arduino retained. B115 transport blocked.",
       "ANA 748 TUTORIAL B116–B120 five exact layers, 80 new candidate lessons, 3 loader/cache adaptations. 82/82 ordered V8 execution; 20024/20024 scoped checks, 582 scenarios; B115 77 layers and 10920 checks. Four finite numeric differences within 1e-12 tolerance; lesson array 1655 vs byId 1656 reconciliation open. No native/physical acceptance.",
       "ANA 749 LAB five reversible R12 line changes, two original test callbacks; 155/155 synthetic callbacks and 3077/3077 assertions; DC index difference reconciled as intentional supplemental page.",
-      "ANA 750 SEN V156–V159 two exact paths, V155 receipt reconciliation, 12 original V8 suites 27948/27948; 122 physical records remain."
+      "ANA 750 SEN V156–V159 two exact paths, V155 receipt reconciliation, 12 original V8 suites 27948/27948; 122 physical records remain.",
+      "ANA 751 SEC five commits, 2 exact replacements, 139/139 source identities, 87/87 callbacks 401/401 assertions."
     ],
     "notPublished": true
   },
-  "history": "docs/dts-integration/ANA/history/23f6520725901049215f6bb9667f60b10a74e1ac.json",
-  "next": "ANA 751 SEC real cumulative intake, recovery and regression; keep ANA 728 release priority and LOCKED.",
+  "history": "docs/dts-integration/ANA/history/3f292937cb8b6fe373e6063578d3044c0b922e1b.json",
+  "next": "ANA 752 SCALE cumulative intake, recovery, regression and durable delivery; preserve frozen ANA 728 and LOCKED.",
   "deltaCount": 583,
   "base": {
     "commit": "9aef4d18cc50658548844fa9416f73ebcba7d9e1",
@@ -420,11 +421,11 @@
   "received": {
     "LAB": "de4a7bfc593acb6ccea11fca85214cfb130f43f9",
     "SEN": "b4e5e384d8fbeb0c33030300fb75476a2c97a8d7",
-    "SEC": "2ea68fb7be0b84637d2ecd6b15e7a794b85f6e72",
+    "SEC": "7e31a6d3558ee490a720b1aadc6734c3a3055fe8",
     "SCALE": "7f196242b302636d2271fc80a71ec98b19ca3d0f",
     "TUTORIAL": "0e4f3546871ce979721371e388b6325f22933067"
   },
-  "previousCandidate": "a13592e31a0aad161a2ecd2d569d0dedf309c4c6",
+  "previousCandidate": "23f6520725901049215f6bb9667f60b10a74e1ac",
   "overlayOperations": 1066,
   "partialTUTORIAL": null,
   "tutorialReceipt": {
@@ -481,8 +482,8 @@
     },
     "delivery": "Only publish accepted exact candidate runtime and validated downloadable offline ZIP with CRC/hash and Windows/Edge evidence. No preview presented as active release.",
     "constraints": "No unapproved new Actions/rerun, Work, Codex, PR, branch, force-push or automation changes; PROTOCOL.md and NİHAİ LOCKED unchanged.",
-    "checkpoint": "ANA 750 frozen ANA 728 identity exact; mandatory gates unchanged open.",
-    "latestIntegratedCandidate": "23f6520725901049215f6bb9667f60b10a74e1ac",
+    "checkpoint": "ANA 751 frozen ANA 728 identity exact; mandatory gates unchanged open.",
+    "latestIntegratedCandidate": "3f292937cb8b6fe373e6063578d3044c0b922e1b",
     "preflight": {
       "candidate": "f1c363debb91408f8b91ed318714f5af5a99eb19",
       "tree": "8bd84a20a080d13e4a1bf3a68475bbc47bb8ee14",
@@ -1162,5 +1163,135 @@
       "Library V154–V159 durable Library uploads pending; no deletions. Git carrier only."
     ],
     "next": "ANA 751 SEC real cumulative intake, recovery and regression; keep ANA 728 release priority and LOCKED."
+  },
+  "ana751": {
+    "schema": "dts-ana-candidate-delta-v1",
+    "lane": "ANA",
+    "candidate": {
+      "commit": "3f292937cb8b6fe373e6063578d3044c0b922e1b",
+      "tree": "384e5e56f26d3b539483207dec34e5fd55fbe8ab",
+      "parent": "23f6520725901049215f6bb9667f60b10a74e1ac"
+    },
+    "source": "7e31a6d3558ee490a720b1aadc6734c3a3055fe8",
+    "changes": [
+      {
+        "path": "dist/security-studio-model.js",
+        "before": "8b2c1406903252a2fce296866f7c97f1168372b5",
+        "after": "d37ae4966516a8b881b69094e220af312971cdca",
+        "mode": "100644",
+        "type": "blob",
+        "specialistAnchor": "docs/dts-integration/SEC/carriers/7e31a6d3558ee490a720b1aadc6734c3a3055fe8/d37ae4966516a8b881b69094e220af312971cdca.blob",
+        "anchor": "docs/dts-integration/ANA/carriers/3f292937cb8b6fe373e6063578d3044c0b922e1b/d37ae4966516a8b881b69094e220af312971cdca.blob"
+      },
+      {
+        "path": "tests/security-fire-managed-descriptor-performance.test.cjs",
+        "before": "58485fd91547b00ac3f452b4f47f4c89c133ae4c",
+        "after": "1aba4a22778acdf3a5d514895c78755d3bb50fb3",
+        "mode": "100644",
+        "type": "blob",
+        "specialistAnchor": "docs/dts-integration/SEC/carriers/7e31a6d3558ee490a720b1aadc6734c3a3055fe8/1aba4a22778acdf3a5d514895c78755d3bb50fb3.blob",
+        "anchor": "docs/dts-integration/ANA/carriers/3f292937cb8b6fe373e6063578d3044c0b922e1b/1aba4a22778acdf3a5d514895c78755d3bb50fb3.blob"
+      }
+    ],
+    "scope": "Five commit cumulative exact intake, two replacements. Previously received specialist paths unchanged.",
+    "identities": {
+      "total": 139,
+      "exact": 139,
+      "mismatches": []
+    },
+    "regression": {
+      "suites": [
+        {
+          "name": "managed-descriptor-performance",
+          "cases": 65,
+          "checks": 298,
+          "passed": 65
+        },
+        {
+          "name": "journal-diagnostic-integrity",
+          "cases": 5,
+          "checks": 21,
+          "passed": 5
+        },
+        {
+          "name": "foreign-descriptor-stability",
+          "cases": 4,
+          "checks": 7,
+          "passed": 4
+        },
+        {
+          "name": "foreign-descriptor-boundary",
+          "cases": 3,
+          "checks": 5,
+          "passed": 3
+        },
+        {
+          "name": "persistent-release",
+          "cases": 4,
+          "checks": 8,
+          "passed": 4
+        },
+        {
+          "name": "failclosed-roundtrip",
+          "cases": 6,
+          "checks": 62,
+          "passed": 6
+        }
+      ],
+      "cases": 87,
+      "checks": 401,
+      "method": "Actual ANA V8 CommonJS/fs/path/assert adapter, awaited callbacks. Initial JSON deepEqual order-dependent failures in roundtrip excluded; corrected order-independent recursive comparison rerun passed. No native claim."
+    },
+    "recovery": "Two latest exact specialist carriers verified in intake; R27 original 444-source manifest and voice speaker recovery remain open; no newly recovered historical original.",
+    "features": [
+      {
+        "id": "SEC-RUNTIME-WEAK-COLLECTION-INTRINSICS",
+        "description": "Use captured weak collection operations for ownership, snapshot, transaction, quarantine and journal records; prevent replaced dispatch from undermining runtime reentry and proof checks."
+      },
+      {
+        "id": "SEC-RENDER-TRAVERSAL-INTRINSICS",
+        "description": "Capture descriptor and weak collection traversal operations for cold render and evidence scanning; preserve accessor rejection, cycle rejection and valid graph lease."
+      },
+      {
+        "id": "SEC-ROLLBACK-CAPTURED-RESTORE",
+        "description": "Use captured descriptor read, define, delete and key enumeration in rollback restoration and exact descriptor comparison; retain quarantine for actual restoration failure. Initial capture hardening remains separate."
+      },
+      {
+        "id": "SEC-JOURNAL-CAPTURE-PRESERVATION",
+        "description": "Capture journal Map/Set construction, enumeration and installation intrinsics; preserve original journal if backup capture fails before operation starts."
+      },
+      {
+        "id": "SEC-LATCH-CAPTURE-INTRINSICS",
+        "description": "Capture real alarm and zone descriptors using captured intrinsics and private lists before evaluation; publish rollback backup only after complete capture."
+      }
+    ],
+    "sen": {
+      "inheritedChecks": 27948,
+      "sourceChanges": 0
+    },
+    "tutorial": {
+      "inheritedLayers": 82,
+      "inheritedChecks": 20024,
+      "index": {
+        "listed": 1655,
+        "supplemental": 1,
+        "byId": 1656
+      },
+      "sourceChanges": 0
+    },
+    "release": {
+      "candidate": "f1c363debb91408f8b91ed318714f5af5a99eb19",
+      "tree": "8bd84a20a080d13e4a1bf3a68475bbc47bb8ee14",
+      "status": "BLOCKED_BY_OPEN_MANDATORY_GATES"
+    },
+    "openGates": [
+      "full regression",
+      "check/gate/package/CRC",
+      "Windows/Edge native",
+      "Q1–Q4 physical/visual acceptance",
+      "late R27 original 444-source manifest / carrier reconciliation",
+      "ANA integration and publication"
+    ],
+    "next": "ANA 752 SCALE cumulative intake, recovery, regression and durable delivery; preserve frozen ANA 728 and LOCKED."
   }
 }
