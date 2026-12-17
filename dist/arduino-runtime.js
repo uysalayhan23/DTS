@@ -57,13 +57,37 @@
   // The two authored IR lessons use an active-low demodulator. An open D2
   // is not an optical detection; reject ambiguous nets before executing the sketch.
   // This is a bounded idealized lesson model, not a general Arduino input rule.
+  // DTS_IR_WIRE_VALIDATION_START
+  function scIrWireValidation(project,byId){
+    const expected={ps:'arduino-bench-supply',board:'arduino-uno',rx:'arduino-ir-rx-38khz',tx:'arduino-ir-tx-38khz',trigger:'push-no',irres:'arduino-resistor-220'};
+    const parts=new Map();
+    for(const c of project.components||[]){if(parts.has(c.id))return false;parts.set(c.id,c);}
+    if(Object.entries(expected).some(([id,type])=>parts.get(id)?.typeId!==type))return false;
+    const parent=new Map(),find=x=>{if(!parent.has(x))parent.set(x,x);let y=x;while(parent.get(y)!==y)y=parent.get(y);while(parent.get(x)!==x){const n=parent.get(x);parent.set(x,y);x=n;}return y;};
+    const junctions=new Set();for(const j of project.junctions||[]){if(junctions.has(j.id))return false;junctions.add(j.id);}
+    const endpoint=e=>e?.j!==undefined?junctions.has(e.j)?'J|'+e.j:null:
+      parts.has(e?.c)&&byId[parts.get(e.c).typeId]?.pins?.filter(p=>p.id===e.p).length===1?e.c+'|'+e.p:null;
+    for(const w of project.wires||[]){
+      if(w.mechanical||w.role==='MECHANICAL')continue;
+      const a=endpoint(w.from),b=endpoint(w.to);
+      if(!a||!b)return false;
+      parent.set(find(a),find(b));
+    }
+    const routes=[['ps','P','board','5V'],['ps','M','board','GND'],['ps','P','rx','VCC'],['ps','M','rx','GND'],['rx','OUT','board','D2'],
+      ['ps','P','trigger','13'],['trigger','14','irres','1'],['irres','2','tx','A'],['tx','K','ps','M']];
+    if(routes.some(([a,ap,b,bp])=>!endpoint({c:a,p:ap})||!endpoint({c:b,p:bp})||find(a+'|'+ap)!==find(b+'|'+bp)))return false;
+    // Do not collapse the resistor or switch like the general Arduino logic graph.
+    const anchors=['ps|P','ps|M','rx|OUT','trigger|14','irres|2'];
+    return new Set(anchors.map(find)).size===anchors.length;
+  }
+  // DTS_IR_WIRE_VALIDATION_END
   function scIrInput(project,byId,g,b){
    if(b.id!=='board'||b.typeId!=='arduino-uno'||!['electronic-component-basics-outline-029','electronic-component-basics-outline-030'].includes(project?.tutorialLesson?.id))return null;
    const source=project.components.find(c=>c.id==='ps'&&byId[c.typeId]?.arduinoRole==='bench-supply');
    const rx=project.components.find(c=>c.id==='rx'&&c.typeId==='arduino-ir-rx-38khz');
    const net=(c,p)=>g.find(key(c,p)),signal=net(b.id,'D2'),pos=net(b.id,'5V'),neg=net(b.id,'GND');
    const items=attached(project,byId,g,b,'D2');
-   const valid=!!(source&&rx&&Number(source.dcVoltage)===5&&pos!==neg&&signal!==pos&&signal!==neg&&
+   const valid=!!(scIrWireValidation(project,byId)&&source&&rx&&Number(source.dcVoltage)===5&&pos!==neg&&signal!==pos&&signal!==neg&&
     net(source.id,'P')===pos&&net(source.id,'M')===neg&&net(rx.id,'VCC')===pos&&net(rx.id,'GND')===neg&&
     net(rx.id,'OUT')===signal&&items.length===1&&items[0].c===rx&&items[0].p==='OUT');
    b._scIrInputValid=valid;
