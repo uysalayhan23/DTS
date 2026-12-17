@@ -1,0 +1,78 @@
+{
+  "schema": "dts-ana-release-repair-v1",
+  "lane": "ANA",
+  "candidate": {
+    "commit": "d529146e11e458c14c7aec44cf1ecdc327884909",
+    "tree": "55af27c80669dfd8b6136ceb6047b69fb94a38ec",
+    "parent": "65f5c5bf17af23c4ba0c5bb544a0683211427b4e"
+  },
+  "changes": [
+    {
+      "path": "dist/index.html",
+      "before": "7ca0aa2d59a8c2d3379c3105fa61ee6998761820",
+      "after": "91a7bca8cfde168efaedf4a48ccdf7062b9ed7e3",
+      "mode": "100644",
+      "type": "blob",
+      "anchor": "docs/dts-integration/ANA/carriers/d529146e11e458c14c7aec44cf1ecdc327884909/91a7bca8cfde168efaedf4a48ccdf7062b9ed7e3.blob"
+    },
+    {
+      "path": "dist/tutorial-b129-final-registry-source.js",
+      "before": "3bafa4b963265c3c418b4b9c1aa6ff135bd6993a",
+      "after": "ab9c82fb09ff06881032b9718f008fb061815d60",
+      "mode": "100644",
+      "type": "blob",
+      "anchor": "docs/dts-integration/ANA/carriers/d529146e11e458c14c7aec44cf1ecdc327884909/ab9c82fb09ff06881032b9718f008fb061815d60.blob"
+    },
+    {
+      "path": "dist/tutorial-bootstrap.js",
+      "before": "6b34ee4afa1c8d716d653c7880badb029b2b9ed9",
+      "after": "f4c34694b95977c05f95bc8228c85ac4c20afa21",
+      "mode": "100644",
+      "type": "blob",
+      "anchor": "docs/dts-integration/ANA/carriers/d529146e11e458c14c7aec44cf1ecdc327884909/f4c34694b95977c05f95bc8228c85ac4c20afa21.blob"
+    },
+    {
+      "path": "dist/tutorial-mode.js",
+      "before": "d8a42990352d9ebb36db04564b5afbceabbe41a4",
+      "after": "3c1429dbe38005ee580b7a31ed469bdf55e1fd2b",
+      "mode": "100644",
+      "type": "blob",
+      "anchor": "docs/dts-integration/ANA/carriers/d529146e11e458c14c7aec44cf1ecdc327884909/3c1429dbe38005ee580b7a31ed469bdf55e1fd2b.blob"
+    }
+  ],
+  "status": "BUTUNLESIK_ADAY",
+  "release": "BLOCKED",
+  "priorAcceptance": {
+    "candidate": "1c3f43d5af044d74856b460a129db8250f53232e",
+    "run": 49809411283,
+    "regression": {
+      "tests": 9544,
+      "pass": 9067,
+      "fail": 476,
+      "skip": 1
+    },
+    "artifact": 17005936430,
+    "zipCRC": "PASS",
+    "zipSHA256": "PASS",
+    "edge": "11/11",
+    "native": "3/3",
+    "notCurrentCandidate": true
+  },
+  "local": {
+    "cloneable": 1656,
+    "methods": 942,
+    "openingPass": 1619,
+    "openingFail": 37,
+    "negativePass": 35
+  },
+  "sourceDelta": {
+    "name": "ANA771_d529146e_source_delta(1).zip",
+    "libraryId": "libfile_fde3_f-810899da1684819187cb615a4605bfeb_117a67bf416081918132743e36ed614d",
+    "sha256": "fc1194409554a3d41688dd19b8d953bf3665f39f6647319a921808b377aa0327"
+  },
+  "open": [
+    "37 exact source guards",
+    "mandatory acceptance"
+  ],
+  "next": "Superseded by exact descendant e063cdb361568395e36cb2459b111a60dc64314f"
+}
