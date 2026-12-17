@@ -30,7 +30,7 @@
     "readback": "Prior manifest preserved; new exact source carrier recorded"
   },
   "receivedIn": null,
-  "next": "ANA adopt four-path proposal based on ANA771, run candidate-specific authorized Actions; original full regression, branch policy, native, CGI and release remain open.",
+  "next": "ANA official intake, original full regression and locked branch-policy reconciliation; subjective CGI Q1-Q4 open.",
   "openGates": [
     "Native Node, browser DOM, file://, iframe, focus, storage, CGI Q1–Q4, full regression/check/gate/package/CRC NOT_RUN",
     "R13–R54 and RECOVERY R19/R20 only on new original access evidence",
@@ -211,5 +211,11 @@
       "parent": "1c3f43d5af044d74856b460a129db8250f53232e"
     },
     "status": "READY_FOR_ANA_REVIEW"
+  },
+  "actionsEvidence": {
+    "path": "docs/dts-integration/LAB/evidence/825b51ed326ea94d10634990dfbe4091f9efc0fe/actions-49978845460-49979129662.json",
+    "sha": "84e78662b951a1470a160c27692845d347f8f172",
+    "windowsRun": 49979129662,
+    "status": "WINDOWS_EDGE_CGI_11_11_PASS_FULL_REGRESSION_OPEN"
   }
 }

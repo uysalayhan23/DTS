@@ -1,0 +1,44 @@
+{
+  "schema": "lab-825-actions-evidence-v1",
+  "lane": "LAB",
+  "candidate": "825b51ed326ea94d10634990dfbe4091f9efc0fe",
+  "candidateTree": "c45e0235cf247f01b692b0234a5fed65a3810ab9",
+  "workflowCommits": {
+    "initial": "5c9d92dbfe15b67b8a8d956c25486264bb91f9f2",
+    "windowsRepair": "d999db8ee00cacac1a2cac31945e9a447c1b377c"
+  },
+  "runs": [
+    {
+      "id": 49978845460,
+      "status": "IN_PROGRESS_AT_RECORD",
+      "package": "PASS",
+      "originalGates": "IN_PROGRESS_WITH_LOCK_POLICY_FAILURE",
+      "windows": "FAIL_MISSING_QA_DIRECTORY",
+      "fullRegression": "IN_PROGRESS"
+    },
+    {
+      "id": 49979129662,
+      "status": "COMPLETED_SUCCESS",
+      "package": "PASS",
+      "zipSHA256": "PASS",
+      "extractedFileSHA256": "PASS",
+      "windowsLauncher": "PASS",
+      "playwright": "PASS",
+      "offlineEdgeCGI": "11/11 PASS",
+      "externalRequests": 0,
+      "consoleErrors": 0,
+      "artifactId": 17080874520,
+      "artifactUrl": "https://github.com/uysalayhan23/DevreTasarimStudyo/actions/runs/49979129662/artifacts/17080874520",
+      "scopeLimit": "Historic CGI images/GLB hashes and offline browser smoke; not subjective Q1-Q4 CGI acceptance",
+      "reportIdentityWarning": "qa/ana769/edge-current.cjs report contains stale hardcoded candidate and distTree labels; actual workflow checkout and tree independently verified exact LAB825."
+    }
+  ],
+  "openGates": [
+    "ANA official receipt and central registries not updated by LAB",
+    "Original locked branch policy mismatch main vs v1.19.20; no lock change",
+    "Original full regression pending",
+    "Subjective CGI Q1-Q4 not performed"
+  ],
+  "protocol": "LOCKED unchanged",
+  "source": "GitHub Actions jobs and logs, no inferred acceptance"
+}
