@@ -1,0 +1,75 @@
+{
+  "schema": "dts-lane-handoff-v1",
+  "lane": "SCALE",
+  "status": "ADAY",
+  "base": {
+    "commit": "b2c7d6534a0427d99fafa1db155d1d89fbbb820f",
+    "tree": "076cd1de72c66111366f3b4627f65e412ffe80f4"
+  },
+  "candidate": {
+    "commit": "8aab99bb5f2bc0e941dda2fe26701eabcb31b9d1",
+    "tree": "7be570acb81deb1fbd27c057c6be48c9f85772d6",
+    "parent": "0145e724c20a6a69a3a43428eb506a2fc6916c01"
+  },
+  "previousCandidate": "0145e724c20a6a69a3a43428eb506a2fc6916c01",
+  "previousHistory": "docs/dts-integration/SCALE/history/0145e724c20a6a69a3a43428eb506a2fc6916c01.json",
+  "scope": "B249: actual dist/symbols.js WAZ5 column label offsets and V20 photo label anchors follow local rotation; upright ref/note/brand positions use actual rotated vertical extent. Existing electrical terminal positions unchanged; zero-angle SVG output exact in fixtures. 6026/6026 V8 checks, 144 cases using four actual library definitions and actual assemblies/physical source with synthetic artwork dependencies. 714 metrics, 439 Rittal, 352+7 associations and 19 carriers retained. Official WAZ5 catalogue rechecked, no new metric or coordinate credit. Native/full/production ZIP and text collision acceptance open.",
+  "features": [
+    {
+      "id": "SCALE-B249-ROTATED-LABEL-ALIGNMENT",
+      "count": 1
+    }
+  ],
+  "delta": {
+    "path": "docs/dts-integration/SCALE/carriers/8aab99bb5f2bc0e941dda2fe26701eabcb31b9d1/manifest.json",
+    "blob": "d283453e70c00b9b7d34f611cab7866a6365d490"
+  },
+  "incrementalDeltaCount": 1,
+  "preservation": {
+    "manifest": "docs/dts-integration/SCALE/carriers/8aab99bb5f2bc0e941dda2fe26701eabcb31b9d1/manifest.json",
+    "previousManifest": "docs/dts-integration/SCALE/carriers/0145e724c20a6a69a3a43428eb506a2fc6916c01/manifest.json",
+    "scope": "19 cumulative entries, 18 unchanged and one superseded symbols source; prior history retained; physical metadata unchanged. Historical anchors not all reread."
+  },
+  "tests": {
+    "targeted": {
+      "pass": 6026,
+      "total": 6026,
+      "cases": 144,
+      "method": "Executed V8 actual SVG markup old/new, actual library/physical/assemblies, synthetic artwork/label dependencies; independent rotation formula, unchanged ports, zero-angle SVG equality, label anchors and bounds",
+      "replayPath": "docs/dts-integration/SCALE/carriers/8aab99bb5f2bc0e941dda2fe26701eabcb31b9d1/B249-regression.js",
+      "replayBlob": "c67bef3544a03fa54ebd2fb2d96ee1861a0cf9d7"
+    },
+    "metrics": {
+      "fan": 439,
+      "registeredAcross13": 714,
+      "unchangedSource": true
+    },
+    "historical": {
+      "links": 352,
+      "newLinks": 7,
+      "B248Pass": 7324
+    },
+    "native": "NOT_RUN",
+    "full": "NOT_RUN",
+    "package": "Production ZIP NOT_RUN"
+  },
+  "ANAComparison": {
+    "candidate": "65f5c5bf17af23c4ba0c5bb544a0683211427b4e",
+    "symbolsSource": "a3470663f157920b8b90b844c4dd3eccf20ca927",
+    "physicalSource": "4e3ab8289116023f20ec0ff5ff1e1e0c06aa15cf",
+    "releaseReceipt": null,
+    "B249": "not adopted"
+  },
+  "recovery": {
+    "B15": "No new original evidence",
+    "CAD": "Original STEP/DXF durable; deterministic staging retained; standalone ZIP transport not retried"
+  },
+  "protocolBlob": "ffeb9f54ef49215c85fda98b6e2a6450e09262c1",
+  "integration": {
+    "entry": "Existing Symbols.markup/noteMarkup; ANA shared runtime merge and cache revision required",
+    "dashboardChange": false,
+    "storageMigration": false,
+    "offline": "Pure JS, no new dependencies"
+  },
+  "next": "B250: actual physical scale and visual improvement, ANA B229–249 intake, native/full acceptance, STEP ZIP persistence or exact staging, B15 original recovery if new evidence. LOCKED and docs/dts-integration/PROTOCOL.md. Short prompt."
+}
