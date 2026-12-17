@@ -1,0 +1,85 @@
+{
+  "schema": "dts-lab-evidence-v1",
+  "lab": {
+    "commit": "c8749b83513668a66521a1ba928e79cb3b65f6ed",
+    "tree": "34afab87cc1b41b3c9400d45d567a6d46496b714",
+    "parent": "386ece3a01c12f98a6e22c66eae46444aabd08eb"
+  },
+  "proposal": {
+    "commit": "bf94edae4b8c4c7eee8ff6dd3d1837adba69c8db",
+    "tree": "abd0ac7ac1b4d875633845a6fed654231e48a136",
+    "parent": "cc5559810f10c2e3092a937b51f1b59cc12e7629"
+  },
+  "exactSourceBlobs": [
+    {
+      "path": "dist/tutorial-labs-wiring-tasks.js",
+      "sha": "8c46872b4761e9767e68440ed8cc08bd684a09f9",
+      "unchangedInBoth": true
+    },
+    {
+      "path": "dist/tutorial-labs-wiring-meter.js",
+      "sha": "acc44ac7fa4a3eec6cb14fc81a6e2f81053b4e72",
+      "unchangedInBoth": true
+    },
+    {
+      "path": "dist/tutorial-labs-wiring-model.js",
+      "sha": "3e1dc565191657a84fc040074eebb467b4eb43da",
+      "unchangedInBoth": true
+    },
+    {
+      "path": "dist/tutorial-labs-terminal-trace-model.js",
+      "sha": "87734cdddb5c2a631d526a43e53c4d517b0ba40a",
+      "unchangedInBoth": true
+    },
+    {
+      "path": "dist/tutorial-labs-wiring-meter-model.js",
+      "sha": "d627bdbbee6c690e9f648f976aadc15a15c00a10",
+      "unchangedInBoth": true
+    },
+    {
+      "path": "dist/tutorial-labs-wiring-tasks-model.js",
+      "sha": "f778d6db864a706aa9993c0e901cbd9c0067ac6d",
+      "unchangedInBoth": true
+    }
+  ],
+  "oldTest": {
+    "blob": "6ff9a814d186c506822e005a66d77b48270901ea",
+    "result": "FAIL: capture enables grading"
+  },
+  "newTest": {
+    "blob": "e601d27a96ddbcbdad33b727edee542f33ca8e6e",
+    "method": "V8 minimal DOM, original verify function on 6 exact production sources; no runtime edits",
+    "labAssertions": 21,
+    "proposalAssertions": 21,
+    "distinctAssertions": 21,
+    "priorAssertions": 16,
+    "newAssertions": 5,
+    "negative": "Powered direct prediction callback rejected, capture disabled until de-energized prediction and power-on"
+  },
+  "previousProposalEvidence": {
+    "candidate": "cc5559810f10c2e3092a937b51f1b59cc12e7629",
+    "checks": 50,
+    "hunks": 28,
+    "unchangedByTestOnlyDiff": true
+  },
+  "priorActions": {
+    "id": 49809411283,
+    "candidate": "1c3f43d5af044d74856b460a129db8250f53232e",
+    "conclusion": "failure",
+    "fullRegression": "9067 PASS / 476 FAIL / 1 SKIP (9544)",
+    "windowsEdge": "11/11 PASS",
+    "native": "3/3 PASS",
+    "appliesToNewCandidate": false
+  },
+  "gates": {
+    "native": "NOT_RUN",
+    "full": "NOT_RUN",
+    "cgi": "NOT_RUN",
+    "anaReceipt": "PENDING",
+    "actions": "USER_GRANTED; existing workflows cannot dispatch exact candidate; no workflow/branch changes"
+  },
+  "previousEvidence": {
+    "path": "docs/dts-integration/LAB/carriers/386ece3a01c12f98a6e22c66eae46444aabd08eb/evidence.json",
+    "blob": "cbd2c55d772fa2960cc45b88d909e1062c9a38bc"
+  }
+}

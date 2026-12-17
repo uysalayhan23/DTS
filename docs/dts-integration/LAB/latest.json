@@ -4,21 +4,21 @@
   "owner": "Motorlar ve transformatörler: deney, model, CGI ve pedagojik kaynaklar",
   "status": "ADAY",
   "candidate": {
-    "commit": "386ece3a01c12f98a6e22c66eae46444aabd08eb",
-    "tree": "b87800328deb0f484ca4c4b7db77d0f704ff271f",
-    "parent": "0a07451c1e83bcddfe82f89071e9ce60656f7318"
+    "commit": "c8749b83513668a66521a1ba928e79cb3b65f6ed",
+    "tree": "34afab87cc1b41b3c9400d45d567a6d46496b714",
+    "parent": "386ece3a01c12f98a6e22c66eae46444aabd08eb"
   },
-  "history": "docs/dts-integration/LAB/history/386ece3a01c12f98a6e22c66eae46444aabd08eb.json",
-  "previousCandidate": "0a07451c1e83bcddfe82f89071e9ce60656f7318",
+  "history": "docs/dts-integration/LAB/history/c8749b83513668a66521a1ba928e79cb3b65f6ed.json",
+  "previousCandidate": "386ece3a01c12f98a6e22c66eae46444aabd08eb",
   "previousReceivedIn": "4c7f1052dd32a8ec418881ef49c6af9a3621dcb3",
   "previousK4DeltaCount": 62,
   "incrementalDeltaCount": 1,
-  "deltaCount": 3,
+  "deltaCount": 4,
   "delta": {
-    "path": "docs/dts-integration/LAB/carriers/386ece3a01c12f98a6e22c66eae46444aabd08eb/delta.json",
-    "blob": "e5eca45a0c5aae06658c031d313a9fda4cf256c6",
+    "path": "docs/dts-integration/LAB/carriers/c8749b83513668a66521a1ba928e79cb3b65f6ed/delta.json",
+    "blob": "076041712db54cd8c81c95c97984a256154fc985",
     "count": 1,
-    "pendingCount": 3
+    "pendingCount": 4
   },
   "preservation": {
     "archive": "DTS-LAB-Gecmis-Kazanimlar-R11-R12-Kurtarma.zip",
@@ -30,7 +30,7 @@
     "readback": "Prior manifest preserved; new exact source carrier recorded"
   },
   "receivedIn": null,
-  "next": "ANA adopt exact proposal against current base, then authorized full/native/CGI acceptance; no old run reuse.",
+  "next": "ANA adopt cumulative four-path proposal, preserve previous sources, run exact new authorized full/native/CGI acceptance; no old result reuse.",
   "openGates": [
     "Native Node, browser DOM, file://, iframe, focus, storage, CGI Q1–Q4, full regression/check/gate/package/CRC NOT_RUN",
     "R13–R54 and RECOVERY R19/R20 only on new original access evidence",
@@ -134,15 +134,16 @@
     "f75c0785: 1030 scoped V8 checks PASS; native/full/CGI and ANA receipt open",
     "117cdcbe: 231 scoped V8 checks PASS; native/full/CGI and ANA receipt open",
     "0a07451c: 299 scoped V8 checks PASS; native/full/CGI and ANA receipt open",
-    "386ece3a: 1735 scoped V8 checks PASS in preceding turn; native/full/CGI and ANA receipt open"
+    "386ece3a: 1735 scoped V8 checks PASS in preceding turn; native/full/CGI and ANA receipt open",
+    "Probe evidence fixture: old FAIL reproduced, 21/21 V8 assertions on LAB and combined candidate; 5 new negative/positive safety checks, no runtime change. Native/full/CGI and official ANA receipt NOT_RUN."
   ],
-  "pendingCount": 3,
+  "pendingCount": 4,
   "evidence": {
-    "path": "docs/dts-integration/LAB/carriers/386ece3a01c12f98a6e22c66eae46444aabd08eb/evidence.json",
-    "blob": "cbd2c55d772fa2960cc45b88d909e1062c9a38bc"
+    "path": "docs/dts-integration/LAB/carriers/c8749b83513668a66521a1ba928e79cb3b65f6ed/evidence.json",
+    "blob": "4ea81ffcfde6475d78d5bfe809559476007ffb5d"
   },
   "delivery": {
-    "expectedMain": "026086506ca9fe4015a28ae6dc056370a5c8664e",
+    "expectedMain": "872dc44b25b89a57baf68bb2a29e88d82fc2a53c",
     "mode": "metadata-only",
     "force": false
   },
@@ -150,15 +151,15 @@
     "commit": "fb7a998164413c8c7736acef96390e1f13d374fd",
     "receivedLAB": "fef1eeb5882ecb3d74fac64561dd90f00fd0fae6",
     "status": "REVIEW_PENDING",
-    "exact": 1,
-    "different": 2,
-    "scope": "Three source blobs observed at ANA candidate. Exact launch test needs no replay; HTML and internal test require three-way integration by ANA."
+    "scope": "Prior 3 source reconciliation plus exact test-only fix; official ANA receipt pending."
   },
   "previousAnaReview": {
     "commit": "fb7a998164413c8c7736acef96390e1f13d374fd",
     "receivedLAB": "fef1eeb5882ecb3d74fac64561dd90f00fd0fae6",
     "status": "REVIEW_PENDING",
-    "scope": "ANA current pointer and LAB receipt compared; new candidate receipt not established. No ANA-owned source or registry write."
+    "exact": 1,
+    "different": 2,
+    "scope": "Three source blobs observed at ANA candidate. Exact launch test needs no replay; HTML and internal test require three-way integration by ANA."
   },
   "pedagogy": {
     "userDirectionDate": "2026-12-16",
@@ -170,23 +171,38 @@
   },
   "scope": [
     {
-      "path": "dist/lab-k4/education/edu15-r12.html",
+      "path": "tests/tutorial-labs-probe-evidence-ui.test.cjs",
       "before": {
-        "sha": "2ffffc35f61047628910db7f19f4c45c3380b6b5",
+        "sha": "6ff9a814d186c506822e005a66d77b48270901ea",
         "mode": "100644",
         "type": "blob"
       },
       "after": {
-        "sha": "92bc98e25efdd1a1114728c74eb7ad283785fb81",
+        "sha": "e601d27a96ddbcbdad33b727edee542f33ca8e6e",
         "mode": "100644",
         "type": "blob"
       },
-      "carrier": "docs/dts-integration/LAB/carriers/386ece3a01c12f98a6e22c66eae46444aabd08eb/92bc98e25efdd1a1114728c74eb7ad283785fb81.blob",
-      "anaStatus": "REVIEW_ANA_OVERLAY"
+      "carrier": "docs/dts-integration/LAB/carriers/c8749b83513668a66521a1ba928e79cb3b65f6ed/e601d27a96ddbcbdad33b727edee542f33ca8e6e.blob",
+      "anaStatus": "EXACT_TEST_REPAIR_PROPOSAL",
+      "anaCandidateObserved": {
+        "commit": "cc5559810f10c2e3092a937b51f1b59cc12e7629",
+        "blob": "6ff9a814d186c506822e005a66d77b48270901ea",
+        "status": "old fixture reproduced failure"
+      }
     }
   ],
-  "offline": "No new dependencies, storage or navigation changes",
+  "offline": "No new dependencies, storage or navigation changes; test fixture only.",
   "anaIntegrationProposal": {
+    "path": "docs/dts-integration/LAB/proposals/bf94edae4b8c4c7eee8ff6dd3d1837adba69c8db/proposal.json",
+    "blob": "fb95db54b00c8fc2d0c41daf6d61045435530b4e",
+    "candidate": {
+      "commit": "bf94edae4b8c4c7eee8ff6dd3d1837adba69c8db",
+      "tree": "abd0ac7ac1b4d875633845a6fed654231e48a136",
+      "parent": "cc5559810f10c2e3092a937b51f1b59cc12e7629"
+    },
+    "status": "READY_FOR_ANA_REVIEW"
+  },
+  "previousAnaIntegrationProposal": {
     "path": "docs/dts-integration/LAB/proposals/cc5559810f10c2e3092a937b51f1b59cc12e7629/proposal.json",
     "blob": "3ec9bede51e9b7094696c6f8fc93a52b3212d956",
     "candidate": {
