@@ -4,26 +4,26 @@
   "owner": "Sensör mühendisliği, deneyler, modeller, CGI",
   "status": "ADAY",
   "candidate": {
-    "commit": "aba3f076dc27e5fd52dd209abf1497fa6484b1c4",
-    "tree": "f541e0a48cbabac7b6fd32229e3f7a4696d6a32c",
-    "parent": "901c31f57ce37d3280b0b1391a28afaaa1c779c8"
+    "commit": "491a06c53e26fb478d5a1dba9eaa6cf34ba80c13",
+    "tree": "55fc33fc8cc93da4a8599162f6886debcb63b7fb",
+    "parent": "aba3f076dc27e5fd52dd209abf1497fa6484b1c4"
   },
   "base": {
     "commit": "514f939be3f8fea69fff9669756ad3614f091b82",
     "tree": "aafe9fca6e0ead076921f1b8600d2eb36ca30aa9"
   },
-  "previousCandidate": "901c31f57ce37d3280b0b1391a28afaaa1c779c8",
-  "previousHistory": "docs/dts-integration/SEN/history/901c31f57ce37d3280b0b1391a28afaaa1c779c8.json",
-  "history": "docs/dts-integration/SEN/history/aba3f076dc27e5fd52dd209abf1497fa6484b1c4.json",
-  "historyBlob": "873a97468097774f8f78ee81bbfdadbe2bbbac52",
+  "previousCandidate": "aba3f076dc27e5fd52dd209abf1497fa6484b1c4",
+  "previousHistory": "docs/dts-integration/SEN/history/aba3f076dc27e5fd52dd209abf1497fa6484b1c4.json",
+  "history": "docs/dts-integration/SEN/history/491a06c53e26fb478d5a1dba9eaa6cf34ba80c13.json",
+  "historyBlob": "7c421a2e7f535dcfa9cfcfd0bc37e32a80e79ab4",
   "deltaCount": 3,
-  "deltaBlob": "3eb8477c58dcb4900bb888dd01aaccf823dae30a",
+  "deltaBlob": "5c0f4496a44357303876a825d8ba3adbb2313376",
   "cumulativePendingCount": 3,
   "receivedPreviousIn": "fb7a998164413c8c7736acef96390e1f13d374fd",
-  "scope": "V203 independent TX/RX differential supply measurements, 5179 scoped checks; original CAD open",
+  "scope": "V204 independent TX/RX M-return faults, 7159 scoped checks; original CAD open",
   "preservation": {
-    "manifest": "docs/dts-integration/SEN/carriers/aba3f076dc27e5fd52dd209abf1497fa6484b1c4/manifest.json",
-    "manifestBlob": "3eb8477c58dcb4900bb888dd01aaccf823dae30a",
+    "manifest": "docs/dts-integration/SEN/carriers/491a06c53e26fb478d5a1dba9eaa6cf34ba80c13/manifest.json",
+    "manifestBlob": "5c0f4496a44357303876a825d8ba3adbb2313376",
     "historicalCarrier": "docs/dts-integration/SEN/carriers/v48-original-html-recovery/manifest.json",
     "historicalCarrierBlob": "baed38b0a517acb1afc6141d3b612d599c551544",
     "v46Archive": "DTS-SEN-V46-Gecmis-Kazanimlar-Kurtarma.zip",
@@ -31,8 +31,8 @@
     "v46Readback": "NOT_VERIFIED",
     "sourceManifest": "docs/sen-recovery/candidates/r68-r16/manifest.json",
     "sourceManifestBlob": "4449627aedcd25db80687b264ee0ae2b1b5d48bc",
-    "previousManifest": "docs/dts-integration/SEN/carriers/901c31f57ce37d3280b0b1391a28afaaa1c779c8/manifest.json",
-    "previousManifestBlob": "0739221c52288adcc0ae4b25a56ebcc1b15a6841",
+    "previousManifest": "docs/dts-integration/SEN/carriers/aba3f076dc27e5fd52dd209abf1497fa6484b1c4/manifest.json",
+    "previousManifestBlob": "3eb8477c58dcb4900bb888dd01aaccf823dae30a",
     "physicalRecovery": {
       "name": "DTS-SEN-V157-Fiziksel-Kurtarma.zip",
       "attachmentId": "file_000000003cb482108c4f9d00103d70ed",
@@ -43,8 +43,8 @@
       "library": "BLOCKED:10396 bytes short",
       "exactNewGitBlob": 2
     },
-    "sourceSha256": "30a9e486164dda0fb81828122cedcf03030c00f752f99a49585fcdf55f9a8b57",
-    "testSha256": "1935df0cc7aae080163a68e8f4b156fcd79ae7d3b7a9b47df0092b8df3526e17",
+    "sourceSha256": "6a9c168096f70c5ec2ed96681733d37e80509805d55b2eab0ef8d8abd73b5511",
+    "testSha256": "b91512f1b6ae68c5f5fe0e8cfe23cbf7b0f6b65c71cd7aa970d4a56def8bbc41",
     "physicalRecoveryLatest": {
       "manifest": "docs/dts-integration/SEN/carriers/0486b0f720cca882fa7e31b0e553c25df7f9860c/manifest.json",
       "records": 9,
@@ -76,13 +76,13 @@
   },
   "openGates": [
     "82 historical records remain; prior carriers retained.",
-    "5179/5179 targeted synthetic DOM checks in JS harness; actual browser/full not run.",
-    "Existing O5S500/O5E500 experiment: independent pin 1 to pin 3 supply voltage across transmitter and receiver, local COM reference, synchronized schematic/physical/socket probes, 82 additional checks. Ideal model; unknown on interrupted L+, no physical measurement, native visual or student acceptance.",
-    "Original manufacturer CAD not acquired; previous catalogue evidence retained; no new CGI or photorealism acceptance this turn.",
-    "User supplied V200 base but parallel V201/V202 already delivered. V203 extends latest V202 without rollback. ANA fb7a998164413c8c7736acef96390e1f13d374fd matches 3/3 receipt baseline and 0/3 V203 replacements. Model parity exact. ANA intake pending; runtime not published.",
+    "7159/7159 targeted synthetic DOM checks in JS harness; actual browser/full not run.",
+    "Existing O5S500/O5E500 experiment: independent TX/RX return conductor interruptions, separate L+ continuity and M continuity, source-referenced and differential voltages, physical M12 pin and socket identity, supply and Q/load animations; 1980 additional checks. Ideal model: disconnected M and differential voltage unknown, not measured hardware values; real native/student acceptance remains open.",
+    "Original manufacturer CAD not acquired; previous catalogue evidence retained; no new photorealistic geometry this turn.",
+    "V203 delivery confirmed, extended without rollback. ANA 65f5c5bf17af23c4ba0c5bb544a0683211427b4e matches 3/3 receipt baseline and 0/3 V204 replacements. Model parity exact. ANA intake pending; runtime not published.",
     "Library quota not retested."
   ],
-  "next": "V204: existing age-14 sensor experiments, original CAD recovery and visual fidelity, synchronized connections, measurement and fault teaching; reconcile ANA intake; no new lab; both LOCKED standards.",
+  "next": "V205: improve existing age-14 sensor experiments, original CAD recovery and visual fidelity, synchronized electrical connection, measurement and fault teaching; reconcile ANA intake; no new lab; both LOCKED standards.",
   "incrementalDeltaCount": 3,
   "policy": {
     "note": "NİHAİ LOCKED governs; historical V1.1 superseded, not active.",
