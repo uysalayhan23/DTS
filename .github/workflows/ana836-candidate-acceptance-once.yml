@@ -37,7 +37,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          node scripts/check-v11920-integrity.cjs
+          DTS_LOCK_BASELINE_COMMIT=d0187ef869b3bbf5e0f2461365e991f9029b25c4 node scripts/check-v11920-integrity.cjs
       - name: Source syntax and dependencies
         shell: bash
         run: |
