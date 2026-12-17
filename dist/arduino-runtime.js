@@ -66,12 +66,31 @@
     const raw=valid?Math.round(1048576-u*100*32768/6250):null,pa=valid?(1048576-raw)*6250/32768:null;
     b._pressure140={valid,raw,pa,pressure:valid?pa/100:null};if(s)s._pressure140=b._pressure140;return valid;
   }
-  // Fail closed for the dedicated CO sensor lesson until its exact SEN0466
-  // electrical/ADC source model is present. Never break unrelated Arduino boards.
+  // SEN0466 lesson: five verified low-voltage nets, bounded ideal CO-to-ADC transfer.
+  // This is a virtual classroom calibration, never a real-world CO safety detector.
   const co139=p=>p?.tutorialLesson?.id==='sensor-analog-apps-outline-139';
   function sampleCo139(project,byId,g,b){
-    b._co139={valid:false,reason:'SEN0466 electrical/ADC model not verified'};
-    return false;
+    const parts=project.components||[],co=parts.find(c=>c.id==='co'&&byId[c.typeId]?.coRawAnalog===true),
+      ps=parts.find(c=>c.id==='ps'&&c.typeId==='arduino-bench-supply'),
+      net=(c,p)=>g.find(key(c.id,p)),ppm=co?.coVirtualPpm,wires=project.wires||[];
+    const required=[['ps','P','board','5V'],['ps','M','board','GND'],
+      ['co','VCC','board','5V'],['co','GND','board','GND'],['co','V0','board','A0']];
+    const names=new Map(parts.map(c=>[c.id,c]));
+    const endpoint=e=>{const c=names.get(e?.c);return !!(c&&byId[c.typeId]?.pins?.some(p=>p.id===e.p))};
+    const wired=wires.length===required.length&&wires.every(w=>endpoint(w.from)&&endpoint(w.to)&&!w.mechanical);
+    const topology=!!(wired&&co&&ps&&parts.filter(c=>c.id==='co').length===1&&
+      parts.filter(c=>c.id==='board').length===1&&parts.filter(c=>c.id==='ps').length===1&&
+      required.every(([a,ap,z,zp])=>net(names.get(a),ap)===net(names.get(z),zp))&&
+      new Set(['5V','GND','A0'].map(p=>net(b,p))).size===3&&
+      wires.every(w=>required.some(([a,ap,z,zp])=>
+        (w.from.c===a&&w.from.p===ap&&w.to.c===z&&w.to.p===zp)||
+        (w.to.c===a&&w.to.p===ap&&w.from.c===z&&w.from.p===zp))));
+    const valid=!!(topology&&ps.dcVoltage===5&&typeof ppm==='number'&&
+      Number.isFinite(ppm)&&ppm>=0&&ppm<=400);
+    const voltage=valid?0.6+ppm*0.0015:null,adc=valid?Math.round(voltage/5*1023):null;
+    b._co139={valid,voltage,adc,ppm:valid?ppm:null};
+    if(co)co._co139=b._co139;
+    return valid;
   }
   const gas138=p=>p?.tutorialLesson?.id==='sensor-analog-apps-outline-138';
   function sampleGas138(project,byId,g,b){
@@ -372,7 +391,7 @@
       digitalRead(p){const pin=pinName(p);if(reedLesson(project)&&b.id==='u1'&&pin==='D2')return reedSample(project,byId,g,b);const ir=pin==='D2'?scIrInput(project,byId,g,b):null;if(ir)return ir.valid?sensor({c:ir.rx,d:byId[ir.rx.typeId],p:'OUT'},'digital',{project,byId,g,b}):1;const items=attached(project,byId,g,b,pin);for(const x of items){const v=sensor(x,'digital',{project,byId,g,b});if(v===null)continue;if(x.d.openCollector){if(v===0)return 0;const pulled=rt.pinModes[pin]==='INPUT_PULLUP'||logicOnNet(g.find(key(x.c.id,x.p)))===1;x.c._encoderPullupWarning=!pulled;return pulled?1:0}return rt.pinModes[pin]==='INPUT_PULLUP'?(v?0:1):v}return rt.pinModes[pin]==='INPUT_PULLUP'?1:0},
       analogRead(p){
        const pin=pinName(p);
-       if(gas138(project)&&b.id==='board'&&pin==='A0')return b._gas138?.adc??0;
+       if(co139(project)&&b.id==='board'&&pin==='A0')return b._co139?.adc??0;if(gas138(project)&&b.id==='board'&&pin==='A0')return b._gas138?.adc??0;
        if(sc147Project(project)&&b.id==='u1'&&pin==='A0'){
         return sc147AdcSample(project,byId,g,b);
        }
