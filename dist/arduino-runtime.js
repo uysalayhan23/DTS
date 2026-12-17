@@ -46,6 +46,7 @@
   const key=(c,p)=>c+'|'+p,jkey=j=>'J|'+j;
   // ANA797: share the validated LM35/UNO model across the three authored lesson IDs.
   const sc147Project=project=>['sensor-analog-apps-src-05','sensor-analog-apps-outline-030','electronic-component-basics-outline-027'].includes(project?.tutorialLesson?.id);
+  const reedLesson=project=>["sensor-analog-apps-src-06","sensor-analog-apps-outline-036","sensor-analog-apps-outline-038"].includes(project?.tutorialLesson?.id);
   function graph(project,byId){const parent=new Map(),find=x=>{if(!parent.has(x))parent.set(x,x);let y=x;while(parent.get(y)!==y)y=parent.get(y);while(parent.get(x)!==x){const n=parent.get(x);parent.set(x,y);x=n}return y},join=(a,b)=>{a=find(a);b=find(b);if(a!==b)parent.set(a,b)},ep=r=>r?.j?jkey(r.j):key(r?.c,r?.p);for(const c of project.components)for(const p of byId[c.typeId]?.pins||[])find(key(c.id,p.id));for(const j of project.junctions||[])find(jkey(j.id));for(const w of project.wires||[]){
  if(sc147Project(project)){
   // Do not electrically join phantom or purely mechanical endpoints.
@@ -255,6 +256,25 @@
         if(lm){lm._mq07Lm35SupplyOk=valid;lm._mq07Lm35TempC=valid?t:null;lm._mq07Lm35OutputV=valid?t*.01:0;lm._mq07Lm35Fault=b._mq07Lm35AdcFault;}
         return valid?Math.round(t*.01/5*1023):0;
   }
+  // Separate sensor output from receiver validity. Recompute on every tick,
+  // including during sketch delays; a disconnected DO may still be HIGH.
+  function reedSample(project,byId,g,b){
+   const ps=project.components.find(c=>c.id==='ps'&&c.typeId==='arduino-bench-supply');
+   const s=project.components.find(c=>c.id==='s1'&&c.typeId==='arduino-reed'&&c.mq07ReedDigitalModel===true);
+   const net=(c,p)=>g.find(key(c.id,p)),same=(c,p,d,q)=>net(c,p)===net(d,q);
+   const powered=!!(ps&&s&&b.typeId==='arduino-uno'&&Number(ps.dcVoltage)===5&&
+    net(ps,'P')!==net(ps,'M')&&same(ps,'P',s,'VCC')&&same(ps,'M',s,'GND')&&
+    ![net(ps,'P'),net(ps,'M')].includes(net(s,'DO')));
+   const raw=s?.reedMagnet,magnet=(typeof raw==='number'||(typeof raw==='string'&&raw.trim()!==''))?Number(raw):NaN;
+   const setting=Number.isFinite(magnet)&&magnet>=0&&magnet<=100,near=setting&&magnet>=65;
+   const items=attached(project,byId,g,b,'D2');
+   const valid=!!(powered&&setting&&same(ps,'P',b,'5V')&&same(ps,'M',b,'GND')&&
+    same(s,'DO',b,'D2')&&items.length===1&&items[0].c===s&&items[0].p==='DO'&&
+    !['5V','GND','3V3','VIN','A0'].some(pin=>same(b,'D2',b,pin)));
+   b._reedInputValid=valid;b._reedInputFault=valid?'':'Reed sanal D2 sinyali, 5 V/0 V bağlantısı veya mıknatıs ayarı geçersiz';
+   if(s){s._mq07ReedPowered=powered;s._mq07ReedMagnetNear=near;s._mq07ReedDO=powered&&near?1:0;}
+   return valid&&near?1:0;
+  }
   function io(project,byId,g,b,rt){
     const serial=rt.serial||(rt.serial={baud:0,rx:[],events:[],seq:0}),soft=rt.softSerial||(rt.softSerial={}),lcds=rt.lcd||(rt.lcd={}),hx=rt.hx711||(rt.hx711={}),wire=rt.wire||(rt.wire={txAddr:null,tx:[],rx:[],pointer:{},begun:false}),neos=rt.neopixels||(rt.neopixels={}),oleds=rt.oled||(rt.oled={});
     const readQueue=q=>q.length?q.shift():-1,peekQueue=q=>q.length?q[0]:-1;
@@ -316,7 +336,7 @@
     const oledWrite=(name,value,newline=false)=>{const s=oledState(name);if(!s)return;const cols=s.lines[0]?.length||21,rows=s.lines.length,size=Math.max(1,Math.round(Number(s.textSize)||1));for(const ch of String(value??'')){if(ch==='\n'){s.cursorX=0;s.cursorY+=8*size;continue}let col=Math.floor(s.cursorX/6),row=Math.floor(s.cursorY/8);if(col>=cols&&s.wrap){s.cursorX=0;s.cursorY+=8*size;col=0;row=Math.floor(s.cursorY/8)}if(row>=rows)break;if(col>=0&&col<cols)s.lines[row][col]=ch;s.cursorX+=6*size}if(newline){s.cursorX=0;s.cursorY+=8*size}};
 
     const api={
-      digitalRead(p){const pin=pinName(p),ir=pin==='D2'?scIrInput(project,byId,g,b):null;if(ir)return ir.valid?sensor({c:ir.rx,d:byId[ir.rx.typeId],p:'OUT'},'digital',{project,byId,g,b}):1;const items=attached(project,byId,g,b,pin);for(const x of items){const v=sensor(x,'digital',{project,byId,g,b});if(v===null)continue;if(x.d.openCollector){if(v===0)return 0;const pulled=rt.pinModes[pin]==='INPUT_PULLUP'||logicOnNet(g.find(key(x.c.id,x.p)))===1;x.c._encoderPullupWarning=!pulled;return pulled?1:0}return rt.pinModes[pin]==='INPUT_PULLUP'?(v?0:1):v}return rt.pinModes[pin]==='INPUT_PULLUP'?1:0},
+      digitalRead(p){const pin=pinName(p);if(reedLesson(project)&&b.id==='u1'&&pin==='D2')return reedSample(project,byId,g,b);const ir=pin==='D2'?scIrInput(project,byId,g,b):null;if(ir)return ir.valid?sensor({c:ir.rx,d:byId[ir.rx.typeId],p:'OUT'},'digital',{project,byId,g,b}):1;const items=attached(project,byId,g,b,pin);for(const x of items){const v=sensor(x,'digital',{project,byId,g,b});if(v===null)continue;if(x.d.openCollector){if(v===0)return 0;const pulled=rt.pinModes[pin]==='INPUT_PULLUP'||logicOnNet(g.find(key(x.c.id,x.p)))===1;x.c._encoderPullupWarning=!pulled;return pulled?1:0}return rt.pinModes[pin]==='INPUT_PULLUP'?(v?0:1):v}return rt.pinModes[pin]==='INPUT_PULLUP'?1:0},
       analogRead(p){
        const pin=pinName(p);
        if(sc147Project(project)&&b.id==='u1'&&pin==='A0'){
@@ -489,6 +509,7 @@
     }
     if(ir&&c._arduinoError==='IR sanal D2 sinyali veya ayrı 5 V/0 V bağlantıları geçersiz')c._arduinoError='';
     if(sc147Project(project)&&c.id==='u1')sc147AdcSample(project,byId,g,c);
+    if(reedLesson(project)&&c.id==='u1')reedSample(project,byId,g,c);
     let rt;try{rt=runtime(c,now)}catch(e){c._arduinoError=e.message;return {active:false,error:e.message}}rt.now=now;
     for(const [p,t] of Object.entries(rt.tones))if(t.until&&now>=t.until)delete rt.tones[p];
     const api=io(project,byId,g,c,rt);const waiting=now<rt.waitUntil,framesBeforeInterrupt=rt.frames.length;
