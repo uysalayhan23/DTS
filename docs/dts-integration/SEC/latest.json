@@ -4,23 +4,23 @@
   "owner": "Güvenlik sistemleri akademisi ve runtime",
   "status": "ADAY",
   "candidate": {
-    "commit": "01c87ad22e862386c8f88cec0d42ce3bea4b488a",
-    "tree": "e49ac5ea9eac952f32d04ed5b7063f89092f1eaa",
-    "parent": "a389d104c8d855f5649dd046d99c44f48c983e75"
+    "commit": "ea5e4b1329a47aab3030d24c742de0aa5eb0a885",
+    "tree": "69e8d3b0379b12a077d0cd545e882a1e681e1fbc",
+    "parent": "01c87ad22e862386c8f88cec0d42ce3bea4b488a"
   },
-  "history": "docs/dts-integration/SEC/history/01c87ad22e862386c8f88cec0d42ce3bea4b488a.json",
-  "historyBlob": "a3f1bbea5783b40e71a701635e156324ae4f16ce",
+  "history": "docs/dts-integration/SEC/history/ea5e4b1329a47aab3030d24c742de0aa5eb0a885.json",
+  "historyBlob": "f344493c68e12dba08d5ad718dcfb5f713756286",
   "deltaCount": 148,
   "base": {
     "commit": "762ba4eb1320c2cb7872257cf711b033be85d235",
     "tree": "8b752f592dccf10530cbe4873db30c9eff61c26d"
   },
   "receivedIn": null,
-  "next": "Continue existing SEC fire/access synchronization; take seven prefix extensions and four base-matched paths through ANA, reconcile ten nonprefix paths without discarding ANA-owned test, full/native physical/render gates open.",
+  "next": "Continue existing SEC fire/access teaching and 10 nonprefix source reconciliation; ANA take 13 ready paths, preserve ANA-owned fixture; native/full/physical gates open.",
   "preservation": {
     "archive": null,
     "sha256": null,
-    "locator": "Prior immutable history/anchors plus four exact new GitHub carriers; no ZIP produced.",
+    "locator": "Prior immutable history and exact GitHub carriers plus two new source/test carriers; no ZIP.",
     "manifest": "docs/dts-integration/ANA/carriers/5de8cc3a8cb5bcd67655c6355e1d233b791126c9/manifest.json",
     "manifestBlob": "d0915979c471d95ef024dc52e68fe559a8bf1f06",
     "anchors": [
@@ -86,8 +86,8 @@
       },
       {
         "path": "dist/security-academy-optical-cutaway.js",
-        "sha": "7c1672e5ed28fb02941907772a3cbd9e3e3d6a29",
-        "anchor": "docs/dts-integration/SEC/carriers/f81516f9deae97f0648ac8ba874b02240a9285fa/7c1672e5ed28fb02941907772a3cbd9e3e3d6a29.blob"
+        "sha": "96285bd055571beb273a65311b87ef7e8e8245eb",
+        "anchor": "docs/dts-integration/SEC/carriers/ea5e4b1329a47aab3030d24c742de0aa5eb0a885/96285bd055571beb273a65311b87ef7e8e8245eb.blob"
       },
       {
         "path": "dist/security-academy-panel-exhibit.js",
@@ -316,8 +316,8 @@
       },
       {
         "path": "tests/security-academy-optical-cutaway.test.cjs",
-        "sha": "74b767fd659c30076674cf7c5c2e47d761d64a44",
-        "anchor": "docs/dts-integration/SEC/carriers/2859e76ca45776a970d446985cb10c610473e85e/74b767fd659c30076674cf7c5c2e47d761d64a44.blob"
+        "sha": "83ca4ac63629cd818fdb37ad8d2be8d111d604cb",
+        "anchor": "docs/dts-integration/SEC/carriers/ea5e4b1329a47aab3030d24c742de0aa5eb0a885/83ca4ac63629cd818fdb37ad8d2be8d111d604cb.blob"
       },
       {
         "path": "tests/security-academy-panel-exhibit.test.cjs",
@@ -765,47 +765,37 @@
         "anchor": "docs/dts-integration/SEC/carriers/01c87ad22e862386c8f88cec0d42ce3bea4b488a/4365af26710da9d9e58806528f8b352d6fa8b258.blob"
       }
     ],
-    "readback": "Exact candidate content and four blobs read back; permanent carrier verification follows metadata commit.",
+    "readback": "Two candidate blobs and full tree delta verified; carrier readback follows metadata commit.",
     "retentionRisk": "Original dangling candidate and complete late R27 archive not guaranteed; reconstruct cumulative delta from pinned base and exact anchors.",
     "incrementalAnchors": [
       {
-        "path": "dist/security-academy-pir-cutaway.js",
-        "sha": "68659f126b0e146bd027d8f167c2a0c5c7e8aef4",
-        "anchor": "docs/dts-integration/SEC/carriers/01c87ad22e862386c8f88cec0d42ce3bea4b488a/68659f126b0e146bd027d8f167c2a0c5c7e8aef4.blob"
+        "path": "dist/security-academy-optical-cutaway.js",
+        "sha": "96285bd055571beb273a65311b87ef7e8e8245eb",
+        "anchor": "docs/dts-integration/SEC/carriers/ea5e4b1329a47aab3030d24c742de0aa5eb0a885/96285bd055571beb273a65311b87ef7e8e8245eb.blob"
       },
       {
-        "path": "tests/security-academy-pir-cutaway.test.cjs",
-        "sha": "bf2c3bd8c85f7d2150948b7fc0b8b40f32d87d85",
-        "anchor": "docs/dts-integration/SEC/carriers/01c87ad22e862386c8f88cec0d42ce3bea4b488a/bf2c3bd8c85f7d2150948b7fc0b8b40f32d87d85.blob"
-      },
-      {
-        "path": "dist/security-academy-io-cutaway.js",
-        "sha": "5b6f4c91406a9758f02d6a83b8a0cde0bc062449",
-        "anchor": "docs/dts-integration/SEC/carriers/01c87ad22e862386c8f88cec0d42ce3bea4b488a/5b6f4c91406a9758f02d6a83b8a0cde0bc062449.blob"
-      },
-      {
-        "path": "tests/security-academy-io-cutaway.test.cjs",
-        "sha": "4365af26710da9d9e58806528f8b352d6fa8b258",
-        "anchor": "docs/dts-integration/SEC/carriers/01c87ad22e862386c8f88cec0d42ce3bea4b488a/4365af26710da9d9e58806528f8b352d6fa8b258.blob"
+        "path": "tests/security-academy-optical-cutaway.test.cjs",
+        "sha": "83ca4ac63629cd818fdb37ad8d2be8d111d604cb",
+        "anchor": "docs/dts-integration/SEC/carriers/ea5e4b1329a47aab3030d24c742de0aa5eb0a885/83ca4ac63629cd818fdb37ad8d2be8d111d604cb.blob"
       }
     ]
   },
-  "incrementalDeltaCount": 4,
-  "previousCandidate": "a389d104c8d855f5649dd046d99c44f48c983e75",
+  "incrementalDeltaCount": 2,
+  "previousCandidate": "01c87ad22e862386c8f88cec0d42ce3bea4b488a",
   "previousReceivedIn": null,
   "previousIntake": {
-    "candidate": "a389d104c8d855f5649dd046d99c44f48c983e75",
-    "observedAna": "1c3f43d5af044d74856b460a129db8250f53232e",
+    "candidate": "01c87ad22e862386c8f88cec0d42ce3bea4b488a",
+    "observedAna": "65f5c5bf17af23c4ba0c5bb544a0683211427b4e",
     "receivedIn": null,
     "verification": {
       "counts": {
         "DIFFERENT_REVIEW": 10,
-        "EXACT": 126,
-        "PENDING_SAFE_REPLACEMENT": 4,
+        "EXACT": 124,
+        "PENDING_SAFE_REPLACEMENT": 6,
         "ANA_SUPERSEDING_TEST_KEEP": 1,
         "PREFIX_PRESERVING_READY": 7
       },
-      "scope": "Prior 17 paths at SEC and ANA770: 34/34 actual file identities, 7 byte-prefix extensions, 10 nonprefix require semantic review. Prior 131 exact, ANA770 1 superseding test kept; four new changes base-match actual ANA770. No official intake; ANA receipt 3173c90a. Fresh 4/4 exact before and 4/4 final candidate readback. No override of ANA-owned fixture.",
+      "scope": "All 148 cumulative path identities compared with current ANA and exact SEC candidate; previous 7 prefix and 10 nonprefix classifications retained only where ANA blob unchanged. Two optical replacements match prior ANA base. No official receipt.",
       "previousSourceReview": {
         "ana": "fb7a998164413c8c7736acef96390e1f13d374fd",
         "scope": "Five actual 3D module exports compared at prior SEC and ANA commits; exact JSON identity of each prior geometry object and state per supported lesson and pose 0/1, not raster/native lifecycle acceptance.",
