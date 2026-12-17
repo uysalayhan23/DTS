@@ -11,7 +11,7 @@ concurrency:
   group: ana836-pinned-candidate
   cancel-in-progress: false
 env:
-  CANDIDATE: b45bf4ec566029e0581a1520e83aa109f70b1bae
+  CANDIDATE: a83f55f6794319c171c72c5f87a06ae6947a912f
 jobs:
   source-regression-package:
     runs-on: ubuntu-latest
@@ -19,7 +19,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: b45bf4ec566029e0581a1520e83aa109f70b1bae
+          ref: a83f55f6794319c171c72c5f87a06ae6947a912f
           fetch-depth: 0
           persist-credentials: false
       - name: Verify pinned candidate and unmodified protected sources
@@ -27,7 +27,7 @@ jobs:
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$CANDIDATE"
-          test "$(git rev-parse HEAD^{tree})" = "8a5496e2a872b0d2df5260d64404b1e1fd17583a"
+          test "$(git rev-parse HEAD^{tree})" = "3f1a58701f8db576d669d3ec7033973a5b834a0f"
           git diff --exit-code d01359ca03f1f7f85473f3dd1f932f5e06e26703 HEAD -- docs/dts-integration/PROTOCOL.md .github/workflows/check.yml
           echo "Candidate SHA and tree verified."
       - uses: actions/setup-node@v4
@@ -92,7 +92,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: b45bf4ec566029e0581a1520e83aa109f70b1bae
+          ref: a83f55f6794319c171c72c5f87a06ae6947a912f
           persist-credentials: false
       - uses: actions/download-artifact@v4
         with:
