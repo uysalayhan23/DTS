@@ -47,8 +47,9 @@
   // ANA797: share the validated LM35/UNO model across the three authored lesson IDs.
   const sc147Project=project=>['sensor-analog-apps-src-05','sensor-analog-apps-outline-030','electronic-component-basics-outline-027'].includes(project?.tutorialLesson?.id);
   const reedLesson=project=>["sensor-analog-apps-src-06","sensor-analog-apps-outline-036","sensor-analog-apps-outline-038"].includes(project?.tutorialLesson?.id);
+  const pirLesson=project=>project?.tutorialLesson?.id==="sensor-analog-apps-outline-135";
   function graph(project,byId){const parent=new Map(),find=x=>{if(!parent.has(x))parent.set(x,x);let y=x;while(parent.get(y)!==y)y=parent.get(y);while(parent.get(x)!==x){const n=parent.get(x);parent.set(x,y);x=n}return y},join=(a,b)=>{a=find(a);b=find(b);if(a!==b)parent.set(a,b)},ep=r=>r?.j?jkey(r.j):key(r?.c,r?.p);for(const c of project.components)for(const p of byId[c.typeId]?.pins||[])find(key(c.id,p.id));for(const j of project.junctions||[])find(jkey(j.id));for(const w of project.wires||[]){
- if(sc147Project(project)){
+ if(sc147Project(project)||reedLesson(project)||pirLesson(project)){
   // Do not electrically join phantom or purely mechanical endpoints.
   const valid=r=>r?.j?(project.junctions||[]).filter(j=>j.id===r.j).length===1:
    project.components.filter(c=>c.id===r?.c).length===1&&
@@ -500,6 +501,14 @@
   }
   function runtime(c,now){const source=c.arduinoSketch||sketches.blank.code;if(c._arduinoRuntime?.source===source)return c._arduinoRuntime;const p=compile(source),rt={source,program:p,vars:{},pinModes:{},outputs:{},tones:{},servos:{},steppers:{},accelSteppers:{},serial:{baud:0,rx:[],events:[],seq:0},softSerial:{},lcd:{},wire:{txAddr:null,tx:[],rx:[],pointer:{},begun:false},neopixels:{},oled:{},interrupts:{},interruptsEnabled:true,phase:'setup',frames:[{type:'block',nodes:p.setup,index:0}],waitUntil:0,started:now,now};c._arduinoRuntime=rt;return rt}
   function runBoard(c,project,byId,g,now){
+    if(pirLesson(project)&&c.id==='board'){
+      const ps=project.components.find(x=>x.id==='ps'&&x.typeId==='arduino-bench-supply'),s=project.components.find(x=>x.id==='pir'&&x.typeId==='arduino-pir');
+      const net=(x,p)=>g.find(key(x.id,p)),pos=net(c,'5V'),neg=net(c,'GND'),sig=net(c,'D2'),items=attached(project,byId,g,c,'D2');
+      const valid=!!(ps&&s&&ps.dcVoltage===5&&new Set([pos,neg,sig]).size===3&&net(ps,'P')===pos&&net(ps,'M')===neg&&net(s,'VCC')===pos&&net(s,'GND')===neg&&net(s,'OUT')===sig&&items.length===1&&items[0].c===s&&items[0].p==='OUT');
+      c._pirInputValid=valid;
+      if(!valid){if(c._arduinoRuntime)c._arduinoRuntime.outputs.D13=0;c._arduinoError='PIR sanal besleme veya D2 bağlantısı geçersiz';return {active:false,error:c._arduinoError};}
+      if(c._arduinoError==='PIR sanal besleme veya D2 bağlantısı geçersiz')c._arduinoError='';
+    }
     const ir=scIrInput(project,byId,g,c);
     if(ir&&!ir.valid){
       // Invalidate D9 before the delay/wait early return as well as on cold start.
