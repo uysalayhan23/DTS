@@ -1,0 +1,17 @@
+'use strict';
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),M=require('../dist/sensor-lab-sen14r19-model.js');
+const s=fs.readFileSync(path.join(__dirname,'../dist/sensor-lab-sen14r19.js'),'utf8'),h=fs.readFileSync(path.join(__dirname,'../dist/sensor-lab-sen14r19.html'),'utf8');
+const nodes=new Map(),el=id=>{if(!nodes.has(id))nodes.set(id,{_value:id==='duplicateEvery'?'7':id==='clockBound'?'.02':'',get value(){return this._value},set value(x){this._value=String(x)},checked:false,hidden:false,textContent:'',innerHTML:'',listeners:{},addEventListener(n,f){this.listeners[n]=f;}});return nodes.get(id)};
+const buttons=[...h.matchAll(/<button data-preset="([^"]+)">/g)].map(x=>({dataset:{preset:x[1]}})),doc={getElementById:el,querySelectorAll:()=>buttons};
+new Function('SEN14R19','document','requestAnimationFrame','cancelAnimationFrame',s)(M,doc,()=>1,()=>{});
+assert.ok(buttons.some(b=>b.dataset.preset==='open'));assert.equal(el('multiResults').hidden,true);
+el('multiEnabled').checked=true;el('multiEnabled').listeners.change();
+buttons.find(b=>b.dataset.preset==='open').onclick();assert.equal(el('multiResults').hidden,false);
+const rows=()=>[...el('multiChannels').innerHTML.matchAll(/<tr>.*?<\/tr>/g)].map(x=>x[0]);
+assert.equal(rows().length,3);const selected=M.defaults.channel;
+assert.ok(rows()[selected].includes('AI kalite engeli / ret'));assert.ok(rows().filter((_,i)=>i!==selected).every(x=>!x.includes('AI kalite engeli / ret')));
+assert.ok(el('decision').textContent.includes('PLC geçersiz'));assert.ok(el('multiDetail').textContent.includes('PLC geçersiz'));assert.ok(el('multiBudget').innerHTML.includes('hesaplanamaz'));
+el('time').value='0';el('time').oninput();assert.ok(rows().every(x=>x.includes('Kesinleşmiş karar yok')));assert.ok(el('multiDetail').textContent.includes('Henüz'));
+el('time').value='55';el('time').oninput();assert.ok(!rows()[selected].includes('AI kalite engeli / ret'));
+buttons.find(b=>b.dataset.preset==='normal').onclick();assert.ok(!rows()[selected].includes('AI kalite engeli / ret'));assert.ok(el('multiBudget').innerHTML.includes('Birleşik standart belirsizlik'));
+el('multiEnabled').checked=false;el('multiEnabled').listeners.change();assert.equal(el('multiResults').hidden,true);assert.equal(el('multiDetail').textContent,'');assert.equal(el('multiBudget').innerHTML,'');

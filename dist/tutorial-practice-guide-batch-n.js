@@ -7777,6 +7777,49 @@
   v.actualCurriculumSequence=L.lessons.indexOf(l)+1;
  })();
 
+ // TX11: all six sensor/power wires, and the optional two receiver wires,
+ // are taught explicitly. Keep the canonical graphs and acceptance flags.
+ for(const id of ['sensor-analog-apps-src-09','sensor-analog-apps-outline-046','sensor-analog-apps-outline-048']){
+  const l=L.byId[id],p=l?.project,g=l?.practiceGuide;
+  const loaded=id.endsWith('-048');
+  const expected=[['g1','P','tx','+'],['g1','M','tx','−'],['tx','EX+','lc','EX+'],['tx','EX−','lc','EX−'],['lc','SIG+','tx','S+'],['lc','SIG−','tx','S−'],...(loaded?[['tx','I','rout','1'],['rout','2','tx','G']]:[])];
+  if(!g||l.kind!=='wiring'||JSON.stringify(p.wires.map(w=>[w.from.c,w.from.p,w.to.c,w.to.p]))!==JSON.stringify(expected)||l.steps.length!==expected.length||p.components.find(c=>c.id==='tx')?.typeId!=='weighing-indicator')throw Error('TX11 lesson guide baseline changed: '+id);
+  const links=p.wires.map((w,i)=>'Kaynak bağlantısı '+(i+1)+': '+w.from.c+'/'+w.from.p+' → '+w.to.c+'/'+w.to.p+' ('+w.role+'). '+w.tutorialWhy);
+  const steps=['Bir tartıya bastığını düşün. Yük hücresi, uygulanan kuvveti çok küçük bir gerilim farkına dönüştürür. G1 24 V ile TX11’i besler; EX uçları ise hücreyi 5 V ile uyarır. Bu iki gerilimi birbirine karıştırmayalım.','Sanal yükü sırayla 0, 250, 500, 750 ve 1000 kg yap. TX11 girişinde 0, 2,5, 5, 7,5 ve 10 mV; göstergede karşılık gelen kg değerini izle.',loaded?'250 Ω alıcı yükünde 0/500/1000 kg için 1/3/5 V ve 4/12/20 mA beklenir.':'Bu derste I–G çıkışı açık: hesaplanan akım komutu, gerçekten yükten geçen akım değildir. 250 Ω alıcılı temrinde döngüyü inceleyebilirsin.','Yalnız düzenlenebilir sanal kopyada SIG+ ve SIG− uçlarını birleştir. Hata görünmeli; geçerli 0 kg ile arıza aynı şey değildir. Köprüyü kaldır ve gerçek sanal yük okumasının geri geldiğini gör.','Sanal uyartım veya sinyal kablosunu ayırıp yeniden bağla. Bağlantı hatasını ve toparlanmayı karşılaştır. Bu ideal köprü modeli fiziksel kalibrasyon veya gerçek cihaz kabulü değildir.'];
+  l.practiceGuide={...g,steps:[...links,...steps],observations:[...g.observations,'Bağlı ve yüksüz hücrede geçerli 0 kg vardır; kısa devre edilmiş girişte geçerli kg veya analog çıkış yoktur.',loaded?'250 Ω alıcı yükü bağlıdır; akım ve yük gerilimini birlikte yorumla.':'I–G uçları açık olduğu için analog çıkış yükü kabul edilmez.']};
+  l.explanation+=' Şimdi yüksüz hücreyi kısa devreli sinyal girişinden ayıralım: ilkinde gerçek bir 0 kg okuması, ikincisinde bağlantı hatası bekliyoruz. Yalnız bu sanal devrede hatalı köprüyü kaldırınca normal ölçüm geri gelir.';
+  l.beginnerSteps=l.beginnerSteps.map((s,i)=>i===l.beginnerSteps.length-1?s+" "+steps[3]:s);
+ }
+
+ // Apply the proven display-only teaching behavior to the two matching outline lessons.
+ for(const [id,rt] of [['sensor-analog-apps-outline-029',false],['electronic-component-basics-outline-025',true]]){
+  const l=L.byId[id],p=l?.project,g=l?.practiceGuide,c=p?.components.find(c=>c.id==='ctl');
+  const routes=rt?[['pt','A','ctl','10'],['pt','B1','ctl','8'],['pt','B2','ctl','9']]:[['tc','+','ctl','9'],['tc','−','ctl','10']];
+  routes.push(['g1','L','ctl','11'],['g1','N','ctl','12']);
+  if(!rt)routes.push(['v1','V','v1-red','PLUG'],['v1','COM','v1-black','PLUG']);
+  if(!g||c?.typeId!=='temperature-controller'||c.instrumentSettings?.displayOnly!=='on'||JSON.stringify(p.wires.map(w=>[w.from.c,w.from.p,w.to.c,w.to.p]))!==JSON.stringify(routes))throw Error('ET4420 outline graph changed: '+id);
+  const links=p.wires.map((w,i)=>'Kaynak bağlantısı '+(i+1)+': '+w.from.c+'/'+w.from.p+' → '+w.to.c+'/'+w.to.p+' ('+w.role+'). '+w.tutorialWhy);
+  const steps=rt?['PT100 bir direnç termometresidir. A tek uç, B1 ve B2 aynı sensör tarafının iki ayrı telidir. Üç ayrı yolun tamamı gerekir.','Sanal sıcaklığı 0, 25, 100 ve tekrar 25 °C yapalım. Direnç yaklaşık 100, 109,735, 138,5055 ve 109,735 Ω olur. ET4420 ekranı ise Ω değil °C gösterir ve her değişimi hemen izler.','Sanal kişisel kopyada B1/B2 girişlerini yer değiştirip sonucun korunduğunu gözlemle. Bir ölçüm telini çıkarınca geçerli sıcaklık kaybolur. Üçüncü telin yerine köprü kabul edilmez.']:['Termokuplun sıcak ve soğuk birleşimleri arasındaki sıcaklık farkı küçük bir gerilim üretir. Soğuk birleşimi 25 °C seçelim.','Sanal sıcak birleşimi 25, 100, 200 ve tekrar 25 °C yapalım. UNI-T yaklaşık 0, 3,1, 7,1 ve 0 mV gösterirken ET4420 sırasıyla 25, 100, 200 ve 25 °C gösterir.','UNI-T probları ters çevrilirse gerilimin işareti değişir; prob ayrılırsa OL görülür. Sensör kablosu ters veya kopuk olduğunda ET4420 ölçümü geçersiz sayar.'];
+  steps.push('Bu yalnızca yazılım deneyidir. Sensör uçlarıyla sanal AC besleme ayrı alanlardır; kısa devre ve besleme köprüleri editörde reddedilir. ET4420 burada yalnız sıcaklık göstergesidir, röle/SSR kontrolü veya fiziksel emniyet işlevi değildir.');
+  l.practiceGuide={...g,steps:[...links,...steps],observations:[rt?'Üç ayrı RTD ölçüm teli ile ideal direnç ve °C göstergesini ayırt et.':'Bağlı sensörde gerçek 0 mV ile kopuk probdaki OL farklıdır.','Aynı simülasyon anında sıcaklık değişince PV hemen güncellenir.','Giriş kısa devresi geçerli sıcaklık değildir; sanal besleme ile sinyal yolları ayrı tutulur.']};
+  l.beginnerSteps=[...l.beginnerSteps,...steps];l.explanation+=' '+steps.join(' ');
+ }
+
  L.practiceGuideBatchN=stats;
  L._practiceGuideBatchN=true;
+})(typeof window==='undefined'?globalThis:window);
+
+/* Preserve explicit no-electrical-acceptance instruction on Arduino reference cards.
+ * Terminal-review guidance remains intact; reinstate the original no-PASS boundary. */
+(function(root){
+ 'use strict';
+ const L=root.DTSTutorialLessons;
+ const warning='Gerçek kablo, program ve ölçüm kanıtı bulunmadan elektriksel PASS verme.';
+ for(let n=1;n<=16;n++){
+  const l=L?.byId?.['microcontroller-apps-src-'+String(n).padStart(2,'0')];
+  if(l?.kind!=='quiz'||l.project?.referenceOnly!==true||l.project?.wires?.length!==0||
+    l.pedagogyReview?.physicalAcceptance!==false||l.pedagogyReview?.independentPedagogicalAcceptance!==false||
+    !Array.isArray(l.beginnerSteps)||l.beginnerSteps.some(s=>typeof s!=='string'))continue;
+  if(!l.beginnerSteps.some(s=>s.includes('elektriksel PASS verme')))l.beginnerSteps.push(warning);
+ }
 })(typeof window==='undefined'?globalThis:window);

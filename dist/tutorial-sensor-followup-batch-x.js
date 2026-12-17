@@ -54,6 +54,327 @@ for(const s of specs){
  if(p.components?.length!==s.parts||p.wires?.length!==s.wires||l.steps?.length!==(s.kind==='quiz'?0:s.wires))throw Error('Sensor graph size changed '+id);
  if(s.kind==='quiz'&&p.referenceOnly!==true)throw Error('Concept acceptance changed '+id);
  if(s.kind==='wiring'&&p.referenceOnly===true)throw Error('Wire lesson changed '+id);
+ // Earlier independently authored concept cards and Hall fault isolation take precedence.
+ const authored={
+  "17": {
+    "types": [
+      [
+        "pg0",
+        "thermocouple",
+        "Termokupl · Çift Elemanlı"
+      ],
+      [
+        "pg1",
+        "load-cell",
+        "Yük Hücresi · Kobastar SB2"
+      ],
+      [
+        "pg2",
+        "ldr-gl5528",
+        "GL5528 LDR Foto Direnç"
+      ]
+    ],
+    "materials": [
+      [
+        "pg0",
+        "thermocouple",
+        "Termokupl · Çift Elemanlı"
+      ],
+      [
+        "pg1",
+        "load-cell",
+        "Yük Hücresi · Kobastar SB2"
+      ],
+      [
+        "pg2",
+        "ldr-gl5528",
+        "GL5528 LDR Foto Direnç"
+      ]
+    ],
+    "wires": [],
+    "quiz": {
+      "question": "Hangi eleman termoelektrik gerilim üretir?",
+      "options": [
+        "LDR",
+        "Yük hücresinin mekanik gövdesi",
+        "Termokupl"
+      ],
+      "answer": 2,
+      "why": "Termoelektrik gerilim malzeme çifti ve birleşim sıcaklıklarına bağlıdır."
+    },
+    "guide": [
+      "Elemanları ve ölçülen büyüklükleri karşılaştır.",
+      "Üç elemanın giriş, dönüşüm ve çıkış büyüklüklerini eşleştir.",
+      "Cevabını düşün, ardından konu kontrolündeki açıklamayı incele."
+    ],
+    "review": [
+      "batch",
+      "SENSOR-CONCEPT-02"
+    ]
+  },
+  "18": {
+    "types": [
+      [
+        "pg0",
+        "sensor-ntc",
+        "NTC Sıcaklık Sensörü"
+      ],
+      [
+        "pg1",
+        "sensor-hall",
+        "Hall Etkili Sensör"
+      ],
+      [
+        "pg2",
+        "sensor-ultrasonic-analog",
+        "Ultrasonik Mesafe Sensörü · Analog"
+      ]
+    ],
+    "materials": [
+      [
+        "pg0",
+        "sensor-ntc",
+        "NTC Sıcaklık Sensörü"
+      ],
+      [
+        "pg1",
+        "sensor-hall",
+        "Hall Etkili Sensör"
+      ],
+      [
+        "pg2",
+        "sensor-ultrasonic-analog",
+        "Ultrasonik Mesafe Sensörü · Analog"
+      ]
+    ],
+    "wires": [],
+    "quiz": {
+      "question": "Tekerleğin dönüşü hangi ilkeyle darbeye dönüştürülebilir?",
+      "options": [
+        "Manyetik Hall algılama",
+        "Bağıl nem ölçümü",
+        "Foto dirençle yağ seviyesi ölçümü"
+      ],
+      "answer": 0,
+      "why": "Uygun manyetik hedef ve Hall algılayıcı hareket bilgisi üretebilir."
+    },
+    "guide": [
+      "Elemanları ve ölçülen büyüklükleri karşılaştır.",
+      "Üç araç ölçüm noktasının fiziksel büyüklüğünü ayrı yaz.",
+      "Cevabını düşün, ardından konu kontrolündeki açıklamayı incele."
+    ],
+    "review": [
+      "batch",
+      "SENSOR-CONCEPT-02"
+    ]
+  },
+  "19": {
+    "types": [
+      [
+        "pg0",
+        "sensor-ntc",
+        "NTC Sıcaklık Sensörü"
+      ],
+      [
+        "pg1",
+        "sensor-pt100",
+        "PT100 Direnç Termometresi · 3 Telli"
+      ],
+      [
+        "pg2",
+        "thermocouple",
+        "Termokupl · Çift Elemanlı"
+      ]
+    ],
+    "materials": [
+      [
+        "pg0",
+        "sensor-ntc",
+        "NTC Sıcaklık Sensörü"
+      ],
+      [
+        "pg1",
+        "sensor-pt100",
+        "PT100 Direnç Termometresi · 3 Telli"
+      ],
+      [
+        "pg2",
+        "thermocouple",
+        "Termokupl · Çift Elemanlı"
+      ]
+    ],
+    "wires": [],
+    "quiz": {
+      "question": "PT100 ve termokupl aynı girişe doğrudan bağlanır mı?",
+      "options": [
+        "Evet, ikisi de 0–10 V verir",
+        "Hayır, ölçüm arayüzleri farklıdır",
+        "Evet, tel rengi yeterlidir"
+      ],
+      "answer": 1,
+      "why": "Ölçüm türleri farklı olduğu için uygun sinyal koşullandırma seçilmelidir."
+    },
+    "guide": [
+      "Elemanları ve ölçülen büyüklükleri karşılaştır.",
+      "Bir fırın için ölçüm aralığı ve giriş gereksinimini belirle.",
+      "Cevabını düşün, ardından konu kontrolündeki açıklamayı incele."
+    ],
+    "review": [
+      "batch",
+      "SENSOR-CONCEPT-02"
+    ]
+  },
+  "20": {
+    "types": [
+      [
+        "g1",
+        "arduino-bench-supply",
+        "24 V sanal DC masa kaynağı"
+      ],
+      [
+        "s1",
+        "sensor-hall",
+        "Hall etkili PNP manyetik algılayıcı"
+      ],
+      [
+        "k1",
+        "coil-relay",
+        "24 V röle bobini"
+      ],
+      [
+        "ka1",
+        "contact-no",
+        "K1 NO yardımcı kontak"
+      ],
+      [
+        "h1",
+        "lamp-green",
+        "Sensör kontrollü yük"
+      ]
+    ],
+    "materials": [
+      [
+        "g1",
+        "arduino-bench-supply",
+        "24 V sanal DC masa kaynağı"
+      ],
+      [
+        "s1",
+        "sensor-hall",
+        "Hall etkili PNP manyetik algılayıcı"
+      ],
+      [
+        "k1",
+        "coil-relay",
+        "24 V röle bobini"
+      ],
+      [
+        "ka1",
+        "contact-no",
+        "K1 NO yardımcı kontak"
+      ],
+      [
+        "h1",
+        "lamp-green",
+        "Sensör kontrollü yük"
+      ]
+    ],
+    "wires": [
+      "g1/P>s1/BN",
+      "g1/M>s1/BU",
+      "s1/BK>k1/A1",
+      "k1/A2>g1/M",
+      "g1/P>ka1/13",
+      "ka1/14>h1/X1",
+      "h1/X2>g1/M"
+    ],
+    "quiz": {
+      "question": "Mıknatıs algılanıyor ve K1 çekiyor, ama H1 sönük. Hangi yolu kontrol edelim?",
+      "options": [
+        "K1 NO 13/14 ile H1 besleme ve dönüş yolunu.",
+        "BN ile BK uçlarını köprüleyelim.",
+        "Mıknatıs kesinlikle uzaktadır."
+      ],
+      "answer": 0,
+      "why": "Röle kontrolü ile lamba güç halkası ayrıdır."
+    },
+    "guide": [
+      "G1/P → BN ve G1/M → BU beslemesini izle; BK → A1 sinyal yolunu ayrı bul.",
+      "Mıknatısı 8 mm uzakta tut; sonra 4 mm sınırına ve 2 mm yakına getir. K1 ve H1 durumunu karşılaştır.",
+      "2 mm konumunda plastik ve hedef yok seç: algılama OFF olmalı. Mıknatısı geri seçip 7 mm yana kaydır; algılama kaybolmalı.",
+      "Mıknatısı 2 mm ve sıfır yana kaymaya getir. BK–A1 kablosunu ayır; hedef yakın olsa da K1 ve H1 sönük kalabilir.",
+      "BK kablosunu geri bağla; yalnız 14–H1/X1 kablosunu ayır. K1 çekebilir ama H1 yanmaz.",
+      "Yük kablosunu geri bağla. BN veya BU beslemesini ayrı kes ve geri bağla. 0 V ile 24 V sanal kaynak durumlarını karşılaştır.",
+      "Besleme, çıkış ve yük düğümlerini köprüleme. Bu sanal deney gerçek Hall imalatı ya da üretici kalibrasyonu değildir."
+    ],
+    "review": [
+      "hallTargetAndNetGuide",
+      "HALL-MAGNET-PNP-NO-FAULT-V1"
+    ],
+    "hall": {
+      "target": "magnet",
+      "range": 4,
+      "distance": 8,
+      "offset": 0,
+      "auto": false,
+      "face": "right",
+      "travelDirection": -1
+    },
+    "output": "PNP",
+    "voltage": 24
+  }
+};
+ const prior=authored[s.n];
+ if(prior&&['17','18','19'].includes(s.n)){
+   // Restore the already-authored, unwired sensor concept without altering the circuit.
+   if(l.kind!=='quiz'||p.referenceOnly!==true||p.wires.length!==0||
+      p.components.length!==prior.types.length||l.steps.length!==0)
+     throw Error('ANA838 sensor topology changed '+id);
+   p.components.forEach((c,i)=>{
+     if(c.id!==prior.types[i][0])throw Error('ANA838 sensor component identity changed '+id);
+     c.typeId=prior.types[i][1];c.label=prior.types[i][2];
+   });
+   l.materials=prior.materials.map(([componentId,typeId,label])=>({componentId,typeId,label}));
+   l.quiz=JSON.parse(JSON.stringify(prior.quiz));
+   l.beginnerSteps=[...prior.guide];
+   l.pedagogyReview={...l.pedagogyReview,[prior.review[0]]:prior.review[1]};
+ }
+ if(prior&&s.n==='20'){
+   // Restore authored Hall measurement behavior, preserving the actual seven wired nets.
+   const net=c=>c.from.c+'/'+c.from.p+'>'+c.to.c+'/'+c.to.p;
+   if(l.kind!=='wiring'||p.components.length!==prior.types.length||
+      p.wires.length!==prior.wires.length||
+      JSON.stringify(p.wires.map(net))!==JSON.stringify(prior.wires))
+     throw Error('ANA839 Hall wired topology changed '+id);
+   p.components.forEach((c,i)=>{
+     if(c.id!==prior.types[i][0])throw Error('ANA839 Hall identity changed '+id);
+     c.typeId=prior.types[i][1];c.label=prior.types[i][2];
+   });
+   l.materials=prior.materials.map(([componentId,typeId,label])=>({componentId,typeId,label}));
+   l.quiz=JSON.parse(JSON.stringify(prior.quiz));
+   l.beginnerSteps=[...prior.guide];
+   l.pedagogyReview={...l.pedagogyReview,[prior.review[0]]:prior.review[1]};
+   const hall=p.components.find(c=>c.id==='s1');
+   const supply=p.components.find(c=>c.id==='g1');
+   if(!hall||!supply)throw Error('ANA839 Hall physical components missing '+id);
+   hall.sensing=JSON.parse(JSON.stringify(prior.hall));
+   hall.outputType=prior.output;
+   supply.dcVoltage=prior.voltage;
+ }
+ if(prior){
+   const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+   if(l.pedagogyReview?.[prior.review[0]]!==prior.review[1]||
+      !same(p.components.map(c=>[c.id,c.typeId,c.label]),prior.types)||
+      !same(l.materials?.map(c=>[c.componentId,c.typeId,c.label]),prior.materials)||
+      !same(p.wires.map(w=>w.from.c+'/'+w.from.p+'>'+w.to.c+'/'+w.to.p),prior.wires)||
+      !same(l.quiz,prior.quiz)||!same(l.beginnerSteps,prior.guide)||
+      (s.n==='20'&&(!same(p.components.find(c=>c.id==='s1')?.sensing,prior.hall)||
+        p.components.find(c=>c.id==='s1')?.outputType!==prior.output||
+        p.components.find(c=>c.id==='g1')?.dcVoltage!==prior.voltage)))
+     throw Error('Authored sensor lesson changed '+id+'; differences='+JSON.stringify({review:l.pedagogyReview?.[prior.review[0]]!==prior.review[1],components:!same(p.components.map(c=>[c.id,c.typeId,c.label]),prior.types),materials:!same(l.materials?.map(c=>[c.componentId,c.typeId,c.label]),prior.materials),wires:!same(p.wires.map(w=>w.from.c+'/'+w.from.p+'>'+w.to.c+'/'+w.to.p),prior.wires),quiz:!same(l.quiz,prior.quiz),guide:!same(l.beginnerSteps,prior.guide),hall:s.n==='20'&&!same(p.components.find(c=>c.id==='s1')?.sensing,prior.hall)}));
+   list.push(id);
+   continue;
+ }
  const expected='“'+l.title+'” konusunda hangi temel teknik ilke doğrudur?';
  if(l.quiz?.question!==expected||l.quiz.answer!==0||l.quiz.options?.length!==3)throw Error('Specific quiz already exists '+id);
  const originalProject=JSON.stringify(p),originalSteps=JSON.stringify(l.steps),oldReview={...l.pedagogyReview};

@@ -1,0 +1,954 @@
+{
+  "schema": "dts-ana-lab-safe-reconciliation-v1",
+  "status": "PENDING_SOURCE_REVIEW_NO_ACCEPTANCE",
+  "baseLabCommit": "d999db8ee00cacac1a2cac31945e9a447c1b377c",
+  "anaCommit": "c0f371565b536b1bf106179ddc1a2df5d5f5280c",
+  "additiveStagingCommit": "9024392bc40b34d1bfa9bfbf125ddf553f1a0aa2",
+  "addedMissingFiles": 460,
+  "overlappingDiffs": 157,
+  "policy": "Preserve LAB825 byte-identical until each overlapping source is reconciled. Never overwrite LOCKED, PROTOCOL.md, branch refs or claim release. Verify all 1656 lessons and Arduino runtime.",
+  "overlaps": [
+    {
+      "path": "BASLAT.bat",
+      "anaSha": "6c519091e35dd135046546ade417408ea2d9562e",
+      "labSha": "40fe8da066cbc50a4c20ec4268384cb0d11c1f22",
+      "classification": "launcher"
+    },
+    {
+      "path": "dist/app.js",
+      "anaSha": "b92f0d228ed89fabd4221173f23f2c2980f08253",
+      "labSha": "ab5de52067b28f1050a228709d9af0c5e20a694a",
+      "classification": "runtime-or-ui-source"
+    },
+    {
+      "path": "dist/arduino-library.js",
+      "anaSha": "5d32b9d1c8f8795905f84d5bfdc6b20150e9225d",
+      "labSha": "cda60d36b207d2b96f5fa2d190cc2545e239f7e6",
+      "classification": "runtime-or-ui-source"
+    },
+    {
+      "path": "dist/arduino-runtime.js",
+      "anaSha": "17c8dc95f9331dd1e99029c054cc61365c807402",
+      "labSha": "4e41de0baac9c28eb288793c49870f77864673e4",
+      "classification": "runtime-or-ui-source"
+    },
+    {
+      "path": "dist/conductors.js",
+      "anaSha": "aac42a6de6fcdc17f96ce5f31207495db8761726",
+      "labSha": "c0c6df5b9fe401b504f6c70bfd081c9463e78792",
+      "classification": "runtime-or-ui-source"
+    },
+    {
+      "path": "dist/current-model.js",
+      "anaSha": "87f3e79406a600b4891e1d56efd5a0ae34857072",
+      "labSha": "401666179b716294fc98be85f4e4c64a28f496bd",
+      "classification": "runtime-or-ui-source"
+    },
+    {
+      "path": "dist/digital-ic-runtime-v11920.js",
+      "anaSha": "ffcb3db19df141f609d466c00aabb8ec76da9dba",
+      "labSha": "939d819d9cbfaa036f5e77ae719cee5a86689d4a",
+      "classification": "runtime-or-ui-source"
+    },
+    {
+      "path": "dist/digital-twin.js",
+      "anaSha": "b97d96045e23884c66e873476afab4f342b964a8",
+      "labSha": "c92242bbd1bcfe6547cc32c83c7f7bc49272c11c",
+      "classification": "runtime-or-ui-source"
+    },
+    {
+      "path": "dist/index.html",
+      "anaSha": "8ab81ac999b4ea2413ba47cb60db61a03ab32b8a",
+      "labSha": "185947c7cd585b55516cce1352a1a0692db54fdf",
+      "classification": "runtime-or-ui-source"
+    },
+    {
+      "path": "dist/instrument-ui.js",
+      "anaSha": "7eddb70be4c3ad99dc644faee6d02a7838f3a161",
+      "labSha": "70d1bc861a32f135854286ce39fd58811421e938",
+      "classification": "runtime-or-ui-source"
+    },
+    {
+      "path": "dist/instruments.js",
+      "anaSha": "3f782a31c6288d3e06cfdd0162d994226337b422",
+      "labSha": "d8a8a60fdbf42c322d16dea5f6b7260d501540a9",
+      "classification": "runtime-or-ui-source"
+    },
+    {
+      "path": "dist/lab-k4/index.html",
+      "anaSha": "2369937319175484909ecc49dcded55d4bf67878",
+      "labSha": "fea3ccac39c00f58ffdc19232eccabade8e4666b",
+      "classification": "runtime-or-ui-source"
+    },
+    {
+      "path": "dist/library.js",
+      "anaSha": "7d05e028a7d7dbb46dc9dd4cac6fda73008de483",
+      "labSha": "fe7cb839feaa4b7691687a4b1cb69ed32ee1ee79",
+      "classification": "runtime-or-ui-source"
+    },
+    {
+      "path": "dist/materials-v111.js",
+      "anaSha": "368d720186c7ff1c8ff4c554c268b05ac387b678",
+      "labSha": "520ac184df739b1519b7950b923f05a6388a25ff",
+      "classification": "runtime-or-ui-source"
+    },
+    {
+      "path": "dist/materials-v115.js",
+      "anaSha": "d4705faee79ebdc1aceafbebb5f76f32cf15ebe6",
+      "labSha": "fe49aa0cc4a7adbe3df0c9bf7a92f2d6abb2dc71",
+      "classification": "runtime-or-ui-source"
+    },
+    {
+      "path": "dist/physical-metadata.js",
+      "anaSha": "4e3ab8289116023f20ec0ff5ff1e1e0c06aa15cf",
+      "labSha": "7faf100aab102ae7b519df1efb9428709f7cc824",
+      "classification": "runtime-or-ui-source"
+    },
+    {
+      "path": "dist/project-store.js",
+      "anaSha": "3a9360bd5148313caaad471a5bae4887d4bbc263",
+      "labSha": "23e47b061a6ecaef95a9b08700afffd3797acf83",
+      "classification": "runtime-or-ui-source"
+    },
+    {
+      "path": "dist/security-academy-teaching.js",
+      "anaSha": "ccb0055947dd2b6f3810066eadaaf359f56bb628",
+      "labSha": "0a60864b0e1ba899ab3d72a5e039047a2b6a4455",
+      "classification": "runtime-or-ui-source"
+    },
+    {
+      "path": "dist/security-academy.html",
+      "anaSha": "93f8e574ae247e229dc1a0a2b2d076b3002ae78a",
+      "labSha": "e558e41aed49538806be3bf5f731932006e914e4",
+      "classification": "runtime-or-ui-source"
+    },
+    {
+      "path": "dist/security-academy.js",
+      "anaSha": "51bdc0573520f1a7cc1cf08cf09be9864ec2b6cb",
+      "labSha": "b302f5d6fffa93abb979ed25c623685f5d1cecb8",
+      "classification": "runtime-or-ui-source"
+    },
+    {
+      "path": "dist/security-access-live-art.js",
+      "anaSha": "d0548ce7ccf6348b45cb67942474453f6a7e87ec",
+      "labSha": "6cc88791ba79f5ec5defce2eec91b6e224232fe0",
+      "classification": "runtime-or-ui-source"
+    },
+    {
+      "path": "dist/security-access.css",
+      "anaSha": "009961e3de3d40e70d42d3a3c03199c3db754f72",
+      "labSha": "2b3103ebaca513b2b0bb6397f267659c04a6666b",
+      "classification": "runtime-or-ui-source"
+    },
+    {
+      "path": "dist/security-access.js",
+      "anaSha": "0002cb340c02f3ca42e20b65db918be7aef2ad98",
+      "labSha": "2a59d3d572b418bcf12a8789b90d6617cb2d24f0",
+      "classification": "runtime-or-ui-source"
+    },
+    {
+      "path": "dist/security-animation-teaching.js",
+      "anaSha": "c127a34d8c54bfa60b25bf8270189c1b64d1daa0",
+      "labSha": "217b0e2d30b69dde57791d0f2c1e38d00d9b4bb3",
+      "classification": "runtime-or-ui-source"
+    },
+    {
+      "path": "dist/security-comparison-lab.js",
+      "anaSha": "87e542227ba0ca768051a046d1d181a17289ef46",
+      "labSha": "d0cfcc4b2cc0e720e066e5e4614b32bccc50536d",
+      "classification": "runtime-or-ui-source"
+    },
+    {
+      "path": "dist/security-comparison-ui.js",
+      "anaSha": "04242fe1714e110c5b59fd0c95cc4c190e61d215",
+      "labSha": "bd85fef704f3ff6a02c93faad2131a09810d2c69",
+      "classification": "runtime-or-ui-source"
+    },
+    {
+      "path": "dist/security-diagnosis-lab.js",
+      "anaSha": "48405464db601191dec5ff719f286aab15d1aab6",
+      "labSha": "bcaa257d0b70cc96b459ccc6aae0998a94e4cda3",
+      "classification": "runtime-or-ui-source"
+    },
+    {
+      "path": "dist/security-diagnosis-ui.js",
+      "anaSha": "9a83260eaf364a91a78a2c9904cb1861909727f4",
+      "labSha": "ece0a47f29482f0b3f069db4794e4a5b3f125016",
+      "classification": "runtime-or-ui-source"
+    },
+    {
+      "path": "dist/security-fire-education.js",
+      "anaSha": "d6206497de8e8812c1638df416274244ec3a54e1",
+      "labSha": "c47a7ff2906af408f72c0bd8fb1f695dae60ac82",
+      "classification": "runtime-or-ui-source"
+    },
+    {
+      "path": "dist/security-fire-live-art.js",
+      "anaSha": "0758ae52785eb7a0f92af7674791f68e79bd12d7",
+      "labSha": "f251a64f1b86c376fcf62d9115e312bededd2cf6",
+      "classification": "runtime-or-ui-source"
+    },
+    {
+      "path": "dist/security-guided-experiment.js",
+      "anaSha": "3a482d007c7982c0f21adfe9a72e019c740942e0",
+      "labSha": "7b9bae4f1019716601b130e13ff2667e1754fbe8",
+      "classification": "runtime-or-ui-source"
+    },
+    {
+      "path": "dist/security-independent-lab.js",
+      "anaSha": "314600a1ebb79ab7882f5a7de6f82acfb6c9f2f0",
+      "labSha": "363533b48e72666427bd0ffad12b163d887f3d20",
+      "classification": "runtime-or-ui-source"
+    },
+    {
+      "path": "dist/security-independent-ui.js",
+      "anaSha": "81ef12a2159c508f9c77b8787546bf28525122af",
+      "labSha": "f53ff24dd6cf2659c6de96e531fe5eb9724f2fe5",
+      "classification": "runtime-or-ui-source"
+    },
+    {
+      "path": "dist/security-intrusion-atlas.js",
+      "anaSha": "141892b8d7da87fb63b97c3b370af67c03c29319",
+      "labSha": "19a2e3ab25dca07e38aab15f41aaf899c82fd3ff",
+      "classification": "runtime-or-ui-source"
+    },
+    {
+      "path": "dist/security-intrusion-layout.js",
+      "anaSha": "3a6f6fc668e998c2fcdf66be84ea0160b7f47f7c",
+      "labSha": "b071470840b98e93402e457e0001d784335b978d",
+      "classification": "runtime-or-ui-source"
+    },
+    {
+      "path": "dist/security-intrusion-live-art.js",
+      "anaSha": "a817b8636430e627f3b923b1a9ffc01eef8210e9",
+      "labSha": "39a26bc31f47ea63f47f9e19501e6d8acc4f45e2",
+      "classification": "runtime-or-ui-source"
+    },
+    {
+      "path": "dist/security-intrusion.css",
+      "anaSha": "ecfa5a5cdd630f9654dd2156cb580cf765eca6e7",
+      "labSha": "8b7b8a88ef48da25b75c6f5967b213586a724269",
+      "classification": "runtime-or-ui-source"
+    },
+    {
+      "path": "dist/security-intrusion.html",
+      "anaSha": "3a1454eb656f41df3533f383b625789bc4684a96",
+      "labSha": "94b9c78418d8cdf75e3ec5160b07cc881190bcb9",
+      "classification": "runtime-or-ui-source"
+    },
+    {
+      "path": "dist/security-intrusion.js",
+      "anaSha": "d9c244be50f86d5a1dc274f333ac7a1a11fa776f",
+      "labSha": "bdf51fcdc5630b4170fa0b68fcaac5b4222dc218",
+      "classification": "runtime-or-ui-source"
+    },
+    {
+      "path": "dist/security-observation-lab.js",
+      "anaSha": "811817d9f99ad01681f0b2775cdc140236139cde",
+      "labSha": "78f826b0db32ec3b8c2a5384be74978350e64d8f",
+      "classification": "runtime-or-ui-source"
+    },
+    {
+      "path": "dist/security-observation-ui.js",
+      "anaSha": "2a6edcb19e000676c62d1a0fa22c365cd2598a4e",
+      "labSha": "2ab0e41fdd41cdd50bbe26abc1eafc7b86889f6e",
+      "classification": "runtime-or-ui-source"
+    },
+    {
+      "path": "dist/security-studio-guided-ui.js",
+      "anaSha": "518d7b2a2eeeb225948914e2bd38dc6ac4d3de64",
+      "labSha": "fefccc3ea3f5ef948bce20359bf95ad1507e91a9",
+      "classification": "runtime-or-ui-source"
+    },
+    {
+      "path": "dist/security-studio-model.js",
+      "anaSha": "e8ba2dbc4f499485513f6421fcd41fe08a86d095",
+      "labSha": "1bf267264cafe86d114a75d038723b58bf64df4e",
+      "classification": "runtime-or-ui-source"
+    },
+    {
+      "path": "dist/security-studio.css",
+      "anaSha": "0daff05c272bc5baa7f01548ec04cc0f74df5e16",
+      "labSha": "89950f04f014e6d74b10fb3ce37417f12feb4e81",
+      "classification": "runtime-or-ui-source"
+    },
+    {
+      "path": "dist/security-studio.html",
+      "anaSha": "a83ee924bce1d736a4c42d3ed27693a718ad8394",
+      "labSha": "9fc27196b6bbffdff7d898eab2ee6a3d9829c2e4",
+      "classification": "runtime-or-ui-source"
+    },
+    {
+      "path": "dist/security-studio.js",
+      "anaSha": "3db18e77f32bac21a8a5f110b9e827d0d56bde27",
+      "labSha": "ac185355ab55dac2dddca653941c0e9165d5400e",
+      "classification": "runtime-or-ui-source"
+    },
+    {
+      "path": "dist/security-transfer-lab.js",
+      "anaSha": "a6d789654ed30b76bb2508ff3b3a2269f67b41f5",
+      "labSha": "258aa9b4203b7d166792f2d268f45826793f0785",
+      "classification": "runtime-or-ui-source"
+    },
+    {
+      "path": "dist/security-transfer-ui.js",
+      "anaSha": "065a19d6b1b4a3996ceba86d47f590fd0d646ae5",
+      "labSha": "362fe8653d225bac2d08ea81a2b1bf11b1fb9a50",
+      "classification": "runtime-or-ui-source"
+    },
+    {
+      "path": "dist/sensor-lab-edu-catalog-r33.js",
+      "anaSha": "c9ef9d065a3e4195028dab0d25b21ff8dc51ce3c",
+      "labSha": "5ce532308957c9344057698bd0073ccaccb70fb8",
+      "classification": "runtime-or-ui-source"
+    },
+    {
+      "path": "dist/sensor-lab-edu-content-r30.js",
+      "anaSha": "32cff7011622b92e1011ca80bb2e3c11cb0adbcc",
+      "labSha": "06b0e41bf9cfca965a36dc6b5eb149a39dcde6c5",
+      "classification": "runtime-or-ui-source"
+    },
+    {
+      "path": "dist/sensor-lab-sen01.html",
+      "anaSha": "c6d51266757c9a27c314e0b32a864c945ee48fa0",
+      "labSha": "19e5aff9bb228fc62a0b6770dea8c9284a761a24",
+      "classification": "runtime-or-ui-source"
+    },
+    {
+      "path": "dist/sensor-lab-sen14r15.js",
+      "anaSha": "5f7d6c35ba96b584715a6d89e6e7a4a747cd2307",
+      "labSha": "246b2eb16d690906c369db812a0a3bcda34a9d53",
+      "classification": "runtime-or-ui-source"
+    },
+    {
+      "path": "dist/sensor-lab-sen14r17-model.js",
+      "anaSha": "9b7219300802d16a4fe641aed16d98d874d80599",
+      "labSha": "c9c5ee7ded6baf0158ab39ae13cd6759f4aba0b3",
+      "classification": "runtime-or-ui-source"
+    },
+    {
+      "path": "dist/sensor-lab-sen14r18-model.js",
+      "anaSha": "9b12f6c66366d4769026c5b887c899a1845a0670",
+      "labSha": "72ac9162492fbf4c0fc7ed32bf093e2e8932dc82",
+      "classification": "runtime-or-ui-source"
+    },
+    {
+      "path": "dist/sensor-lab-sen14r18.html",
+      "anaSha": "f739a71a9241af0386327323bc03f45e3b21e14e",
+      "labSha": "1d5172e580638f11a962ade47a0b6ac3376db42b",
+      "classification": "runtime-or-ui-source"
+    },
+    {
+      "path": "dist/sensor-lab-sen14r18.js",
+      "anaSha": "188327e9acf73a3b823a310dfc2456ef432a7caf",
+      "labSha": "f4b628b09412403bfcafa8332fc39c40c39b2a0b",
+      "classification": "runtime-or-ui-source"
+    },
+    {
+      "path": "dist/sensor-lab-sen14r19-model.js",
+      "anaSha": "4c61044c9d0e17bd799ac23055509c534e959105",
+      "labSha": "7ae1b5219b975e6ab66d0bf211815c13f8db6eaf",
+      "classification": "runtime-or-ui-source"
+    },
+    {
+      "path": "dist/sensor-lab-sen14r19.html",
+      "anaSha": "0021601929fa626a3501f8b2eb277beadf1967d5",
+      "labSha": "95ab4bc7e8064ae0b88ab9520f2a4b5aa0db87eb",
+      "classification": "runtime-or-ui-source"
+    },
+    {
+      "path": "dist/sensor-lab-sen14r19.js",
+      "anaSha": "ae1f9bb81a2d395ed9e4a58b84beec9deb2cfe38",
+      "labSha": "f5b1fcb318f117cac9970cd2182ed034a0af5ef7",
+      "classification": "runtime-or-ui-source"
+    },
+    {
+      "path": "dist/sensor-lab-sen14r20-model.js",
+      "anaSha": "096f9ab3ab7d5ad93930d18870e95a84e30237f1",
+      "labSha": "2e2da2465813b4d883a9402ff95f30681711b95e",
+      "classification": "runtime-or-ui-source"
+    },
+    {
+      "path": "dist/sensor-lab-sen14r20.html",
+      "anaSha": "a2ffaf36d4c13b1baa85b272ae3007eeb048595c",
+      "labSha": "ebeb395d01d082d60528a28d306b0c583e2913f7",
+      "classification": "runtime-or-ui-source"
+    },
+    {
+      "path": "dist/sensor-lab-sen14r20.js",
+      "anaSha": "9071c84a2d44ed638cb9e78c36ae7cb950777e9c",
+      "labSha": "221acc6adc4920fe158b20dfee00e827782333f6",
+      "classification": "runtime-or-ui-source"
+    },
+    {
+      "path": "dist/sensor-lab-sen14r21-model.js",
+      "anaSha": "1561c5d4bf2ef37997ba1fdcad80f934c5cce8d9",
+      "labSha": "a07315f072cecbd10dff3a0f064c1ec7ce43bfcc",
+      "classification": "runtime-or-ui-source"
+    },
+    {
+      "path": "dist/sensor-lab-sen14r21.html",
+      "anaSha": "b618a8b59b0dcbfa0572e9a8cfd3d87d66de3335",
+      "labSha": "972d2e28e26a2dd2e20de70b952883fc65b9778b",
+      "classification": "runtime-or-ui-source"
+    },
+    {
+      "path": "dist/sensor-lab-sen14r21.js",
+      "anaSha": "cf04ff14867e3855b3975f3baafc323f1bcae942",
+      "labSha": "b6b1bad4852cf256d26673b3406d65bc25f2f8d9",
+      "classification": "runtime-or-ui-source"
+    },
+    {
+      "path": "dist/sensor-lab-sen14r22-model.js",
+      "anaSha": "005782de6f53d89e9aec6786dd0f89f875533b98",
+      "labSha": "87b6b934d47ea176847dfb2c72cf68c5f344d63f",
+      "classification": "runtime-or-ui-source"
+    },
+    {
+      "path": "dist/sensor-lab-sen14r22.html",
+      "anaSha": "3c70050654c265d6f20094a5589117bf704f88bd",
+      "labSha": "5bbc20e81bd67f1d5ca7b28dd3d6b7d5e964fb16",
+      "classification": "runtime-or-ui-source"
+    },
+    {
+      "path": "dist/sensor-lab-sen14r22.js",
+      "anaSha": "6e24150b4e2b9711d0c0b2fc9a4591fb533481c8",
+      "labSha": "1caebc4f62764112ac3ef77b3a2ae113bca8b61f",
+      "classification": "runtime-or-ui-source"
+    },
+    {
+      "path": "dist/sensor-lab-sen14r23-model.js",
+      "anaSha": "3b1b1bf86b97046fe601d1796b94f22a2ac195be",
+      "labSha": "27a6f366c3c5af41448daf0b1582bef18a68dace",
+      "classification": "runtime-or-ui-source"
+    },
+    {
+      "path": "dist/sensor-lab-sen14r23.html",
+      "anaSha": "b3be6bf0b20510c505ca1f5884b3833cecce3f6a",
+      "labSha": "b007ca9714e78c55f49441721273c89c676aaa91",
+      "classification": "runtime-or-ui-source"
+    },
+    {
+      "path": "dist/sensor-lab-sen14r23.js",
+      "anaSha": "57251effc86b3148d37f575aa20ac1a59b6d34a3",
+      "labSha": "2118cde32b572ca54d69d1a5c3bab126491e1392",
+      "classification": "runtime-or-ui-source"
+    },
+    {
+      "path": "dist/sensor-lab.html",
+      "anaSha": "c97e5ca78c24c8ae1b3a2b9ba4edc9110ace157a",
+      "labSha": "ea26d50e3dcfb4592106d920c008f35d78604fb4",
+      "classification": "runtime-or-ui-source"
+    },
+    {
+      "path": "dist/sensor-lab.js",
+      "anaSha": "e5198831c214f6fa08e76ba8e4a023a26d381afd",
+      "labSha": "690feae6a6d1471ffea928d63f543a826323f7a4",
+      "classification": "runtime-or-ui-source"
+    },
+    {
+      "path": "dist/sensors.js",
+      "anaSha": "89dbee12a709447377c9b0d46c5c6e48428e871f",
+      "labSha": "138ba61d8bb2d184a969b1ae5a9060d03ed6dd81",
+      "classification": "runtime-or-ui-source"
+    },
+    {
+      "path": "dist/simulation.js",
+      "anaSha": "5d44e9d705791903987af849b035a3a669c87f0d",
+      "labSha": "5c8bb3b047b2bee6e5e185d73987003dbf8835a3",
+      "classification": "runtime-or-ui-source"
+    },
+    {
+      "path": "dist/studio.js",
+      "anaSha": "aec717a602747d57316390dfea96418238758e30",
+      "labSha": "54cf6c1ef64c525517e47e92d2ee327bb91be003",
+      "classification": "runtime-or-ui-source"
+    },
+    {
+      "path": "dist/symbols.js",
+      "anaSha": "d86bb6779f4c62eb37452f010719c22fac8c6505",
+      "labSha": "a241898fc50cb7cd2e4c01768f32af35bbac24e7",
+      "classification": "runtime-or-ui-source"
+    },
+    {
+      "path": "dist/tutorial-a23-practice-repair.js",
+      "anaSha": "cd8010644b224612fcfede8ebc4ccac10874f18d",
+      "labSha": "7b74e9151b03c339d6a4739a1ad1bdc10788afd5",
+      "classification": "runtime-or-ui-source"
+    },
+    {
+      "path": "dist/tutorial-active-filter-wired-batch-ag.js",
+      "anaSha": "f6b19b3883fcc79ab5b700f1d99f161de034a3af",
+      "labSha": "61d02e605d9e6a288bca7d5e0a821f7a229f0aa4",
+      "classification": "runtime-or-ui-source"
+    },
+    {
+      "path": "dist/tutorial-bootstrap.js",
+      "anaSha": "56ff4fd5a36deaf181c5960bc560599a1d02bc58",
+      "labSha": "686ab8940ebe9307247b9a3be8c221fa003ffb30",
+      "classification": "runtime-or-ui-source"
+    },
+    {
+      "path": "dist/tutorial-filter-source-batch-ac.js",
+      "anaSha": "cebc054c2bfd3fea2fb38a316bc2d25a8cc45273",
+      "labSha": "3393642b85f723deeab278b9b67d7b52340fc064",
+      "classification": "runtime-or-ui-source"
+    },
+    {
+      "path": "dist/tutorial-installation-safety-batch-r.js",
+      "anaSha": "06ef982c566a710019dbefa1ae82d2c91e94df89",
+      "labSha": "09c861653b5ee4b443d8ea4e1a8dc1e1bd00d3cf",
+      "classification": "runtime-or-ui-source"
+    },
+    {
+      "path": "dist/tutorial-labs-advanced.html",
+      "anaSha": "e9d50744942883df483035d1004ac9857d06e3c7",
+      "labSha": "ef5d368126341da2432c7418cdc08a8361f08eea",
+      "classification": "runtime-or-ui-source"
+    },
+    {
+      "path": "dist/tutorial-labs-advanced.js",
+      "anaSha": "fb613fc9d40e44995bcf89efee536bbf10e8b9f0",
+      "labSha": "4cf90eccc97a51ce5d6de1e73dddec732e1ce5b3",
+      "classification": "runtime-or-ui-source"
+    },
+    {
+      "path": "dist/tutorial-labs-current.js",
+      "anaSha": "26b092f8d4c8864ed3f5cf81646a54fa3f239998",
+      "labSha": "1d589ed9a7c57bea0cb087d570e8e9320dd41d72",
+      "classification": "runtime-or-ui-source"
+    },
+    {
+      "path": "dist/tutorial-labs-diagnostics-model.js",
+      "anaSha": "70601987c5d4504835cbb6c96324bc86f9263ef7",
+      "labSha": "536059fbb43f4cc8d0e336f3c9c7fb8a90a98eea",
+      "classification": "runtime-or-ui-source"
+    },
+    {
+      "path": "dist/tutorial-labs-diagnostics.html",
+      "anaSha": "cbcbf9c0f34b280adf71677ea3557b6de401eb36",
+      "labSha": "054e158ef814332b971815cc48841df29eba3bbd",
+      "classification": "runtime-or-ui-source"
+    },
+    {
+      "path": "dist/tutorial-labs-diagnostics.js",
+      "anaSha": "7f6d4b7e272a4dde9e7710e8050fd91799788cfc",
+      "labSha": "e577238c5f36a6cdac9f62d5e4da4ffb7631e7f9",
+      "classification": "runtime-or-ui-source"
+    },
+    {
+      "path": "dist/tutorial-labs-dynamic-motor.html",
+      "anaSha": "3743ab3b18a6b935cf9b5f17445b85cd62d319ba",
+      "labSha": "151fddbdaf219e3aa09643ce3d3a87a4ac07fbdb",
+      "classification": "runtime-or-ui-source"
+    },
+    {
+      "path": "dist/tutorial-labs-dynamic-motor.js",
+      "anaSha": "e0640fdfec9d2b7b54a15586ed6d3b9d8f726b1a",
+      "labSha": "191c67971e717d34d56f7c13a1788d5cce1f614e",
+      "classification": "runtime-or-ui-source"
+    },
+    {
+      "path": "dist/tutorial-labs-magnetics.html",
+      "anaSha": "c5ce1e7385dccfeef40068f40171822c3c20af5c",
+      "labSha": "78f3dcfee32e3bcd3a50282bbde263bdf6051ef9",
+      "classification": "runtime-or-ui-source"
+    },
+    {
+      "path": "dist/tutorial-labs-magnetics.js",
+      "anaSha": "b10d712da0b44c729947354236fd9b2127a85013",
+      "labSha": "5ddf8639d5c5336207d220aba24bf031fa21dfcf",
+      "classification": "runtime-or-ui-source"
+    },
+    {
+      "path": "dist/tutorial-labs-motor-exam.html",
+      "anaSha": "d68f4d368dc075695fd8204a4b830e646a1349e6",
+      "labSha": "46de17a7255e2bcb45ce61a510c554385c6cd37f",
+      "classification": "runtime-or-ui-source"
+    },
+    {
+      "path": "dist/tutorial-labs-power.js",
+      "anaSha": "1f1b4f7008c5f246816ec9f76e82725a4fe6f400",
+      "labSha": "dd779c8043e982e3ecf87d758bfcc6fb5e295bed",
+      "classification": "runtime-or-ui-source"
+    },
+    {
+      "path": "dist/tutorial-labs-progress.html",
+      "anaSha": "73ca06393303d4cb727df851947dd3542db88fe7",
+      "labSha": "864ec15f7b207c4680a2477997a42f4e6d07b2f7",
+      "classification": "runtime-or-ui-source"
+    },
+    {
+      "path": "dist/tutorial-labs-report-review.html",
+      "anaSha": "26c1dbe665829d23a4575a899331b61ac7601486",
+      "labSha": "9286f06b4704207d25bd44e9cc3d84aac6a85791",
+      "classification": "runtime-or-ui-source"
+    },
+    {
+      "path": "dist/tutorial-labs-scope-model.js",
+      "anaSha": "adab9cfc5f6d6d98780a713de0ea6170888696e9",
+      "labSha": "9c354f4ca86cfe4d3049c5e5d97bc58a3969a103",
+      "classification": "runtime-or-ui-source"
+    },
+    {
+      "path": "dist/tutorial-labs-scope.js",
+      "anaSha": "92b1adca864e6832014d2ef1cb621e48b1ac84c5",
+      "labSha": "1155eff6eefdad330af828ae8cfb404467fefaa8",
+      "classification": "runtime-or-ui-source"
+    },
+    {
+      "path": "dist/tutorial-labs-threephase.html",
+      "anaSha": "cff2c1635cf5e47602985b0572cf73c0e3a57edc",
+      "labSha": "7b9b3e03de57ea43c6150aa0d6f46889da0ea0d6",
+      "classification": "runtime-or-ui-source"
+    },
+    {
+      "path": "dist/tutorial-labs-threephase.js",
+      "anaSha": "c2766531f96e3785e41f8f5f376310af8fbf7262",
+      "labSha": "1a947eaa9d84a92110ddab6177eafaf551ff24dd",
+      "classification": "runtime-or-ui-source"
+    },
+    {
+      "path": "dist/tutorial-labs-transformer-diagnostics-model.js",
+      "anaSha": "617d134a7296ca5a56a60dd1d183c6ef43b37c2a",
+      "labSha": "2e9bb4b56a1d103f3929b962c6892788ff83b594",
+      "classification": "runtime-or-ui-source"
+    },
+    {
+      "path": "dist/tutorial-labs-transformer-diagnostics.html",
+      "anaSha": "87946278141140490ecb05ac78ee80d73588c66b",
+      "labSha": "d71690255a5de207ad7fda5575f0688e14f7734a",
+      "classification": "runtime-or-ui-source"
+    },
+    {
+      "path": "dist/tutorial-labs-transformer-diagnostics.js",
+      "anaSha": "708713babbff98bb96cc6e6136f68e40e4c148ca",
+      "labSha": "7c544744ff352bc75493b4bd8bbd5c72903b8be5",
+      "classification": "runtime-or-ui-source"
+    },
+    {
+      "path": "dist/tutorial-labs-transformer-exam.html",
+      "anaSha": "5abcd9a784615a5a6b10292707c124f171751b09",
+      "labSha": "0ecdcf8e8eecebe79cbe2da0f776e2edf94bac27",
+      "classification": "runtime-or-ui-source"
+    },
+    {
+      "path": "dist/tutorial-labs-vector-lesson.html",
+      "anaSha": "a5619bb373d2897610c5ee0a5ea24de65d37fd4c",
+      "labSha": "7576b5188ac59617588315322cef14ef75cf336a",
+      "classification": "runtime-or-ui-source"
+    },
+    {
+      "path": "dist/tutorial-labs-vector-lesson.js",
+      "anaSha": "cf3850474867a3b5a5567ad199ae2339c1f0b980",
+      "labSha": "797798191780b4217ab27860b950bfe07e1139a0",
+      "classification": "runtime-or-ui-source"
+    },
+    {
+      "path": "dist/tutorial-labs-visual14-parallel.js",
+      "anaSha": "8cfd4b7e40847087688df793e72dcb042b3bd0bc",
+      "labSha": "86d7220143823fa6f6ed5dd82e6deda767b08672",
+      "classification": "runtime-or-ui-source"
+    },
+    {
+      "path": "dist/tutorial-labs-visual15-comparison.js",
+      "anaSha": "a22ed92aade5c2bd93d37aa1c472070b25d4050d",
+      "labSha": "568be478ff3919f1598562b313ca3d439631b7db",
+      "classification": "runtime-or-ui-source"
+    },
+    {
+      "path": "dist/tutorial-labs-visual15-energy.js",
+      "anaSha": "5ddf35a66b94ac89f5781ff00326b6a4908178af",
+      "labSha": "22cecf057ed7567bb36ae163510d18e2394e1364",
+      "classification": "runtime-or-ui-source"
+    },
+    {
+      "path": "dist/tutorial-labs-visual15-transformer-energy.js",
+      "anaSha": "c681686cfd27df64f69106b5d0b2f03cf75e1115",
+      "labSha": "8e05a0a4d884bc97df06da6d203d2aedffc62869",
+      "classification": "runtime-or-ui-source"
+    },
+    {
+      "path": "dist/tutorial-labs-visual16-causal.js",
+      "anaSha": "19f24f9aed06e447d9588af6a3442c9455afedd7",
+      "labSha": "99b89c58924963549f2283156c6fcb2306be948f",
+      "classification": "runtime-or-ui-source"
+    },
+    {
+      "path": "dist/tutorial-labs-visual16-magnetic-energy.js",
+      "anaSha": "ff50647a406dc9ba431eb034e37daf19427641c0",
+      "labSha": "ec359b7e4373acddfd9c530097a11bd8668fa02a",
+      "classification": "runtime-or-ui-source"
+    },
+    {
+      "path": "dist/tutorial-labs-visual16-operating-point.js",
+      "anaSha": "56ef54793e0fe23fd6efd8751650ad7f6c592747",
+      "labSha": "6f7678da2ae02275eee6c881d2f6978c6e873cd8",
+      "classification": "runtime-or-ui-source"
+    },
+    {
+      "path": "dist/tutorial-labs-wiring-model.js",
+      "anaSha": "3e1dc565191657a84fc040074eebb467b4eb43da",
+      "labSha": "abf42aeef18e497e63149a2f7168e0b5e657a6a8",
+      "classification": "runtime-or-ui-source"
+    },
+    {
+      "path": "dist/tutorial-labs-wiring.html",
+      "anaSha": "e4f3c1adbe4ab77b46b1e11fbda475b20d0354d2",
+      "labSha": "c883212010ffabde11206abcfa7082969a67df0d",
+      "classification": "runtime-or-ui-source"
+    },
+    {
+      "path": "dist/tutorial-labs-wiring.js",
+      "anaSha": "7a4365620a97db735ae09b2c74351d331a79bb07",
+      "labSha": "f271e0d67bd6c50f3965fbb7de8c28c162c5e115",
+      "classification": "runtime-or-ui-source"
+    },
+    {
+      "path": "dist/tutorial-labs.js",
+      "anaSha": "0f3feba06a952a487d33ea3fe87d161ca400c7d0",
+      "labSha": "4c60375505c2b451f1800d17633eaa1be00d00bb",
+      "classification": "runtime-or-ui-source"
+    },
+    {
+      "path": "dist/tutorial-mode.js",
+      "anaSha": "c7ef0baca98b4ec274b71093681e8dcc7cc690a5",
+      "labSha": "e646b041fd10ed77969b2259ec463255abb8c9ae",
+      "classification": "runtime-or-ui-source"
+    },
+    {
+      "path": "dist/tutorial-modulation-concepts-batch-ad.js",
+      "anaSha": "61f061c43c88cd1d2f02a883ecc691f84bb7693b",
+      "labSha": "d2bab9bbd3770fa3f0638e3d84fec1ea005df545",
+      "classification": "runtime-or-ui-source"
+    },
+    {
+      "path": "dist/tutorial-ne555-filter-concepts-batch-af.js",
+      "anaSha": "db7faaa121e2455814cd33f13e005ccbd7d81eb9",
+      "labSha": "4b56b7c751fed68c9643d70d88ce9ade4417e22f",
+      "classification": "runtime-or-ui-source"
+    },
+    {
+      "path": "dist/tutorial-next-batch-i.js",
+      "anaSha": "f1a7c24d7f280bc49e07462236a8f12833db282a",
+      "labSha": "df426ea3726fcef73a47a4e07e90a7fcab06ed7d",
+      "classification": "runtime-or-ui-source"
+    },
+    {
+      "path": "dist/tutorial-next50-guidance.js",
+      "anaSha": "ad713567a9d4bd6e0fe49fd0f943c242326529dc",
+      "labSha": "a2482c12f02a937fd299440e025ca7ce2a6e6500",
+      "classification": "runtime-or-ui-source"
+    },
+    {
+      "path": "dist/tutorial-opamp-source-batch-y.js",
+      "anaSha": "1cc964d088735d51c0fb2455cf908dc00caf07e9",
+      "labSha": "ab890d1797ef88b460e6854b9524b2f894181019",
+      "classification": "runtime-or-ui-source"
+    },
+    {
+      "path": "dist/tutorial-oscillator-continuation-batch-ab.js",
+      "anaSha": "ae79b87bbdc8c7d9628eb7c9f1ff65beb9bcc864",
+      "labSha": "13e3469cf1279daec2018e9c1993c77185b086b6",
+      "classification": "runtime-or-ui-source"
+    },
+    {
+      "path": "dist/tutorial-oscillator-filter-truth-batch-aa.js",
+      "anaSha": "f7f0507817fb8fe72f8284a9e3e27ffcea28c85e",
+      "labSha": "d528e6057d096ebb71fa1a5feac1a024c9935977",
+      "classification": "runtime-or-ui-source"
+    },
+    {
+      "path": "dist/tutorial-oscillator-source-batch-z.js",
+      "anaSha": "f8d3a8075c2456c7b1746068b8527944c9efcba1",
+      "labSha": "0cfe17e3bf345cfd04032755e189b32de8cfaf0f",
+      "classification": "runtime-or-ui-source"
+    },
+    {
+      "path": "dist/tutorial-oscillator-temrin-truth-batch-ae.js",
+      "anaSha": "17176aece78f3c5f15a4dfd1b1ecc9a488e3bec0",
+      "labSha": "c0902fcc40fd79d3113b96fa3a37d98784e0bd31",
+      "classification": "runtime-or-ui-source"
+    },
+    {
+      "path": "dist/tutorial-pedagogy.js",
+      "anaSha": "d4865e5dbb951e04e4effcd93bbf0c75d717d7bd",
+      "labSha": "e18b758941b2f02344b2a5623f8a66214b0f4922",
+      "classification": "runtime-or-ui-source"
+    },
+    {
+      "path": "dist/tutorial-practice-guide-batch-n.js",
+      "anaSha": "545ab44b3ca36fff3a73a75ab1be03ffd8aaaa4a",
+      "labSha": "e3dbf22d63607423e876b15c0414a48648a59f80",
+      "classification": "runtime-or-ui-source"
+    },
+    {
+      "path": "dist/tutorial-sensor-batch-j.js",
+      "anaSha": "0a94b134eb390c349e81be7d23ba2ec375b53976",
+      "labSha": "6c5f5f73936a0e7de086647acb12096503743df9",
+      "classification": "runtime-or-ui-source"
+    },
+    {
+      "path": "dist/tutorial-sensor-followup-batch-x.js",
+      "anaSha": "4c6c760fee4ab7e805217b93b2923d7e45988c64",
+      "labSha": "525b11a219b3a7ba6a513ef676e5e6716c2dd977",
+      "classification": "runtime-or-ui-source"
+    },
+    {
+      "path": "dist/tutorial-sensor-source-batch-w.js",
+      "anaSha": "c1f1535e7ddf87a83aca597dcb2d58c3e2a6fc96",
+      "labSha": "6b7393089ac263f1c5be819c03c963d7a65291d2",
+      "classification": "runtime-or-ui-source"
+    },
+    {
+      "path": "dist/tutorial-switching-semiconductors-batch-v.js",
+      "anaSha": "5baa6d986c2db4144c00d1966162a65478c30c05",
+      "labSha": "feb3bd76f3d8cb417d5dc8df4d833bab51f9e34a",
+      "classification": "runtime-or-ui-source"
+    },
+    {
+      "path": "docs/dts-integration/ACCEPTANCE_REGISTRY.json",
+      "anaSha": "aca1e09d029d45cc83f8958433e6a5494d39de9f",
+      "labSha": "11847539b0969a12994445e486d00479cf2ac91a",
+      "classification": "integration-manifest"
+    },
+    {
+      "path": "docs/dts-integration/ANA/latest.json",
+      "anaSha": "33f80d69e321c4b83323291a6ce07c0ea516e89c",
+      "labSha": "e9755a688b18c71ffc5b6aee66506b2176f0a1a7",
+      "classification": "integration-pointer-conflict"
+    },
+    {
+      "path": "docs/dts-integration/DASHBOARD_REGISTRY.json",
+      "anaSha": "81c9433d49a7a34c3ee0cabe2a6d1b8cc045eeb4",
+      "labSha": "917cf59cd780e7a2150778a3f4cf6ac2e0dfabb3",
+      "classification": "integration-manifest"
+    },
+    {
+      "path": "docs/dts-integration/LAB/latest.json",
+      "anaSha": "e3c6cd40e60849a099c5837d7e25d2c2236e5049",
+      "labSha": "73654f09c366e8043f145c884b17979bfe5315fb",
+      "classification": "integration-pointer-conflict"
+    },
+    {
+      "path": "docs/dts-integration/MASTER_INTEGRATION.json",
+      "anaSha": "9be42b19352c713b696a2e23951d9ebca71d51ad",
+      "labSha": "81e71173d03a19ac863f956fbe2b5fad20705a28",
+      "classification": "integration-manifest"
+    },
+    {
+      "path": "docs/dts-integration/PRODUCT_INVENTORY.json",
+      "anaSha": "0af0ab65a2344a83c2987ddfc9595402aeb704e9",
+      "labSha": "52a1fc1d860344b33d4713a7f9116870b27af62a",
+      "classification": "integration-manifest"
+    },
+    {
+      "path": "docs/dts-integration/SCALE/latest.json",
+      "anaSha": "3b8fd04390ef00aae25d2b08bfd8f90bb594dcd9",
+      "labSha": "486a7f44e25499db7a6034368eee7aa9a863c47a",
+      "classification": "integration-pointer-conflict"
+    },
+    {
+      "path": "docs/dts-integration/SEC/latest.json",
+      "anaSha": "797c5792f0454f3e230908954320950ec738745d",
+      "labSha": "7955bc9a66175d539db57c1426227d847e85d385",
+      "classification": "integration-pointer-conflict"
+    },
+    {
+      "path": "docs/dts-integration/SEN/latest.json",
+      "anaSha": "9bb522a3cec27b186b1a29e197c1287f3dbd559b",
+      "labSha": "86019ab3b6d09e339a7d98b5c2fd0b888734fcce",
+      "classification": "integration-pointer-conflict"
+    },
+    {
+      "path": "docs/dts-integration/TUTORIAL/latest.json",
+      "anaSha": "c264fe712835f0b5a56b3ebadb9b00c34fe4daf7",
+      "labSha": "2cae8e9decd2c8e304b96d7570fbf07efe2001d5",
+      "classification": "integration-pointer-conflict"
+    },
+    {
+      "path": "tests/dts-expanded-sheet-launcher-regression.test.cjs",
+      "anaSha": "24a67a6d46a1a70dc3bfbe3dc161d69075089556",
+      "labSha": "c19510a5c0c5fce2da53d2eadba99379de83c4da",
+      "classification": "regression-test"
+    },
+    {
+      "path": "tests/dts-p0-04-download-confirmation.test.cjs",
+      "anaSha": "310b36aae3d177199077173d545b9a970a3acfd1",
+      "labSha": "4c469579c5ee27a7e4e339c53c573640c2e27db4",
+      "classification": "regression-test"
+    },
+    {
+      "path": "tests/dts-p0-04-windows-launcher-special-path.test.cjs",
+      "anaSha": "9f1da27bb60195a2c8a64107727e054b8770591f",
+      "labSha": "600c09145af89024fe995096b4401470ebca4c73",
+      "classification": "regression-test"
+    },
+    {
+      "path": "tests/dts-p1-15-stale-disk-save-guard.test.cjs",
+      "anaSha": "6da2ba2b3ff83dfc4abdc5aace0c984007cd4c37",
+      "labSha": "a2002a4c2ccbca28794fc526db4fd826962fe964",
+      "classification": "regression-test"
+    },
+    {
+      "path": "tests/helpers/offline-dom.cjs",
+      "anaSha": "f946aefd07623c388e51bb9ab03b0948d71fe69d",
+      "labSha": "9b52c97b2844e62a00306297aabf80225f063383",
+      "classification": "regression-test"
+    },
+    {
+      "path": "tests/security-academy-teaching.test.cjs",
+      "anaSha": "7f326da5c206c28bb1c6a72eefc5199934c90560",
+      "labSha": "3b0bff4e71549caf33cdc8c31396c21933c0394d",
+      "classification": "regression-test"
+    },
+    {
+      "path": "tests/security-academy.test.cjs",
+      "anaSha": "9a0ec63fef267c33e0cd6b673a45131908d4b17b",
+      "labSha": "78d42bfebaf0c913b878e4b5ffeb851174725336",
+      "classification": "regression-test"
+    },
+    {
+      "path": "tests/security-access-live-art.test.cjs",
+      "anaSha": "de303c108f720bfe43da55d0f1263ea99bed53e4",
+      "labSha": "abf874c7a650ea0db14b06b4190e2f82fc14cd65",
+      "classification": "regression-test"
+    },
+    {
+      "path": "tests/security-animation-teaching.test.cjs",
+      "anaSha": "20bef77d5a19b29a71511e90bbe645ec02cd9d26",
+      "labSha": "3a8aa549217af74166aa996d7f5d7867bde324bf",
+      "classification": "regression-test"
+    },
+    {
+      "path": "tests/security-fire-live-art.test.cjs",
+      "anaSha": "da329ffcaed5ce4bc3ede1b5a3e4ceb00e472f4e",
+      "labSha": "a3990fd318f93a4489c4fcc6bb108524062188a6",
+      "classification": "regression-test"
+    },
+    {
+      "path": "tests/security-guided-experiment.test.cjs",
+      "anaSha": "8dfc165709f2dd11f8163f34892c27fc47999917",
+      "labSha": "793352932b86e43ea22394e26ce2bd4c79c9f03d",
+      "classification": "regression-test"
+    },
+    {
+      "path": "tests/security-intrusion-live-art.test.cjs",
+      "anaSha": "cf91b88e726850afdd27d34df2f50958eea5c649",
+      "labSha": "3d2cffee6bffdd89ca8c52ff152e8e876dfce976",
+      "classification": "regression-test"
+    },
+    {
+      "path": "tests/tutorial-next-batch-i-v11920.test.cjs",
+      "anaSha": "b253b3b2a949bc424f9647b3d7bec3be04cd2b6c",
+      "labSha": "4d74b4d4e671b1211199a655757df299eea90dd2",
+      "classification": "regression-test"
+    },
+    {
+      "path": "tests/windows-launcher-v11920.test.cjs",
+      "anaSha": "da3c1317e0addb3ce4f62a94e3c125476273ec33",
+      "labSha": "3660dc41c6ee0dc55610c14580623c9e903678da",
+      "classification": "regression-test"
+    }
+  ]
+}

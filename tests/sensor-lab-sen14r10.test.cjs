@@ -1,0 +1,15 @@
+const test=require('node:test'),a=require('node:assert/strict'),M=require('../dist/sensor-lab-sen14r10-model.js');const close=(x,y,e=1e-9)=>a.ok(Math.abs(x-y)<e,`${x} != ${y}`);
+test('CMRR 60dB is 1/1000; sign follows common mode',()=>{let s=M.setup({offset:6,ripple:0,ip:0,inn:0});close(s.k,.001);close(s.dcError,.006);close(M.setup({offset:-6,ripple:0,ip:0,inn:0}).dcError,-.006)});
+test('20dB improvement reduces input referred error tenfold',()=>{close(M.setup({cmrr:80}).k/M.setup({cmrr:60}).k,.1)});
+test('matched bias and resistance cancel differential error',()=>{close(M.setup({rp:5000,rn:5000,ip:2,inn:2}).bias,0)});
+test('unequal bias voltage drops produce signed differential error',()=>{let s=M.setup({rp:1000,rn:5000,ip:1.5,inn:1});close(s.bias,.0035);close(s.drop,.025)});
+test('KVL return resistance shifts both pins, not differential bias',()=>{let a1=M.setup({rg:0}),b=M.setup({rg:10000});close(a1.bias,b.bias);close(a1.cm-b.cm,b.drop);close(M.at(a1,0).plus-M.at(b,0).plus,b.drop)});
+test('open reference invalidates ADC, probe nodes and physical filtered curve',()=>{const s=M.sample({reference:false});a.ok(s.samples.every(x=>!x.valid&&x.code===null&&x.filtered===null));a.equal(M.probe(s,0,'AI+','M'),null)});
+test('conservative pin envelope outside limit prevents all ADC samples',()=>{const s=M.sample({offset:14});a.equal(s.status,'giris-siniri');a.ok(s.samples.every(x=>x.code===null))});
+test('RC unity at DC, each buffered stage contributes -3dB at fc',()=>{close(M.transfer(0,12,4).gain,1);close(M.transfer(12,12,3).gain,Math.SQRT1_2**3);close(M.transfer(12,12,3).phase,-3*Math.PI/4)});
+test('cascaded filter attenuates interferer but preserves alias frequency',()=>{const a1=M.setup({stages:1}),b=M.setup({stages:4});a.ok(b.noise.gain<a1.noise.gain);a.equal(a1.alias,13);a.equal(b.alias,13);close(b.noise.gain,a1.noise.gain**4)});
+test('filter bypass returns raw differential measurement',()=>{let s=M.setup({stages:0});close(M.at(s,.073).raw,M.at(s,.073).filtered)});
+test('DC bias and CMRR survive RC cascade',()=>{let s=M.setup({ripple:0});let x=M.at(s,.073);close(x.filtered-x.ideal,s.dcError)});
+test('ADC quantization bounded by half LSB, exact sample spacing',()=>{let s=M.sample();a.equal(s.samples.length,21);s.samples.forEach((r,i)=>{close(r.t,i/50);a.ok(Math.abs(r.value-r.filtered)<=s.lsb/2+1e-10)})});
+test('probe polarity and differential bias equation',()=>{let s=M.setup();close(M.probe(s,.1,'AI+','AI−'),-M.probe(s,.1,'AI−','AI+'));close(M.probe(s,.1,'AI+','AI−'),M.at(s,.1).signal+s.bias)});
+test('unknown terminal or bad model parameter rejected',()=>{a.equal(M.probe(M.setup(),0,'X','M'),null);a.throws(()=>M.setup({stages:5}));a.throws(()=>M.setup({cmrr:NaN}));a.throws(()=>M.at(M.setup(),.5))});

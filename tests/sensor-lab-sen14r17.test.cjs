@@ -1,0 +1,21 @@
+const test=require('node:test'),a=require('node:assert/strict'),M=require('../dist/sensor-lab-sen14r17-model.js');const p=M.defaults,near=(x,y,e=1e-8)=>a.ok(Math.abs(x-y)<e,`${x} != ${y}`);const cache={};function run(f='none',extra={}){const key=JSON.stringify([f,extra]);return cache[key]??=M.simulate({telemetryFault:f,...extra}).rows}const at=(r,t)=>r[Math.round(t/.05)];
+test('constant tank Voronoi regions sum to wet depth',()=>{a.deepEqual(M.weights(120,0),[35,40,45]);a.deepEqual(M.weights(50,0),[35,15,0]);a.deepEqual(M.weights(0,0),[0,0,0]);});
+test('taper volume integrated exactly',()=>{near(M.weights(120,2).reduce((x,y)=>x+y,0),240);near(M.volume(0,60,2),90)});
+test('reference integral for uniform and layered profile',()=>{near(run().at(-1).truth,190);near(run('none',{gradient:0,layerJump:0,taper:2}).at(-1).truth,180)});
+test('4 and 20 mA endpoints map without false alarms',()=>{for(const t of [0,300]){const c=M.transmit(t,p);a.equal(c.quality,'Geçerli');near(c.value,t,.004);}});
+test('nominal transmitter current and burden KVL',()=>{const c=M.transmit(150,p);near(c.current,12);near(c.voltage,3);near(c.headroom,10.4);near(c.value,150,.004)});
+test('open gives zero current but not zero temperature',()=>{const c=M.transmit(100,p,'open');a.equal(c.current,0);a.equal(c.value,null);});
+test('explicit low and high current quality',()=>{for(const f of ['low','high']){const c=M.transmit(100,p,f);a.equal(c.value,null);a.match(c.quality,/alarmı/);}});
+test('compliance does not invent an ADC code',()=>{const c=M.transmit(200,{...p,supply:12,burden:750,cable:250});a.equal(c.code,null);a.equal(c.current,null);a.ok(c.headroom<0)});
+test('nominal volume estimate, full coverage, common uncertainty',()=>{const r=run().at(-1);near(r.coverage,1);near(r.full,r.ch.reduce((s,c,i)=>s+c.value*[35,40,45][i]/120,0));a.ok(r.u>=M.commonU)});
+test('failed middle channel loses 1/3 coverage, no full estimate',()=>{const r=run('open').at(-1);near(r.coverage,2/3);a.equal(r.full,null);a.equal(r.count,2);near(r.alpha[1],0);a.ok(r.value!==null)});
+test('stale sample held with age; invalid after timeout',()=>{const r=run('stale');near(at(r,20).ch[1].stamp,19.75);a.equal(at(r,20.5).ch[1].quality,'Geçerli');a.equal(at(r,21).ch[1].quality,'Bayat veri');a.equal(at(r,21).full,null);near(at(r,22).ch[1].value,at(r,20).ch[1].value)});
+test('in-range bias is not magically diagnosed',()=>{const r=run('bias').at(-1);a.equal(r.ch[1].quality,'Geçerli');near(r.coverage,1);a.ok(r.full>run().at(-1).full+6)});
+test('dry sensor excluded by measured level, partial region lost',()=>{const r=run('none',{level0:50,level1:50}).at(-1);near(r.coverage,.7);a.equal(r.full,null);a.equal(r.ch[1].wet,false);a.equal(r.ch[1].quality,'Geçerli');});
+test('empty tank has undefined volume coverage and temperature',()=>{const r=run('none',{level0:0,level1:0}).at(-1);a.equal(r.coverage,null);a.equal(r.truth,null);a.equal(r.value,null);a.equal(r.u,null)});
+test('level measurement offset is not oracle corrected',()=>{const r=run('none',{level0:50,level1:50,levelError:10}).at(-1);a.equal(r.ch[1].wet,true);near(r.measuredDepth,60);a.equal(r.depth,50);});
+test('uncertainty independent components weighted, shared stays',()=>{const r=run().at(-1);const adc=M.step*300/16/Math.sqrt(12);near(r.u,Math.sqrt(.25+(1+adc*adc)*r.alpha.reduce((s,w)=>s+w*w,0)));});
+test('same timestamp sampling and no hidden interpolation',()=>{const r=run();near(at(r,.2).ch[0].stamp,0);near(at(r,.25).ch[0].stamp,.25);near(at(r,.3).ch[0].value,at(r,.25).ch[0].value)});
+test('parameter bounds reject',()=>{a.throws(()=>M.simulate({taper:-1}));a.throws(()=>M.simulate({u:NaN}));a.throws(()=>M.simulate({channel:4}));});
+
+test("stale PLC sample differs from live transmitter current",()=>{const c=run("stale").at(-1).ch[1];a.notEqual(c.live.current,c.current);a.equal(c.live.quality,"Geçerli");});

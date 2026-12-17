@@ -46,6 +46,394 @@ for(const [suffix,title,wires,parts,question,options,why,steps] of lessons){
  if(!l||l.topicId!=='oscillator-filter-apps'||l.title!==title||!l.project||l.project.wires.length!==wires||
     l.project.components.length!==parts||l.steps?.length!==(wires||0))
    throw Error('Locked oscillator source not matched '+id);
+ // Earlier authored conceptual oscillator cards remain unwired; no circuit acceptance is inferred.
+ const authored={
+  "01": {
+    "components": [
+      [
+        "pg0",
+        "arduino-bd139",
+        "Transistör"
+      ],
+      [
+        "pg1",
+        "reactor",
+        "Bobin / endüktans"
+      ],
+      [
+        "pg2",
+        "capacitor",
+        "Kondansatör"
+      ],
+      [
+        "c2",
+        "capacitor",
+        "İkinci Colpitts bölücü kondansatörü"
+      ]
+    ],
+    "materials": [
+      [
+        "pg0",
+        "arduino-bd139",
+        "Transistör"
+      ],
+      [
+        "pg1",
+        "reactor",
+        "Bobin / endüktans"
+      ],
+      [
+        "pg2",
+        "capacitor",
+        "Kondansatör"
+      ],
+      [
+        "c2",
+        "capacitor",
+        "İkinci Colpitts bölücü kondansatörü"
+      ]
+    ],
+    "quiz": {
+      "question": "LC osilatörde rezonans frekansını hangi iki büyüklük belirler?",
+      "options": [
+        "Kablo rengi ve uzunluğu",
+        "Eşdeğer endüktans ve kapasite",
+        "Besleme akımı ve sigorta rengi"
+      ],
+      "answer": 1,
+      "why": "İdeal LC rezonansı f=1/(2π√(LC)) ile ilişkilidir; gerçek salınım şartları ayrıca gerekir."
+    },
+    "guide": [
+      "Başlığı ve gösterilen temsili malzemeleri incele.",
+      "LC osilatörde rezonans frekansını hangi iki büyüklük belirler?",
+      "Yanıtını gerekçesiyle karşılaştır; gerçek devre veya ölçüm doğrulaması ayrı çalışmadır."
+    ],
+    "referenceOnly": true,
+    "acceptance": null
+  },
+  "02": {
+    "components": [
+      [
+        "pg0",
+        "arduino-bd139",
+        "Transistör"
+      ],
+      [
+        "pg1",
+        "reactor",
+        "Bobin / endüktans"
+      ],
+      [
+        "pg2",
+        "capacitor",
+        "Kondansatör"
+      ],
+      [
+        "l2",
+        "reactor",
+        "İkinci Hartley endüktans/tap bölümü"
+      ]
+    ],
+    "materials": [
+      [
+        "pg0",
+        "arduino-bd139",
+        "Transistör"
+      ],
+      [
+        "pg1",
+        "reactor",
+        "Bobin / endüktans"
+      ],
+      [
+        "pg2",
+        "capacitor",
+        "Kondansatör"
+      ],
+      [
+        "l2",
+        "reactor",
+        "İkinci Hartley endüktans/tap bölümü"
+      ]
+    ],
+    "quiz": {
+      "question": "Hartley osilatöründe bobin bölücü hangi görevi görür?",
+      "options": [
+        "Sinyali daima doğrultur",
+        "Yük akımını kesin sıfırlar",
+        "Rezonans ağından geri besleme sağlar"
+      ],
+      "answer": 2,
+      "why": "Endüktif bölücü ve yükselteç birlikte salınım koşullarına katkı sağlar."
+    },
+    "guide": [
+      "Başlığı ve gösterilen temsili malzemeleri incele.",
+      "Hartley osilatöründe bobin bölücü hangi görevi görür?",
+      "Yanıtını gerekçesiyle karşılaştır; gerçek devre veya ölçüm doğrulaması ayrı çalışmadır."
+    ],
+    "referenceOnly": true,
+    "acceptance": null
+  },
+  "03": {
+    "components": [
+      [
+        "pg0",
+        "hc49-4mhz-crystal",
+        "Kuvars kristal"
+      ],
+      [
+        "pg1",
+        "arduino-bd139",
+        "Transistör"
+      ],
+      [
+        "pg2",
+        "capacitor",
+        "C1 · temsili 22 pF kristal yük kapasitesi"
+      ],
+      [
+        "c2",
+        "capacitor",
+        "Temsili 22 pF ikinci kristal yük kapasitesi"
+      ]
+    ],
+    "materials": [
+      [
+        "pg0",
+        "hc49-4mhz-crystal",
+        "Kuvars kristal"
+      ],
+      [
+        "pg1",
+        "arduino-bd139",
+        "Transistör"
+      ],
+      [
+        "pg2",
+        "capacitor",
+        "C1 · temsili 22 pF kristal yük kapasitesi"
+      ],
+      [
+        "c2",
+        "capacitor",
+        "Temsili 22 pF ikinci kristal yük kapasitesi"
+      ]
+    ],
+    "quiz": {
+      "question": "Kuvars osilatörde kristal tek başına çıkış sinyali üretir mi?",
+      "options": [
+        "Hayır, uygun aktif devre ve besleme gerekir",
+        "Evet, her koşulda",
+        "Evet, yalnız kristal adı yazıyorsa"
+      ],
+      "answer": 0,
+      "why": "Kristal rezonans elemanıdır; sürdürülen salınım için uygun devre gerekir."
+    },
+    "guide": [
+      "Başlığı ve gösterilen temsili malzemeleri incele.",
+      "Kuvars osilatörde kristal tek başına çıkış sinyali üretir mi?",
+      "Yanıtını gerekçesiyle karşılaştır; gerçek devre veya ölçüm doğrulaması ayrı çalışmadır."
+    ],
+    "referenceOnly": true,
+    "acceptance": null
+  },
+  "04": {
+    "components": [
+      [
+        "pg0",
+        "lm358p-dip8",
+        "İşlemsel yükselteç"
+      ],
+      [
+        "pg1",
+        "resistor",
+        "Direnç"
+      ],
+      [
+        "pg2",
+        "capacitor",
+        "Kondansatör"
+      ],
+      [
+        "r2",
+        "resistor",
+        "İkinci RC faz kaydırma direnci"
+      ],
+      [
+        "c2",
+        "capacitor",
+        "İkinci RC faz kaydırma kondansatörü"
+      ],
+      [
+        "r3",
+        "resistor",
+        "Üçüncü RC faz kaydırma direnci"
+      ],
+      [
+        "c3",
+        "capacitor",
+        "Üçüncü RC faz kaydırma kondansatörü"
+      ]
+    ],
+    "materials": [
+      [
+        "pg0",
+        "lm358p-dip8",
+        "İşlemsel yükselteç"
+      ],
+      [
+        "pg1",
+        "resistor",
+        "Direnç"
+      ],
+      [
+        "pg2",
+        "capacitor",
+        "Kondansatör"
+      ],
+      [
+        "r2",
+        "resistor",
+        "İkinci RC faz kaydırma direnci"
+      ],
+      [
+        "c2",
+        "capacitor",
+        "İkinci RC faz kaydırma kondansatörü"
+      ],
+      [
+        "r3",
+        "resistor",
+        "Üçüncü RC faz kaydırma direnci"
+      ],
+      [
+        "c3",
+        "capacitor",
+        "Üçüncü RC faz kaydırma kondansatörü"
+      ]
+    ],
+    "quiz": {
+      "question": "RC faz kaymalı osilatörde faz koşulu yanında hangi koşul önemlidir?",
+      "options": [
+        "Kablo etiketi",
+        "Çevrim kazancı",
+        "Sadece kondansatör sayısı"
+      ],
+      "answer": 1,
+      "why": "Salınımın başlaması ve sürmesi için faz ve kazanç koşulları birlikte değerlendirilir."
+    },
+    "guide": [
+      "Başlığı ve gösterilen temsili malzemeleri incele.",
+      "RC faz kaymalı osilatörde faz koşulu yanında hangi koşul önemlidir?",
+      "Yanıtını gerekçesiyle karşılaştır; gerçek devre veya ölçüm doğrulaması ayrı çalışmadır."
+    ],
+    "referenceOnly": true,
+    "acceptance": null
+  },
+  "05": {
+    "components": [
+      [
+        "pg0",
+        "lm358p-dip8",
+        "İşlemsel yükselteç"
+      ],
+      [
+        "pg1",
+        "resistor",
+        "Direnç"
+      ],
+      [
+        "pg2",
+        "capacitor",
+        "Kondansatör"
+      ],
+      [
+        "r2",
+        "resistor",
+        "Wien köprü ikinci direnç referansı"
+      ],
+      [
+        "c2",
+        "capacitor",
+        "Wien köprü ikinci kondansatör"
+      ]
+    ],
+    "materials": [
+      [
+        "pg0",
+        "lm358p-dip8",
+        "İşlemsel yükselteç"
+      ],
+      [
+        "pg1",
+        "resistor",
+        "Direnç"
+      ],
+      [
+        "pg2",
+        "capacitor",
+        "Kondansatör"
+      ],
+      [
+        "r2",
+        "resistor",
+        "Wien köprü ikinci direnç referansı"
+      ],
+      [
+        "c2",
+        "capacitor",
+        "Wien köprü ikinci kondansatör"
+      ]
+    ],
+    "quiz": {
+      "question": "Wien köprü osilatörünün ideal eşit R ve C ağı için seçici frekans nedir?",
+      "options": [
+        "RC/2π",
+        "R+C",
+        "1/(2πRC)"
+      ],
+      "answer": 2,
+      "why": "Eşit bileşenli ideal Wien ağı belirli frekansta uygun faz koşulu sağlar."
+    },
+    "guide": [
+      "Başlığı ve gösterilen temsili malzemeleri incele.",
+      "Wien köprü osilatörünün ideal eşit R ve C ağı için seçici frekans nedir?",
+      "Yanıtını gerekçesiyle karşılaştır; gerçek devre veya ölçüm doğrulaması ayrı çalışmadır."
+    ],
+    "referenceOnly": true,
+    "acceptance": null
+  }
+};
+ const prior=authored[suffix];
+ if(prior&&['01','02','03','04','05'].includes(suffix)){
+   // Repair the source-specific Colpitts concept; never promote it to a live circuit.
+   if(l.kind!=='quiz'||l.project.referenceOnly!==true||
+      l.project.wires.length!==0||l.steps.length!==0||
+      l.project.components.length!==prior.components.length)
+     throw Error('ANA840 oscillator topology changed '+id);
+   l.project.components.forEach((c,i)=>{
+     if(c.id!==prior.components[i][0])throw Error('ANA840 oscillator identity changed '+id);
+     c.typeId=prior.components[i][1];c.label=prior.components[i][2];
+   });
+   l.materials=prior.materials.map(([componentId,typeId,label])=>({componentId,typeId,label}));
+   l.quiz=JSON.parse(JSON.stringify(prior.quiz));
+   l.beginnerSteps=[...prior.guide];
+   l.pedagogyReview={...l.pedagogyReview,batch:'MIXED-ENGINEERING-CONCEPT-03',
+     physicalAcceptance:false,windowsVisualAcceptance:false};
+   if(prior.acceptance===null)delete l.pedagogyReview.independentPedagogicalAcceptance;
+ }
+ if(prior){
+   const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+   if(l.kind!=='quiz'||l.project.referenceOnly!==true||
+      l.pedagogyReview?.batch!=='MIXED-ENGINEERING-CONCEPT-03'||
+      l.pedagogyReview.physicalAcceptance!==false||l.pedagogyReview.windowsVisualAcceptance!==false||
+      (l.pedagogyReview.independentPedagogicalAcceptance??null)!==prior.acceptance||
+      !same(l.project.components.map(c=>[c.id,c.typeId,c.label]),prior.components)||
+      !same(l.materials?.map(c=>[c.componentId,c.typeId,c.label]),prior.materials)||
+      !same(l.quiz,prior.quiz)||!same(l.beginnerSteps,prior.guide))
+      throw Error('Authored oscillator concept changed '+id+'; differences='+JSON.stringify({kind:l.kind!=='quiz',reference:l.project.referenceOnly!==true,batch:l.pedagogyReview?.batch!=='MIXED-ENGINEERING-CONCEPT-03',acceptance:(l.pedagogyReview.independentPedagogicalAcceptance??null)!==prior.acceptance,components:!same(l.project.components.map(c=>[c.id,c.typeId,c.label]),prior.components),materials:!same(l.materials?.map(c=>[c.componentId,c.typeId,c.label]),prior.materials),quiz:!same(l.quiz,prior.quiz),guide:!same(l.beginnerSteps,prior.guide)}));
+   continue;
+ }
  if(wires===0){
    if(l.kind!=='quiz'||l.project.referenceOnly!==true||l.pedagogyReview?.titleTopologyIssue!=='NO_WIRED_CIRCUIT')throw Error('Unwired oscillator unexpectedly converted '+id);
  }else{

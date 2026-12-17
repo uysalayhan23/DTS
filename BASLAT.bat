@@ -74,7 +74,16 @@ rem Browser paths can contain "(x86)" and the index path can contain "(1)".
 rem Do not expand either variable inside a parenthesized IF block.
 if not defined BROWSER goto :try_default_html
 echo Tarayici dogrudan baslatiliyor: "%BROWSER%"
+for %%I in ("%BROWSER%") do set "BROWSER_NAME=%%~nxI"
+if /I "%BROWSER_NAME%"=="msedge.exe" goto :chromium_launch
+if /I "%BROWSER_NAME%"=="chrome.exe" goto :chromium_launch
 start "" "%BROWSER%" --new-window "%INDEX%"
+goto :check_direct_launch
+
+:chromium_launch
+rem Avoid first-run and default-browser prompts; keep the normal browser profile.
+start "" "%BROWSER%" --no-first-run --no-default-browser-check --disable-background-mode --new-window "%INDEX%"
+:check_direct_launch
 if errorlevel 1 goto :direct_launch_failed
 call :confirm_browser_window
 if not errorlevel 1 exit /b 0

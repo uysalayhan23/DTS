@@ -1,0 +1,17 @@
+const test=require('node:test'),assert=require('node:assert/strict'),M=require('../dist/sensor-lab-sen14r14-model.js'),R13=require('../dist/sensor-lab-sen14r13-model.js');
+const s=M.simulate(),end=s=>s.rows.at(-1),near=(a,b,tol)=>assert.ok(Math.abs(a-b)<=tol,`${a} != ${b}`);
+test('R14 axial conductance and finite volume geometry',()=>{const g=M.setup({depth:35});assert.equal(g.n,12);near(g.dx,.01,1e-15);near(g.wet.reduce((a,b)=>a+b,0),3.5,1e-12);assert.equal(g.count,26);assert.equal(M.setup({well:false}).count,14);assert.ok(g.C.every(c=>c>0));});
+test('R14 educational flow law monotonic and stagnant nonzero',()=>{assert.equal(M.h(0),40);assert.ok(M.h(2)>M.h(.1));});
+test('R14 constant temperature no excitation preserves equilibrium',()=>{const x=M.simulate({start:50,end:50,ambient:50,exc:0});near(end(x).element,50,1e-9);assert.equal(end(x).read,null);});
+test('R14 discrete energy conservation',()=>{assert.ok(Math.max(...s.rows.map(r=>Math.abs(r.energyResidual||0)))<1e-8);});
+test('R14 thermowell adds heat capacity and delays selected response',()=>{const b=M.simulate({well:false});assert.ok(end(b).read>end(s).read);assert.ok(M.stats(b).t63<M.stats(s).t63);assert.ok(s.g.C.reduce((a,b)=>a+b)>b.g.C.reduce((a,b)=>a+b));});
+test('R14 shallow immersion increases finite-time error',()=>{assert.ok(Math.abs(end(M.simulate({depth:15})).error)>Math.abs(end(s).error));});
+test('R14 velocity raises heat transfer and terminal reading in default heating',()=>{const v=M.simulate({velocity:2});assert.ok(v.g.h>s.g.h);assert.ok(end(v).read>end(s).read);});
+test('R14 poor well contact slows response',()=>{assert.ok(end(M.simulate({gap:20})).read<end(s).read);});
+test('R14 cooling reverses process flux',()=>{const v=M.simulate({start:180,end:25});assert.ok(v.rows[400].qProcess<0);assert.ok(end(v).error>0);});
+test('R14 open circuit keeps physical profile and removes measurement',()=>{const v=M.simulate({open:true});assert.equal(end(v).read,null);assert.equal(end(v).signal,null);assert.equal(end(v).power,0);assert.ok(end(v).element>25);assert.equal(M.stats(v).t63,null);});
+test('R14 no excitation PT invalid, TC valid',()=>{assert.equal(end(M.simulate({exc:0})).read,null);const t=M.simulate({kind:'tc',exc:0});assert.ok(Number.isFinite(end(t).read));near(end(t).read,end(t).element,1e-7);});
+test('R14 R13 baseline actual solver exact',()=>{const b=R13.simulate({depth:s.g.p.depth,h:s.g.h,k:s.g.p.k,ptContact:s.g.p.contact,tcContact:s.g.p.contact,exc:s.g.p.exc});near(s.rows[400].lump,b.rows[400].pt.read,1e-12);});
+test('R14 no extrapolated threshold crossing',()=>{assert.equal(M.stats(s).t90,null);assert.ok(M.stats(s).t63>0);});
+test('R14 mesh refinement sanity check, not formal convergence',()=>{const fine=M.simulate({},24);assert.ok(Math.abs(end(fine).read-end(s).read)<3);});
+test('R14 parameter rejection',()=>{for(const p of [{depth:0},{velocity:-1},{kind:'wrong'},{gap:0},{k:NaN},{profile:'x'}])assert.throws(()=>M.simulate(p),RangeError);});

@@ -1,0 +1,16 @@
+const test=require('node:test'),assert=require('node:assert/strict'),M=require('../dist/sensor-lab-sen14r15-model'),R=require('../dist/sensor-lab-sen14r14-model');const near=(a,b,t=1e-8)=>assert.ok(Math.abs(a-b)<t,`${a} vs ${b}`);const s=M.simulate(),at=(r,t)=>r.rows[Math.round(t/M.dt)];
+test('cycle level endpoints and fixed mode',()=>{near(at(s,5).depth,25);near(at(s,40).depth,100);near(at(s,75).depth,25);near(M.level({...M.defaults,levelMode:'fixed'},40),25)});
+test('fractional wet area conserves immersed length',()=>{for(const r of s.rows)near(r.wet.reduce((a,b)=>a+b,0)*10,r.depth)});
+test('partial cell uses wet centroid, not center',()=>{const r=at(s,80);near(r.wet[2],.5);near(r.local[2],180-40*22.5/120);assert.equal(r.local[3],null)});
+test('liquid average and local reference exact linear field',()=>{const r=at(s,40);near(r.bulk,180-40*50/120);near(r.reference,180-40*25/120)});
+test('error decomposition at every valid wet sample',()=>{for(const r of s.rows)if(r.localError!==null)near(r.bulkError,r.localError+r.placementError)});
+test('dry center with liquid remaining is undefined local reference',()=>{const r=at(M.simulate({position:8}),80);assert.equal(r.reference,null);assert.equal(r.localError,null);assert.equal(r.placementError,null);assert.ok(Number.isFinite(r.bulkError))});
+test('empty tank has no bulk reference but physical temperature',()=>{const r=at(M.simulate({level0:0,levelMode:'fixed'}),80);assert.equal(r.bulk,null);assert.equal(r.bulkError,null);assert.ok(Number.isFinite(r.read));near(r.qProcess,0)});
+test('energy conservation moving boundaries',()=>{assert.ok(Math.max(...s.rows.slice(1).map(r=>Math.abs(r.energyResidual)))<1e-8)});
+test('uniform fixed wet geometry reproduces R14',()=>{const a=M.simulate({level0:60,levelMode:'fixed',gradient:0,position:0}),b=R.simulate({depth:60});for(const t of [0,2,20,80])near(at(a,t).read,at(b,t).read,1e-7)});
+test('moving element changes actual conduction edge and result',()=>{const q=M.simulate({position:8});assert.ok(q.g.edges.some(e=>e.a===8&&e.b===q.g.element));assert.notEqual(at(q,80).read,at(s,80).read)});
+test('gradient reversal changes reference but not wet geometry',()=>{const r=at(M.simulate({gradient:40}),40);near(r.reference,180+40*25/120);near(r.depth,at(s,40).depth)});
+test('open circuit maintains physical state, no reading',()=>{const r=at(M.simulate({open:true}),80);assert.equal(r.read,null);assert.equal(r.signal,null);assert.equal(r.bulkError,null);assert.ok(Number.isFinite(r.element));near(r.power,0)});
+test('zero Pt excitation invalid but TC valid',()=>{assert.equal(at(M.simulate({exc:0}),80).read,null);assert.ok(Number.isFinite(at(M.simulate({kind:'tc',exc:0}),80).read))});
+test('bare sensor and thermowell use 14 and 26 nodes',()=>{assert.equal(M.setup({well:false}).count,14);assert.equal(s.g.count,26)});
+test('invalid parameters rejected',()=>{for(const p of [{level0:-1},{level1:121},{position:12},{gradient:101},{levelMode:'bogus'}])assert.throws(()=>M.setup(p),RangeError)});

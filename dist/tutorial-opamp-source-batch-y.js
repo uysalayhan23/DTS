@@ -76,6 +76,118 @@ if(!lesson||lesson.topicId!=='opamp-apps'||lesson.kind!=='wiring'||lesson.projec
 if(partCount!==expectedPartCounts[i]||wireCount!==expectedWireCounts[i])throw Error('Internal spec mismatch '+id);
 if(!lesson.project.components.some(c=>c.typeId==='lm358p-dip8'))throw Error('Required real LM358P catalog missing '+id);
 if(lesson.pedagogyReview?.physicalAcceptance===true||lesson.pedagogyReview?.independentPedagogicalAcceptance===true)continue;
+// Preserve the previously authored LDR comparator and its diagnostic guide.
+if(num==='07'&&lesson.pedagogyReview?.ldrIndependentNetGuide==='LDR-COMPARE-NET-V1'){
+ const expected={
+  "parts": [
+    [
+      "g1",
+      "arduino-bench-supply",
+      24,
+      null,
+      null
+    ],
+    [
+      "s1",
+      "ldr-gl5528",
+      null,
+      null,
+      null
+    ],
+    [
+      "r1",
+      "resistor",
+      null,
+      10000,
+      null
+    ],
+    [
+      "u1",
+      "lm358p-dip8",
+      null,
+      null,
+      null
+    ],
+    [
+      "r2",
+      "resistor",
+      null,
+      10000,
+      null
+    ],
+    [
+      "r3",
+      "resistor",
+      null,
+      10000,
+      null
+    ],
+    [
+      "v1",
+      "unit-ut33d-plus",
+      null,
+      null,
+      null
+    ],
+    [
+      "v1-red",
+      "test-probe-red",
+      null,
+      null,
+      null
+    ],
+    [
+      "v1-black",
+      "test-probe-black",
+      null,
+      null,
+      null
+    ]
+  ],
+  "wires": [
+    "g1/P>s1/1",
+    "s1/2>r1/1",
+    "r1/2>g1/M",
+    "s1/2>u1/3",
+    "g1/P>r2/1",
+    "r2/2>r3/1",
+    "r3/2>g1/M",
+    "r2/2>u1/2",
+    "g1/P>u1/8",
+    "g1/M>u1/4",
+    "v1/V>v1-red/PLUG",
+    "v1/COM>v1-black/PLUG",
+    "u1/5>g1/M",
+    "u1/7>u1/6"
+  ],
+  "quiz": {
+    "question": "Bu LDR karşılaştırıcısında ışık arttığında hangi giriş yükselir?",
+    "options": [
+      "Pin 3 IN+; üst LDR direnci azalır.",
+      "Pin 2 IN−; referans otomatik değişir.",
+      "Pin 7; A kanalının çıkışı odur."
+    ],
+    "answer": 0,
+    "why": "Bu ders bir karşılaştırıcı ölçümüdür, lamba sürücüsü değildir. Aydınlıkta üst LDR direnci azalır, pin 3 IN+ gerilimi yükselir; pin 2 IN− referansı sabit kalır. B kanalındaki pin 5, 6 ve 7 bağlantıları A kanalının sonucu değildir."
+  },
+  "guide": [
+    "24 V kaynağı, LDR/R1 ve R2/R3 bölücülerini ayrı takip et.",
+    "LDR düğümünün pin 3 IN+, referansın pin 2 IN− olduğunu kontrol et.",
+    "Aydınlığı azaltıp artırırken iki giriş gerilimini ve U1/1 çıkışını karşılaştır; yalnız gerçekten görülen değeri kaydet.",
+    "B kanalının pin 5/6/7 bağlantılarını A kanalından ayrı tut.",
+    "Sensör veya referans hattını ayrı çıkar, ölçümün geçerliliğini sorgula; geri bağla. Bu devre lamba sürücüsü değildir."
+  ]
+};
+ const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+ const p=lesson.project;
+ if(!same(p.components.map(c=>[c.id,c.typeId,c.dcVoltage??null,c.resistance??null,c.illuminationLux??null]),expected.parts)||
+    !same(p.wires.map(w=>w.from.c+'/'+w.from.p+'>'+w.to.c+'/'+w.to.p),expected.wires)||
+    !same(lesson.quiz,expected.quiz)||!same(lesson.beginnerSteps,expected.guide)||
+    lesson.pedagogyReview.titleTopologyStatus!=='SOURCE_ALIGNED'||
+    lesson.pedagogyReview.mq07SpareLm358B!=='PIN5_TO_0V_PIN7_TO_PIN6_SOURCE_WIRED')
+   throw Error('Authored LDR comparator changed '+id);
+ continue;
+}
 const prior=lesson.quiz?.question||'';
 if(!(/^Bu derste sinyal işleme için merkezde hangi eleman bulunur\?$/.test(prior)||
  /^Bu derste ekrandaki malzemeler neden özellikle seçildi\?$/.test(prior)||

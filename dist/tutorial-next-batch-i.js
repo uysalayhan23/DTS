@@ -425,5 +425,58 @@ for(const [id,detail] of Object.entries(laterLessonDetails)){
   l.beginnerSteps=copy(detail.steps);
   l.quiz={question:detail.question,options:copy(detail.options),answer:0,why:detail.goal};
 }
+/* SEN: complete the actual post-normalization HMT-R lessons, retaining
+   existing UNI-T probes, supply and burden. ORDEL KK_134_2_TR p.2:
+   PT100 on 4/5 with 5–6 bridge; terminal 3 unused. */
+for(const id of ['loop-420-1','loop-420-2','loop-420-3','loop-420-4','loop-powered-1','loop-powered-2','loop-powered-3','loop-powered-4','active-passive-1','active-passive-2']){
+ const l=L.byId[id],p=l?.project;
+ const get=k=>p?.components.find(c=>c.id===k);
+ const tx=get('tx'),m=get('m'),g=get('g1'),red=get('m-red'),black=get('m-black'),r=get('r');
+ if(!p||tx?.typeId!=='converter-temperature'||m?.typeId!=='unit-ut33d-plus'||g?.typeId!=='arduino-bench-supply'||m.meterPosition!==10||red?.probeTarget?.c!=='tx'||red.probeTarget.p!=='1'||black?.probeTarget?.c!==(r?'r':'g1')||black.probeTarget.p!==(r?'1':'M'))throw Error('Unexpected HMT-R lesson graph '+id);
+ const ptExisting=get('pt');
+ const expected=[['g1','P','tx','2'],...(r?[['r','2','g1','M']]:[]),['m','V','m-red','PLUG'],['m','COM','m-black','PLUG'],['pt','A','tx','4'],['pt','B1','tx','5'],['tx','5','tx','6']];
+ const edgeShape=JSON.stringify(p.wires.map(w=>[w.from.c,w.from.p,w.to.c,w.to.p]));
+ const prewired=ptExisting?.typeId==='sensor-pt100-2wire'&&p.components.filter(c=>c.typeId.startsWith('sensor-pt100')).length===1&&tx.instrumentSettings?.input==='PT100'&&tx.instrumentSettings.low===0&&tx.instrumentSettings.high===100&&edgeShape===JSON.stringify(expected)&&l.materials?.filter(x=>x.componentId==='pt'&&x.typeId===ptExisting.typeId).length===1;
+ if(!prewired&&(ptExisting||p.components.some(c=>c.typeId.startsWith('sensor-pt100'))))throw Error('Unexpected existing PT100 graph '+id);
+ const pt=ptExisting||{id:'pt',typeId:'sensor-pt100-2wire',x:390,y:530,rotation:0,ref:'B2',label:'PT100 · 2 telli',state:false,address:'',note:'',temperature:25,tutorialPurpose:'Sıcaklığa bağlı direnç değişimini HMT-R girişine iletir.'};
+ if(!prewired)p.components.push(pt);
+ tx.instrumentSettings={...tx.instrumentSettings,input:'PT100',low:0,high:100};
+ const links=[
+ ['pt','A','tx','4','B2/A → B1/4','PT100 direncinin bir ucunu transmitterin ölçüm girişine bağlıyoruz.','#43a047'],
+ ['pt','B1','tx','5','B2/B1 → B1/5','Direncin diğer ucu ölçüm devresini tamamlıyor.','#43a047'],
+ ['tx','5','tx','6','B1/5 → B1/6','Üretici şemasında iki telli PT100 için bu köprü kullanılıyor.','#7c3aed']];
+ if(!prewired)for(let i=0;i<links.length;i++){const [a,ap,b,bp,hint,why,color]=links[i];p.wires.push({id:'sen-hmt-rtd-'+(i+1),from:{c:a,p:ap},to:{c:b,p:bp},color,role:'SIGNAL',size:'1.5',points:[],tutorialHint:hint,tutorialWhy:why})}
+ l.steps=p.wires.map(w=>({from:copy(w.from),to:copy(w.to),hint:w.tutorialHint,why:w.tutorialWhy,color:w.color,role:w.role,size:w.size}));
+ if(!prewired)l.materials=(l.materials||[]).concat({componentId:pt.id,typeId:pt.typeId,label:pt.label,why:pt.tutorialPurpose});
+ const goal='PT100 sıcaklığının 4–20 mA akımına nasıl dönüştüğünü ve iki telli transmitterin aynı akım döngüsünden nasıl beslendiğini anlayalım.';
+ const task='PT100 (B2) sıcaklıkla direnci değişen sensörümüz. Bir ucunu B1/4, diğerini B1/5 girişine bağlıyoruz. 5–6 arasındaki köprü iki telli bağlantıyı tamamlıyor; 3 boş kalıyor. G1 pozitif ucu B1/2’ye, B1/1 ise multimetrenin kırmızı probuna bağlı. Siyah prob '+(r?'250 Ω yük üzerinden':'doğrudan')+' G1/0 V hattına dönüyor. Multimetreyi seri DC mA ölçümünde kullanıyoruz. Eğitim aralığı 0–100 °C: 0, 50, 100 °C için beklenen akım sırasıyla 4, 12, 20 mA. '+(r?'250 Ω yükte bu akım 1–5 V oluşturur. ':'')+'Sensör ucu ya da 5–6 köprüsü açılırsa geçerli sıcaklık ölçümü beklemiyoruz. Bu bir sanal eğitim devresidir.';
+ l.learningGoal=goal;l.summary=goal;l.explanation=task;
+ l.beginnerSteps=['Önce G1, B1, B2 ve P1’in görevlerine birlikte bakalım.','B2/A ile B1/4, B2/B1 ile B1/5 arasındaki kabloları takip edelim. 5–6 köprüsünü de unutmayalım.','G1’den B1/2’ye gelen beslemeyi ve P1 üzerinden tamamlanan seri dönüş yolunu izleyelim.','Simülasyonda PT100 sıcaklığı değiştiğinde beklenen akım değerlerini karşılaştıralım.','Devreyi yeniden kurarken gösterilen bağlantı adımlarını tamamlayalım; multimetre prob temaslarını da kontrol edelim.'];
+ l.measurementUpgrade={...l.measurementUpgrade,goal,task,sourceCircuitPreserved:false,observationPoints:['PT100: 4–5 giriş, 5–6 köprü, 3 boş.','LOOP+: 2, LOOP−: 1; UNI-T seri DC mA ölçümünde.','0–100 °C eğitim aralığında 4–20 mA beklenir.']};
+ l.pedagogyReview={...l.pedagogyReview,componentIds:p.components.map(c=>c.typeId),sourceCircuitPreserved:false,simulationAcceptance:false,visualAcceptance:false,senHmtRtdRepair:'KK_134_2_TR-p2'};
+}
+/* Öğretici onarımı: WAZ5 girişini gerçekten bağla. Modelin wire modu
+   2–3 terminallerindeki DC gerilimi ölçer; 10/11 besleme ve 7/8 çıkış korunur. */
+for(const id of ['active-passive-3','active-passive-4']){
+ const l=L.byId[id],p=l?.project,part=k=>p?.components.find(c=>c.id===k);
+ const tx=part('tx'),g=part('g1'),m=part('m'),red=part('m-red'),black=part('m-black');
+ if(!p||tx?.typeId!=='converter-pressure'||g?.typeId!=='arduino-bench-supply'||m?.typeId!=='unit-ut33d-plus'||m.meterPosition!==10||red?.probeTarget?.c!=='tx'||red.probeTarget.p!=='7'||black?.probeTarget?.c!=='tx'||black.probeTarget.p!=='8'||part('g2'))throw Error('Unexpected WAZ5 lesson graph '+id);
+ const advanced=id==='active-passive-4',g2={...copy(g),id:'g2',ref:'G2',label:'Ayarlanabilir 0–10 V giriş kaynağı',x:90,y:420,dcVoltage:advanced?10:5,currentLimit:.05,tutorialPurpose:'WAZ5 2–3 girişinde ölçülecek bağımsız sanal gerilimi üretir; 24 V besleme kaynağı değildir.'};
+ p.components.push(g2);tx.instrumentSettings={...tx.instrumentSettings,source:'wire'};
+ const links=[['P','2','#43a047','G2/+ → U1/2 (IN+)','Dönüştürücünün ölçeceği pozitif gerilim girişine bağlanır.'],['M','3','#7c3aed','G2/− → U1/3 (IN−)','Giriş geriliminin referans dönüşünü tamamlar.']];
+ for(let i=0;i<links.length;i++){const [a,b,color,hint,why]=links[i];p.wires.push({id:'lesson-waz-input-'+(i+1),from:{c:'g2',p:a},to:{c:'tx',p:b},color,role:'SIGNAL',size:'1.5',points:[],tutorialHint:hint,tutorialWhy:why})}
+ l.steps=p.wires.map(w=>({from:copy(w.from),to:copy(w.to),hint:w.tutorialHint,why:w.tutorialWhy,color:w.color,role:w.role,size:w.size}));
+ l.materials=(l.materials||[]).concat({componentId:g2.id,typeId:g2.typeId,label:g2.label,why:g2.tutorialPurpose});
+ const goal=advanced?'Geçerli 0 V ölçümünü açık girişten ayırmayı ve aktif çıkışa ikinci akım kaynağı bağlamamayı öğrenelim.':'WAZ5’in beslemesini, ölçtüğü 0–10 V girişini ve ürettiği 4–20 mA çıkışını birbirinden ayıralım.';
+ const task='Bu devrede iki ayrı DC kaynak var. G1, U1/10 ve U1/11 üzerinden WAZ5’in 24 V beslemesini sağlıyor. G2 ise ölçmek istediğimiz gerilimi temsil ediyor; artı ucu U1/2, eksi ucu U1/3 terminalinde. WAZ5 girişini elle atanmış bir değerden değil, bu iki terminal arasındaki gerçek sanal gerilimden okuyor. P1’in kırmızı probu U1/7, siyah probu U1/8 üzerinde; kırmızı kablo V, siyah kablo COM girişinde ve cihaz DC mA kademesinde. G2’yi 0, 5 ve 10 V yapınca sırasıyla 4, 12 ve 20 mA bekliyoruz. '+(advanced?'0 V bağlı ve geçerli bir ölçümdür. G2’nin bir giriş kablosunu çıkarırsak artık geçerli ölçüm yoktur; simülasyonda hata ve sıfır akım beklenir. 10 V üzeri de geçersizdir. Aktif akım çıkışına ikinci aktif akım kaynağı bağlamıyoruz.':'Besleme gerilimiyle ölçülen gerilimi karıştırmayalım; G2 üzerinden sinyali değiştirirken G1 24 V kalır.')+' Bu bir sanal eğitim örneğidir.';
+ const question=advanced?'G2 bağlıyken 0 V ölçülmesi ile G2 giriş kablosunun kopması aynı şey midir?':'G2 5 V iken WAZ5’in geçerli çıkışı kaç mA olur?';
+ const options=advanced?['Hayır; bağlı 0 V için 4 mA, açık giriş için hata beklenir.','Evet; her iki durumda 4 mA geçerlidir.','Her iki durumda 20 mA oluşur.']:['12 mA','0 mA','24 mA'];
+ const points=['G1: 24 V → U1/10–11; G2: 0–10 V → U1/2–3.','U1/7–8 → UNI-T kırmızı/siyah prob temasları; V ve COM jakları.','0/5/10 V → 4/12/20 mA; açık veya aralık dışı giriş geçersiz.'];
+ l.learningGoal=goal;l.summary=goal;l.explanation=task;
+ l.beginnerSteps=['Önce G1 ile G2’nin farklı görevlerini birlikte keşfedelim.','G2’nin iki kablosunu U1/2 ve U1/3 girişlerine kadar takip edelim.','UNI-T’nin prob uçlarını ve DC mA kademesini kontrol edelim.','G2’yi 0, 5 ve 10 V yapıp akım değerlerini karşılaştıralım.',advanced?'Sanal giriş kablosunu açıp hatayı gözlemleyelim; yeniden bağlayınca ölçümün geri döndüğünü görelim.':'Altı kabloyu adım adım yeniden kuralım; prob temaslarını da unutmayalım.'];
+ l.quiz={question,options,answer:0,why:goal};
+ l.measurementUpgrade={...l.measurementUpgrade,goal,task,question,options:copy(options),observationPoints:points,sourceCircuitPreserved:false};
+ l.pedagogyReview={...l.pedagogyReview,componentIds:p.components.map(c=>c.typeId),sourceCircuitPreserved:false,visualAcceptance:false,simulationAcceptance:false,wazInputRepair:'connected-2-3'};
+}
 L._nextBatchI=true;
 })(typeof window==='undefined'?globalThis:window);
