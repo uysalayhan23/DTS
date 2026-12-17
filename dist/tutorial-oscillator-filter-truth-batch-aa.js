@@ -377,7 +377,7 @@ for(const [suffix,count,wires,status,question,options,why,guide,displayTitle] of
       !same(l.pedagogyReview,prior.review)||!same(l.project.components,prior.components)||
       !same(l.materials,prior.materials)||!same(l.quiz,prior.quiz)||
       !same(l.beginnerSteps,prior.guide)||l.explanation!==prior.explanation||l.summary!==prior.summary)
-      throw Error('Authored oscillator/filter concept changed '+id);
+      throw Error('Authored oscillator/filter concept changed '+id+'; differences='+JSON.stringify({title:l.title!==prior.title,review:!same(l.pedagogyReview,prior.review),components:!same(l.project.components,prior.components),materials:!same(l.materials,prior.materials),quiz:!same(l.quiz,prior.quiz),guide:!same(l.beginnerSteps,prior.guide),explanation:l.explanation!==prior.explanation,summary:l.summary!==prior.summary}));
    continue;
  }
  if(!l||l.topicId!=='oscillator-filter-apps'||l.project?.components?.length!==count||

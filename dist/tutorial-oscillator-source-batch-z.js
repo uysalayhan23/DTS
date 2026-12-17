@@ -414,7 +414,7 @@ for(const [suffix,title,wires,parts,question,options,why,steps] of lessons){
       !same(l.project.components.map(c=>[c.id,c.typeId,c.label]),prior.components)||
       !same(l.materials?.map(c=>[c.componentId,c.typeId,c.label]),prior.materials)||
       !same(l.quiz,prior.quiz)||!same(l.beginnerSteps,prior.guide))
-      throw Error('Authored oscillator concept changed '+id);
+      throw Error('Authored oscillator concept changed '+id+'; differences='+JSON.stringify({kind:l.kind!=='quiz',reference:l.project.referenceOnly!==true,batch:l.pedagogyReview?.batch!=='MIXED-ENGINEERING-CONCEPT-03',acceptance:(l.pedagogyReview.independentPedagogicalAcceptance??null)!==prior.acceptance,components:!same(l.project.components.map(c=>[c.id,c.typeId,c.label]),prior.components),materials:!same(l.materials?.map(c=>[c.componentId,c.typeId,c.label]),prior.materials),quiz:!same(l.quiz,prior.quiz),guide:!same(l.beginnerSteps,prior.guide)}));
    continue;
  }
  if(wires===0){

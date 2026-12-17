@@ -335,7 +335,7 @@ for(const s of specs){
       (s.n==='20'&&(!same(p.components.find(c=>c.id==='s1')?.sensing,prior.hall)||
         p.components.find(c=>c.id==='s1')?.outputType!==prior.output||
         p.components.find(c=>c.id==='g1')?.dcVoltage!==prior.voltage)))
-     throw Error('Authored sensor lesson changed '+id);
+     throw Error('Authored sensor lesson changed '+id+'; differences='+JSON.stringify({review:l.pedagogyReview?.[prior.review[0]]!==prior.review[1],components:!same(p.components.map(c=>[c.id,c.typeId,c.label]),prior.types),materials:!same(l.materials?.map(c=>[c.componentId,c.typeId,c.label]),prior.materials),wires:!same(p.wires.map(w=>w.from.c+'/'+w.from.p+'>'+w.to.c+'/'+w.to.p),prior.wires),quiz:!same(l.quiz,prior.quiz),guide:!same(l.beginnerSteps,prior.guide),hall:s.n==='20'&&!same(p.components.find(c=>c.id==='s1')?.sensing,prior.hall)}));
    list.push(id);
    continue;
  }

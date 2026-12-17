@@ -86,7 +86,7 @@ l.batch129Practice=freeze({version:"B129",scope:"ideal conceptual practice only"
  * SC469 is the original topic-review-batch-m START/STOP graph, retained only after exact source comparison. */
 (function(root,records,relay){'use strict';const L=root.DTSTutorialLessons;if(!L?.byId||L._ana771LateSourceReconciliation)return;
  const j=JSON.stringify,copy=x=>JSON.parse(j(x));
- for(const r of records){const l=L.byId[r.id];if(!l||(r.review&&j(l.pedagogyReview)!==j(r.review[0]))||(r.catalog&&j(l.project.components[0])!==j(r.catalog[0])))throw Error('ANA771 late review source changed '+r.id);}
+ for(const r of records){const l=L.byId[r.id];if(!l||(r.review&&j(l.pedagogyReview)!==j(r.review[0]))||(r.catalog&&j(l.project.components[0])!==j(r.catalog[0])))throw Error('ANA771 late review source changed '+r.id+'; differences='+JSON.stringify({missing:!l,review:!!(l&&r.review&&j(l.pedagogyReview)!==j(r.review[0])),catalog:!!(l&&r.catalog&&j(l.project.components[0])!==j(r.catalog[0]))}));}
  const l=L.byId[relay.id];if(!l||!Object.entries(relay.before).every(([k,v])=>j(l[k])===j(v)))throw Error('ANA771 SC469 exact reference source changed');
  for(const r of records){const l=L.byId[r.id];if(r.review){l.pedagogyReview=copy(r.review[1]);if(l.kind==='quiz'&&(l.pedagogyReview.mq07OpticalScope||l.pedagogyReview.mq07ActiveRfScope)&&!l.beginnerSteps.some(s=>s.includes('PASS verme')))l.beginnerSteps=[...l.beginnerSteps.slice(0,-1),l.beginnerSteps.at(-1)+' Dinamik ölçüm ve fiziksel doğrulama olmadan PASS verme.'];}if(r.catalog)l.project.components[0]=copy(r.catalog[1]);}
  // Keep the complete earlier concept and its B54 teaching unchanged, separately from the wired exercise.
