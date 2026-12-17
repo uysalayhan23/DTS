@@ -1,0 +1,145 @@
+name: ANA836 pinned candidate acceptance (one-time)
+on:
+  push:
+    branches: [ana830-kabul]
+    paths:
+      - '.github/workflows/ana836-candidate-acceptance-once.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ana836-pinned-candidate
+  cancel-in-progress: false
+env:
+  CANDIDATE: 0cb4fdc8d2d83d012a36d86ce5bd80ac8078bc05
+jobs:
+  source-regression-package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 0cb4fdc8d2d83d012a36d86ce5bd80ac8078bc05
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify pinned candidate and unmodified protected sources
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$CANDIDATE"
+          test "$(git rev-parse HEAD^{tree})" = "a7ac8b2417413bfbbc8c34813df12810ced70519"
+          git diff --exit-code d01359ca03f1f7f85473f3dd1f932f5e06e26703 HEAD -- docs/dts-integration/PROTOCOL.md .github/workflows/check.yml
+          echo "Candidate SHA and tree verified."
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Immutable integrity hashes (without legacy branch allowlist)
+        shell: bash
+        run: |
+          set -euo pipefail
+          node scripts/check-v11920-integrity.cjs
+      - name: Source syntax and dependencies
+        shell: bash
+        run: |
+          mkdir -p build
+          node scripts/check.cjs 2>&1 | tee build/ana836-check.log
+      - name: Master quality and lesson acceptance
+        shell: bash
+        run: |
+          set -o pipefail
+          node scripts/quality-gates-v11920.cjs 2>&1 | tee build/ana836-quality.log
+          node scripts/lesson-acceptance-gate.cjs 2>&1 | tee build/ana836-lesson.log
+      - name: Complete regression
+        shell: bash
+        run: |
+          set -o pipefail
+          node scripts/run-tests.cjs 2>&1 | tee build/ana836-regression.log
+      - name: Chromium visual smoke
+        shell: bash
+        run: node scripts/browser-visual-v11920.cjs
+      - name: Windows ZIP CRC, extracted SHA256 and manifest
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 scripts/package.py --output build/ANA836_Windows_CANDIDATE.zip
+          cd build
+          sha256sum -c ANA836_Windows_CANDIDATE.sha256
+          python3 -m zipfile -t ANA836_Windows_CANDIDATE.zip
+          python3 - <<'PY'
+          import hashlib,json,pathlib,zipfile
+          d=pathlib.Path('.'); p=d/'ANA836_Windows_CANDIDATE.zip'
+          m=json.loads((d/'ANA836_Windows_CANDIDATE.json').read_text())
+          assert hashlib.sha256(p.read_bytes()).hexdigest()==m['sha256']
+          assert m['crc']=='passed' and m['extractedFileHashes']=='passed'
+          with zipfile.ZipFile(p) as z:
+              assert z.testzip() is None
+              assert len(z.namelist())==m['files']
+          print('ANA836 ZIP CRC, SHA256, file count PASS')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ANA836-source-regression-and-package
+          path: |
+            build/
+          if-no-files-found: warn
+          retention-days: 30
+
+  windows-edge-cgi:
+    needs: source-regression-package
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 0cb4fdc8d2d83d012a36d86ce5bd80ac8078bc05
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: ANA836-source-regression-and-package
+          path: package
+      - name: Verify ZIP and extracted file SHA256 on Windows
+        shell: pwsh
+        run: |
+          $ErrorActionPreference='Stop'
+          $zip='package/ANA836_Windows_CANDIDATE.zip'
+          $manifest=Get-Content package/ANA836_Windows_CANDIDATE.json -Raw | ConvertFrom-Json
+          if((Get-FileHash $zip -Algorithm SHA256).Hash.ToLowerInvariant() -ne $manifest.sha256){throw 'ZIP SHA256 mismatch'}
+          Expand-Archive $zip -DestinationPath product
+          foreach($entry in $manifest.entries){
+            $p=Join-Path product/Devre_Tasarim_Studyosu $entry.path
+            if((Get-Item $p).Length -ne $entry.bytes){throw "File size mismatch: $p"}
+            if((Get-FileHash $p -Algorithm SHA256).Hash.ToLowerInvariant() -ne $entry.sha256){throw "File SHA256 mismatch: $p"}
+          }
+          if(@(Get-ChildItem product/Devre_Tasarim_Studyosu -File -Recurse).Count -ne $manifest.files){throw 'Extracted file count mismatch'}
+      - name: Native Windows launcher
+        shell: cmd
+        run: |
+          set DTS_LAUNCHER_TEST=1
+          call product\Devre_Tasarim_Studyosu\BASLAT.bat
+          if errorlevel 1 exit /b 1
+      - name: Install QA browser dependency on runner only
+        shell: pwsh
+        run: |
+          cd qa/ana769
+          npm install --no-audit --no-fund --ignore-scripts --no-save --no-package-lock playwright@1.51.1
+      - name: Offline Edge and K4 CGI functional checks
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force evidence/edge | Out-Null
+          cd qa/ana769
+          node edge.cjs ../../product/Devre_Tasarim_Studyosu ../../evidence/edge
+      - name: Native Windows picker and save checks
+        if: always()
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force evidence/native | Out-Null
+          cd qa/ana769
+          node native.cjs ../../product/Devre_Tasarim_Studyosu ../../evidence/native
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ANA836-Windows-Edge-CGI-evidence
+          path: evidence/
+          if-no-files-found: warn
+          retention-days: 30
