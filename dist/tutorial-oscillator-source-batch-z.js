@@ -405,14 +405,14 @@ for(const [suffix,title,wires,parts,question,options,why,steps] of lessons){
   }
 };
  const prior=authored[suffix];
- if(prior&&suffix==='01'){
+ if(prior&&['01','02','03','04','05'].includes(suffix)){
    // Repair the source-specific Colpitts concept; never promote it to a live circuit.
    if(l.kind!=='quiz'||l.project.referenceOnly!==true||
       l.project.wires.length!==0||l.steps.length!==0||
       l.project.components.length!==prior.components.length)
-     throw Error('ANA829 oscillator topology changed '+id);
+     throw Error('ANA840 oscillator topology changed '+id);
    l.project.components.forEach((c,i)=>{
-     if(c.id!==prior.components[i][0])throw Error('ANA829 oscillator identity changed '+id);
+     if(c.id!==prior.components[i][0])throw Error('ANA840 oscillator identity changed '+id);
      c.typeId=prior.components[i][1];c.label=prior.components[i][2];
    });
    l.materials=prior.materials.map(([componentId,typeId,label])=>({componentId,typeId,label}));
