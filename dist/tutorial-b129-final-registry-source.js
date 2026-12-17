@@ -88,7 +88,7 @@ l.batch129Practice=freeze({version:"B129",scope:"ideal conceptual practice only"
  const j=JSON.stringify,copy=x=>JSON.parse(j(x));
  for(const r of records){
    const l=L.byId[r.id];
-   if(r.id==='electronic-component-basics-outline-029'&&l&&r.review&&
+   if(['electronic-component-basics-outline-029','electronic-component-basics-outline-030'].includes(r.id)&&l&&r.review&&
       (j(l.pedagogyReview)===j(r.review[1])||(l.pedagogyReview?.batch===undefined&&j(l.pedagogyReview)===j(Object.fromEntries(Object.entries(r.review[1]).filter(([k])=>k!=='batch')))))){
      // Recover the known SC468 review only from the exact historical MQ07 preimage.
      l.pedagogyReview=copy(r.review[0]);
