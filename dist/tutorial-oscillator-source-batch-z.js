@@ -405,6 +405,23 @@ for(const [suffix,title,wires,parts,question,options,why,steps] of lessons){
   }
 };
  const prior=authored[suffix];
+ if(prior&&suffix==='01'){
+   // Repair the source-specific Colpitts concept; never promote it to a live circuit.
+   if(l.kind!=='quiz'||l.project.referenceOnly!==true||
+      l.project.wires.length!==0||l.steps.length!==0||
+      l.project.components.length!==prior.components.length)
+     throw Error('ANA829 oscillator topology changed '+id);
+   l.project.components.forEach((c,i)=>{
+     if(c.id!==prior.components[i][0])throw Error('ANA829 oscillator identity changed '+id);
+     c.typeId=prior.components[i][1];c.label=prior.components[i][2];
+   });
+   l.materials=JSON.parse(JSON.stringify(prior.materials));
+   l.quiz=JSON.parse(JSON.stringify(prior.quiz));
+   l.beginnerSteps=[...prior.guide];
+   l.pedagogyReview={...l.pedagogyReview,batch:'MIXED-ENGINEERING-CONCEPT-03',
+     physicalAcceptance:false,windowsVisualAcceptance:false};
+   if(prior.acceptance===null)delete l.pedagogyReview.independentPedagogicalAcceptance;
+ }
  if(prior){
    const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
    if(l.kind!=='quiz'||l.project.referenceOnly!==true||

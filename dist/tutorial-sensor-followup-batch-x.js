@@ -325,6 +325,20 @@ for(const s of specs){
   }
 };
  const prior=authored[s.n];
+ if(prior&&s.n==='17'){
+   // Restore the already-authored, unwired sensor concept without altering the circuit.
+   if(l.kind!=='quiz'||p.referenceOnly!==true||p.wires.length!==0||
+      p.components.length!==prior.types.length||l.steps.length!==0)
+     throw Error('ANA829 sensor topology changed '+id);
+   p.components.forEach((c,i)=>{
+     if(c.id!==prior.types[i][0])throw Error('ANA829 sensor component identity changed '+id);
+     c.typeId=prior.types[i][1];c.label=prior.types[i][2];
+   });
+   l.materials=JSON.parse(JSON.stringify(prior.materials));
+   l.quiz=JSON.parse(JSON.stringify(prior.quiz));
+   l.beginnerSteps=[...prior.guide];
+   l.pedagogyReview={...l.pedagogyReview,[prior.review[0]]:prior.review[1]};
+ }
  if(prior){
    const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
    if(l.pedagogyReview?.[prior.review[0]]!==prior.review[1]||

@@ -369,6 +369,20 @@ for(const [suffix,count,wires,status,question,options,why,guide,displayTitle] of
   }
 };
  const prior=authored[suffix];
+ if(prior&&suffix==='11'){
+   // Restore the Miller conceptual card, retaining its zero-wire source identity.
+   if(!l||l.kind!=='quiz'||l.topicId!=='oscillator-filter-apps'||
+      l.project?.referenceOnly!==true||l.project.wires.length!==0||
+      l.steps.length!==0||l.project.components.length!==prior.components.length)
+     throw Error('ANA829 Miller topology changed '+id);
+   l.title=prior.title;
+   l.project.components=JSON.parse(JSON.stringify(prior.components));
+   l.materials=JSON.parse(JSON.stringify(prior.materials));
+   l.quiz=JSON.parse(JSON.stringify(prior.quiz));
+   l.beginnerSteps=[...prior.guide];
+   l.pedagogyReview=JSON.parse(JSON.stringify(prior.review));
+   l.explanation=prior.explanation;l.summary=prior.summary;
+ }
  if(prior){
    const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
    if(!l||l.topicId!=='oscillator-filter-apps'||l.title!==prior.title||l.kind!=='quiz'||
