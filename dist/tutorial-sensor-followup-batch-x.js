@@ -339,6 +339,28 @@ for(const s of specs){
    l.beginnerSteps=[...prior.guide];
    l.pedagogyReview={...l.pedagogyReview,[prior.review[0]]:prior.review[1]};
  }
+ if(prior&&s.n==='20'){
+   // Restore authored Hall measurement behavior, preserving the actual seven wired nets.
+   const net=c=>c.from.c+'/'+c.from.p+'>'+c.to.c+'/'+c.to.p;
+   if(l.kind!=='wiring'||p.components.length!==prior.types.length||
+      p.wires.length!==prior.wires.length||
+      JSON.stringify(p.wires.map(net))!==JSON.stringify(prior.wires))
+     throw Error('ANA839 Hall wired topology changed '+id);
+   p.components.forEach((c,i)=>{
+     if(c.id!==prior.types[i][0])throw Error('ANA839 Hall identity changed '+id);
+     c.typeId=prior.types[i][1];c.label=prior.types[i][2];
+   });
+   l.materials=prior.materials.map(([componentId,typeId,label])=>({componentId,typeId,label}));
+   l.quiz=JSON.parse(JSON.stringify(prior.quiz));
+   l.beginnerSteps=[...prior.guide];
+   l.pedagogyReview={...l.pedagogyReview,[prior.review[0]]:prior.review[1]};
+   const hall=p.components.find(c=>c.id==='s1');
+   const supply=p.components.find(c=>c.id==='g1');
+   if(!hall||!supply)throw Error('ANA839 Hall physical components missing '+id);
+   hall.sensing=JSON.parse(JSON.stringify(prior.hall));
+   hall.outputType=prior.output;
+   supply.dcVoltage=prior.voltage;
+ }
  if(prior){
    const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
    if(l.pedagogyReview?.[prior.review[0]]!==prior.review[1]||
