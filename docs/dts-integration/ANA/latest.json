@@ -163,7 +163,7 @@
     "notPublished": true
   },
   "history": "docs/dts-integration/ANA/history/e063cdb361568395e36cb2459b111a60dc64314f.json",
-  "next": "Review full regression and resolve actual failing source and explicit historical policy conflict; authorized Actions only after permission.",
+  "next": "Repair real full-regression source failures; explicit branch policy decision and authorized Actions/Windows package acceptance before release.",
   "deltaCount": 5,
   "base": {
     "commit": "9aef4d18cc50658548844fa9416f73ebcba7d9e1",
@@ -6609,8 +6609,19 @@
       "lessonEvidenceGate": "PASS",
       "lockDocsUnchanged": true,
       "policy": "Historical branch requirement fails on only active main",
-      "full": "IN_PROGRESS; no PASS",
-      "rejectedIntermediate": "76b8f9fa11eb3ddcea332b7fee56e0063fd65b0a (early placement blocked source chain; not delivered)"
+      "full": {
+        "result": "FAIL",
+        "tests": 9587,
+        "pass": 9146,
+        "fail": 440,
+        "skip": 1,
+        "exit": 1,
+        "evidencePath": "docs/dts-integration/ANA/carriers/e063cdb361568395e36cb2459b111a60dc64314f/full-regression.json",
+        "evidenceBlob": "e01e44c6f07083d97252f20619f032d562d44dd4"
+      },
+      "rejectedIntermediate": "76b8f9fa11eb3ddcea332b7fee56e0063fd65b0a (early placement blocked source chain; not delivered)",
+      "SC469Native": "7/7",
+      "lockIntegrity": "4/4 docs + 8/8 fixed infrastructure PASS"
     },
     "lanes": {
       "LAB": {
@@ -6642,7 +6653,7 @@
     "status": "BUTUNLESIK_ADAY",
     "release": "BLOCKED",
     "open": [
-      "original full regression",
+      "440 full-regression failures",
       "historical branch gate",
       "new Windows/Edge/native/CGI acceptance",
       "active runtime publication"

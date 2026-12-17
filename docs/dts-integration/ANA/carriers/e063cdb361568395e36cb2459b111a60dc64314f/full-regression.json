@@ -1,0 +1,48 @@
+{
+  "schema": "dts-ana-full-regression-v1",
+  "candidate": {
+    "commit": "e063cdb361568395e36cb2459b111a60dc64314f",
+    "tree": "7f71bd1b745d3caceaac41705cbb379ebe60d2fb",
+    "parent": "d529146e11e458c14c7aec44cf1ecdc327884909"
+  },
+  "command": "node scripts/run-tests.cjs",
+  "node": "v24.24.0",
+  "result": "FAIL",
+  "tests": 9587,
+  "pass": 9146,
+  "fail": 440,
+  "skip": 1,
+  "cancelled": 0,
+  "exit": 1,
+  "durationMs": 421040.96798,
+  "tap": {
+    "path": "docs/dts-integration/ANA/carriers/e063cdb361568395e36cb2459b111a60dc64314f/full-regression.tap.gz",
+    "blob": "2c9c7707eb853038675afd212b0cf4e000438314",
+    "uncompressedSha256": "dc66ba9a3cbbfc3513ff14d4b4e52d50c1a13a9ebbe3f4c5e7fe8c8c4876e1a8",
+    "compressedSha256": "88dd854851dfbd21b765080a2e0590c112e5353b592ba0f413c1be2e4db3c20d"
+  },
+  "targeted": {
+    "opening": 1656,
+    "clones": 1656,
+    "methods": 942,
+    "unchanged": 1631,
+    "newSpecific": "41/41",
+    "referenceAndOpening": "79/79",
+    "SC469Native": "7/7",
+    "check": "PASS",
+    "lessonEvidenceGate": "PASS",
+    "lockedDocs": "4/4 PASS",
+    "lockedInfrastructure": "8/8 PASS",
+    "branchGate": "FAIL historic v1.19.20 vs main"
+  },
+  "notAccepted": [
+    "full regression",
+    "legacy branch policy",
+    "new Windows/Edge/Windows native/CGI",
+    "release"
+  ],
+  "decisions": [
+    "Retained four intentional REVIEW_UNACTIVATED wired filter variants; canonical concepts remain reference-only and exact guarded; historical wired-expectation tests fail.",
+    "No runtime publication; no Actions without explicit authorization."
+  ]
+}
