@@ -1,0 +1,9 @@
+const test=require('node:test'),a=require('node:assert/strict'),M=require('../dist/sensor-lab-sen14-model.js');
+test('width/speed and both symmetric delay edges',()=>{const x=M.conveyor({width:30,speed:2,delay:4,scan:20});a.equal(x.duration,15);a.equal(x.rise,104);a.equal(x.fall,119);a.equal(x.hits,0);});
+test('same pulse can be detected by changing PLC phase',()=>{const x=M.conveyor({width:30,speed:2,delay:4,scan:20,phase:10});a.equal(x.hits,1);a.equal(x.captured,true);a.equal(x.probability,.75);});
+test('pulse at or below response delay suppressed',()=>{for(const width of [5,10]){const x=M.conveyor({width,speed:1,delay:10});a.equal(x.valid,false);a.equal(x.hits,0);a.equal(x.rise,null);}});
+test('half-open sample interval, scan guarantee and phases',()=>{for(let phase=0;phase<20;phase++){const x=M.conveyor({width:20,speed:1,delay:0,scan:20,phase});a.equal(x.guaranteed,true);a.equal(x.hits,1);}const x=M.conveyor({width:20,speed:1,delay:0,scan:20});a.equal(x.samples.find(p=>p.t===120).high,false);});
+test('reject invalid scan, phase and non-finite',()=>{for(const p of [{scan:0},{phase:20},{width:NaN},{speed:0}])a.throws(()=>M.conveyor(p));});
+test('echo travel, temperature compensation and sign of error',()=>{const x=M.ultrasonic({distance:100,temp:20});a.ok(Math.abs(x.flight-2000/343.42)<1e-9);a.ok(Math.abs(x.reading-100)<1e-9);const hot=M.ultrasonic({distance:100,temp:50,compensated:false});a.ok(hot.error<0);const cold=M.ultrasonic({distance:100,temp:-10,compensated:false});a.ok(cold.error>0);});
+test('blind zone and absent echo produce no invented measurement',()=>{for(const p of [{distance:10},{echo:false}]){const x=M.ultrasonic(p);a.equal(x.valid,false);a.equal(x.reading,null);a.equal(x.error,null);}a.equal(M.ultrasonic({distance:15}).valid,true);});
+test('ultrasonic invalid parameter rejection',()=>{a.throws(()=>M.ultrasonic({distance:-1}));a.throws(()=>M.ultrasonic({temp:Infinity}));a.throws(()=>M.ultrasonic({echo:1}));});

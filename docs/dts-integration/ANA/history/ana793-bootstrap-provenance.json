@@ -1,0 +1,39 @@
+{
+  "batch": "ANA793",
+  "base": "7263c9bb6fd8dcca6905ca31c5b2b5f1ffd00789",
+  "release": "blocked",
+  "checksExecuted": false,
+  "reviewed": [
+    {
+      "path": "dist/tutorial-bootstrap.js",
+      "anaSha": "56ff4fd5a36deaf181c5960bc560599a1d02bc58",
+      "tutorialSha": "4a43cc4d9c518b0df808606492c7ef66cda85c4e",
+      "decision": "preserve_ANA",
+      "differences": [
+        {
+          "line": 32,
+          "ana": "  await load('tutorial-mode.js?v=ana-c7ef0baca98b');",
+          "tutorial": "  await load('tutorial-mode.js?v=20261216-b129-2');"
+        }
+      ],
+      "reason": "Only cache-busting identifier differs; ANA version matches its guarded tutorial-mode source and refuses stale cache. Overwriting with TUTORIAL identifier risks mismatched script reuse."
+    }
+  ],
+  "retained": [
+    "tests/security-access-fire-live-ownership.test.cjs",
+    "dist/tutorial-practice-guide-batch-n.js"
+  ],
+  "remainingShaConflicts": {
+    "SEN": 0,
+    "SEC": 3,
+    "TUTORIAL": 6
+  },
+  "acceptance": {
+    "regression": false,
+    "windows": false,
+    "edge": false,
+    "native": false,
+    "cgi": false,
+    "zip": false
+  }
+}

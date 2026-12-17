@@ -1,0 +1,17 @@
+const test=require('node:test'),a=require('node:assert/strict'),M=require('../dist/sensor-lab-sen14r11-model.js');
+const near=(x,y,tol=1e-8)=>a.ok(Math.abs(x-y)<tol,`${x} vs ${y}`);
+test('NIST Type K reference values -100, 0, 100, 200, 500 C',()=>{for(const [t,mv] of [[-100,-3.554],[0,0],[100,4.096],[200,8.138],[500,20.644]])near(M.emf(t),mv,.0006);});
+test('Type K inversion across both ranges',()=>{for(const t of [-100,-70,-.01,0,25,100,400,500])near(M.inv(M.emf(t)),t,1e-6);});
+test('reject invalid emf and temperature',()=>{a.equal(M.inv(null),null);a.equal(M.inv(100),null);a.equal(M.emf(501),null);});
+test('2 wire measured includes both cable resistances',()=>{const r=M.R(100),x=M.electrical(r,{mode:'current2',a:2,b:3,exc:2});near(x.estimate,r+5);near(x.signal,2*(r+5));});
+test('3 wire matched compensation and shared return',()=>{const r=M.R(100),x=M.electrical(r,{mode:'current3',a:2,b:10,c:2,exc:2});near(x.estimate,r);near(x.returnI,4);near(x.need,(2*(r+2)+4*10)/1000);});
+test('3 wire unequal compensation signed error',()=>{const r=M.R(100),x=M.electrical(r,{mode:'current3',a:2,b:10,c:4});near(x.estimate,r-2);a.ok(x.read<100);});
+test('Kelvin suppresses ideal sense lead drop',()=>{let x=M.electrical(M.R(80),{mode:'kelvin',a:20,b:20,c:20,exc:5});near(x.read,80);});
+test('2 wire Wheatstone exact divider and inverse',()=>{let x=M.electrical(100,{mode:'bridge2',a:2,b:3,bridge:1});near(x.signal,(105/205-.5)*1000);near(x.estimate,105);});
+test('3 wire bridge balanced only at balance point for matched wires',()=>{near(M.electrical(100,{mode:'bridge3',a:5,b:5}).estimate,100);near(M.electrical(140,{mode:'bridge3',a:5,b:5}).estimate,100*145/105);});
+test('thermal rise increases with excitation and time',()=>{let a1=M.rtd({mode:'kelvin',exc:1}),a2=M.rtd({mode:'kelvin',exc:4});near(a1[0].temp,100);a.ok(a1.at(-1).temp>100);a.ok(a2.at(-1).temp>a1.at(-1).temp*1.001);near(a2.at(-1).temp-100,.5*a2.at(-1).power,.01);});
+test('open RTD has no heat and no reading',()=>{let x=M.rtd({open:true}).at(-1);near(x.temp,100);near(x.power,0);a.equal(x.read,null);a.equal(x.signal,null);});
+test('exceed current source compliance rejected',()=>{let x=M.electrical(1000,{mode:'kelvin',exc:5,a:10,b:10});a.equal(x.valid,false);a.equal(x.read,null);});
+test('CJC stable recovers actual hot junction',()=>{const x=M.tc({hot:200,cold:25}).at(-1);near(x.read,200,1e-6);near(x.raw,M.emf(200)-M.emf(25));});
+test('CJC thermal lag recovers gradually and no CJC remains biased',()=>{let x=M.tc({hot:200,cold:65,tau:2}),y=M.tc({hot:200,cold:65,tau:2,cjc:false});a.ok(x[40].read<170);near(x.at(-1).read,200,.01);a.ok(y.at(-1).read<150);});
+test('open thermocouple invalid, reverse can misread or outside range',()=>{let x=M.tc({open:true}).at(-1);a.equal(x.raw,null);a.equal(x.read,null);let y=M.tc({hot:200,cold:25,reverse:true}).at(-1);a.equal(y.read,null);let z=M.tc({hot:40,cold:25,reverse:true}).at(-1);a.ok(z.read<25);});
