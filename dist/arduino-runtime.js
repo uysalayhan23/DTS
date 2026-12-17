@@ -48,8 +48,19 @@
   const sc147Project=project=>['sensor-analog-apps-src-05','sensor-analog-apps-outline-030','electronic-component-basics-outline-027'].includes(project?.tutorialLesson?.id);
   const reedLesson=project=>["sensor-analog-apps-src-06","sensor-analog-apps-outline-036","sensor-analog-apps-outline-038"].includes(project?.tutorialLesson?.id);
   const pirLesson=project=>project?.tutorialLesson?.id==="sensor-analog-apps-outline-135";
+  const flameLesson=p=>p?.tutorialLesson?.id==='sensor-analog-apps-outline-136';
+  function updateFlame(project,byId,g,b){
+    const s=project.components.find(c=>c.id==='flame'&&c.typeId==='arduino-flame'&&c.tutorialFlameModel==='joy-it-inverted-v1'),ps=project.components.find(c=>c.id==='ps'&&c.typeId==='arduino-bench-supply');
+    const net=(c,p)=>g.find(key(c.id,p)),pos=net(b,'5V'),neg=net(b,'GND'),a=net(b,'A0'),d=net(b,'D2');
+    const powered=!!(s&&ps&&Number(ps.dcVoltage)===5&&pos!==neg&&net(ps,'P')===pos&&net(ps,'M')===neg&&net(s,'VCC')===pos&&net(s,'GND')===neg);
+    const exclusive=(pin,sp)=>{const xs=attached(project,byId,g,b,pin);return xs.length===1&&xs[0].c===s&&xs[0].p===sp};
+    const separated=new Set([pos,neg,a,d]).size===4,ao=!!(powered&&separated&&net(s,'AO')===a&&exclusive('A0','AO')),di=!!(powered&&separated&&net(s,'DO')===d&&exclusive('D2','DO'));
+    b._flameInput={powered,ao,di,valid:ao&&di};
+    if(s){const adc=s.flamePresent===true?80:900;s._flamePowered=powered;s._flameADC=powered?adc:null;s._flameDO=powered?Number(adc<500):null;s._active=powered&&s._flameDO===1;}
+    return b._flameInput.valid;
+  }
   function graph(project,byId){const parent=new Map(),find=x=>{if(!parent.has(x))parent.set(x,x);let y=x;while(parent.get(y)!==y)y=parent.get(y);while(parent.get(x)!==x){const n=parent.get(x);parent.set(x,y);x=n}return y},join=(a,b)=>{a=find(a);b=find(b);if(a!==b)parent.set(a,b)},ep=r=>r?.j?jkey(r.j):key(r?.c,r?.p);for(const c of project.components)for(const p of byId[c.typeId]?.pins||[])find(key(c.id,p.id));for(const j of project.junctions||[])find(jkey(j.id));for(const w of project.wires||[]){
- if(sc147Project(project)||reedLesson(project)||pirLesson(project)){
+ if(sc147Project(project)||reedLesson(project)||pirLesson(project)||flameLesson(project)){
   // Do not electrically join phantom or purely mechanical endpoints.
   const valid=r=>r?.j?(project.junctions||[]).filter(j=>j.id===r.j).length===1:
    project.components.filter(c=>c.id===r?.c).length===1&&
@@ -508,6 +519,10 @@
       c._pirInputValid=valid;
       if(!valid){if(c._arduinoRuntime)c._arduinoRuntime.outputs.D13=0;c._arduinoError='PIR sanal besleme veya D2 bağlantısı geçersiz';return {active:false,error:c._arduinoError};}
       if(c._arduinoError==='PIR sanal besleme veya D2 bağlantısı geçersiz')c._arduinoError='';
+    }
+    if(flameLesson(project)&&c.id==='board'){
+      if(!updateFlame(project,byId,g,c)){if(c._arduinoRuntime)c._arduinoRuntime.outputs.D13=0;delete c._arduinoRuntime; c._arduinoPins={D13:0};c._arduinoConsole='ÖLÇÜM GEÇERSİZ';c._arduinoStatus='HATA';c._arduinoError='KY-026 besleme, AO veya DO bağlantısı geçersiz';return {active:false,error:c._arduinoError};}
+      if(c._arduinoError==='KY-026 besleme, AO veya DO bağlantısı geçersiz')c._arduinoError='';
     }
     const ir=scIrInput(project,byId,g,c);
     if(ir&&!ir.valid){
