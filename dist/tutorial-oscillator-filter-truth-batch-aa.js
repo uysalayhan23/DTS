@@ -53,6 +53,333 @@ const specs=[
 ];
 for(const [suffix,count,wires,status,question,options,why,guide,displayTitle] of specs){
  const id='oscillator-filter-apps-src-'+suffix,l=L.byId[id];
+ // Preserve previously authored concept cards; do not infer a wired or accepted circuit.
+ const authored={
+  "11": {
+    "title": "Miller devresi",
+    "components": [
+      {
+        "id": "pg0",
+        "typeId": "lm358p-dip8",
+        "x": 100,
+        "y": 170,
+        "rotation": 0,
+        "ref": "X1",
+        "label": "Yükselteç / karşılaştırıcı bloğu",
+        "state": false,
+        "address": "",
+        "note": "",
+        "realElectronicsReplacement": true
+      },
+      {
+        "id": "pg1",
+        "typeId": "resistor",
+        "x": 330,
+        "y": 170,
+        "rotation": 0,
+        "ref": "X2",
+        "label": "Direnç",
+        "state": false,
+        "address": "",
+        "note": ""
+      },
+      {
+        "id": "pg2",
+        "typeId": "capacitor",
+        "x": 560,
+        "y": 170,
+        "rotation": 0,
+        "ref": "X3",
+        "label": "Kondansatör",
+        "state": false,
+        "address": "",
+        "note": ""
+      }
+    ],
+    "materials": [
+      {
+        "componentId": "pg0",
+        "typeId": "lm358p-dip8",
+        "label": "Yükselteç / karşılaştırıcı bloğu",
+        "why": "Bu eleman ders başlığındaki gerçek işlevi doğrudan göstermek için seçildi."
+      },
+      {
+        "componentId": "pg1",
+        "typeId": "resistor",
+        "label": "Direnç",
+        "why": "Akıma karşı direnç oluşturur; Ohm Kanunu ve dirençli devrelerin temel elemanıdır."
+      },
+      {
+        "componentId": "pg2",
+        "typeId": "capacitor",
+        "label": "Kondansatör",
+        "why": "Elektrik yükü depolar; simülasyonda i=C·dv/dt bağıntısına göre şarj/deşarj olur ve AC devrede kapasitif reaktans oluşturur."
+      }
+    ],
+    "quiz": {
+      "question": "Miller devresindeki geri besleme kapasitesi giriş kapasitesini nasıl etkileyebilir?",
+      "options": [
+        "Her zaman sıfırlar",
+        "Her zaman aynı bırakır",
+        "Kazanca bağlı olarak görünür kapasiteyi değiştirebilir"
+      ],
+      "answer": 2,
+      "why": "Miller eşdeğeri iki düğüm arasındaki kapasite ve gerilim ilişkisine bağlıdır."
+    },
+    "guide": [
+      "Başlığı ve gösterilen temsili malzemeleri incele.",
+      "Miller devresindeki geri besleme kapasitesi giriş kapasitesini nasıl etkileyebilir?",
+      "Yanıtını gerekçesiyle karşılaştır; gerçek devre veya ölçüm doğrulaması ayrı çalışmadır."
+    ],
+    "review": {
+      "version": "v1.19.0-pedagogy10",
+      "reviewed": true,
+      "title": "Miller devresi",
+      "componentIds": [
+        "lm358p-dip8",
+        "resistor",
+        "capacitor"
+      ],
+      "noSubstitute": true,
+      "batch": "MIXED-ENGINEERING-CONCEPT-03",
+      "physicalAcceptance": false,
+      "windowsVisualAcceptance": false
+    },
+    "explanation": "Miller eşdeğeri iki düğüm arasındaki kapasite ve gerilim ilişkisine bağlıdır. Bu bağlantısız kavram panosudur; gösterilen malzemeler temsili olabilir, enerji verilmez ve canlı simülasyon yapılmaz.",
+    "summary": "Miller eşdeğeri iki düğüm arasındaki kapasite ve gerilim ilişkisine bağlıdır."
+  },
+  "12": {
+    "title": "Boot strap devresi",
+    "components": [
+      {
+        "id": "pg0",
+        "typeId": "arduino-bd139",
+        "x": 100,
+        "y": 170,
+        "rotation": 0,
+        "ref": "X1",
+        "label": "Transistör",
+        "state": false,
+        "address": "",
+        "note": ""
+      },
+      {
+        "id": "pg1",
+        "typeId": "resistor",
+        "x": 330,
+        "y": 170,
+        "rotation": 0,
+        "ref": "X2",
+        "label": "Direnç",
+        "state": false,
+        "address": "",
+        "note": ""
+      },
+      {
+        "id": "pg2",
+        "typeId": "capacitor",
+        "x": 560,
+        "y": 170,
+        "rotation": 0,
+        "ref": "X3",
+        "label": "Kondansatör",
+        "state": false,
+        "address": "",
+        "note": ""
+      }
+    ],
+    "materials": [
+      {
+        "componentId": "pg0",
+        "typeId": "arduino-bd139",
+        "label": "Transistör",
+        "why": "Gerçek NPN BJT’dir; beyz-emetör gerilimi yeterli olduğunda kolektör-emetör akım yolunu sürer."
+      },
+      {
+        "componentId": "pg1",
+        "typeId": "resistor",
+        "label": "Direnç",
+        "why": "Akıma karşı direnç oluşturur; Ohm Kanunu ve dirençli devrelerin temel elemanıdır."
+      },
+      {
+        "componentId": "pg2",
+        "typeId": "capacitor",
+        "label": "Kondansatör",
+        "why": "Elektrik yükü depolar; simülasyonda i=C·dv/dt bağıntısına göre şarj/deşarj olur ve AC devrede kapasitif reaktans oluşturur."
+      }
+    ],
+    "quiz": {
+      "question": "Bootstrap tekniğinde girişe benzer hareket eden düğüm ne sağlayabilir?",
+      "options": [
+        "İlgili eleman üzerindeki AC gerilim farkını azaltabilir",
+        "Daima yüksek güç üretir",
+        "Her durumda akımı iki katına çıkarır"
+      ],
+      "answer": 0,
+      "why": "Bootstrap uygun topolojide etkin empedansı artırabilir; gerçek bağlantı burada modellenmemiştir."
+    },
+    "guide": [
+      "Başlığı ve gösterilen temsili malzemeleri incele.",
+      "Bootstrap tekniğinde girişe benzer hareket eden düğüm ne sağlayabilir?",
+      "Yanıtını gerekçesiyle karşılaştır; gerçek devre veya ölçüm doğrulaması ayrı çalışmadır."
+    ],
+    "review": {
+      "version": "v1.19.0-pedagogy10",
+      "reviewed": true,
+      "title": "Boot strap devresi",
+      "componentIds": [
+        "arduino-bd139",
+        "resistor",
+        "capacitor"
+      ],
+      "noSubstitute": true,
+      "batch": "MIXED-ENGINEERING-CONCEPT-03",
+      "physicalAcceptance": false,
+      "windowsVisualAcceptance": false
+    },
+    "explanation": "Bootstrap uygun topolojide etkin empedansı artırabilir; gerçek bağlantı burada modellenmemiştir. Bu bağlantısız kavram panosudur; gösterilen malzemeler temsili olabilir, enerji verilmez ve canlı simülasyon yapılmaz.",
+    "summary": "Bootstrap uygun topolojide etkin empedansı artırabilir; gerçek bağlantı burada modellenmemiştir."
+  },
+  "22": {
+    "title": "FM verici",
+    "components": [
+      {
+        "id": "pg0",
+        "typeId": "tutorial-rf-transmitter",
+        "x": 100,
+        "y": 170,
+        "rotation": 0,
+        "ref": "X1",
+        "label": "FM verici bloğu",
+        "state": false,
+        "address": "",
+        "note": ""
+      },
+      {
+        "id": "pg1",
+        "typeId": "arduino-signal-generator",
+        "x": 330,
+        "y": 170,
+        "rotation": 0,
+        "ref": "X2",
+        "label": "Modülasyon / sinyal kaynağı",
+        "state": false,
+        "address": "",
+        "note": ""
+      }
+    ],
+    "materials": [
+      {
+        "componentId": "pg0",
+        "typeId": "tutorial-rf-transmitter",
+        "label": "FM verici bloğu",
+        "why": "Başlığın anlattığı gerçek eleman veya kavramı başka bir cihazla karıştırmadan doğrudan temsil eder."
+      },
+      {
+        "componentId": "pg1",
+        "typeId": "arduino-signal-generator",
+        "label": "Modülasyon / sinyal kaynağı",
+        "why": "Başlığın anlattığı gerçek eleman veya kavramı başka bir cihazla karıştırmadan doğrudan temsil eder."
+      }
+    ],
+    "quiz": {
+      "question": "FM taşıyıcı sapması ile taşıyıcı merkez frekansı aynı kavram mıdır?",
+      "options": [
+        "Evet, her zaman",
+        "Hayır, sapma merkez frekanstan değişimi ifade eder",
+        "Evet, sinyal düşükse"
+      ],
+      "answer": 1,
+      "why": "Modülasyon bilgiye bağlı frekans değişimi oluşturur; kavram panosu yayın yapmaz."
+    },
+    "guide": [
+      "Başlığı ve gösterilen temsili malzemeleri incele.",
+      "FM taşıyıcı sapması ile taşıyıcı merkez frekansı aynı kavram mıdır?",
+      "Yanıtını gerekçesiyle karşılaştır; gerçek devre veya ölçüm doğrulaması ayrı çalışmadır."
+    ],
+    "review": {
+      "version": "v1.19.0-pedagogy10",
+      "reviewed": true,
+      "title": "FM verici",
+      "componentIds": [
+        "tutorial-rf-transmitter",
+        "arduino-signal-generator"
+      ],
+      "noSubstitute": true,
+      "batch": "MIXED-ENGINEERING-CONCEPT-03",
+      "physicalAcceptance": false,
+      "windowsVisualAcceptance": false
+    },
+    "explanation": "Modülasyon bilgiye bağlı frekans değişimi oluşturur; kavram panosu yayın yapmaz. Bu bağlantısız kavram panosudur; gösterilen malzemeler temsili olabilir, enerji verilmez ve canlı simülasyon yapılmaz.",
+    "summary": "Modülasyon bilgiye bağlı frekans değişimi oluşturur; kavram panosu yayın yapmaz."
+  },
+  "23": {
+    "title": "FM alıcı",
+    "components": [
+      {
+        "id": "pg0",
+        "typeId": "tutorial-rf-receiver",
+        "x": 100,
+        "y": 170,
+        "rotation": 0,
+        "ref": "X1",
+        "label": "FM alıcı bloğu",
+        "state": false,
+        "address": "",
+        "note": ""
+      }
+    ],
+    "materials": [
+      {
+        "componentId": "pg0",
+        "typeId": "tutorial-rf-receiver",
+        "label": "FM alıcı bloğu",
+        "why": "Başlığın anlattığı gerçek eleman veya kavramı başka bir cihazla karıştırmadan doğrudan temsil eder."
+      }
+    ],
+    "quiz": {
+      "question": "FM alıcıda seçicilik hangi işlevi destekler?",
+      "options": [
+        "Her kanalı eşit toplamayı",
+        "Kablo kesitini ölçmeyi",
+        "İstenen kanalın diğerlerinden ayrılmasını"
+      ],
+      "answer": 2,
+      "why": "Alıcı frekans seçiciliği ve demodülasyonu ayrı işlevlerdir."
+    },
+    "guide": [
+      "Başlığı ve gösterilen temsili malzemeleri incele.",
+      "FM alıcıda seçicilik hangi işlevi destekler?",
+      "Yanıtını gerekçesiyle karşılaştır; gerçek devre veya ölçüm doğrulaması ayrı çalışmadır."
+    ],
+    "review": {
+      "version": "v1.19.0-pedagogy10",
+      "reviewed": true,
+      "title": "FM alıcı",
+      "componentIds": [
+        "tutorial-rf-receiver"
+      ],
+      "noSubstitute": true,
+      "batch": "MIXED-ENGINEERING-CONCEPT-03",
+      "physicalAcceptance": false,
+      "windowsVisualAcceptance": false
+    },
+    "explanation": "Alıcı frekans seçiciliği ve demodülasyonu ayrı işlevlerdir. Bu bağlantısız kavram panosudur; gösterilen malzemeler temsili olabilir, enerji verilmez ve canlı simülasyon yapılmaz.",
+    "summary": "Alıcı frekans seçiciliği ve demodülasyonu ayrı işlevlerdir."
+  }
+};
+ const prior=authored[suffix];
+ if(prior){
+   const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+   if(!l||l.topicId!=='oscillator-filter-apps'||l.title!==prior.title||l.kind!=='quiz'||
+      l.project?.referenceOnly!==true||l.project?.components?.length!==count||
+      l.project?.wires?.length!==0||l.steps?.length!==0||
+      !same(l.pedagogyReview,prior.review)||!same(l.project.components,prior.components)||
+      !same(l.materials,prior.materials)||!same(l.quiz,prior.quiz)||
+      !same(l.beginnerSteps,prior.guide)||l.explanation!==prior.explanation||l.summary!==prior.summary)
+      throw Error('Authored oscillator/filter concept changed '+id);
+   continue;
+ }
  if(!l||l.topicId!=='oscillator-filter-apps'||l.project?.components?.length!==count||
   l.project?.wires?.length!==wires||l.steps?.length!==wires||
   l.pedagogyReview?.titleTopologyStatus!==status)throw Error('Locked oscillator/filter source not matched '+id);
