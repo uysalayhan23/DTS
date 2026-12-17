@@ -30,7 +30,7 @@
     "readback": "Prior manifest preserved; new exact source carrier recorded"
   },
   "receivedIn": null,
-  "next": "ANA adopt cumulative four-path proposal, preserve previous sources, run exact new authorized full/native/CGI acceptance; no old result reuse.",
+  "next": "ANA adopt four-path proposal based on ANA771, run candidate-specific authorized Actions; original full regression, branch policy, native, CGI and release remain open.",
   "openGates": [
     "Native Node, browser DOM, file://, iframe, focus, storage, CGI Q1–Q4, full regression/check/gate/package/CRC NOT_RUN",
     "R13–R54 and RECOVERY R19/R20 only on new original access evidence",
@@ -193,12 +193,12 @@
   ],
   "offline": "No new dependencies, storage or navigation changes; test fixture only.",
   "anaIntegrationProposal": {
-    "path": "docs/dts-integration/LAB/proposals/bf94edae4b8c4c7eee8ff6dd3d1837adba69c8db/proposal.json",
-    "blob": "fb95db54b00c8fc2d0c41daf6d61045435530b4e",
+    "path": "docs/dts-integration/LAB/proposals/825b51ed326ea94d10634990dfbe4091f9efc0fe/proposal.json",
+    "blob": "21dd62dfe85e7d3b347f28dfcdb59d13454edd7d",
     "candidate": {
-      "commit": "bf94edae4b8c4c7eee8ff6dd3d1837adba69c8db",
-      "tree": "abd0ac7ac1b4d875633845a6fed654231e48a136",
-      "parent": "cc5559810f10c2e3092a937b51f1b59cc12e7629"
+      "commit": "825b51ed326ea94d10634990dfbe4091f9efc0fe",
+      "tree": "c45e0235cf247f01b692b0234a5fed65a3810ab9",
+      "parent": "65f5c5bf17af23c4ba0c5bb544a0683211427b4e"
     },
     "status": "READY_FOR_ANA_REVIEW"
   },
