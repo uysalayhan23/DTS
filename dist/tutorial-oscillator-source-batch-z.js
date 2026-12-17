@@ -415,7 +415,7 @@ for(const [suffix,title,wires,parts,question,options,why,steps] of lessons){
      if(c.id!==prior.components[i][0])throw Error('ANA829 oscillator identity changed '+id);
      c.typeId=prior.components[i][1];c.label=prior.components[i][2];
    });
-   l.materials=JSON.parse(JSON.stringify(prior.materials));
+   l.materials=prior.materials.map(([componentId,typeId,label])=>({componentId,typeId,label}));
    l.quiz=JSON.parse(JSON.stringify(prior.quiz));
    l.beginnerSteps=[...prior.guide];
    l.pedagogyReview={...l.pedagogyReview,batch:'MIXED-ENGINEERING-CONCEPT-03',

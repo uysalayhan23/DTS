@@ -334,7 +334,7 @@ for(const s of specs){
      if(c.id!==prior.types[i][0])throw Error('ANA829 sensor component identity changed '+id);
      c.typeId=prior.types[i][1];c.label=prior.types[i][2];
    });
-   l.materials=JSON.parse(JSON.stringify(prior.materials));
+   l.materials=prior.materials.map(([componentId,typeId,label])=>({componentId,typeId,label}));
    l.quiz=JSON.parse(JSON.stringify(prior.quiz));
    l.beginnerSteps=[...prior.guide];
    l.pedagogyReview={...l.pedagogyReview,[prior.review[0]]:prior.review[1]};
