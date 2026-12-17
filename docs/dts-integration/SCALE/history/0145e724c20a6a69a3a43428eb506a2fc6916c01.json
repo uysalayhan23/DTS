@@ -1,0 +1,75 @@
+{
+  "schema": "dts-lane-handoff-v1",
+  "lane": "SCALE",
+  "status": "ADAY",
+  "base": {
+    "commit": "b2c7d6534a0427d99fafa1db155d1d89fbbb820f",
+    "tree": "076cd1de72c66111366f3b4627f65e412ffe80f4"
+  },
+  "candidate": {
+    "commit": "0145e724c20a6a69a3a43428eb506a2fc6916c01",
+    "tree": "a353313494ec4b13b37c6de3bf2c726e303ef71f",
+    "parent": "abe2deb40d933bd0c7bf607327a33d216d8f3e34"
+  },
+  "previousCandidate": "abe2deb40d933bd0c7bf607327a33d216d8f3e34",
+  "previousHistory": "docs/dts-integration/SCALE/history/abe2deb40d933bd0c7bf607327a33d216d8f3e34.json",
+  "scope": "B248: actual dist/symbols.js correction for nonorthogonal rotations already rendered by SVG; terminal anchors, inverse pointer transforms and routing bounds now align with B247 audit. Nearest cardinal cable side with clockwise tie, valid orthogonal outputs exact; no new UI. 7324/7324 executed V8 checks, 540 placements across 12 normalized definitions, independent SVG transform formula and inverse, actual physical audit parity. Physical metadata byte-identical (714 metrics, 439 fan, 352+7 historical links); 19 carriers retained. Siemens-authored 5SL6116-7 datasheet copies (third-party hosts) confirm 18x90x76 and installation depth 70 mm. No native/full/production ZIP or real rendering acceptance.",
+  "features": [
+    {
+      "id": "SCALE-B248-ROTATION-TERMINAL-ROUTING-PARITY",
+      "count": 1
+    }
+  ],
+  "delta": {
+    "path": "docs/dts-integration/SCALE/carriers/0145e724c20a6a69a3a43428eb506a2fc6916c01/manifest.json",
+    "blob": "a45f1efc9d27b466861df07316aeb48915472d7d"
+  },
+  "incrementalDeltaCount": 1,
+  "preservation": {
+    "manifest": "docs/dts-integration/SCALE/carriers/0145e724c20a6a69a3a43428eb506a2fc6916c01/manifest.json",
+    "previousManifest": "docs/dts-integration/SCALE/carriers/abe2deb40d933bd0c7bf607327a33d216d8f3e34/manifest.json",
+    "scope": "19 cumulative entries, 18 unchanged and one superseded symbols source; prior history retained. B245 ancestry confirmed through B246 and B247. Historical anchors not all reread."
+  },
+  "tests": {
+    "targeted": {
+      "pass": 7324,
+      "total": 7324,
+      "placements": 540,
+      "method": "Executed V8 browser-global symbols source old/new and actual physical metadata; independent rotation formula, inverse, actual audit bounds, exact orthogonal parity and cardinal routing sides; no DOM/rendering",
+      "replayPath": "docs/dts-integration/SCALE/carriers/0145e724c20a6a69a3a43428eb506a2fc6916c01/B248-regression.js",
+      "replayBlob": "bb2028e4585ea732ead4cf289edccf1fa3e6f8a6"
+    },
+    "metrics": {
+      "fan": 439,
+      "registeredAcross13": 714,
+      "unchangedSource": true
+    },
+    "historical": {
+      "links": 352,
+      "newLinks": 7,
+      "B247Pass": 1936
+    },
+    "native": "NOT_RUN",
+    "full": "NOT_RUN",
+    "package": "Production ZIP NOT_RUN"
+  },
+  "ANAComparison": {
+    "candidate": "65f5c5bf17af23c4ba0c5bb544a0683211427b4e",
+    "symbolsSource": "a3470663f157920b8b90b844c4dd3eccf20ca927",
+    "physicalSource": "4e3ab8289116023f20ec0ff5ff1e1e0c06aa15cf",
+    "releaseReceipt": null,
+    "B248": "not adopted"
+  },
+  "recovery": {
+    "B15": "No new original evidence",
+    "CAD": "Original STEP/DXF durable; deterministic staging retained; standalone ZIP transport not retried"
+  },
+  "protocolBlob": "ffeb9f54ef49215c85fda98b6e2a6450e09262c1",
+  "integration": {
+    "entry": "Existing Symbols.rotatedPoint/rotatedSide/terminalPosition/materialBounds; ANA shared runtime merge and cache revision required",
+    "dashboardChange": false,
+    "storageMigration": false,
+    "offline": "Pure JS, no new dependencies"
+  },
+  "next": "B249: actual physical scale and visual improvement, ANA B229–248 intake, native/full acceptance, STEP ZIP persistence or exact staging, B15 original recovery if new evidence. LOCKED and docs/dts-integration/PROTOCOL.md. Short prompt."
+}
