@@ -66,6 +66,13 @@
     const raw=valid?Math.round(1048576-u*100*32768/6250):null,pa=valid?(1048576-raw)*6250/32768:null;
     b._pressure140={valid,raw,pa,pressure:valid?pa/100:null};if(s)s._pressure140=b._pressure140;return valid;
   }
+  // Fail closed for the dedicated CO sensor lesson until its exact SEN0466
+  // electrical/ADC source model is present. Never break unrelated Arduino boards.
+  const co139=p=>p?.tutorialLesson?.id==='sensor-analog-apps-outline-139';
+  function sampleCo139(project,byId,g,b){
+    b._co139={valid:false,reason:'SEN0466 electrical/ADC model not verified'};
+    return false;
+  }
   const gas138=p=>p?.tutorialLesson?.id==='sensor-analog-apps-outline-138';
   function sampleGas138(project,byId,g,b){
     const get=(id,type)=>project.components.find(c=>c.id===id&&c.typeId===type),s=get('gas','arduino-mq2'),ps=get('ps','arduino-bench-supply'),net=(c,p)=>g.find(key(c.id,p)),v=net(b,'5V'),z=net(b,'GND'),a=net(b,'A0'),u=s?.gasStimulus,items=attached(project,byId,g,b,'A0');
