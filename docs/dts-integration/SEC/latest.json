@@ -4,19 +4,19 @@
   "owner": "Güvenlik sistemleri akademisi ve runtime",
   "status": "ADAY",
   "candidate": {
-    "commit": "ea5e4b1329a47aab3030d24c742de0aa5eb0a885",
-    "tree": "69e8d3b0379b12a077d0cd545e882a1e681e1fbc",
-    "parent": "01c87ad22e862386c8f88cec0d42ce3bea4b488a"
+    "commit": "c3c443fe25bb24180525cd1ed0fbf0bf06aa7427",
+    "tree": "6ed4d3ab553b24757cd04183eca849388823d66f",
+    "parent": "ea5e4b1329a47aab3030d24c742de0aa5eb0a885"
   },
-  "history": "docs/dts-integration/SEC/history/ea5e4b1329a47aab3030d24c742de0aa5eb0a885.json",
-  "historyBlob": "f344493c68e12dba08d5ad718dcfb5f713756286",
+  "history": "docs/dts-integration/SEC/history/c3c443fe25bb24180525cd1ed0fbf0bf06aa7427.json",
+  "historyBlob": "dd0628e5b20fab13c303071dcdae7954f6dbbf15",
   "deltaCount": 148,
   "base": {
     "commit": "762ba4eb1320c2cb7872257cf711b033be85d235",
     "tree": "8b752f592dccf10530cbe4873db30c9eff61c26d"
   },
   "receivedIn": null,
-  "next": "Continue existing SEC fire/access teaching and 10 nonprefix source reconciliation; ANA take 13 ready paths, preserve ANA-owned fixture; native/full/physical gates open.",
+  "next": "Continue existing SEC CGI and live electrical teaching; reconcile nine remaining nonprefix sources, ANA take fourteen ready paths and preserve ANA-owned fixture; native/full/physical gates open.",
   "preservation": {
     "archive": null,
     "sha256": null,
@@ -716,8 +716,8 @@
       },
       {
         "path": "dist/security-animation-teaching.js",
-        "sha": "5ed749e2478cfd04f55e5883bf1a9431ee9948a6",
-        "anchor": "docs/dts-integration/SEC/carriers/ef7dfa2d1ddc1b6090651141d9329a7dcf6255b1/5ed749e2478cfd04f55e5883bf1a9431ee9948a6.blob"
+        "sha": "c127a34d8c54bfa60b25bf8270189c1b64d1daa0",
+        "anchor": "docs/dts-integration/SEC/carriers/c3c443fe25bb24180525cd1ed0fbf0bf06aa7427/c127a34d8c54bfa60b25bf8270189c1b64d1daa0.blob"
       },
       {
         "path": "dist/security-intrusion-live-art.js",
@@ -736,8 +736,8 @@
       },
       {
         "path": "tests/security-animation-teaching.test.cjs",
-        "sha": "a92398a1e81b146797ef18fb6ddc58acc0ad35d9",
-        "anchor": "docs/dts-integration/SEC/carriers/a389d104c8d855f5649dd046d99c44f48c983e75/a92398a1e81b146797ef18fb6ddc58acc0ad35d9.blob"
+        "sha": "20bef77d5a19b29a71511e90bbe645ec02cd9d26",
+        "anchor": "docs/dts-integration/SEC/carriers/c3c443fe25bb24180525cd1ed0fbf0bf06aa7427/20bef77d5a19b29a71511e90bbe645ec02cd9d26.blob"
       },
       {
         "path": "tests/security-fire-live-art.test.cjs",
@@ -769,100 +769,42 @@
     "retentionRisk": "Original dangling candidate and complete late R27 archive not guaranteed; reconstruct cumulative delta from pinned base and exact anchors.",
     "incrementalAnchors": [
       {
-        "path": "dist/security-academy-optical-cutaway.js",
-        "sha": "96285bd055571beb273a65311b87ef7e8e8245eb",
-        "anchor": "docs/dts-integration/SEC/carriers/ea5e4b1329a47aab3030d24c742de0aa5eb0a885/96285bd055571beb273a65311b87ef7e8e8245eb.blob"
+        "path": "dist/security-animation-teaching.js",
+        "sha": "c127a34d8c54bfa60b25bf8270189c1b64d1daa0",
+        "anchor": "docs/dts-integration/SEC/carriers/c3c443fe25bb24180525cd1ed0fbf0bf06aa7427/c127a34d8c54bfa60b25bf8270189c1b64d1daa0.blob"
       },
       {
-        "path": "tests/security-academy-optical-cutaway.test.cjs",
-        "sha": "83ca4ac63629cd818fdb37ad8d2be8d111d604cb",
-        "anchor": "docs/dts-integration/SEC/carriers/ea5e4b1329a47aab3030d24c742de0aa5eb0a885/83ca4ac63629cd818fdb37ad8d2be8d111d604cb.blob"
+        "path": "tests/security-animation-teaching.test.cjs",
+        "sha": "20bef77d5a19b29a71511e90bbe645ec02cd9d26",
+        "anchor": "docs/dts-integration/SEC/carriers/c3c443fe25bb24180525cd1ed0fbf0bf06aa7427/20bef77d5a19b29a71511e90bbe645ec02cd9d26.blob"
       }
     ]
   },
   "incrementalDeltaCount": 2,
-  "previousCandidate": "01c87ad22e862386c8f88cec0d42ce3bea4b488a",
+  "previousCandidate": "ea5e4b1329a47aab3030d24c742de0aa5eb0a885",
   "previousReceivedIn": null,
   "previousIntake": {
-    "candidate": "01c87ad22e862386c8f88cec0d42ce3bea4b488a",
+    "candidate": "ea5e4b1329a47aab3030d24c742de0aa5eb0a885",
     "observedAna": "65f5c5bf17af23c4ba0c5bb544a0683211427b4e",
     "receivedIn": null,
     "verification": {
       "counts": {
-        "DIFFERENT_REVIEW": 10,
+        "DIFFERENT_REVIEW": 9,
         "EXACT": 124,
         "PENDING_SAFE_REPLACEMENT": 6,
+        "SEMANTIC_PRESERVING_READY": 1,
         "ANA_SUPERSEDING_TEST_KEEP": 1,
         "PREFIX_PRESERVING_READY": 7
       },
-      "scope": "All 148 cumulative path identities compared with current ANA and exact SEC candidate; previous 7 prefix and 10 nonprefix classifications retained only where ANA blob unchanged. Two optical replacements match prior ANA base. No official receipt.",
-      "previousSourceReview": {
-        "ana": "fb7a998164413c8c7736acef96390e1f13d374fd",
-        "scope": "Five actual 3D module exports compared at prior SEC and ANA commits; exact JSON identity of each prior geometry object and state per supported lesson and pose 0/1, not raster/native lifecycle acceptance.",
-        "geometry": [
-          {
-            "path": "dist/security-academy-access-3d.js",
-            "cases": 12,
-            "retained": 360,
-            "added": 10,
-            "missing": 0,
-            "states": 12
-          },
-          {
-            "path": "dist/security-academy-fire-3d.js",
-            "cases": 8,
-            "retained": 288,
-            "added": 36,
-            "missing": 0,
-            "states": 8
-          },
-          {
-            "path": "dist/security-academy-panel-modules-3d.js",
-            "cases": 18,
-            "retained": 642,
-            "added": 32,
-            "missing": 0,
-            "states": 18
-          },
-          {
-            "path": "dist/security-academy-sensor-3d.js",
-            "cases": 6,
-            "retained": 216,
-            "added": 28,
-            "missing": 0,
-            "states": 6
-          },
-          {
-            "path": "dist/security-academy-transducer-3d.js",
-            "cases": 8,
-            "retained": 320,
-            "added": 10,
-            "missing": 0,
-            "states": 8
-          }
-        ],
-        "accessUI": "Compared actual source lines against ANA; only render and renderLive differ; prior live ownership retained, model-derived endpoint evidence and per-view SVG namespaces added. No native UI execution.",
-        "previousSourceReview": {
-          "ana": "fb7a998164413c8c7736acef96390e1f13d374fd",
-          "scope": "All 12 earlier differing/pending paths read at actual SEC and ANA refs; 4 exact prior-prefix extensions, 8 non-prefix replacements reviewed for renderer lifecycle, lesson explanation and visual state changes; non-prefix semantic acceptance remains open. Not an ANA receipt or publish.",
-          "prefixPreserved": [
-            "dist/security-studio.css",
-            "dist/security-intrusion.css",
-            "dist/security-access.css",
-            "tests/security-intrusion-live-art.test.cjs"
-          ],
-          "reviewedNonPrefix": [
-            "dist/security-academy-access-3d.js",
-            "dist/security-academy-fire-3d.js",
-            "dist/security-academy-panel-modules-3d.js",
-            "dist/security-academy-sensor-3d.js",
-            "dist/security-academy-transducer-3d.js",
-            "dist/security-animation-teaching.js",
-            "dist/security-intrusion-live-art.js",
-            "dist/security-access-live-art.js"
-          ],
-          "notes": "Five 3D replacements include additive decorative finish plus guarded displayPixels and renderSliced lifecycle; animation teaching differs in PIR/door text; intrusion and access artwork contain expanded model status and terminal evidence. Need ANA ownership/semantic and native acceptance; preserve both variants. Access CSS prior prefix preserved by append."
-        }
+      "scope": "All 148 cumulative path identities compared with current ANA and exact SEC candidate; previous classifications retained only where ANA blob unchanged. Teaching source three differing lines 8,9,34 inspected: PIR and door additions preserve ANA wording; generic alarm wording refined to explicit panel alarm and siren distinction; all other lines exact. Original ANA test is exact prefix of final test. No official receipt.",
+      "sourceReview": {
+        "path": "dist/security-animation-teaching.js",
+        "anaBlob": "8ceb2ef34119428a6eda4fe6ef6db91205697f79",
+        "secBlob": "c127a34d8c54bfa60b25bf8270189c1b64d1daa0",
+        "classification": "SEMANTIC_PRESERVING_READY",
+        "testPath": "tests/security-animation-teaching.test.cjs",
+        "testAnaPrefix": true,
+        "previousSecPrefix": true
       }
     }
   }
