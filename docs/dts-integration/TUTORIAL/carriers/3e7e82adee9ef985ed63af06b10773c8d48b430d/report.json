@@ -1,0 +1,158 @@
+{
+  "candidate": {
+    "commit": "3e7e82adee9ef985ed63af06b10773c8d48b430d",
+    "tree": "b8b3a53bb4e918a985d358c8542c70dc09cef2ad",
+    "parent": "2859b1af0df90b4d6187726c2a1c02a4b70d0cb9"
+  },
+  "previousDelivery": "026086506ca9fe4015a28ae6dc056370a5c8664e",
+  "previousCandidate": {
+    "commit": "2859b1af0df90b4d6187726c2a1c02a4b70d0cb9",
+    "tree": "7403048c592e45f8a69d7c1484ce7c8e88ff5555",
+    "parent": "5bbc8fb02fba22b29d26146d4a114b30c47944e1"
+  },
+  "ana770": {
+    "commit": "1c3f43d5af044d74856b460a129db8250f53232e",
+    "tree": "f83ec48cd1ade03cf5898ac1dab7c24b95d9356f",
+    "parent": "151a53e46e10bfa9c4aaba9952f6677fab42ce9d",
+    "distTree": "82295ddcefdda346e917f6dd933b1a413649e683"
+  },
+  "changes": [
+    {
+      "path": "dist/arduino-runtime.js",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "b95d6b7f250680f7148a4b4b52cc80f7489c130e"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "ac8e5f50ef46f5591270d81441aa729b8842c118"
+      },
+      "carrier": "docs/dts-integration/TUTORIAL/carriers/3e7e82adee9ef985ed63af06b10773c8d48b430d/ac8e5f50ef46f5591270d81441aa729b8842c118.blob",
+      "mergeState": "REQUIRES_ANA_THREE_WAY",
+      "anaBaseline": "b95d6b7f250680f7148a4b4b52cc80f7489c130e"
+    },
+    {
+      "path": "tests/tutorial-b129-bjt-scope.test.cjs",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "c937f9613caa53187780519900870ec8f826096b"
+      },
+      "carrier": "docs/dts-integration/TUTORIAL/carriers/3e7e82adee9ef985ed63af06b10773c8d48b430d/c937f9613caa53187780519900870ec8f826096b.blob",
+      "mergeState": "NEW_TARGETED_TEST"
+    }
+  ],
+  "ids": [
+    "electronic-switching-outline-066",
+    "electronic-switching-outline-069"
+  ],
+  "sourceRegistry": {
+    "blob": "1445c2d86883fa4388fb2c2c78d6cfa04a05e9f5",
+    "unchanged": true,
+    "previous91Layers": 91,
+    "previousTargetedPass": 1875,
+    "previousRepairs": 129,
+    "priorEvidenceNotReexecuted": true
+  },
+  "checks": {
+    "red": {
+      "count": 2,
+      "pass": 0,
+      "fail": [
+        [
+          "electronic-switching-outline-066 actual scope transfer, load, invalidation and lifecycle",
+          "[null,true]"
+        ],
+        [
+          "electronic-switching-outline-069 actual scope transfer, load, invalidation and lifecycle",
+          "[null,true]"
+        ]
+      ]
+    },
+    "green": {
+      "count": 166,
+      "pass": 2,
+      "fail": []
+    },
+    "method": "V8 actual candidate Arduino runtime and original fixture assembled directly from exact B129 suffix; actual 11 catalog layers replayed, actual library/examples/encoder loaded; node:test/assert/fs/path adapters; remote source readback exact.",
+    "catalogInputs": [
+      [
+        "library.js",
+        "fe7cb839feaa4b7691687a4b1cb69ed32ee1ee79"
+      ],
+      [
+        "siemens-mirror-library.js",
+        "88d064214d00235e975b0a901c6f897be1183e28"
+      ],
+      [
+        "clamp-meter.js",
+        "742d2523bbbf9741be98615e19cdae64c4056f56"
+      ],
+      [
+        "installation-v118.js",
+        "ba5568a33bbdcf01f859179e485393a8903fedca"
+      ],
+      [
+        "design-library.js",
+        "7b15bacf5bb4125b475297654e11267bf412eb4c"
+      ],
+      [
+        "electronics-library-v119.js",
+        "ea92a5470fd67ba5204bfae7ad54d13c156590f7"
+      ],
+      [
+        "electronics-ics-v11920.js",
+        "66943ed0dae92da39de14b82980d64b96428c928"
+      ],
+      [
+        "arduino-library.js",
+        "946241822f515a112e77790925bbc23c3789b4b2"
+      ],
+      [
+        "dold-library.js",
+        "578175bde959305ae3159137f421ff93d02e1a8a"
+      ],
+      [
+        "hcfa-library.js",
+        "3cc5e1e9e3adb577cfbb6ad95aa1d56b45516ff2"
+      ],
+      [
+        "tutorial-components.js",
+        "6ae6c30f131b3cbd829dd0638088e29e61303c72"
+      ]
+    ],
+    "dependencies": [
+      [
+        "arduino-examples",
+        "58425f4a7186a1c981107f006747818d954dbec9"
+      ],
+      [
+        "incremental-encoder",
+        "98e2bc1df807080eb0e39bd663c30bf9f2e7dae7"
+      ]
+    ]
+  },
+  "measured": {
+    "feedback": {
+      "gain": 1.7194041351123892,
+      "phaseDeg": -179.58755556073012,
+      "outputVpp": 0.17194
+    },
+    "divider": {
+      "gain": 1.7502113001413298,
+      "phaseDeg": -178.73099311790855,
+      "outputVpp": 0.17502
+    }
+  },
+  "scope": "Only exact two authored circuits: DC ideal beta=100/VBE=.7 and small-signal hybrid-pi complex nodal model with CIN/COUT and actual RL. Source generator 0.1 Vpp (not 0.1 V peak). Cutoff/saturation and excessive linear excursion reject trace; nonlinear simulation, general simulator, calibrated device and CGI not completed. Reference-only flags unchanged; no app publication.",
+  "anaPending": 41,
+  "motorVariant": "motor-sequence-src-07 separate ANA variant; no overwrite",
+  "native": "NOT_RUN",
+  "full": "NOT_RUN",
+  "cgi": "NOT_RUN",
+  "protocol": "ffeb9f54ef49215c85fda98b6e2a6450e09262c1",
+  "next": "ANA reconcile 41 repairs and exact shared runtime delta; then native renderer and nonlinear BJT acceptance."
+}
