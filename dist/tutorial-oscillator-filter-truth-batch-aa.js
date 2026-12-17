@@ -399,12 +399,18 @@ for(const [suffix,count,wires,status,question,options,why,guide,displayTitle] of
  l.quiz={question,options:[...options],answer:0,why};
  l.beginnerSteps=[...guide];
  if(displayTitle){
-   if(l.title!==(suffix==='20'?'Bant geçiren aktif filtre':'Bant durduran aktif filtre')||
-      l.project.name!=='Öğretici · '+l.title)throw Error('User-visible title differs '+id);
-   l.title=displayTitle;
-   l.project.name='Öğretici · '+displayTitle;
-   l.summary='Bu dersin müfredat başlığında aktif filtre yazsa da kayıtlı devre '+(suffix==='20'?'pasif RC bant geçiren':'pasif twin-T bant durduran')+
-    ' bir ağdır; op-amp/kazanç katı yoktur. '+l.summary;
+   const legacyTitle=suffix==='20'?'Bant geçiren aktif filtre':'Bant durduran aktif filtre';
+   const isLegacy=l.title===legacyTitle;
+   const isCorrected=l.title===displayTitle;
+   if((!isLegacy&&!isCorrected)||l.project.name!=='Öğretici · '+l.title)
+     throw Error('User-visible title differs '+id);
+   // A previously reconciled passive RC title must not acquire a duplicate summary.
+   if(isLegacy){
+     l.title=displayTitle;
+     l.project.name='Öğretici · '+displayTitle;
+     l.summary='Bu dersin müfredat başlığında aktif filtre yazsa da kayıtlı devre '+(suffix==='20'?'pasif RC bant geçiren':'pasif twin-T bant durduran')+
+      ' bir ağdır; op-amp/kazanç katı yoktur. '+l.summary;
+   }
  }
  l.explanation=why+' '+l.explanation;
  l.pedagogyReview={...l.pedagogyReview,sourceTruthQuizVersion:'v1.19.20-oscillator-followup-aa',
