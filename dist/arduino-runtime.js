@@ -59,8 +59,22 @@
     if(s){const adc=s.flamePresent===true?80:900;s._flamePowered=powered;s._flameADC=powered?adc:null;s._flameDO=powered?Number(adc<500):null;s._active=powered&&s._flameDO===1;}
     return b._flameInput.valid;
   }
+  const pressure140=p=>p?.tutorialLesson?.id==='sensor-analog-apps-outline-140';
+  function samplePressure140(project,byId,g,b){
+    const get=(id,type)=>project.components.find(c=>c.id===id&&c.typeId===type),s=get('pressure','arduino-bmp280-adafruit'),ps=get('ps','arduino-bench-supply'),net=(c,p)=>g.find(key(c.id,p)),v=net(b,'5V'),z=net(b,'GND'),d=net(b,'A4'),k=net(b,'A5'),u=s?.pressureHpa;
+    const valid=!!(s&&ps&&ps.dcVoltage===5&&typeof u==='number'&&Number.isFinite(u)&&u>=300&&u<=1100&&new Set([v,z,d,k]).size===4&&net(ps,'P')===v&&net(ps,'M')===z&&net(s,'VIN')===v&&net(s,'GND')===z&&net(s,'SDI')===d&&net(s,'SCK')===k&&['3Vo','SDO','CS'].every(p=>!(project.wires||[]).some(w=>[w.from,w.to].some(e=>e?.c===s.id&&e.p===p))));
+    const raw=valid?Math.round(1048576-u*100*32768/6250):null,pa=valid?(1048576-raw)*6250/32768:null;
+    b._pressure140={valid,raw,pa,pressure:valid?pa/100:null};if(s)s._pressure140=b._pressure140;return valid;
+  }
+  const gas138=p=>p?.tutorialLesson?.id==='sensor-analog-apps-outline-138';
+  function sampleGas138(project,byId,g,b){
+    const get=(id,type)=>project.components.find(c=>c.id===id&&c.typeId===type),s=get('gas','arduino-mq2'),ps=get('ps','arduino-bench-supply'),net=(c,p)=>g.find(key(c.id,p)),v=net(b,'5V'),z=net(b,'GND'),a=net(b,'A0'),u=s?.gasStimulus,items=attached(project,byId,g,b,'A0');
+    const valid=!!(s&&ps&&s.tutorialGasModel==='relative-ratio-v1'&&ps.dcVoltage===5&&typeof u==='number'&&Number.isFinite(u)&&u>=0&&u<=100&&new Set([v,z,a]).size===3&&net(ps,'P')===v&&net(ps,'M')===z&&net(s,'VCC')===v&&net(s,'GND')===z&&net(s,'AO')===a&&items.length===1&&items[0].c===s&&items[0].p==='AO');
+    const ratio=valid?4-3.75*u/100:null,voltage=valid?5/(1+ratio):null,adc=valid?Math.round(1023*voltage/5):null;
+    b._gas138={valid,ratio,voltage,adc};if(s)s._gas138=b._gas138;return valid;
+  }
   function graph(project,byId){const parent=new Map(),find=x=>{if(!parent.has(x))parent.set(x,x);let y=x;while(parent.get(y)!==y)y=parent.get(y);while(parent.get(x)!==x){const n=parent.get(x);parent.set(x,y);x=n}return y},join=(a,b)=>{a=find(a);b=find(b);if(a!==b)parent.set(a,b)},ep=r=>r?.j?jkey(r.j):key(r?.c,r?.p);for(const c of project.components)for(const p of byId[c.typeId]?.pins||[])find(key(c.id,p.id));for(const j of project.junctions||[])find(jkey(j.id));for(const w of project.wires||[]){
- if(sc147Project(project)||reedLesson(project)||pirLesson(project)||flameLesson(project)){
+ if(sc147Project(project)||reedLesson(project)||pirLesson(project)||flameLesson(project)||gas138(project)||pressure140(project)){
   // Do not electrically join phantom or purely mechanical endpoints.
   const valid=r=>r?.j?(project.junctions||[]).filter(j=>j.id===r.j).length===1:
    project.components.filter(c=>c.id===r?.c).length===1&&
@@ -351,6 +365,7 @@
       digitalRead(p){const pin=pinName(p);if(reedLesson(project)&&b.id==='u1'&&pin==='D2')return reedSample(project,byId,g,b);const ir=pin==='D2'?scIrInput(project,byId,g,b):null;if(ir)return ir.valid?sensor({c:ir.rx,d:byId[ir.rx.typeId],p:'OUT'},'digital',{project,byId,g,b}):1;const items=attached(project,byId,g,b,pin);for(const x of items){const v=sensor(x,'digital',{project,byId,g,b});if(v===null)continue;if(x.d.openCollector){if(v===0)return 0;const pulled=rt.pinModes[pin]==='INPUT_PULLUP'||logicOnNet(g.find(key(x.c.id,x.p)))===1;x.c._encoderPullupWarning=!pulled;return pulled?1:0}return rt.pinModes[pin]==='INPUT_PULLUP'?(v?0:1):v}return rt.pinModes[pin]==='INPUT_PULLUP'?1:0},
       analogRead(p){
        const pin=pinName(p);
+       if(gas138(project)&&b.id==='board'&&pin==='A0')return b._gas138?.adc??0;
        if(sc147Project(project)&&b.id==='u1'&&pin==='A0'){
         return sc147AdcSample(project,byId,g,b);
        }
@@ -361,8 +376,8 @@
       wireBegin(){wire.begun=true},
       wireBeginTransmission(addr){wire.txAddr=Number(addr)&127;wire.tx=[]},
       wireWrite(v){wire.tx.push(Number(v)&255);return 1},
-      wireEndTransmission(){const cc=mcpTarget(wire.txAddr);if(!cc)return 2;const bytes=wire.tx.splice(0),reg=bytes.length?bytes.shift():Number(wire.pointer[wire.txAddr]||0);wire.pointer[wire.txAddr]=reg;for(let i=0;i<bytes.length;i++){mcpWriteReg(cc,reg+i,bytes[i]);wire.pointer[wire.txAddr]=(reg+i+1)&31}return 0},
-      wireRequestFrom(addr,count){addr=Number(addr)&127;count=Math.max(0,Math.min(32,Number(count)||0));const cc=mcpTarget(addr);wire.rx=[];if(!cc)return 0;let reg=Number(wire.pointer[addr]||0);for(let i=0;i<count;i++)wire.rx.push(mcpReadReg(cc,(reg+i)&31));wire.pointer[addr]=(reg+count)&31;return wire.rx.length},
+      wireEndTransmission(){if(pressure140(project)&&b.id==='board'&&wire.txAddr===119){if(!wire.begun||!b._pressure140?.valid)return 2;const bytes=wire.tx.splice(0);if(bytes.length!==1)return 3;wire.pointer[119]=bytes[0];return 0;}const cc=mcpTarget(wire.txAddr);if(!cc)return 2;const bytes=wire.tx.splice(0),reg=bytes.length?bytes.shift():Number(wire.pointer[wire.txAddr]||0);wire.pointer[wire.txAddr]=reg;for(let i=0;i<bytes.length;i++){mcpWriteReg(cc,reg+i,bytes[i]);wire.pointer[wire.txAddr]=(reg+i+1)&31}return 0},
+      wireRequestFrom(addr,count){addr=Number(addr)&127;count=Math.max(0,Math.min(32,Number(count)||0));if(pressure140(project)&&b.id==='board'&&addr===119){wire.rx=[];if(!wire.begun||!b._pressure140?.valid)return 0;const raw=b._pressure140.raw,regs={208:88,247:(raw>>12)&255,248:(raw>>4)&255,249:(raw&15)<<4};let reg=Number(wire.pointer[119]||0);for(let i=0;i<count;i++){if(!Object.prototype.hasOwnProperty.call(regs,reg+i))break;wire.rx.push(regs[reg+i]);}wire.pointer[119]=reg+wire.rx.length;return wire.rx.length;}const cc=mcpTarget(addr);wire.rx=[];if(!cc)return 0;let reg=Number(wire.pointer[addr]||0);for(let i=0;i<count;i++)wire.rx.push(mcpReadReg(cc,(reg+i)&31));wire.pointer[addr]=(reg+count)&31;return wire.rx.length},
       wireAvailable(){return wire.rx.length},wireRead(){return wire.rx.length?wire.rx.shift():-1},
       neoColor(r,g,b){return ((Math.round(clamp(r,0,255))&255)<<16)|((Math.round(clamp(g,0,255))&255)<<8)|(Math.round(clamp(b,0,255))&255)},
       neoNumPixels(name){return neoState(name)?.count||0},neoGetPixelColor(name,n){const s=neoState(name);return s?.pixels?.[Math.max(0,Math.min((s.count||1)-1,Math.round(Number(n)||0)))]||0},
@@ -512,6 +527,19 @@
   }
   function runtime(c,now){const source=c.arduinoSketch||sketches.blank.code;if(c._arduinoRuntime?.source===source)return c._arduinoRuntime;const p=compile(source),rt={source,program:p,vars:{},pinModes:{},outputs:{},tones:{},servos:{},steppers:{},accelSteppers:{},serial:{baud:0,rx:[],events:[],seq:0},softSerial:{},lcd:{},wire:{txAddr:null,tx:[],rx:[],pointer:{},begun:false},neopixels:{},oled:{},interrupts:{},interruptsEnabled:true,phase:'setup',frames:[{type:'block',nodes:p.setup,index:0}],waitUntil:0,started:now,now};c._arduinoRuntime=rt;return rt}
   function runBoard(c,project,byId,g,now){
+    if(pressure140(project)&&c.id==='board'){
+      if(!samplePressure140(project,byId,g,c)){delete c._arduinoRuntime;c._arduinoPins={};c._arduinoConsole='ÖLÇÜM GEÇERSİZ';c._arduinoStatus='HATA';c._arduinoError='BMP280 I²C veya besleme bağlantısı geçersiz';return {active:false,error:c._arduinoError};}
+      if(c._arduinoError==='BMP280 I²C veya besleme bağlantısı geçersiz')c._arduinoError='';
+    }
+    if(co139(project)&&c.id==='board'){
+      if(!sampleCo139(project,byId,g,c)){delete c._arduinoRuntime;c._arduinoPins={};c._arduinoConsole='ÖLÇÜM GEÇERSİZ';c._arduinoStatus='HATA';c._arduinoError='SEN0466 V0 veya besleme bağlantısı geçersiz';return {active:false,error:c._arduinoError};}
+      if(c._arduinoError==='SEN0466 V0 veya besleme bağlantısı geçersiz')c._arduinoError='';
+    }
+    if(gas138(project)&&c.id==='board'){
+      if(!sampleGas138(project,byId,g,c)){delete c._arduinoRuntime;c._arduinoPins={D13:0};c._arduinoConsole='ÖLÇÜM GEÇERSİZ';c._arduinoStatus='HATA';c._arduinoError='MQ-2 sanal besleme veya AO bağlantısı geçersiz';return {active:false,error:c._arduinoError};}
+      if(c._arduinoError==='MQ-2 sanal besleme veya AO bağlantısı geçersiz')c._arduinoError='';
+    }
+
     if(pirLesson(project)&&c.id==='board'){
       const ps=project.components.find(x=>x.id==='ps'&&x.typeId==='arduino-bench-supply'),s=project.components.find(x=>x.id==='pir'&&x.typeId==='arduino-pir');
       const net=(x,p)=>g.find(key(x.id,p)),pos=net(c,'5V'),neg=net(c,'GND'),sig=net(c,'D2'),items=attached(project,byId,g,c,'D2');
@@ -639,7 +667,7 @@
    }
   }
   updateArduinoInstruments(project,byId,g,now);return {active,errors,next:20}}
-  function clear(project){for(const c of project.components)if(sc147Project(project))for(const k of ['_mq07Lm35AdcValid','_mq07Lm35AdcFault','_mq07Lm35SupplyOk','_mq07Lm35TempC','_mq07Lm35OutputV','_mq07Lm35Fault'])delete c[k];for(const c of project.components){delete c._arduinoRuntime;delete c._arduinoPins;delete c._arduinoStatus;delete c._arduinoError;delete c._arduinoConsole;delete c._arduinoSerialBaud;delete c._arduinoOn;delete c._arduinoBrightness;delete c._arduinoRGB;delete c._neopixelPowered;delete c._neopixelDataPin;delete c._oledTextSize;delete c._oledInverted;delete c._arduinoTone;delete c._arduinoServoAngle;delete c._arduinoServoPulseUs;delete c._arduinoStepperAngle;delete c._arduinoCoils;delete c._a4988Microstep;delete c._a4988Enabled;delete c._a4988PowerOk;delete c._a4988Angle;delete c._a4988StepHigh;delete c._a4988AccelPosition;delete c._hw131Source;delete c._hw131Short;delete c._hw131Powered;delete c._hw131Outputs;delete c._ne555Out;delete c._ne555Discharge;delete c._ne555Frequency;delete c._ne555HighMs;delete c._ne555LowMs;delete c._ne555PulseMs;delete c._ne555PulseUntil;delete c._ne555TrigLow;delete c._ne555Epoch;delete c._arduinoDisplay;delete c._arduinoDisplayLines;delete c._arduinoLcdCursor;delete c._arduinoLcdBacklight;delete c._sevenSegments;delete c._arduinoLogicOutputs;delete c._signalVoltage;delete c._signalPhase;delete c._scopeTrace1;delete c._scopeTrace2;delete c._scopeRaw1;delete c._scopeRaw2;delete c._scopeV1;delete c._scopeV2;delete c._scopeFrequency1;delete c._scopeFrequency2;delete c._scopeStats1;delete c._scopeStats2;delete c._scopeGrounded;delete c._scopeTriggered;delete c._scopeTriggerAt;delete c._scopeStart;delete c._scopeSpan;delete c._hc595Shift;delete c._hc595Latch;delete c._cd4017Count;delete c._max7219Shift;delete c._max7219Bits;delete c._max7219Regs;delete c._max7219Digits;delete c._mcpRegs;delete c._encoderPowered;delete c._encoderSupply;delete c._encoderSupplyVoltage;delete c._encoderPullupWarning;delete c._encoderA;delete c._encoderB;delete c._encoderZ;delete c._encoderPulseHz;delete c._encoderOverspeed;delete c._encoderResponseOver;delete c._encoderLastTime}}
+  function clear(project){if(pressure140(project))for(const c of project.components)delete c._pressure140;if(gas138(project))for(const c of project.components)delete c._gas138;for(const c of project.components)if(sc147Project(project))for(const k of ['_mq07Lm35AdcValid','_mq07Lm35AdcFault','_mq07Lm35SupplyOk','_mq07Lm35TempC','_mq07Lm35OutputV','_mq07Lm35Fault'])delete c[k];for(const c of project.components){delete c._arduinoRuntime;delete c._arduinoPins;delete c._arduinoStatus;delete c._arduinoError;delete c._arduinoConsole;delete c._arduinoSerialBaud;delete c._arduinoOn;delete c._arduinoBrightness;delete c._arduinoRGB;delete c._neopixelPowered;delete c._neopixelDataPin;delete c._oledTextSize;delete c._oledInverted;delete c._arduinoTone;delete c._arduinoServoAngle;delete c._arduinoServoPulseUs;delete c._arduinoStepperAngle;delete c._arduinoCoils;delete c._a4988Microstep;delete c._a4988Enabled;delete c._a4988PowerOk;delete c._a4988Angle;delete c._a4988StepHigh;delete c._a4988AccelPosition;delete c._hw131Source;delete c._hw131Short;delete c._hw131Powered;delete c._hw131Outputs;delete c._ne555Out;delete c._ne555Discharge;delete c._ne555Frequency;delete c._ne555HighMs;delete c._ne555LowMs;delete c._ne555PulseMs;delete c._ne555PulseUntil;delete c._ne555TrigLow;delete c._ne555Epoch;delete c._arduinoDisplay;delete c._arduinoDisplayLines;delete c._arduinoLcdCursor;delete c._arduinoLcdBacklight;delete c._sevenSegments;delete c._arduinoLogicOutputs;delete c._signalVoltage;delete c._signalPhase;delete c._scopeTrace1;delete c._scopeTrace2;delete c._scopeRaw1;delete c._scopeRaw2;delete c._scopeV1;delete c._scopeV2;delete c._scopeFrequency1;delete c._scopeFrequency2;delete c._scopeStats1;delete c._scopeStats2;delete c._scopeGrounded;delete c._scopeTriggered;delete c._scopeTriggerAt;delete c._scopeStart;delete c._scopeSpan;delete c._hc595Shift;delete c._hc595Latch;delete c._cd4017Count;delete c._max7219Shift;delete c._max7219Bits;delete c._max7219Regs;delete c._max7219Digits;delete c._mcpRegs;delete c._encoderPowered;delete c._encoderSupply;delete c._encoderSupplyVoltage;delete c._encoderPullupWarning;delete c._encoderA;delete c._encoderB;delete c._encoderZ;delete c._encoderPulseHz;delete c._encoderOverspeed;delete c._encoderResponseOver;delete c._encoderLastTime}}
   function verify(code){try{const p=compile(code);return {ok:true,message:'Doğrulama başarılı · setup '+p.setup.length+' / loop '+p.loop.length+' komut'}}catch(e){return {ok:false,message:e.message}}}
   const C=(id,typeId,x,y,extra={})=>({id,typeId,x,y,rotation:0,label:Library.components.find(d=>d.id===typeId)?.name||typeId,ref:id.toUpperCase(),address:'',note:'',state:false,...extra});
   const W=(id,a,ap,b,bp,color='#d32f2f')=>({id,from:{c:a,p:ap},to:{c:b,p:bp},points:[],color,role:'SIGNAL',size:'0,75 mm²'});
