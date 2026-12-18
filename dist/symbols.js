@@ -39,7 +39,7 @@
     return Number.isFinite(scale)&&scale>0?Math.max(.25,Math.min(3,scale)):1;
   }
   function terminalPosition(c,d,p){
-    const q=rotatedPoint(p,d,c?.rotation||0),scale=materialScale(c);
+    const q=rotatedPoint(p,d,c?.rotation||0,c),scale=materialScale(c);
     return {x:c.x+q.x*scale,y:c.y+q.y*scale};
   }
   // Geometry for routing, rendering and terminal placement must have one scale.
@@ -49,14 +49,17 @@
     return {left:Math.min(...xs)-padding,right:Math.max(...xs)+padding,
       top:Math.min(...ys)-padding,bottom:Math.max(...ys)+padding};
   }
-  function rotatedPoint(p,d,rotation=0){
+  function rotatedPoint(p,d,rotation=0,c){
     const cx=d.w/2,cy=d.h/2,q=((rotation%360)+360)%360/90,dx=p.x-cx,dy=p.y-cy;
     const turns=[[dx,dy],[-dy,dx],[-dx,-dy],[dy,-dx]],v=turns[q]||turns[0];
-    return {x:cx+v[0],y:cy+v[1]};
+    return {x:cx+(c?.mirrorX?-v[0]:v[0]),y:cy+(c?.mirrorY?-v[1]:v[1])};
   }
-  function rotatedSide(side,rotation=0){
+  function rotatedSide(side,rotation=0,c){
     const sides=['top','right','bottom','left'],q=((rotation%360)+360)%360/90;
-    return sides[(sides.indexOf(side)+q)%4];
+    let result=sides[(sides.indexOf(side)+q)%4];
+    if(c?.mirrorX)result=result==='left'?'right':result==='right'?'left':result;
+    if(c?.mirrorY)result=result==='top'?'bottom':result==='bottom'?'top':result;
+    return result;
   }
   function referencePrefix(d){
     if(d.refPrefix)return d.refPrefix;
@@ -98,7 +101,7 @@
       if(rotation&&d.kind!=='energy-analyzer'&&!d.materialSymbol&&!d.designMaterial)art=art.replace(/<text\b([^>]*)>/g,(all,attrs)=>'<text'+attrs+' transform="rotate('+(-rotation)+' '+(attrs.match(/\bx="([^"]*)"/)?.[1]||0)+' '+(attrs.match(/\by="([^"]*)"/)?.[1]||0)+')">');
     }
     else{
-      const drawing=Norms.drawing(d,c,norm);art=drawing.body;if(!['sinamics-v20-1p','abb-acs800-r5'].includes(d.id))drawing.texts.forEach(t=>annotations+=label('symbol:'+t.key,t.value,rotatedPoint(t,d,rotation),t.cls));
+      const drawing=Norms.drawing(d,c,norm);art=drawing.body;if(!['sinamics-v20-1p','abb-acs800-r5'].includes(d.id))drawing.texts.forEach(t=>annotations+=label('symbol:'+t.key,t.value,rotatedPoint(t,d,rotation,c),t.cls));
     }
     if(d.id==='sinamics-v20-1p'){if(!material)art='<rect x="26" y="24" width="208" height="326" rx="5" fill="#f1f4f6" stroke="#334a57"/><text x="130" y="56" text-anchor="middle" font-size="17" fill="#008f92">SINAMICS V20</text><text x="130" y="78" text-anchor="middle" font-size="11" fill="#334a57">1~ 230 V → 3~ · 1,5 kW</text>';if(!wireBodyOnly)art+=(typeof module==='object'&&module.exports?require('./v20-ui.js'):root.DTSV20UI).markup(c,material,d);if(rotation)art=art.replace(/<text\b([^>]*)>/g,(all,attrs)=>'<text'+attrs+' transform="rotate('+(-rotation)+' '+(attrs.match(/\bx="([^"]*)"/)?.[1]||0)+' '+(attrs.match(/\by="([^"]*)"/)?.[1]||0)+')">');}
     if(d.id==='abb-acs800-r5'){if(!material)art='<rect x="20" y="25" width="600" height="1300" rx="8" fill="#f2f4f2" stroke="#52645d"/><text x="320" y="190" text-anchor="middle" font-size="25" fill="#253e37">ABB ACS800 · R5</text>';art+=(typeof module==='object'&&module.exports?require('./acs800-ui.js'):root.DTSACS800UI).markup(c,material);if(rotation)art=art.replace(/<text\b([^>]*)>/g,(all,attrs)=>attrs.includes('transform=')?all:'<text'+attrs+' transform="rotate('+(-rotation)+' '+(attrs.match(/\bx="([^"]*)"/)?.[1]||0)+' '+(attrs.match(/\by="([^"]*)"/)?.[1]||0)+')">');}
@@ -114,7 +117,7 @@
     const v20Lower=new Set(['1','2','3','4','5','6','7','8','9','10','11','17','18','19']);
     const v20Output=new Set(['U','V','W','DC-','DC+','PE2']);
     for(const p of d.pins){
-      const pos=rotatedPoint(p,d,rotation),side=rotatedSide(p.side,rotation);
+      const pos=rotatedPoint(p,d,rotation,c),side=rotatedSide(p.side,rotation,c);
       const x=pos.x+(side==='left'?9:side==='right'?-9:9);
       const y=pos.y+(side==='top'?13:side==='bottom'?-7:3);
       const anchor=side==='right'?'end':'start';
@@ -124,7 +127,7 @@
       const portR=v20Photo?2.6:4,hitR=v20Photo?7:9;
       const portStyle=inherited?' style="stroke:'+esc(inherited.color)+'"':v20Photo?' style="fill:rgba(255,255,255,.58);stroke:#2f3b45;stroke-width:.8"':'';
       pins+='<g data-port="'+esc(p.id)+'"'+(inherited?' data-line-role="'+esc(inherited.role)+'"':'')+' class="port-group'+(v20Photo?' v20-photo-port-group':'')+'"><title>'+esc((p.signalLabel||p.label)+(inherited?' · '+inherited.role+' · '+inherited.size:''))+'</title><circle class="port-hit" cx="'+pos.x+'" cy="'+pos.y+'" r="'+hitR+'"/>'+terminalArt +'<circle class="port '+(pending?'pending ':'')+(c._hot?.includes(p.id)?'energized':'')+(v20Photo?' v20-photo-port':'')+'" cx="'+pos.x+'" cy="'+pos.y+'" r="'+portR+'"'+portStyle+'/></g>';
-      let physicalLabel=material&&p.labelOffset?rotatedPoint({x:p.x+p.labelOffset.x,y:p.y+p.labelOffset.y},d,rotation):{x,y},labelAnchor=material&&p.labelOffset?(p.labelAnchor||'middle'):anchor,labelText=material?(c.physicalLabels?.[p.id]||Components.pinLabel(c,d,p)):Norms.pinLabel(c,d,p,norm),labelStyle=[inherited?'fill:'+inherited.color:'',material&&p.labelSize?'font-size:'+p.labelSize+'px':''].filter(Boolean).join(';');
+      let physicalLabel=material&&p.labelOffset?rotatedPoint({x:p.x+p.labelOffset.x,y:p.y+p.labelOffset.y},d,rotation,c):{x,y},labelAnchor=material&&p.labelOffset?(p.labelAnchor||'middle'):anchor,labelText=material?(c.physicalLabels?.[p.id]||Components.pinLabel(c,d,p)):Norms.pinLabel(c,d,p,norm),labelStyle=[inherited?'fill:'+inherited.color:'',material&&p.labelSize?'font-size:'+p.labelSize+'px':''].filter(Boolean).join(';');
       // WAZ5 has two adjacent terminal columns with six independent rows.
       // Align each label to its physical terminal's Y and point outward;
       // leave the actual terminal coordinates and cable routing untouched.
@@ -142,7 +145,7 @@
         labelAnchor='middle';
         labelStyle=[inherited?'fill:'+inherited.color:'','font-size:4.2px'].filter(Boolean).join(';');
         const row=Number(p.terminalRow||1);
-        physicalLabel=rotatedPoint({x:p.x,y:p.y+(row===1?-9:10)},d,rotation);
+        physicalLabel=rotatedPoint({x:p.x,y:p.y+(row===1?-9:10)},d,rotation,c);
       }
       if(v20Photo){
         labelText=p.id==='N'?'L2/N':p.id==='PE2'?'PE':p.id;
@@ -170,7 +173,7 @@
     // Every editable text lives outside the rotated geometry, including pin
     // numbers and the lettering inside a symbol. Artwork has the original pins.
     if(d._auxOnly)return pins+'<g class="component-annotations">'+annotations+'</g>';
-    const geometry='<g class="component-geometry" transform="rotate('+rotation+' '+cx+' '+cy+')" fill="none" stroke-linecap="round" stroke-linejoin="round">'+(wireOverlayOnly?'':(d.transparentBody?'':'<rect class="body" width="'+d.w+'" height="'+d.h+'" rx="5"/>'))+art+'</g>';
+    const geometry='<g class="component-geometry" transform="translate('+cx+' '+cy+') scale('+(c.mirrorX?-1:1)+' '+(c.mirrorY?-1:1)+') rotate('+rotation+') translate('+(-cx)+' '+(-cy)+')" fill="none" stroke-linecap="round" stroke-linejoin="round">'+(wireOverlayOnly?'':(d.transparentBody?'':'<rect class="body" width="'+d.w+'" height="'+d.h+'" rx="5"/>'))+art+'</g>';
     if(wireBodyOnly)return geometry;
     const piezoTapButton=d.id==='tutorial-piezo'&&c.mq07PiezoTapUi===true?
       '<g data-piezo-tap="1" style="cursor:pointer" role="button" aria-label="Sanal piezo darbesi uygula"><rect x="18" y="12" width="114" height="30" rx="7" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.5"/><text x="75" y="31" text-anchor="middle" fill="#075985" stroke="none" font-size="11" font-weight="700">Sanal darbe uygula</text></g>':'';
