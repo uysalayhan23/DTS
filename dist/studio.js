@@ -239,7 +239,8 @@
     const operation=beginFileOperation('read');if(!operation)return false;
     const ticket=projectRequests.begin();
     try{
-      const catalog=Object.hasOwn(window.DTSTeachCatalog36,key)?window.DTSTeachCatalog36:Object.hasOwn(window.DTSEnergy37R2?.catalog||{},key)?window.DTSEnergy37R2.catalog:Object.hasOwn(window.DTSEnergy37R3?.catalog||{},key)?window.DTSEnergy37R3.catalog:Object.hasOwn(window.DTSEnergy37R4?.catalog||{},key)?window.DTSEnergy37R4.catalog:Object.hasOwn(window.DTSEnergy37R5?.catalog||{},key)?window.DTSEnergy37R5.catalog:Object.hasOwn(window.DTSEnergy37R6?.catalog||{},key)?window.DTSEnergy37R6.catalog:Object.hasOwn(window.DTSEnergy37R7?.catalog||{},key)?window.DTSEnergy37R7.catalog:Object.hasOwn(window.DTSEnergy37R8?.catalog||{},key)?window.DTSEnergy37R8.catalog:window.DTSEnergy37R9?.catalog;
+      const catalog=(window.DTSTeachCatalog36&&Object.hasOwn(window.DTSTeachCatalog36,key))?window.DTSTeachCatalog36:Object.hasOwn(window.DTSEnergy37R2?.catalog||{},key)?window.DTSEnergy37R2.catalog:Object.hasOwn(window.DTSEnergy37R3?.catalog||{},key)?window.DTSEnergy37R3.catalog:Object.hasOwn(window.DTSEnergy37R4?.catalog||{},key)?window.DTSEnergy37R4.catalog:Object.hasOwn(window.DTSEnergy37R5?.catalog||{},key)?window.DTSEnergy37R5.catalog:Object.hasOwn(window.DTSEnergy37R6?.catalog||{},key)?window.DTSEnergy37R6.catalog:Object.hasOwn(window.DTSEnergy37R7?.catalog||{},key)?window.DTSEnergy37R7.catalog:Object.hasOwn(window.DTSEnergy37R8?.catalog||{},key)?window.DTSEnergy37R8.catalog:window.DTSEnergy37R9?.catalog;
+      if(typeof window.DTSTeachCenter36?.practice!=='function')throw Error('Bu bağımsız eğitim deneyi mevcut DTS paketinde bulunmuyor.');
       const p=window.DTSTeachCenter36.practice(catalog||{},key,Projects);
       if(p.components.some(c=>!E.byId[c.typeId]))throw Error('Bilinmeyen malzeme.');
       await preserve();
