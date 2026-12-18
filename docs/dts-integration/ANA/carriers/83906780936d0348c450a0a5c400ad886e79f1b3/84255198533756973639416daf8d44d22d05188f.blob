@@ -1,8 +1,0 @@
-'use strict';
-const assert=require('node:assert/strict'),M=require('../dist/sensor-lab-sen14r23-model.js');
-let checks=0;const ok=(x,m)=>{assert.ok(x,m);checks++},p={...M.defaults},d={ids:[1],value:2,kind:'exact',target:3,decision:5,bt:.05,bound:0,u:1,epoch:0,version:1},q={id:1,value:2,arrival:4,epoch:0,status:{reason:null,version:1,stamp:3,bt:.05}};
-const map=x=>new Map([[1,x]]);const bad=(r,msg)=>{ok(r.quality==='invalid-evidence',msg);ok(r.value===null&&r.lo===null&&r.hi===null);};
-for(const a of [false,true]){const pp={...p,auditPacketContext:a};ok(M.qualify(d,'A',pp,map(q),5).quality==='eligible');for(const x of [{...q,status:undefined},{...q,status:null},{...q,status:{...q.status,reason:'collision'}},{...q,status:{...q.status,version:2}},{...q,epoch:1},{...q,status:{...q.status,stamp:6}},{...q,status:{...q.status,bt:.3}},{...q,status:{...q.status,bt:NaN}}])bad(M.qualify(d,'A',pp,map(x),5),JSON.stringify(x));for(const x of [{...d,epoch:-1},{...d,version:0},{...d,epoch:Number.MAX_SAFE_INTEGER+1},{...d,version:undefined},{...d,target:6},{...d,target:NaN},{...d,boundAssumptionValid:'false'},{...d,kind:'missing'}])bad(M.qualify(x,'A',pp,map(q),5),JSON.stringify(x));const c={...q,id:2,status:{...q.status,reason:'collision'}};bad(M.qualify(d,'A',pp,new Map([[1,q],[2,c]]),5),'collision');ok(M.qualify(d,'A',pp,new Map([[1,q],[2,{...c,arrival:6}]]),10).quality==='eligible');}
-for(const pp of [{...p,window:NaN},{...p,maxSlope:-1},{...p,requireBracket:1}])ok(M.matchProof(d,map(q),pp,5).reason==='parameters');
-ok(M.qualify({value:100,bt:.01,bound:.1,u:1,ids:[1],decision:10,kind:'linear'},'A',p,new Map([[1,{arrival:9,drop:false}]]),10).quality==='eligible');
-console.log(JSON.stringify({checks}));

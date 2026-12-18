@@ -1,6 +1,0 @@
-'use strict';
-const {test}=require('node:test'),assert=require('node:assert/strict');
-const I=require('../dist/security-academy-inspector-3d.js'),R=require('../dist/security-academy-ray-3d.js'),S=require('../dist/security-academy-sensor-3d.js'),C=require('../dist/security-academy-contact-3d.js');
-test('rigid view interpolation preserves identity and endpoints',()=>{const a=S.geometry('SEC-3-03',0),b=S.geometry('SEC-3-03',1),s=JSON.stringify(a);assert.ok(I.translationPair(a,b));assert.deepEqual(I.interpolate(a,b,0),a);assert.deepEqual(I.interpolate(a,b,1),b);assert.equal(JSON.stringify(a),s);});
-test('contact mechanism is not treated as an assembly translation',()=>{const a=C.geometry(0),b=C.geometry(1);assert.equal(I.translationPair(a,b),false);assert.throws(()=>I.interpolate(a,b,.5),RangeError);});
-test('intermediate pose affects raster; legacy empty scene rejected',()=>{const a=S.geometry('SEC-3-03',0),b=S.geometry('SEC-3-03',1),c=I.initial(),p=R.renderStudio(a,96,64,c,{samples:1}),q=R.renderStudio(I.interpolate(a,b,.5),96,64,c,{samples:1});assert.ok(p.some((v,i)=>v!==q[i]));assert.throws(()=>R.renderStudio([],96,64),RangeError);assert.equal(R.renderStudio([],96,64,c,{allowEmpty:true}).length,96*64*4);});

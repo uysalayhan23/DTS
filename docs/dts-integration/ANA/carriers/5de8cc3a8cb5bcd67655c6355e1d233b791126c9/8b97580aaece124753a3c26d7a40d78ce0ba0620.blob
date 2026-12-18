@@ -1,6 +1,0 @@
-'use strict';
-const {test}=require('node:test'),assert=require('node:assert/strict');
-const R=require('../dist/security-academy-ray-3d.js'),I=require('../dist/security-academy-inspector-3d.js'),C=require('../dist/security-academy-contact-3d.js');
-test('sphere and rotated box cuts produce actual planar caps',()=>{for(const o of [{type:'sphere',c:[0,0,10],r:4,mat:'steel'},{type:'box',c:[0,0,10],half:[4,3,2],angle:.3,mat:'steel'}]){const h=R.cutHit(o,[0,0,20],[0,0,-1],10);assert.ok(h.cut);assert.equal(h.t,10);assert.equal(R.cutHit(o,[0,0,20],[0,0,-1],0),null);}});
-test('cut and visibility change raster without changing geometry',()=>{const g=C.geometry(0),before=JSON.stringify(g),c=I.initial(),a=R.renderStudio(g,96,64,c,{samples:1}),b=R.renderStudio(g,96,64,c,{samples:1,cutZ:11}),v=I.visibleParts(g,new Set([g[0].name]));assert.ok(a.some((x,i)=>x!==b[i]));assert.equal(v.length,g.length-1);assert.equal(JSON.stringify(g),before);assert.ok(I.cutRange(g).hi>I.cutRange(g).lo);});
-test('empty visible scene and part labels',()=>{const c=I.initial();assert.equal(R.renderStudio([],96,64,c,{samples:1,allowEmpty:true}).length,96*64*4);assert.equal(R.pick([],96,64,c,48,32),null);assert.equal(I.partLabel('moving contact'),'hareketli kontak');});
