@@ -1,7 +1,0 @@
-# LAB-K4 ortak giriş/geri dönüş adayı
-
-K4 tek kanonik ürün kimliği korunur. Önceki özgün HTML SHA256 915e91d150e8c74f4ebbe8e380b2d4326bfeb43e6430dff62a0533fec5a2d99c. Yeni aday HTML 18111136 bayt, SHA256 263f0a94637903ebac4327b89d7ab06a1eeeec5574ac19537b0a198882c50707. Tek ekleme: üç mevcut LAB sekmesinin yanına ../index.html bağlantısı. Eski kaynak geri alınabilir, simülasyon scriptleri birebir korunur. Ana dashboard ayrı sekmede açmaya devam eder; geri dönüş bağlantısı LAB sekmesinde ana menüyü açar ve LAB oturumunu bitirir.
-
-Geliştirici için (yalnız izole kopya): önce mevcut qa/k4-q2-studio/restore.py ve qa/k4-cycles-release/restore.py ile kabul edilmiş ürünü kurtar. prepare_return.py ile özgün index.html'den ayrı bir aday HTML üret. apply_k4.py ile yalnız hash eşleşen izole DTS kopyasına uygula. dist/index.html başlangıç blobu 19f5350eb89a4121c3d407dfb9dda3cf4ba47912, hedef 3a596c9375cf47bcf253630887dafa2ee657f5e4. Yeni runtime dosyası dist/lab-k4/index.html; dist/ paket allowlist kapsamındadır. Uygulama için Python son kullanıcı bağımlılığı değildir.
-
-Yeni hedefli test: test_return.py kabul edilmiş özgün HTML yoluyla, bu dizinde üretilmiş index.html üzerinde 7/7 PASS (statik kaynak, gerçek dosya ve negatif kontroller). Tam DTS kaynak kopyası, ortak regresyon, gerçek file:// navigasyon ve Windows/Edge kabulü NOT_RUN. Önceki izole kabul yeniden yürütülmedi. Bu QA kurtarma adayı ortak runtime yayını değildir. Kalan 13 PNG kalıcı GitHub aktarımı açık; özgün arşivler korunur. Yeni Actions/rerun/Work/Codex yok.
