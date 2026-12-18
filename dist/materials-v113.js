@@ -36,7 +36,9 @@
     a=`<svg x="5" y="5" width="${w-10}" height="${h-10}" viewBox="0 0 ${iw} 1000" preserveAspectRatio="xMidYMid meet"><defs><clipPath id="${id}-body"><rect x="8" y="8" width="${iw-16}" height="984" rx="6"/></clipPath><clipPath id="${id}"><rect x="20" y="684" width="${iw-40}" height="61"/></clipPath></defs>${image(file,iw,1000,`clip-path="url(#${id}-body)"`)}${windows}<rect x="20" y="684" width="${iw-40}" height="61" fill="#d4d8d7"/><g class="breaker-lever" transform="translate(0 ${on?0:-100})">${image(file,iw,1000,`clip-path="url(#${id})"`)}</g><text x="${iw/2}" y="${on?590:700}" font-size="28" text-anchor="middle" fill="${on?'#acd8ac':'#b52121'}">${on?'0 OFF':'I ON'}</text></svg>`;
    }
   }
-  return a?`<g class="material-layer material-v113" data-material="photo-${d.id}">${a}</g>`:'';
+  // The 1P thermal-magnetic uses a representative 5SL photo, not an exact 3RV article match.
+  const materialId=d.id==='thermal-magnetic-1p'?'front-thermal-magnetic-1p':`photo-${d.id}`;
+  return a?`<g class="material-layer material-v113" data-material="${materialId}">${a}</g>`:'';
  }
  const api={markup};if(typeof module==='object'&&module.exports)module.exports=api;else root.DTSMaterials113=api;
 })(typeof window==='undefined'?globalThis:window);
