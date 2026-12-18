@@ -162,20 +162,19 @@
     }
     if(item||duct||rail){
       actions.push(['Sil',()=>removeSelected()]);
-      if(item||duct)actions.push(['Kopyala',()=>{panelClipboard=copy(item||duct);panelClipboard.kind=item?'item':'duct'}]);
+      if(item||duct)actions.push(['Kopyala',()=>{panelClipboard={type:item?'item':'duct',data:copy(item||duct)}}]);
     }
     if(panelClipboard)actions.push(['Yapıştır',()=>{
-      const source=copy(panelClipboard);
+      const source=copy(panelClipboard.data);
       update(next=>{
-        if(source.kind==='item'){
+        if(panelClipboard.type==='item'){
           const d=E.byId[source.typeId];if(!d)return {ok:false,reason:'Kopyalanan cihaz katalogda bulunamadı.'};
           const refBase=String(source.ref||'A');let n=2,ref=refBase+'-'+n;
           while(next.items.some(x=>x.ref===ref))ref=refBase+'-'+(++n);
           const result=P.proposal(next,{...source,id:P.uid('part'),ref},source.x+20,source.y+20,source.mount);
           if(result.ok){next.items.push(result.item);selected=new Set([result.item.id])}return result;
         }
-        const d={...source,id:P.uid('duct'),x:source.x+20,y:source.y+20};delete d.kind;
-        const result=checkDuct(next,d);if(result.ok){next.ducts.push(d);selected=new Set([d.id])}return result;
+        const d={...source,id:P.uid('duct'),x:source.x+20,y:source.y+20};const result=checkDuct(next,d);if(result.ok){next.ducts.push(d);selected=new Set([d.id])}return result;
       });
     }]);
     if(!actions.length)return;
