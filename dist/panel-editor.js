@@ -150,6 +150,18 @@
   viewport.addEventListener('contextmenu',e=>{
     if(!active()||window.DTSStudio?.isHome)return;
     e.preventDefault();closePanelMenu();
+    const terminal=e.target.closest('[data-panel-terminal]');
+    if(terminal){
+      const owner=terminal.dataset.panelOwner,port=terminal.dataset.panelTerminal;
+      const wires=(panel().wires||[]).filter(w=>w.from?.c===owner&&w.from.p===port||w.to?.c===owner&&w.to.p===port);
+      if(wires.length){
+        const button=document.createElement('button');button.type='button';button.setAttribute('role','menuitem');button.textContent=wires.length===1?'Sök':'Sök ('+wires.length+' kablo)';
+        button.onclick=()=>{closePanelMenu();update(next=>{const ids=new Set(wires.map(w=>w.id));next.wires=next.wires.filter(w=>!ids.has(w.id));selected.clear();return {ok:true}})};
+        panelMenu.replaceChildren(button);panelMenu.hidden=false;
+        panelMenu.style.left=Math.max(4,Math.min(e.clientX,innerWidth-panelMenu.offsetWidth-8))+'px';panelMenu.style.top=Math.max(4,Math.min(e.clientY,innerHeight-panelMenu.offsetHeight-8))+'px';
+      }
+      return;
+    }
     const id=e.target.closest('[data-panel-id]')?.dataset.panelId;
     const p=panel(),item=p.items.find(x=>x.id===id),duct=p.ducts.find(x=>x.id===id),rail=p.rails.find(x=>x.id===id);
     if(item||duct||rail){selected=new Set([id]);render()}
@@ -187,7 +199,7 @@ viewport.addEventListener('wheel',e=>{e.preventDefault();if(!drag)zoomTo(camera.
   viewport.addEventListener('pointermove',e=>{if(draft&&!drag){draft.mouse=waypoint(e);render(false)}});
   viewport.addEventListener('pointerdown',e=>{
     if(!active()||drag||![0,2].includes(e.button))return;e.preventDefault();viewport.focus({preventScroll:true});
-    if(e.button===2&&e.target.closest('[data-panel-id]'))return;
+    if(e.button===2&&e.target.closest('[data-panel-id],[data-panel-terminal]'))return;
     if(e.button===2){const before={...camera},wireId=e.target.closest('[data-panel-wire]')?.dataset.panelWire;let moved=false;viewport.classList.add('panning');start(e,ev=>{moved=moved||Math.hypot(ev.clientX-e.clientX,ev.clientY-e.clientY)>3;camera={...before,x:before.x+ev.clientX-e.clientX,y:before.y+ev.clientY-e.clientY};render(false)},cancel=>{if(cancel){camera=before;render(false)}else if(!moved&&wireId){selected=new Set([wireId]);render();$('#propertiesPanel').classList.add('open')}});return}
     const handle=e.target.closest('[data-wire-handle]');if(handle){
       if(!editable())return;const original=copy(panel()),id=handle.dataset.wireHandle,surface=handle.dataset.handleSurface,index=Number(handle.dataset.handleIndex),wire=original.wires.find(w=>w.id===id);
