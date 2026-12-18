@@ -187,6 +187,7 @@ viewport.addEventListener('wheel',e=>{e.preventDefault();if(!drag)zoomTo(camera.
   viewport.addEventListener('pointermove',e=>{if(draft&&!drag){draft.mouse=waypoint(e);render(false)}});
   viewport.addEventListener('pointerdown',e=>{
     if(!active()||drag||![0,2].includes(e.button))return;e.preventDefault();viewport.focus({preventScroll:true});
+    if(e.button===2&&e.target.closest('[data-panel-id]'))return;
     if(e.button===2){const before={...camera},wireId=e.target.closest('[data-panel-wire]')?.dataset.panelWire;let moved=false;viewport.classList.add('panning');start(e,ev=>{moved=moved||Math.hypot(ev.clientX-e.clientX,ev.clientY-e.clientY)>3;camera={...before,x:before.x+ev.clientX-e.clientX,y:before.y+ev.clientY-e.clientY};render(false)},cancel=>{if(cancel){camera=before;render(false)}else if(!moved&&wireId){selected=new Set([wireId]);render();$('#propertiesPanel').classList.add('open')}});return}
     const handle=e.target.closest('[data-wire-handle]');if(handle){
       if(!editable())return;const original=copy(panel()),id=handle.dataset.wireHandle,surface=handle.dataset.handleSurface,index=Number(handle.dataset.handleIndex),wire=original.wires.find(w=>w.id===id);
