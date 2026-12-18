@@ -1437,3 +1437,8 @@ body.dts-full-mode .wire-settings,body.dts-sim-focus .wire-settings{display:bloc
 .dts-component-context-menu[hidden]{display:none!important}
 .dts-component-context-menu button{font:600 13px system-ui,sans-serif;text-align:left;border:0;border-radius:5px;background:transparent;color:#142d40;padding:8px 12px;cursor:pointer}
 .dts-component-context-menu button:hover,.dts-component-context-menu button:focus-visible{background:#dceefa;outline:2px solid #3186af}
+
+/* Larger wire grab targets; terminals remain connected while routing is moved. */
+.topbar~.app-shell .wire-hit{stroke-width:max(22px,calc(var(--wire-width,2.5px) + 16px));pointer-events:stroke;cursor:grab;touch-action:none}
+.topbar~.app-shell .wire-segment-handle{stroke:transparent;stroke-width:12px;touch-action:none}
+.topbar~.app-shell .wire-end-handle{cursor:default;touch-action:none}
