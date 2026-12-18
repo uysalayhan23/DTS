@@ -107,4 +107,41 @@ by('event-category').onchange=renderEvents;by('event-query').oninput=renderEvent
 by('add-loop-base').onclick=()=>act(()=>{const n=add('base',100+(p.devices.length%4)*200,100+Math.floor(p.devices.length/4)*240);m.setBaseProfile(p,n.id,'loop-training');hint('Adresli eğitim altlığı yerleştirildi; adresi özelliklerden girin.');});
 by('add-s65-diode').onclick=()=>act(()=>{const n=add('base',100+(p.devices.length%4)*200,100+Math.floor(p.devices.length/4)*240);m.setBaseProfile(p,n.id,'s65-diode');hint('Diyotlu Series 65 eğitim altlığı yerleştirildi.');});
 by('add-s65-base').onclick=()=>act(()=>{const n=add('base',100+(p.devices.length%4)*200,100+Math.floor(p.devices.length/4)*240);m.setBaseProfile(p,n.id,'s65-standard');hint('Beş terminalli Series 65 eğitim altlığı yerleştirildi.');});
-for(const type of Object.keys(m.catalog)){const b=button(m.catalog[type].name,()=>add(type,100+(p.devices.length%4)*200,100+Math.floor(p.devices.length/4)*240)),preview=svg('svg',{viewBox:`0 0 ${m.catalog[type].w} ${m.catalog[type].h}`,'aria-hidden':'true'});art(preview,type);b.prepend(preview);b.draggable=true;b.ondragstart=e=>e.dataTransfer.setData('text/plain',type);by('library').append(b)}sheet.ondragover=e=>e.preventDefault();sheet.ondrop=e=>{e.preventDefault();act(()=>{const q=point(e);add(e.dataTransfer.getData('text/plain'),q.x,q.y)})};sheet.onpointermove=e=>{if(!drag)return;const o=device(drag.id),q=point(e);if(o&&!o.base){m.move(p,o.id,q.x-drag.x,q.y-drag.y);render()}};sheet.onpointerup=e=>{if(!drag)return;const o=device(drag.id),q=point(e);drag=null;if(o?.type==='detector'&&!o.base){const b=p.devices.find(b=>b.type==='base'&&Math.hypot(q.x-(b.x+60),q.y-(b.y+60))<85);if(b)act(()=>m.mount(p,o.id,b.id))}render()};sheet.onpointercancel=()=>{drag=null};sheet.onpointerdown=e=>{if(mode==='select'&&(e.target===sheet||e.target.getAttribute('fill')==='url(#coarse)')){selected=null;selectedCable=null;render()}};by('select').onclick=()=>{mode='select';pending=null;syncMode();render()};by('wire').onclick=()=>{mode='wire';pending=null;selectedCable=null;coreIndex=0;syncMode();hint('İki ekipman terminalini seçerek 4 damarlı kablo oluşturun.');render()};by('lay-cable').onclick=()=>{mode='cable';pending=null;selectedCable=null;selected=null;syncMode();hint('Boş kablo için başlangıç ve bitiş ekipmanını seçin.');render()};by('delete').onclick=()=>act(()=>{if(selectedCable)m.removeCable(p,selectedCable);else if(selected)m.remove(p,selected);selected=selectedCable=pending=null});by('new').onclick=()=>{if(p.devices.length&&!root.confirm('Mevcut tasarım temizlensin mi?'))return;p=m.create();inspectionBase=null;selected=selectedCable=pending=null;running=false;by('run').textContent='▶ Simülasyonu başlat';by('run').setAttribute('aria-pressed','false');render()};by('run').onclick=()=>{running=!running;by('run').textContent=running?'■ Simülasyonu durdur':'▶ Simülasyonu başlat';by('run').setAttribute('aria-pressed',running);render()};for(const cmd of ['silence','reset'])by(cmd).onclick=()=>act(()=>{if(!running)throw Error('Önce simülasyonu başlatın');m.command(p,cmd)});by('zoom-in').onclick=()=>{zoom=Math.min(1.8,zoom+.15);render()};by('zoom-out').onclick=()=>{zoom=Math.max(.3,zoom-.15);render()};by('save').onclick=()=>{const u=URL.createObjectURL(new Blob([JSON.stringify(p,null,2)],{type:'application/json'})),a=el('a');a.href=u;a.download='DTS-Yangin.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};by('open').onchange=async e=>{try{const file=e.target.files[0];if(!file)return;if(file.size>1000000)throw Error('Dosya çok büyük');const next=m.load(await file.text());p=next;inspectionBase=null;selected=selectedCable=pending=null;render()}catch(err){hint(err.message)}finally{e.target.value=''}};render();})(window);
+for(const type of Object.keys(m.catalog)){const b=button(m.catalog[type].name,()=>add(type,100+(p.devices.length%4)*200,100+Math.floor(p.devices.length/4)*240)),preview=svg('svg',{viewBox:`0 0 ${m.catalog[type].w} ${m.catalog[type].h}`,'aria-hidden':'true'});art(preview,type);b.prepend(preview);b.draggable=true;b.ondragstart=e=>e.dataTransfer.setData('text/plain',type);by('library').append(b)}sheet.ondragover=e=>e.preventDefault();sheet.ondrop=e=>{e.preventDefault();act(()=>{const q=point(e);add(e.dataTransfer.getData('text/plain'),q.x,q.y)})};sheet.onpointermove=e=>{if(!drag)return;const o=device(drag.id),q=point(e);if(o&&!o.base){m.move(p,o.id,q.x-drag.x,q.y-drag.y);render()}};sheet.onpointerup=e=>{if(!drag)return;const o=device(drag.id),q=point(e);drag=null;if(o?.type==='detector'&&!o.base){const b=p.devices.find(b=>b.type==='base'&&Math.hypot(q.x-(b.x+60),q.y-(b.y+60))<85);if(b)act(()=>m.mount(p,o.id,b.id))}render()};sheet.onpointercancel=()=>{drag=null};sheet.onpointerdown=e=>{if(mode==='select'&&(e.target===sheet||e.target.getAttribute('fill')==='url(#coarse)')){selected=null;selectedCable=null;render()}};by('select').onclick=()=>{mode='select';pending=null;syncMode();render()};by('wire').onclick=()=>{mode='wire';pending=null;selectedCable=null;coreIndex=0;syncMode();hint('İki ekipman terminalini seçerek 4 damarlı kablo oluşturun.');render()};by('lay-cable').onclick=()=>{mode='cable';pending=null;selectedCable=null;selected=null;syncMode();hint('Boş kablo için başlangıç ve bitiş ekipmanını seçin.');render()};by('delete').onclick=()=>act(()=>{if(selectedCable)m.removeCable(p,selectedCable);else if(selected)m.remove(p,selected);selected=selectedCable=pending=null});let importTicket=0;
+function resetProject(next){
+  if(resetProject.active)return false;
+  resetProject.active=true;
+  try{
+    ++importTicket;
+    const old=p;
+    if(!next||!Array.isArray(next.devices)||!Array.isArray(next.cables))throw Error('Geçersiz proje');
+    drag=null;
+    p=next;
+    selected=selectedCable=pending=null;
+    inspectionBase=null;
+    coreIndex=0;
+    mode='select';
+    running=false;
+    by('run').textContent='▶ Simülasyonu başlat';
+    by('run').setAttribute('aria-pressed','false');
+    syncMode();
+    try{render()}catch(err){p=old;throw err}
+    return true;
+  }catch(err){hint(err.message);return false}
+  finally{resetProject.active=false}
+}
+by('new').onclick=()=>{if(p.devices.length&&!root.confirm('Mevcut tasarım temizlensin mi?'))return;resetProject(m.create())};by('run').onclick=()=>{running=!running;by('run').textContent=running?'■ Simülasyonu durdur':'▶ Simülasyonu başlat';by('run').setAttribute('aria-pressed',running);render()};for(const cmd of ['silence','reset'])by(cmd).onclick=()=>act(()=>{if(!running)throw Error('Önce simülasyonu başlatın');m.command(p,cmd)});by('zoom-in').onclick=()=>{zoom=Math.min(1.8,zoom+.15);render()};by('zoom-out').onclick=()=>{zoom=Math.max(.3,zoom-.15);render()};by('save').onclick=()=>{const u=URL.createObjectURL(new Blob([JSON.stringify(p,null,2)],{type:'application/json'})),a=el('a');a.href=u;a.download='DTS-Yangin.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};by('open').onchange=async e=>{
+  const input=e.target,owner=p,ticket=++importTicket;
+  try{
+    if(input!==by('open')||input.disabled)return;
+    const file=input.files?.[0];
+    if(!file)return;
+    if(file.size>1000000)throw Error('Dosya çok büyük');
+    const raw=await file.text();
+    if(ticket!==importTicket||p!==owner||input!==by('open')||input.disabled||input.isConnected===false)return;
+    const next=m.load(raw);
+    if(ticket!==importTicket||p!==owner||input!==by('open')||input.disabled||input.isConnected===false)return;
+    resetProject(next);
+  }catch(err){if(ticket===importTicket&&p===owner)hint(err.message)}
+  finally{if(input===by('open')&&ticket===importTicket)input.value=''}
+};render();})(window);
