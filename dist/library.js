@@ -347,7 +347,7 @@
     ['load-cell','Yük Hücresi · Load Cell','loadcell','46–50',['EX+','EX−'],['SIG+','SIG−'],'mV/V'],
     ['weighing-indicator','Tartım Göstergesi','display','48–50',['+','−'],['EX+','EX−','S+','S−'],'kg'],
     ['sensor-ultrasonic-analog','Ultrasonik Mesafe Sensörü · Analog','analog-sensor','51–52',['BN','BU'],['Q'],'US · 4–20 mA'],
-    ['sensor-laser-distance','Lazer Mesafe Sensörü','analog-sensor','51–52',['BN','BU'],['Q'],'LASER'],
+    ['sensor-laser-distance','Lazer Mesafe Sensörü · SICK DT50-N2113','analog-sensor','51–52',['BN','BU'],['Q'],'LASER'],
     ['sensor-linear-position','Doğrusal Konum Sensörü','linear-pot','51–52',['1','3'],['2'],'mm'],
     ['sensor-level-analog','Analog Seviye Sensörü','analog-sensor','51–52',['+','−'],['Q'],'h · 4–20 mA'],
     ['converter-temperature','Sıcaklık Sinyal Dönüştürücü','converter','53–55',['TC+','TC−'],['+24','0V','I+','I−'],'mV / mA'],
@@ -356,6 +356,22 @@
   for(const [id,name,glyph,pages,top,bottom,mark] of analog){
     const w=Math.max(100,20*(Math.max(top.length,bottom.length)+1));
     const pins=glyph==='linear-pot'?[P('1','1',w/2,0,'top'),P('3','3',w/2,120,'bottom'),P('2','2',w,60,'right')]:bottom.length?rows(top,bottom,w,120):TB(top[0],top[1],w,120);
+    if(id==='sensor-laser-distance'){
+      // DT50-N2113 datasheet: M12 5-pin. BN/BU/Q IDs retained for existing saved wires.
+      const pins=[
+        {...P('BN','L+',20,0,'top'),pinNumber:1,wireColor:'Kahverengi',electricalFunction:'10–30 V DC (+)',signalLabel:'Pin 1 · L+ · Kahverengi · DC +'},
+        {...P('Qa','Qa',40,0,'top'),pinNumber:2,wireColor:'Beyaz',electricalFunction:'4–20 mA analog akım çıkışı (≤300 Ω)',signalLabel:'Pin 2 · Qa · Beyaz · 4–20 mA'},
+        {...P('BU','M',60,0,'top'),pinNumber:3,wireColor:'Mavi',electricalFunction:'0 V DC',signalLabel:'Pin 3 · M · Mavi · 0 V'},
+        {...P('Q','Q',40,120,'bottom'),pinNumber:4,wireColor:'Siyah',electricalFunction:'NPN anahtarlama çıkışı (≤100 mA)',signalLabel:'Pin 4 · Q · Siyah · NPN'},
+        {...P('MF','MF',60,120,'bottom'),pinNumber:5,wireColor:'Gri',electricalFunction:'Çok fonksiyonlu giriş',signalLabel:'Pin 5 · MF · Gri · giriş'}
+      ];
+      bookEntry(id,name,'analog-sensors',glyph,bookSource('KP',pages,'SICK DT50-N2113 katalog terminal eşlemesi; eğitim adaptörü'),pins,
+        {w:100,h:120,bookMark:'DT50',refPrefix:'B',manufacturer:'SICK',manufacturerModel:'DT50-N2113',
+        manufacturerDatasheet:'https://www.sick.com/media/pdf/4/74/274/dataSheet_DT50-N2113_1047398_tr.pdf',
+        manufacturerConnection:'M12 5 pin (gösterilen vidalı terminaller eğitim adaptörüdür)',supplyVoltage:'10–30 V DC',
+        analogOutput:'4–20 mA',digitalOutput:'NPN ≤100 mA',manufacturerVerified:true});
+      continue;
+    }
     bookEntry(id,name,id.includes('indicator')||id==='encoder-counter'?'measurement':id.includes('converter')?'signal-conditioning':id.includes('controller')||id==='solid-state-relay'?'relays':'analog-sensors',glyph,bookSource('KP',pages,glyph==='thermocouple'?'Tablo 4.1 · termokupl simgesi':'Sensörler bölümü · bağlantı için işlevsel gösterim'),pins,{w,h:120,bookMark:mark,refPrefix:'B'});
   }
 
