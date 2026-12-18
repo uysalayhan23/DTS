@@ -33,7 +33,7 @@
   const wireMenu={menu:$('#wireContextMenu'),color:$('#contextWireColor'),role:$('#contextWireRole'),size:$('#contextWireSize'),apply:$('#applyWireContext')};
   const wireColors=Object.keys(Lines.colorNames);
   const colorNames=Lines.colorNames;
-  const conductorRoles=[['L1','L1 faz'],['L2','L2 faz'],['L3','L3 faz'],['N','Nötr (N)'],['PE','Koruma iletkeni (PE)'],['+24V','+24 VDC'],['DC+','Uyartım +5–15 VDC'],['0V','0 V / M'],['CONTROL','Kumanda'],['SIGNAL','Sinyal'],['SPARE','Yedek']];
+  const conductorRoles=[['L1','L1 faz'],['L2','L2 faz'],['L3','L3 faz'],['N','Nötr (N)'],['PE','Koruma iletkeni (PE)'],['+24V','+24 VDC'],['DC+','Uyartım +5–15 VDC'],['0V','0 V / M'],['CONTROL','Kumanda'],['SIGNAL','Sinyal'],['SIGNAL-1','Sinyal-1'],['SIGNAL-2','Sinyal-2'],['SIGNAL-3','Sinyal-3'],['SIGNAL-4','Sinyal-4'],['SIGNAL-5','Sinyal-5'],['SPARE','Yedek']];
   const defaultColorRoles=Lines.defaults;
   let project={version:7,workspaceMode:'control',projectId:window.DTSProjects.uid(),symbolNorm:Norms.normalize(localStorage.getItem('ccs-norm')),name:'Kumanda Devresi 1',components:[],wires:[],junctions:[],colorRoles:clone(defaultColorRoles)};
   let selected=null,selectedIds=new Set(),gesture=null,selectedWire=null,pendingPort=null,reconnecting=null,draftPoints=[],draftMouse=null,alignmentGuides=[],renderedWirePoints={},renderedWireNodes=new Map(),routingPreviewIds=new Set(),routingUsage=new Map(),routeObstacles=[],running=false,zoom=1,category='electrical',group='all',brand='all',series='all',wireColor=wireColors[0],history=[],future=[],saveTimer,labelDragging=false;
@@ -278,9 +278,9 @@
   function paletteColors(){return [...new Set([...wireColors,...Object.keys(project.colorRoles||{})])]}
   function updateWireStatus(){
     updateWireFlowReadout();updateTerminalNavigator();
-    const w=project.wires.find(x=>x.id===selectedWire),color=w?.color||wireColor,role=w?.role||project.colorLocks?.[color]||project.colorRoles?.[color]||'CONTROL';
-    $('#wireStatus').textContent=`Kablo: ${colorNames[color]||color} · ${roleName(role)} · ${w?.probeLead?w.size:project.colorSizes?.[color]||w?.size||'1,5 mm²'}`;
-    $('#wireSize').value=Lines.sizeLabel(w?.probeLead?w.size:project.colorSizes?.[color]||w?.size||1.5);
+    const w=project.wires.find(x=>x.id===selectedWire),color=w?.individualColor||w?.color||wireColor,role=w?.individualRole||w?.role||project.colorLocks?.[color]||project.colorRoles?.[color]||'CONTROL';
+    $('#wireStatus').textContent=`Kablo: ${colorNames[color]||color} · ${roleName(role)} · ${w?.probeLead?w.size:w?.individualSize||w?.size||'1,5 mm²'}`;
+    $('#wireSize').value=Lines.sizeLabel(w?.probeLead?w.size:w?.individualSize||w?.size||1.5);
     $('#wireRole').innerHTML=(w?.probeLead?[['MEASURE','Ölçüm probu']]:w?.freeColor?[['FREE','Sinyal · serbest renk']]:conductorRoles).map(([id,label])=>`<option value="${id}">${esc(label)}</option>`).join('');
     $('#wireRole').value=w?.probeLead?'MEASURE':w?.freeColor?'FREE':w?.role||project.colorLocks?.[color]||project.colorRoles?.[color]||'CONTROL';$('#wireRole').disabled=!!w?.probeLead||!!w?.freeColor;
     $('#wireRoleHelp').textContent=w?.probeLead?'Probun rengi hat kimliğini değiştirmez.':w?.freeColor?'EX / SIG uçlarında renk serbesttir.':'Hat ve gerilim etiketini seçebilirsiniz. Gerçek gerilimi devrenin beslemesi belirler.';
@@ -299,19 +299,22 @@
   function hideWireMenu(){wireMenu.menu.hidden=true;contextWireId=null}
   function openWireMenu(w,e){
     selectedWire=w.id;wireColor=w.color;setSelection([]);refreshSelection();contextWireId=w.id;
-    wireMenu.color.innerHTML=w.probeLead?`<option value="${w.color}">${esc(colorNames[w.color])} · Ölçüm probu</option>`:paletteColors().map(c=>`<option value="${c}" ${!w.freeColor&&project.colorLocks?.[c]&&project.colorLocks[c]!==w.role?'disabled':''}>${esc(colorNames[c]||c)}${project.colorLocks?.[c]?' · '+esc(project.colorLocks[c]):''}</option>`).join('');
-    wireMenu.role.innerHTML=(w.probeLead?[['MEASURE','Ölçüm probu']]:w.freeColor?[['FREE','Sinyal · serbest renk']]:conductorRoles).map(([id,label])=>`<option value="${id}">${esc(label)}</option>`).join('');
-    wireMenu.color.value=w.color;wireMenu.role.value=w.role;wireMenu.role.disabled=true;
-    wireMenu.size.value=Lines.sizeLabel(w.probeLead?w.size:project.colorSizes?.[w.color]||w.size);
-    wireMenu.menu.hidden=false;wireMenu.menu.style.left=`${Math.max(0,Math.min(e.clientX,innerWidth-255))}px`;wireMenu.menu.style.top=`${Math.max(0,Math.min(e.clientY,innerHeight-310))}px`;
+    wireMenu.color.innerHTML=paletteColors().map(c=>'<option value="'+c+'">'+esc(colorNames[c]||c)+'</option>').join('');
+    wireMenu.role.innerHTML=(w.probeLead?[['MEASURE','Ölçüm probu']]:conductorRoles).map(([id,label])=>'<option value="'+id+'">'+esc(label)+'</option>').join('');
+    wireMenu.color.value=w.individualColor||w.color;
+    wireMenu.role.value=w.individualRole||w.role;
+    wireMenu.role.disabled=!!w.probeLead;
+    wireMenu.size.value=Lines.sizeLabel(w.individualSize||w.size||1.5);
+    wireMenu.menu.hidden=false;wireMenu.menu.style.left=Math.max(0,Math.min(e.clientX,innerWidth-255))+'px';wireMenu.menu.style.top=Math.max(0,Math.min(e.clientY,innerHeight-310))+'px';
   }
   function applyWireMenu(){
-    const w=project.wires.find(x=>x.id===contextWireId);if(!w){hideWireMenu();return}if(w.mechanical||w.role==='MECHANICAL'){hideWireMenu();toast('SHAFT mekanik bağlantısında elektriksel renk/rol ayarı yoktur.');return}
-    const color=wireMenu.color.value||w.color;
-    if(!w.probeLead&&!w.freeColor&&project.colorLocks?.[color]&&project.colorLocks[color]!==w.role){toast('Bu renk '+project.colorLocks[color]+' hattına kilitli.');return}
-    const oldHistory=[...history],oldFuture=[...future];if(!snapshot())return;const result=Lines.recolor(project,byId,w.id,color,wireMenu.size.value);
-    if(!result.ok){history=oldHistory;future=oldFuture;window.DTSHistoryUI?.sync(history,future);toast(result.reason);return}
-    selectedWire=w.id;wireColor=result.color;hideWireMenu();populateWireMenu();w.probeLead?renderMeasurements():render();setStatus(roleName(result.role)+' kablo ayarları güncellendi');
+    const w=project.wires.find(x=>x.id===contextWireId);if(!w){hideWireMenu();return}
+    if(w.mechanical||w.role==='MECHANICAL'){hideWireMenu();toast('Mekanik bağlantı elektriksel kablo değildir.');return}
+    if(!guardEdit()||!snapshot())return;
+    w.individualColor=wireMenu.color.value||w.color;
+    w.individualRole=wireMenu.role.value||w.role;
+    w.individualSize=Lines.sizeLabel(wireMenu.size.value);
+    selectedWire=w.id;hideWireMenu();render();scheduleSave();setStatus('Yalnız seçili kablonun renk, görev ve kesiti değiştirildi');
   }
 
   function renderComponentBackdrop(c,parent=els.scene){
@@ -639,17 +642,17 @@
     if(reconnecting?.wireId===w.id)return;
     const points=reusedPoints||routePoints(w.from,w.to,w.points||w.fixedPoints||[]);
     if(reusedPoints&&!preview)markRoute(points);
-    const path=roundedPath(points),role=w.role||'CONTROL',lp=wireLabelPoint(points);renderedWirePoints[w.id]=points;w.role=role;
+    const path=roundedPath(points),role=w.individualRole||w.role||'CONTROL',lp=wireLabelPoint(points);renderedWirePoints[w.id]=points;w.role=role;
     const g=svg('g',{'data-wire':w.id,style:wireStyle(w)+(preview?';opacity:.65;pointer-events:none':'')});
     if(preview){g.dataset.routingPreview='true';routingPreviewIds.add(w.id)}
     else routingPreviewIds.delete(w.id);
     if(w.mechanical||role==='MECHANICAL')g.innerHTML=`<title>Mekanik mil bağlantısı · motor devri enkodere aktarılır</title><path d="${path}" fill="none" stroke="#475569" stroke-width="8" stroke-linecap="round" opacity=".18"/><path class="mechanical-shaft-link ${selectedWire===w.id?'selected':''}" d="${path}" fill="none" stroke="#64748b" stroke-width="3.2" stroke-dasharray="8 5" stroke-linecap="round"/><path class="wire-hit" d="${path}"/><text class="wire-role-label" x="${lp.x}" y="${lp.y}">SHAFT</text>`;
-    else g.innerHTML=`<title>${esc(colorNames[w.color]||w.color)} · ${esc(roleName(role))}</title><path class="wire-outline" d="${path}"/><path class="wire ${selectedWire===w.id?'selected':''} ${w._active?'energized':''} ${flowClass(w)} ${running&&w._fault===true?'flow-fault':''} ${w._lineConflict?'line-conflict':''}" d="${path}" stroke="${w.color}" style="color:${w.color}"/><path class="wire-hit" d="${path}"/><text class="wire-role-label" x="${lp.x}" y="${lp.y}">${esc(role==='FREE'?'':role+(Lines.voltageLabel(project,w.color)?' · '+Lines.voltageLabel(project,w.color):''))}</text>`;
+    else g.innerHTML=`<title>${esc(colorNames[w.individualColor||w.color]||w.individualColor||w.color)} · ${esc(roleName(role))}</title><path class="wire-outline" d="${path}"/><path class="wire ${selectedWire===w.id?'selected':''} ${w._active?'energized':''} ${flowClass(w)} ${running&&w._fault===true?'flow-fault':''} ${w._lineConflict?'line-conflict':''}" d="${path}" stroke="${w.individualColor||w.color}" style="color:${w.individualColor||w.color}"/><path class="wire-hit" d="${path}"/><text class="wire-role-label" x="${lp.x}" y="${lp.y}">${esc(role==='FREE'?'':role+(Lines.voltageLabel(project,w.color)?' · '+Lines.voltageLabel(project,w.color):''))}</text>`;
     const prior=renderedWireNodes.get(w.id);
     if(prior?.parentNode)prior.replaceWith(g);else els.scene.appendChild(g);
     renderedWireNodes.set(w.id,g);
   }
-  function wireStyle(w){return '--wire-width:'+Lines.width(w.size)+'px;--wire-outline:'+(String(w.color).toLowerCase()==='#ffffff'?'#64748b':'#fff')}
+  function wireStyle(w){return '--wire-width:'+Lines.width(w.individualSize||w.size)+'px;--wire-outline:'+(String(w.individualColor||w.color).toLowerCase()==='#ffffff'?'#64748b':'#fff')}
   function renderTerminalLeads(){
     if(appearance!=='material')return;
     const layer=svg('g',{class:'terminal-wire-overlay'}),defs=svg('defs');layer.appendChild(defs);
@@ -1843,7 +1846,7 @@
   $('#wireRole').addEventListener('change',e=>{if(!guardEdit())return;if(!snapshot())return;Lines.configureColor(project,byId,wireColor,e.target.value);selectedWire=null;populateWireMenu();render()});
   $('#wireVoltage').addEventListener('change',e=>{if(!guardEdit())return;if(!snapshot())return;Lines.setVoltage(project,wireColor,e.target.value);render()});
   $('#wireSize').onchange=e=>{if(!guardEdit())return;if(!snapshot())return;const w=project.wires.find(w=>w.id===selectedWire);if(w?.probeLead){Lines.recolor(project,byId,w.id,w.color,e.target.value);renderMeasurements();updateWireStatus();return}Lines.setSize(project,wireColor,e.target.value);render();setStatus((colorNames[wireColor]||wireColor)+' kabloların kesiti: '+project.colorSizes[wireColor])};
-  wireMenu.color.onchange=e=>{wireMenu.size.value=Lines.sizeLabel(project.colorSizes?.[e.target.value]||1.5)};
+  wireMenu.color.onchange=()=>{};
   $('#propertyForm').addEventListener('submit',e=>e.preventDefault());
   $('#instrumentSettings').addEventListener('click',e=>{const action=e.target.dataset.instrumentAction,c=project.components.find(c=>c.id===selected);if(!action||!c)return;if(action==='tune'&&!window.DTSInstrumentUI.editable(c,'tune')){toast('Otomatik ayar menüsü kilitli');return}if(action==='reset'&&Number(c.instrumentSettings?.securityCode||0)!==0){toast('Fabrika ayarı için S.Cod değerini 0 yapın');return}if(!snapshot())return;if(action==='reset'){c.instrumentSettings={};delete c._pid;delete c._autoTune}else c._autoTune={active:!c._autoTune?.active};render(true);updateProperties();scheduleSave()});
   $('#instrumentSettings').addEventListener('change',e=>{
