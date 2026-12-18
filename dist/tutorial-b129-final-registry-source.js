@@ -88,6 +88,13 @@ l.batch129Practice=freeze({version:"B129",scope:"ideal conceptual practice only"
  const j=JSON.stringify,copy=x=>JSON.parse(j(x));
  for(const r of records){
    const l=L.byId[r.id];
+   // SC468 microphone legacy catalog: accept only the exact known historical review
+   // with its two legacy component IDs; retain all other metadata and strict gates.
+   if(r.id==='electronic-component-basics-outline-031'&&l&&r.review){
+     const laterWithoutBatch=Object.fromEntries(Object.entries(r.review[1]).filter(([k])=>k!=='batch'));
+     const legacyReview={...laterWithoutBatch,componentIds:['tutorial-microphone','tutorial-opamp']};
+     if(j(l.pedagogyReview)===j(legacyReview))l.pedagogyReview=copy(r.review[0]);
+   }
    if(l&&r.review&&
       (j(l.pedagogyReview)===j(r.review[1])||(l.pedagogyReview?.batch===undefined&&j(l.pedagogyReview)===j(Object.fromEntries(Object.entries(r.review[1]).filter(([k])=>k!=='batch')))))){
      // Recover the known SC468 review only from the exact historical MQ07 preimage.
