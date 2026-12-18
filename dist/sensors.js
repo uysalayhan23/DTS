@@ -5,17 +5,17 @@
   const clamp=(v,a,b,f=a)=>Number.isFinite(Number(v))?Math.max(a,Math.min(b,Number(v))):f;
   const supported=d=>!!d&&(d.reedSensor||(['sensor','detector'].includes(d.kind)&&(['inductive','capacitive','optical','ultrasonic'].includes(d.sensorPrinciple)||(d.id==='sensor-hall'&&d.sensorPrinciple==='magnetic'))));
   function settings(c,d){
-    const s=c.sensing||{},range=clamp(s.range,.1,400,d.sensingRange||(d.sensorPrinciple==='optical'?40:d.sensorPrinciple==='capacitive'?10:4));
+    const s=c.sensing||{},range=clamp(s.range,.1,d.laserDistanceSensor?10000:400,d.sensingRange||(d.sensorPrinciple==='optical'?40:d.sensorPrinciple==='capacitive'?10:4));
     // Incomplete manufacturer pin metadata is not allowed to crash sensor controls.
     const pins=(Array.isArray(d.pins)?d.pins:[]).filter(p=>p&&typeof p==='object');
     const freeSide=['right','left','bottom','top'].sort((a,b)=>pins.filter(p=>p.side===a).length-pins.filter(p=>p.side===b).length)[0];
-    return {mm:d.sensorPrinciple==='ultrasonic'?.35:MM,target:d.reedSensor?'magnet':materials.some(([v])=>v===s.target)?s.target:'none',range,distance:clamp(s.distance,0,1000,range*1.5),offset:clamp(s.offset,-200,200,0),face:['right','left','bottom','top'].includes(s.face)?s.face:freeSide,auto:!!s.auto,travelDirection:s.travelDirection===-1?-1:1};
+    return {mm:d.laserDistanceSensor?.12:d.sensorPrinciple==='ultrasonic'?.35:MM,target:d.reedSensor?'magnet':materials.some(([v])=>v===s.target)?s.target:d.laserDistanceSensor?'metal':'none',range,distance:clamp(s.distance,0,d.laserDistanceSensor?10000:1000,d.laserDistanceSensor?1000:range*1.5),offset:clamp(s.offset,-200,200,0),face:['right','left','bottom','top'].includes(s.face)?s.face:d.laserDistanceSensor?'right':freeSide,auto:!!s.auto,travelDirection:s.travelDirection===-1?-1:1};
   }
   function detect(c,d){
     if(!supported(d))return {enabled:false,detected:!!c.state};
     const s=settings(c,d),enabled=s.target!=='none';
     const compatible=d.reedSensor?s.target==='magnet':d.id==='sensor-hall'&&d.sensorPrinciple==='magnetic'?s.target==='magnet':d.sensorPrinciple==='inductive'?s.target==='metal':d.sensorPrinciple==='optical'?['metal','plastic','wood','reflector'].includes(s.target):s.target!=='none';
-    const within=s.distance<=s.range+1e-8&&s.distance>=(d.sensorMinimum||0)&&Math.abs(s.offset)<=(d.sensorPrinciple==='ultrasonic'?Math.max(3,s.distance*Math.tan(Math.PI/30)):6);
+    const within=s.distance<=s.range+1e-8&&s.distance>=(d.sensorMinimum||0)&&Math.abs(s.offset)<=(d.laserDistanceSensor?15:d.sensorPrinciple==='ultrasonic'?Math.max(3,s.distance*Math.tan(Math.PI/30)):6);
     return {...s,enabled,compatible,within,detected:enabled?compatible&&within:!!c.state};
   }
   const actuated=(c,d)=>{const result=detect(c,d);return result.enabled?result.detected:!!c.state};
@@ -33,7 +33,7 @@
        !Number.isFinite(start?.s?.distance)||!Number.isFinite(start?.s?.offset)||
        !Number.isFinite(start?.s?.mm)||start.s.mm<=0||
        ![start.worldV?.x,start.worldV?.y,start.worldN?.x,start.worldN?.y].every(Number.isFinite))return;
-    c.sensing={...settings(c,d),auto:false,distance:clamp(start.s.distance+(delta.x*start.worldV.x+delta.y*start.worldV.y)/start.s.mm,0,1000),offset:clamp(start.s.offset+(delta.x*start.worldN.x+delta.y*start.worldN.y)/start.s.mm,-200,200)};
+    c.sensing={...settings(c,d),auto:false,distance:clamp(start.s.distance+(delta.x*start.worldV.x+delta.y*start.worldV.y)/start.s.mm,0,d.laserDistanceSensor?10000:1000),offset:clamp(start.s.offset+(delta.x*start.worldN.x+delta.y*start.worldN.y)/start.s.mm,-200,200)};
   }
   function advance(c,d,dt){
     // Invalid or paused frames must not teleport or rewrite a virtual sensor target.
@@ -46,6 +46,23 @@
   }
   function markup(c,d){
     if(!supported(d)||!detect(c,d).enabled)return '';
+    if(d.laserDistanceSensor){
+      const {s,origin,center,v,n}=geometry(c,d),reading=detect(c,d),hit=reading.compatible&&reading.within;
+      const beamEnd={x:center.x-v.x*18,y:center.y-v.y*18};
+      const barrier='<rect x="-8" y="-37" width="16" height="74" rx="2" fill="#8494a4" stroke="#3b5266" stroke-width="2"/><path d="M-5 -32v64M1 -32v64" stroke="#dce5ed" stroke-width="2" opacity=".8"/><rect x="-23" y="-43" width="46" height="9" rx="2" fill="#475569"/><rect x="-23" y="34" width="46" height="9" rx="2" fill="#475569"/>';
+      const distanceText=(s.distance/1000).toFixed(3)+' m';
+      return `<g class="sensor-environment dt50-measurement" transform="rotate(${c.rotation||0} ${d.w/2} ${d.h/2})">
+        <path d="M${origin.x} ${origin.y} L${beamEnd.x} ${beamEnd.y}" stroke="#ff273d" stroke-width="3" stroke-linecap="round" stroke-dasharray="10 3" opacity=".85" fill="none" pointer-events="none"/>
+        <circle cx="${beamEnd.x}" cy="${beamEnd.y}" r="5" fill="#ff2b36" opacity=".7" pointer-events="none"/>
+        <g class="sensor-target" data-sensor-target="${attr(c.id)}" transform="translate(${center.x} ${center.y})" role="slider" tabindex="0" aria-label="Mesafe engelini sürükleyin" aria-valuemin="0" aria-valuemax="${s.range}" aria-valuenow="${s.distance.toFixed(0)}">
+          <rect class="target-hit" x="-30" y="-50" width="60" height="100" rx="5" fill="transparent"/>
+          ${barrier}
+          <text x="0" y="-53" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e293b" stroke="#f8fafc" stroke-width="3" paint-order="stroke">${distanceText}</text>
+          <text x="0" y="57" text-anchor="middle" font-size="9" fill="#334155">↔ Sürükle</text>
+        </g>
+        <text x="${origin.x+v.x*48+n.x*17}" y="${origin.y+v.y*48+n.y*17}" font-size="9" font-weight="bold" fill="${hit?'#047857':'#b45309'}" stroke="#fff" stroke-width="3" paint-order="stroke">${hit?'MESAFE ÖLÇÜLÜYOR':'MENZİL DIŞI'}</text>
+      </g>`;
+    }
     if(d.reedSensor){
       const {s,center}=geometry(c,d),detected=detect(c,d).detected,id='reed-magnet-'+attr(c.id||d.id);
       return `<g class="sensor-environment reed-environment" transform="rotate(${c.rotation||0} ${d.w/2} ${d.h/2})"><g class="sensor-target" data-sensor-target="${attr(c.id)}" transform="translate(${center.x} ${center.y})" role="button" tabindex="0" aria-label="Kablosuz mıknatısı sürükleyin"><rect class="target-hit" x="-29" y="-29" width="58" height="58" rx="4"/><svg x="-27" y="-25" width="54" height="50" viewBox="214 205 214 187"><defs><clipPath id="${id}"><path d="M216 316L334 207L424 259L423 278L306 389L217 350Z"/></clipPath></defs><image href="assets/products/reed-mr228b-v113.jpg" width="500" height="500" clip-path="url(#${id})"/></svg><path d="M-14 33h28m-6-4l6 4-6 4m-16-8l-6 4 6 4" fill="none" stroke="#64748b" stroke-width="2"/><text y="50" transform="rotate(${-Number(c.rotation||0)} 0 50)" text-anchor="middle" font-size="10" fill="#334155">Mıknatıs · ${s.distance.toFixed(1)} mm</text></g><text x="${d.w/2}" y="${d.h+8}" transform="rotate(${-Number(c.rotation||0)} ${d.w/2} ${d.h+8})" text-anchor="middle" font-size="9" fill="${detected?'#15803d':'#64748b'}">${detected?'Mıknatıs yakın':'Mıknatıs uzak'}</text></g>`;
