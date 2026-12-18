@@ -13,15 +13,16 @@
     dashboard.setAttribute('data-dashboard-revision','1.19.20-dashboard4');
     const version=dashboard.querySelector('.dashboard-version');if(version)version.textContent='ÇEVRİMDIŞI · v1.19.20';
     const offline=document.querySelector('.topbar .offline');if(offline)offline.textContent='ÇEVRİMDIŞI · v1.19.20';
-    return !!cards.querySelector('[data-new-mode="arduino"]')&&!!cards.querySelector('[data-open-tutorial]')&&!!dashboard.querySelector('#tutorialDashboard');
+    return ['control','building','panel','arduino'].every(mode=>!!cards.querySelector('[data-new-mode="'+mode+'"]'))&&!!cards.querySelector('[data-open-tutorial]')&&!!dashboard.querySelector('#tutorialDashboard');
   }
-  ensureDashboardIntegrity();
+  const dashboardReady=ensureDashboardIntegrity();
   function startupFault(message){
     const host=document.querySelector('#dashboard .dashboard-content')||document.body;
     const box=document.createElement('div');box.className='dashboard-startup-fault';box.setAttribute('role','alert');
     box.innerHTML='<strong>STÜDYO BAŞLATILAMADI</strong><span>'+String(message||'Bilinmeyen başlangıç hatası').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))+'</span><small>BASLAT.bat ile aynı v1.19.20 klasöründeki dist dosyalarını açtığınızdan emin olun.</small>';
     host.prepend(box);
   }
+  if(!dashboardReady){startupFault('Beş onaylı dashboard bölümünden biri eksik. ZIP paketini yeniden çıkarın.');return}
   if(!E||!W||!Projects||!window.DTSSafety){startupFault('Gerekli uygulama modüllerinden biri yüklenemedi. Paket eski, eksik veya karışmış olabilir.');return}
   const store=Projects.create(),safety=window.DTSSafety.create({document,storage:localStorage});
   const projectRequests=window.DTSDashboardOpenRequests?.create?.();
