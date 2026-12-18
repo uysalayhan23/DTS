@@ -143,7 +143,48 @@
     function end(cancelled){if(done)return;done=true;window.removeEventListener('pointermove',onMove);window.removeEventListener('pointerup',onUp);window.removeEventListener('pointercancel',cancel);window.removeEventListener('blur',cancel);document.removeEventListener('keydown',key,true);try{viewport.releasePointerCapture(pointer)}catch{}drag=null;viewport.classList.remove('panning');finish(cancelled)}
     drag={finish:end};try{viewport.setPointerCapture(pointer)}catch{}window.addEventListener('pointermove',onMove);window.addEventListener('pointerup',onUp);window.addEventListener('pointercancel',cancel);window.addEventListener('blur',cancel);document.addEventListener('keydown',key,true);
   }
-  viewport.addEventListener('contextmenu',e=>e.preventDefault());viewport.addEventListener('wheel',e=>{e.preventDefault();if(!drag)zoomTo(camera.scale*Math.exp(-e.deltaY*.0015),point(e))},{passive:false});
+  // Physical panel context actions preserve manufacturer dimensions and wiring rules.
+  let panelClipboard=null;
+  const panelMenu=document.createElement('div');panelMenu.className='dts-component-context-menu';panelMenu.hidden=true;panelMenu.setAttribute('role','menu');document.body.appendChild(panelMenu);
+  const closePanelMenu=()=>{panelMenu.hidden=true};
+  viewport.addEventListener('contextmenu',e=>{
+    if(!active()||window.DTSStudio?.isHome)return;
+    e.preventDefault();closePanelMenu();
+    const id=e.target.closest('[data-panel-id]')?.dataset.panelId;
+    const p=panel(),item=p.items.find(x=>x.id===id),duct=p.ducts.find(x=>x.id===id),rail=p.rails.find(x=>x.id===id);
+    if(item||duct||rail){selected=new Set([id]);render()}
+    const actions=[];
+    if(item||duct){
+      for(const [label,turn] of [['Sağa döndür',1],['Sola döndür',-1]])actions.push([label,()=>{
+        if(duct){update(next=>{const d=next.ducts.find(x=>x.id===id);d.vertical=!d.vertical;return checkDuct(next,d)});return}
+        E.toast('Pano cihazlarının üretici ölçüleri ve terminal yönleri korunur; bu cihaz için döndürme desteklenmiyor.');
+      }]);
+    }
+    if(item||duct||rail){
+      actions.push(['Sil',()=>removeSelected()]);
+      if(item||duct)actions.push(['Kopyala',()=>{panelClipboard=copy(item||duct);panelClipboard.kind=item?'item':'duct'}]);
+    }
+    if(panelClipboard)actions.push(['Yapıştır',()=>{
+      const source=copy(panelClipboard);
+      update(next=>{
+        if(source.kind==='item'){
+          const d=E.byId[source.typeId];if(!d)return {ok:false,reason:'Kopyalanan cihaz katalogda bulunamadı.'};
+          const refBase=String(source.ref||'A');let n=2,ref=refBase+'-'+n;
+          while(next.items.some(x=>x.ref===ref))ref=refBase+'-'+(++n);
+          const result=P.proposal(next,{...source,id:P.uid('part'),ref},source.x+20,source.y+20,source.mount);
+          if(result.ok){next.items.push(result.item);selected=new Set([result.item.id])}return result;
+        }
+        const d={...source,id:P.uid('duct'),x:source.x+20,y:source.y+20};delete d.kind;
+        const result=checkDuct(next,d);if(result.ok){next.ducts.push(d);selected=new Set([d.id])}return result;
+      });
+    }]);
+    if(!actions.length)return;
+    panelMenu.replaceChildren();for(const [label,action] of actions){const b=document.createElement('button');b.type='button';b.setAttribute('role','menuitem');b.textContent=label;b.onclick=()=>{closePanelMenu();action()};panelMenu.appendChild(b)}
+    panelMenu.hidden=false;panelMenu.style.left=Math.max(4,Math.min(e.clientX,innerWidth-panelMenu.offsetWidth-8))+'px';panelMenu.style.top=Math.max(4,Math.min(e.clientY,innerHeight-panelMenu.offsetHeight-8))+'px';
+  });
+  document.addEventListener('pointerdown',e=>{if(!panelMenu.contains(e.target))closePanelMenu()});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')closePanelMenu()});
+viewport.addEventListener('wheel',e=>{e.preventDefault();if(!drag)zoomTo(camera.scale*Math.exp(-e.deltaY*.0015),point(e))},{passive:false});
   viewport.addEventListener('pointermove',e=>{if(draft&&!drag){draft.mouse=waypoint(e);render(false)}});
   viewport.addEventListener('pointerdown',e=>{
     if(!active()||drag||![0,2].includes(e.button))return;e.preventDefault();viewport.focus({preventScroll:true});
