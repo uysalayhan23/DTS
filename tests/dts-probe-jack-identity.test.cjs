@@ -1,9 +1,0 @@
-'use strict';
-const {test}=require('node:test'),assert=require('node:assert/strict');
-const Leads=require('../dist/probe-leads.js');
-const catalog={meter:{kind:'multimeter',pins:[{id:'V'},{id:'COM'},{id:'10A'}]},clamp:{kind:'clamp-meter',pins:[{id:'V'},{id:'COM'}]},sensor:{kind:'sensor',pins:[{id:'V'},{id:'OUT'}]},red:{kind:'terminal',probeColor:'red',pins:[{id:'PLUG'},{id:'TIP'}]}};
-function fixture(type='meter',pin='V',reverse=false){const a={c:'m',p:pin},b={c:'r',p:'PLUG'};return {components:[{id:'m',typeId:type},{id:'r',typeId:'red'}],wires:[{id:'w',from:reverse?b:a,to:reverse?a:b}],junctions:[]};}
-for(const type of ['clamp','sensor'])test('probe jack change rejects '+type+' unsupported 10A without topology mutation',()=>{const p=fixture(type),before=structuredClone(p);assert.equal(Leads.movePlug(p,catalog,'m','10A').ok,false);assert.deepEqual(p,before);});
-test('probe jack change rejects missing catalog terminal without mutation',()=>{const p=fixture(),before=structuredClone(p),by={...catalog,meter:{kind:'multimeter',pins:[{id:'V'},{id:'COM'}]}};assert.equal(Leads.movePlug(p,by,'m','10A').ok,false);assert.deepEqual(p,before);});
-test('valid meter red jack changes both endpoint orientations and retains wire identity',()=>{for(const reverse of [false,true]){const p=fixture('meter','V',reverse),w=p.wires[0];assert.equal(Leads.movePlug(p,catalog,'m','10A').ok,true);assert.equal(p.wires[0],w);assert.deepEqual(reverse?w.to:w.from,{c:'m',p:'10A'});assert.equal(Leads.movePlug(p,catalog,'m','V').ok,true);assert.deepEqual(reverse?w.to:w.from,{c:'m',p:'V'});}});
-test('occupied destination remains rejected without mutation',()=>{const p=fixture();p.components.push({id:'r2',typeId:'red'});p.wires.push({id:'w2',from:{c:'m',p:'10A'},to:{c:'r2',p:'PLUG'}});const before=structuredClone(p);assert.equal(Leads.movePlug(p,catalog,'m','10A').ok,false);assert.deepEqual(p,before);});

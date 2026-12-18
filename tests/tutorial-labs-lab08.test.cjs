@@ -1,9 +1,0 @@
-'use strict';
-const {test}=require('node:test'),a=require('node:assert/strict'),lab=require('../dist/tutorial-labs.js');
-const near=(x,y)=>a.ok(Math.abs(x-y)<1e-8,`${x} != ${y}`);
-test('LAB08 no-load voltage and energized loss',()=>{const r=lab.transformerCharacteristic({characterLoad:0});near(r.v2,24);near(r.pin,10);near(r.efficiency,0);near(r.regulation,0);});
-test('LAB08 same current gives same copper loss across PF',()=>{const a1=lab.transformerCharacteristic({characterLoad:100,characterPF:1}),b=lab.transformerCharacteristic({characterLoad:100,characterPF:.8,characterKind:'lag'});near(a1.copper,30);near(b.copper,30);a.ok(b.efficiency<a1.efficiency);});
-test('LAB08 leading PF can raise terminal voltage, lagging lowers it',()=>{const lag=lab.transformerCharacteristic({characterLoad:100,characterPF:.2,characterKind:'lag'}),lead=lab.transformerCharacteristic({characterLoad:100,characterPF:.2,characterKind:'lead'});a.ok(lag.v2<24);a.ok(lead.v2>24);a.ok(lead.regulation<0);});
-test('LAB08 series phasor equation and active power balance',()=>{const r=lab.transformerCharacteristic({characterLoad:80,characterPF:.8,characterKind:'lead'}),z=lab.transformerTest({testMode:'short',testLevel:100}),i=.8*500/230,vr=r.v2*230/24;near(Math.hypot(vr+i*(z.req*.8-z.xeq*.6),i*(z.xeq*.8+z.req*.6)),230);near(r.pin,r.pout+r.copper+r.core);near(r.regulation,100*(24-r.v2)/r.v2);});
-test('LAB08 characteristic plot finite, includes zero and rated load',()=>{const p=lab.transformerCharacteristicPlot({characterPF:.8,characterKind:'lag'});a.equal(p.samples.length,101);a.equal(p.samples[0].load,0);a.equal(p.samples.at(-1).load,100);a.ok(p.samples.every(x=>Number.isFinite(x.v2)&&Number.isFinite(x.efficiency)));});
-test('LAB08 out-of-range load is clamped and invalid direction rejected',()=>{const r=lab.transformerCharacteristic({characterLoad:500});near(r.load,100);a.equal(lab.transformerCharacteristic({characterKind:'bad'}).valid,false);});

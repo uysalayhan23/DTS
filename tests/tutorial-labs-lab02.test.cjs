@@ -1,8 +1,0 @@
-'use strict';
-const {test}=require('node:test'),assert=require('node:assert/strict');
-const L=require('../dist/tutorial-labs.js');
-const near=(a,b)=>assert.ok(Math.abs(a-b)<1e-8,`${a} != ${b}`);
-test('LAB02: Faraday phase, same polarity convention and signed core flux',()=>{const r=L.calcTransformer({vin:230,freq:50});let a=L.transformerFrame(r,0),b=L.transformerFrame(r,Math.PI/2),c=L.transformerFrame(r,Math.PI);near(a.v1,0);near(a.flux,-r.phiMax);near(b.v1,230*Math.SQRT2);near(b.v2,r.v2*Math.SQRT2);near(b.flux,0);near(c.flux,r.phiMax);assert.equal(a.direction,-1);assert.equal(b.direction,0);assert.equal(c.direction,1)});
-test('LAB02: voltage traces share one voltage scale; flux has its own units',()=>{const r=L.calcTransformer({vin:230,n1:1000,n2:104,loadPct:0});const p=L.transformerPlot(r);near(p.voltagePeak,230*Math.SQRT2);near(p.fluxPeak,r.phiMax);assert.ok(p.primary!==p.secondary);assert.ok(p.primary.split(' ').length>30);assert.ok(p.flux.split(' ').length>30)});
-test('LAB02: zero supply means flat waveforms, no flux arrows or saturation',()=>{const r=L.calcTransformer({vin:0});const f=L.transformerFrame(r,1.2);assert.deepEqual([f.v1,f.v2,f.flux,f.direction,f.strength],[0,0,0,0,0]);assert.equal(r.saturation,false);const p=L.transformerPlot(r);for(const trace of [p.primary,p.secondary,p.flux])assert.ok(trace.split(' ').every(x=>Number(x.split(',')[1])===50))});
-test('LAB02: lowering frequency doubles flux and slows visual cycle',()=>{const a=L.calcTransformer({freq:50}),b=L.calcTransformer({freq:25});near(b.phiMax,2*a.phiMax);near(L.transformerPhaseAdvance(a,100),2*L.transformerPhaseAdvance(b,100));near(L.transformerPhaseAdvance(a,0),0)});

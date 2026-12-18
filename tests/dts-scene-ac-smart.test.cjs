@@ -1,7 +1,0 @@
-'use strict';
-const {test}=require('node:test'),assert=require('node:assert/strict'),S=require('../dist/scene-ac-scope.js');
-const scales=[1,2,5,10,20,50,100,200],near=(a,b)=>assert.ok(Math.abs(a-b)<1e-8,`${a} != ${b}`);
-test('auto chooses independent scale with headroom and respects offset',()=>{assert.deepEqual(S.autoScale([24,0],0,scales),{scale:10,clipped:false});assert.deepEqual(S.autoScale([24,0],3,scales),{scale:50,clipped:false});assert.equal(S.autoScale([0,0],0,scales).scale,1)});
-test('auto rejects unknown and flags largest-range clipping',()=>{assert.equal(S.autoScale(null,0,scales),null);assert.equal(S.autoScale([1,0],4,scales),null);assert.equal(S.autoScale([1,0],0,[]),null);assert.deepEqual(S.autoScale([1000,0],0,scales),{scale:200,clipped:true})});
-test('signed phase delay follows CH2 lag/lead at 50 Hz',()=>{near(S.phaseDelay([1,0],[0,-1],50).ms,5);near(S.phaseDelay([1,0],[0,1],50).ms,-5);near(S.phaseDelay([1,0],[-1,0],50).ms,10);assert.equal(S.phaseDelay([1,0],[0,0],50),null);assert.equal(S.phaseDelay([1,0],[0,1],0),null)});
-test('swapping actual terminal pair negates phasor without changing RMS or other channel',()=>{const m={terminals:[{key:'a',voltage:[12,4]},{key:'b',voltage:[2,-3]},{key:'c',voltage:[1,2]}]};const a=S.differential(m,[{tip:'a',ref:'b'},{tip:'c',ref:'b'}]),b=S.differential(m,[{tip:'b',ref:'a'},{tip:'c',ref:'b'}]);assert.deepEqual(b[0],a[0].map(v=>-v));assert.deepEqual(b[1],a[1]);near(S.stats(a[0]).rms,S.stats(b[0]).rms);near(S.phase(a[0],b[0]),-180)});

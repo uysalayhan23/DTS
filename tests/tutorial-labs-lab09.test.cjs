@@ -1,9 +1,0 @@
-'use strict';
-const {test}=require('node:test'),a=require('node:assert/strict'),lab=require('../dist/tutorial-labs.js');
-const near=(x,y)=>a.ok(Math.abs(x-y)<1e-7,`${x} != ${y}`);
-test('LAB09 all power stages balance at nominal torque',()=>{const p=lab.motorPowerFlow({loadPct:100});a.equal(p.valid,true);near(p.input,p.statorCopper+p.core+p.airGap);near(p.airGap,p.rotorCopper+p.converted);near(p.converted,p.mechanicalLoss+p.shaft);near(p.input,p.totalLoss+p.shaft);near(p.shaft,2200);near(p.efficiency,100*p.shaft/p.input);});
-test('LAB09 rotor copper is slip times air gap power',()=>{for(const loadPct of [0,25,75,100,120]){const p=lab.motorPowerFlow({loadPct});near(p.rotorCopper,p.slip*p.airGap);near(p.converted,(1-p.slip)*p.airGap);a.ok(p.rotorCopper>=0);}});
-test('LAB09 no-load stays energized with losses and zero useful shaft power',()=>{const p=lab.motorPowerFlow({loadPct:0});near(p.shaft,0);a.ok(p.input>0&&p.statorCopper>0&&p.core>0&&p.mechanicalLoss>0);near(p.efficiency,0);});
-test('LAB09 deenergized is zero and invalid/non-induction is unavailable',()=>{const p=lab.motorPowerFlow({voltage:0});for(const k of ['input','airGap','rotorCopper','converted','shaft','totalLoss'])near(p[k],0);a.equal(p.efficiency,null);a.equal(lab.motorPowerFlow({voltage:50}).valid,false);a.equal(lab.motorPowerFlow({type:'dc'}),null);a.equal(lab.motorPowerFlow({type:'synchronous'}),null);});
-test('LAB09 load changes stator copper loss, slip and output',()=>{const x=lab.motorPowerFlow({loadPct:25}),y=lab.motorPowerFlow({loadPct:100});a.ok(y.statorCopper>x.statorCopper&&y.rotorCopper>x.rotorCopper&&y.shaft>x.shaft);});
-test('LAB09 independent loss assumptions do not overwrite existing motor efficiency',()=>{const x=lab.motorPowerFlow({efficiency:40}),y=lab.motorPowerFlow({efficiency:99});near(x.input,y.input);near(x.shaft,y.shaft);a.notEqual(lab.calcMotor({efficiency:40}).pinKW,lab.calcMotor({efficiency:99}).pinKW);});

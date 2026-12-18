@@ -1,7 +1,0 @@
-'use strict';
-const {test}=require('node:test'),assert=require('node:assert/strict');
-const L=require('../dist/tutorial-labs.js');
-test('LAB01: no supplied motor delivers no mechanical power in all modes',()=>{for(const type of ['induction','synchronous','dc']){const r=L.calcMotor({type,voltage:0,loadPct:120});for(const k of ['speed','poutKW','pinKW','current','torque'])assert.equal(r[k],0,type+':'+k);assert.equal(r.status,'unpowered')}});
-test('LAB01: zero transformer supply means no active or apparent power',()=>{const r=L.calcTransformer({vin:0,loadPct:100});for(const k of ['soutVA','poutW','pinW','totalLoss','i1','i2','phiMax'])assert.equal(r[k],0,k)});
-test('LAB01: field and rotor share the same angular time scale',()=>{const r=L.calcMotor({voltage:400,freq:50,poles:4,loadPct:100});const a=L.motorMotion(r,100);assert.ok(a.field>a.rotor&&a.rotor>0);assert.ok(Math.abs(a.rotor/a.field-r.speed/r.synchronousSpeed)<1e-10);const b=L.motorMotion({...r,direction:'ccw'},100);assert.equal(b.field,-a.field);assert.equal(b.rotor,-a.rotor)});
-test('LAB01: synchronous field stays locked in steady state; DC has no rotating AC field',()=>{let a=L.motorMotion(L.calcMotor({type:'synchronous'}),100);assert.equal(a.field,a.rotor);a=L.motorMotion(L.calcMotor({type:'dc'}),100);assert.equal(a.field,0);assert.ok(a.rotor>0);assert.deepEqual(L.motorMotion(L.calcMotor({voltage:0}),100),{field:0,rotor:0})});

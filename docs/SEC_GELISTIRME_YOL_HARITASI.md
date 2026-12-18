@@ -1,4 +1,0 @@
-# SEC yol haritası
-SEC-01: 7 yol, 49 ders; SEC-02: sanal zone/loop doğrulayıcı, bağlantı doğrulama ve kaynaklı katalog temeli. Ardından doğrulanmış üretici terminal şeması ve panel uyumluluğu, ekipman seçimi, çizim, EOL/loop gözetimi, giriş/çıkış modülleri, sanal arıza senaryoları, sebep-sonuç matrisi, proje kaydet/aç ve sınavlar. Gerçek ürün özellikleri kaynak olmadan eklenmez. Saha kabulü ayrı.
-
-2026-12-02 kullanıcı önceliği: Eğitim Akademisi ayrı kalır; ana ürün serbest Güvenlik Sistemleri Tasarım ve Simülasyon Stüdyosu. SEC-03 ilk konvansiyonel sanal tasarım; sonraki aşamalar gerçek üretici ailesi doğrulaması ve lisanslı fotoğraflar, kablo demeti/manuel güzergâh ve terminal geometrisi, çoklu zone, adresli loop, hırsız alarm ve geçiş atölyeleri. Ortak kumanda stüdyosu UX ve yardımcıları yeniden kullanılır; ortak dosyalar korunur.
