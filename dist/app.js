@@ -1474,7 +1474,48 @@
   els.viewport.addEventListener('wheel',e=>{e.preventDefault();if(!labelDragging&&!gesture)setZoom(zoom*Math.exp(-e.deltaY*.0015),e)},{passive:false});
   els.viewport.addEventListener('pointermove',e=>{if(!pendingPort||gesture)return;draftMouse=canvasPoint(e);renderDraftWire()});
   els.viewport.addEventListener('pointerdown',beginCanvasPan,true);
-  els.viewport.addEventListener('contextmenu',e=>e.preventDefault());
+  // Component-only context actions; clipboard is intentionally session-local.
+  let componentClipboard=null;
+  const componentMenu=document.createElement('div');
+  componentMenu.className='dts-component-context-menu';
+  componentMenu.hidden=true;componentMenu.setAttribute('role','menu');
+  document.body.appendChild(componentMenu);
+  const closeComponentMenu=()=>{componentMenu.hidden=true};
+  function pasteComponentAt(x,y){
+    if(!componentClipboard||!guardEdit())return;
+    const source=clone(componentClipboard);
+    if(!byId[source.typeId]||!snapshot())return;
+    source.id=uid('c');source.x=Math.max(GRID*2,Math.round(x/GRID)*GRID);source.y=Math.max(GRID*2,Math.round(y/GRID)*GRID);
+    const base=Symbols.referencePrefix(byId[source.typeId]);let n=1;
+    while(project.components.some(c=>String(c.ref).toLocaleLowerCase('tr')===(base+n).toLocaleLowerCase('tr')))n++;
+    source.ref=base+n;delete source._timing;delete source.auxFor;delete source.probeFor;delete source.auxLayout;delete source.physicalLabels;delete source.companionView;delete source.schematicPosition;
+    project.components.push(source);window.DTSAssemblies.add(project,source,byId[source.typeId],byId,uid);
+    setSelection([source.id]);selectedWire=null;projectChanged();scheduleSave();
+  }
+  els.viewport.addEventListener('contextmenu',e=>{
+    if(project.workspaceMode==='panel'||window.DTSStudio?.isHome)return;
+    e.preventDefault();closeComponentMenu();
+    const node=e.target.closest('.component');
+    const target=node&&project.components.find(c=>c.id===node.dataset.id&&!c.auxFor&&!c.probeFor);
+    const p=canvasPoint(e),actions=[];
+    if(target){
+      setSelection([target.id]);selectedWire=null;refreshSelection();
+      actions.push(['Sağa döndür',()=>{if(!guardEdit()||!snapshot())return;target.rotation=((target.rotation||0)+90)%360;projectChanged();scheduleSave()}]);
+      actions.push(['Sola döndür',()=>{if(!guardEdit()||!snapshot())return;target.rotation=((target.rotation||0)+270)%360;projectChanged();scheduleSave()}]);
+      actions.push(['Sil',()=>removeSelected()]);
+      actions.push(['Kopyala',()=>{componentClipboard=clone(target)}]);
+    }
+    if(componentClipboard)actions.push(['Yapıştır',()=>pasteComponentAt(p.x,p.y)]);
+    if(!actions.length)return;
+    componentMenu.replaceChildren();
+    for(const [label,action] of actions){const b=document.createElement('button');b.type='button';b.setAttribute('role','menuitem');b.textContent=label;b.onclick=()=>{closeComponentMenu();action()};componentMenu.appendChild(b)}
+    componentMenu.hidden=false;
+    componentMenu.style.left=Math.max(4,Math.min(e.clientX,innerWidth-componentMenu.offsetWidth-8))+'px';
+    componentMenu.style.top=Math.max(4,Math.min(e.clientY,innerHeight-componentMenu.offsetHeight-8))+'px';
+  });
+  document.addEventListener('pointerdown',e=>{if(!componentMenu.contains(e.target))closeComponentMenu()});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')closeComponentMenu()});
+
   wireMenu.apply.addEventListener('click',applyWireMenu);wireMenu.menu.addEventListener('pointerdown',e=>e.stopPropagation());
   document.addEventListener('pointerdown',e=>{if(!wireMenu.menu.contains(e.target))hideWireMenu()});
   els.scene.addEventListener('pointerdown',e=>{if(e.button!==0||gesture||labelDragging)return;
