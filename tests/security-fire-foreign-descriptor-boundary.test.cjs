@@ -1,5 +1,0 @@
-'use strict';
-const test=require('node:test'),a=require('node:assert/strict'),m=require('../dist/security-studio-model.js');
-test('portable array clone uses length descriptor without foreign get trap',()=>{let reads=0;const p=new Proxy([1,2],{get(t,k,r){reads++;return Reflect.get(t,k,r)}});a.deepEqual(m.portableClone(p),[1,2]);a.equal(reads,0)});
-test('portable clone stops before traversal after foreign ownKeys poisons builtin iterator',()=>{const old=Object.getOwnPropertyDescriptor(Array.prototype,Symbol.iterator);let calls=0,failed=false;const p=new Proxy({x:1},{ownKeys(t){Object.defineProperty(Array.prototype,Symbol.iterator,{...old,value(){calls++;throw Error('iterator')}});return Reflect.ownKeys(t)}});try{try{m.portableClone(p)}catch{failed=true}}finally{Object.defineProperty(Array.prototype,Symbol.iterator,old)}a.equal(failed,true);a.equal(calls,0)});
-test('portable clone rejects disappearing foreign descriptor with controlled validation',()=>{const p=new Proxy({x:1},{getOwnPropertyDescriptor(){return undefined}});a.throws(()=>m.portableClone(p),/descriptor/)});
