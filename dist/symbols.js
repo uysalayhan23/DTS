@@ -103,6 +103,33 @@
     else{
       const drawing=Norms.drawing(d,c,norm);art=drawing.body;if(!['sinamics-v20-1p','abb-acs800-r5'].includes(d.id))drawing.texts.forEach(t=>annotations+=label('symbol:'+t.key,t.value,rotatedPoint(t,d,rotation,c),t.cls));
     }
+    // DT50: manufacturer-inspired dimensional product drawing, shared by canvas and catalog previews.
+    // Five electrically interactive terminals are still rendered from d.pins below.
+    if(d.id==='sensor-laser-distance'&&material){
+      art='<g class="dt50-product-visual" aria-label="SICK DT50 lazer mesafe sensörü">'
+        +'<defs><linearGradient id="dt50-blue" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#51b7e8"/><stop offset=".38" stop-color="#0879b8"/><stop offset="1" stop-color="#064c83"/></linearGradient>'
+        +'<linearGradient id="dt50-glass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#520d18"/><stop offset=".55" stop-color="#a00c21"/><stop offset="1" stop-color="#29030b"/></linearGradient></defs>'
+        +'<path d="M15 20 L31 8 L79 8 L91 22 L91 105 L77 115 L15 105 Z" fill="url(#dt50-blue)" stroke="#173c54" stroke-width="2"/>'
+        +'<path d="M15 20 L31 8 L79 8 L66 20 Z" fill="#78c9e9" stroke="#0c496e"/>'
+        +'<path d="M66 20 L91 22 L91 105 L77 115 L66 103 Z" fill="#182b35" stroke="#0e1e28"/>'
+        +'<rect x="22" y="22" width="56" height="75" rx="7" fill="#1d252c" stroke="#77858d" stroke-width="2"/>'
+        +'<rect x="27" y="38" width="46" height="54" rx="5" fill="url(#dt50-glass)" stroke="#c52b3c" stroke-width="2"/>'
+        +'<circle cx="49" cy="64" r="16" fill="#480915" stroke="#df354b" stroke-width="2"/>'
+        +'<circle cx="49" cy="64" r="10" fill="#b51a35" stroke="#5b0917" stroke-width="3"/>'
+        +'<circle cx="45" cy="60" r="4" fill="#f0586c" opacity=".8"/>'
+        +'<path d="M24 15 L67 15 L73 27 L25 27 Z" fill="#202a33" stroke="#617481"/>'
+        +'<rect x="32" y="16" width="31" height="9" rx="2" fill="#b8dff1" stroke="#335b70"/>'
+        +'<text x="47" y="23" text-anchor="middle" font-size="6" fill="#102a3c">2.356 m</text>'
+        +'<circle cx="33" cy="32" r="3" fill="#485965" stroke="#c1d0d9"/>'
+        +'<circle cx="47" cy="32" r="3" fill="#485965" stroke="#c1d0d9"/>'
+        +'<circle cx="61" cy="32" r="3" fill="#485965" stroke="#c1d0d9"/>'
+        +'<path d="M16 51 L23 39 L30 51 Z" fill="#f8db2d" stroke="#253b44"/>'
+        +'<text x="23" y="49" font-size="6" text-anchor="middle" fill="#242c32">!</text>'
+        +'<circle cx="18" cy="26" r="2.5" fill="#a9bbc4" stroke="#293b44"/>'
+        +'<circle cx="18" cy="94" r="2.5" fill="#a9bbc4" stroke="#293b44"/>'
+        +'<text x="49" y="107" text-anchor="middle" font-size="7" font-weight="bold" fill="#eafaff">DT50</text>'
+        +'</g>';
+    }
     if(d.id==='sinamics-v20-1p'){if(!material)art='<rect x="26" y="24" width="208" height="326" rx="5" fill="#f1f4f6" stroke="#334a57"/><text x="130" y="56" text-anchor="middle" font-size="17" fill="#008f92">SINAMICS V20</text><text x="130" y="78" text-anchor="middle" font-size="11" fill="#334a57">1~ 230 V → 3~ · 1,5 kW</text>';if(!wireBodyOnly)art+=(typeof module==='object'&&module.exports?require('./v20-ui.js'):root.DTSV20UI).markup(c,material,d);if(rotation)art=art.replace(/<text\b([^>]*)>/g,(all,attrs)=>'<text'+attrs+' transform="rotate('+(-rotation)+' '+(attrs.match(/\bx="([^"]*)"/)?.[1]||0)+' '+(attrs.match(/\by="([^"]*)"/)?.[1]||0)+')">');}
     if(d.id==='abb-acs800-r5'){if(!material)art='<rect x="20" y="25" width="600" height="1300" rx="8" fill="#f2f4f2" stroke="#52645d"/><text x="320" y="190" text-anchor="middle" font-size="25" fill="#253e37">ABB ACS800 · R5</text>';art+=(typeof module==='object'&&module.exports?require('./acs800-ui.js'):root.DTSACS800UI).markup(c,material);if(rotation)art=art.replace(/<text\b([^>]*)>/g,(all,attrs)=>attrs.includes('transform=')?all:'<text'+attrs+' transform="rotate('+(-rotation)+' '+(attrs.match(/\bx="([^"]*)"/)?.[1]||0)+' '+(attrs.match(/\by="([^"]*)"/)?.[1]||0)+')">');}
     if(['motor3','motor-yd'].includes(d.kind)){
