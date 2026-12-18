@@ -100,7 +100,7 @@ l.batch129Practice=freeze({version:"B129",scope:"ideal conceptual practice only"
      const legacyIds=r.id.endsWith('-031')?['tutorial-microphone','tutorial-opamp']:['tutorial-speaker','tutorial-opamp'];
      if(j(observed)===j({...r.review[0],componentIds:legacyIds})||j(observed)===j({...laterWithoutBatch,componentIds:legacyIds})||j(observed)===j({...r.review[1],componentIds:legacyIds}))observed=r.review[0];
    }
-   if(l&&r.review&&(j(observed)===j(r.review[1])||(observed?.batch===undefined&&j(observed)===j(Object.fromEntries(Object.entries(r.review[1]).filter(([k])=>k!=='batch')))))observed=r.review[0];
+   if(l&&r.review&&(j(observed)===j(r.review[1])||(observed?.batch===undefined&&j(observed)===j(Object.fromEntries(Object.entries(r.review[1]).filter(([k])=>k!=='batch'))))))observed=r.review[0];
    const reviewMismatch=!!(l&&r.review&&j(observed)!==j(r.review[0]));
    const catalogMismatch=!!(l&&r.catalog&&j(l.project?.components?.[0])!==j(r.catalog[0]));
    if(!l||reviewMismatch||catalogMismatch)reconciliationErrors.push({id:r.id,missing:!l,review:reviewMismatch,catalog:catalogMismatch,...(l&&r.review?{observedReview:l.pedagogyReview,expectedReview:r.review[0],knownLaterReview:r.review[1]}:{})});
