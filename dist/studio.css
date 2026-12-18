@@ -1409,3 +1409,25 @@ body.dts-full-mode .wire-settings,body.dts-sim-focus .wire-settings{display:bloc
 .dts-ladder-xref summary{cursor:pointer;font-weight:600}.dts-ladder-xref-controls{display:flex;flex-wrap:wrap;align-items:end;gap:8px;margin-top:8px}.dts-ladder-xref-controls label{display:flex;flex-direction:column;gap:3px;font-size:12px}.dts-ladder-xref select,.dts-ladder-xref button{border:1px solid #b8cfdd;background:white;color:inherit;border-radius:6px;padding:6px 9px;font:inherit;max-width:100%}.dts-ladder-xref button:disabled{opacity:.55;cursor:not-allowed}.dts-ladder-xref p{font-size:12px;margin:6px 0}.dts-ladder-xref-results{display:flex;flex-direction:column;gap:4px;max-height:145px;overflow:auto}.dts-ladder-xref-results button{text-align:left;overflow-wrap:anywhere;cursor:pointer}
 
 .dts-terminal-nav-pagination{display:flex;align-items:center;justify-content:space-between;gap:4px;margin-top:8px;flex-wrap:wrap}.dts-terminal-nav-pagination span{font-size:12px;font-variant-numeric:tabular-nums}.dts-terminal-nav-pagination button{min-height:32px}
+
+/* Compact, equal-size icon-only fullscreen and sound controls. */
+.topbar .run-group #dtsFullModeBtn,
+.topbar .run-group #soundBtn{
+  box-sizing:border-box!important;
+  flex:0 0 34px!important;
+  width:34px!important;
+  min-width:34px!important;
+  max-width:34px!important;
+  height:34px!important;
+  min-height:34px!important;
+  padding:0!important;
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  overflow:hidden!important;
+  white-space:nowrap!important;
+  font-size:0!important;
+}
+.topbar .run-group #dtsFullModeBtn::before{content:'⛶';font-size:20px;line-height:1}
+.topbar .run-group #soundBtn::before{content:'♪';font-size:20px;line-height:1}
+.topbar .run-group #soundBtn[aria-pressed="false"]::before{content:'♪̸'}
