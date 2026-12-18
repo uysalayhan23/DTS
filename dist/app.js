@@ -690,9 +690,9 @@
     const w=project.wires.find(x=>x.id===selectedWire);if(!w||w.probeLead||reconnecting)return;
     const route=editableRoute(w),range=editableSegmentRange(w,route),g=svg('g',{class:'wire-editors','data-editor-wire':w.id});
     const ends=[['from',endpointInfo(w.from).pos],['to',endpointInfo(w.to).pos]];
-    ends.forEach(([end,p])=>g.appendChild(svg('circle',{class:'wire-end-handle','data-wire-end':end,cx:p.x,cy:p.y,r:7})));
+    ends.forEach(([end,p])=>g.appendChild(svg('circle',{class:'wire-end-handle','data-wire-end':end,cx:p.x,cy:p.y,r:9})));
     const free=wireFreeDrag(w);
-    for(let i=range.first;i<=range.last;i++){const a=route[i],b=route[i+1];if(!a||!b||Math.hypot(b.x-a.x,b.y-a.y)<GRID)continue;const vertical=Math.abs(a.x-b.x)<1,axis=free?'free':vertical?'vertical':'horizontal';g.appendChild(svg('rect',{class:'wire-segment-handle '+(free?'wire-segment-free':vertical?'wire-segment-vertical':'wire-segment-horizontal'),'data-wire-segment':i,'data-wire-axis':axis,x:(a.x+b.x)/2-5,y:(a.y+b.y)/2-5,width:10,height:10,rx:2}))}
+    for(let i=range.first;i<=range.last;i++){const a=route[i],b=route[i+1];if(!a||!b||Math.hypot(b.x-a.x,b.y-a.y)<3)continue;const vertical=Math.abs(a.x-b.x)<1,axis=free?'free':vertical?'vertical':'horizontal';g.appendChild(svg('rect',{class:'wire-segment-handle '+(free?'wire-segment-free':vertical?'wire-segment-vertical':'wire-segment-horizontal'),'data-wire-segment':i,'data-wire-axis':axis,x:(a.x+b.x)/2-5,y:(a.y+b.y)/2-5,width:10,height:10,rx:2}))}
     els.scene.appendChild(g);
   }
   function renderDraftWire(){
@@ -1495,6 +1495,20 @@
   els.viewport.addEventListener('contextmenu',e=>{
     if(project.workspaceMode==='panel'||window.DTSStudio?.isHome)return;
     e.preventDefault();closeComponentMenu();
+    const terminal=e.target.closest('.port-group');
+    if(terminal){
+      const owner=terminal.closest('.component')?.dataset.id,port=terminal.dataset.port;
+      const attached=project.wires.filter(w=>w.from?.c===owner&&w.from.p===port||w.to?.c===owner&&w.to.p===port);
+      if(attached.length){
+        const label=attached.length===1?'Sök':'Sök ('+attached.length+' kablo)';
+        const button=document.createElement('button');button.type='button';button.setAttribute('role','menuitem');button.textContent=label;
+        button.onclick=()=>{closeComponentMenu();if(!guardEdit()||!snapshot())return;const ids=new Set(attached.map(w=>w.id));project.wires=project.wires.filter(w=>!ids.has(w.id));selectedWire=null;resetDraft();cleanupJunctions();render();scheduleSave();setStatus('Terminal bağlantısı söküldü · ilgili kablo devreden kaldırıldı')};
+        componentMenu.replaceChildren(button);componentMenu.hidden=false;
+        componentMenu.style.left=Math.max(4,Math.min(e.clientX,innerWidth-componentMenu.offsetWidth-8))+'px';
+        componentMenu.style.top=Math.max(4,Math.min(e.clientY,innerHeight-componentMenu.offsetHeight-8))+'px';
+      }
+      return;
+    }
     const node=e.target.closest('.component');
     const target=node&&project.components.find(c=>c.id===node.dataset.id&&!c.auxFor&&!c.probeFor);
     const p=canvasPoint(e),actions=[];
@@ -1595,7 +1609,7 @@
     const analogHandle=e.target.closest('[data-analog-handle]');if(analogHandle){const c=project.components.find(c=>c.id===analogHandle.dataset.analogHandle);if(!c)return;const old=c.analogPosition,start=worldPoint(e);const restoreFields=captureGestureFields(c,['analogPosition']);const oldHistory=[...history],oldFuture=[...future];let moved=false;trackGesture(e,{move:ev=>{if(!moved){if(!snapshot(true))return;moved=true}const q=worldPoint(ev),r=(analogHandle.closest('.component-geometry')?c.rotation||0:0)*Math.PI/180,dx=(q.x-start.x)*Math.cos(r)+(q.y-start.y)*Math.sin(r),dy=-(q.x-start.x)*Math.sin(r)+(q.y-start.y)*Math.cos(r),delta=c.typeId==='sensor-level-analog'?-dy/(appearance==='material'?244/276*1.4:.8):dx/(c.typeId==='sensor-ultrasonic-analog'?1.5:.7);c.analogPosition=Math.max(0,Math.min(100,(old??50)+delta/(c.materialScale||1)));render(true);updateProperties()},finish:cancel=>{if(cancel&&moved){restoreFields();history=oldHistory;future=oldFuture}render(true);scheduleSave()}});return}
     const sensorTarget=e.target.closest('[data-sensor-target]');if(sensorTarget){const c=project.components.find(c=>c.id===sensorTarget.dataset.sensorTarget);if(c)beginSensorDrag(c,e);return}
     const label=e.target.closest('[data-label-key]');if(label){beginLabelDrag(label,e);return}
-    const endHandle=e.target.closest('[data-wire-end]');if(endHandle){e.stopPropagation();const w=project.wires.find(x=>x.id===endHandle.closest('[data-editor-wire]').dataset.editorWire);if(w)beginReconnect(w,endHandle.dataset.wireEnd,e);return}
+    const endHandle=e.target.closest('[data-wire-end]');if(endHandle){e.stopPropagation();const w=project.wires.find(x=>x.id===endHandle.closest('[data-editor-wire]').dataset.editorWire);if(w){selectedWire=w.id;refreshSelection();setStatus('Kablo ucu terminale bağlı · sökmek için terminale sağ tıklayın');}return}
     const segmentHandle=e.target.closest('[data-wire-segment]');if(segmentHandle){e.stopPropagation();const w=project.wires.find(x=>x.id===segmentHandle.closest('[data-editor-wire]').dataset.editorWire);if(w)beginWireSegmentDrag(w,Number(segmentHandle.dataset.wireSegment),e);return}
     if(component){const probe=project.components.find(c=>c.id===component.dataset.id);if(byId[probe?.typeId]?.probeColor&&(!e.target.closest('.port-group')||running)){beginProbeDrag(probe,e);return}}
     const pg=e.target.closest('.port-group');if(pg){e.stopPropagation();connectPort({c:pg.closest('.component').dataset.id,p:pg.dataset.port});return}
