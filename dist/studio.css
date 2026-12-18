@@ -1442,3 +1442,10 @@ body.dts-full-mode .wire-settings,body.dts-sim-focus .wire-settings{display:bloc
 .topbar~.app-shell .wire-hit{stroke-width:max(22px,calc(var(--wire-width,2.5px) + 16px));pointer-events:stroke;cursor:grab;touch-action:none}
 .topbar~.app-shell .wire-segment-handle{stroke:transparent;stroke-width:12px;touch-action:none}
 .topbar~.app-shell .wire-end-handle{cursor:default;touch-action:none}
+
+/* Keep legacy controls available to scripts, but remove rejected blocks from the Properties sidebar. */
+#propertiesPanel .dts-wire-audit,
+#propertiesPanel .dts-wire-flow-info,
+#propertiesPanel #dtsTerminalNav,
+#propertiesPanel #noSelection,
+#propertiesPanel .wire-settings{display:none!important}
