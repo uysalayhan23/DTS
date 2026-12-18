@@ -1,0 +1,6 @@
+'use strict';
+const {test}=require('node:test'),assert=require('node:assert/strict');
+const R=require('../dist/security-academy-ray-3d.js'),I=require('../dist/security-academy-inspector-3d.js'),C=require('../dist/security-academy-contact-3d.js');
+test('enhanced finish is opt-in and deterministic with resumable rendering',()=>{const g=C.geometry(0),s=JSON.stringify(g),opts={samples:1,studioEffects:true},a=R.renderStudio(g,96,64,0,opts),b=R.renderStudio(g,96,64,0,{samples:1}),j=R.createStudioJob(g,96,64,0,opts);while(!j.done)j.step(5);assert.ok(a.every((v,i)=>v===j.pixels[i]));assert.ok(a.some((v,i)=>v!==b[i]));assert.equal(JSON.stringify(g),s);});
+test('texture is bounded, deterministic and material dependent',()=>{const p=[1.1,2.2,3.3],a=R.surfaceTexture('steel',p),b=R.surfaceTexture('steel',p);assert.equal(JSON.stringify(a),JSON.stringify(b));assert.ok(a.color>=.965&&a.color<=1.035);assert.equal(R.surfaceTexture('lens',p).color,1);assert.ok(I.modes.studio.studioEffects===true);});
+test('studio cut and empty scenes remain supported',()=>{const g=C.geometry(0),opts={samples:1,studioEffects:true,cutZ:11,allowEmpty:true},a=R.renderStudio(g,96,64,0,opts),b=R.renderStudio([],96,64,0,opts);assert.equal(a.length,b.length);assert.ok(a.some((v,i)=>v!==b[i]));});

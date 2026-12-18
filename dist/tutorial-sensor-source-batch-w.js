@@ -31,6 +31,24 @@ for(const row of rows){
     project?.components?.length!==row.parts||project?.wires?.length!==row.wires||
     lesson.steps?.length!==row.wires)throw Error('Canonical graph unexpectedly changed '+id);
  for(const type of row.required)if(!project.components.some(c=>c.typeId===type))throw Error('Expected sensor device not found '+id+'/'+type);
+ // Preserve the independent SC153 DC dimmer lesson; do not replace its fault-isolation guide.
+ if(row.suffix==='11'&&lesson.pedagogyReview?.ldrIndependentNetGuide==='LDR-DIM-NET-V1'){
+   const p=project, model=lesson.pedagogyReview.ldrVirtualDimmer;
+   const terminals=p.wires.map(w=>w.from.c+'/'+w.from.p+'>'+w.to.c+'/'+w.to.p).sort();
+   const expectedTerminals=['g1/P>s1/1','s1/2>r1/1','r1/2>g1/M','s1/2>q1/G','g1/P>h1/X1','h1/X2>q1/D','q1/S>g1/M'].sort();
+   const devices=p.components.map(c=>c.id+':'+c.typeId).sort();
+   const expectedDevices=['g1:arduino-bench-supply','s1:ldr-gl5528','r1:resistor','q1:mosfet-n','h1:standard-light'].sort();
+   if(JSON.stringify(terminals)!==JSON.stringify(expectedTerminals)||
+      JSON.stringify(devices)!==JSON.stringify(expectedDevices)||
+      model?.domain!=='DC_12V_ONLY'||model?.supplyV!==12||model?.acPhaseControl!==false||
+      p.components.find(c=>c.id==='g1')?.dcVoltage!==12||
+      p.components.find(c=>c.id==='r1')?.resistance!==10000||
+      p.components.find(c=>c.id==='h1')?.resistance!==120||
+      JSON.stringify(lesson.quiz)!=="{\"question\":\"LDR ışık değişimine tepki veriyor, gate gerilimi var ama lamba yanmıyorsa neyi incelemeliyiz?\",\"options\":[\"H1 ve MOSFET D–S güç yolunu.\",\"Gate ve drain uçlarını köprüleyelim.\",\"Devreyi 230 V AC faz dimmeri kabul edelim.\"],\"answer\":0,\"why\":\"Bu 12 V DC kademeli güç deneyidir; karşılaştırıcı ya da AC faz kontrolü değildir. LDR/R1 düğümü gate gerilimini belirler; lamba akımı ayrı D–S kolundan geçer.\"}"||
+      JSON.stringify(lesson.beginnerSteps)!=="[\"12 V G1, LDR/R1 bölücüsü ve Q1 G/D/S uçlarını bul.\",\"10, 100 ve 1000 lux değerlerinde gate gerilimi ve lamba parlaklığının değişimini izle.\",\"S1/2–Q1/G kablosunu sanal olarak ayır; gate kontrolünün kaybolmasını incele.\",\"Gate kablosunu geri bağla; H1/X2–Q1/D kablosunu ayır. Kontrol kolu dururken güç kolunun açık olduğunu fark et.\",\"Yeniden bağla, ışığı azalt. Bu DC modelin sonucu gerçek AC dimmer veya üretici kalibrasyonu değildir.\"]")
+     throw Error('Independent SC153 lesson changed '+id);
+   continue;
+ }
  const expected='“'+lesson.title+'” konusunda hangi temel teknik ilke doğrudur?';
  if(lesson.quiz?.question!==expected||lesson.quiz?.answer!==0||
     !Array.isArray(lesson.quiz.options)||lesson.quiz.options.length!==3)

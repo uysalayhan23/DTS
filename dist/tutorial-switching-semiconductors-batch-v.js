@@ -57,6 +57,12 @@ const id='electronic-switching-src-'+suffix,l=L.byId[id];
 if(!l||l.topicId!=='electronic-switching'||!l.project||l.kind!=='wiring')throw Error('Missing electronic source '+id);
 if(l.designStandard==='rich-reference-v1'||l.pedagogyReview?.simulationAcceptance===true)continue;
 if(l.pedagogyReview?.titleTopologyStatus!==status||l.project.components.length!==partCount||l.project.wires.length!==wireCount||l.steps.length!==wireCount)throw Error('Protected semiconductor topology changed '+id);
+// Preserve the previously authored independent-net lesson instead of replacing its source-specific quiz.
+if(id==='electronic-switching-src-18'&&l.pedagogyReview?.optoIndependentNetGuide==='TLP521-7-NET-V1'){
+ const r=l.pedagogyReview,edges=l.project.wires.map(v=>[v.from.c,v.from.p,v.to.c,v.to.p]);
+ if(r.version!=='v1.19.0-pedagogy10'||r.noSubstitute!==true||r.virtualOpto?.separateSourceDomains!==true||r.virtualOpto?.manufacturerCtrCalibrated!==false||r.virtualOpto?.physicalIsolationTested!==false||r.physicalAcceptance!==false||r.manufacturerCalibrationVerified!==false||r.independentPedagogicalAcceptance!==false||r.windowsVisualAcceptance!==false||JSON.stringify(l.project.components.map(c=>[c.id,c.typeId,c.ref]))!=="[[\"g1\",\"arduino-bench-supply\",\"G1\"],[\"sg\",\"push-no\",\"SG\"],[\"rin\",\"resistor\",\"RIN\"],[\"u1\",\"arduino-tlp521-1\",\"U1\"],[\"g2\",\"arduino-bench-supply\",\"G2\"],[\"rout\",\"resistor\",\"ROUT\"]]"||JSON.stringify(edges)!=="[[\"g1\",\"P\",\"sg\",\"13\"],[\"sg\",\"14\",\"rin\",\"1\"],[\"rin\",\"2\",\"u1\",\"1\"],[\"u1\",\"2\",\"g1\",\"M\"],[\"g2\",\"P\",\"rout\",\"1\"],[\"rout\",\"2\",\"u1\",\"4\"],[\"u1\",\"3\",\"g2\",\"M\"]]"||JSON.stringify(l.steps.map(v=>[v.from.c,v.from.p,v.to.c,v.to.p]))!==JSON.stringify(edges)||l.quiz?.question!=="LED yanıyor fakat U1/3–G2/M kablosu kopuk. Kolektör ölçümü hakkında ne söyleyebiliriz?"||l.quiz?.answer!==0)throw Error('Authored optocoupler graph mismatch '+id);
+ continue;
+}
 const oldQuestion='“'+l.title+'” konusunda hangi temel teknik ilke doğrudur?';
 if(l.quiz?.question!==oldQuestion||l.quiz?.answer!==0)throw Error('Source-specific quiz already exists '+id);
 const original=JSON.stringify(l.project),originalSteps=JSON.stringify(l.steps);

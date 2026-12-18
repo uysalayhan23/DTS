@@ -1,0 +1,14 @@
+'use strict';
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),M=require('../dist/sensor-lab-sen14r23-model.js');
+let checks=0,decisions=0,ui=0;const ok=(v,msg)=>{assert.ok(v,msg);checks++};
+const p=M.defaults,d={value:100,bt:.01,bound:.1,u:1,ids:[1],decision:10,kind:'linear'},q={arrival:9,drop:false};
+for(const [change,quality] of [[{ids:[1,1]},'invalid-evidence'],[{ids:[0]},'invalid-evidence'],[{ids:[1.5]},'invalid-evidence'],[{ids:null},'invalid-evidence'],[{bt:-.01},'invalid-evidence'],[{bound:-.1},'invalid-evidence'],[{u:-1},'invalid-evidence'],[{decision:11},'future'],[{decision:NaN},'future']]){const r=M.qualify({...d,...change},'A',p,new Map([[1,q],[0,q],[1.5,q]]),10);ok(r.quality===quality,JSON.stringify(r));ok(r.value===null&&r.lo===null&&r.hi===null&&r.independent===null);}
+for(const packet of [{...q,arrival:11},{...q,arrival:NaN},{...q,arrival:null},{...q,drop:true}]){const r=M.qualify(d,'A',p,new Map([[1,packet]]),10);ok(r.quality==='future'&&r.value===null);}
+ok(M.qualify(d,'A',p,new Map([[1,q]]),10).quality==='eligible');
+const r=(id,lo,hi)=>({id,lo,hi});for(const a of [[r('A',1,2),r('A',1,2)],[r('A',1,2),r('D',1,2)],[r('A',2,1),r('B',1,2)],[r('A',NaN,2),r('B',1,2)],[r('A',1,Infinity),r('B',1,2)]]){const c=M.consensus(a);ok(c.kind==='invalid-evidence'&&c.ids.length===0&&c.lo===null&&c.hi===null);}
+ok(M.consensus([r('A',1,2),r('B',2,3)]).kind==='fused');
+for(const scenario of ['normal','outlier','split','loss','late','coarse','common','reset','drift','ai-low','ai-high','ref-c-loss','c-asym-bound']){const s=M.simulate({scenario});for(const x of s.decisions){ok(new Set(x.ids).size===x.ids.length);ok(x.kind!=='invalid-evidence');for(const v of x.sources.filter(v=>v.quality==='eligible')){ok(v.decision<=x.decision+1e-8&&v.lastArrival<=x.decision+1e-8&&new Set(v.packetIds).size===v.packetIds.length);}decisions++;}}
+const nodes=new Map(),frames=new Map();let seq=0;const el=id=>{if(!nodes.has(id))nodes.set(id,{value:id==='time'?'60':'',textContent:'',innerHTML:''});return nodes.get(id)},buttons=['normal','outlier'].map(scenario=>({dataset:{scenario},setAttribute(){}}));const source=fs.readFileSync(path.join(__dirname,'../dist/sensor-lab-sen14r23.js'),'utf8');
+new Function('SEN14R23','document','requestAnimationFrame','cancelAnimationFrame',source)(M,{getElementById:el,querySelectorAll:()=>buttons},f=>{frames.set(++seq,f);return seq},id=>frames.delete(id));
+for(const action of [()=>buttons[1].onclick(),()=>{el('threshold').value=4;el('threshold').onchange()},()=>{el('time').value=12.34;el('time').oninput()},()=>el('restart').onclick()]){el('play').onclick();ok(frames.size===1);action();ok(frames.size===0&&el('play').textContent.includes('Oynat'));ui++;}
+console.log(JSON.stringify({checks,decisions,ui}));

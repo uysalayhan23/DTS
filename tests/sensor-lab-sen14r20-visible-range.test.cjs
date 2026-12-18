@@ -1,0 +1,14 @@
+'use strict';
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
+const s=fs.readFileSync(path.join(__dirname,'../dist/sensor-lab-sen14r20.js'),'utf8');
+const range=new Function(s.slice(s.indexOf('function visibleRange('),s.indexOf('function chart('))+'return visibleRange;')();
+const series=[[[[0,1],[1,-2],[2,100]],'#a'],[[[0,null],[1,3],[2,-200]],'#b']];
+assert.equal(range(series,0,.2),1);assert.equal(range(series,1,.2),3);assert.equal(range(series,2,.2),200);
+assert.equal(range(series,1,.2),3);assert.equal(range(series,-1,.2),.2);
+assert.equal(range([[[[0,NaN],[0,Infinity],[0,null]],'#a']],0,4),4);
+assert.equal(range([[[[1,3]],'#a']],1-1e-7,.2),.2);
+assert.equal(range([[[[1,3]],'#a']],1-1e-9,.2),3);
+assert.equal(range([[[[0,2],[1,2]],'#a']],1,4),4);
+assert.ok(s.includes('const max=visibleRange(series,t,min)'));
+assert.ok(s.includes("]],.2);")&&s.includes("chart('trend',series,4)"));
+const copy=JSON.stringify(series);range(series,1,.2);assert.equal(JSON.stringify(series),copy);

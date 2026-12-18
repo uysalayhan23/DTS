@@ -1,0 +1,9 @@
+const test=require('node:test'),a=require('node:assert/strict'),M=require('../dist/sensor-lab-sen14r4-model.js');const near=(x,y,e=1e-8)=>a.ok(Math.abs(x-y)<e,`${x} != ${y}`);
+test('loop obeys KVL and burden voltage',()=>{const r=M.loop({command:20,supply:24,burden:250,cable:50});near(r.burdenV,5);near(r.cableV,1);near(r.txV,18);near(r.txV+r.burdenV+r.cableV,24);a.ok(r.valid)});
+test('open and compliance invalid not zero',()=>{for(const p of [{connected:false},{supply:12,burden:750,cable:250}]){const r=M.loop(p);a.equal(r.current,null);a.equal(r.burdenV,null);a.equal(r.valid,false)}});
+test('exact compliance threshold',()=>{a.ok(M.loop({command:20,supply:20,burden:450,cable:50}).valid);a.equal(M.loop({command:20,supply:19.99,burden:450,cable:50}).status,'compliance')});
+test('two-point calibration corrects gain and offset before clipping',()=>{let r=M.calibration({zero:5,span:-8,trim:true});near(r.low,4.8);near(r.high,19.52);for(const v of [0,25,50,100])near(r.convert(v),4+.16*v)});
+test('settled noise RMS decreases with filter and clean lag increases',()=>{const x=M.run({zero:0,span:0,filter:0}),y=M.run({zero:0,span:0,filter:.35});near(x.lag,0);a.ok(y.lag>0);a.ok(y.filteredRms<y.rawRms);a.equal(y.windowCount,101)});
+test('open loop no readings or RMS, process still computes',()=>{const r=M.run({connected:false});a.equal(r.rawRms,null);a.equal(r.filteredRms,null);a.ok(r.rows.every(x=>x.reading===null&&x.current===null));a.ok(r.rows.at(-1).filtered>70)});
+test('constant input has no crossing; rising and falling are supported',()=>{a.equal(M.run({initial:40,target:40}).lag,null);a.ok(M.run({initial:80,target:20}).lag>0)});
+test('invalid inputs rejected',()=>{for(const f of [()=>M.loop({burden:0}),()=>M.run({filter:-1}),()=>M.calibration({span:NaN}),()=>M.loop({connected:1})])a.throws(f)});

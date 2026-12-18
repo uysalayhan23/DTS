@@ -1,0 +1,16 @@
+const test=require('node:test'),a=require('node:assert/strict');
+const M=require('../dist/tutorial-labs-dynamic-motor-model.js'),D=require('../dist/tutorial-labs-diagnostics-model.js');
+const V=require('../dist/tutorial-labs-visual17-measurement-model.js');
+const near=(x,y,t=1e-7)=>a.ok(Math.abs(x-y)<t,`${x} ≠ ${y}`);
+test('VISUAL17 initial motor trace equals accepted solver',()=>{const p=V.motor('healthy');near(p.samples[0].ref.current,M.solve(M.defaults,0,true).current);near(p.samples[0].ref.rpm,0)});
+test('VISUAL17 endpoint equals accepted 20 second diagnostic',()=>{for(const id of D.ids){let s=D.create(id);s=D.measure(D.run(D.energize(s)),'running');const p=V.motor(id).samples.at(-1);near(p.trial.rpm,s.evidence.running.rpm,.005);near(p.trial.current,s.evidence.running.current,.005)}});
+test('VISUAL17 undervoltage and resistance distinct inputs',()=>{const u=V.motor('undervoltage'),r=V.motor('resistance');near(u.trial.voltage,320);near(u.trial.resistance,4);near(r.trial.voltage,400);near(r.trial.resistance,8)});
+test('VISUAL17 load changes acceleration not initial stator current',()=>{const p=V.motor('overload');near(p.samples[0].trial.current,p.samples[0].ref.current);a.ok(p.samples[4].trial.rpm<p.samples[4].ref.rpm)});
+test('VISUAL17 identical motor traces and common scales',()=>{const p=V.motor('healthy');a.ok(p.samples.every(s=>s.ref.rpm===s.trial.rpm));a.equal(p.samples.length,81);a.ok(p.scales.current>=Math.max(...p.samples.map(s=>s.ref.current)))});
+test('VISUAL17 rejects unmodelled motor scenario',()=>a.throws(()=>V.motor('phase-loss')));
+test('VISUAL17 polarity equal RMS opposite phase',()=>{const p=V.transformer('polarity',400,true,'a','b');near(p.ref.rms,p.trial.rms);near(Math.abs(p.phaseDelta),180);a.equal(p.trial.group,'Yy6')});
+test('VISUAL17 delta line RMS ratio',()=>{const p=V.transformer('delta',400,true,'a','b');near(p.ref.rms/p.trial.rms,Math.sqrt(3));a.ok(p.trial.ok)});
+test('VISUAL17 open conductor blocks measurement, not zero',()=>{const p=V.transformer('open',400,true,'a','b');a.equal(p.trial.rms,null);a.equal(p.trial.ok,false);a.equal(p.trial.energized,false);a.equal(p.trial.wave,null);a.ok(p.ref.ok)});
+test('VISUAL17 isolation and off measurement invalid',()=>{a.equal(V.transformer('healthy',400,true,'L1','a').trial.reason,'isolated');a.equal(V.transformer('healthy',400,false,'a','b').trial.rms,null)});
+test('VISUAL17 reversed probe waveform and true zero',()=>{const p=V.transformer('healthy',400,true,'a','b'),q=V.transformer('healthy',400,true,'b','a');p.trial.wave.forEach((x,i)=>near(x,-q.trial.wave[i]));const z=V.transformer('healthy',400,true,'a','a');a.equal(z.trial.rms,0);a.ok(z.trial.ok);a.equal(z.phaseDelta,null)});
+test('VISUAL17 real wires and input guards',()=>{const p=V.transformer('open',400,true,'a','b');a.equal(p.ref.wires.length-p.trial.wires.length,1);a.ok(!p.trial.wires.some(w=>w.a==='L1'&&w.b==='U1'));a.throws(()=>V.transformer('short',400,true,'a','b'));a.throws(()=>V.transformer('healthy',123,true,'a','b'));a.throws(()=>V.transformer('healthy',400,true,'x','b'))});

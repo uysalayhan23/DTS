@@ -76,7 +76,8 @@ test('WP-021 registry and audit expose one current truth for mapped product evid
   assert.equal(registry['converter-pressure'].panel.eligible,false,'WAZ5 panel promotion is blocked');
   assert.equal(audit.orthographicVisual,7);
   assert.equal(audit.visualPromotionReady,12);
-  assert.equal(audit.verifiedTerminalGeometry,8);
+  // Nine mapped records now carry explicit verified terminal geometry, including the separately mapped contactor coil.
+  assert.equal(audit.verifiedTerminalGeometry,9);
   assert.equal(audit.verifiedProfiles,3);
   assert.equal(audit.verifiedProfileColliders,1);
   assert.equal(audit.activeAnchorVisualEligible,8);

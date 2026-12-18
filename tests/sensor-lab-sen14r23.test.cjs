@@ -1,0 +1,26 @@
+const test=require('node:test'),a=require('node:assert/strict'),m=require('../dist/sensor-lab-sen14r23-model.js');
+const row=(id,value,b=.2,seq=1,quality='eligible')=>({id,value,lo:value-b,hi:value+b,quality,epoch:0,version:1,packetIds:Object.freeze([seq])});
+const p=m.defaults;const step=(r,s=m.initial(),c=.6)=>m.step(r,s,c,100,1,p);
+test('three overlapping intervals intersect, common bound never divided',()=>{let x=step([row('A',100),row('B',100),row('C',100)]).record;a.equal(x.ids.length,3);a.ok(Math.abs(x.total-.8)<1e-9);a.ok(x.u>=1);});
+test('one available source is not quorum',()=>a.equal(m.consensus([row('A',100)]).kind,'no-quorum'));
+test('two equal strong groups ambiguous',()=>a.equal(m.consensus([row('A',0,1),row('B',1,1),row('C',2.5,1)]).kind,'ambiguous'));
+test('disjoint three fail closed',()=>a.equal(m.consensus([row('A',0),row('B',2),row('C',4)]).kind,'no-quorum'));
+test('unique majority excludes third',()=>a.deepEqual(m.consensus([row('A',100),row('B',100.1),row('C',103)]).ids,['A','B']));
+test('quality rejection does not accuse source',()=>{let r=[row('A',100),row('B',100),row('C',103,.2,1,'bound')];let x=step(r);a.equal(x.state[2].bad,0);a.equal(x.record.ids.length,2);});
+test('two distinct disjoint decisions quarantine, immutable snapshots',()=>{let r=i=>[row('A',100,.2,i),row('B',100,.2,i),row('C',103,.2,i)];let x=step(r(1)),y=step(r(2),x.state);a.equal(x.state[2].quarantine,false);a.equal(y.state[2].quarantine,true);a.ok(Object.isFrozen(y.record.sources[2].packetIds));a.ok(Object.isFrozen(y.record.nextState[2]));a.equal(x.record.sources[2].quarantined,false);});
+test('held repeated evidence cannot trigger isolation',()=>{let r=[row('A',100),row('B',100),row('C',103)];let x=step(r),y=step(r,x.state);a.equal(y.state[2].quarantine,false);});
+test('three distinct peer agreements recover for NEXT decision only',()=>{let s=m.initial();s[2].quarantine=true;for(let i=1;i<=3;i++){let r=step(['A','B','C'].map(id=>row(id,100,.2,i)),s);a.deepEqual(r.record.ids,['A','B']);s=r.state;if(i<3)a.equal(s[2].quarantine,true);}a.equal(s[2].quarantine,false);a.equal(step(['A','B','C'].map(id=>row(id,100,.2,4)),s).record.ids.length,3);});
+test('quarantined source cannot make quorum with lone remaining peer',()=>{let s=m.initial();s[2].quarantine=true;let r=step([row('A',100),row('B',100,.2,1,'missing'),row('C',100)],s);a.equal(r.record.kind,'no-quorum');a.equal(r.state[2].good,0);});
+test('common bound unchanged even if disagreement fails',()=>a.equal(step([row('A',0),row('B',2),row('C',4)],m.initial(),1.2).record.commonBound,1.2));
+test('real independent R22 chains use only packets delivered by decision time',()=>{let s=m.simulate();a.ok(s.decisions.some(d=>d.ids.length===3));for(const d of s.decisions){a.ok(Object.isFrozen(d));for(let i=0;i<3;i++){const r=d.sources[i];for(const id of r.packetIds){const q=s.runs[i].packets.find(z=>z.id===id);a.ok(q&&!q.drop&&q.arrival<=d.decision+1e-8);}}}});
+test('real C loss never included',()=>{let s=m.simulate({scenario:'loss'});a.ok(s.decisions.some(d=>d.kind==='fused'));a.ok(s.decisions.every(d=>!d.ids.includes('C')));});
+test('real C late never included',()=>{let s=m.simulate({scenario:'late'});a.ok(s.decisions.every(d=>!d.ids.includes('C')));});
+test('real C outlier isolated',()=>{let s=m.simulate({scenario:'outlier'});a.ok(s.decisions.some(d=>d.events.some(e=>e.id==='C'&&e.action==='quarantine')));});
+test('real split unavailable',()=>a.ok(m.simulate({scenario:'split'}).decisions.every(d=>d.kind!=='fused')));
+test('common false consensus visible, not diagnosed',()=>{let s=m.simulate({scenario:'common'});let d=s.decisions.filter(d=>d.ids.length===3).at(-1);a.ok(Math.abs(d.residual)>1);a.equal(d.sources.filter(r=>r.quarantined).length,0);});
+test('changing shared bound changes uncertainty not consensus',()=>{let x=m.simulate({commonTime:0}),y=m.simulate({commonTime:.2});for(let i=0;i<x.decisions.length;i++){let a1=x.decisions[i],b=y.decisions[i];a.equal(a1.value,b.value);if(a1.total!==null)a.ok(Math.abs(b.total-a1.total-2.4)<1e-8);}});
+test('coarse C rejected at least once',()=>a.ok(m.simulate({scenario:'coarse'}).decisions.some(d=>d.sources[2].quality==='bound')));
+test('reset scenario previous decision objects remain frozen and source epoch versions distinct',()=>{let s=m.simulate({scenario:'reset'});a.ok(s.decisions.some(d=>d.sources.some(r=>r.epoch===1)));a.ok(Object.isFrozen(s.decisions[0].ids));a.ok(Object.isFrozen(s.decisions[0].sources));});
+
+test('explicit receipt gate rejects delayed evidence even with valid calibration',()=>{let d={value:100,bt:.01,bound:.1,u:1,ids:[1],decision:10,kind:'linear'};let x=m.qualify(d,'A',p,new Map([[1,{arrival:11,drop:false}]]),10);a.equal(x.quality,'future');a.equal(x.value,null);let y=m.qualify(d,'A',p,new Map([[1,{arrival:9,drop:false}]]),10);a.equal(y.quality,'eligible');a.equal(y.lastArrival,9);});
+test('future PLC drift leaves already completed earlier decisions identical',()=>{let a1=m.simulate(),b=m.simulate({scenario:'drift'});a.deepEqual(a1.decisions.filter(q=>q.decision<20),b.decisions.filter(q=>q.decision<20));});

@@ -176,7 +176,7 @@ async function main(){
       const state=await evaluate(cdp,`(()=>({topics:document.querySelectorAll('#tutorialTopicGrid .tutorial-topic-card').length,text:document.querySelector('#tutorialTopicGrid')?.textContent||''}))()`);
       topicCount=state.topics;
       if(topicCount>=GOLDEN.tutorial.minTopics)break;
-      if(/yüklenemedi/i.test(state.text))throw Error('Öğretici lazy-load başarısız: '+state.text.trim());
+      if(/yüklenemedi/i.test(state.text)){const diagnostics=await evaluate(cdp,`(()=>({tutorialError:document.querySelector('#tutorialTopicGrid')?.textContent||'',scriptErrors:window.__dtsTutorialLoadError||window.DTSTutorialLoadError||null}))()`);throw Error('Öğretici lazy-load başarısız: '+JSON.stringify({diagnostics,exceptions:report.exceptions}));}
       await sleep(100);
     }
     const tutorial=await evaluate(cdp,`(()=>{const p=document.querySelector('#tutorialDashboard'),r=p.getBoundingClientRect();return{hidden:p.hidden,width:r.width,height:r.height,topics:document.querySelectorAll('#tutorialTopicGrid .tutorial-topic-card').length,dashboardHidden:document.querySelector('#dashboard')?.hidden}})()`);
