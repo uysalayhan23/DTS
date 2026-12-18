@@ -471,12 +471,12 @@
   }
 
   function absolutePort(ref){const c=project.components.find(x=>x.id===ref.c),d=c&&byId[c.typeId],p=d&&d.pins.find(x=>x.id===ref.p);return p?portPosition(c,d,p):{x:0,y:0}}
-  function rotatedSide(side,rotation){return Symbols.rotatedSide(side,rotation||0)}
+  function rotatedSide(side,rotation,c){return Symbols.rotatedSide(side,rotation||0,c)}
 
   function endpointInfo(ref){
     if(ref?.j){const j=(project.junctions||[]).find(x=>x.id===ref.j),pos=j?{x:j.x,y:j.y}:{x:0,y:0};return{pos,stub:pos,componentId:null}}
     const c=project.components.find(x=>x.id===ref?.c),d=c&&materialDefinition(c,byId[c.typeId]),p=d&&d.pins.find(x=>x.id===ref?.p);if(!p)return{pos:{x:0,y:0},stub:{x:0,y:0},componentId:null};
-    const pos=portPosition(c,d,p),side=rotatedSide(p.side,c.rotation),v={top:[0,-1],right:[1,0],bottom:[0,1],left:[-1,0]}[side],stub={x:pos.x+v[0]*GRID,y:pos.y+v[1]*GRID};
+    const pos=portPosition(c,d,p),side=rotatedSide(p.side,c.rotation,c),v={top:[0,-1],right:[1,0],bottom:[0,1],left:[-1,0]}[side],stub={x:pos.x+v[0]*GRID,y:pos.y+v[1]*GRID};
     if(appearance==='material'&&d.instrument==='tx11'){
       const scale=Symbols.materialScale(c),world=q=>Symbols.terminalPosition(c,d,q),top=p.side==='top',offset=top&&p.y>40?-GRID:0,local=[{x:p.x,y:p.y},{x:p.x,y:p.y+(top?-GRID:GRID)},...(offset?[{x:p.x+offset,y:p.y-GRID}]:[]),{x:p.x+offset,y:top?-GRID:d.h+GRID}],lead=local.map(world),corners=[[0,0],[d.w,0],[d.w,d.h],[0,d.h]].map(([x,y])=>world({x,y})),body={left:Math.min(...corners.map(q=>q.x)),right:Math.max(...corners.map(q=>q.x)),top:Math.min(...corners.map(q=>q.y)),bottom:Math.max(...corners.map(q=>q.y))};
       return {pos,stub:lead.at(-1),lead,body,componentId:c.id,side};
@@ -1502,6 +1502,8 @@
       setSelection([target.id]);selectedWire=null;refreshSelection();
       actions.push(['Sağa döndür',()=>{if(!guardEdit()||!snapshot())return;target.rotation=((target.rotation||0)+90)%360;projectChanged();scheduleSave()}]);
       actions.push(['Sola döndür',()=>{if(!guardEdit()||!snapshot())return;target.rotation=((target.rotation||0)+270)%360;projectChanged();scheduleSave()}]);
+      actions.push(['Yatay Mirror',()=>{if(!guardEdit()||!snapshot())return;target.mirrorX=!target.mirrorX;projectChanged();scheduleSave()}]);
+      actions.push(['Dikey Mirror',()=>{if(!guardEdit()||!snapshot())return;target.mirrorY=!target.mirrorY;projectChanged();scheduleSave()}]);
       actions.push(['Sil',()=>removeSelected()]);
       actions.push(['Kopyala',()=>{componentClipboard=clone(target)}]);
     }
