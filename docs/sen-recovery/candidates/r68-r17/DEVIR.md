@@ -1,3 +1,0 @@
-# SEN R68-R17
-
-R17 fiziksel 2728/2898 (2461 main +267 SEN),170 açık. Tam HTML dashboard ve SEN overlay byte/blob eşit;160/172 doğrudan bağımlılık.14 regresyon dosyası241/241 PASS; G1-G3 PASS, G4/check/package eksik ortak JS nedeniyle BLOCKED. R16 hedefli kabul tekrar edilmedi. Ürün değişikliği yapılmadı, aktif yayın yok. Kısmi ZIP 94003340 bayt, SHA256 f5e92c51a07e44ab767cd334eef5a1da7b76b2e854623a055b951f96b3808cb5. verified-r17.tsv ve remaining.tsv ile devam; özgün R67, ANA12/343, native ve tam regresyon açık. Kullanıcıdan işlem isteme; Actions/Work/Codex/PR/yeni dal/force-push/otomasyon değişikliği yasak. Expected-HEAD,force:false,[skip ci],readback zorunlu.

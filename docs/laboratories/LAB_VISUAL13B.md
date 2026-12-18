@@ -1,9 +1,0 @@
-# VISUAL13-B — Denemeler arası gelişim
-
-Yerel aday. Temel: teslim edilmiş VISUAL13-A main 5939311e0e1d783d5696fecdbe8173772824b3c0, tree 0628c5608b900e11abaa0aa9636f4c2d2c5bcddc, 1973 kaynak; 845/845 regresyon (6104 test, 5824 PASS, 279 değişmeyen tarihsel FAIL, 1 SKIP). 8/8 uzak SHA ve Base64 eşitliği. Önceki kabuller korunur.
-
-Birleşik öğrenme raporundan ayrı bir gelişim ekranı açılır. Kullanıcı motor ve transformatör için önceki/sonraki tamamlanmış JSON raporlarını seçer. VISUAL13-A doğrulayıcısının aynı elektriksel modelleri yeniden yürütmesi ile doğrulanmış, dondurulmuş özetler dışında karşılaştırma yapılmaz. Motorun 3 ve trafonun 6 senaryosu kimlikle eşleşir; görev sırası veya varyant farkı ordinal eşleştirmeye yol açmaz. Her alanın iki geçerli raporu varsa önceki/sonraki puan, imzalı fark ve yüzde puan farkı, dört ölçüt ve senaryo puanları gösterilir. İki alanın ikisi de tamamlanmadan 900 puanlık birleşik fark hesaplanmaz. Eksik, yanlış veya temizlenen rapor yalnız kendi alanını geçersiz kılar; önceki sonuç kalmaz. Sonraki rapordaki eksik görevler yeniden çalışma önerisi olarak listelenir.
-
-Yüzde puan farkı = (sonraki puan - önceki puan) / azami puan × 100. Negatif ve sıfır fark saklanır. Bu, bağıl artış yüzdesi değildir. Raporların hangi sırayla oluştuğu, kullanıcı kimliği, ölçümün gerçekten yapıldığı ya da nedensel öğrenme artışı doğrulanamaz; dosya sırasını kullanıcı seçer. İmzasız öz değerlendirmedir, sertifika değildir. Ham rapor kalıcı kayıt, kişisel veri ekleme, ağ aktarımı yok. 1 MB dosya sınırı ve eski seçimleri geçersiz kılan nesil kilidi korunur. Motor ve transformatör model kaynakları değiştirilmez.
-
-Kapsam: yalnız yeni gelişim ekranı/model/UI/CSS/test/doküman ve VISUAL13-A rapor sayfasına tek bağlantı. ANA/SEC/SEN/Golden/SC331/SC147 ve otomasyonlara dokunulmaz. Yeni tam regresyon ve yayın henüz yapılmadı; Windows/Edge/fiziksel/bağımsız kabul NOT_RUN.
