@@ -448,7 +448,7 @@
   }
   function updateSensorProperties(c,d){
     const supported=Sensors.supported(d);$('#sensorSettings').hidden=!supported;if(!supported)return;
-    $('#sensorPrincipleHelp').textContent=d.reedSensor?'Kablosuz mıknatısı sürükleyin. Reed pasif kuru kontaktır; ayrı sensör beslemesi gerekmez. NO yakında kapanır, NC açılır. 10 mm varsayılan eğitim eşiğidir; ürünün ölçülmüş algılama mesafesi değildir.':'Hedefi sayfada tutup sürükleyin. İndüktif: metal; kapasitif: dolu hedefler; optik: opak malzeme / reflektör. Elektronik sensör çıkışı için besleme gerekir.';
+    $('#sensorPrincipleHelp').textContent=d.laserDistanceSensor?'Kırmızı lazerin önündeki metal engeli sürükleyin. Ölçülen mesafe metre ve milimetre olarak güncellenir. Bu eğitim simülasyonudur; gerçek cihazın analog çıkış kalibrasyonu değildir.':d.reedSensor?'Kablosuz mıknatısı sürükleyin. Reed pasif kuru kontaktır; ayrı sensör beslemesi gerekmez. NO yakında kapanır, NC açılır. 10 mm varsayılan eğitim eşiğidir; ürünün ölçülmüş algılama mesafesi değildir.':'Hedefi sayfada tutup sürükleyin. İndüktif: metal; kapasitif: dolu hedefler; optik: opak malzeme / reflektör. Elektronik sensör çıkışı için besleme gerekir.';
     const s=Sensors.settings(c,d);$('#propSensorTarget').value=s.target;$('#propSensorTarget').disabled=!!d.reedSensor;$('#propSensorRange').value=s.range;
     $('#propSensorFace').value=s.face;$('#propSensorAuto').checked=s.auto;
     $('#propSensorDistance').max=Math.max(200,s.range*3,s.distance);$('#propSensorDistance').value=s.distance;
@@ -457,7 +457,7 @@
   }
   function updateSensorReadout(){
     const c=project.components.find(c=>c.id===selected),d=c&&byId[c.typeId];if(!d||!Sensors.supported(d))return;
-    const s=Sensors.detect(c,d);$('#sensorDistanceOutput').textContent=s.distance.toFixed(1)+' mm'+(d.sensorPrinciple==='ultrasonic'?' · yankı '+(2*s.distance/.343).toFixed(0)+' µs':'');
+    const s=Sensors.detect(c,d);$('#sensorDistanceOutput').textContent=d.laserDistanceSensor?(s.distance/1000).toFixed(3)+' m · '+s.distance.toFixed(0)+' mm':s.distance.toFixed(1)+' mm'+(d.sensorPrinciple==='ultrasonic'?' · yankı '+(2*s.distance/.343).toFixed(0)+' µs':'');
     $('#propSensorDistance').value=s.distance;
     $('#sensorDetection').textContent=!s.enabled?'Elle tetikleme':!s.compatible?'Bu malzeme algılanmaz':!s.within?'Hedef algılama alanının dışında':!running?'Hedef algılama alanında':d.reedSensor?'Mıknatıs yakın · pasif kontak':!c._active?'Hedef algılama alanında · Sensör beslemesiz':s.detected?'Hedef algılandı':'Hedef algılanmadı';
   }
