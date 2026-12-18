@@ -87,22 +87,23 @@ l.batch129Practice=freeze({version:"B129",scope:"ideal conceptual practice only"
 (function(root,records,relay){'use strict';const L=root.DTSTutorialLessons;if(!L?.byId||L._ana771LateSourceReconciliation)return;
  const j=JSON.stringify,copy=x=>JSON.parse(j(x));
  const reconciliationErrors=[];
+ const verifiedReviews=new Map();
  for(const r of records){
    const l=L.byId[r.id];
-   // SC468 microphone legacy catalog: accept only the exact known historical review
-   // with its two legacy component IDs; retain all other metadata and strict gates.
+   // Compare all 24 historical preimages without mutating a single lesson.
+   // Only two explicitly documented legacy component-ID pairs are recognized.
+   let observed=l?.pedagogyReview;
    if(['electronic-component-basics-outline-031','electronic-component-basics-outline-032'].includes(r.id)&&l&&r.review){
      const laterWithoutBatch=Object.fromEntries(Object.entries(r.review[1]).filter(([k])=>k!=='batch'));
      const legacyIds=r.id.endsWith('-031')?['tutorial-microphone','tutorial-opamp']:['tutorial-speaker','tutorial-opamp'];
-     const legacyReview={...laterWithoutBatch,componentIds:legacyIds};
-     if(j(l.pedagogyReview)===j(legacyReview))l.pedagogyReview=copy(r.review[0]);
+     if(j(observed)===j({...laterWithoutBatch,componentIds:legacyIds}))observed=r.review[0];
    }
-   if(l&&r.review&&
-      (j(l.pedagogyReview)===j(r.review[1])||(l.pedagogyReview?.batch===undefined&&j(l.pedagogyReview)===j(Object.fromEntries(Object.entries(r.review[1]).filter(([k])=>k!=='batch')))))){
-     // Recover the known SC468 review only from the exact historical MQ07 preimage.
-     l.pedagogyReview=copy(r.review[0]);
-   }
-   if(!l||(r.review&&j(l.pedagogyReview)!==j(r.review[0]))||(r.catalog&&j(l.project.components[0])!==j(r.catalog[0])))reconciliationErrors.push({id:r.id,missing:!l,review:!!(l&&r.review&&j(l.pedagogyReview)!==j(r.review[0])),catalog:!!(l&&r.catalog&&j(l.project.components[0])!==j(r.catalog[0])),...(l&&r.review?{observedReview:l.pedagogyReview,expectedReview:r.review[0],knownLaterReview:r.review[1]}:{})});}
+   if(l&&r.review&&(j(observed)===j(r.review[1])||(observed?.batch===undefined&&j(observed)===j(Object.fromEntries(Object.entries(r.review[1]).filter(([k])=>k!=='batch')))))observed=r.review[0];
+   const reviewMismatch=!!(l&&r.review&&j(observed)!==j(r.review[0]));
+   const catalogMismatch=!!(l&&r.catalog&&j(l.project?.components?.[0])!==j(r.catalog[0]));
+   if(!l||reviewMismatch||catalogMismatch)reconciliationErrors.push({id:r.id,missing:!l,review:reviewMismatch,catalog:catalogMismatch,...(l&&r.review?{observedReview:l.pedagogyReview,expectedReview:r.review[0],knownLaterReview:r.review[1]}:{})});
+   else if(r.review)verifiedReviews.set(r.id,observed);
+ }
  // Collect every independent historical mismatch in one diagnostic pass; fail closed before any late-layer mutation.
  if(reconciliationErrors.length)throw Error('ANA771 late review source changed; all mismatches='+JSON.stringify(reconciliationErrors));
  const l=L.byId[relay.id];if(!l||!Object.entries(relay.before).every(([k,v])=>j(l[k])===j(v)))throw Error('ANA771 SC469 exact reference source changed');
