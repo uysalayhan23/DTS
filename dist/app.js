@@ -1531,7 +1531,37 @@
     const terminal=e.target.closest('.port-group');
     if(terminal){
       const owner=terminal.closest('.component')?.dataset.id,port=terminal.dataset.port;
+      const sensor=project.components.find(c=>c.id===owner);
+      const sensorDef=sensor&&byId[sensor.typeId];
+      const sensorPin=sensorDef?.id==='sensor-laser-distance'&&sensorDef.pins.find(p=>p.id===port);
       const attached=project.wires.filter(w=>w.from?.c===owner&&w.from.p===port||w.to?.c===owner&&w.to.p===port);
+      if(sensorPin){
+        const pinInfo=document.createElement('div');
+        pinInfo.style.cssText='padding:8px 10px;max-width:280px;white-space:normal;font:12px/1.5 system-ui;color:#153347';
+        pinInfo.textContent='SICK DT50-N2113 · Pin '+sensorPin.pinNumber+' · '+sensorPin.label+' · '+sensorPin.wireColor+' · '+sensorPin.electricalFunction;
+        const settings=document.createElement('button');settings.type='button';settings.textContent='Terminal özellikleri / katalog';
+        settings.onclick=()=>{closeComponentMenu();const d=sensorDef;window.open(d.manufacturerDatasheet,'_blank','noopener,noreferrer')};
+        componentMenu.replaceChildren(pinInfo,settings);
+        if(sensorPin.id==='MF'){
+          const mf=document.createElement('select');
+          mf.setAttribute('aria-label','MF çok fonksiyonlu giriş işlevi');
+          for(const [value,label] of [['disabled','MF · devre dışı'],['laser-off','MF · lazer kapatma'],['teach','MF · harici öğretme']]){
+            const option=document.createElement('option');option.value=value;option.textContent=label;mf.appendChild(option);
+          }
+          mf.value=sensor.mfFunction||'disabled';
+          mf.onchange=()=>{if(!guardEdit()||!snapshot())return;sensor.mfFunction=mf.value;render();scheduleSave();setStatus('MF işlev tercihi kaydedildi; simülasyon davranışı ayrıca doğrulanmalıdır')};
+          componentMenu.appendChild(mf);
+        }
+        if(attached.length){
+          const disconnect=document.createElement('button');disconnect.type='button';disconnect.textContent='Sök ('+attached.length+' kablo)';
+          disconnect.onclick=()=>{closeComponentMenu();if(!guardEdit()||!snapshot())return;const ids=new Set(attached.map(w=>w.id));project.wires=project.wires.filter(w=>!ids.has(w.id));selectedWire=null;resetDraft();cleanupJunctions();render();scheduleSave()};
+          componentMenu.appendChild(disconnect);
+        }
+        componentMenu.hidden=false;
+        componentMenu.style.left=Math.max(4,Math.min(e.clientX,innerWidth-componentMenu.offsetWidth-8))+'px';
+        componentMenu.style.top=Math.max(4,Math.min(e.clientY,innerHeight-componentMenu.offsetHeight-8))+'px';
+        return;
+      }
       if(attached.length){
         const label=attached.length===1?'Sök':'Sök ('+attached.length+' kablo)';
         const button=document.createElement('button');button.type='button';button.setAttribute('role','menuitem');button.textContent=label;
