@@ -90,7 +90,6 @@ l.batch129Practice=freeze({version:"B129",scope:"ideal conceptual practice only"
  const canonical=x=>Array.isArray(x)?x.map(canonical):x&&typeof x==='object'?Object.fromEntries(Object.keys(x).sort().map(k=>[k,canonical(x[k])])):x;
  const j=x=>JSON.stringify(canonical(x)),copy=x=>JSON.parse(JSON.stringify(x));
  const reconciliationErrors=[];
- const verifiedReviews=new Map();
  for(const r of records){
    const l=L.byId[r.id];
    // Compare all 24 historical preimages without mutating a single lesson.
@@ -105,7 +104,6 @@ l.batch129Practice=freeze({version:"B129",scope:"ideal conceptual practice only"
    const reviewMismatch=!!(l&&r.review&&j(observed)!==j(r.review[0]));
    const catalogMismatch=!!(l&&r.catalog&&j(l.project?.components?.[0])!==j(r.catalog[0]));
    if(!l||reviewMismatch||catalogMismatch)reconciliationErrors.push({id:r.id,missing:!l,review:reviewMismatch,catalog:catalogMismatch,...(l&&r.review?{observedReview:l.pedagogyReview,expectedReview:r.review[0],knownLaterReview:r.review[1]}:{})});
-   else if(r.review)verifiedReviews.set(r.id,observed);
  }
  // Collect every independent historical mismatch in one diagnostic pass; fail closed before any late-layer mutation.
  if(reconciliationErrors.length)throw Error('ANA771 late review source changed; all mismatches='+JSON.stringify(reconciliationErrors));
