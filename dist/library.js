@@ -369,7 +369,7 @@
         {w:100,h:120,bookMark:'DT50',refPrefix:'B',manufacturer:'SICK',manufacturerModel:'DT50-N2113',
         manufacturerDatasheet:'https://www.sick.com/media/pdf/4/74/274/dataSheet_DT50-N2113_1047398_tr.pdf',
         manufacturerConnection:'M12 5 pin (gösterilen vidalı terminaller eğitim adaptörüdür)',supplyVoltage:'10–30 V DC',
-        analogOutput:'4–20 mA',digitalOutput:'NPN ≤100 mA',manufacturerVerified:true});
+        analogOutput:'4–20 mA',digitalOutput:'NPN ≤100 mA',manufacturerVerified:true,kind:'sensor',interactive:true,sensorPrinciple:'optical',sensingRange:2000,sensorMinimum:200,laserDistanceSensor:true});
       continue;
     }
     bookEntry(id,name,id.includes('indicator')||id==='encoder-counter'?'measurement':id.includes('converter')?'signal-conditioning':id.includes('controller')||id==='solid-state-relay'?'relays':'analog-sensors',glyph,bookSource('KP',pages,glyph==='thermocouple'?'Tablo 4.1 · termokupl simgesi':'Sensörler bölümü · bağlantı için işlevsel gösterim'),pins,{w,h:120,bookMark:mark,refPrefix:'B'});
