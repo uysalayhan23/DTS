@@ -24,11 +24,11 @@ exit /b 2
 
 rem Karisik/eski paketleri tarayici acilmadan once reddet.
 rem Verify all five approved dashboard modules before launching.
-findstr /C:"data-new-mode=\"control\"" "%INDEX%" >nul 2>&1 || goto :stale_package
-findstr /C:"data-new-mode=\"building\"" "%INDEX%" >nul 2>&1 || goto :stale_package
-findstr /C:"data-new-mode=\"panel\"" "%INDEX%" >nul 2>&1 || goto :stale_package
-findstr /C:"data-new-mode=\"arduino\"" "%INDEX%" >nul 2>&1 || goto :stale_package
-findstr /C:"data-open-tutorial" "%INDEX%" >nul 2>&1 || goto :stale_package
+findstr /C:"control-card" "%INDEX%" >nul 2>&1 || goto :stale_package
+findstr /C:"building-card" "%INDEX%" >nul 2>&1 || goto :stale_package
+findstr /C:"panel-card" "%INDEX%" >nul 2>&1 || goto :stale_package
+findstr /C:"arduino-card" "%INDEX%" >nul 2>&1 || goto :stale_package
+findstr /C:"tutorial-card" "%INDEX%" >nul 2>&1 || goto :stale_package
 if not exist "%ROOT%dist\studio.js" goto :stale_package
 findstr /C:"window.DTSStudio" "%ROOT%dist\studio.js" >nul 2>&1 || goto :stale_package
 
