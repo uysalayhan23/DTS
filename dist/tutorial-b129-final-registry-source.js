@@ -85,7 +85,10 @@ l.batch129Practice=freeze({version:"B129",scope:"ideal conceptual practice only"
  * Exact preimages prevent replacing unrelated source; no acceptance gate is bypassed.
  * SC469 is the original topic-review-batch-m START/STOP graph, retained only after exact source comparison. */
 (function(root,records,relay){'use strict';const L=root.DTSTutorialLessons;if(!L?.byId||L._ana771LateSourceReconciliation)return;
- const j=JSON.stringify,copy=x=>JSON.parse(j(x));
+ // Historical review objects may be serialized with different property insertion orders.
+ // Normalize only object key order; preserve every value and array position.
+ const canonical=x=>Array.isArray(x)?x.map(canonical):x&&typeof x==='object'?Object.fromEntries(Object.keys(x).sort().map(k=>[k,canonical(x[k])])):x;
+ const j=x=>JSON.stringify(canonical(x)),copy=x=>JSON.parse(JSON.stringify(x));
  const reconciliationErrors=[];
  const verifiedReviews=new Map();
  for(const r of records){
