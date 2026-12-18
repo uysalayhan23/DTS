@@ -1618,7 +1618,7 @@
       e.stopPropagation();const w=project.wires.find(x=>x.id===wg.dataset.wire);if(!w)return;
       if(running&&!w.probeLead){electricalTouch(true);return}
       if(w.probeLead){if(pendingPort){toast('Ölçüm için probun ucunu hatta değdirin.');return}selectedWire=w.id;wireColor=w.color;setSelection([]);refreshSelection();beginProbeLeadDrag(w,e);return}
-      if(pendingPort)branchToWire(w,canvasPoint(e));else{selectedWire=w.id;wireColor=w.color;setSelection([]);const hit=nearestOnRoute(editableRoute(w),canvasPoint(e));refreshSelection();if(hit){setStatus('Kablo parçasını tutup sürükle · Dikey parça sağ/sol, yatay parça yukarı/aşağı taşınır');beginWireSegmentDrag(w,hit.segment,e)}}return;
+      if(pendingPort)branchToWire(w,canvasPoint(e));else{selectedWire=w.id;wireColor=w.color;setSelection([]);const route=editableRoute(w),range=editableSegmentRange(w,route),hits=nearestOnRoute(route,canvasPoint(e)),hit=hits&&{...hits,segment:Math.max(range.first,Math.min(range.last,hits.segment))};refreshSelection();if(hit&&range.first<=range.last){setStatus('Kablo parçasını tutup sürükle · Dikey parça sağ/sol, yatay parça yukarı/aşağı taşınır');beginWireSegmentDrag(w,hit.segment,e)}}return;
     }
     if(!component)return;e.stopPropagation();
     selectedWire=null;setSelection(Selection.clicked(selectedIds,component.dataset.id));refreshSelection();
