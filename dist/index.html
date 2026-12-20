@@ -10,7 +10,7 @@
   <title>Devre Tasarım Stüdyosu</title>
   <link rel="icon" type="image/x-icon" href="assets/dts-shortcut.ico">
   <link rel="stylesheet" href="styles.css?rev=20261220-toolbar-native-menu2">
-  <link rel="stylesheet" href="studio.css?rev=20261030-timer-diagrams1-20261203-history-count1">\n  <link rel="stylesheet" href="network-workshop.css?rev=20261220-network-workbench2">
+  <link rel="stylesheet" href="studio.css?rev=20261030-timer-diagrams1-20261203-history-count1">\n  <link rel="stylesheet" href="network-workshop.css?rev=20261220-network-physical-catalog1">
   <link rel="stylesheet" href="v20.css"><link rel="stylesheet" href="acs800.css">
   <link rel="stylesheet" href="arduino.css?rev=20261004-wp014shboard3">
   <link rel="stylesheet" href="tutorial.css?rev=20261010-measure-batch-d2">
@@ -51,9 +51,10 @@
                 <button class="toolbar-menu-action" type="button" role="menuitem" data-network-export><span>Envanteri dışa aktar</span><small>Cihaz listesini CSV olarak indir</small></button>
               </div>
             </div>
+            <div class="network-view-controls"><button type="button" data-network-zoom-out aria-label="Uzaklaştır" title="Uzaklaştır">−</button><output id="networkZoom">100%</output><button type="button" data-network-zoom-in aria-label="Yakınlaştır" title="Yakınlaştır">＋</button><button type="button" data-network-grid aria-pressed="true" title="Izgarayı göster veya gizle">▦</button></div>
           </div>
           <div class="network-toolbar-right">
-            <button type="button" class="network-toolbar-secondary" data-network-example>Örnek ofis ağı</button>
+            <div class="network-sample-wrap"><button type="button" class="network-toolbar-secondary" data-network-example aria-expanded="false">Örnek projeler ▾</button><div id="networkSampleMenu" class="network-sample-menu" hidden><button type="button" data-network-sample="small-office"><b>Küçük ofis</b><small>Router, switch, PC, yazıcı, erişim noktası, sunucu ve NAS</small></button><button type="button" data-network-sample="wireless-office"><b>Kablosuz ofis</b><small>ONT, güvenlik duvarı, router, Wi‑Fi, telefon ve yazıcı</small></button><button type="button" data-network-sample="secure-office"><b>Güvenli ofis</b><small>Firewall, VLAN, sunucu, NAS ve IP kamera</small></button></div></div>
             <button type="button" class="network-toolbar-primary" data-network-check>✓ Ağı denetle</button>
           </div>
         </header>
@@ -64,15 +65,23 @@
         </div>
         <div class="network-workspace">
           <aside class="network-palette" aria-label="Network ekipmanları kütüphanesi">
-            <header class="network-library-head"><div><b>Network Malzeme Kütüphanesi</b><small>4 cihaz türü</small></div><button type="button" class="network-library-collapse" aria-label="Kütüphaneyi daralt" title="Kütüphaneyi daralt">‹</button></header>
+            <header class="network-library-head"><div><b>Network Malzeme Kütüphanesi</b><small>12 cihaz türü</small></div><button type="button" class="network-library-collapse" data-network-library-collapse aria-expanded="true" aria-label="Kütüphaneyi daralt" title="Kütüphaneyi daralt">‹</button></header>
             <label class="network-search"><span aria-hidden="true">⌕</span><input type="search" data-network-search placeholder="Network ekipmanı ara" aria-label="Network ekipmanı ara"></label>
-            <div class="network-library-filters"><button type="button" class="active">Network</button></div>
-            <div class="network-group-title"><b>Ağ ekipmanları</b><small>4</small></div>
+            <div class="network-library-filters"><span>Network ekipmanları</span></div>
+            <div class="network-group-title"><b>Ağ ekipmanları</b><small>12</small></div>
             <div class="network-device-list">
-              <button type="button" class="network-device-card" data-network-add="pc" draggable="true"><span class="net-icon">▣</span><span><b>Bilgisayar</b><small>İstemci · IPv4 / DNS</small></span></button>
-              <button type="button" class="network-device-card" data-network-add="switch" draggable="true"><span class="net-icon">⇄</span><span><b>Switch</b><small>Portlar · VLAN · Yönetim IP</small></span></button>
-              <button type="button" class="network-device-card" data-network-add="router" draggable="true"><span class="net-icon">↗</span><span><b>Router</b><small>WAN · LAN · DHCP · DNS</small></span></button>
-              <button type="button" class="network-device-card" data-network-add="server" draggable="true"><span class="net-icon">▤</span><span><b>Sunucu</b><small>Ağ kartı · DHCP / DNS</small></span></button>
+              <button type="button" class="network-device-card" data-network-add="pc" draggable="true"><span class="net-icon net-icon-pc"></span><span><b>Bilgisayar</b><small>İstemci · IPv4 / DNS</small></span></button>
+              <button type="button" class="network-device-card" data-network-add="switch" draggable="true"><span class="net-icon net-icon-switch"></span><span><b>Switch</b><small>Portlar · VLAN · Yönetim IP</small></span></button>
+              <button type="button" class="network-device-card" data-network-add="ap" draggable="true"><span class="net-icon net-icon-ap"></span><span><b>Wi‑Fi erişim noktası</b><small>SSID · güvenlik · kanal</small></span></button>
+              <button type="button" class="network-device-card" data-network-add="router" draggable="true"><span class="net-icon net-icon-router"></span><span><b>Router</b><small>WAN · LAN · DHCP · DNS</small></span></button>
+              <button type="button" class="network-device-card" data-network-add="firewall" draggable="true"><span class="net-icon net-icon-firewall"></span><span><b>Güvenlik duvarı</b><small>Arayüz · NAT · erişim politikası</small></span></button>
+              <button type="button" class="network-device-card" data-network-add="modem" draggable="true"><span class="net-icon net-icon-modem"></span><span><b>Fiber ONT / modem</b><small>İnternet servis sağlayıcı bağlantısı</small></span></button>
+              <button type="button" class="network-device-card" data-network-add="nas" draggable="true"><span class="net-icon net-icon-nas"></span><span><b>NAS depolama</b><small>Dosya paylaşımı · yedekleme</small></span></button>
+              <button type="button" class="network-device-card" data-network-add="server" draggable="true"><span class="net-icon net-icon-server"></span><span><b>Sunucu</b><small>Ağ kartı · DHCP / DNS</small></span></button>
+              <button type="button" class="network-device-card" data-network-add="printer" draggable="true"><span class="net-icon net-icon-printer"></span><span><b>Ağ yazıcısı</b><small>Yazıcı IP’si · IPP / RAW</small></span></button>
+              <button type="button" class="network-device-card" data-network-add="phone" draggable="true"><span class="net-icon net-icon-phone"></span><span><b>IP telefon</b><small>VoIP · ses VLAN’ı · PoE</small></span></button>
+              <button type="button" class="network-device-card" data-network-add="patch" draggable="true"><span class="net-icon net-icon-patch"></span><span><b>Patch panel</b><small>Pasif kablo sonlandırma</small></span></button>
+              <button type="button" class="network-device-card" data-network-add="camera" draggable="true"><span class="net-icon net-icon-camera"></span><span><b>IP kamera</b><small>PoE · NVR · görüntü ağı</small></span></button>
             </div>
             <div class="network-library-footer"><button type="button" data-network-connect aria-pressed="false">＋ Kablo bağla</button><small>Cihazları seçtikten sonra bağlantı çizilir.</small></div>
           </aside>
@@ -83,6 +92,8 @@
           </main>
           <aside id="networkProperties" class="network-properties" aria-label="Cihaz özellikleri"><div class="network-empty"><b>Özellikler</b><p>Düzenlemek için çalışma alanında bir network cihazı seç.</p></div></aside>
         </div>
+          <div id="networkContextMenu" class="network-context-menu" role="menu" aria-label="Network donanımı işlemleri" hidden><button type="button" role="menuitem" data-network-context="settings">Özellikleri aç</button><button type="button" role="menuitem" data-network-context="explain">Donanımı açıkla</button><button type="button" role="menuitem" class="danger" data-network-context="delete">Donanımı sil</button></div>
+          <div id="networkExplainDialog" class="network-explain-backdrop" role="dialog" aria-modal="true" aria-labelledby="networkExplainTitle" hidden><article class="network-explain-card"><header><div><small>NETWORK DONANIMI</small><h2 id="networkExplainTitle"></h2></div><button type="button" data-network-explain-close aria-label="Açıklamayı kapat">×</button></header><section><b>Bu donanım nedir?</b><p id="networkExplainWhat"></p></section><section><b>Ağda ne işe yarar?</b><p id="networkExplainUse"></p></section><section class="network-explain-note"><b>Bağlantı notu</b><p id="networkExplainNote"></p></section><footer><button type="button" data-network-explain-close>Tamam</button></footer></article></div>
       </section>
       <section id="tutorialDashboard" class="tutorial-dashboard tutorial-page" aria-labelledby="tutorialTitle" hidden>
         <div class="tutorial-page-nav"><button type="button" data-tutorial-back>← Dashboard</button><span>ÖĞRETİCİ MODU · kaynak temelli geniş müfredat</span></div>
@@ -536,7 +547,7 @@ AT+PSWD=1234</pre><p>AT ayarını tamamladıktan sonra normal veri kullanımı i
   <script src="panel-editor.js?rev=20261004-wp014"></script>
   <script src="starter-v115.js?rev=20261004-wp014"></script><script src="starter-v113.js"></script><script src="starter-v112.js?rev=20261004-wp014"></script><script src="starter-v111.js"></script><script src="starter-v110.js"></script><script src="starter-v116.js"></script><script src="starter-v117.js"></script><script src="dashboard-open-requests.js?rev=20261028-latest-selection1"></script>
   <script src="studio.js?rev=20261205-energy18-import-ownership1-energy19-file-operation1-energy24-latest-open1-energy25-download-status1-energy27-legacy-id1"></script>
-  <script src="workspace-modes.js?rev=20261028-right-panel1"></script>\n  <script src="network-workshop.js?rev=20261220-network-workbench2"></script>
+  <script src="workspace-modes.js?rev=20261028-right-panel1"></script>\n  <script src="network-workshop.js?rev=20261220-network-physical-catalog1"></script>
   <script src="ladder-diagram.js?rev=20261028-safe-nop1"></script>
   <script src="ladder-monitor.js?rev=20261030-p0-02-trace-consistency1"></script><script src="teach-plc.js?rev=energy35"></script>
   <script src="ladder-program-io.js?rev=20261028-program-io-v1"></script>
