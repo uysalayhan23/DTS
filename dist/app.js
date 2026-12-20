@@ -1892,12 +1892,11 @@
     const norm=Norms.normalize(e.target.value);if(project.symbolNorm!==norm){if(!snapshot())return;project.symbolNorm=norm}
     localStorage.setItem('ccs-norm',norm);appearance='iec';localStorage.setItem('ccs-appearance',appearance);renderLibrary();render();scheduleSave();setStatus(norm+' sembolleri seçildi · Terminal ve kablolar korundu');
   });
-  const toolbarMenuWrap=$('#toolbarMenuWrap'),toolbarMenuToggle=$('#toolbarMenuToggle'),toolbarActionsMenu=$('#toolbarActionsMenu');
-  const closeToolbarActions=()=>{toolbarActionsMenu.hidden=true;toolbarMenuWrap.dataset.open='false';toolbarMenuToggle.setAttribute('aria-expanded','false')};
-  toolbarMenuToggle.addEventListener('click',()=>{const open=toolbarActionsMenu.hidden;toolbarActionsMenu.hidden=!open;toolbarMenuWrap.dataset.open=String(open);toolbarMenuToggle.setAttribute('aria-expanded',String(open))});
-  toolbarActionsMenu.addEventListener('click',e=>{if(e.target.closest('[role="menuitem"]'))closeToolbarActions()});
-  document.addEventListener('pointerdown',e=>{if(!toolbarMenuWrap.contains(e.target))closeToolbarActions()});
-  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!toolbarActionsMenu.hidden){closeToolbarActions();toolbarMenuToggle.focus()}});
+  const toolbarMenuToggle=$('#toolbarMenuToggle'),toolbarActionsMenu=$('#toolbarActionsMenu');
+  const positionToolbarMenu=()=>{const r=toolbarMenuToggle.getBoundingClientRect(),left=Math.max(8,Math.min(r.left,window.innerWidth-350));toolbarActionsMenu.style.left=left+'px';toolbarActionsMenu.style.top=(r.bottom+5)+'px'};
+  toolbarActionsMenu.addEventListener('beforetoggle',e=>{if(e.newState==='open')positionToolbarMenu()});
+  toolbarActionsMenu.addEventListener('click',e=>{if(e.target.closest('[role="menuitem"]'))toolbarActionsMenu.hidePopover()});
+  window.addEventListener('resize',()=>{if(toolbarActionsMenu.matches(':popover-open'))positionToolbarMenu()});
 $('#newBtn').onclick=()=>modal('Yeni proje','<p>Geçerli çalışma alanı temizlenecek. Kaydetmediğiniz değişiklikleri önce dışa aktarabilirsiniz.</p>',()=>{if(!snapshot())return;const mode=project.workspaceMode||'control';window.DTSEditor.create(mode,mode==='control'?'Kumanda Devresi 1':undefined);toast('Yeni proje açıldı')});
   $('#saveBtn').onclick=()=>{localStorage.setItem('ods-project',JSON.stringify(project));toast('Proje bu tarayıcıya kaydedildi')};$('#exportBtn').onclick=download;$('#materialListBtn').onclick=exportMaterialList;
  $('#dtsPngBtn').onclick=async()=>{

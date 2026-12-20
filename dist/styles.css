@@ -312,8 +312,9 @@ body.label-dragging,body.label-dragging *{cursor:grabbing!important;user-select:
 
 /* Compact spreadsheet-style file/output action menu. */
 .toolbar-action-menu{position:relative;display:flex;align-items:center;flex:0 0 auto}
-#toolbarActionsMenu[hidden]{display:none!important}
-#toolbarActionsMenu:not([hidden]){display:block!important}
+#toolbarActionsMenu:not(:popover-open){display:none!important}
+#toolbarActionsMenu:popover-open{display:block!important}
+#toolbarActionsMenu[popover]{position:fixed;inset:auto;left:88px;top:60px;margin:0}
 .toolbar-menu-toggle{white-space:nowrap;min-width:124px;font-weight:700}
 .toolbar-menu-toggle{background:#f5f7fa;color:#172033;border-color:#aab4c0}
 .toolbar-menu-toggle:hover{background:#e8edf2}
