@@ -9,7 +9,7 @@
   <meta http-equiv="Expires" content="0">
   <title>Devre Tasarım Stüdyosu</title>
   <link rel="icon" type="image/x-icon" href="assets/dts-shortcut.ico">
-  <link rel="stylesheet" href="styles.css?rev=20261220-toolbar-dropdown1">
+  <link rel="stylesheet" href="styles.css?rev=20261220-toolbar-native-menu2">
   <link rel="stylesheet" href="studio.css?rev=20261030-timer-diagrams1-20261203-history-count1">
   <link rel="stylesheet" href="v20.css"><link rel="stylesheet" href="acs800.css">
   <link rel="stylesheet" href="arduino.css?rev=20261004-wp014shboard3">
@@ -68,9 +68,9 @@
     <div class="brand" aria-label="DTS"><span class="brand-mark">DTS</span></div>
     <button id="homeBtn" class="tool home-button" type="button" title="Dashboarda dön" aria-label="Dashboarda dön"><span aria-hidden="true" style="font-size:24px;line-height:1;display:inline-block">⌂</span></button>
     <div class="toolbar dts-toolbar-organized" role="toolbar" aria-label="Proje araçları">
-      <div id="toolbarMenuWrap" class="toolbar-action-menu">
-        <button id="toolbarMenuToggle" class="tool toolbar-menu-toggle" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="toolbarActionsMenu">Dosya / Çıktı <span aria-hidden="true">▾</span></button>
-        <div id="toolbarActionsMenu" class="toolbar-actions-menu" role="menu" aria-label="Dosya ve çıktı işlemleri" hidden>
+      <details id="toolbarMenuWrap" class="toolbar-action-menu">
+        <summary id="toolbarMenuToggle" class="tool toolbar-menu-toggle" aria-controls="toolbarActionsMenu">Dosya / Çıktı <span aria-hidden="true">▾</span></summary>
+        <div id="toolbarActionsMenu" class="toolbar-actions-menu" role="menu" aria-label="Dosya ve çıktı işlemleri">
           <div class="toolbar-menu-head"><span>İŞLEM</span><span>AÇIKLAMA</span></div>
           <button id="newBtn" class="toolbar-menu-action" type="button" role="menuitem"><span>Yeni</span><small>Yeni tasarım oluştur</small></button>
           <button id="saveBtn" class="toolbar-menu-action" type="button" role="menuitem"><span>Kaydet</span><small>Bu tarayıcıya kaydet</small></button>
@@ -81,7 +81,7 @@
           <button id="dtsPrintPdfBtn" class="toolbar-menu-action" type="button" role="menuitem"><span>Yazdır / PDF</span><small>Şemayı yazdır veya PDF kaydet</small></button>
           <button id="dtsPngBtn" class="toolbar-menu-action" type="button" role="menuitem"><span>PNG dışa aktar</span><small>Şemayı resim olarak indir</small></button>
         </div>
-      </div>
+      </details>
       <div class="dts-toolbar-cluster" role="group" aria-label="Düzenle">
         <button id="selectAllBtn" class="tool" title="Tüm elemanları seç (Ctrl+A)">Tümünü seç</button>
         <button id="undoBtn" class="icon-tool dts-history-tool" type="button" aria-label="Geri al · 0 işlem · Ctrl+Z" title="Geri al · 0 işlem · Ctrl+Z"><span aria-hidden="true">↶</span><span aria-hidden="true" data-history-count>0</span></button>
@@ -482,7 +482,7 @@ AT+PSWD=1234</pre><p>AT ayarını tamamladıktan sonra normal veri kullanımı i
    <script src="drag-preview.js?rev=20261029-passive-live-guides1"></script>
    <script src="history-ui.js?rev=20261203-undo-count1"></script>
    <script src="wire-flow-ui.js?rev=20261203-a2"></script>
-   <script src="app.js?rev=20261220-toolbar-dropdown1"></script>
+   <script src="app.js?rev=20261220-toolbar-native-menu2"></script>
   <script src="arduino-ide.js?rev=20261004-wp014"></script>
   <script src="panel-editor.js?rev=20261004-wp014"></script>
   <script src="starter-v115.js?rev=20261004-wp014"></script><script src="starter-v113.js"></script><script src="starter-v112.js?rev=20261004-wp014"></script><script src="starter-v111.js"></script><script src="starter-v110.js"></script><script src="starter-v116.js"></script><script src="starter-v117.js"></script><script src="dashboard-open-requests.js?rev=20261028-latest-selection1"></script>

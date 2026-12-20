@@ -1892,12 +1892,10 @@
     const norm=Norms.normalize(e.target.value);if(project.symbolNorm!==norm){if(!snapshot())return;project.symbolNorm=norm}
     localStorage.setItem('ccs-norm',norm);appearance='iec';localStorage.setItem('ccs-appearance',appearance);renderLibrary();render();scheduleSave();setStatus(norm+' sembolleri seçildi · Terminal ve kablolar korundu');
   });
-  const toolbarMenuWrap=$('#toolbarMenuWrap'),toolbarMenuToggle=$('#toolbarMenuToggle'),toolbarActionsMenu=$('#toolbarActionsMenu');
-const closeToolbarActions=()=>{toolbarActionsMenu.hidden=true;toolbarMenuToggle.setAttribute('aria-expanded','false')};
-toolbarMenuToggle.addEventListener('click',()=>{const open=toolbarActionsMenu.hidden;toolbarActionsMenu.hidden=!open;toolbarMenuToggle.setAttribute('aria-expanded',String(open))});
-toolbarActionsMenu.addEventListener('click',e=>{if(e.target.closest('[role="menuitem"]'))closeToolbarActions()});
-document.addEventListener('pointerdown',e=>{if(!toolbarMenuWrap.contains(e.target))closeToolbarActions()});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!toolbarActionsMenu.hidden){closeToolbarActions();toolbarMenuToggle.focus()}});
+  const toolbarMenuWrap=$('#toolbarMenuWrap');
+toolbarMenuWrap.addEventListener('click',e=>{if(e.target.closest('[role="menuitem"]'))toolbarMenuWrap.open=false});
+document.addEventListener('pointerdown',e=>{if(!toolbarMenuWrap.contains(e.target))toolbarMenuWrap.open=false});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&toolbarMenuWrap.open){toolbarMenuWrap.open=false;$('#toolbarMenuToggle').focus()}});
 $('#newBtn').onclick=()=>modal('Yeni proje','<p>Geçerli çalışma alanı temizlenecek. Kaydetmediğiniz değişiklikleri önce dışa aktarabilirsiniz.</p>',()=>{if(!snapshot())return;const mode=project.workspaceMode||'control';window.DTSEditor.create(mode,mode==='control'?'Kumanda Devresi 1':undefined);toast('Yeni proje açıldı')});
   $('#saveBtn').onclick=()=>{localStorage.setItem('ods-project',JSON.stringify(project));toast('Proje bu tarayıcıya kaydedildi')};$('#exportBtn').onclick=download;$('#materialListBtn').onclick=exportMaterialList;
  $('#dtsPngBtn').onclick=async()=>{
