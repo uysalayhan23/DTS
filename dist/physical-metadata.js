@@ -11,7 +11,14 @@
   const VALID_COLLIDER_STATUS=new Set(['verified-profile','conservative-envelope']);
   const VALID_ASSET_IDENTITY_FIELDS=new Set(['materialAsset','siemensPhoto','instrument']);
 
+  const dt50Sheet='https://www.sick.com/media/pdf/4/74/274/dataSheet_DT50-N2113_1047398_tr.pdf';
   const products=Object.freeze({
+    'sick-dt50-n2113':Object.freeze({
+      productKey:'sick-dt50-n2113',manufacturer:'SICK',model:'DT50-N2113',
+      widthMm:36.1,heightMm:62.7,depthMm:57.7,sourceStatus:'verified',
+      sourceAuthority:'manufacturer',sourceType:'manufacturer-datasheet',sourceUrl:dt50Sheet,
+      mountingType:'field-device',allowedPanelMounts:['external'],defaultPanelMount:'external',panelGeometryReady:false
+    }),
     'ordel-hmt-head-transmitter':Object.freeze({
       productKey:'ordel-hmt-head-transmitter',
       manufacturer:'ORDEL',
@@ -332,6 +339,13 @@
   ]);
 
   const componentMap=Object.freeze({
+    'sensor-laser-distance':Object.freeze({
+      productKey:'sick-dt50-n2113',assetKey:'sensor-laser-distance',
+      visualMatchStatus:'representative',visualOrientationStatus:'three-quarter',
+      visualSourceStatus:'user-supplied-canonical',visualSourceFile:'b6-approved.png',panelEligible:false,primaryComponentId:'sensor-laser-distance',
+      visualSourceSha256:'251e009b804fd74bda5f0455fcaa3ba0867548617f98e57989a06aa7a04c0206',
+      terminalIdentityStatus:'verified',terminalIdentitySourceUrl:dt50Sheet,terminalGeometryStatus:'unverified'
+    }),
     'converter-temperature':Object.freeze({
       productKey:'ordel-hmt-head-transmitter',
       assetKey:'ordel-top-v115',
@@ -636,6 +650,12 @@
     }
     if(!record||record.sourceStatus!=='verified'||![record.widthMm,record.heightMm,component.w,component.h].every(v=>Number.isFinite(v)&&v>0))return component;
     const w=record.widthMm*units,h=record.heightMm*units,sx=w/component.w,sy=h/component.h;
+    if(component.id==='sensor-laser-distance'&&component.b6Photo){
+      const photo=component.b6Photo,k=h/photo.height,offsetX=w/2-photo.cx*k,offsetY=-photo.top*k;
+      const screws=new Map(['L+','Qa','M','Q','MF'].map((id,i)=>[id,photo.screws[i]]));
+      const pins=(component.pins||[]).map(p=>{const screw=screws.get(p.id);return screw?{...p,x:offsetX+screw[0]*k,y:offsetY+screw[1]*k}:{...p,x:p.x*sx,y:p.y*sy}});
+      return {...component,w,h,pins,materialPins:null,_physicalMaterialNormalized:true,_materialSceneUnitsPerMm:units,_materialScaleSource:'verified-physical-body'};
+    }
     const mapping=componentMap[component?.id];
     const pins=(component.pins||[]).map(p=>{
       const evidence=mapping?.visualMatchStatus==='exact'?terminalGeometryEvidence(component,p.id):null;

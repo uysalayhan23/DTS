@@ -359,17 +359,23 @@
     if(id==='sensor-laser-distance'){
       // DT50-N2113 datasheet: M12 5-pin. BN/BU/Q IDs retained for existing saved wires.
       const pins=[
-        {...P('BN','L+',20,0,'top'),pinNumber:1,wireColor:'Kahverengi',electricalFunction:'10–30 V DC (+)',signalLabel:'Pin 1 · L+ · Kahverengi · DC +'},
-        {...P('Qa','Qa',40,0,'top'),pinNumber:2,wireColor:'Beyaz',electricalFunction:'4–20 mA analog akım çıkışı (≤300 Ω)',signalLabel:'Pin 2 · Qa · Beyaz · 4–20 mA'},
-        {...P('BU','M',60,0,'top'),pinNumber:3,wireColor:'Mavi',electricalFunction:'0 V DC',signalLabel:'Pin 3 · M · Mavi · 0 V'},
-        {...P('Q','Q',40,120,'bottom'),pinNumber:4,wireColor:'Siyah',electricalFunction:'NPN anahtarlama çıkışı (≤100 mA)',signalLabel:'Pin 4 · Q · Siyah · NPN'},
-        {...P('MF','MF',60,120,'bottom'),pinNumber:5,wireColor:'Gri',electricalFunction:'Çok fonksiyonlu giriş',signalLabel:'Pin 5 · MF · Gri · giriş'}
+        {...P('L+','L+',31.9,108,'bottom'),pinNumber:1,wireColor:'Kahverengi',electricalFunction:'10–30 V DC (+)',signalLabel:'Pin 1 · L+ · Kahverengi · DC +'},
+        {...P('Qa','Qa',49.1,107.2,'bottom'),pinNumber:2,wireColor:'Beyaz',electricalFunction:'4–20 mA analog akım çıkışı (≤300 Ω)',signalLabel:'Pin 2 · Qa · Beyaz · 4–20 mA'},
+        {...P('M','M',66.1,106.5,'bottom'),pinNumber:3,wireColor:'Mavi',electricalFunction:'0 V DC',signalLabel:'Pin 3 · M · Mavi · 0 V'},
+        {...P('Q','Q',82.7,105.7,'bottom'),pinNumber:4,wireColor:'Siyah',electricalFunction:'NPN anahtarlama çıkışı (≤100 mA)',signalLabel:'Pin 4 · Q · Siyah · NPN'},
+        {...P('MF','MF',99.6,104.9,'bottom'),pinNumber:5,wireColor:'Gri',electricalFunction:'Çok fonksiyonlu giriş',signalLabel:'Pin 5 · MF · Gri · giriş'}
       ];
       bookEntry(id,name,'analog-sensors',glyph,bookSource('KP',pages,'SICK DT50-N2113 katalog terminal eşlemesi; eğitim adaptörü'),pins,
-        {w:100,h:120,bookMark:'DT50',refPrefix:'B',manufacturer:'SICK',manufacturerModel:'DT50-N2113',
+        {w:120,h:120,bookMark:'DT50',refPrefix:'B',manufacturer:'SICK',manufacturerModel:'DT50-N2113',
         manufacturerDatasheet:'https://www.sick.com/media/pdf/4/74/274/dataSheet_DT50-N2113_1047398_tr.pdf',
         manufacturerConnection:'M12 5 pin (gösterilen vidalı terminaller eğitim adaptörüdür)',supplyVoltage:'10–30 V DC',
-        analogOutput:'4–20 mA',digitalOutput:'NPN ≤100 mA',manufacturerVerified:true,kind:'sensor',interactive:true,sensorPrinciple:'optical',sensingRange:2000,sensorMinimum:200,laserDistanceSensor:true});
+        supplyRangeV:[10,30],analogOutput:{terminal:'Qa',type:'current',rangeMA:[4,20],maxLoadOhms:300},digitalOutput:{terminal:'Q',type:'NPN'},
+        manufacturerVerified:true,kind:'sensor',interactive:true,sensorPrinciple:'optical',sensingRange:20000,sensorMinimum:200,laserDistanceSensor:true,
+        diagramOnly:false,materialSymbol:false,designMaterial:false,orientation:'front',liveMaterial:true,materialAsset:'sensor-laser-distance',preservePinGeometry:true,hideMaterialPinLabels:true,
+        terminalArrangement:'five-screw-front-bottom',visualApproval:'blue-black-front-five-terminal',
+        physicalDimensionsMm:{width:36.1,height:62.7,depth:57.7},
+        b6Photo:{src:'assets/products/b6-approved.png',cx:652,top:118,height:889,screws:[[518,928],[600,921],[681,914],[760,908],[841,901]]},
+        laser:{minMm:200,maxMm:20000,initialMm:1000,thresholdMm:2000,hysteresisMm:10,travel:240}});
       continue;
     }
     bookEntry(id,name,id.includes('indicator')||id==='encoder-counter'?'measurement':id.includes('converter')?'signal-conditioning':id.includes('controller')||id==='solid-state-relay'?'relays':'analog-sensors',glyph,bookSource('KP',pages,glyph==='thermocouple'?'Tablo 4.1 · termokupl simgesi':'Sensörler bölümü · bağlantı için işlevsel gösterim'),pins,{w,h:120,bookMark:mark,refPrefix:'B'});

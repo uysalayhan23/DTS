@@ -105,7 +105,7 @@
     }
     // DT50: manufacturer-inspired dimensional product drawing, shared by canvas and catalog previews.
     // Five electrically interactive terminals are still rendered from d.pins below.
-    if(d.id==='sensor-laser-distance'&&material){
+    if(d.id==='sensor-laser-distance'&&material&&!d.laser){
       art='<g class="dt50-product-visual" aria-label="SICK DT50 lazer mesafe sensörü">'
         +'<defs><linearGradient id="dt50-blue" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#51b7e8"/><stop offset=".38" stop-color="#0879b8"/><stop offset="1" stop-color="#064c83"/></linearGradient>'
         +'<linearGradient id="dt50-glass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#520d18"/><stop offset=".55" stop-color="#a00c21"/><stop offset="1" stop-color="#29030b"/></linearGradient></defs>'
@@ -150,9 +150,10 @@
       const anchor=side==='right'?'end':'start';
       const pending=options.pending?.c===c.id&&options.pending?.p===p.id;
       const line=c._terminalLines?.[p.id],inherited=line?.freeColor?null:line;
-      const terminalArt=material?(v20Photo?'':(d.arduinoOnly||d.portStyle==='hole'?'<circle class="arduino-terminal-socket" cx="'+pos.x+'" cy="'+pos.y+'" r="'+(d.portStyle==='hole'?3.5:4.5)+'"/>':Materials.screw(pos.x-4,pos.y-4,8))):'';
-      const portR=v20Photo?2.6:4,hitR=v20Photo?7:9;
-      const portStyle=inherited?' style="stroke:'+esc(inherited.color)+'"':v20Photo?' style="fill:rgba(255,255,255,.58);stroke:#2f3b45;stroke-width:.8"':'';
+      const photoScrew=material&&d.laser;
+      const terminalArt=material?(photoScrew||v20Photo?'':(d.arduinoOnly||d.portStyle==='hole'?'<circle class="arduino-terminal-socket" cx="'+pos.x+'" cy="'+pos.y+'" r="'+(d.portStyle==='hole'?3.5:4.5)+'"/>':Materials.screw(pos.x-4,pos.y-4,8))):'';
+      const portR=photoScrew?3.8:v20Photo?2.6:4,hitR=photoScrew?5.5:v20Photo?7:9;
+      const portStyle=photoScrew&&!inherited&&!pending&&!c._hot?.includes(p.id)?' style="fill:transparent;stroke:transparent"':inherited?' style="stroke:'+esc(inherited.color)+'"':v20Photo?' style="fill:rgba(255,255,255,.58);stroke:#2f3b45;stroke-width:.8"':'';
       pins+='<g data-port="'+esc(p.id)+'"'+(inherited?' data-line-role="'+esc(inherited.role)+'"':'')+' class="port-group'+(v20Photo?' v20-photo-port-group':'')+'"><title>'+esc((p.signalLabel||p.label)+(inherited?' · '+inherited.role+' · '+inherited.size:''))+'</title><circle class="port-hit" cx="'+pos.x+'" cy="'+pos.y+'" r="'+hitR+'"/>'+terminalArt +'<circle class="port '+(pending?'pending ':'')+(c._hot?.includes(p.id)?'energized':'')+(v20Photo?' v20-photo-port':'')+'" cx="'+pos.x+'" cy="'+pos.y+'" r="'+portR+'"'+portStyle+'/></g>';
       let physicalLabel=material&&p.labelOffset?rotatedPoint({x:p.x+p.labelOffset.x,y:p.y+p.labelOffset.y},d,rotation,c):{x,y},labelAnchor=material&&p.labelOffset?(p.labelAnchor||'middle'):anchor,labelText=material?(c.physicalLabels?.[p.id]||Components.pinLabel(c,d,p)):Norms.pinLabel(c,d,p,norm),labelStyle=[inherited?'fill:'+inherited.color:'',material&&p.labelSize?'font-size:'+p.labelSize+'px':''].filter(Boolean).join(';');
       // WAZ5 has two adjacent terminal columns with six independent rows.
@@ -188,6 +189,7 @@
     const ref=c.ref||referencePrefix(d)+'1';
     const description=descriptionText(d,c,material);
     let y=cy+h/2+20+(material?Number(d.annotationBottomOffsetScene||0):0);
+    if(material&&d.laser&&c._terminalLines&&Object.keys(c._terminalLines).length)y=cy-h/2-24;
     if(!d._auxOnly)annotations+=label('ref',ref,{x:cx,y},'title component-reference');
     if(description&&!d._auxOnly)annotations+=label('label',description,{x:cx,y:y+=13});
     if(c.address)annotations+=label('address',c.address,{x:cx,y:y+=13});
@@ -215,6 +217,10 @@
   }
   function preview(d,mode='iec',norm='IEC'){
     const c={ref:referencePrefix(d)+'1',label:d.name,state:mode!=='material'&&!!d.previewState,rotation:0,_active:false};
+    if(mode==='material'&&d.laser){
+      // The unpowered library card frames just the sensor, not the external target.
+      return '<svg class="preview-svg" viewBox="18 -2 84 124" overflow="hidden" aria-hidden="true"><g class="'+classes(d,c,mode)+'">'+markup(d,c,{mode,norm})+'</g></svg>';
+    }
     return '<svg class="preview-svg" viewBox="'+(d.instrument?Math.min(-16,(d.w-262)/2):-16)+' -16 '+(d.instrument?Math.max(262,d.w+32):d.w+(d.reedSensor?210:Devices.analog(d)?90:32))+' '+(d.h+(d.instrument||d.kind==='energy-analyzer'&&mode!=='material'?150:d.reedSensor?90:Devices.analog(d)?145:60))+'" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><g class="'+classes(d,c,mode)+'">'+markup(d,c,{mode,norm})+'</g></svg>';
   }
   const api={prepareLibrary,markup,noteMarkup,preview,classes,rotatedPoint,rotatedSide,materialScale,terminalPosition,materialBounds,referencePrefix,motionMarkup,directionText};

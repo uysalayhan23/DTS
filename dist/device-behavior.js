@@ -3,10 +3,32 @@
   const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const Thermal=typeof module==='object'&&module.exports?require('./thermal.js'):root.DTSThermal;
   const clamp=(v,a,b,f=a)=>Number.isFinite(Number(v))?Math.max(a,Math.min(b,Number(v))):f;
-  const analogIds=new Set(['load-cell','sensor-level-analog','sensor-linear-position','sensor-ultrasonic-analog','sensor-ntc','sensor-ptc','thermocouple']);
-  const analog=d=>!!d.ptWires||analogIds.has(d.id),powered=d=>['sensor','detector'].includes(d.kind)||['sensor-level-analog','sensor-linear-position','sensor-ultrasonic-analog'].includes(d.id);
-  const supplyPins=d=>(['sensor','detector'].includes(d.kind)||d.id==='sensor-ultrasonic-analog')?['BN','BU']:d.id==='sensor-linear-position'?['1','3']:['+','−'];
+  const analogIds=new Set(['sensor-laser-distance','load-cell','sensor-level-analog','sensor-linear-position','sensor-ultrasonic-analog','sensor-ntc','sensor-ptc','thermocouple']);
+  const analog=d=>!!d.ptWires||analogIds.has(d.id),powered=d=>!!d.laser||['sensor','detector'].includes(d.kind)||['sensor-level-analog','sensor-linear-position','sensor-ultrasonic-analog'].includes(d.id);
+  const supplyPins=d=>d.laser?['L+','M']:(['sensor','detector'].includes(d.kind)||d.id==='sensor-ultrasonic-analog')?['BN','BU']:d.id==='sensor-linear-position'?['1','3']:['+','−'];
+  // One millimetre resolution. Hysteresis keeps the NPN switch closed on withdrawal
+  // until the target has cleared the selected switch point by 10 mm.
+  function laserOutput(c,d){
+    const {minMm,maxMm,initialMm,thresholdMm,hysteresisMm}=d.laser;
+    const span=maxMm-minMm;
+    const mm=Math.round(Number.isFinite(c.distanceMeters)
+      ?clamp(c.distanceMeters*1000,minMm,maxMm,initialMm)
+      :minMm+span*clamp(c.analogPosition??NaN,0,100,100*(initialMm-minMm)/span)/100);
+    const ratio=(mm-minMm)/span;
+    const threshold=Math.round(clamp(c.laserThresholdMm??NaN,minMm,maxMm-hysteresisMm,thresholdMm));
+    const q=mm<=threshold||(c._laserQ===true&&mm<threshold+hysteresisMm);
+    return {position:ratio*100,distance:mm/1000,mm,threshold,q,value:4+16*ratio,unit:'mA'};
+  }
+  function laserReadout(c,d){
+    const signal=laserOutput(c,d),on=c._powered===true&&c._sensorSupply==='ok';
+    const delivered=c._sensorSignal?.delivered;
+    const current=!on?'—':delivered==null?signal.value.toFixed(2)+' mA':
+      delivered<1e-6?'açık':(delivered*1000).toFixed(2)+' mA!';
+    const q=!on?'—':c._laserQFault?'hata':c._closed?'ON':'OFF';
+    return {...signal,on,current,q,reading:on?signal.distance.toFixed(3)+' m':''};
+  }
   function output(c,d){
+    if(d.laser)return laserOutput(c,d);
     const position=clamp(c.analogPosition,0,100,50),temperature=clamp(c.temperature,...Thermal.range(d,c),25);
     if(d.id==='load-cell'){const capacity=clamp(c.loadCapacity,100,5000,1000),weight=clamp(c.loadWeight,0,capacity,0),excitation=clamp(c._loadExcitation,-15,15,10);return {value:2*excitation*weight/capacity,unit:'mV',weight,capacity,excitation}}
     if(d.ptWires)return {value:100*(1+3.9083e-3*temperature-5.775e-7*temperature*temperature+(temperature<0?-4.183e-12*(temperature-100)*temperature**3:0)),unit:'Ω',temperature};
@@ -18,6 +40,12 @@
   function supply(c,d,net){
     const [p,m]=supplyPins(d),positive=net.at(c,p),negative=net.at(c,m);
     const pairs=positive.flatMap(a=>negative.filter(b=>a.domain===b.domain&&a.leg!==b.leg).map(b=>[a,b]));
+    if(d.laser){
+      const [lo,hi]=d.supplyRangeV;
+      if(pairs.some(([a,b])=>a.type==='dc'&&b.type==='dc'&&a.leg==='0'&&b.leg==='+'))return 'reversed';
+      if(pairs.some(([a,b])=>a.type==='dc'&&b.type==='dc'&&a.leg==='+'&&b.leg==='0'&&a.volts>=lo&&a.volts<=hi))return 'ok';
+      return pairs.length?'invalid':'off';
+    }
     if(pairs.some(([a,b])=>a.type==='dc'&&a.volts===24&&a.leg==='0'&&b.leg==='+'))return 'reversed';
     if(pairs.some(([a,b])=>a.type==='dc'&&a.volts===24&&b.volts===24&&a.leg==='+'&&b.leg==='0'))return 'ok';
     return pairs.length?'invalid':'off';
@@ -93,6 +121,11 @@
     }
     if(d.excitationSource)return '<text x="'+d.w/2+'" y="'+(d.h+55)+'" text-anchor="middle" font-size="12" fill="#064e68">'+(c.dcVoltage??10)+' VDC</text>';
     if(d.kind==='current-transformer')return '<text x="'+d.w/2+'" y="'+(d.h+55)+'" text-anchor="middle" font-size="11" fill="#064e68">'+(c.ctPrimary||100)+'/'+(c.ctSecondary||5)+' A · '+(c._primaryCurrent??0).toFixed(3)+' → '+(c._secondaryCurrent??0).toFixed(3)+' A'+(c._secondaryOpen?' · Sekonder açık':'')+'</text>';
+    if(d.laser){
+      if(mode==='material')return '';
+      const o=laserReadout(c,d),text=o.on?o.reading+' · Qa '+o.current+' · Q '+o.q:'Besleme yok';
+      return '<g class="analog-device"><text x="'+d.w/2+'" y="'+(d.h+55)+'" text-anchor="middle" font-size="11" fill="#114766">'+text+'</text></g>';
+    }
     if(!analog(d))return '';
     const o=output(c,d),level=d.id==='sensor-level-analog',linear=d.id==='sensor-linear-position',p=o.position??50;c={...c,id:esc(c.id||d.id)};
     const label=(powered(d)&&!c._active?'Besleme yok · ':'')+o.value.toFixed(o.unit==='Ω'?0:2)+' '+o.unit;
@@ -118,5 +151,5 @@
     const mv=Number.isFinite(dt)&&dt>=0&&dt<=1600?amplitude*Math.exp(-dt/220):0;
     return {valueMv:mv,elapsedMs:Number.isFinite(dt)?dt:null,transient:Math.abs(mv)>1e-6,model:'VIRTUAL_IMPULSE_EXP_DECAY_NOT_SPICE'};
   }
-  const api={analog,powered,supplyPins,output,supply,timed,panelMeterValue,markup,piezoPulse};if(typeof module==='object'&&module.exports)module.exports=api;else root.DTSDeviceBehavior=api;
+  const api={analog,powered,supplyPins,output,laserReadout,supply,timed,panelMeterValue,markup,piezoPulse};if(typeof module==='object'&&module.exports)module.exports=api;else root.DTSDeviceBehavior=api;
 })(typeof window==='undefined'?globalThis:window);

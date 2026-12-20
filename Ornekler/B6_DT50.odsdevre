@@ -1,0 +1,259 @@
+{
+  "version": 7,
+  "name": "B6 • DT50-N2113",
+  "workspaceMode": "control",
+  "symbolNorm": "TSE",
+  "preferredAppearance": "material",
+  "junctions": [],
+  "components": [
+    {
+      "id": "s",
+      "typeId": "supply-dc-plus",
+      "ref": "G1",
+      "x": 90,
+      "y": 110,
+      "labelPositions": {
+        "ref": {
+          "x": 94,
+          "y": 44
+        },
+        "label": {
+          "x": 94,
+          "y": 58
+        }
+      }
+    },
+    {
+      "id": "laser",
+      "typeId": "sensor-laser-distance",
+      "ref": "B6",
+      "x": 340,
+      "y": 110,
+      "distanceMeters": 1,
+      "laserThresholdMm": 2000,
+      "label": "Lazer Mesafe Sensörü"
+    },
+    {
+      "id": "a",
+      "typeId": "meter-ammeter",
+      "ref": "A1",
+      "x": 220,
+      "y": 310,
+      "label": "Qa",
+      "labelPositions": {
+        "ref": {
+          "x": 91,
+          "y": 44
+        },
+        "label": {
+          "x": 91,
+          "y": 58
+        }
+      }
+    },
+    {
+      "id": "r",
+      "typeId": "resistor",
+      "ref": "R1",
+      "x": 230,
+      "y": 470,
+      "resistance": 250,
+      "label": "250 Ω",
+      "labelPositions": {
+        "ref": {
+          "x": 90,
+          "y": 44
+        },
+        "label": {
+          "x": 90,
+          "y": 58
+        }
+      }
+    },
+    {
+      "id": "l",
+      "typeId": "lamp-green",
+      "ref": "H1",
+      "x": 540,
+      "y": 340,
+      "resistance": 1000,
+      "label": "Q · NPN",
+      "labelPositions": {
+        "ref": {
+          "x": 96,
+          "y": 44
+        },
+        "label": {
+          "x": 96,
+          "y": 58
+        }
+      }
+    }
+  ],
+  "wires": [
+    {
+      "id": "w0",
+      "color": "#ef4444",
+      "role": "+24V",
+      "from": {
+        "c": "s",
+        "p": "P"
+      },
+      "to": {
+        "c": "laser",
+        "p": "L+"
+      },
+      "points": [
+        {
+          "x": 210,
+          "y": 80
+        },
+        {
+          "x": 210,
+          "y": 250
+        }
+      ]
+    },
+    {
+      "id": "w1",
+      "color": "#2563eb",
+      "role": "0V",
+      "from": {
+        "c": "s",
+        "p": "M"
+      },
+      "to": {
+        "c": "laser",
+        "p": "M"
+      },
+      "points": [
+        {
+          "x": 150,
+          "y": 610
+        },
+        {
+          "x": 380,
+          "y": 610
+        }
+      ]
+    },
+    {
+      "id": "w2",
+      "color": "#0d9488",
+      "role": "SIGNAL",
+      "from": {
+        "c": "laser",
+        "p": "Qa"
+      },
+      "to": {
+        "c": "a",
+        "p": "1"
+      },
+      "points": [
+        {
+          "x": 370,
+          "y": 280
+        },
+        {
+          "x": 260,
+          "y": 280
+        }
+      ]
+    },
+    {
+      "id": "w3",
+      "color": "#0d9488",
+      "role": "SIGNAL",
+      "from": {
+        "c": "a",
+        "p": "2"
+      },
+      "to": {
+        "c": "r",
+        "p": "1"
+      },
+      "points": []
+    },
+    {
+      "id": "w4",
+      "color": "#2563eb",
+      "role": "0V",
+      "from": {
+        "c": "r",
+        "p": "2"
+      },
+      "to": {
+        "c": "laser",
+        "p": "M"
+      },
+      "points": [
+        {
+          "x": 270,
+          "y": 610
+        },
+        {
+          "x": 380,
+          "y": 610
+        }
+      ]
+    },
+    {
+      "id": "w5",
+      "color": "#ef4444",
+      "role": "+24V",
+      "from": {
+        "c": "s",
+        "p": "P"
+      },
+      "to": {
+        "c": "l",
+        "p": "X1"
+      },
+      "points": [
+        {
+          "x": 150,
+          "y": 40
+        },
+        {
+          "x": 830,
+          "y": 40
+        },
+        {
+          "x": 830,
+          "y": 310
+        },
+        {
+          "x": 580,
+          "y": 310
+        }
+      ]
+    },
+    {
+      "id": "w6",
+      "color": "#111827",
+      "role": "SIGNAL",
+      "from": {
+        "c": "l",
+        "p": "X2"
+      },
+      "to": {
+        "c": "laser",
+        "p": "Q"
+      },
+      "points": [
+        {
+          "x": 400,
+          "y": 470
+        },
+        {
+          "x": 580,
+          "y": 470
+        }
+      ]
+    }
+  ],
+  "defaultTemplate": {
+    "id": "file:B6_DT50",
+    "readOnly": true
+  }
+}

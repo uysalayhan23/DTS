@@ -70,7 +70,7 @@
       for(const c of project.components)delete c._sc132PreviousState;
     for(const c of project.components){delete c._sc12BrightnessPct;delete c._sc12DimmerVerified;}
     for(const c of project.components){V20.clear(c);ACS.clear(c);HCFA.clear(c);PLC?.clear?.(c);DigitalIC?.clear?.(c);delete c._motorHz;delete c._motorRPM;delete c._motorDrive;delete c._motorAngle;delete c._sc11SpeedPercent;delete c._sc11DriveTargetPercent;delete c._sc11ResponseNow;delete c._sc11VgsMean;delete c._mq07GateSampleV;delete c._mq07HealthGateV;delete c._mq07NtcGateV;delete c._mq07PtcGateV;delete c._mq07LdrGateV;}
-    for(const c of project.components){for(const k of ['_sensorSignal','_instrument','_controller','_pid','_alarmArmed1','_alarmArmed2','_voltageValue','_meter','_clamp','_shownMeterWarning','_a1pid','_autoTune','_ncv'])delete c[k]}
+    for(const c of project.components){for(const k of ['_laserQ','_laserQFault','_analogOutput','_sensorSignal','_instrument','_controller','_pid','_alarmArmed1','_alarmArmed2','_voltageValue','_meter','_clamp','_shownMeterWarning','_a1pid','_autoTune','_ncv'])delete c[k]}
     for(const c of project.components){c._active=false;c._lampActive=false;c._actuated=false;c._closed=null;c._contactStates={};c._hot=[];c._powered=false;c._fault=false;c._spin=0;delete c._timing;delete c._sensorSupply;delete c._currentValue;delete c._primaryCurrent;delete c._secondaryCurrent;delete c._secondaryOpen;delete c._phaseFault;delete c._signalMv;delete c._loadExcitation;delete c._loadStatus;delete c._hcfaLinkedDrive;delete c._hcfaModbusLinked;delete c._doldEval;delete c._doldMemory;delete c._capacitorVoltage;delete c._inductorCurrent;delete c._reactiveVoltage;delete c._reactiveCurrent;delete c._reactiveModel;delete c._reactiveNow;delete c._scrLatched;delete c._scrGateVoltage;delete c._scrHoldingCurrentA;delete c._triacLatched;delete c._triacGateVoltage;delete c._triacHoldingCurrentA;delete c._sc16DcValid;delete c._sc16PowerPath;delete c._sc16CurrentA;delete c._sc17Wave;delete c._sc17PhaseDeg;delete c._sc17SourceV;delete c._sc17GateV;delete c._sc17FiringAngleDeg;delete c._sc17CurrentA;delete c._sc17Conducting;delete c._sc17Half;delete c._sc17RmsV;delete c._sc17LoadV;delete c._sc17ConductionPct;delete c._sc18LedCurrentA;delete c._sc18CollectorCurrentA;delete c._sc18CollectorVoltageV;delete c._sc18LedOn;delete c._sc18TransistorOn;delete c._sc18Isolated;delete c._sc18VirtualCtr;delete c._sc18CurrentA;delete c._sc19TimerHigh;delete c._sc19TimerHz;delete c._sc19DutyPct;delete c._sc19LedCurrentA;delete c._sc19LedOn;delete c._sc19OptoOn;delete c._sc19Isolated;delete c._sc19Wave;delete c._sc19PhaseDeg;delete c._sc19CurrentA;delete c._sc19Conducting;delete c._sc19RmsV;delete c._sc19LoadV;delete c._sc19ConductionPct;delete c._sc15InstantSourceV;delete c._sc15InstantLoadV;delete c._sc15CurrentA;delete c._sc15OutputRmsV;delete c._sc15GateOutputV;delete c._sc15FiringAngleDeg;delete c._sc15PhaseDeg;delete c._sc15ConductionPct;delete c._sc15Wave;delete c._sc15Conducting;delete c._mq07BjtMonostableStart;delete c._mq07BjtMonostablePrevTrigger;delete c._mq07BjtMonostablePowered;delete c._mq07BjtMonostableDurationMs;delete c._mq07BjtMonostableRemainingMs;delete c._mq07BjtBistableMemory;delete c._mq07BjtBistablePrevSet;delete c._mq07BjtBistablePrevReset;delete c._mq07BjtBistablePowered;delete c._mq07BjtAstableEpoch;delete c._mq07BjtAstablePowered;delete c._mq07BjtAstableHz;delete c._mq07Ne555PwmEpoch;delete c._mq07Ne555PwmPowered;delete c._ne555DutyPercent;delete c._mq07Ne555Epoch;delete c._mq07Ne555StandalonePowered;delete c._ne555Out;delete c._ne555Discharge;delete c._ne555Frequency;delete c._ne555HighMs;delete c._ne555LowMs;delete c._pwmSupplyValid;delete c._pwmHigh;delete c._bjtOn;delete c._mosfetOn;delete c._jfetOn;delete c._igbtOn;delete c._thyristorOn;delete c._diacOn;delete c._opampOutput;delete c._opampDiff;delete c._opampPowered}
     // SC082 must restart its RC controls and remove stale RMS labels.
     if(project?.tutorialLesson?.id==='oscillator-filter-apps-src-30')
@@ -99,6 +99,7 @@
     if(d.isPLC&&PLC)return PLC.links(c,d);
     if(d.terminalCount)return Array.from({length:d.terminalCount},(_,i)=>[String(2*i+1),String(2*i+2)]);
     if(d.diagramOnly)return [];
+    if(d.laser)return sensors.has(c.id)?[['M','Q']]:[];
     if(d.id===V20.id)return V20.links(c,actuators);
     if(d.id===ACS.id)return ACS.links(c,actuators);
     if(['motor3','motor-yd'].includes(d.kind)||d.id==='motor-1p')return Components.motorLinks(c,d);
@@ -403,7 +404,12 @@
       for(const c of instruments){const d=definition(byId,c),s=measure&&c._instrument?c._instrument:Instruments.state(c,d,project,byId,{at,dcVoltage,find});c._instrument=s;
         if(!measure&&d.instrument==='et4420'&&s.on&&actuators.get('@'+c.id+':ssr'))s.voltage.push({a:'4',b:'5',value:24});
       }
-      for(const c of project.components){const d=definition(byId,c);if(!['sensor-level-analog','sensor-linear-position','sensor-ultrasonic-analog'].includes(d?.id))continue;
+      for(const c of project.components){const d=definition(byId,c);if(d?.laser){
+          const signal=Devices.supply(c,d,{at})==='ok'?Devices.output(c,d):null;
+          c._sensorSignal=signal?{a:'Qa',b:'M',value:signal.value/1000,compliance:d.analogOutput.maxLoadOhms*.020}:null;
+          continue;
+        }
+        if(!['sensor-level-analog','sensor-linear-position','sensor-ultrasonic-analog'].includes(d?.id))continue;
         const a=d.id==='sensor-linear-position'?'2':'Q',b=Devices.supplyPins(d)[1],on=Devices.supply(c,d,{at})==='ok',signal=on?Devices.output(c,d):null;
         c._sensorSignal=signal?.unit==='mA'?{a,b,value:signal.value/1000}:null;
         if(signal?.unit==='V'){seed(c,a,'analog:'+c.id,'+','dc',signal.value);seed(c,b,'analog:'+c.id,'0','dc',signal.value);}
@@ -1097,7 +1103,13 @@ for(const c of project.components){c._solveNow=now;const ed=definition(byId,c);i
           if(!c._phaseFault)next.set('@'+c.id,true);
         }
         if(d.kind==='ssr'&&net.at(c,'3+').some(a=>a.type==='dc'&&a.leg==='+'&&a.volts>=3&&a.volts<=32&&net.at(c,'4−').some(b=>b.domain===a.domain&&b.leg==='0')))next.set('@'+c.id,true);
-        if(['sensor','detector'].includes(d.kind)&&(d.dualSensor||Components.contactStates(c,d,Sensors.actuated(c,d)).output)&&Devices.supply(c,d,net)==='ok')nextSensors.add(c.id);
+        if(d.laser){
+          const request=Devices.supply(c,d,net)==='ok'&&Devices.output(c,d).q;
+          // Short-circuit protection: do not close the NPN sink into a driven positive rail.
+          c._laserQFault=request&&net.at(c,'Q').some(v=>v.leg!=='0');
+          if(request&&!c._laserQFault)nextSensors.add(c.id);
+        }
+        if(!d.laser&&['sensor','detector'].includes(d.kind)&&(d.dualSensor||Components.contactStates(c,d,Sensors.actuated(c,d)).output)&&Devices.supply(c,d,net)==='ok')nextSensors.add(c.id);
         if(d.incrementalEncoder38mm&&IncrementalEncoder.supply(c,d,net)==='ok')nextSensors.add(c.id);
       }
       if(equalMap(next,actuators)&&equalSet(nextSensors,sensors)&&!bjtChanged&&!semiconductorChanged&&!plcChanged&&net.settled){stable=true;break}
@@ -1145,6 +1157,13 @@ for(const c of project.components){c._solveNow=now;const ed=definition(byId,c);i
       else if(d.doldSafety){const ds=DoldSafety.evaluate(c,d,net,now);c._doldEval=ds;c._active=ds.active;c._powered=ds.powered}
       else if(d.incrementalEncoder38mm){const st=IncrementalEncoder.supply(c,d,net);c._sensorSupply=st;c._encoderSupply=st;c._encoderPowered=st==='ok';if(!c._encoderMotorId)IncrementalEncoder.state(c,d,now,false);c._active=c._encoderPowered}
       else if(converter(d))c._active=d.id===ACS.id?!!c._acs800?.running:d.id===HCFA.id?!!c._hcfa?.servoOn:d.id==='sinamics-v20-1p'?net.threePhase(c,['U','V','W']):net.enabled.has(c.id);
+      else if(d.laser){
+        c._sensorSupply=Devices.supply(c,d,net);
+        c._active=c._sensorSupply==='ok';
+        c._laserQ=c._closed=c._contactStates.output=c._active&&sensors.has(c.id);
+        c._analogOutput=c._active?Devices.output(c,d):null;
+        if(!c._active)c._sensorSignal=null;
+      }
       else if(Devices.powered(d)){c._sensorSupply=Devices.supply(c,d,net);c._active=c._sensorSupply==='ok';if(Devices.analog(d))c._analogOutput=c._active?Devices.output(c,d):null}
       else if(['motor3','motor-yd'].includes(k)){
         const upper=k==='motor3'?['U','V','W']:['U1','V1','W1'],lower=['U2','V2','W2'];
@@ -1189,7 +1208,7 @@ for(const c of project.components){c._solveNow=now;const ed=definition(byId,c);i
     }
     for(const c of project.components){const d=definition(byId,c);if(!d?.incrementalEncoder38mm)continue;const motor=IncrementalEncoder.motorCoupling?.(project,byId,c);if(motor)IncrementalEncoder.syncMotor(c,d,project,byId,now,true);else{delete c._encoderMotorId;delete c._encoderMotorRef;}}
     let numericState=null;
-    if(project.components.some(c=>(!project.tutorialLesson&&['energy-analyzer','energy-training-load'].includes(definition(byId,c)?.kind))||['current-transformer','meter-a','meter-v','multimeter','clamp-meter','resistor','capacitor','reactor','opamp','dual-opamp','crystal','speaker','ldr'].includes(definition(byId,c)?.kind)||definition(byId,c)?.digitalIc==='dac0808'||definition(byId,c)?.id==='winding'||definition(byId,c)?.instrument||isDrive(definition(byId,c)))){
+    if(project.components.some(c=>definition(byId,c)?.laser||(!project.tutorialLesson&&['energy-analyzer','energy-training-load'].includes(definition(byId,c)?.kind))||['current-transformer','meter-a','meter-v','multimeter','clamp-meter','resistor','capacitor','reactor','opamp','dual-opamp','crystal','speaker','ldr'].includes(definition(byId,c)?.kind)||definition(byId,c)?.digitalIc==='dac0808'||definition(byId,c)?.id==='winding'||definition(byId,c)?.instrument||isDrive(definition(byId,c)))){
       const numeric=typeof module==='object'&&module.exports?require('./current-model.js'):root.DTSCurrentModel;
       numericState=numeric.update(project,byId,network(project,byId,actuators,sensors,true,now),{now});
     }
@@ -1293,7 +1312,7 @@ for(const c of project.components){c._solveNow=now;const ed=definition(byId,c);i
     SignedFlow.apply(project,byId,net,{numericState,pairs:(c,d)=>conductingPairs(c,d,actuators,sensors)});
     for(const c of project.components)if(definition(byId,c)?.kind==='clamp-meter')Clamp?.reconcileFlow?.(c,project);
     const visualRlc=options.visualRlc===true&&stable&&!oscillating&&!net.faultDomains.size?(typeof module==='object'&&module.exports?require('./rlc-visual-model.js'):root.DTSRLCVisualModel)?.snapshot(project,byId,numericState):null;
-    return {...(options.visualRlc===true?{visualRlc}:{}),blocked:false,stable,oscillating,cyclingRefs,timed:project.components.some(c=>(!project.tutorialLesson&&definition(byId,c)?.kind==='energy-analyzer'&&c._energyAnalyzer?.measurementValid===true&&c._energyAnalyzer.activePowerW>0)||pendingLadderTimer(c,now)||(definition(byId,c)?.kind==='pwm-generator'&&c._pwmSupplyValid&&c.dutyPercent>0&&c.dutyPercent<100)||(c.mq07Standalone555Astable===true&&c._mq07Ne555StandalonePowered)||(c.mq07Standalone555Pwm===true&&c._mq07Ne555PwmPowered)||(c.mq07StandaloneBjtAstable===true&&c._mq07BjtAstablePowered)||(c.mq07StandaloneBjtMonostable===true&&c._mq07BjtMonostablePowered&&c._mq07BjtMonostableRemainingMs>0)||isDrive(definition(byId,c))||definition(byId,c)?.instrument==='et4420'||definition(byId,c)?.doldSafety||c._plcTimerStart!==undefined||['timer','coil-pulse','coil-flasher','flasher','capacitor','reactor'].includes(definition(byId,c)?.kind)||definition(byId,c)?.id==='winding'||definition(byId,c)?.kind.startsWith('delay-')||DigitalIC?.timed?.(c,definition(byId,c))||(definition(byId,c)?.incrementalEncoder38mm&&c._encoderPowered&&Math.abs(Number(c.encoderRPM)||0)>0)),damaged:project.components.filter(c=>c._sensorSupply==='reversed').map(c=>c.id),shortCircuit:net.faultDomains.size>0};
+    return {...(options.visualRlc===true?{visualRlc}:{}),blocked:false,stable,oscillating,cyclingRefs,timed:project.components.some(c=>(!project.tutorialLesson&&definition(byId,c)?.kind==='energy-analyzer'&&c._energyAnalyzer?.measurementValid===true&&c._energyAnalyzer.activePowerW>0)||pendingLadderTimer(c,now)||(definition(byId,c)?.kind==='pwm-generator'&&c._pwmSupplyValid&&c.dutyPercent>0&&c.dutyPercent<100)||(c.mq07Standalone555Astable===true&&c._mq07Ne555StandalonePowered)||(c.mq07Standalone555Pwm===true&&c._mq07Ne555PwmPowered)||(c.mq07StandaloneBjtAstable===true&&c._mq07BjtAstablePowered)||(c.mq07StandaloneBjtMonostable===true&&c._mq07BjtMonostablePowered&&c._mq07BjtMonostableRemainingMs>0)||isDrive(definition(byId,c))||definition(byId,c)?.instrument==='et4420'||definition(byId,c)?.doldSafety||c._plcTimerStart!==undefined||['timer','coil-pulse','coil-flasher','flasher','capacitor','reactor'].includes(definition(byId,c)?.kind)||definition(byId,c)?.id==='winding'||definition(byId,c)?.kind.startsWith('delay-')||DigitalIC?.timed?.(c,definition(byId,c))||(definition(byId,c)?.incrementalEncoder38mm&&c._encoderPowered&&Math.abs(Number(c.encoderRPM)||0)>0)),damaged:project.components.filter(c=>c._sensorSupply==='reversed'&&!definition(byId,c)?.laser).map(c=>c.id),shortCircuit:net.faultDomains.size>0};
   }
   // SC11 samples electrical ON/OFF phases through the original nodal solver.
   // Speed is an explicitly *uncalibrated normalized educational response*, never RPM.

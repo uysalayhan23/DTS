@@ -69,7 +69,9 @@
   // the ordinary cable layer. The photo backdrop and ordinary bodies stay below.
   function raiseSplitDeviceOverlays(){
     if(appearance!=='material')return;
-    const ids=new Set(project.components.filter(c=>wireOverDeviceBody(byId[c.typeId])).map(c=>c.id));
+    // Keep the DT50 screw targets above even coincident return wires. The
+    // clipped terminal leads below leave a clickable opening on each screw.
+    const ids=new Set(project.components.filter(c=>byId[c.typeId]?.laser||wireOverDeviceBody(byId[c.typeId])).map(c=>c.id));
     for(const node of [...els.scene.children]){
       if(node.classList.contains('component')&&ids.has(node.dataset.id))els.scene.appendChild(node);
     }
@@ -84,6 +86,13 @@
     p=window.DTSProjects.migrate?.(p)||window.DTSProjects.normalizeLegacy?.(p)||p;
     p.junctions=Array.isArray(p.junctions)?p.junctions:[];p.components=Array.isArray(p.components)?p.components:[];p.wires=Array.isArray(p.wires)?p.wires:[];
     window.DTSInstruments.migrate(p,byId);
+    // Preserve the two original power wires when reopening the 3-pin diagram.
+    const lasers=new Set(p.components.filter(c=>byId[c.typeId]?.laser).map(c=>c.id));
+    if(lasers.size){
+      const mapPin=r=>{if(r&&lasers.has(r.c)){if(r.p==='BN')r.p='L+';else if(r.p==='BU')r.p='M'}};
+      for(const w of p.wires){mapPin(w.from);mapPin(w.to)}
+      for(const c of p.components)mapPin(c.probeTarget);
+    }
     const legacyLm358=new Set(p.components.filter(c=>c.typeId==='lm358p-opamp-a').map(c=>c.id));
     if(legacyLm358.size){
       const pinMap={'OUT':'1','IN-':'2','IN+':'3','V-':'4','V+':'8'};
@@ -686,7 +695,7 @@
   function renderTerminalLeads(){
     if(appearance!=='material')return;
     const layer=svg('g',{class:'terminal-wire-overlay'}),defs=svg('defs');layer.appendChild(defs);
-    const terminalComponents=project.components.filter(c=>byId[c.typeId]?.instrument==='tx11'||c.typeId==='abb-acs800-r5'||byId[c.typeId]?.arduinoBoard);
+    const terminalComponents=project.components.filter(c=>byId[c.typeId]?.laser||byId[c.typeId]?.instrument==='tx11'||c.typeId==='abb-acs800-r5'||byId[c.typeId]?.arduinoBoard);
     const terminalWires=new Map();
     if(terminalComponents.length)for(const w of project.wires){
       if(w.probeLead)continue;
@@ -1134,7 +1143,13 @@
     $('#deviceBehaviorSettings').hidden=!(isSensor||isAnalog||isTimed);$('#sensorOutputRow').hidden=!isSensor;$('#propSensorOutput').value=c.sensorOutput||d.outputType||'PNP';
     $('#analogModeRow').hidden=!['sensor-level-analog','sensor-ultrasonic-analog'].includes(d.id);$('#propAnalogMode').value=c.analogMode||'current';$('#analogPositionRow').hidden=!['sensor-level-analog','sensor-linear-position','sensor-ultrasonic-analog'].includes(d.id);$('#propAnalogPosition').value=c.analogPosition??50;
     $('#temperatureRow').hidden=!(d.ptWires||['sensor-ntc','sensor-ptc','thermocouple'].includes(d.id));$('#propTemperature').value=c.temperature??25;const thermalRange=window.DTSThermal.range(d,c);$('#propTemperature').min=thermalRange[0];$('#propTemperature').max=thermalRange[1];
-    $('#analogModelNote').textContent=isAnalog?(d.id==='load-cell'?'SB2: 2 mV/V. EX+/EX− uçlarına 10 VDC uygulayın. SIG+ ile SIG− arasındaki fark = 2 × besleme (V) × yük / kapasite (mV).':d.ptWires?'PT100: 0°C = 100 Ω. 2 tel: A–B1; 3 tel: A–B1/B2; 4 tel: A/A2–B1/B2. Aynı harfli uçlar aynı sensör ucuna bağlıdır.':(['sensor-ntc','sensor-ptc','thermocouple'].includes(d.id)?'Eğitim eğrisi: NTC 10kΩ/B3950; PTC 1kΩ pozitif eğri; Termokupl: NIST ITS-90 eğrisi ve seçilen soğuk uç sıcaklığı. Ürün kalibrasyonu değildir.':'Besleme: 24 VDC. Hareketli parçayı sürükleyin; çıkış konuma göre doğrusal değişir.')):isSensor?'Besleme: yalnız 24 VDC. BN pozitif, BU negatif.':'';
+    $('#laserSettings').hidden=!d.laser;
+    if(d.laser){
+      const signal=B.output(c,d);
+      $('#laserDistanceMm').value=signal.mm;
+      $('#laserThresholdMm').value=signal.threshold;
+    }
+    $('#analogModelNote').textContent=d.laser?'DT50-N2113 · 36,1 × 62,7 × 57,7 mm. Eğitim klemensi M12 pin sırasındadır. L+ ve M uçlarına 10–30 V DC bağla. Beyaz hedefi sürükle. Qa, 200–20.000 mm için 4–20 mA üretir (en çok 300 Ω). Q, eşikte ve altında M’ye iletir. Eşiğin 10 mm üstünde açılır. MF kullanılmıyor. Bariyer yolu kısaltılmıştır.':isAnalog?(d.id==='load-cell'?'SB2: 2 mV/V. EX+/EX− uçlarına 10 VDC uygulayın. SIG+ ile SIG− arasındaki fark = 2 × besleme (V) × yük / kapasite (mV).':d.ptWires?'PT100: 0°C = 100 Ω. 2 tel: A–B1; 3 tel: A–B1/B2; 4 tel: A/A2–B1/B2. Aynı harfli uçlar aynı sensör ucuna bağlıdır.':(['sensor-ntc','sensor-ptc','thermocouple'].includes(d.id)?'Eğitim eğrisi: NTC 10kΩ/B3950; PTC 1kΩ pozitif eğri; Termokupl: NIST ITS-90 eğrisi ve seçilen soğuk uç sıcaklığı. Ürün kalibrasyonu değildir.':'Besleme: 24 VDC. Hareketli parçayı sürükleyin; çıkış konuma göre doğrusal değişir.')):isSensor?'Besleme: yalnız 24 VDC. BN pozitif, BU negatif.':'';
     $('#timingRows').hidden=!isTimed;$('#propTimerMode').value=c.timerMode||(d.id.includes('off')?'off':'on');$('#propDelayValue').value=c.delayValue??1;$('#propDelayUnit').value=c.delayUnit||'sec';
     $('#propLabel').value=c.label||'';$('#propRef').value=c.ref||'';$('#propAddress').value=c.address||'';$('#propNote').value=c.note||'';
     $('#propShowNote').checked=c.showNote!==false;
@@ -1669,6 +1684,27 @@
       trackGesture(e,{move:ev=>{const q=worldPoint(ev),dy=(q.y-start.y)/scale;if(Math.abs(dy)<1&&!moved)return;moved=true;clearTimeout(timer);c[key]=temperature?Math.max(window.DTSThermal.range(byId[c.typeId],c)[0],Math.min(window.DTSThermal.range(byId[c.typeId],c)[1],old-dy*(window.DTSThermal.range(byId[c.typeId],c)[1]-window.DTSThermal.range(byId[c.typeId],c)[0])/100)):Math.max(0,Math.min(capacity,old+dy*capacity/100));paint()},finish:cancel=>{clearTimeout(timer);if(cancel){restoreFields();history=oldHistory;future=oldFuture}paint();scheduleSave()}});return;
     }
     const pot=e.target.closest('[data-pot-knob]');if(pot){const owner=pot.closest('.component'),c=project.components.find(c=>c.id===owner?.dataset.id);if(!c)return;const d=byId[c.typeId],old=c.potentiometer??50,start=worldPoint(e);const restoreFields=captureGestureFields(c,['potentiometer']);const oldHistory=[...history],oldFuture=[...future];let moved=false;trackGesture(e,{move:ev=>{if(!moved){if(!snapshot(true))return;moved=true}const q=worldPoint(ev),r=(c.rotation||0)*Math.PI/180,delta=((q.x-start.x)*Math.cos(r)+(q.y-start.y)*Math.sin(r)-(q.y-start.y)*Math.cos(r)+(q.x-start.x)*Math.sin(r))/(c.materialScale||1);c.potentiometer=Math.max(0,Math.min(100,old+delta));render(true);updateProperties()},finish:cancel=>{if(cancel&&moved){restoreFields();history=oldHistory;future=oldFuture}render(true);scheduleSave()}});return}
+    const barrier=e.target.closest('[data-analog-handle]');
+    if(barrier){
+      const c=project.components.find(item=>item.id===barrier.dataset.analogHandle),d=c&&byId[c.typeId];
+      if(d?.laser){
+        const start=componentLocalPoint(c,d,e),initial=window.DTSDeviceBehavior.output(c,d).mm;
+        const {minMm,maxMm,travel}=d.laser;
+        const restore=captureGestureFields(c,['distanceMeters','analogPosition']),undo=[...history],redo=[...future];
+        let moved=false;
+        trackGesture(e,{move:ev=>{
+          const dx=componentLocalPoint(c,d,ev).x-start.x;
+          const mm=Math.min(maxMm,Math.max(minMm,Math.round(initial+dx*(maxMm-minMm)/travel)));
+          if(!moved&&(mm===initial||!snapshot(true)))return;
+          moved=true;c.distanceMeters=mm/1000;delete c.analogPosition;
+          render(true);updateProperties();
+        },finish:cancel=>{
+          if(cancel&&moved){restore();history=undo;future=redo}
+          if(moved){render(true);updateProperties();scheduleSave()}
+        }});
+        return;
+      }
+    }
     const analogHandle=e.target.closest('[data-analog-handle]');if(analogHandle){const c=project.components.find(c=>c.id===analogHandle.dataset.analogHandle);if(!c)return;const old=c.analogPosition,start=worldPoint(e);const restoreFields=captureGestureFields(c,['analogPosition']);const oldHistory=[...history],oldFuture=[...future];let moved=false;trackGesture(e,{move:ev=>{if(!moved){if(!snapshot(true))return;moved=true}const q=worldPoint(ev),r=(analogHandle.closest('.component-geometry')?c.rotation||0:0)*Math.PI/180,dx=(q.x-start.x)*Math.cos(r)+(q.y-start.y)*Math.sin(r),dy=-(q.x-start.x)*Math.sin(r)+(q.y-start.y)*Math.cos(r),delta=c.typeId==='sensor-level-analog'?-dy/(appearance==='material'?244/276*1.4:.8):dx/(c.typeId==='sensor-ultrasonic-analog'?1.5:.7);c.analogPosition=Math.max(0,Math.min(100,(old??50)+delta/(c.materialScale||1)));render(true);updateProperties()},finish:cancel=>{if(cancel&&moved){restoreFields();history=oldHistory;future=oldFuture}render(true);scheduleSave()}});return}
     const sensorTarget=e.target.closest('[data-sensor-target]');if(sensorTarget){const c=project.components.find(c=>c.id===sensorTarget.dataset.sensorTarget);if(c)beginSensorDrag(c,e);return}
     const label=e.target.closest('[data-label-key]');if(label){beginLabelDrag(label,e);return}
@@ -1756,6 +1792,15 @@
   $('#propNote').addEventListener('change',()=>{editNote();noteEditId=null});
   $('#propNote').addEventListener('blur',()=>{noteEditId=null});
   $('#propDirection').addEventListener('change',e=>{const c=project.components.find(x=>x.id===selected);if(!c)return;if(!snapshot())return;c.direction=e.target.value==='ccw'?'ccw':'cw';projectChanged()});
+  for(const id of ['laserDistanceMm','laserThresholdMm'])$('#'+id).addEventListener('change',e=>{
+    const c=project.components.find(c=>c.id===selected),d=c&&byId[c.typeId];
+    if(!d?.laser)return;
+    const input=e.target,mm=Number(input.value);
+    if(!input.value||!Number.isInteger(mm)||mm<Number(input.min)||mm>Number(input.max)||!snapshot(true)){updateProperties();return}
+    if(id==='laserDistanceMm'){c.distanceMeters=mm/1000;delete c.analogPosition}
+    else c.laserThresholdMm=mm;
+    render(true);updateProperties();scheduleSave();
+  });
   for(const [id,key,numeric] of [['propFlashOn','flashOn',true],['propFlashOff','flashOff',true],['propSensorOutput','sensorOutput'],['propAnalogMode','analogMode'],['propAnalogPosition','analogPosition',true],['propTemperature','temperature',true],['propTimerMode','timerMode'],['propDelayValue','delayValue',true],['propDelayUnit','delayUnit']])$('#'+id).addEventListener('change',e=>{const c=project.components.find(c=>c.id===selected);if(!c)return;if(!snapshot())return;c[key]=numeric?Number(e.target.value):e.target.value;delete c._timing;render(true);updateProperties();scheduleSave()});
   $('#propDeviceColor').addEventListener('change',e=>{const c=project.components.find(x=>x.id===selected);if(!c||!/^#[0-9a-f]{6}$/i.test(e.target.value))return;if(!snapshot())return;c.deviceColor=e.target.value;projectChanged()});
   for(const [id,key] of [['propLoadCapacity','loadCapacity'],['propLoadWeight','loadWeight'],['propExcitation','dcVoltage']])$('#'+id).addEventListener('change',e=>{const c=project.components.find(c=>c.id===selected);if(!c)return;const n=Number(e.target.value);if(!Number.isFinite(n))return;if(!snapshot())return;c[key]=key==='dcVoltage'?Math.max(5,Math.min(15,n)):key==='loadCapacity'?([100,200,500,1000,2000,5000].includes(n)?n:1000):Math.max(0,Math.min(c.loadCapacity||1000,n));if(key==='loadCapacity')c.loadWeight=Math.min(c.loadWeight||0,c.loadCapacity);render(true);updateProperties();scheduleSave()});

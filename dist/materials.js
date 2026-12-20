@@ -18,6 +18,8 @@
     'meter-a':'panel-meter','meter-v':'panel-meter','meter-ohm':'panel-meter',resistor:'power-resistor',potentiometer:'rotary-selector',capacitor:'capacitor',diode:'power-diode',rectifier:'bridge-rectifier',reactor:'reactor',
     softstarter:'vfd',vfd:'vfd','plc-io':'plc-io','device-box':'electronic-enclosure',generic:'electronic-enclosure',arrow:'electronic-enclosure'
   };
+  assets['sensor-laser-distance']={file:'assets/products/b6-approved.png',atlasWidth:1254,atlasHeight:1254,
+    bounds:{x:366,y:118,width:572,height:889},match:'representative',model:'DT50-N2113',source:'Onaylı B6 eğitim görseli'};
   assets['abb-acs800-r5']={file:'assets/products/abb-acs800-reference.png',atlasWidth:1367,atlasHeight:1823,bounds:{x:280,y:70,width:810,height:1680},match:'representative',model:'ACS800 R5 · RMIO / güç klemensleri kılavuza göre çizildi',source:'Kullanıcı fotoğrafı (R6 gövde referansı); ABB 3AFE68372984 Rev F s.71,76,92'};
   assets['siemens-3rv2011-user-front-v11920']={file:'assets/products/siemens-sirius-3rv20-user-front-20261103.webp',atlasWidth:298,atlasHeight:643,bounds:{x:0,y:0,width:298,height:643},viewBox:'0 0 298 643',match:'representative',model:'Siemens SIRIUS 3RV20 · user photo (exact submodel unverified)',source:'user-upload · 2026-11-03',physicalFrameMm:{width:45,height:97},license:'user-supplied',licenseStatus:'user-provided-for-project'};
   assets['sinamics-v20-book']={file:'assets/products/sinamics-v20-6sl3210-5bb21-5uv1-user-front-v2.webp',atlasWidth:280,atlasHeight:496,bounds:{x:0,y:0,width:280,height:496},viewBox:'0 0 280 496',match:'exact',model:'SINAMICS V20 6SL3210-5BB21-5UV1 · 1.5 kW · FSAC',source:'user-supplied canonical orthographic front visual',imageSource:'user-upload:Siemens SINAMICS V20 Ön Paneli(1).png',retrievedAt:'2026-10-06',physicalFrameMm:{width:90.8,height:160.9},calibration:{sourcePx:{width:1086,height:1448},cropPx:{x:140,y:18,width:807,height:1430},renderPx:{width:280,height:496},method:'crop exact physical front frame; high-quality WebP resample preserving 90.8x160.9 mm aspect'},provenanceEvidence:'User explicitly selected this exact uploaded V20 front as the canonical runtime visual. Original uploaded PNG SHA-256 a9a7b7d93f82dd7e81be67d807df718f484aa0b881beb0b562f3838a1b38a9d2; runtime WebP SHA-256 c8db14a110d3df76375289d3bfb30c0b25f1eab71ea9839ab9ff72dd0ef29667. Exact article identity and terminal geometry remain independently verified by Siemens CAD/DXF.',license:'user-supplied',licenseStatus:'user-provided-for-project',usageRights:'project-use-authorized-by-user',attributionRequired:'no'};
@@ -120,6 +122,7 @@
     return null;
   }
   function baseMarkup(d,c={}){
+    if(d.laser)return Modern.markup(d,c,sprite);
     if(['ac-virtual-source','ac-scr-trigger','ac-triac-trigger','opto-flasher-timer','opto-triac'].includes(d.kind))return Design.markup(d,c);
     const real=realPackageMarkup(d);if(real)return real;
     const arduino=ArduinoLibrary?.art?.(d,c);if(arduino)return arduino;
