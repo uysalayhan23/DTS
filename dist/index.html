@@ -51,7 +51,7 @@
                 <button class="toolbar-menu-action" type="button" role="menuitem" data-network-export><span>Envanteri dışa aktar</span><small>Cihaz listesini CSV olarak indir</small></button>
               </div>
             </div>
-            <div class="network-view-controls"><button type="button" data-network-zoom-out aria-label="Uzaklaştır" title="Uzaklaştır">−</button><output id="networkZoom">100%</output><button type="button" data-network-zoom-in aria-label="Yakınlaştır" title="Yakınlaştır">＋</button><button type="button" data-network-grid aria-pressed="true" title="Izgarayı göster veya gizle">▦</button></div>
+            <div class="network-view-controls"><button type="button" data-network-undo aria-label="Geri al" title="Geri al (Ctrl+Z)" disabled>↶</button><button type="button" data-network-redo aria-label="Yeniden yap" title="Yeniden yap (Ctrl+Y)" disabled>↷</button><button type="button" data-network-zoom-out aria-label="Uzaklaştır" title="Uzaklaştır">−</button><output id="networkZoom">100%</output><button type="button" data-network-zoom-in aria-label="Yakınlaştır" title="Yakınlaştır">＋</button><button type="button" data-network-grid aria-pressed="true" title="Izgarayı göster veya gizle">▦</button></div>
           </div>
           <div class="network-toolbar-right">
             <div class="network-sample-wrap"><button type="button" class="network-toolbar-secondary" data-network-example aria-expanded="false">Örnek projeler ▾</button><div id="networkSampleMenu" class="network-sample-menu" hidden><button type="button" data-network-sample="small-office"><b>Küçük ofis</b><small>Router, switch, PC, yazıcı, erişim noktası, sunucu ve NAS</small></button><button type="button" data-network-sample="wireless-office"><b>Kablosuz ofis</b><small>ONT, güvenlik duvarı, router, Wi‑Fi, telefon ve yazıcı</small></button><button type="button" data-network-sample="secure-office"><b>Güvenli ofis</b><small>Firewall, VLAN, sunucu, NAS ve IP kamera</small></button></div></div>
@@ -92,7 +92,7 @@
           </main>
           <aside id="networkProperties" class="network-properties" aria-label="Cihaz özellikleri"><div class="network-empty"><b>Özellikler</b><p>Düzenlemek için çalışma alanında bir network cihazı seç.</p></div></aside>
         </div>
-          <div id="networkContextMenu" class="network-context-menu" role="menu" aria-label="Network donanımı işlemleri" hidden><button type="button" role="menuitem" data-network-context="settings">Özellikleri aç</button><button type="button" role="menuitem" data-network-context="explain">Donanımı açıkla</button><button type="button" role="menuitem" class="danger" data-network-context="delete">Donanımı sil</button></div>
+          <div id="networkContextMenu" class="network-context-menu" role="menu" aria-label="Network donanımı işlemleri" hidden><button type="button" role="menuitem" data-network-context="settings">Özellikleri aç</button><button type="button" role="menuitem" data-network-context="explain">Donanımı açıkla</button><button type="button" role="menuitem" class="danger" data-network-context="delete">Donanımı sil</button><button type="button" role="menuitem" class="danger" data-network-context="delete-link" hidden>Kabloyu sil</button></div>
           <div id="networkExplainDialog" class="network-explain-backdrop" role="dialog" aria-modal="true" aria-labelledby="networkExplainTitle" hidden><article class="network-explain-card"><header><div><small>NETWORK DONANIMI</small><h2 id="networkExplainTitle"></h2></div><button type="button" data-network-explain-close aria-label="Açıklamayı kapat">×</button></header><section><b>Bu donanım nedir?</b><p id="networkExplainWhat"></p></section><section><b>Ağda ne işe yarar?</b><p id="networkExplainUse"></p></section><section class="network-explain-note"><b>Bağlantı notu</b><p id="networkExplainNote"></p></section><footer><button type="button" data-network-explain-close>Tamam</button></footer></article></div>
       </section>
       <section id="tutorialDashboard" class="tutorial-dashboard tutorial-page" aria-labelledby="tutorialTitle" hidden>
@@ -547,7 +547,7 @@ AT+PSWD=1234</pre><p>AT ayarını tamamladıktan sonra normal veri kullanımı i
   <script src="panel-editor.js?rev=20261004-wp014"></script>
   <script src="starter-v115.js?rev=20261004-wp014"></script><script src="starter-v113.js"></script><script src="starter-v112.js?rev=20261004-wp014"></script><script src="starter-v111.js"></script><script src="starter-v110.js"></script><script src="starter-v116.js"></script><script src="starter-v117.js"></script><script src="dashboard-open-requests.js?rev=20261028-latest-selection1"></script>
   <script src="studio.js?rev=20261220-network-project-icon1"></script>
-  <script src="workspace-modes.js?rev=20261028-right-panel1"></script>\n  <script src="network-workshop.js?rev=20261220-network-physical-catalog1"></script>
+  <script src="workspace-modes.js?rev=20261028-right-panel1"></script>\n  <script src="network-workshop.js?rev=20261220-network-undo-cables1"></script>
   <script src="ladder-diagram.js?rev=20261028-safe-nop1"></script>
   <script src="ladder-monitor.js?rev=20261030-p0-02-trace-consistency1"></script><script src="teach-plc.js?rev=energy35"></script>
   <script src="ladder-program-io.js?rev=20261028-program-io-v1"></script>
