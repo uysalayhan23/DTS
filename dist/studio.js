@@ -267,7 +267,7 @@
   // Drafts are automatic. Browser security still owns disk-file permissions and the tab-close confirmation UI.
   window.addEventListener('pagehide',()=>{if(!isHome&&!protectedProject())E.flushDraftSync?.()});
   window.addEventListener('beforeunload',e=>{if(isHome||protectedProject()||E.getProject().tutorialLesson||!fileDirty)return;E.flushDraftSync?.();e.preventDefault();e.returnValue=''});
-  window.DTSStudio={store,safety,checkpoint,markDirty,markClean,home,load,open,save,createProject,renderProjects,repairDashboard:ensureDashboardIntegrity,openEducationPractice,protectedNotice,restoreExample,templateUI,get hasUnsavedFileChanges(){return fileDirty},get isProtected(){return protectedProject()},get isHome(){return isHome}};
+  window.DTSStudio={store,safety,checkpoint,markDirty,markClean,home,load,open,save,createProject,renderProjects,repairDashboard:ensureDashboardIntegrity,openEducationPractice,protectedNotice,restoreExample,templateUI,chooseFolder,get hasUnsavedFileChanges(){return fileDirty},get isProtected(){return protectedProject()},get isHome(){return isHome}};
   document.querySelector('.topbar').inert=true;document.querySelector('.app-shell').inert=true;
   if(window.DTSSafety.showOnStart(localStorage))safety.show('opening');
   window.DTSStudio.ready=(async()=>{const p=E.getProject();if(Projects.isProtected(p))templateOriginal=Projects.clean(p);if(p.components.length||p.panel?.items?.length)try{await store.put(p)}catch(e){E.toast('Eski taslak taşınamadı: '+e.message)}try{await store.restoreFolder()}catch{}await renderProjects()})();
