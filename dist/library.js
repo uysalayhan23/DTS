@@ -261,7 +261,7 @@
   bookEntry('packet-switch-3p','Üç Fazlı Paket Şalter','switches','packet3',pp137,rows(['1','3','5'],['2','4','6'],100,120),{...live,w:100,h:120,kind:'switch-multi',interactive:true,controlMode:'toggle',contacts:[['1','2'],['3','4'],['5','6']].map(([a,b])=>({id:a+'-'+b,a,b,normal:'NO'}))});
   bookEntry('coil-relay-dc','DC Röle Bobini','relays','dc-coil',pp137,TB('A1','A2'),{...live,kind:'coil',refPrefix:'K'});
   bookEntry('speaker','Hoparlör','alarms','speaker',kp117,TB(),{...live,kind:'buzzer',refPrefix:'H'});
-  bookEntry('supply-ac-symbol','Alternatif Gerilim Kaynağı · Daire','sources','ac-source',kp117,TB('L','N'),{...live,kind:'supply',refPrefix:'G'});
+  bookEntry('supply-ac-symbol','Alternatif Gerilim Kaynağı · Daire','sources','ac-source',kp117,TB('L','N'),{...live,kind:'supply',refPrefix:'G',defaultRmsVoltage:230,defaultFrequencyHz:50,adjustableACSource:true});
   bookEntry('ground-functional','Fonksiyon Toprağı','terminals','functional-earth',kp117,[P('FE','FE',40,0,'top')],{refPrefix:'X'});
   bookEntry('ground-chassis','Şasi / Gövde Toprağı','terminals','chassis-earth',kp117,[P('CH','Şasi',40,0,'top')],{refPrefix:'X'});
   Object.assign(classic.find(d=>d.id==='solenoid'),{bookSymbol:'solenoid-valve',symbolSource:kp117});

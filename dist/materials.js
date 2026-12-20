@@ -141,17 +141,19 @@
       '<text x="'+(w/2)+'" y="'+(h-6)+'" text-anchor="middle" font-size="5" font-weight="800" fill="'+(powered?'#087b55':'#7a4d16')+'">'+status+'</text>'+
       '</g>';
   }
-  function acVoltageSourceMarkup(d){
+  function acVoltageSourceMarkup(d,c={}){
     const w=Number(d.w)||80,h=Number(d.h)||100,iw=w-4,ih=Math.min(h-6,iw*2/3),ix=(w-iw)/2,iy=(h-ih)/2,cx=w/2+1;
-    return '<g class="material-layer ac-voltage-source-material" data-material="supply-ac-symbol" aria-label="Alternatif gerilim kaynağı; L ve N bağlantıları görsel terminallerinde">'+
-      '<image href="assets/products/ac-voltage-source-reference.png" x="'+ix+'" y="'+iy+'" width="'+iw+'" height="'+ih+'" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Sinüs dalgalı AC kaynak modülü, üst ve alt vida terminalleri"/>'+
+    const volts=Math.max(0,Math.min(400,Number(c.acVoltageRms??d.defaultRmsVoltage??230))),hz=Math.max(1,Math.min(1000,Number(c.frequencyHz??d.defaultFrequencyHz??50)));
+    return '<g class="material-layer ac-voltage-source-material" data-material="supply-ac-symbol" aria-label="Ayarlanabilir AC kaynak; '+Math.round(volts)+' volt RMS, '+Math.round(hz)+' hertz">'+
+      '<image href="assets/products/ac-voltage-source-reference.png" x="'+ix+'" y="'+iy+'" width="'+iw+'" height="'+ih+'" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Sinüs dalgalı AC kaynak modülü, L ve N vida terminalleri"/>'+
       '<g class="ac-source-terminal-name" data-terminal-name="L"><rect x="'+(cx+7)+'" y="'+(iy+ih*.16-5)+'" width="12" height="9" rx="2" fill="#f6fbfd" stroke="#526874" stroke-width=".8"/><text x="'+(cx+13)+'" y="'+(iy+ih*.16+1.5)+'" text-anchor="middle" font-size="6" font-weight="900" fill="#17303d">L</text></g>'+
       '<g class="ac-source-terminal-name" data-terminal-name="N"><rect x="'+(cx+7)+'" y="'+(iy+ih*.91-5)+'" width="12" height="9" rx="2" fill="#f6fbfd" stroke="#526874" stroke-width=".8"/><text x="'+(cx+13)+'" y="'+(iy+ih*.91+1.5)+'" text-anchor="middle" font-size="6" font-weight="900" fill="#17303d">N</text></g>'+
+      '<rect x="10" y="'+(h-17)+'" width="'+(w-20)+'" height="11" rx="2" fill="#f6fbfd" stroke="#526874" stroke-width=".7"/><text x="'+(w/2)+'" y="'+(h-9)+'" text-anchor="middle" font-size="5.1" font-weight="900" fill="#17303d">'+Math.round(volts)+' V~ · '+Math.round(hz)+' Hz</text>'+
       '</g>';
   }
   function baseMarkup(d,c={}){
     if(d?.id==='encoder-absolute')return absoluteEncoderMarkup(d,c);
-    if(d?.id==='supply-ac-symbol')return acVoltageSourceMarkup(d);
+    if(d?.id==='supply-ac-symbol')return acVoltageSourceMarkup(d,c);
     if(d.laser)return Modern.markup(d,c,sprite);
     if(['ac-virtual-source','ac-scr-trigger','ac-triac-trigger','opto-flasher-timer','opto-triac'].includes(d.kind))return Design.markup(d,c);
     const real=realPackageMarkup(d);if(real)return real;

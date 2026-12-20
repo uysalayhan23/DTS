@@ -149,10 +149,12 @@
     const derived=project.components.filter(c=>converter(definition(byId,c)||{})),instruments=project.components.filter(c=>definition(byId,c)?.instrument);
     const drives=derived.filter(c=>isDrive(definition(byId,c)));
     let enabled=new Set(),potentials=new Map(),faultDomains=new Set(),faultRoots=new Set(),settled=false;
-    function seed(c,p,domain,leg,type,volts=type==='dc'?24:230){
+    function seed(c,p,domain,leg,type,volts=type==='dc'?24:230,frequency=null){
       const key=pinKey(c.id,p);if(!valid.has(key))return;
       const r=find(key);if(!potentials.has(r))potentials.set(r,new Map());
-      potentials.get(r).set(domain+'|'+leg,{domain,leg,type,volts});
+      const point={domain,leg,type,volts};
+      if(type==='ac'&&Number.isFinite(Number(frequency))&&Number(frequency)>0)point.frequency=Number(frequency);
+      potentials.get(r).set(domain+'|'+leg,point);
     }
     const at=(c,p)=>[...(potentials.get(find(pinKey(c.id,p)))?.values()||[])].filter(v=>!faultDomains.has(v.domain));
     function dcVoltage(c,a,b){
@@ -199,6 +201,12 @@
         }else if(d.kind==='bell-transformer'){
           // Educational isolated secondary: no exposed or wireable mains terminals.
           if(c.transformerEnabled!==false){seed(c,'S1','bell-secondary:'+c.id,'L1','ac',12);seed(c,'S2','bell-secondary:'+c.id,'N','ac',12)}
+        }else if(d.id==='supply-ac-symbol'){
+          const rms=Number(c.acVoltageRms??d.defaultRmsVoltage??230),hz=Number(c.frequencyHz??d.defaultFrequencyHz??50);
+          if(c.sourceEnabled!==false&&Number.isFinite(rms)&&rms>=0&&rms<=400&&Number.isFinite(hz)&&hz>=1&&hz<=1000){
+            const domain='adjustable-ac:'+c.id;
+            seed(c,'L',domain,'L1','ac',rms,hz);seed(c,'N',domain,'N','ac',rms,hz);
+          }
         }else if(d.kind==='supply'||d.kind==='supply3'){
           for(const p of d.pins)if(c.phaseEnabled?.[p.id]!==false)seed(c,p.id,'mains',p.id==='L'?'L1':p.id,'ac',Math.max(0,Number(c.phaseVoltages?.[p.id]??230)));
         }else if(d.kind==='battery'){

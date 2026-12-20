@@ -241,6 +241,7 @@
         <p id="rlcExplorerLink" class="property-help" hidden><a href="rlc-explorer.html" target="_blank" rel="noopener">RLC ölçüm ve faz laboratuvarını aç ↗</a><br>Bağımsız sanal deney; mevcut projeyi değiştirmez.</p>
         <div id="nhSettings" hidden><p>Sigorta takmak/çıkarmak için kapağı açın.</p><button type="button" id="nhLid">Kapağı aç / kapat</button><label><input id="nhFuse0" type="checkbox">L1 NH sigortası</label><label><input id="nhFuse1" type="checkbox">L2 NH sigortası</label><label><input id="nhFuse2" type="checkbox">L3 NH sigortası</label></div>
         <div id="phaseSourceSettings" hidden><label>L1 gerilimi (V)<input id="phaseVoltageL1" type="number" min="0" max="400" value="230"></label><label>L2 gerilimi (V)<input id="phaseVoltageL2" type="number" min="0" max="400" value="230"></label><label>L3 gerilimi (V)<input id="phaseVoltageL3" type="number" min="0" max="400" value="230"></label></div>
+        <div id="acSourceSettings" hidden><label>AC gerilimi (V RMS)<input id="propAcSourceVoltage" type="number" min="0" max="400" step="1" value="230"></label><label>Frekans (Hz)<input id="propAcSourceFrequency" type="number" min="1" max="1000" step="1" value="50"></label><small>Sanal tek fazlı kaynak · ayar aralığı 0–400 V RMS</small></div>
         <label id="potMaxRow" hidden>Potansiyometre azami direnci (Ω)<input id="propPotMax" type="number" min="1" max="10000000" value="10000"></label>
         <label id="potentiometerRow" hidden>Potansiyometre konumu (%)<input id="propPotentiometer" type="range" min="0" max="100" value="50"></label>
         <label id="selectorStepsRow" hidden>Çıkış / kademe sayısı<input id="propSelectorSteps" type="number" min="1" max="12" step="1"></label><div id="flashSettings" hidden><label>Yanma süresi (sn)<input id="propFlashOn" type="number" min="0.05" max="3600" step="0.05" value="1"></label><label>Sönme süresi (sn)<input id="propFlashOff" type="number" min="0.05" max="3600" step="0.05" value="1"></label></div><div id="packetSettings" hidden><label>Paket şalter konumu<select id="propPacketPosition"></select></label><details><summary>Çalışma diyagramı</summary><table id="packetTable"></table><small>● Kapalı kontak · — Açık kontak. İşlevsel eğitim modeli.</small></details></div>
@@ -413,7 +414,7 @@ AT+PSWD=1234</pre><p>AT ayarını tamamladıktan sonra normal veri kullanımı i
   <script src="project-store.js?rev=20261205-energy20-save-revalidate1-energy21-open-revision1-energy23-postcommit-detach1-energy24-staged-open1-energy26-created-target1-energy27-legacy-id1"></script>
   <script src="safety.js?rev=20261004-wp014"></script>
   <script src="design-visuals.js?rev=20261004-wp014"></script>
-  <script src="library.js?rev=20261220-remove-strain-gauge1"></script>
+  <script src="library.js?rev=20261220-ac-voltage-controls1"></script>
   <script src="siemens-mirror-library.js?rev=20261128-3rh2911-nc1"></script>
   <script src="electronics-library-v119.js?rev=20261010-real-visuals1"></script>
   <script src="electronics-ics-v11920.js?rev=20261010-real-ics1"></script>
@@ -443,7 +444,7 @@ AT+PSWD=1234</pre><p>AT ayarını tamamladıktan sonra normal veri kullanımı i
   <script src="product-assets.js?rev=20261022-siemens-frame1"></script>
   <script src="hcfa-material-assets.js?rev=20261008-visual-runtime4"></script>
   <script src="plc-assets.js?rev=20261004-wp014"></script>
-  <script src="product-assets-v110.js"></script><script src="photo-plane.js"></script><script src="plc-photo-data.js"></script><script src="plc-front.js?rev=20261029-live-svg-cache1"></script><script src="materials-v113.js?rev=20261010-bg-clean2"></script><script src="materials-v111.js?rev=20261025-resistor-bands1"></script><script src="modern-materials.js?rev=1-b6dt50"></script><script src="materials-v115.js?rev=20261205-energy07"></script><script src="materials.js?rev=20261220-ac-terminal-names1"></script>
+  <script src="product-assets-v110.js"></script><script src="photo-plane.js"></script><script src="plc-photo-data.js"></script><script src="plc-front.js?rev=20261029-live-svg-cache1"></script><script src="materials-v113.js?rev=20261010-bg-clean2"></script><script src="materials-v111.js?rev=20261025-resistor-bands1"></script><script src="modern-materials.js?rev=1-b6dt50"></script><script src="materials-v115.js?rev=20261205-energy07"></script><script src="materials.js?rev=20261220-ac-voltage-controls1"></script>
   <script src="book-symbols.js?rev=20261008-terminal-readable1"></script>
   <script src="norms.js?rev=20261004-wp014"></script>
   <script src="labels.js?rev=20261004-wp014"></script>
@@ -451,7 +452,7 @@ AT+PSWD=1234</pre><p>AT ayarını tamamladıktan sonra normal veri kullanımı i
   <script src="catalog.js?rev=20261025-bell-catalog1"></script>
   <script src="assemblies.js?rev=20261004-wp014"></script>
   <script src="symbols.js?rev=20261220-ac-voltage-source1"></script>
-  <script src="current-model.js?rev=20261205-energy22-merge1-b6dt50"></script><script src="signed-flow.js?rev=20261004-wp014"></script><script src="ladder-runtime.js?rev=20261030-tp-rewind1"></script><script src="plc-runtime.js?rev=20261029-counter-memory1"></script><script src="digital-ic-runtime-v11920.js?rev=20261010-real-ics1"></script><script src="rlc-visual-model.js?rev=20261205-energy15"></script><script src="scene-ac-scope.js?rev=20261205-energy15"></script><script src="teach-rlc.js?rev=20261206-energy29"></script><script src="teach-energy.js?rev=20261206-energy30"></script><script src="teach-meters.js?rev=20261206-energy31"></script><script src="teach-control.js?rev=20261206-energy32"></script><script src="teach-electronics.js?rev=20261206-energy33"></script><script src="teach-drives.js?rev=20261206-energy34"></script><script src="scene-ac-live.js?rev=20261205-energy12-energy29-teach1"></script><script src="energy37r2-circuits.js"></script><script src="energy37r3-loop.js"></script><script src="energy37r4-loop.js"></script><script src="energy37r5-control.js"></script><script src="energy37r8-clock.js"></script><script src="energy37r9-scan.js?rev=energy37r9"></script><script src="energy37r7-adc.js"></script><script src="energy37r6-measure.js"></script><script src="simulation.js?rev=20261220-b5-ssi1"></script>
+  <script src="current-model.js?rev=20261205-energy22-merge1-b6dt50"></script><script src="signed-flow.js?rev=20261004-wp014"></script><script src="ladder-runtime.js?rev=20261030-tp-rewind1"></script><script src="plc-runtime.js?rev=20261029-counter-memory1"></script><script src="digital-ic-runtime-v11920.js?rev=20261010-real-ics1"></script><script src="rlc-visual-model.js?rev=20261205-energy15"></script><script src="scene-ac-scope.js?rev=20261205-energy15"></script><script src="teach-rlc.js?rev=20261206-energy29"></script><script src="teach-energy.js?rev=20261206-energy30"></script><script src="teach-meters.js?rev=20261206-energy31"></script><script src="teach-control.js?rev=20261206-energy32"></script><script src="teach-electronics.js?rev=20261206-energy33"></script><script src="teach-drives.js?rev=20261206-energy34"></script><script src="scene-ac-live.js?rev=20261205-energy12-energy29-teach1"></script><script src="energy37r2-circuits.js"></script><script src="energy37r3-loop.js"></script><script src="energy37r4-loop.js"></script><script src="energy37r5-control.js"></script><script src="energy37r8-clock.js"></script><script src="energy37r9-scan.js?rev=energy37r9"></script><script src="energy37r7-adc.js"></script><script src="energy37r6-measure.js"></script><script src="simulation.js?rev=20261220-ac-voltage-controls1"></script>
   <script src="viewport.js?rev=20261008-scroll-coordinates1"></script>
   <script src="selection.js?rev=20261004-wp014"></script>
   <script src="actuation.js?rev=20261004-wp014"></script>
@@ -477,7 +478,7 @@ AT+PSWD=1234</pre><p>AT ayarını tamamladıktan sonra normal veri kullanımı i
    <script src="drag-preview.js?rev=20261029-passive-live-guides1"></script>
    <script src="history-ui.js?rev=20261203-undo-count1"></script>
    <script src="wire-flow-ui.js?rev=20261203-a2"></script>
-   <script src="app.js?rev=20261220-remove-strain-gauge1"></script>
+   <script src="app.js?rev=20261220-ac-voltage-controls1"></script>
   <script src="arduino-ide.js?rev=20261004-wp014"></script>
   <script src="panel-editor.js?rev=20261004-wp014"></script>
   <script src="starter-v115.js?rev=20261004-wp014"></script><script src="starter-v113.js"></script><script src="starter-v112.js?rev=20261004-wp014"></script><script src="starter-v111.js"></script><script src="starter-v110.js"></script><script src="starter-v116.js"></script><script src="starter-v117.js"></script><script src="dashboard-open-requests.js?rev=20261028-latest-selection1"></script>
