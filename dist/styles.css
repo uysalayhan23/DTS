@@ -309,3 +309,18 @@ body.label-dragging,body.label-dragging *{cursor:grabbing!important;user-select:
 #propertiesPanel #dtsSceneACLive select{background:#203c4e!important;color:#f0f8ff!important;-webkit-text-fill-color:#f0f8ff!important;border-color:#6b8ca0!important;color-scheme:dark}
 #propertiesPanel #dtsSceneACLive select option{background:#203c4e;color:#f0f8ff}
 #propertiesPanel #dtsSceneACLive .dts-pick button[aria-pressed=true]{background:#e5c35b!important;color:#102331!important;-webkit-text-fill-color:#102331!important;border-color:#ffe28b!important}
+
+/* Compact spreadsheet-style file/output action menu. */
+.toolbar-action-menu{position:relative;display:flex;align-items:center;flex:0 0 auto}
+.toolbar-menu-toggle{white-space:nowrap;min-width:124px;font-weight:700}
+.toolbar-menu-toggle[aria-expanded="true"]{background:#dbeafe;color:#17324a;border-color:#7899b2}
+.toolbar-actions-menu{position:absolute;left:0;top:calc(100% + 5px);z-index:120;width:342px;padding:5px;background:#f7f9fb;color:#17212b;border:1px solid #8c9aa6;border-radius:5px;box-shadow:0 8px 22px #10182755;font-size:11px}
+.toolbar-actions-menu[hidden]{display:none}
+.toolbar-menu-head,.toolbar-menu-action{display:grid;grid-template-columns:118px minmax(0,1fr);align-items:center;column-gap:8px;width:100%;box-sizing:border-box}
+.toolbar-menu-head{height:22px;padding:0 7px;color:#4b5a67;background:#e4e9ed;border:1px solid #c2cbd2;font-size:9px;font-weight:800;letter-spacing:.04em}
+.toolbar-menu-action{min-height:27px;padding:3px 7px;text-align:left;color:#1e2933;background:#fff;border:0;border-right:1px solid #c2cbd2;border-bottom:1px solid #c2cbd2;border-left:1px solid #c2cbd2;border-radius:0;font:inherit;cursor:pointer}
+.toolbar-menu-action:nth-of-type(even){background:#f1f5f7}
+.toolbar-menu-action:hover,.toolbar-menu-action:focus-visible{background:#dcecf7;outline:1px solid #6c9dbc;outline-offset:-1px}
+.toolbar-menu-action>span{font-weight:700}
+.toolbar-menu-action>small{font-size:10px;color:#596671}
+@media(max-width:720px){.toolbar-actions-menu{width:min(342px,calc(100vw - 18px))}.toolbar-menu-head,.toolbar-menu-action{grid-template-columns:112px minmax(0,1fr)}}
