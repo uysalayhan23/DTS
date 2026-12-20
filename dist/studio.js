@@ -92,7 +92,7 @@
     const close=()=>{modal.hidden=true;confirm.textContent='Onayla';cancel.textContent='İptal'};
     confirm.onclick=close;cancel.onclick=close;modal.hidden=false;
   }
-  function load(project){projectRequests.invalidate();templateOriginal=null;E.load(project);templateOriginal=Projects.isProtected(project)?Projects.clean(E.getProject()):null;markClean();showEditor();if(project.preferredAppearance==='material')E.setAppearance('material');templateUI();checkpoint(E.getProject());showLegacyCircuitWarning(project)}
+  function load(project){if(project?.workspaceMode==='network'&&window.DTSNetworkWorkshop){projectRequests.invalidate();window.DTSNetworkWorkshop.openProject(project);return}projectRequests.invalidate();templateOriginal=null;E.load(project);templateOriginal=Projects.isProtected(project)?Projects.clean(E.getProject()):null;markClean();showEditor();if(project.preferredAppearance==='material')E.setAppearance('material');templateUI();checkpoint(E.getProject());showLegacyCircuitWarning(project)}
   async function preserve(){E.stop();if(!isHome)await checkpoint(E.getProject())}
   function createProject(mode){
     if(safety.visible||cancelReadOperation())return;
