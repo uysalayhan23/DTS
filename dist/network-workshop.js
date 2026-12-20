@@ -80,6 +80,23 @@ function vlanLinkLines(l,a,b,x1,y1,x2,y2){
  const ids=linkVlanIds(l,a,b).slice(0,6);if(!ids.length)return '<line class="net-link" x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'"/>';
  const count=ids.length,dx=x2-x1,dy=y2-y1;return ids.map((v,i)=>{const t1=i/count,t2=(i+1)/count;return '<line class="net-link net-vlan-link" data-vlan="'+v+'" x1="'+(x1+dx*t1)+'" y1="'+(y1+dy*t1)+'" x2="'+(x1+dx*t2)+'" y2="'+(y1+dy*t2)+'" style="stroke:'+vlanColor(v)+'"><title>VLAN '+v+'</title></line>'}).join('');
 }
+function linkVlanEndpoint(l,side,d){
+ if(d?.kind!=='switch')return null;const mode=l[side+'Mode']||'access';
+ if(mode==='access'){const value=Number(l[side+'Vlan']);return {mode,values:[value],valid:Number.isInteger(value)&&value>=1&&value<=4094}}
+ if(mode==='trunk'){const set=parseVlanSet(l[side+'AllowedVlans']);return {mode,values:set.values,valid:set.valid}}
+ return {mode,values:[],valid:false};
+}
+function linkVlanCompatibility(l,a,b){
+ const ea=linkVlanEndpoint(l,'a',a),eb=linkVlanEndpoint(l,'b',b),ends=[ea,eb].filter(Boolean);
+ if(!ends.length)return {ok:true};
+ if(ends.some(e=>!e.valid))return {ok:false,configError:true,reason:'Switch port VLAN ayarı geçersiz.'};
+ if(!ea||!eb)return {ok:true};
+ const common=ea.values.some(v=>eb.values.includes(v));
+ if(ea.mode==='access'&&eb.mode==='access'&&ea.values[0]!==eb.values[0])return {ok:false,reason:a.name+' ile '+b.name+' arasındaki Access VLAN değerleri uyuşmuyor.'};
+ if(!common)return {ok:false,reason:a.name+' ile '+b.name+' arasında ortak VLAN yok; Trunk izin listesini kontrol et.'};
+ return {ok:true};
+}
+function vlanWarningSvg(x,y,reason){return '<g class="net-vlan-warning" role="img" aria-label="VLAN uyumsuzluğu: '+esc(reason)+'"><circle cx="'+x+'" cy="'+y+'" r="10"/><text x="'+x+'" y="'+(y+4)+'" text-anchor="middle">!</text><title>VLAN uyumsuzluğu: '+esc(reason)+'</title></g>'}
 function updateVlanLegend(){
  const legend=root.querySelector('#networkVlanLegend');if(!legend)return;const ids=[...new Set(links.flatMap(l=>{const a=devices.find(d=>d.id===l.a),b=devices.find(d=>d.id===l.b);return linkVlanIds(l,a,b)}))].sort((a,b)=>a-b);
  legend.innerHTML=ids.slice(0,6).map(v=>'<span><i style="background:'+vlanColor(v)+'"></i>VLAN '+v+'</span>').join('')+(ids.length>6?'<small>+'+(ids.length-6)+'</small>':'');
@@ -127,8 +144,8 @@ function assignPlannedIp(){
 function render(){
  const rect=canvas.getBoundingClientRect(),w=Math.max(720,rect.width||900),h=Math.max(450,rect.height||520),vw=w/zoom,vh=h/zoom;canvas.setAttribute('viewBox',(((w-vw)/2)-panX)+' '+(((h-vh)/2)-panY)+' '+vw+' '+vh);const zoomLabel=root.querySelector('#networkZoom');if(zoomLabel)zoomLabel.textContent=Math.round(zoom*100)+'%';
  const byId=new Map(devices.map(d=>[d.id,d]));normalizeLinkMetadata();
- const lines=links.map((l,i)=>{const a=byId.get(l.a),b=byId.get(l.b),x1=a?.x+62,y1=a?.y+52,x2=b?.x+62,y2=b?.y+52;return a&&b?'<g class="net-link-group '+(i===selectedLink?'selected':'')+'" data-link-index="'+i+'"><line class="net-link-hit" x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'"/>'+vlanLinkLines(l,a,b,x1,y1,x2,y2)+'<circle class="net-link-dot" cx="'+x1+'" cy="'+y1+'" r="3"/><circle class="net-link-dot" cx="'+x2+'" cy="'+y2+'" r="3"/></g>':''}).join('');
- const labels=links.map((l,i)=>{const a=byId.get(l.a),b=byId.get(l.b);if(!a||!b)return '';const x1=a.x+62,y1=a.y+52,x2=b.x+62,y2=b.y+52,mx=(x1+x2)/2,my=(y1+y2)/2,offset=(i%2)*8;return linkLabelSvg(mx,my-10-offset,linkEndpointLabel(l,'a',a))+linkLabelSvg(mx,my+11+offset,linkEndpointLabel(l,'b',b))}).join('');
+ const lines=links.map((l,i)=>{const a=byId.get(l.a),b=byId.get(l.b),x1=a?.x+62,y1=a?.y+52,x2=b?.x+62,y2=b?.y+52,compat=a&&b?linkVlanCompatibility(l,a,b):{ok:true};return a&&b?'<g class="net-link-group '+(i===selectedLink?'selected ':'')+(compat.ok?'':'vlan-conflict')+'" data-link-index="'+i+'"><line class="net-link-hit" x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'"/>'+vlanLinkLines(l,a,b,x1,y1,x2,y2)+'<circle class="net-link-dot" cx="'+x1+'" cy="'+y1+'" r="3"/><circle class="net-link-dot" cx="'+x2+'" cy="'+y2+'" r="3"/></g>':''}).join('');
+ const labels=links.map((l,i)=>{const a=byId.get(l.a),b=byId.get(l.b);if(!a||!b)return '';const x1=a.x+62,y1=a.y+52,x2=b.x+62,y2=b.y+52,mx=(x1+x2)/2,my=(y1+y2)/2,offset=(i%2)*8,compat=linkVlanCompatibility(l,a,b),labelGap=compat.ok?10:23;return linkLabelSvg(mx,my-labelGap-offset,linkEndpointLabel(l,'a',a))+linkLabelSvg(mx,my+labelGap+offset,linkEndpointLabel(l,'b',b))+(compat.ok?'':vlanWarningSvg(mx,my,compat.reason))}).join('');
  const nodes=devices.map(d=>{const k=kinds[d.kind],sx=(k[4]%3)*(1024/3),sy=Math.floor(k[4]/3)*256;return '<g class="net-node '+(d.id===selected?'selected':'')+(connecting?' connect-ready':'')+'" data-node="'+d.id+'" transform="translate('+d.x+' '+d.y+')"><rect class="net-device" width="124" height="104" rx="7" fill="'+k[2]+'"/><svg class="net-product-image" x="8" y="2" width="108" height="76" viewBox="'+sx+' '+sy+' 341.333 256" preserveAspectRatio="xMidYMid meet"><image href="assets/network-devices-atlas.png?rev=20261220-network-device-cgi1" x="0" y="0" width="1024" height="1024"/></svg><text class="net-device-name" x="62" y="89" text-anchor="middle">'+esc(d.name)+'</text><text class="net-device-ip" x="62" y="100" text-anchor="middle">'+esc(d.ip||'IP yok · pasif ekipman')+'</text></g>'}).join('');
  canvas.innerHTML='<g class="net-links">'+lines+'</g><g class="net-nodes">'+nodes+'</g><g class="net-labels">'+labels+'</g>';updateVlanLegend();
  canvas.querySelectorAll('.net-link-group').forEach(g=>g.addEventListener('contextmenu',e=>{e.preventDefault();e.stopPropagation();selectedLink=Number(g.dataset.linkIndex);selected=null;render();openLinkContextMenu(selectedLink,e.clientX,e.clientY)}));
@@ -255,7 +272,6 @@ function check(){
   }
  });
  const usedPorts=new Map();links.forEach(l=>{
-  const endpointVlans={};
   for(const side of ['a','b']){
    const d=byId.get(l[side]),port=l[side+'Port'];if(!d){errors.push('Bir bağlantının cihazı bulunamadı.');continue}
    if(!portChoices(d).includes(port))errors.push(d.name+': '+(port||'Port')+' geçerli arayüz değil.');
@@ -264,15 +280,10 @@ function check(){
     const mode=l[side+'Mode']||'access';if(mode!=='access'&&mode!=='trunk'){errors.push(d.name+' '+port+': VLAN modu geçersiz.');continue}
     const set=mode==='trunk'?parseVlanSet(l[side+'AllowedVlans']):{values:[Number(l[side+'Vlan'])],valid:Number.isInteger(Number(l[side+'Vlan']))&&Number(l[side+'Vlan'])>=1&&Number(l[side+'Vlan'])<=4094};
     if(!set.valid)errors.push(d.name+' '+port+': '+(mode==='trunk'?'izin verilen VLAN listesi geçersiz; 1–4094 arasında benzersiz numaralar gir.':'VLAN ID 1–4094 arasında olmalı.'));
-    else endpointVlans[side]={mode,values:set.values};
+
    }
   }
-  const a=byId.get(l.a),b=byId.get(l.b),av=endpointVlans.a,bv=endpointVlans.b;
-  if(a?.kind==='switch'&&b?.kind==='switch'&&av&&bv){
-   const common=av.values.some(v=>bv.values.includes(v));
-   if(av.mode==='access'&&bv.mode==='access'&&av.values[0]!==bv.values[0])errors.push(a.name+' ile '+b.name+' arasındaki Access VLAN değerleri uyuşmuyor.');
-   else if(!common)errors.push(a.name+' ile '+b.name+' arasında ortak VLAN yok; Trunk izin listesini kontrol et.');
-  }
+  const a=byId.get(l.a),b=byId.get(l.b),compat=a&&b?linkVlanCompatibility(l,a,b):{ok:true};if(!compat.ok&&!compat.configError)errors.push(compat.reason);
  });
  status.textContent=errors.length?'Denetim: '+errors.join(' '):'Denetim tamam: '+devices.length+' cihaz, '+links.length+' bağlantı. IP, alt ağ, DHCP, port, Access/Trunk ve VLAN uyumluluk denetimleri geçti.';
  status.classList.toggle('has-errors',!!errors.length);
