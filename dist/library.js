@@ -325,10 +325,11 @@
   for(const [id,name,pages,mark] of [['through-beam','Karşılıklı Optik Sensör','27','E/R'],['retroreflective','Reflektörlü Optik Sensör','28','R'],['diffuse','Cisimden Yansımalı Optik Sensör','28','D'],['fiber','Fiber Optik Sensör','30–31','FO'],['color','Renk Sensörü','32–33','RGB']]){
     const d=digital('sensor-'+id,name,'optical','PNP',{bookMark:mark,symbolSource:bookSource('KP',pages+', 117','Sensörler bölümü · Tablo 4.1 ortak optik simgesi ve işlev eki')});
     if(id==='diffuse'){
-      d.model='Omron E3Z-D87 · PNP · M8 4-pin · BN:1 (+), WH:2 (kullanılmıyor), BU:3 (0 V), BK:4 (Q)';
-      d.pins=[P('BN','BN+ (1)',18,120,'bottom'),P('WH','WH (2) · kullanılmıyor',39,120,'bottom'),P('BU','BU− (3)',61,120,'bottom'),P('BK','BK/Q (4)',82,120,'bottom')];
+      d.model='Omron E3Z-D87 · PNP · BN:1 (+), WH:2 (kullanılmıyor), BU:3 (0 V), BK:4 (Q)';
+      d.w=120;d.h=190;d.sensingRange=40;d.sensorMaxRange=1000;d.defaultSensingDistance=20;d.defaultSensorTarget='plastic';
+      d.pins=[P('BN','BN+',20,190,'bottom'),P('WH','WH',46,190,'bottom'),P('BU','BU−',74,190,'bottom'),P('BK','BK/Q',100,190,'bottom')];
       d.contacts=[{id:'output',a:'BN',b:'BK',normal:'NO',powered:true}];
-      d.terminalReference='Omron E3Z-D87 · M8 4-pin; WH pin 2 kullanılmıyor';
+      d.terminalReference='E3Z-D87 bağlantı eşlemesi · 1 BN+, 2 WH boş, 3 BU−, 4 BK/Q';
     }
   }
   for(const mode of ['NO','NC'])bookEntry('reed-'+mode.toLowerCase(),'Reed Manyetik Kontak · '+mode,'sensors','reed',bookSource('KP','25–26, 117','Reed kontak ve manyetik algılama işareti'),TB(mode==='NO'?'13':'21',mode==='NO'?'14':'22'),{...live,kind:'switch-'+mode.toLowerCase(),interactive:true,controlMode:'toggle'});

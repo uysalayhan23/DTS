@@ -101,22 +101,33 @@
     }else if(/meter|indicator|layout-voltmeter|layout-ammeter/.test(id)){
       art=box(10,25,w-20,h-50,'#34434f')+`<rect x="18" y="34" width="${w-36}" height="${h-72}" rx="2" fill="#dce9dc"/><text x="${cx}" y="${cy+4}" font-family="monospace" font-size="13" text-anchor="middle" fill="#203c37">${/voltmeter/.test(id)?'V':/ammeter/.test(id)?'A':'0000'}</text>`;
     }else if(id==='sensor-diffuse'){
-      // Omron E3Z-D87 style diffuse sensor; M8 pin positions 1/2/3/4 align with BN/WH/BU/BK.
+      // E3Z-D87 style body with a classroom terminal rail replacing the original connector.
       const active=!!c._closed;
-      art=`<path d="M14 25h66l9 8v78H14z" fill="#23313c" stroke="#101820" stroke-width="2"/>
-        <path d="M14 25h66l9 8H23z" fill="#4d5c66" stroke="#71808a"/>
-        <rect x="18" y="31" width="62" height="75" rx="5" fill="#333d46" stroke="#77848d" stroke-width="2"/>
-        <rect x="24" y="43" width="50" height="47" rx="7" fill="#a70e21" stroke="#d14a55" stroke-width="2"/>
-        <rect x="28" y="47" width="42" height="39" rx="5" fill="${active?'#fa263f':'#8f1021'}" stroke="#ec6270"/>
-        <ellipse cx="49" cy="66" rx="12" ry="14" fill="#db1d36" stroke="#ff8290" stroke-width="2"/>
-        <circle cx="49" cy="66" r="6" fill="${active?'#fff0aa':'#b8dce6'}" opacity="${active?'.9':'.65'}"/>
-        <rect x="34" y="34" width="12" height="4" rx="2" fill="${active?'#39d98a':'#69757c'}"/>
-        <rect x="52" y="34" width="12" height="4" rx="2" fill="${active?'#f5a623':'#69757c'}"/>
-        <text x="49" y="100" text-anchor="middle" font-family="Arial,sans-serif" font-size="6" font-weight="bold" fill="#dce7ed">E3Z · DIFFUSE</text>
-        <path d="M18 106h62v8H18z" fill="#1d252c" stroke="#64727b"/>
-        <path d="M18 114v6m21-6v6m22-6v6m21-6v6" stroke-width="3" stroke-linecap="round" stroke="${active?'#50c78a':'#8c9aa3'}"/>
-        <circle cx="18" cy="114" r="3" fill="#8b542d" stroke="#d8b188"/><circle cx="39" cy="114" r="3" fill="#e7ebee" stroke="#9da8af"/><circle cx="61" cy="114" r="3" fill="#315f9f" stroke="#b3d4ff"/><circle cx="82" cy="114" r="3" fill="#252a2e" stroke="#b5bec4"/>
-        <text x="18" y="19" font-size="6" font-weight="bold" fill="#26343d">E3Z-D87 · PNP · M8</text>`;
+      art=`<g transform="translate(15 0) scale(.9 1.35)">
+        <path d="M14 27L59 14L86 27V105L62 120L14 111Z" fill="#252a2e" stroke="#0e1215" stroke-width="2"/>
+        <path d="M14 27L51 36V110L14 111Z" fill="#34383a" stroke="#0e1215"/>
+        <path d="M51 36L86 27V103L62 120L51 110Z" fill="#1b1f22" stroke="#0e1215"/>
+        <path d="M52 42L80 34V89L52 101Z" fill="#a90e20" stroke="#db4653" stroke-width="2"/>
+        <path d="M56 47L76 41V85L56 94Z" fill="${active?'#f62940':'#8b1021'}" stroke="#ef7180"/>
+        <ellipse cx="66" cy="58" rx="8" ry="11" fill="#d82036" stroke="#ff9aa4" stroke-width="2"/>
+        <ellipse cx="66" cy="78" rx="8" ry="10" fill="#b20d25" stroke="#f15a6d" stroke-width="2"/>
+        <circle cx="66" cy="58" r="3" fill="${active?'#fff4bd':'#d8e3e8'}" opacity=".8"/>
+        <circle cx="66" cy="78" r="3" fill="#e62a42" opacity=".9"/>
+        <path d="M27 24L54 16L75 24L48 33Z" fill="#11161a" stroke="#606a70"/>
+        <circle cx="48" cy="24" r="5" fill="#899197" stroke="#d2d8da"/><path d="M45 24h6m-3-3v6" stroke="#24292d" stroke-width="1.2"/>
+        <circle cx="64" cy="21" r="5" fill="#899197" stroke="#d2d8da"/><path d="M61 21h6m-3-3v6" stroke="#24292d" stroke-width="1.2"/>
+        <path d="M18 82l2 22m4-24l2 22m4-24l2 22m4-25l2 22" stroke="#15191c" stroke-width="2"/>
+        <circle cx="33" cy="48" r="8" fill="#111518" stroke="#737d82" stroke-width="2"/><circle cx="33" cy="48" r="4" fill="#20262a"/>
+        <circle cx="33" cy="101" r="8" fill="#111518" stroke="#737d82" stroke-width="2"/><circle cx="33" cy="101" r="4" fill="#20262a"/>
+        <rect x="55" y="29" width="8" height="3" rx="1.5" fill="${active?'#39d98a':'#59666c'}"/>
+        <rect x="67" y="26" width="8" height="3" rx="1.5" fill="${active?'#f5a623':'#59666c'}"/>
+      </g>
+      <path d="M12 145h96v20H12z" fill="#252b30" stroke="#6c777e" stroke-width="2"/>
+      <path d="M15 149h90v4H15z" fill="#4f5a61"/>
+      <path d="M20 164v26m26-26v26m28-26v26m26-26v26" stroke="#929da4" stroke-width="3"/>
+      <circle cx="20" cy="158" r="5" fill="#aa8058" stroke="#e0c7aa" stroke-width="2"/><circle cx="46" cy="158" r="5" fill="#dce2e6" stroke="#87939a" stroke-width="2"/><circle cx="74" cy="158" r="5" fill="#4b76ac" stroke="#b5d0ec" stroke-width="2"/><circle cx="100" cy="158" r="5" fill="#292d31" stroke="#b7c0c5" stroke-width="2"/>
+      <text x="20" y="147" text-anchor="middle" font-size="7" font-weight="bold" fill="#eff4f6">1</text><text x="46" y="147" text-anchor="middle" font-size="7" font-weight="bold" fill="#eff4f6">2</text><text x="74" y="147" text-anchor="middle" font-size="7" font-weight="bold" fill="#eff4f6">3</text><text x="100" y="147" text-anchor="middle" font-size="7" font-weight="bold" fill="#eff4f6">4</text>
+      <text x="15" y="12" font-size="7" font-weight="bold" fill="#26343d">E3Z-D87 · PNP</text>`;
     }else if(/sensor|knx-presence|knx-motion/.test(id)){
       art=box(14,25,w-28,h-50,'#416875')+`<circle cx="${cx}" cy="${cy}" r="18" fill="#1d303a" stroke="#9bc6d1" stroke-width="3"/><circle cx="${cx+11}" cy="${cy-21}" r="3" fill="${c._closed?'#4ade80':'#eab308'}"/>`;
     }else if(id==='panel-din-rail'){

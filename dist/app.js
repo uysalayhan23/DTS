@@ -464,10 +464,10 @@
   }
   function updateSensorProperties(c,d){
     const supported=Sensors.supported(d);$('#sensorSettings').hidden=!supported;if(!supported)return;
-    $('#sensorPrincipleHelp').textContent=d.laserDistanceSensor?'Kırmızı lazerin önündeki metal engeli sürükleyin. Ölçülen mesafe metre ve milimetre olarak güncellenir. Bu eğitim simülasyonudur; gerçek cihazın analog çıkış kalibrasyonu değildir.':d.reedSensor?'Kablosuz mıknatısı sürükleyin. Reed pasif kuru kontaktır; ayrı sensör beslemesi gerekmez. NO yakında kapanır, NC açılır. 10 mm varsayılan eğitim eşiğidir; ürünün ölçülmüş algılama mesafesi değildir.':'Hedefi sayfada tutup sürükleyin. İndüktif: metal; kapasitif: dolu hedefler; optik: opak malzeme / reflektör. Elektronik sensör çıkışı için besleme gerekir.';
-    const s=Sensors.settings(c,d);$('#propSensorTarget').value=s.target;$('#propSensorTarget').disabled=!!d.reedSensor;$('#propSensorRange').value=s.range;
+    $('#sensorPrincipleHelp').textContent=d.laserDistanceSensor?'Kırmızı lazerin önündeki metal engeli sürükleyin. Ölçülen mesafe metre ve milimetre olarak güncellenir. Bu eğitim simülasyonudur; gerçek cihazın analog çıkış kalibrasyonu değildir.':d.reedSensor?'Kablosuz mıknatısı sürükleyin. Reed pasif kuru kontaktır; ayrı sensör beslemesi gerekmez. NO yakında kapanır, NC açılır. 10 mm varsayılan eğitim eşiğidir; ürünün ölçülmüş algılama mesafesi değildir.':d.id==='sensor-diffuse'?'Sensörün önündeki plastik veya metal parçayı sürükleyin. Hedef türü sağdaki listeden seçilebilir; uygun mesafedeki parça PNP çıkışını etkinleştirir.':'Hedefi sayfada tutup sürükleyin. İndüktif: metal; kapasitif: dolu hedefler; optik: opak malzeme / reflektör. Elektronik sensör çıkışı için besleme gerekir.';
+    const s=Sensors.settings(c,d);$('#propSensorTarget').value=s.target;$('#propSensorTarget').disabled=!!d.reedSensor;$('#propSensorRange').max=d.sensorMaxRange||400;$('#propSensorRange').value=s.range;
     $('#propSensorFace').value=s.face;$('#propSensorAuto').checked=s.auto;
-    $('#propSensorDistance').max=Math.max(200,s.range*3,s.distance);$('#propSensorDistance').value=s.distance;
+    $('#propSensorDistance').max=Math.min(d.sensorMaxRange||(d.laserDistanceSensor?10000:1000),Math.max(200,s.range*3,s.distance));$('#propSensorDistance').value=s.distance;
     $('#propSensorAuto').disabled=s.target==='none';$('#propSensorDistance').disabled=s.target==='none';
     updateSensorReadout();
   }
@@ -1857,7 +1857,7 @@
   $('#propPotentiometer').addEventListener('change',e=>{const c=project.components.find(c=>c.id===selected);if(!c)return;if(!snapshot())return;c.potentiometer=Math.max(0,Math.min(100,Number(e.target.value)||0));projectChanged();});
   $('#propSensorTarget').innerHTML=Sensors.materials.map(([value,label])=>`<option value="${value}">${esc(label)}</option>`).join('');
   $('#propSensorTarget').onchange=e=>changeSensor(s=>{s.target=e.target.value;if(s.target==='none')s.auto=false});
-  $('#propSensorRange').onchange=e=>changeSensor(s=>{s.range=Math.max(.1,Math.min(400,Number(e.target.value)||.1))});
+  $('#propSensorRange').onchange=e=>changeSensor(s=>{const c=project.components.find(x=>x.id===selected),d=c&&byId[c.typeId];s.range=Math.max(.1,Math.min(d?.sensorMaxRange||400,Number(e.target.value)||.1))});
   $('#propSensorFace').onchange=e=>changeSensor(s=>{s.face=e.target.value});
   $('#propSensorAuto').onchange=e=>changeSensor(s=>{s.auto=e.target.checked;s.offset=0});
   let sensorSliderBefore=null;
