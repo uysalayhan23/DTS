@@ -42,15 +42,51 @@ function add(kind,x,y){
  const ports={switch:'8',router:'2',ap:'1',firewall:'5',modem:'2',nas:'1',server:'1',printer:'1',phone:'2',patch:'24',camera:'1'}[kind]||'1';
  const d={id:id(),kind,name:k[1]+'-'+n,x:x??100+(devices.length%4)*165,y:y??90+Math.floor(devices.length/4)*135,ip,mask:'255.255.255.0',gateway:kind==='router'||kind==='modem'||kind==='patch'?'':'192.168.1.1',ipMode:'static',dnsMode:'auto',dhcpMode:'off',wanIp:'',wanGateway:'',dns1:'',dns2:'',managementVlan:'1',model:'Generic '+k[1],switchMode:'managed',portSpeed:'auto',duplex:'auto',flowControl:'on',vlanId:'10',vlanName:'Ofis',vlanMode:'access',managementMode:'static',wanMode:'dhcp',wanMask:'255.255.255.0',routerMode:'router',lanName:'Yerel Ağ',leaseMinutes:'1440',serverStatus:'on',services:'DHCP · DNS',dhcpEnabled:false,dnsEnabled:true,fileEnabled:false,role:kind==='server'?'DHCP / DNS':k[0],ports,note:'',ssid:'Ofis-WiFi',wifiSecurity:'WPA2/WPA3',channel:'Auto',band:'2.4 + 5 GHz',poe:'Etkin',voiceVlan:'20',extension:'201',sipServer:'192.168.1.5',provider:'ISP',natEnabled:true,defaultPolicy:'Engelle',shares:'Paylaşılan',storageMode:'RAID 1',printProtocol:'IPP',panelPorts:'24',rackUnits:'1U',cameraStream:'1080p',nvr:'192.168.1.5'};devices.push(d);selected=d.id;selectedLink=-1;pushUndo(before);render();return d
 }
+function portChoices(d){
+ if(!d)return ['Eth1'];const count=Math.max(1,Math.min(48,parseInt(d.ports,10)||1));
+ if(d.kind==='switch')return Array.from({length:count},(_,i)=>'Gi0/'+(i+1));
+ if(d.kind==='router'||d.kind==='modem')return ['WAN',...Array.from({length:Math.max(1,count-1)},(_,i)=>'LAN'+(i+1))];
+ if(d.kind==='firewall')return ['WAN',...Array.from({length:Math.max(1,count-1)},(_,i)=>'LAN'+(i+1))];
+ if(d.kind==='patch')return Array.from({length:count},(_,i)=>'PP-'+String(i+1).padStart(2,'0'));
+ return Array.from({length:count},(_,i)=>'Eth'+(i+1));
+}
+function preferredPort(d,peer){
+ if(!d)return null;
+ if(d.kind==='router')return peer?.kind==='modem'||peer?.kind==='firewall'?'WAN':'LAN1';
+ if(d.kind==='firewall')return peer?.kind==='modem'?'WAN':'LAN1';
+ if(d.kind==='modem')return 'LAN1';
+ return null;
+}
+function nextFreePort(deviceId,peerId){
+ const d=devices.find(x=>x.id===deviceId),peer=devices.find(x=>x.id===peerId);if(!d)return 'Eth1';const used=new Set();
+ links.forEach(l=>{if(l.a===deviceId&&l.aPort)used.add(l.aPort);if(l.b===deviceId&&l.bPort)used.add(l.bPort)});
+ const options=portChoices(d),preferred=preferredPort(d,peer);if(preferred&&options.includes(preferred)&&!used.has(preferred))return preferred;
+ return options.find(p=>!used.has(p))||options[0]||'Eth1';
+}
+function normalizeLinkMetadata(){
+ links.forEach(l=>{const a=devices.find(d=>d.id===l.a),b=devices.find(d=>d.id===l.b);if(!l.aPort)l.aPort=nextFreePort(l.a,l.b);if(!l.bPort)l.bPort=nextFreePort(l.b,l.a);if(a?.kind==='switch'&&!l.aVlan)l.aVlan=String(a.vlanId||'1');if(b?.kind==='switch'&&!l.bVlan)l.bVlan=String(b.vlanId||'1')});
+}
+function linkEndpointLabel(l,side,d){const p=l[side+'Port']||'Port';return d?.kind==='switch'?p+' · VLAN '+(l[side+'Vlan']||d.vlanId||'1'):p}
+function linkLabelSvg(x,y,label){const width=Math.max(42,Math.min(112,label.length*5.8+12));return '<g class="net-link-label"><rect x="'+(x-width/2)+'" y="'+(y-9)+'" width="'+width+'" height="17" rx="4"/><text x="'+x+'" y="'+(y+3)+'" text-anchor="middle">'+esc(label)+'</text></g>'}
+function renderCableProperties(index){
+ const l=links[index];if(!l){props.innerHTML='<div class="network-empty"><b>Kablo bulunamadı</b></div>';return}
+ const a=devices.find(d=>d.id===l.a),b=devices.find(d=>d.id===l.b);if(!a||!b)return;
+ const portField=(side,d)=>{const key=side+'Port',opts=portChoices(d),current=l[key]||opts[0];if(!opts.includes(current))opts.unshift(current);return '<label>'+esc(d.name)+' · Port<select data-link-field="'+key+'">'+opts.map(p=>'<option value="'+esc(p)+'" '+(p===current?'selected':'')+'>'+esc(p)+'</option>').join('')+'</select></label>'};
+ const vlanField=(side,d)=>d.kind==='switch'?'<label>'+esc(d.name)+' · VLAN ID<input type="number" min="1" max="4094" step="1" data-link-field="'+side+'Vlan" value="'+esc(l[side+'Vlan']||d.vlanId||'1')+'"></label>':'';
+ props.innerHTML='<div class="net-props-head"><div><small>AĞ BAĞLANTISI · KABLO</small><b>'+esc(a.name)+' ↔ '+esc(b.name)+'</b></div><button type="button" data-net-close aria-label="Bağlantı panelini kapat">×</button></div><p class="net-link-help">Kablo uçlarındaki portları seç. Switch bağlantılarında VLAN ID’yi de ayarlayabilirsin.</p>'+portField('a',a)+vlanField('a',a)+portField('b',b)+vlanField('b',b)+'<p class="net-link-help">Port adları ve switch VLAN bilgisi çizimde bağlantının yanında görünür.</p>';
+ props.querySelectorAll('[data-link-field]').forEach(el=>el.addEventListener('change',()=>{const before=historySnapshot();l[el.dataset.linkField]=el.value;pushUndo(before);render()}));
+ page.classList.remove('dialog-open','device-dialog-switch','device-dialog-router','device-dialog-server','device-dialog-pc');
+}
 function render(){
  const rect=canvas.getBoundingClientRect(),w=Math.max(720,rect.width||900),h=Math.max(450,rect.height||520),vw=w/zoom,vh=h/zoom;canvas.setAttribute('viewBox',((w-vw)/2)+' '+((h-vh)/2)+' '+vw+' '+vh);const zoomLabel=root.querySelector('#networkZoom');if(zoomLabel)zoomLabel.textContent=Math.round(zoom*100)+'%';
- const byId=new Map(devices.map(d=>[d.id,d]));
+ const byId=new Map(devices.map(d=>[d.id,d]));normalizeLinkMetadata();
  const lines=links.map((l,i)=>{const a=byId.get(l.a),b=byId.get(l.b),x1=a?.x+62,y1=a?.y+52,x2=b?.x+62,y2=b?.y+52;return a&&b?'<g class="net-link-group '+(i===selectedLink?'selected':'')+'" data-link-index="'+i+'"><line class="net-link-hit" x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'"/><line class="net-link" x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'"/><circle class="net-link-dot" cx="'+x1+'" cy="'+y1+'" r="3"/><circle class="net-link-dot" cx="'+x2+'" cy="'+y2+'" r="3"/></g>':''}).join('');
+ const labels=links.map((l,i)=>{const a=byId.get(l.a),b=byId.get(l.b);if(!a||!b)return '';const x1=a.x+62,y1=a.y+52,x2=b.x+62,y2=b.y+52,mx=(x1+x2)/2,my=(y1+y2)/2,offset=(i%2)*8;return linkLabelSvg(mx,my-10-offset,linkEndpointLabel(l,'a',a))+linkLabelSvg(mx,my+11+offset,linkEndpointLabel(l,'b',b))}).join('');
  const nodes=devices.map(d=>{const k=kinds[d.kind],sx=(k[4]%3)*(1024/3),sy=Math.floor(k[4]/3)*256;return '<g class="net-node '+(d.id===selected?'selected':'')+(connecting?' connect-ready':'')+'" data-node="'+d.id+'" transform="translate('+d.x+' '+d.y+')"><rect class="net-device" width="124" height="104" rx="7" fill="'+k[2]+'"/><svg class="net-product-image" x="8" y="2" width="108" height="76" viewBox="'+sx+' '+sy+' 341.333 256" preserveAspectRatio="xMidYMid meet"><image href="assets/network-devices-atlas.png?rev=20261220-network-device-cgi1" x="0" y="0" width="1024" height="1024"/></svg><text class="net-device-name" x="62" y="89" text-anchor="middle">'+esc(d.name)+'</text><text class="net-device-ip" x="62" y="100" text-anchor="middle">'+esc(d.ip||'IP yok · pasif ekipman')+'</text></g>'}).join('');
- canvas.innerHTML='<g class="net-links">'+lines+'</g><g class="net-nodes">'+nodes+'</g>';
- canvas.querySelectorAll('.net-link-group').forEach(g=>g.addEventListener('contextmenu',e=>{e.preventDefault();e.stopPropagation();selectedLink=Number(g.dataset.linkIndex);selected=null;openLinkContextMenu(selectedLink,e.clientX,e.clientY)}));
+ canvas.innerHTML='<g class="net-links">'+lines+'</g><g class="net-nodes">'+nodes+'</g><g class="net-labels">'+labels+'</g>';
+ canvas.querySelectorAll('.net-link-group').forEach(g=>g.addEventListener('contextmenu',e=>{e.preventDefault();e.stopPropagation();selectedLink=Number(g.dataset.linkIndex);selected=null;render();openLinkContextMenu(selectedLink,e.clientX,e.clientY)}));
  canvas.querySelectorAll('.net-node').forEach(g=>{g.addEventListener('contextmenu',e=>{e.preventDefault();e.stopPropagation();const d=devices.find(x=>x.id===g.dataset.node);if(!d)return;selected=d.id;selectedLink=-1;dialogOpen=false;render();openContextMenu(d,e.clientX,e.clientY)});g.addEventListener('pointerdown',e=>{if(e.button!==0||connecting)return;const d=devices.find(x=>x.id===g.dataset.node);if(!d)return;selected=d.id;const p=canvas.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const pt=p.matrixTransform(canvas.getScreenCTM().inverse());drag={id:d.id,dx:pt.x-d.x,dy:pt.y-d.y,startX:e.clientX,startY:e.clientY,moved:false,before:historySnapshot()};try{canvas.setPointerCapture(e.pointerId)}catch{}e.preventDefault()});});
- if(selected&&byId.has(selected))renderProperties(byId.get(selected));else{props.innerHTML='<div class="network-empty"><b>Cihaz özellikleri</b><p>Düzenlemek için çalışma alanında bir cihaz seç.</p></div>';page.classList.remove('dialog-open','device-dialog-switch','device-dialog-router','device-dialog-server','device-dialog-pc')}
+ if(selected&&byId.has(selected))renderProperties(byId.get(selected));else if(selectedLink>=0&&selectedLink<links.length)renderCableProperties(selectedLink);else{props.innerHTML='<div class="network-empty"><b>Cihaz / bağlantı özellikleri</b><p>Ayarları görmek için cihazı veya kablo bağlantısını seç.</p></div>';page.classList.remove('dialog-open','device-dialog-switch','device-dialog-router','device-dialog-server','device-dialog-pc')}
 }
 function renderProperties(d){
  const escAttr=esc;
@@ -132,7 +168,7 @@ canvas.addEventListener('dragover',e=>e.preventDefault());
 canvas.addEventListener('drop',e=>{e.preventDefault();const kind=e.dataTransfer.getData('text/plain');if(!kinds[kind])return;const p=canvas.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const pt=p.matrixTransform(canvas.getScreenCTM().inverse());dialogOpen=false;const d=add(kind,Math.max(4,pt.x-62),Math.max(4,pt.y-52));if(d)status.textContent=kinds[kind][0]+' çalışma alanına eklendi.'});
 canvas.addEventListener('pointermove',e=>{if(!drag)return;if(!drag.moved&&Math.hypot(e.clientX-drag.startX,e.clientY-drag.startY)<5)return;drag.moved=true;const p=canvas.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const pt=p.matrixTransform(canvas.getScreenCTM().inverse()),d=devices.find(x=>x.id===drag.id);if(!d)return;d.x=Math.max(4,pt.x-drag.dx);d.y=Math.max(4,pt.y-drag.dy);render()});
 canvas.addEventListener('pointerup',()=>{if(!drag)return;const gesture=drag;drag=null;if(gesture.moved){pushUndo(gesture.before);suppressClick=true;render();return}if(connecting){suppressClick=false;return}suppressClick=true;selected=gesture.id;dialogOpen=false;render()});
-canvas.addEventListener('click',e=>{if(suppressClick){suppressClick=false;e.stopPropagation();return}const cable=e.target.closest?.('[data-link-index]');if(cable){e.stopPropagation();if(!connecting){selected=null;selectedLink=Number(cable.dataset.linkIndex);dialogOpen=false;status.textContent='Kablo seçildi. Delete ile sil veya sağ tıkla.';render()}return}const g=e.target.closest?.('[data-node]');if(!g)return;e.stopPropagation();if(!connecting){selected=g.dataset.node;selectedLink=-1;dialogOpen=false;render();return}const id=g.dataset.node,d=devices.find(x=>x.id===id);selected=id;if(!connectFrom){connectFrom=id;status.textContent=d.name+' seçildi. Şimdi bağlanacak ikinci cihazı seç.'}else if(connectFrom!==id){if(!links.some(l=>(l.a===connectFrom&&l.b===id)||(l.b===connectFrom&&l.a===id))){const before=historySnapshot();links.push({a:connectFrom,b:id});pushUndo(before)}connectFrom=null;connecting=false;root.querySelector('[data-network-connect]').setAttribute('aria-pressed','false');status.textContent='Bağlantı eklendi.'}render()});
+canvas.addEventListener('click',e=>{if(suppressClick){suppressClick=false;e.stopPropagation();return}const cable=e.target.closest?.('[data-link-index]');if(cable){e.stopPropagation();if(!connecting){selected=null;selectedLink=Number(cable.dataset.linkIndex);dialogOpen=false;status.textContent='Kablo seçildi. Delete ile sil veya sağ tıkla.';render()}return}const g=e.target.closest?.('[data-node]');if(!g)return;e.stopPropagation();if(!connecting){selected=g.dataset.node;selectedLink=-1;dialogOpen=false;render();return}const id=g.dataset.node,d=devices.find(x=>x.id===id);selected=id;if(!connectFrom){connectFrom=id;status.textContent=d.name+' seçildi. Şimdi bağlanacak ikinci cihazı seç.'}else if(connectFrom!==id){if(!links.some(l=>(l.a===connectFrom&&l.b===id)||(l.b===connectFrom&&l.a===id))){const before=historySnapshot();links.push({a:connectFrom,b:id});normalizeLinkMetadata();pushUndo(before)}connectFrom=null;connecting=false;root.querySelector('[data-network-connect]').setAttribute('aria-pressed','false');status.textContent='Bağlantı eklendi.'}render()});
 function show(){
  root.body.classList.add('dashboard-open');homeParts.forEach(sel=>{const el=dashboard.querySelector(sel);if(el)el.hidden=true});page.hidden=false;dashboard.scrollTop=0;render();
 }
@@ -168,8 +204,8 @@ function check(){
    }
   }
  });
- links.forEach(l=>{if(!byId.has(l.a)||!byId.has(l.b))errors.push('Bir bağlantının cihazı bulunamadı.')});
- status.textContent=errors.length?'Denetim: '+errors.join(' '):'Denetim tamam: '+devices.length+' cihaz, '+links.length+' bağlantı. IP, alt ağ, DHCP ve ağ geçidi denetimleri geçti.';
+ const usedPorts=new Map();links.forEach(l=>{for(const side of ['a','b']){const d=byId.get(l[side]),port=l[side+'Port'];if(!d){errors.push('Bir bağlantının cihazı bulunamadı.');continue}if(!portChoices(d).includes(port))errors.push(d.name+': '+(port||'Port')+' geçerli arayüz değil.');const key=d.id+'|'+port;if(usedPorts.has(key))errors.push(d.name+' '+port+' arayüzüne birden fazla kablo bağlanmış.');else usedPorts.set(key,true);if(d.kind==='switch'){const vlan=Number(l[side+'Vlan']);if(!Number.isInteger(vlan)||vlan<1||vlan>4094)errors.push(d.name+' '+port+': VLAN ID 1–4094 arasında olmalı.')}}});
+ status.textContent=errors.length?'Denetim: '+errors.join(' '):'Denetim tamam: '+devices.length+' cihaz, '+links.length+' bağlantı. IP, alt ağ, DHCP, port ve VLAN denetimleri geçti.';
  status.classList.toggle('has-errors',!!errors.length);
 }
 function validIp(v){if(!/^\d{1,3}(\.\d{1,3}){3}$/.test(v||''))return false;return v.split('.').every(n=>+n>=0&&+n<=255)}
