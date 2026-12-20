@@ -128,16 +128,16 @@
     const position=Math.max(0,Math.min(4095,Math.round(Number(c.encoderPosition??angle/360*4096))));
     const gray=position^(position>>1),word=gray.toString(2).padStart(12,'0');
     const powered=c._active===true,clock=c._ssiClock?1:0,data=c._ssiDataBit;
-    const readout=powered?'POS '+String(position).padStart(4,'0')+' · SSI '+word+' · CLK '+clock+' · D '+(data==null?'—':data):(position?'POS '+String(position).padStart(4,'0')+' · BESLEME YOK':'BESLEME YOK · POS 0000');
-    const fs=Math.max(5,Math.min(7,w*.068));
-    return '<g class="material-layer absolute-encoder-material" data-material="encoder-absolute" aria-label="Mutlak enkoder, döndürülebilir mil ve SSI terminal adları">'+
-      '<image href="assets/products/absolute-encoder-reference.png" x="2" y="2" width="'+(w-4)+'" height="'+(w-4)*2/3+'" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Altı vidalı bağlantı terminali bulunan temsilî mutlak enkoder"/>'+
+    const status=powered?'CLK '+clock+' · D+ '+(data==null?'—':data)+' · D− '+(data==null?'—':1-data):'BESLEME YOK';
+    const labels=[['+',17.5],['−',21],['CLK+',24.5],['CLK−',28],['D+',31.5],['D−',35]];
+    const terminalLabels=labels.map(([name,x])=>'<text x="'+x+'" y="28" transform="rotate(-90 '+x+' 28)" text-anchor="middle" font-size="4.2" font-weight="900" fill="#fff" stroke="#14222a" stroke-width=".8" paint-order="stroke">'+name+'</text>').join('');
+    return '<g class="material-layer absolute-encoder-material" data-material="encoder-absolute" aria-label="Mutlak enkoder; altı bağlantı noktası doğrudan görseldeki vida terminallerine hizalı">'+
+      '<image href="assets/products/absolute-encoder-reference.png" x="2" y="2" width="'+(w-4)+'" height="'+(w-4)*2/3+'" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Altı vidalı terminali olan endüstriyel mutlak enkoder"/>'+
+      terminalLabels+
       '<g data-encoder-knob="ssi" role="slider" tabindex="0" aria-label="Enkoder milini sürükleyerek döndürün" style="cursor:grab" transform="rotate('+angle+' 72 34)"><circle cx="72" cy="34" r="5.5" fill="#dae2e5" fill-opacity=".58" stroke="#23323a" stroke-width="1.2"/><path d="M72 29.5V33" stroke="#14242d" stroke-width="1.6" stroke-linecap="round"/></g>'+
-      '<rect x="3" y="'+(h*.57)+'" width="'+(w-6)+'" height="'+(h*.40)+'" rx="4" fill="#edf3f6" stroke="#71818a" stroke-width="1"/>'+
-      '<text x="'+(w*.08)+'" y="'+(h*.66)+'" font-size="'+fs+'" font-weight="700" fill="#52616a">BESLEME</text><text x="'+(w*.42)+'" y="'+(h*.66)+'" text-anchor="middle" font-size="'+fs+'" font-weight="800" fill="#172b36">+</text><text x="'+(w*.76)+'" y="'+(h*.66)+'" text-anchor="middle" font-size="'+fs+'" font-weight="800" fill="#172b36">−</text>'+
-      '<text x="'+(w*.08)+'" y="'+(h*.76)+'" font-size="'+fs+'" font-weight="700" fill="#52616a">SSI SAAT</text><text x="'+(w*.42)+'" y="'+(h*.76)+'" text-anchor="middle" font-size="'+fs+'" font-weight="800" fill="#172b36">CLK+</text><text x="'+(w*.76)+'" y="'+(h*.76)+'" text-anchor="middle" font-size="'+fs+'" font-weight="800" fill="#172b36">CLK−</text>'+
-      '<text x="'+(w*.08)+'" y="'+(h*.86)+'" font-size="'+fs+'" font-weight="700" fill="#52616a">SSI VERİ</text><text x="'+(w*.42)+'" y="'+(h*.86)+'" text-anchor="middle" font-size="'+fs+'" font-weight="800" fill="#172b36">D+</text><text x="'+(w*.76)+'" y="'+(h*.86)+'" text-anchor="middle" font-size="'+fs+'" font-weight="800" fill="#172b36">D−</text>'+
-      '<text x="'+(w/2)+'" y="'+(h*.95)+'" text-anchor="middle" font-size="'+Math.max(4.4,Math.min(5.6,w*.055))+'" font-weight="800" fill="'+(powered?'#087b55':'#7a4d16')+'">'+readout+'</text>'+
+      '<rect x="5" y="'+(h-23)+'" width="'+(w-10)+'" height="20" rx="3" fill="#edf3f6" stroke="#71818a" stroke-width=".8"/>'+
+      '<text x="'+(w/2)+'" y="'+(h-14)+'" text-anchor="middle" font-size="4.9" font-weight="800" fill="#203642">POS '+String(position).padStart(4,'0')+' · GRAY '+word+'</text>'+
+      '<text x="'+(w/2)+'" y="'+(h-6)+'" text-anchor="middle" font-size="5" font-weight="800" fill="'+(powered?'#087b55':'#7a4d16')+'">'+status+'</text>'+
       '</g>';
   }
   function baseMarkup(d,c={}){
