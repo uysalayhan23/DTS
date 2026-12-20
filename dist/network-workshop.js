@@ -28,7 +28,9 @@ function renderProperties(d){
  props.querySelector('[data-net-delete]').onclick=()=>{devices=devices.filter(x=>x.id!==d.id);links=links.filter(l=>l.a!==d.id&&l.b!==d.id);selected=null;render()};
 }
 function renderNodesOnly(){const d=devices.find(x=>x.id===selected);if(!d)return;const g=canvas.querySelector('[data-node="'+d.id+'"]');if(g){g.querySelector('.net-device-name').textContent=d.name;g.querySelector('.net-device-ip').textContent=d.ip||'IP yapılandırılmadı'}}
-canvas.addEventListener('pointermove',e=>{if(!drag)return;const p=canvas.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const pt=p.matrixTransform(canvas.getScreenCTM().inverse()),d=devices.find(x=>x.id===drag.id);if(!d)return;d.x=Math.max(4,pt.x-drag.dx);d.y=Math.max(4,pt.y-drag.dy);drag.moved=true;render()});\ncanvas.addEventListener('pointerup',()=>{if(drag?.moved)suppressClick=true;drag=null});\nfunction show(){
+canvas.addEventListener('pointermove',e=>{if(!drag)return;const p=canvas.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const pt=p.matrixTransform(canvas.getScreenCTM().inverse()),d=devices.find(x=>x.id===drag.id);if(!d)return;d.x=Math.max(4,pt.x-drag.dx);d.y=Math.max(4,pt.y-drag.dy);drag.moved=true;render()});
+canvas.addEventListener('pointerup',()=>{if(drag?.moved)suppressClick=true;drag=null});
+function show(){
  root.body.classList.add('dashboard-open');homeParts.forEach(sel=>{const el=dashboard.querySelector(sel);if(el)el.hidden=true});page.hidden=false;dashboard.scrollTop=0;render();
 }
 function hide(){page.hidden=true;homeParts.forEach(sel=>{const el=dashboard.querySelector(sel);if(el)el.hidden=false});dashboard.scrollTop=0}
