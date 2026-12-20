@@ -48,6 +48,12 @@
   async function publishOpen(operation,ticket,prepared){
     if(!claimOpen(operation,ticket))return false;
     prepared.assertCurrent?.();
+    // Network projects use the same .odsdevre store and dashboard folder, then
+    // open in their own workshop instead of the electrical circuit editor.
+    if(prepared.project?.workspaceMode==='network'&&window.DTSNetworkWorkshop){
+      await prepared.bind?.();prepared.assertCurrent?.();
+      return !!window.DTSNetworkWorkshop.openProject(prepared.project);
+    }
     // Load and start binding in the same JS turn. No stale read may publish a
     // handle; keep the exclusive guard until persistent binding has settled.
     load(prepared.project);
@@ -66,7 +72,7 @@
   }
   function templateUI(){const p=protectedProject();document.body.classList.toggle('protected-example',p);$('#exampleProtection').hidden=!p;$('#sheetName').textContent=E.getProject().name+(p?' · Salt okunur':'')}
   function restoreExample(){if(!protectedProject()||!templateOriginal||templateOriginal.defaultTemplate.id!==E.getProject().defaultTemplate.id)return;const p=E.getProject(),base=Projects.clean(templateOriginal);for(const key of Object.keys(p))delete p[key];Object.assign(p,base)}
-  const modeName=id=>W.modes.find(([key])=>key===W.normalize(id))?.[1];
+  const modeName=id=>id==='network'?'Ağ Yapılandırma Atölyesi':W.modes.find(([key])=>key===W.normalize(id))?.[1];
   function showEditor(){isHome=false;templateUI();$('#dashboard').hidden=true;document.body.classList.remove('dashboard-open');document.querySelector('.topbar').inert=false;document.querySelector('.app-shell').inert=false;E.modeUI();if(document.querySelector('#componentLibrary')?.dataset.catalogReady!=='1')E.renderLibrary();if(E.needsInitialScene)E.render();if(E.getProject().workspaceMode==='panel')window.DTSPanelEditor.fit()}
   function markDirty(){if(!isHome&&!protectedProject()&&!E.getProject().tutorialLesson)fileDirty=true}
   function markClean(){fileDirty=false}
@@ -110,7 +116,7 @@
     if(scan.warnings?.length){const warn=document.createElement('span');warn.textContent=(scan.permissionNeeded?' · ':'')+'Açılamayan dosyalar: '+scan.warnings.join(' · ');notice.appendChild(warn)}
     const diskIds=new Set(diskEntries.map(e=>e.project.projectId).filter(id=>id!==undefined&&id!==null&&id!=='').map(String)),drafts=store.list().filter(p=>!diskIds.has(String(p.id)));
     const date=value=>{const d=new Date(value);return Number.isNaN(d.getTime())?'':d.toLocaleDateString('tr-TR',{day:'2-digit',month:'short',year:'numeric'})};
-    const card=(p,key,source)=>`<button class="project-card" data-project-key="${esc(key)}" data-project-source="${source}"><span class="project-mode ${W.normalize(p.workspaceMode)}">${p.workspaceMode==='panel'?'▤':p.workspaceMode==='building'?'⌂':p.workspaceMode==='arduino'?'⌘':'⌁'}</span><span class="project-card-text"><strong>${esc(p.name||'Adsız proje')}</strong><span>${esc(modeName(p.workspaceMode))}</span><small>${source==='disk'?'Klasör dosyası':'Tarayıcı taslağı'} · ${esc(date(p.updatedAt))}</small></span><b>↗</b></button>`;
+    const card=(p,key,source)=>`<button class="project-card" data-project-key="${esc(key)}" data-project-source="${source}"><span class="project-mode ${p.workspaceMode==='network'?'network':W.normalize(p.workspaceMode)}">${p.workspaceMode==='panel'?'▤':p.workspaceMode==='building'?'⌂':p.workspaceMode==='arduino'?'⌘':'⌁'}</span><span class="project-card-text"><strong>${esc(p.name||'Adsız proje')}</strong><span>${esc(modeName(p.workspaceMode))}</span><small>${source==='disk'?'Klasör dosyası':'Tarayıcı taslağı'} · ${esc(date(p.updatedAt))}</small></span><b>↗</b></button>`;
     $('#projectCards').innerHTML=diskEntries.map(e=>card(e.project,e.key,'disk')).join('')+drafts.map(p=>card(p,p.id,'draft')).join('')||'<div class="projects-empty">Henüz proje yok. Yukarıdan bir tasarım alanı seçerek ilk projeni oluştur.</div>';
     for(const b of document.querySelectorAll('[data-project-key]'))b.onclick=async()=>{
       const operation=beginFileOperation('read');if(!operation)return;
