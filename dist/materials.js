@@ -145,8 +145,8 @@
     const w=Number(d.w)||80,h=Number(d.h)||100,iw=w-4,ih=Math.min(h-6,iw*2/3),ix=(w-iw)/2,iy=(h-ih)/2,cx=w/2+1;
     return '<g class="material-layer ac-voltage-source-material" data-material="supply-ac-symbol" aria-label="Alternatif gerilim kaynağı; L ve N bağlantıları görsel terminallerinde">'+
       '<image href="assets/products/ac-voltage-source-reference.png" x="'+ix+'" y="'+iy+'" width="'+iw+'" height="'+ih+'" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Sinüs dalgalı AC kaynak modülü, üst ve alt vida terminalleri"/>'+
-      '<text x="'+cx+'" y="'+(iy+ih*.16)+'" text-anchor="middle" font-size="5.5" font-weight="900" fill="#fff" stroke="#18252d" stroke-width="1.1" paint-order="stroke">L</text>'+
-      '<text x="'+cx+'" y="'+(iy+ih*.91)+'" text-anchor="middle" font-size="5.5" font-weight="900" fill="#fff" stroke="#18252d" stroke-width="1.1" paint-order="stroke">N</text>'+
+      '<g class="ac-source-terminal-name" data-terminal-name="L"><rect x="'+(cx+7)+'" y="'+(iy+ih*.16-5)+'" width="12" height="9" rx="2" fill="#f6fbfd" stroke="#526874" stroke-width=".8"/><text x="'+(cx+13)+'" y="'+(iy+ih*.16+1.5)+'" text-anchor="middle" font-size="6" font-weight="900" fill="#17303d">L</text></g>'+
+      '<g class="ac-source-terminal-name" data-terminal-name="N"><rect x="'+(cx+7)+'" y="'+(iy+ih*.91-5)+'" width="12" height="9" rx="2" fill="#f6fbfd" stroke="#526874" stroke-width=".8"/><text x="'+(cx+13)+'" y="'+(iy+ih*.91+1.5)+'" text-anchor="middle" font-size="6" font-weight="900" fill="#17303d">N</text></g>'+
       '</g>';
   }
   function baseMarkup(d,c={}){
