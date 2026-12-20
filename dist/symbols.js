@@ -43,6 +43,13 @@
       ];
       d.pins=pins.map((p,i)=>({id:p[0],label:p[1],x:x[i],y:37.5,side:'left',pinNumber:i+1,signalLabel:'Terminal '+(i+1)+' · '+p[2]}));
     }
+    if(d.id==='supply-ac-symbol'){
+      d._verticalTransform=false;d.w=80;d.h=100;d.preservePinGeometry=true;d.hideMaterialPinLabels=true;
+      d.pins=[
+        {id:'L',label:'L',x:41,y:31,side:'top',pinNumber:1,signalLabel:'L · Alternatif gerilim kaynağı terminali'},
+        {id:'N',label:'N',x:41,y:69,side:'bottom',pinNumber:2,signalLabel:'N · Alternatif gerilim kaynağı terminali'}
+      ];
+    }
   });
   return lib;
   }
@@ -163,9 +170,9 @@
       const anchor=side==='right'?'end':'start';
       const pending=options.pending?.c===c.id&&options.pending?.p===p.id;
       const line=c._terminalLines?.[p.id],inherited=line?.freeColor?null:line;
-      const photoScrew=material&&(d.laser||d.id==='encoder-absolute');
+      const photoScrew=material&&(d.laser||d.id==='encoder-absolute'||d.id==='supply-ac-symbol');
       const terminalArt=material?(photoScrew||v20Photo?'':(d.arduinoOnly||d.portStyle==='hole'?'<circle class="arduino-terminal-socket" cx="'+pos.x+'" cy="'+pos.y+'" r="'+(d.portStyle==='hole'?3.5:4.5)+'"/>':Materials.screw(pos.x-4,pos.y-4,8))):'';
-      const portR=d.id==='encoder-absolute'?1.8:photoScrew?3.8:v20Photo?2.6:4,hitR=d.id==='encoder-absolute'?2.1:photoScrew?5.5:v20Photo?7:9;
+      const portR=d.id==='encoder-absolute'?1.8:d.id==='supply-ac-symbol'?2.2:photoScrew?3.8:v20Photo?2.6:4,hitR=d.id==='encoder-absolute'?2.1:photoScrew?5.5:v20Photo?7:9;
       const portStyle=photoScrew&&!inherited&&!pending&&!c._hot?.includes(p.id)?' style="fill:transparent;stroke:transparent"':inherited?' style="stroke:'+esc(inherited.color)+'"':v20Photo?' style="fill:rgba(255,255,255,.58);stroke:#2f3b45;stroke-width:.8"':'';
       pins+='<g data-port="'+esc(p.id)+'"'+(inherited?' data-line-role="'+esc(inherited.role)+'"':'')+' class="port-group'+(v20Photo?' v20-photo-port-group':'')+'"><title>'+esc((p.signalLabel||p.label)+(inherited?' · '+inherited.role+' · '+inherited.size:''))+'</title><circle class="port-hit" cx="'+pos.x+'" cy="'+pos.y+'" r="'+hitR+'"/>'+terminalArt +'<circle class="port '+(pending?'pending ':'')+(c._hot?.includes(p.id)?'energized':'')+(v20Photo?' v20-photo-port':'')+'" cx="'+pos.x+'" cy="'+pos.y+'" r="'+portR+'"'+portStyle+'/></g>';
       let physicalLabel=material&&p.labelOffset?rotatedPoint({x:p.x+p.labelOffset.x,y:p.y+p.labelOffset.y},d,rotation,c):{x,y},labelAnchor=material&&p.labelOffset?(p.labelAnchor||'middle'):anchor,labelText=material?(c.physicalLabels?.[p.id]||Components.pinLabel(c,d,p)):Norms.pinLabel(c,d,p,norm),labelStyle=[inherited?'fill:'+inherited.color:'',material&&p.labelSize?'font-size:'+p.labelSize+'px':''].filter(Boolean).join(';');
@@ -196,7 +203,7 @@
         else if(v20Lower.has(p.id))physicalLabel={x:pos.x,y:Math.min(d.h-3,pos.y+9)},labelStyle='font-size:4.15px';
         else if(v20Output.has(p.id))physicalLabel={x:pos.x,y:Math.min(d.h-2,pos.y+9)},labelStyle='font-size:5px';
       }
-      const hidePinLabel=d.hidePinLabels||(material&&(d.hideMaterialPinLabels||d.id==='encoder-absolute'))||(!material&&d.hideSymbolPinLabels);
+      const hidePinLabel=d.hidePinLabels||(material&&(d.hideMaterialPinLabels||d.id==='encoder-absolute'||d.id==='supply-ac-symbol'))||(!material&&d.hideSymbolPinLabels);
       if(!hidePinLabel)annotations+=label('pin:'+p.id,labelText,physicalLabel,'port-label',labelAnchor,false,labelStyle);
     }
     const ref=c.ref||referencePrefix(d)+'1';

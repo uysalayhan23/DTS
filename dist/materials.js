@@ -18,6 +18,7 @@
     'meter-a':'panel-meter','meter-v':'panel-meter','meter-ohm':'panel-meter',resistor:'power-resistor',potentiometer:'rotary-selector',capacitor:'capacitor',diode:'power-diode',rectifier:'bridge-rectifier',reactor:'reactor',
     softstarter:'vfd',vfd:'vfd','plc-io':'plc-io','device-box':'electronic-enclosure',generic:'electronic-enclosure',arrow:'electronic-enclosure'
   };
+  assets['ac-voltage-source-reference']={file:'assets/products/ac-voltage-source-reference.png',atlasWidth:1536,atlasHeight:1024,bounds:{x:0,y:0,width:1536,height:1024},match:'representative',model:'Markasız eğitim amaçlı AC gerilim kaynağı',source:'DTS için oluşturulmuş temsilî CGI; üretici/model belirtilmemiş'};
   assets['encoder-absolute-reference']={file:'assets/products/absolute-encoder-reference.png',atlasWidth:1536,atlasHeight:1024,bounds:{x:0,y:0,width:1536,height:1024},match:'representative',model:'Markasız endüstriyel mutlak enkoder · SSI',source:'DTS için oluşturulmuş temsilî CGI; üretici/model belirtilmemiş'};
   assets['sensor-laser-distance']={file:'assets/products/b6-approved.png',atlasWidth:1254,atlasHeight:1254,
     bounds:{x:366,y:118,width:572,height:889},match:'representative',model:'DT50-N2113',source:'Onaylı B6 eğitim görseli'};
@@ -140,8 +141,17 @@
       '<text x="'+(w/2)+'" y="'+(h-6)+'" text-anchor="middle" font-size="5" font-weight="800" fill="'+(powered?'#087b55':'#7a4d16')+'">'+status+'</text>'+
       '</g>';
   }
+  function acVoltageSourceMarkup(d){
+    const w=Number(d.w)||80,h=Number(d.h)||100,iw=w-4,ih=Math.min(h-6,iw*2/3),ix=(w-iw)/2,iy=(h-ih)/2,cx=w/2+1;
+    return '<g class="material-layer ac-voltage-source-material" data-material="supply-ac-symbol" aria-label="Alternatif gerilim kaynağı; L ve N bağlantıları görsel terminallerinde">'+
+      '<image href="assets/products/ac-voltage-source-reference.png" x="'+ix+'" y="'+iy+'" width="'+iw+'" height="'+ih+'" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Sinüs dalgalı AC kaynak modülü, üst ve alt vida terminalleri"/>'+
+      '<text x="'+cx+'" y="'+(iy+ih*.16)+'" text-anchor="middle" font-size="5.5" font-weight="900" fill="#fff" stroke="#18252d" stroke-width="1.1" paint-order="stroke">L</text>'+
+      '<text x="'+cx+'" y="'+(iy+ih*.91)+'" text-anchor="middle" font-size="5.5" font-weight="900" fill="#fff" stroke="#18252d" stroke-width="1.1" paint-order="stroke">N</text>'+
+      '</g>';
+  }
   function baseMarkup(d,c={}){
     if(d?.id==='encoder-absolute')return absoluteEncoderMarkup(d,c);
+    if(d?.id==='supply-ac-symbol')return acVoltageSourceMarkup(d);
     if(d.laser)return Modern.markup(d,c,sprite);
     if(['ac-virtual-source','ac-scr-trigger','ac-triac-trigger','opto-flasher-timer','opto-triac'].includes(d.kind))return Design.markup(d,c);
     const real=realPackageMarkup(d);if(real)return real;
