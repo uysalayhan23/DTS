@@ -1,0 +1,10 @@
+/* VISUAL16-A: Derived harmonic and reversible magnetic-energy observations. */
+(function(root,factory){const api=factory(typeof module==='object'&&module.exports?require('./tutorial-labs-magnetics-model.js'):root.DTSLabMagnetics);if(typeof module==='object'&&module.exports)module.exports=api;else root.DTSLabVisual16Magnetic=api;})(typeof window==='object'?window:globalThis,function(M){'use strict';
+const privateResults=new WeakMap(),N=4096,order=9,zero=x=>Math.abs(x)<1e-10?0:x;
+// H(B) is the existing single-valued, symmetric piecewise-linear law.
+// Integral of H dB over the represented core volume, not hysteresis or loss.
+function energy(c,b){const x=Math.abs(b);if(c.mode==='ideal')return 0;const k=c.mode==='linear'?x:Math.min(x,c.knee),h0=M.field(c,k),h1=M.field(c,x);return c.area*c.length*(.5*k*h0+.5*(x-k)*(h0+h1));}
+function solve(config){const c=Object.freeze({...config}),r=M.solve(c),sums=Array.from({length:order},()=>({sin:0,cos:0}));for(let j=0;j<N;j++){const u=j/N,s=M.sample(c,r,u);for(let k=1;k<=order;k++){const a=2*Math.PI*k*u;sums[k-1].sin+=s.current*Math.sin(a);sums[k-1].cos+=s.current*Math.cos(a);}}
+const harmonics=Object.freeze(sums.map((h,j)=>{const sin=zero(2*h.sin/N),cos=zero(2*h.cos/N);return Object.freeze({order:j+1,sin,cos,rms:Math.hypot(sin,cos)/Math.SQRT2});})),sum=harmonics.reduce((a,h)=>a+h.rms*h.rms,0),peakEnergy=energy(c,r.bPeak),residual=Math.max(0,r.rms*r.rms-sum),out=Object.freeze({frequency:c.frequency,periodMs:r.periodMs,bPeak:r.bPeak,rms:r.rms,thd:r.thd,meanPower:r.meanPower,harmonics,residualRms:Math.sqrt(residual),peakEnergy,energyIn:2*peakEnergy,energyOut:2*peakEnergy,saturated:r.saturated});privateResults.set(out,{c,r});return out;}
+function sample(result,u){const x=privateResults.get(result);if(!x)throw Error('Geçersiz analiz');const s=M.sample(x.c,x.r,u),power=s.voltage*s.current,components=Object.freeze(result.harmonics.map(h=>h.sin*Math.sin(2*Math.PI*h.order*u)+h.cos*Math.cos(2*Math.PI*h.order*u)));return Object.freeze({...s,power,energy:energy(x.c,s.b),components,reconstructed:components.reduce((a,b)=>a+b,0)});}
+return Object.freeze({solve,sample});});

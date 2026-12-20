@@ -1,0 +1,8 @@
+/* VISUAL14-A: presentation adapter only; never replaces electrical solvers. */
+(function(root,factory){const v=factory();if(typeof module==='object'&&module.exports)module.exports=v;else root.DTSLabVisual14=v;})(typeof window==='object'?window:globalThis,function(){'use strict';
+const finite=(...v)=>v.every(Number.isFinite),fail=()=>{throw Error('Geçersiz görsel model durumu');};
+function motor(c,s,r,on){if(!c||!s||!r||typeof on!=='boolean'||!finite(s.time,s.omega,r.rpm,r.syncRpm,r.current,r.torque)||![2,4,6,8].includes(c.poles))fail();return {rpm:r.rpm,fieldRpm:on?r.syncRpm:null,poles:c.poles,current:r.current,torque:r.torque,slip:r.slip,net:r.netTorque,time:s.time,on};}
+function advance(a,s,n,ws,on){if(!finite(a?.rotor,a?.field,s?.time,s?.omega,n?.time,n?.omega,ws)||n.time<s.time||s.omega<0||n.omega<0||ws<=0||typeof on!=='boolean')fail();const dt=n.time-s.time,k=180/Math.PI/30;return {rotor:a.rotor+(s.omega+n.omega)*.5*dt*k,field:a.field+(on?ws*dt*k:0)};}
+function transformer(c,r,s,on){if(!on)return {b:null,current:null,voltage:null,flux:null,direction:0,saturated:false,strength:0,on:false};if(!c||!r||!s||!finite(s.b,s.current,s.voltage,s.flux,r.bPeak,c.knee))fail();return {b:s.b,current:s.current,voltage:s.voltage,flux:s.flux,direction:Math.sign(s.b),saturated:c.mode==='nonlinear'&&Math.abs(s.b)>c.knee,strength:Math.min(1,Math.abs(s.b)/Math.max(.001,r.bPeak)),on:true};}
+function wiring(s,kind){const active=!!(s?.ready&&s?.energized);return {direction:active&&kind==='motor'?s.direction:null,volts:active?(kind==='motor'?s.measuredWindingVolts:s.measuredOutputVolts):null,rpm:null,active,kind,topology:s?.topology??null};}
+return Object.freeze({motor,advance,transformer,wiring});});

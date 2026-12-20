@@ -1,0 +1,57 @@
+name: K4 exact Windows browser acceptance (one authorized push)
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/k4-remote-qa-once.yml'
+permissions:
+  contents: read
+jobs:
+  windows-browser:
+    if: github.event.before == '1b57d23bd4597e5440a30690c383addc3338a9df'
+    runs-on: windows-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: qa/k4-remote
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify unchanged K4 runtime and launcher
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force evidence | Out-Null
+          $h = (Get-FileHash index.html -Algorithm SHA256).Hash.ToLowerInvariant()
+          if ($h -ne 'e15d9c208860a6d3b496306b849c42ea84e31e797444683ada30936c0612c512') { throw "K4 hash mismatch" }
+          $b = (Get-Item index.html).Length
+          if ($b -ne 2624400) { throw "K4 byte mismatch" }
+          @{sha256=$h;bytes=$b;os=[System.Environment]::OSVersion.VersionString;commit=$env:GITHUB_SHA} | ConvertTo-Json | Set-Content evidence/input.json
+      - name: Install test-only tooling on remote runner
+        shell: pwsh
+        run: |
+          npm install --no-audit --no-fund --ignore-scripts --no-save playwright@1.51.1
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          npx playwright install chromium
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          node --check browser.cjs
+      - name: Real Windows Chromium and Edge offline acceptance
+        shell: pwsh
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $false
+          node browser.cjs chromium
+          $c = $LASTEXITCODE
+          node browser.cjs msedge
+          $e = $LASTEXITCODE
+          if ($c -ne 0 -or $e -ne 0) { exit 1 }
+      - name: Collect evidence including failed runs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: K4-Windows-Browser-Evidence
+          path: qa/k4-remote/evidence/
+          if-no-files-found: warn
+          retention-days: 14

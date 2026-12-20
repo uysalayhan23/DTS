@@ -1,0 +1,46 @@
+name: K4 CGI two remaining Windows acceptance gates
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/k4-cgi-final-two-gates.yml'
+permissions:
+  contents: read
+concurrency:
+  group: k4-cgi-final-two-gates
+  cancel-in-progress: false
+jobs:
+  two-gates:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: qa/k4-final-acceptance
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          sparse-checkout: qa/k4-final-acceptance
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Restore exact K4 HTML
+        run: node restore.cjs
+      - name: Install acceptance harness only
+        run: npm install --no-audit --no-fund --ignore-scripts --no-save playwright@1.51.1
+      - name: Correct lazy startup expectation and prepare launcher
+        run: node final-open.cjs
+      - name: Verify real Windows shell launch and visible Edge window
+        if: always()
+        shell: pwsh
+        run: ./launcher-final.ps1
+      - name: Deliver actual product and two-gate evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: K4-cgi-final-two-gates
+          path: |
+            qa/k4-final-acceptance/product/
+            qa/k4-final-acceptance/evidence/
+          if-no-files-found: error
+          retention-days: 30

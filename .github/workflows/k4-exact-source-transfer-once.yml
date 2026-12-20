@@ -1,0 +1,80 @@
+name: LAB K4 exact source transfer and restored Windows Edge acceptance
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/k4-exact-source-transfer-once.yml'
+permissions:
+  contents: read
+jobs:
+  k4-transfer:
+    if: github.event.before == '5cf116e3c541452e9b48f2cda54c4338f4ba14ce'
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout immutable K4 input
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: cf7adad9c162c9c62e8a22d83c2254449f551a23
+          persist-credentials: false
+          fetch-depth: 1
+          sparse-checkout: qa/k4-remote
+      - name: Extract Git blob bytes, verify and restore exact source ZIP
+        shell: pwsh
+        run: |
+          @'
+          import subprocess, hashlib, pathlib, zipfile, json
+          pin = "cf7adad9c162c9c62e8a22d83c2254449f551a23"
+          expected = {"index.html":"3c94924ad9bcc178ba967bc33f78c8c9d223ca91","BASLAT.bat":"39739361e8a480e8798c7ce901439daff32ae7bb","browser.cjs":"de99d75ce00745d5b34bfafbd0d87043cfa11b5f","README.md":"56cae1395c43190e4a962fcc2a643212bf43fa82"}
+          def git(*args): return subprocess.check_output(["git",*args])
+          assert git("rev-parse","HEAD").decode().strip() == pin
+          out = pathlib.Path("k4-delivery"); out.mkdir()
+          restore = pathlib.Path("k4-restored"); restore.mkdir()
+          archive = out / "DTS-LAB-K4-Exact-Source.zip"
+          manifest = {}
+          with zipfile.ZipFile(archive,"w",compression=zipfile.ZIP_DEFLATED,compresslevel=9) as z:
+              for name, blob in expected.items():
+                  assert git("rev-parse",pin+":qa/k4-remote/"+name).decode().strip() == blob
+                  data = git("cat-file","blob",blob)
+                  assert hashlib.sha1(("blob "+str(len(data))+"\0").encode()+data).hexdigest() == blob
+                  if name == "index.html":
+                      assert len(data) == 2624400
+                      assert hashlib.sha256(data).hexdigest() == "e15d9c208860a6d3b496306b849c42ea84e31e797444683ada30936c0612c512"
+                  if name == "BASLAT.bat": assert len(data) == 39
+                  manifest[name] = {"bytes":len(data),"sha256":hashlib.sha256(data).hexdigest(),"blob":blob}
+                  z.writestr(name,data)
+          with zipfile.ZipFile(archive) as z:
+              assert z.testzip() is None
+              assert set(z.namelist()) == set(expected)
+              z.extractall(restore)
+          for name, entry in manifest.items():
+              assert hashlib.sha256((restore/name).read_bytes()).hexdigest() == entry["sha256"]
+          report = {"sourceCommit":pin,"sources":manifest,"restoreVerified":4,"crcVerified":4,"archiveBytes":archive.stat().st_size,"archiveSha256":hashlib.sha256(archive.read_bytes()).hexdigest(),"scope":"Exact existing K4 candidate, not CGI final acceptance"}
+          (out/"source-transfer.json").write_text(json.dumps(report,indent=2),encoding="utf-8")
+          print(json.dumps(report,indent=2))
+          '@ | Set-Content -Encoding utf8 k4-transfer.py
+          python k4-transfer.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Test restored source in Windows Edge offline
+        working-directory: k4-restored
+        shell: pwsh
+        run: |
+          npm install --no-audit --no-fund --ignore-scripts --no-save playwright@1.51.1
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          node --check browser.cjs
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          node browser.cjs msedge
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Deliver exact physical source ZIP and test evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: K4-exact-source-transfer
+          path: |
+            k4-delivery/
+            k4-restored/evidence/
+          if-no-files-found: error
+          retention-days: 30

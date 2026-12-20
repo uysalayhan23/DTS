@@ -1,0 +1,102 @@
+name: LAB K4 native Cycles and exact candidate acceptance
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/k4-cycles-product-once.yml']
+permissions:
+  contents: read
+concurrency:
+  group: k4-cycles-product-once
+  cancel-in-progress: false
+jobs:
+  render:
+    if: github.event.before == '9c31a254256af60cef718115f7c9edd01ed27dce'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            qa/k4-q2-studio
+            qa/k4-final-acceptance
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Install cloud-only render dependencies
+        run: |
+          python -m pip install numpy==2.3.5 vtk==9.6.2 trimesh==4.11.1 pillow==12.3.0
+          sudo apt-get update -q
+          sudo apt-get install -y blender fonts-dejavu-core
+          blender --version
+      - name: Restore pinned candidate and export six original scenes
+        run: |
+          python qa/k4-q2-studio/restore.py
+          python qa/k4-q2-studio/cycles_pipeline.py export qa/k4-q2-studio/product "$RUNNER_TEMP/k4-cycles"
+      - name: Render actual Cycles light transport and integrate offline product
+        run: |
+          set -euo pipefail
+          for key in motor motor-detail abb trafo trafo-detail zigzag; do
+            blender --background --factory-startup --python-exit-code 1 --python qa/k4-q2-studio/cycles_pipeline.py -- render "$RUNNER_TEMP/k4-cycles" "$key"
+          done
+          python qa/k4-q2-studio/cycles_pipeline.py integrate qa/k4-q2-studio/product "$RUNNER_TEMP/k4-cycles" qa/k4-q2-studio/product-cycles
+      - uses: actions/upload-artifact@v4
+        with:
+          name: K4-cycles-product
+          path: qa/k4-q2-studio/product-cycles.zip
+          if-no-files-found: error
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: K4-cycles-render-evidence
+          path: |
+            ${{ runner.temp }}/k4-cycles/*.json
+            ${{ runner.temp }}/k4-cycles/*.png
+          if-no-files-found: warn
+          retention-days: 30
+  windows:
+    needs: render
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            qa/k4-q2-studio
+            qa/k4-final-acceptance
+      - uses: actions/download-artifact@v4
+        with:
+          name: K4-cycles-product
+          path: qa/k4-q2-studio/native
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Extract immutable new candidate and harness
+        working-directory: qa/k4-q2-studio
+        shell: pwsh
+        run: |
+          $ErrorActionPreference='Stop'
+          Expand-Archive native/product-cycles.zip native/product
+          New-Item -ItemType Directory native/evidence | Out-Null
+          Copy-Item windows-cycles.cjs native/
+          $proof=Get-Content native/product/kanit/cycles/acceptance.json -Raw | ConvertFrom-Json
+          $source=Get-Content ../k4-final-acceptance/launcher-final.ps1 -Raw
+          $source.Replace('15275be1ab855fd477f48eabb47578ecb6e71af435541c724e6cadab415dfcad',$proof.index_sha256) | Set-Content native/launcher-final.ps1 -Encoding utf8
+          npm install --no-audit --no-fund --ignore-scripts --no-save playwright@1.51.1
+      - name: Native offline new image acceptance
+        run: node qa/k4-q2-studio/native/windows-cycles.cjs
+      - name: Native BASLAT and visible Edge
+        if: always()
+        shell: pwsh
+        run: qa/k4-q2-studio/native/launcher-final.ps1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: K4-cycles-windows-evidence
+          path: qa/k4-q2-studio/native/evidence
+          if-no-files-found: error
+          retention-days: 30

@@ -1,0 +1,39 @@
+name: DTS bell P0 one-time comparison and Windows Edge
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/bell-p0-acceptance-once.yml'
+permissions:
+  contents: read
+jobs:
+  bell-p0:
+    if: github.event.before == '91e4cda754974ef324b74c1072403466ac713817'
+    runs-on: windows-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Prepare isolated browser test dependency
+        shell: pwsh
+        run: |
+          Push-Location qa/bell-p0
+          npm install --no-audit --no-fund --ignore-scripts --no-save --no-package-lock playwright@1.51.1
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Pop-Location
+      - name: Compare exact baseline and exact candidate in runner only
+        shell: pwsh
+        run: |
+          node qa/bell-p0/acceptance.cjs
+          exit $LASTEXITCODE
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: DTS-Bell-P0-Exact-Comparison
+          path: bell-p0-evidence/
+          retention-days: 14
+          if-no-files-found: warn

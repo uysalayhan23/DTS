@@ -1,0 +1,26 @@
+/* Scoped Energy29 reading panel; existing charts and controls unchanged. */
+.dts-teach29{background:#142638!important;color:#e9f1fa!important;border:1px solid #45627a;border-radius:12px;padding:16px;margin:12px 0;line-height:1.6;font-size:16px;overflow-wrap:anywhere}
+.dts-teach29 h2,.dts-teach29 h3,.dts-teach29 h4{color:#e4efff!important;margin:0 0 8px;line-height:1.35}
+.dts-teach29 h2{font-size:22px}.dts-teach29 h3{font-size:20px;margin-top:14px}.dts-teach29 h4{font-size:16px}
+.dts-teach29 p{color:#dce7f1!important;font-size:16px!important;margin:0 0 12px;line-height:1.6}
+.dts-teach29-controls{display:flex;flex-wrap:wrap;gap:12px}
+.dts-teach29-controls label{display:flex;flex:1 1 180px;flex-direction:column;min-width:0;color:#e5f0fa!important;font-size:15px}
+.dts-teach29 select{width:100%;min-width:0;box-sizing:border-box;background:#203c52!important;color:#fff!important;padding:9px;border:1px solid #668ba6;border-radius:6px;font-size:16px}
+.dts-teach29 select:focus-visible{outline:3px solid #ffce79;outline-offset:2px}
+.dts-teach29-live{border-left:4px solid #72e1ad;background:#203b43;color:#e5f7ee;padding:12px;border-radius:5px;margin-bottom:12px;font-variant-numeric:tabular-nums;line-height:1.6}
+.dts-teach29-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px}
+.dts-teach29-grid article{background:#1a3044!important;border:1px solid #40566a;border-radius:8px;padding:12px}
+.dts-teach29-grid p{margin:0}
+#dtsSceneACLive .dts-teach29{padding:10px}
+#dtsSceneACLive .dts-teach29-grid{grid-template-columns:minmax(0,1fr)}
+#dtsSceneACLive .dts-teach29 h2{font-size:18px}
+
+.dts-teach29-jump{background:#27465e!important;color:#eef5ff!important;border:1px solid #6b92ae;border-radius:6px;padding:7px 10px;font-size:14px;margin:4px 0 9px;cursor:pointer}
+.dts-teach29-jump:focus-visible{outline:3px solid #ffce79}
+
+/* User-opened reading surface; does not resize the scene or change its tools. */
+#dtsTeachMain[open] #dtsTeachMainHost{position:fixed;top:86px;right:16px;width:min(620px,calc(100vw - 32px));max-height:calc(100vh - 110px);overflow:auto;z-index:90;border-radius:12px;box-shadow:0 12px 36px #0006;background:#142638}
+#dtsTeachMainHost .dts-teach29{margin:0;padding:18px!important}
+#dtsTeachMainHost .dts-teach29-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.dts-teach29-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+@media(max-width:600px){#dtsTeachMain[open] #dtsTeachMainHost{top:65px;max-height:calc(100vh - 90px)}}

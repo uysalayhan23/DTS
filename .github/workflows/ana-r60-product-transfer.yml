@@ -1,0 +1,79 @@
+name: ANA R60 verified product transfer
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/ana-r60-product-transfer.yml'
+permissions:
+  contents: read
+jobs:
+  package:
+    if: github.event.before == '91f98faaa83e9350e0692295fb2f6397120177d6'
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: '8b552c4ee468040de6b56f65c3b7d50dcf5c1436'
+          path: original
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: '1f9d08b4f952f3e97f37b9fac965f693cdda68c2'
+          path: repair
+          persist-credentials: false
+      - name: Export immutable product and verify every file
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $root = (Get-Location).Path
+          $paths = @('dist','BASLAT.bat','BASLAT.html','KISAYOL_OLUSTUR.bat','KULLANIM.txt','README.md','ACS800_KILAVUZU.md','V20_KILAVUZU.md','YENILIKLER_v1.19.0.md','Ornekler','Kaydedilen_Projeler','third_party','Belgeler/ABB_ACS800_FW_RevL.pdf','Belgeler/ABB_ACS800_HW_RevF.pdf')
+          if ((git -C original rev-parse HEAD) -ne '8b552c4ee468040de6b56f65c3b7d50dcf5c1436') { throw 'Wrong original' }
+          if ((git -C original rev-parse HEAD:dist) -ne '4212ed314831f641a9a932dda9d429ede8c960ac') { throw 'Wrong dist' }
+          if ((git -C repair rev-parse HEAD) -ne '1f9d08b4f952f3e97f37b9fac965f693cdda68c2') { throw 'Wrong repair' }
+          git -C original archive --format=zip -o "$root/original.zip" HEAD -- @paths
+          if ($LASTEXITCODE -ne 0) { throw 'Export failed' }
+          Expand-Archive original.zip product
+          $entries = @(git -C original -c core.quotePath=false ls-tree -r HEAD -- @paths)
+          if ($entries.Count -ne 794) { throw "Tree count $($entries.Count)" }
+          $manifest = @()
+          foreach ($line in $entries) {
+            if ($line -notmatch '^\d+ blob ([0-9a-f]{40})\t(.+)$') { throw "Invalid tree entry $line" }
+            $expected = $Matches[1]; $rel = $Matches[2]
+            $file = Join-Path "$root/product" $rel
+            $actual = git -C original hash-object --no-filters -- "$file"
+            if ($LASTEXITCODE -ne 0 -or $actual -ne $expected) { throw "Blob mismatch $rel" }
+            $manifest += @{path=$rel;originalBlob=$expected;sha256=(Get-FileHash -LiteralPath $file -Algorithm SHA256).Hash.ToLowerInvariant()}
+          }
+          if (@(Get-ChildItem product -Recurse -File -Force).Count -ne 794) { throw 'Extra or missing files' }
+          New-Item -ItemType Directory -Force delivery | Out-Null
+          Copy-Item original.zip delivery/DTS-ANA-R60-Original-Source.zip
+          $source = 'repair/qa/ana-r60-remote/r60-source-repair/BASLAT.bat'
+          $expectedRepair = git -C repair rev-parse HEAD:qa/ana-r60-remote/r60-source-repair/BASLAT.bat
+          if ((git hash-object --no-filters -- "$source") -ne $expectedRepair) { throw 'Repair byte mismatch' }
+          Copy-Item $source product/BASLAT.bat -Force
+          $changed = @()
+          foreach ($e in $manifest) {
+            $actual = (Get-FileHash -LiteralPath (Join-Path "$root/product" $e.path) -Algorithm SHA256).Hash.ToLowerInvariant()
+            if ($actual -ne $e.sha256) { $changed += $e.path }
+            $e.finalSha256 = $actual
+          }
+          if ($changed.Count -ne 1 -or $changed[0] -ne 'BASLAT.bat') { throw 'Unexpected delta' }
+          $manifest | ConvertTo-Json -Depth 5 | Set-Content -Encoding utf8 delivery/manifest.json
+          Add-Type -AssemblyName System.IO.Compression.FileSystem
+          [IO.Compression.ZipFile]::CreateFromDirectory("$root/product","$root/delivery/DTS-ANA-R60-Repaired-Product.zip",[IO.Compression.CompressionLevel]::Optimal,$false)
+          Expand-Archive delivery/DTS-ANA-R60-Repaired-Product.zip restored
+          foreach ($e in $manifest) {
+            if ((Get-FileHash -LiteralPath (Join-Path "$root/restored" $e.path) -Algorithm SHA256).Hash.ToLowerInvariant() -ne $e.finalSha256) { throw "Restore mismatch $($e.path)" }
+          }
+          if (@(Get-ChildItem restored -Recurse -File -Force).Count -ne 794) { throw 'Restore file count' }
+          Copy-Item repair/qa/ana-r60-remote/r60-source-repair/native-picker.ps1 delivery/
+          @{originalCommit='8b552c4ee468040de6b56f65c3b7d50dcf5c1436';repairCommit='1f9d08b4f952f3e97f37b9fac965f693cdda68c2';originalBlobChecks=794;unchanged=793;changed=$changed;restored=794;nativeAcceptance='NOT_RUN';zipHashes=@(Get-ChildItem delivery/*.zip | Get-FileHash -Algorithm SHA256 | Select-Object Path,Hash)} | ConvertTo-Json -Depth 5 | Set-Content delivery/evidence.json
+      - name: Upload original and repaired product independently of native acceptance
+        uses: actions/upload-artifact@v4
+        with:
+          name: ANA-R60-Verified-Product-Transfer
+          path: delivery/
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 14

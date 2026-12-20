@@ -1,0 +1,326 @@
+{
+  "version": 7,
+  "workspaceMode": "control",
+  "projectId": "SC209 V20 Birlesik Kontrol",
+  "symbolNorm": "IEC",
+  "name": "SC209 V20 anlık START / NC STOP / kalıcı yön / analog hız",
+  "components": [
+    {
+      "typeId": "supply-1p",
+      "id": "g1",
+      "x": 100,
+      "y": 100,
+      "rotation": 0,
+      "label": "1 Faz Besleme",
+      "ref": "G1",
+      "state": false
+    },
+    {
+      "typeId": "sinamics-v20-1p",
+      "id": "a1",
+      "x": 520,
+      "y": 170,
+      "rotation": 0,
+      "label": "SINAMICS V20 · 1 Faz Giriş",
+      "ref": "A1",
+      "state": false,
+      "driveSpeedSource": "analog",
+      "driveControl": "terminal",
+      "driveRun": false,
+      "v20": {
+        "params": {
+          "P0700": 2,
+          "P1000": 2,
+          "P0701": 2,
+          "P0702": 1,
+          "P0703": 12,
+          "P0704": 0,
+          "P0727": 3,
+          "P1120": 1,
+          "P1121": 1
+        },
+        "run": false,
+        "reverse": false,
+        "reset": 0,
+        "stopSerial": 0
+      }
+    },
+    {
+      "typeId": "motor-3p",
+      "id": "m1",
+      "x": 1050,
+      "y": 620,
+      "rotation": 0,
+      "label": "3 Faz Motor",
+      "ref": "M1",
+      "state": false,
+      "motorConnection": "delta"
+    },
+    {
+      "typeId": "potentiometer",
+      "id": "r1",
+      "x": 170,
+      "y": 850,
+      "rotation": 0,
+      "label": "Analog Potansiyometre",
+      "ref": "R1",
+      "state": false,
+      "potentiometer": 60
+    },
+    {
+      "typeId": "push-no",
+      "id": "start",
+      "x": 80,
+      "y": 430,
+      "rotation": 0,
+      "label": "START (anlık NO)",
+      "ref": "S1",
+      "state": false
+    },
+    {
+      "typeId": "push-nc",
+      "id": "stop",
+      "x": 80,
+      "y": 610,
+      "rotation": 0,
+      "label": "STOP (anlık NC)",
+      "ref": "S2",
+      "state": false
+    },
+    {
+      "typeId": "selector-no",
+      "id": "direction",
+      "x": 80,
+      "y": 770,
+      "rotation": 0,
+      "label": "Kalıcı yön seçimi",
+      "ref": "S3",
+      "state": false
+    }
+  ],
+  "wires": [
+    {
+      "id": "w0",
+      "from": {
+        "c": "g1",
+        "p": "L"
+      },
+      "to": {
+        "c": "a1",
+        "p": "L1"
+      },
+      "color": "#e53935",
+      "points": []
+    },
+    {
+      "id": "w1",
+      "from": {
+        "c": "g1",
+        "p": "N"
+      },
+      "to": {
+        "c": "a1",
+        "p": "N"
+      },
+      "color": "#1e88e5",
+      "points": []
+    },
+    {
+      "id": "w2",
+      "from": {
+        "c": "g1",
+        "p": "PE"
+      },
+      "to": {
+        "c": "a1",
+        "p": "PE"
+      },
+      "color": "#16a34a",
+      "points": []
+    },
+    {
+      "id": "w3",
+      "from": {
+        "c": "a1",
+        "p": "PE2"
+      },
+      "to": {
+        "c": "m1",
+        "p": "PE"
+      },
+      "color": "#16a34a",
+      "points": []
+    },
+    {
+      "id": "w4",
+      "from": {
+        "c": "a1",
+        "p": "U"
+      },
+      "to": {
+        "c": "m1",
+        "p": "U"
+      },
+      "color": "#808080",
+      "points": []
+    },
+    {
+      "id": "w5",
+      "from": {
+        "c": "a1",
+        "p": "V"
+      },
+      "to": {
+        "c": "m1",
+        "p": "V"
+      },
+      "color": "#808080",
+      "points": []
+    },
+    {
+      "id": "w6",
+      "from": {
+        "c": "a1",
+        "p": "W"
+      },
+      "to": {
+        "c": "m1",
+        "p": "W"
+      },
+      "color": "#808080",
+      "points": []
+    },
+    {
+      "id": "w7",
+      "from": {
+        "c": "a1",
+        "p": "12"
+      },
+      "to": {
+        "c": "a1",
+        "p": "14"
+      },
+      "color": "#111827",
+      "points": []
+    },
+    {
+      "id": "w8",
+      "from": {
+        "c": "a1",
+        "p": "1"
+      },
+      "to": {
+        "c": "r1",
+        "p": "3"
+      },
+      "color": "#808080",
+      "points": []
+    },
+    {
+      "id": "w9",
+      "from": {
+        "c": "a1",
+        "p": "2"
+      },
+      "to": {
+        "c": "r1",
+        "p": "2"
+      },
+      "color": "#808080",
+      "points": []
+    },
+    {
+      "id": "w10",
+      "from": {
+        "c": "a1",
+        "p": "5"
+      },
+      "to": {
+        "c": "r1",
+        "p": "1"
+      },
+      "color": "#111827",
+      "points": []
+    },
+    {
+      "id": "w11",
+      "from": {
+        "c": "a1",
+        "p": "13"
+      },
+      "to": {
+        "c": "stop",
+        "p": "21"
+      },
+      "color": "#8b5a2b",
+      "points": []
+    },
+    {
+      "id": "w12",
+      "from": {
+        "c": "stop",
+        "p": "22"
+      },
+      "to": {
+        "c": "a1",
+        "p": "8"
+      },
+      "color": "#8b5a2b",
+      "points": []
+    },
+    {
+      "id": "w13",
+      "from": {
+        "c": "a1",
+        "p": "13"
+      },
+      "to": {
+        "c": "start",
+        "p": "13"
+      },
+      "color": "#8b5a2b",
+      "points": []
+    },
+    {
+      "id": "w14",
+      "from": {
+        "c": "start",
+        "p": "14"
+      },
+      "to": {
+        "c": "a1",
+        "p": "9"
+      },
+      "color": "#8b5a2b",
+      "points": []
+    },
+    {
+      "id": "w15",
+      "from": {
+        "c": "a1",
+        "p": "13"
+      },
+      "to": {
+        "c": "direction",
+        "p": "13"
+      },
+      "color": "#8b5a2b",
+      "points": []
+    },
+    {
+      "id": "w16",
+      "from": {
+        "c": "direction",
+        "p": "14"
+      },
+      "to": {
+        "c": "a1",
+        "p": "10"
+      },
+      "color": "#8b5a2b",
+      "points": []
+    }
+  ],
+  "junctions": [],
+  "defaultTemplate": {"id": "file:SC209_V20_START_STOP_YON_ANALOG", "readOnly": true}
+}

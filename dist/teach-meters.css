@@ -1,0 +1,8 @@
+/* Energy31 scoped reading surface; existing device artwork and controls unchanged. */
+#dtsTeachMeters[open] #dtsTeachMetersHost{position:fixed;top:86px;right:16px;width:min(700px,calc(100vw - 32px));max-height:calc(100vh - 110px);overflow:auto;z-index:92;border-radius:12px;background:#142638;box-shadow:0 12px 36px #0006}
+#dtsTeachMetersHost .dts-teach31{margin:0;padding:18px}
+#dtsTeachMeters summary{cursor:pointer;padding:8px;font-weight:600}
+.dts-teach31-lcd{background:#bad2c0;color:#102d23;border:5px solid #364e52;border-radius:9px;padding:12px 16px;margin:10px 0;font-variant-numeric:tabular-nums}
+.dts-teach31-lcd[data-light="true"]{background:#dcf1bd}.dts-teach31-lcd[data-status="invalid"]{border-color:#db9464}
+.dts-teach31-lcd strong{display:block;font-size:clamp(28px,4vw,42px);font-weight:700;text-align:right;letter-spacing:.03em;line-height:1.2}.dts-teach31-lcd small{display:block;color:#173e32!important;font-size:13px;line-height:1.5}
+@media(max-width:600px){#dtsTeachMeters[open] #dtsTeachMetersHost{top:65px;max-height:calc(100vh - 90px)}}

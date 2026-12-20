@@ -1,0 +1,21 @@
+/* Energy32: scoped user-opened reading window; editor scene and tools stay unchanged. */
+#dtsTeachControl[open] #dtsTeachControlHost{position:fixed;top:86px;right:16px;width:min(670px,calc(100vw - 32px));max-height:calc(100vh - 110px);overflow:auto;overscroll-behavior:contain;z-index:93;border-radius:12px;background:#142638;box-shadow:0 12px 36px #0006}
+#dtsTeachControlHost .dts-teach32{margin:0;padding:18px;min-width:0;overflow-wrap:anywhere}
+#dtsTeachControl summary{cursor:pointer;padding:10px;font-weight:700;border:1px solid #7295ad;border-radius:7px;background:#eaf4fb;color:#163951;margin:5px 0 10px}
+#dtsTeachControl summary:focus-visible{outline:3px solid #2662a3;outline-offset:2px}
+.dts-teach32 .dts-teach29-head button{flex:none;white-space:nowrap;min-width:72px}
+.dts-teach32 .dts-teach29-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.dts-teach32 .dts-teach32-selected{font-weight:700;border-top:1px solid #4f677a;padding-top:12px;color:#bfe3fa!important}
+.dts-teach32 .dts-teach32-state{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0}
+.dts-teach32 .dts-teach32-chip{display:inline-block;border:1px solid #7790a5;border-radius:8px;padding:6px 9px;font-weight:700;background:#253b4d;color:#e2edf6;font-size:15px;line-height:1.4}
+.dts-teach32 .dts-teach32-chip[data-state=on]{background:#413263;color:#f0e7ff;border-color:#b49af0}
+.dts-teach32 .dts-teach32-chip[data-state=off]{background:#283a4a;color:#d8e5f0}
+.dts-teach32 .dts-teach32-contact{display:grid;gap:5px;justify-items:center;border:1px solid #688297;border-radius:8px;padding:10px;min-width:105px;background:#1d3448;color:#bdccda;font-size:14px}
+.dts-teach32 .dts-teach32-contact[data-state=closed]{border-color:#72e1ad;color:#8df0b9;background:#173d35}
+.dts-teach32 .dts-teach32-contact[data-state=closed] .dts-teach32-chip{background:#204a3c;color:#a6f2c4;border-color:#72e1ad}
+.dts-teach32 .dts-teach32-contact svg{width:100px;height:42px;display:block;overflow:visible}
+.dts-teach32 p.dts-teach32-live{border-left:4px solid #b49af0;padding:12px;background:#302a49;color:#f1eaff!important;overflow-wrap:anywhere;font-variant-numeric:tabular-nums;border-radius:6px}
+.dts-teach32 .dts-teach32-linked{margin:14px 0}.dts-teach32 .dts32-linked-card{padding:10px;margin:7px 0;border:1px solid #45627a;border-radius:8px;background:#1a3044}.dts-teach32 .dts32-linked-card p{margin:6px 0}.dts-teach32 .dts32-linked-path,.dts-teach32 .dts-teach32-timing{display:flex;flex-wrap:wrap;align-items:center;gap:10px}.dts-teach32 .dts32-arrow{font-size:23px;color:#b49af0;font-weight:bold}.dts-teach32 progress{width:100%;height:14px;accent-color:#b49af0}
+.dts-teach32 .dts-teach32-coil{display:grid;justify-items:center;width:min(240px,100%);padding:10px;border:1px solid #45627a;border-radius:8px;background:#203649}.dts-teach32 .dts-teach32-coil svg{width:100%;display:block}.dts-teach32 small{color:#c6d9e9!important;font-size:13px;text-align:center}.dts-teach32 .dts32-direction{font-weight:700;color:#a6f2c4;font-size:18px}.dts-teach32 .dts32-field{animation:dts32-dash 2.5s linear infinite}.dts-teach32 .dts32-contact-closing{transform-origin:20px 30px;animation:dts32-close .18s ease-out}.dts-teach32 .dts32-contact-opening{transform-origin:20px 30px;animation:dts32-open .18s ease-out}
+@keyframes dts32-dash{to{stroke-dashoffset:-18}}@keyframes dts32-close{from{transform:rotate(-21deg)}to{transform:rotate(0)}}@keyframes dts32-open{from{transform:rotate(21deg)}to{transform:rotate(0)}}
+@media(prefers-reduced-motion:reduce){.dts-teach32 *{animation:none!important}}@media(max-width:600px){#dtsTeachControl[open] #dtsTeachControlHost{top:65px;max-height:calc(100vh - 90px)}}

@@ -1,0 +1,61 @@
+name: SCALE-01 R12 repaired STEP download Windows acceptance
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/scale-r12-native-once.yml'
+permissions:
+  contents: read
+concurrency:
+  group: scale-r12-native-once
+  cancel-in-progress: false
+jobs:
+  windows-edge-cad:
+    if: github.event.before == '4c9623fca0e2681ef44c069e3b9b6ecca8d6722a'
+    runs-on: windows-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: qa/scale-remote
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Materialize and verify 770-file repaired CAD runtime
+        shell: pwsh
+        run: |
+          python prepare.py
+          exit $LASTEXITCODE
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install test-only browser harness
+        shell: pwsh
+        run: |
+          npm install --no-save --no-audit --no-fund --ignore-scripts --no-package-lock playwright@1.51.1
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          node --check browser.cjs
+          exit $LASTEXITCODE
+      - name: Windows launcher preflight
+        shell: pwsh
+        run: |
+          $env:DTS_LAUNCHER_TEST = '1'
+          $launcher = Join-Path $env:RUNNER_TEMP 'SCALE R12 # Test\BASLAT.bat'
+          & $launcher | Tee-Object -FilePath evidence/launcher.txt
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if (-not (Select-String -Path evidence/launcher.txt -Pattern 'DTS_LAUNCHER_SMOKE_OK' -Quiet)) { throw 'Missing launcher success marker' }
+      - name: Actual offline Windows Edge native acceptance
+        if: success()
+        shell: pwsh
+        run: |
+          node browser.cjs
+          exit $LASTEXITCODE
+      - name: Preserve real evidence
+        if: always()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: SCALE-R12-STEP-Repair-Windows-Edge
+          path: qa/scale-remote/evidence/**
+          if-no-files-found: warn
+          retention-days: 14

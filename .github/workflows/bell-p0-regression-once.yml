@@ -1,0 +1,40 @@
+name: DTS bell P0 complete sharded regression
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/bell-p0-regression-once.yml'
+permissions:
+  contents: read
+jobs:
+  regression:
+    if: github.event.before == '19ed3a2ce1fdb477ef49bfffe43421c289705b84'
+    runs-on: windows-latest
+    timeout-minutes: 48
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+    env:
+      SHARD_INDEX: ${{ matrix.shard }}
+      SHARD_COUNT: '12'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Exact comparison of bounded test shard
+        shell: pwsh
+        run: |
+          node qa/bell-p0/regression.cjs
+          exit $LASTEXITCODE
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Bell-P0-Regression-${{ matrix.shard }}
+          path: bell-p0-evidence/
+          retention-days: 14
+          if-no-files-found: error

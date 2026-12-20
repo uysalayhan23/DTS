@@ -1,0 +1,8 @@
+/* Energy30 scoped reading surface; does not resize or modify editor scene. */
+#dtsTeachEnergy[open] #dtsTeachEnergyHost{position:fixed;top:86px;right:16px;width:min(680px,calc(100vw - 32px));max-height:calc(100vh - 110px);overflow:auto;z-index:91;border-radius:12px;background:#142638;box-shadow:0 12px 36px #0006}
+#dtsTeachEnergyHost .dts-teach30{margin:0}
+.dts-teach30-graph{background:#1a3044;border:1px solid #40566a;border-radius:8px;padding:10px;margin:10px 0;color:#e9f1fa}
+.dts-teach30-graph svg{display:block;max-width:390px;width:100%;margin:auto}
+.dts-teach30-graph small{color:#dce7f1!important;font-size:14px}
+#dtsTeachEnergy summary{cursor:pointer;padding:8px;font-weight:600}
+@media(max-width:600px){#dtsTeachEnergy[open] #dtsTeachEnergyHost{top:65px;max-height:calc(100vh - 90px)}}
