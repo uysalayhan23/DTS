@@ -10,7 +10,7 @@
   <title>Devre Tasarım Stüdyosu</title>
   <link rel="icon" type="image/x-icon" href="assets/dts-shortcut.ico">
   <link rel="stylesheet" href="styles.css?rev=20261220-toolbar-native-menu2">
-  <link rel="stylesheet" href="studio.css?rev=20261030-timer-diagrams1-20261203-history-count1">
+  <link rel="stylesheet" href="studio.css?rev=20261030-timer-diagrams1-20261203-history-count1">\n  <link rel="stylesheet" href="network-workshop.css?rev=20261220-network1">
   <link rel="stylesheet" href="v20.css"><link rel="stylesheet" href="acs800.css">
   <link rel="stylesheet" href="arduino.css?rev=20261004-wp014shboard3">
   <link rel="stylesheet" href="tutorial.css?rev=20261010-measure-batch-d2">
@@ -31,10 +31,18 @@
         <button class="design-card panel-card" data-new-mode="panel"><span class="mode-number">03</span><svg viewBox="0 0 80 60" aria-hidden="true"><path d="M31 5h43v50H31ZM31 5L7 12v41l24 2M39 20h27M39 40h27M44 15v12h7V15ZM56 34v12h7V34M16 27v9"/></svg><strong>PANO TASARIMI</strong><span>DIN rayı, montaj plakası ve kapak.<br>Malzemeleri 3D panoya yerleştir.</span><b>Yeni pano projesi →</b></button>
         <button class="design-card arduino-card" data-new-mode="arduino"><span class="mode-number">04</span><svg viewBox="0 0 80 60" aria-hidden="true"><rect x="8" y="10" width="64" height="40" rx="7"/><path d="M16 17h12v8H16ZM51 18h13M51 24h13M18 41h8m6 0h8m6 0h8m6 0h4M35 20h10v18H35Z"/><circle cx="60" cy="34" r="4"/></svg><strong>ARDUINO ATÖLYESİ</strong><span>Arduino UNO, sensörler, motorlar ve ekranlar.<br>IDE’de kodla, devresini kur ve simüle et.</span><b>Yeni Arduino projesi →</b></button>
         <button class="design-card tutorial-card" type="button" data-open-tutorial><span class="mode-number">05</span><svg viewBox="0 0 80 60" aria-hidden="true"><path d="M12 10h24v38H12zM44 10h24v38H44zM18 18h12M18 25h12M18 32h8M50 18h12M50 25h12M50 32h8"/><path d="M34 28h12M40 22v12"/></svg><strong>ÖĞRETİCİ MODU</strong><span>Devreyi gör, çalışma mantığını öğren.<br>Sonra terminal terminal kendin yeniden kur.</span><b>Genişletilmiş uygulamalı derslere gir →</b></button>
-        
-        
-        
+
+        <button class="design-card network-card" type="button" data-open-network><span class="mode-number">06</span><svg viewBox="0 0 80 60" aria-hidden="true"><rect x="29" y="4" width="22" height="15" rx="3"/><rect x="7" y="40" width="22" height="15" rx="3"/><rect x="51" y="40" width="22" height="15" rx="3"/><path d="M40 19v11M18 40V30h44v10"/><circle cx="35" cy="11" r="1"/><circle cx="40" cy="11" r="1"/><circle cx="45" cy="11" r="1"/></svg><strong>NETWORK YAPILANDIRMA ATÖLYESİ</strong><span>IP adresi, alt ağ maskesi ve ağ geçidini düzenle.<br>PLC, HMI ve cihaz ağ planını oluştur.</span><b>Ağ planı oluştur →</b></button>
       </div>
+      <section id="networkWorkshop" class="network-workshop" aria-labelledby="networkTitle" hidden>
+        <div class="network-nav"><button type="button" data-network-back>← Atölye ana sayfası</button><span>NETWORK YAPILANDIRMA · OFİS AĞI</span></div>
+        <header class="network-hero"><div><span class="network-kicker">YAKUB’UN ATÖLYESİ · 06</span><h2 id="networkTitle">Ofis ağını kur</h2><p>Cihazları çalışma alanına ekle, bağlantıları çiz ve her cihazın ağ ayarlarını yapılandır.</p></div><div class="network-actions"><button type="button" data-network-new>Yeni ağ</button><button type="button" data-network-example>Örnek ofis ağı</button><button type="button" data-network-check>Ağı denetle</button><button type="button" data-network-save>Taslağı kaydet</button></div></header>
+        <div class="network-workspace">
+          <aside class="network-palette"><h3>Cihaz ekle</h3><button type="button" data-network-add="pc"><span class="net-icon">▣</span><span><b>Bilgisayar</b><small>İstemci cihazı</small></span><kbd>+</kbd></button><button type="button" data-network-add="switch"><span class="net-icon">⇄</span><span><b>Switch</b><small>Yerel ağ dağıtımı</small></span><kbd>+</kbd></button><button type="button" data-network-add="router"><span class="net-icon">↗</span><span><b>Router</b><small>Ağlar arası yönlendirme</small></span><kbd>+</kbd></button><button type="button" data-network-add="server"><span class="net-icon">▤</span><span><b>Sunucu</b><small>DHCP / DNS / dosya</small></span><kbd>+</kbd></button><div class="network-help"><b>Bağlantı çiz</b><span>Bağlantı modunu açıp iki cihazı sırayla seç.</span><button type="button" data-network-connect aria-pressed="false">Kablo bağla</button></div></aside>
+          <div class="network-canvas-wrap"><div class="network-canvas-toolbar"><span><i></i> Ağ çalışma alanı</span><span>Boş alana tıkla: seçimi kaldır</span></div><svg id="networkCanvas" class="network-canvas" role="application" aria-label="Sürüklenebilir ağ topolojisi"></svg><div id="networkStatus" class="network-status" role="status">Cihaz ekleyerek ağını kurmaya başla.</div></div>
+          <aside id="networkProperties" class="network-properties"><div class="network-empty"><b>Cihaz özellikleri</b><p>Düzenlemek için çalışma alanında bir cihaz seç.</p></div></aside>
+        </div>
+      </section>
       <section id="tutorialDashboard" class="tutorial-dashboard tutorial-page" aria-labelledby="tutorialTitle" hidden>
         <div class="tutorial-page-nav"><button type="button" data-tutorial-back>← Dashboard</button><span>ÖĞRETİCİ MODU · kaynak temelli geniş müfredat</span></div>
         <div class="tutorial-hero"><div><span class="tutorial-kicker">ÖĞRETİCİ MODU</span><h2 id="tutorialTitle">Devreyi gör, anla, sonra terminal terminal kendin kur.</h2><p>Kaynaklardaki konu, temrin ve deneyler ilgili başlıklar altında çoklu uygulamalara dönüştürülür. Önce çalışan örneği ve konu anlatımını incele; sonra <b>Devreyi yeniden kur</b> ile kabloları silip yanıp sönen terminalleri adım adım bağla. Her bağlantı anında kontrol edilir.</p></div><strong id="tutorialStats">0 uygulama tamamlandı</strong></div>
@@ -487,7 +495,7 @@ AT+PSWD=1234</pre><p>AT ayarını tamamladıktan sonra normal veri kullanımı i
   <script src="panel-editor.js?rev=20261004-wp014"></script>
   <script src="starter-v115.js?rev=20261004-wp014"></script><script src="starter-v113.js"></script><script src="starter-v112.js?rev=20261004-wp014"></script><script src="starter-v111.js"></script><script src="starter-v110.js"></script><script src="starter-v116.js"></script><script src="starter-v117.js"></script><script src="dashboard-open-requests.js?rev=20261028-latest-selection1"></script>
   <script src="studio.js?rev=20261205-energy18-import-ownership1-energy19-file-operation1-energy24-latest-open1-energy25-download-status1-energy27-legacy-id1"></script>
-  <script src="workspace-modes.js?rev=20261028-right-panel1"></script>
+  <script src="workspace-modes.js?rev=20261028-right-panel1"></script>\n  <script src="network-workshop.js?rev=20261220-network1"></script>
   <script src="ladder-diagram.js?rev=20261028-safe-nop1"></script>
   <script src="ladder-monitor.js?rev=20261030-p0-02-trace-consistency1"></script><script src="teach-plc.js?rev=energy35"></script>
   <script src="ladder-program-io.js?rev=20261028-program-io-v1"></script>
