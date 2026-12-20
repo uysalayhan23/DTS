@@ -63,7 +63,7 @@ function renderProperties(d){
  props.querySelectorAll('[data-field]').forEach(el=>{const update=()=>{d[el.dataset.field]=el.type==='checkbox'?el.checked:el.value;if(el.dataset.field==='name'||el.dataset.field==='ip')renderNodesOnly();if(el.dataset.field==='ipMode'||el.dataset.field==='dnsMode')syncAutoFields()};el.addEventListener('input',update);el.addEventListener('change',update)});
  function syncAutoFields(){const ipAuto=d.kind==='pc'&&d.ipMode!=='static',dnsAuto=d.kind==='pc'&&d.dnsMode!=='static';props.querySelectorAll('[data-field="ip"],[data-field="mask"],[data-field="gateway"]').forEach(el=>{if(d.kind==='pc')el.disabled=ipAuto});props.querySelectorAll('[data-field="dns1"],[data-field="dns2"]').forEach(el=>{if(d.kind==='pc')el.disabled=dnsAuto})}
  syncAutoFields();
- props.querySelectorAll('[data-device-tab]').forEach(button=>button.onclick=()=>{d.settingsTab=button.dataset.deviceTab;renderProperties(d)});
+ props.querySelectorAll('[data-device-tab]').forEach(button=>button.onclick=e=>{e.stopPropagation();d.settingsTab=button.dataset.deviceTab;renderProperties(d)});
  props.querySelectorAll('[data-net-delete]').forEach(button=>button.onclick=()=>{const name=d.name;devices=devices.filter(item=>item.id!==d.id);links=links.filter(link=>link.a!==d.id&&link.b!==d.id);selected=null;dialogOpen=false;connecting=false;connectFrom=null;status.textContent=name+' silindi; bağlı kablolar kaldırıldı.';render()});
  props.querySelectorAll('[data-net-close]').forEach(button=>button.onclick=()=>{dialogOpen=false;selected=null;render()});
  page.classList.remove('device-dialog-switch','device-dialog-router','device-dialog-server','device-dialog-pc');page.classList.toggle('dialog-open',dialogOpen);if(dialogOpen)page.classList.add('device-dialog-'+d.kind);
