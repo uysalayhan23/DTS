@@ -372,8 +372,13 @@ function report(){
   setTimeout(()=>{try{win.focus();win.print()}catch{}},350);
  }catch(e){status.textContent='Ağ raporu oluşturulamadı: '+e.message}
 }
-function csv(){const rows=[['Cihaz','Tür','Görev','IP','Alt ağ maskesi','Ağ geçidi','Port sayısı','Not'],...devices.map(d=>[d.name,kinds[d.kind]?.[0],d.role,d.ip,d.mask,d.gateway,d.ports,d.note])];const text=rows.map(r=>r.map(v=>'"'+String(v??'').replaceAll('"','""')+'"').join(';')).join('\r\n');const a=root.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+text],{type:'text/csv;charset=utf-8'}));a.download='network-plani.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+function csv(){const rows=[['Cihaz','Tür','Görev','IP','Alt ağ maskesi','Ağ geçidi','Port sayısı','Not'],...devices.map(d=>[d.name,kinds[d.kind]?.[0],d.role,d.ip,d.mask,d.gateway,d.ports,d.note])];const text=rows.map(r=>r.map(v=>'"'+String(v??'').replaceAll('"','""')+'"').join(';')).join('\\r\\n');const a=root.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+text],{type:'text/csv;charset=utf-8'}));a.download='network-plani.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
 root.addEventListener('change',e=>{if(e.target.matches('[data-wizard-from],[data-wizard-to]'))updateWizard();if(e.target.matches('[data-wizard-cable]')){const a=devices.find(d=>d.id===root.querySelector('[data-wizard-from]').value),b=devices.find(d=>d.id===root.querySelector('[data-wizard-to]').value);root.querySelector('#networkWizardTip').textContent=cableTip(e.target.value,a,b)}});
+root.addEventListener('change',e=>{if(e.target.matches('[data-learning-task-check]'))toggleLearningTask(e.target.dataset.learningTaskCheck,e.target.checked)});
+root.addEventListener('click',e=>{
+ const check=e.target.closest('[data-learning-check]');if(check){checkLearningAnswer(check.dataset.learningCheck);return}
+ const complete=e.target.closest('[data-learning-complete]');if(complete){toggleLearningComplete(complete.dataset.learningComplete);return}
+});
 root.addEventListener('click',e=>{
  const planner=root.querySelector('#networkIpPlanner'),plannerButton=root.querySelector('[data-network-ip-planner]');if(planner&&!planner.hidden&&!e.target.closest('.network-ip-planner-wrap')){planner.hidden=true;plannerButton?.setAttribute('aria-expanded','false')}
  if(e.target.closest('[data-wizard-close]')||e.target.id==='networkConnectionWizard'){root.querySelector('#networkConnectionWizard').hidden=true;return}
@@ -414,6 +419,69 @@ root.addEventListener('click',e=>{
 });
 window.addEventListener('resize',()=>{if(!page.hidden)render()});
 document.addEventListener('keydown',e=>{const typing=/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName||'');if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'&&!typing){e.preventDefault();if(e.shiftKey)redo();else undo();return}if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='y'&&!typing){e.preventDefault();redo();return}if((e.key==='Delete'||e.key==='Backspace')&&!typing&&selectedLink>=0){e.preventDefault();removeLink(selectedLink);return}if(e.key!=='Escape')return;const explain=root.querySelector('#networkExplainDialog'),samples=root.querySelector('#networkSampleMenu'),planner=root.querySelector('#networkIpPlanner'),wizard=root.querySelector('#networkConnectionWizard');if(explain&&!explain.hidden){explain.hidden=true;return}if(wizard&&!wizard.hidden){wizard.hidden=true;return}if(planner&&!planner.hidden){planner.hidden=true;root.querySelector('[data-network-ip-planner]')?.setAttribute('aria-expanded','false');return}closeContextMenu();if(samples)samples.hidden=true;root.querySelector('[data-network-example]')?.setAttribute('aria-expanded','false');if(dialogOpen){dialogOpen=false;selected=null;render()}});
+const learningLessons=[
+ {id:'ccna-1',level:'CCNA',question:'Router’ın temel görevi nedir?',options:['Aynı VLAN’daki çerçeveleri MAC adresine göre iletmek','Farklı IP ağları arasında paket yönlendirmek','Cihazlara yalnızca kablo bağlantısı vermek'],answer:1,why:'Router, hedef IP ağına göre paketleri ağlar arasında yönlendirir.'},
+ {id:'ccna-2',level:'CCNA',question:'255.255.255.0 maskesi hangi prefix’e karşılık gelir?',options:['/8','/24','/30'],answer:1,why:'Maskede 24 adet 1 biti bulunduğu için gösterim /24’tür.'},
+ {id:'ccna-3',level:'CCNA',question:'Bir switch trunk portu ne taşımak için kullanılır?',options:['Tek bir cihazın güç beslemesini','Birden fazla VLAN trafiğini','Yalnızca DHCP isteklerini'],answer:1,why:'Trunk bağlantısı yapılandırmaya göre birden fazla VLAN’ı taşıyabilir.'},
+ {id:'ccna-4',level:'CCNA',question:'Bir bilgisayar kendi alt ağı dışındaki IP’ye paket göndermek için nereye yollar?',options:['Varsayılan ağ geçidine','DNS sunucusuna','Patch panele'],answer:0,why:'Varsayılan ağ geçidi, yerel ağ dışındaki hedeflere çıkış yoludur.'},
+ {id:'ccna-5',level:'CCNA',question:'DNS’in temel görevi hangisidir?',options:['Alan adını IP adresine çözümlemek','Switch portunu Trunk yapmak','IP paketlerini şifrelemek'],answer:0,why:'DNS, alan adları ile IP adresleri arasındaki eşlemeyi sağlar.'},
+ {id:'ccna-6',level:'CCNA',question:'Bir istemci ağa bağlanamıyorsa ilk kontrol sırası için en doğru başlangıç hangisidir?',options:['Önce fiziksel linki, sonra IP ve gateway’i incelemek','Önce bütün cihazları fabrika ayarına döndürmek','Sadece DNS sunucusunu değiştirmek'],answer:0,why:'Fiziksel bağlantıdan başlayıp IP, gateway ve DNS’e ilerlemek sorunu katman katman daraltır.'},
+ {id:'ccnp-1',level:'CCNP',question:'Kurumsal ağda erişim, dağıtım ve çekirdek katmanlarını ayırmanın yararı nedir?',options:['Görevleri ve arıza etki alanlarını düzenlemek','Bütün VLAN’ları kaldırmak','Her istemciye aynı IP’yi vermek'],answer:0,why:'Katmanlı mimari büyümeyi, yönetimi ve arıza etkisini daha kontrollü hale getirir.'},
+ {id:'ccnp-2',level:'CCNP',question:'Layer 2 ağında STP’nin öncelikli amacı nedir?',options:['Switch döngülerini önlemek','DNS kayıtlarını dağıtmak','Kablosuz şifreyi yenilemek'],answer:0,why:'STP, yedekli fiziksel bağlantılardan doğabilecek Layer 2 döngülerini engeller.'},
+ {id:'ccnp-3',level:'CCNP',question:'OSPF hangi iş için kullanılır?',options:['Yönlendiriciler arasında dinamik rota bilgisi paylaşmak','Bilgisayarlara ekran çözünürlüğü dağıtmak','Switch portlarına fiziksel güç vermek'],answer:0,why:'OSPF, aynı yönlendirme alanındaki router’ların rota bilgisi öğrenmesini sağlar.'},
+ {id:'ccnp-4',level:'CCNP',question:'QoS politikasının amacı nedir?',options:['Trafiği sınıflandırıp önemli akışlara öncelik vermek','IP adreslerini otomatik silmek','VLAN’ları tek ağa birleştirmek'],answer:0,why:'QoS ses ve video gibi gecikmeye duyarlı trafiğin davranışını yönetmeye yardımcı olur.'},
+ {id:'ccnp-5',level:'CCNP',question:'Ağ otomasyonunda API ve veri modeli ne sağlar?',options:['Tekrarlanan yapılandırma ve denetim işlerini tutarlı biçimde yürütmek','Kablo portlarını fiziksel olarak çoğaltmak','Her cihazı internete açık hale getirmek'],answer:0,why:'API ve standart veri modelleri ağ ayarlarını programlı ve tekrarlanabilir şekilde yönetmeyi sağlar.'}
+];
+const learningProgressKey='dts-network-learning-progress-v1';
+function readLearningProgress(){try{const value=JSON.parse(localStorage.getItem(learningProgressKey)||'{}');return {done:Array.isArray(value.done)?value.done:[],passed:Array.isArray(value.passed)?value.passed:[],attempted:Array.isArray(value.attempted)?value.attempted:[]}}catch{return {done:[],passed:[],attempted:[]}}}
+function saveLearningProgress(value){try{localStorage.setItem(learningProgressKey,JSON.stringify(value))}catch{}}
+function initializeLearning(){
+ const levels=[...root.querySelectorAll('#networkLearning .network-learning-level')];
+ levels.forEach((level,index)=>{
+  const lessons=learningLessons.filter(x=>x.level===(index===0?'CCNA':'CCNP'));
+  const desc=level.querySelector('.network-learning-desc'),progress=root.createElement('div');progress.className='network-learning-progress';progress.innerHTML='<div><b>'+ (index===0?'CCNA':'CCNP Enterprise') +' ilerlemesi</b><span data-learning-progress-label></span></div><div class="learning-progress-track" role="progressbar" aria-label="'+(index===0?'CCNA':'CCNP Enterprise')+' ders ilerlemesi" aria-valuemin="0" aria-valuemax="'+lessons.length+'" aria-valuenow="0"><i></i></div>';desc?.after(progress);
+  [...level.querySelectorAll('details')].forEach((lesson,i)=>{
+   const data=lessons[i];if(!data)return;lesson.dataset.learningLesson=data.id;
+   const quiz=root.createElement('div');quiz.className='network-learning-quiz';quiz.dataset.learningQuiz=data.id;
+   const title=root.createElement('b');title.textContent='Mini kontrol';quiz.append(title);
+   const question=root.createElement('p');question.textContent=data.question;quiz.append(question);
+   data.options.forEach((option,n)=>{const label=root.createElement('label'),input=root.createElement('input');input.type='radio';input.name='quiz-'+data.id;input.value=String(n);label.append(input,root.createTextNode(option));quiz.append(label)});
+   const taskLabel=root.createElement('label');taskLabel.className='network-learning-task-check';const taskInput=root.createElement('input');taskInput.type='checkbox';taskInput.dataset.learningTaskCheck=data.id;taskLabel.append(taskInput,root.createTextNode('Uygulama görevini denedim'));quiz.append(taskLabel);
+   const controls=root.createElement('div');controls.className='network-learning-actions';
+   const check=root.createElement('button');check.type='button';check.dataset.learningCheck=data.id;check.textContent='Cevabı kontrol et';
+   const complete=root.createElement('button');complete.type='button';complete.dataset.learningComplete=data.id;complete.textContent='Dersi tamamladım';complete.disabled=true;
+   controls.append(check,complete);quiz.append(controls);
+   const feedback=root.createElement('div');feedback.className='network-learning-feedback';feedback.dataset.learningFeedback=data.id;feedback.setAttribute('aria-live','polite');quiz.append(feedback);
+   lesson.append(quiz);
+  });
+ });
+ updateLearningProgress();
+}
+function updateLearningProgress(){
+ const state=readLearningProgress();
+ root.querySelectorAll('#networkLearning .network-learning-level').forEach((level,index)=>{
+  const ids=learningLessons.filter(x=>x.level===(index===0?'CCNA':'CCNP')).map(x=>x.id),done=ids.filter(id=>state.done.includes(id)).length,passed=ids.filter(id=>state.passed.includes(id)).length,bar=level.querySelector('.learning-progress-track'),label=level.querySelector('[data-learning-progress-label]');
+  if(bar){bar.setAttribute('aria-valuenow',String(done));bar.querySelector('i').style.width=(ids.length?done/ids.length*100:0)+'%'}
+  if(label)label.textContent=done+'/'+ids.length+' tamamlandı · '+passed+'/'+ids.length+' mini kontrol';
+ });
+ const overall=root.querySelector('#networkLearningOverall'),completed=learningLessons.filter(x=>state.done.includes(x.id)).length;if(overall)overall.textContent=completed+' / '+learningLessons.length+' ders tamamlandı';
+ learningLessons.forEach(lesson=>{const complete=root.querySelector('[data-learning-complete="'+lesson.id+'"]'),feedback=root.querySelector('[data-learning-feedback="'+lesson.id+'"]');if(!complete)return;const done=state.done.includes(lesson.id),passed=state.passed.includes(lesson.id),attempted=state.attempted.includes(lesson.id),taskInput=root.querySelector('[data-learning-task-check="'+lesson.id+'"]');if(taskInput)taskInput.checked=attempted;complete.disabled=!(passed&&attempted);complete.textContent=done?'Tamamlandı ✓':!passed?'Mini kontrolü tamamla':!attempted?'Görevi dene':'Dersi tamamladım';complete.setAttribute('aria-pressed',String(done));if(feedback&&passed&&!feedback.textContent)feedback.textContent='Mini kontrol doğru. Görevi denediğini işaretleyince dersi tamamlayabilirsin.'});
+}
+function checkLearningAnswer(id){
+ const lesson=learningLessons.find(x=>x.id===id),quiz=root.querySelector('[data-learning-quiz="'+id+'"]'),feedback=root.querySelector('[data-learning-feedback="'+id+'"]'),choice=quiz?.querySelector('input:checked');if(!lesson||!feedback)return;
+ if(!choice){feedback.className='network-learning-feedback is-warning';feedback.textContent='Önce bir cevap seç.';return}
+ const state=readLearningProgress();
+ if(Number(choice.value)===lesson.answer){if(!state.passed.includes(id))state.passed.push(id);saveLearningProgress(state);feedback.className='network-learning-feedback is-correct';feedback.textContent='Doğru. '+lesson.why}
+ else{feedback.className='network-learning-feedback is-warning';feedback.textContent='Henüz değil. Doğru cevap: '+lesson.options[lesson.answer]+'. '+lesson.why}
+ updateLearningProgress();
+}
+function toggleLearningTask(id,checked){const state=readLearningProgress();state.attempted=checked?[...new Set([...state.attempted,id])]:state.attempted.filter(x=>x!==id);if(!checked)state.done=state.done.filter(x=>x!==id);saveLearningProgress(state);updateLearningProgress()}
+function toggleLearningComplete(id){
+ const state=readLearningProgress();if(!state.passed.includes(id)||!state.attempted.includes(id))return;
+ state.done=state.done.includes(id)?state.done.filter(x=>x!==id):[...state.done,id];saveLearningProgress(state);updateLearningProgress();
+}
+
 window.DTSNetworkWorkshop={openProject:project=>{applyProject(project);return true},get isOpen(){return !page.hidden}};
+initializeLearning();
 if(load())render();refreshHistoryButtons();
 })();
