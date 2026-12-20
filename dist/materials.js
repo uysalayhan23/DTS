@@ -18,6 +18,7 @@
     'meter-a':'panel-meter','meter-v':'panel-meter','meter-ohm':'panel-meter',resistor:'power-resistor',potentiometer:'rotary-selector',capacitor:'capacitor',diode:'power-diode',rectifier:'bridge-rectifier',reactor:'reactor',
     softstarter:'vfd',vfd:'vfd','plc-io':'plc-io','device-box':'electronic-enclosure',generic:'electronic-enclosure',arrow:'electronic-enclosure'
   };
+  assets['encoder-absolute-reference']={file:'assets/products/absolute-encoder-reference.png',atlasWidth:1536,atlasHeight:1024,bounds:{x:0,y:0,width:1536,height:1024},match:'representative',model:'Markasız endüstriyel mutlak enkoder · SSI',source:'DTS için oluşturulmuş temsilî CGI; üretici/model belirtilmemiş'};
   assets['sensor-laser-distance']={file:'assets/products/b6-approved.png',atlasWidth:1254,atlasHeight:1254,
     bounds:{x:366,y:118,width:572,height:889},match:'representative',model:'DT50-N2113',source:'Onaylı B6 eğitim görseli'};
   assets['abb-acs800-r5']={file:'assets/products/abb-acs800-reference.png',atlasWidth:1367,atlasHeight:1823,bounds:{x:280,y:70,width:810,height:1680},match:'representative',model:'ACS800 R5 · RMIO / güç klemensleri kılavuza göre çizildi',source:'Kullanıcı fotoğrafı (R6 gövde referansı); ABB 3AFE68372984 Rev F s.71,76,92'};
@@ -121,7 +122,17 @@
     if(p.type==='BPW34')return '<g data-real-package="BPW34"><path d="M40 80V'+h+'M80 80V'+h+'" stroke="#c8cdd0" stroke-width="6"/><rect x="22" y="14" width="76" height="70" rx="13" fill="#dcecf3" fill-opacity=".72" stroke="#7f98a4" stroke-width="3"/><rect x="36" y="28" width="48" height="37" rx="4" fill="#3b4650"/><text x="60" y="76" text-anchor="middle" font-size="8" font-weight="800" fill="#27343a">BPW34</text></g>';
     return null;
   }
+  function absoluteEncoderMarkup(d){
+    const w=Number(d.w)||80,h=Number(d.h)||100;
+    const iw=Math.max(1,w-8), ih=Math.max(1,h-22), ix=(w-iw)/2, iy=2;
+    return '<g class="material-layer absolute-encoder-material" data-material="encoder-absolute" aria-label="Mutlak döner enkoder; SSI veri arayüzü">'+
+      '<rect x="'+(w*.11)+'" y="'+(h*.77)+'" width="'+(w*.78)+'" height="'+(h*.18)+'" rx="4" fill="#e9eef1" stroke="#596873" stroke-width="1.2"/>'+
+      '<image href="assets/products/absolute-encoder-reference.png" x="'+ix+'" y="'+iy+'" width="'+iw+'" height="'+ih+'" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Temsilî metal gövdeli döner mutlak enkoder"/>'+
+      '<text x="'+(w/2)+'" y="'+(h*.86)+'" text-anchor="middle" font-size="'+Math.max(5,Math.min(8,w*.085))+'" font-weight="800" letter-spacing=".35" fill="#253947">MUTLAK · SSI</text>'+
+      '</g>';
+  }
   function baseMarkup(d,c={}){
+    if(d?.id==='encoder-absolute')return absoluteEncoderMarkup(d);
     if(d.laser)return Modern.markup(d,c,sprite);
     if(['ac-virtual-source','ac-scr-trigger','ac-triac-trigger','opto-flasher-timer','opto-triac'].includes(d.kind))return Design.markup(d,c);
     const real=realPackageMarkup(d);if(real)return real;
