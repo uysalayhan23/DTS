@@ -2,7 +2,7 @@
 'use strict';
 const root=document, page=root.querySelector('#networkWorkshop'), dashboard=root.querySelector('#dashboard'), Projects=window.DTSProjects;
 if(!page||!dashboard)return;
-const canvas=root.querySelector('#networkCanvas'), props=root.querySelector('#networkProperties'), status=root.querySelector('#networkStatus');
+const canvas=root.querySelector('#networkCanvas'), props=root.querySelector('#networkProperties'), status=root.querySelector('#networkStatus'), learningPage=root.querySelector('#networkLearning');
 const homeParts=['.electrical-warning','.dashboard-welcome','.design-cards','.projects-section','.starter-section','.dashboard-footer'];
 let devices=[],links=[],selected=null,selectedLink=-1,plannerCandidates=[],plannerPrefix=24,connecting=false,connectFrom=null,seq=0,drag=null,suppressClick=false,dialogOpen=false,projectId=null,projectName='Ofis Ağ Tasarımı',contextTarget=null,contextLinkTarget=-1,zoom=1,panX=0,panY=0,panDrag=null,undoStack=[],redoStack=[],historyMuted=false,propertyBefore=null;
 function syncTitle(){const title=root.querySelector('#networkProjectName');if(title)title.textContent=projectName}
@@ -253,10 +253,16 @@ canvas.addEventListener('pointermove',e=>{if(panDrag&&e.pointerId===panDrag.poin
 canvas.addEventListener('pointerup',e=>{if(panDrag&&e.pointerId===panDrag.pointerId){const gesture=panDrag;panDrag=null;canvas.classList.remove('panning');if(gesture.moved)suppressClick=true;return}if(!drag)return;const gesture=drag;drag=null;if(gesture.moved){pushUndo(gesture.before);suppressClick=true;render();return}if(connecting){suppressClick=false;return}suppressClick=true;selected=gesture.id;dialogOpen=false;render()});
 canvas.addEventListener('pointercancel',e=>{if(panDrag&&e.pointerId===panDrag.pointerId){panDrag=null;canvas.classList.remove('panning')}if(drag)drag=null});
 canvas.addEventListener('click',e=>{if(suppressClick){suppressClick=false;e.stopPropagation();return}const cable=e.target.closest?.('[data-link-index]');if(cable){e.stopPropagation();if(!connecting){selected=null;selectedLink=Number(cable.dataset.linkIndex);dialogOpen=false;status.textContent='Kablo seçildi. Delete ile sil veya sağ tıkla.';render()}return}const g=e.target.closest?.('[data-node]');if(!g)return;e.stopPropagation();if(!connecting){selected=g.dataset.node;selectedLink=-1;dialogOpen=false;render();return}const id=g.dataset.node,d=devices.find(x=>x.id===id);selected=id;if(!connectFrom){connectFrom=id;status.textContent=d.name+' seçildi. Şimdi bağlanacak ikinci cihazı seç.'}else if(connectFrom!==id){if(!links.some(l=>(l.a===connectFrom&&l.b===id)||(l.b===connectFrom&&l.a===id))){const before=historySnapshot();links.push({a:connectFrom,b:id,cableType:'Cat6 UTP'});normalizeLinkMetadata();pushUndo(before)}connectFrom=null;connecting=false;root.querySelector('[data-network-connect]').setAttribute('aria-pressed','false');status.textContent='Bağlantı eklendi.'}render()});
-function show(){
- root.body.classList.add('dashboard-open');homeParts.forEach(sel=>{const el=dashboard.querySelector(sel);if(el)el.hidden=true});page.hidden=false;dashboard.scrollTop=0;render();
+function showLearning(){
+ if(!learningPage)return;root.body.classList.add('dashboard-open');homeParts.forEach(sel=>{const el=dashboard.querySelector(sel);if(el)el.hidden=true});page.hidden=true;learningPage.hidden=false;dashboard.scrollTop=0;
 }
-function hide(){dialogOpen=false;page.classList.remove('dialog-open');page.hidden=true;homeParts.forEach(sel=>{const el=dashboard.querySelector(sel);if(el)el.hidden=false});dashboard.scrollTop=0;window.DTSStudio?.renderProjects?.()}
+function hideLearning(){
+ if(!learningPage)return;learningPage.hidden=true;homeParts.forEach(sel=>{const el=dashboard.querySelector(sel);if(el)el.hidden=false});dashboard.scrollTop=0;root.body.classList.remove('dashboard-open');
+}
+function show(){
+ if(learningPage)learningPage.hidden=true;root.body.classList.add('dashboard-open');homeParts.forEach(sel=>{const el=dashboard.querySelector(sel);if(el)el.hidden=true});page.hidden=false;dashboard.scrollTop=0;render();
+}
+function hide(){dialogOpen=false;if(learningPage)learningPage.hidden=true;page.classList.remove('dialog-open');page.hidden=true;homeParts.forEach(sel=>{const el=dashboard.querySelector(sel);if(el)el.hidden=false});dashboard.scrollTop=0;window.DTSStudio?.renderProjects?.()}
 function check(){
  const errors=[],seen=new Map(),byId=new Map(devices.map(d=>[d.id,d]));
  devices.forEach(d=>{
@@ -389,6 +395,8 @@ root.addEventListener('click',e=>{
  if(e.target.closest('[data-network-zoom-in]')){zoom=Math.min(2.5,Math.round((zoom+.1)*10)/10);render();return}
  if(e.target.closest('[data-network-zoom-out]')){zoom=Math.max(.4,Math.round((zoom-.1)*10)/10);render();return}
  if(e.target.closest('[data-network-grid]')){const button=e.target.closest('[data-network-grid]'),shown=button.getAttribute('aria-pressed')!=='true';button.setAttribute('aria-pressed',String(shown));root.querySelector('.network-canvas-wrap').classList.toggle('grid-hidden',!shown);return}
+ if(e.target.closest('[data-open-network-learning]')){showLearning();return}
+ if(e.target.closest('[data-learning-back]')){hideLearning();return}
  if(e.target.closest('[data-open-network]')){show();return}
  if(e.target.closest('[data-network-back]')){hide();return}
  if(dialogOpen){if(e.target.closest('[data-net-close]'))return;if(e.target.closest('#networkProperties'))return;dialogOpen=false;selected=null;page.classList.remove('dialog-open');render();return}
