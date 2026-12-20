@@ -312,12 +312,11 @@ body.label-dragging,body.label-dragging *{cursor:grabbing!important;user-select:
 
 /* Compact spreadsheet-style file/output action menu. */
 .toolbar-action-menu{position:relative;display:flex;align-items:center;flex:0 0 auto}
-.toolbar-action-menu>summary{display:block;list-style:none;cursor:pointer}
-.toolbar-action-menu>summary::-webkit-details-marker{display:none}
-.toolbar-action-menu:not([open])>.toolbar-actions-menu{display:none}
-.toolbar-action-menu[open]>.toolbar-actions-menu{display:block}
+#toolbarActionsMenu[hidden]{display:none!important}
+#toolbarActionsMenu:not([hidden]){display:block!important}
 .toolbar-menu-toggle{white-space:nowrap;min-width:124px;font-weight:700}
-.toolbar-menu-toggle[aria-expanded="true"]{background:#dbeafe;color:#17324a;border-color:#7899b2}
+.toolbar-menu-toggle{background:#f5f7fa;color:#172033;border-color:#aab4c0}
+.toolbar-menu-toggle:hover{background:#e8edf2}
 .toolbar-actions-menu{position:absolute;left:0;top:calc(100% + 5px);z-index:120;width:342px;padding:5px;background:#f7f9fb;color:#17212b;border:1px solid #8c9aa6;border-radius:5px;box-shadow:0 8px 22px #10182755;font-size:11px}
 .toolbar-actions-menu[hidden]{display:none}
 .toolbar-menu-head,.toolbar-menu-action{display:grid;grid-template-columns:118px minmax(0,1fr);align-items:center;column-gap:8px;width:100%;box-sizing:border-box}

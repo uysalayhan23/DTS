@@ -68,9 +68,9 @@
     <div class="brand" aria-label="DTS"><span class="brand-mark">DTS</span></div>
     <button id="homeBtn" class="tool home-button" type="button" title="Dashboarda dön" aria-label="Dashboarda dön"><span aria-hidden="true" style="font-size:24px;line-height:1;display:inline-block">⌂</span></button>
     <div class="toolbar dts-toolbar-organized" role="toolbar" aria-label="Proje araçları">
-      <details id="toolbarMenuWrap" class="toolbar-action-menu">
-        <summary id="toolbarMenuToggle" class="tool toolbar-menu-toggle" aria-controls="toolbarActionsMenu">Dosya / Çıktı <span aria-hidden="true">▾</span></summary>
-        <div id="toolbarActionsMenu" class="toolbar-actions-menu" role="menu" aria-label="Dosya ve çıktı işlemleri">
+      <div id="toolbarMenuWrap" class="toolbar-action-menu">
+        <button id="toolbarMenuToggle" class="tool toolbar-menu-toggle" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="toolbarActionsMenu">Dosya / Çıktı <span aria-hidden="true">▾</span></button>
+        <div id="toolbarActionsMenu" class="toolbar-actions-menu" role="menu" aria-label="Dosya ve çıktı işlemleri" hidden>
           <div class="toolbar-menu-head"><span>İŞLEM</span><span>AÇIKLAMA</span></div>
           <button id="newBtn" class="toolbar-menu-action" type="button" role="menuitem"><span>Yeni</span><small>Yeni tasarım oluştur</small></button>
           <button id="saveBtn" class="toolbar-menu-action" type="button" role="menuitem"><span>Kaydet</span><small>Bu tarayıcıya kaydet</small></button>
@@ -81,7 +81,7 @@
           <button id="dtsPrintPdfBtn" class="toolbar-menu-action" type="button" role="menuitem"><span>Yazdır / PDF</span><small>Şemayı yazdır veya PDF kaydet</small></button>
           <button id="dtsPngBtn" class="toolbar-menu-action" type="button" role="menuitem"><span>PNG dışa aktar</span><small>Şemayı resim olarak indir</small></button>
         </div>
-      </details>
+      </div>
       <div class="dts-toolbar-cluster" role="group" aria-label="Düzenle">
         <button id="selectAllBtn" class="tool" title="Tüm elemanları seç (Ctrl+A)">Tümünü seç</button>
         <button id="undoBtn" class="icon-tool dts-history-tool" type="button" aria-label="Geri al · 0 işlem · Ctrl+Z" title="Geri al · 0 işlem · Ctrl+Z"><span aria-hidden="true">↶</span><span aria-hidden="true" data-history-count>0</span></button>
@@ -417,8 +417,8 @@ AT+PSWD=1234</pre><p>AT ayarını tamamladıktan sonra normal veri kullanımı i
   <script src="workspaces.js?rev=20261025-bell-catalog1"></script>
   <script src="project-store.js?rev=20261205-energy20-save-revalidate1-energy21-open-revision1-energy23-postcommit-detach1-energy24-staged-open1-energy26-created-target1-energy27-legacy-id1"></script>
   <script src="safety.js?rev=20261004-wp014"></script>
-  <script src="design-visuals.js?rev=20261220-e3z-target-terminals3"></script>
-  <script src="library.js?rev=20261220-e3z-target-terminals3"></script>
+  <script src="design-visuals.js?rev=20261220-toolbar-menu-display-fix1"></script>
+  <script src="library.js?rev=20261220-toolbar-menu-display-fix1"></script>
   <script src="siemens-mirror-library.js?rev=20261128-3rh2911-nc1"></script>
   <script src="electronics-library-v119.js?rev=20261010-real-visuals1"></script>
   <script src="electronics-ics-v11920.js?rev=20261010-real-ics1"></script>
@@ -440,7 +440,7 @@ AT+PSWD=1234</pre><p>AT ayarını tamamladıktan sonra normal veri kullanımı i
   <script src="thermal.js"></script><script src="multimeter.js?rev=20261205-a20-battery-probe1"></script><script src="clamp-meter.js?rev=20261205-energy22-merge1"></script><script src="energy-analyzer.js?rev=20261205-energy06"></script><script src="instruments.js?rev=20261201-sc146-pt100-native1"></script><script src="instrument-ui.js?rev=20261205-energy07"></script>
   <script src="acs800.js"></script><script src="acs800-art.js"></script><script src="acs800-ui.js"></script><script src="v20.js"></script><script src="v20-ui.js?rev=20261006-v20-photo1"></script><script src="hcfa-drive-img-0.js?rev=20261004-wp014"></script><script src="hcfa-drive-img-1.js?rev=20261004-wp014"></script><script src="hcfa-drive-img-2.js?rev=20261004-wp014"></script><script src="hcfa-motor-img-0.js?rev=20261004-wp014"></script><script src="hcfa-motor-img-1.js?rev=20261004-wp014"></script><script src="hcfa-motor-img-2.js?rev=20261004-wp014"></script><script src="hcfa-motor-img-3.js?rev=20261004-wp014"></script><script src="hcfa-ui.js?rev=20261008-sim-audit1"></script>
   <script src="device-behavior.js?rev=20261220-b5-ssi1"></script>
-  <script src="sensors.js?rev=20261220-e3z-target-terminals3"></script>
+  <script src="sensors.js?rev=20261220-toolbar-menu-display-fix1"></script>
   <script src="probe-leads.js?rev=20261203-a13-electrical-target1"></script>
   <script src="conductors.js?rev=20261201-sc146-pt100-editor1"></script>
   <script src="components.js?rev=20261128-fixed-manufacturer-nc1"></script>
@@ -482,7 +482,7 @@ AT+PSWD=1234</pre><p>AT ayarını tamamladıktan sonra normal veri kullanımı i
    <script src="drag-preview.js?rev=20261029-passive-live-guides1"></script>
    <script src="history-ui.js?rev=20261203-undo-count1"></script>
    <script src="wire-flow-ui.js?rev=20261203-a2"></script>
-   <script src="app.js?rev=20261220-e3z-target-terminals3"></script>
+   <script src="app.js?rev=20261220-toolbar-menu-display-fix1"></script>
   <script src="arduino-ide.js?rev=20261004-wp014"></script>
   <script src="panel-editor.js?rev=20261004-wp014"></script>
   <script src="starter-v115.js?rev=20261004-wp014"></script><script src="starter-v113.js"></script><script src="starter-v112.js?rev=20261004-wp014"></script><script src="starter-v111.js"></script><script src="starter-v110.js"></script><script src="starter-v116.js"></script><script src="starter-v117.js"></script><script src="dashboard-open-requests.js?rev=20261028-latest-selection1"></script>
