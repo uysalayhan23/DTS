@@ -1,10 +1,10 @@
 (function(){
 'use strict';
-const root=document, page=root.querySelector('#networkWorkshop'), dashboard=root.querySelector('#dashboard');
+const root=document, page=root.querySelector('#networkWorkshop'), dashboard=root.querySelector('#dashboard'), Projects=window.DTSProjects;
 if(!page||!dashboard)return;
 const canvas=root.querySelector('#networkCanvas'), props=root.querySelector('#networkProperties'), status=root.querySelector('#networkStatus');
 const homeParts=['.electrical-warning','.dashboard-welcome','.design-cards','.projects-section','.starter-section','.dashboard-footer'];
-let devices=[],links=[],selected=null,connecting=false,connectFrom=null,seq=0,drag=null,suppressClick=false,dialogOpen=false;
+let devices=[],links=[],selected=null,connecting=false,connectFrom=null,seq=0,drag=null,suppressClick=false,dialogOpen=false,projectId=null,projectName='Ofis Ağ Tasarımı';
 const fileMenu=root.querySelector('#networkFileActions'),fileToggle=root.querySelector('#networkFileToggle');if(fileMenu&&fileToggle)fileMenu.addEventListener('beforetoggle',e=>{if(e.newState!=='open')return;const r=fileToggle.getBoundingClientRect(),w=342;fileMenu.style.left=Math.max(8,Math.min(r.left,window.innerWidth-w-8))+'px';fileMenu.style.top=(r.bottom+5)+'px'});
 const kinds={pc:['Bilgisayar','PC','#e8f3fb','▣'],switch:['Switch','SW','#e5f6f2','⇄'],router:['Router','R','#fff1df','↗'],server:['Sunucu','SRV','#eeeafd','▤']};
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -85,10 +85,12 @@ function check(){
 }
 function validIp(v){if(!/^\d{1,3}(\.\d{1,3}){3}$/.test(v||''))return false;return v.split('.').every(n=>+n>=0&&+n<=255)}
 function example(){devices=[];links=[];selected=null;seq=0;const r=add('router',45,185),sw=add('switch',260,185),p1=add('pc',485,65),p2=add('pc',485,185),srv=add('server',485,305);links=[{a:r.id,b:sw.id},{a:sw.id,b:p1.id},{a:sw.id,b:p2.id},{a:sw.id,b:srv.id}];selected=null;render();status.textContent='Örnek ofis ağı hazır. Cihazları sürükle, seçip ayarlarını düzenle.'}
-function save(){try{localStorage.setItem('dts-network-workshop',JSON.stringify({devices,links,seq}));status.textContent='Ağ taslağı bu tarayıcıya kaydedildi.'}catch{status.textContent='Tarayıcı depolaması kullanılamadı.'}}
-function load(){try{const x=JSON.parse(localStorage.getItem('dts-network-workshop')||'null');if(x&&Array.isArray(x.devices)&&Array.isArray(x.links)){devices=x.devices;links=x.links;seq=x.seq||devices.length;selected=null;return true}}catch{}return false}
-function saveAs(){const data=JSON.stringify({format:'DTS-Network-1',devices,links,seq},null,2),a=root.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'application/json'}));a.download='network-plani.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
-function openFile(){const input=root.createElement('input');input.type='file';input.accept='.json,application/json';input.onchange=async()=>{const file=input.files?.[0];if(!file)return;try{const data=JSON.parse(await file.text());if(!Array.isArray(data.devices)||!Array.isArray(data.links))throw Error('Dosya ağ planı biçiminde değil.');devices=data.devices;links=data.links;seq=Number(data.seq)||devices.length;selected=null;dialogOpen=false;render();status.textContent='Ağ planı açıldı: '+file.name}catch(err){status.textContent='Dosya açılamadı: '+err.message}};input.click()}
+function packProject(){return {version:7,...(projectId?{projectId}:{}),name:projectName,workspaceMode:'network',components:[],wires:[],junctions:[],networkPlan:{devices,links,seq}}}
+function applyProject(p){if(p?.workspaceMode!=='network'||!p.networkPlan||!Array.isArray(p.networkPlan.devices)||!Array.isArray(p.networkPlan.links))throw Error('Bu dosya ağ atölyesi projesi değil.');devices=p.networkPlan.devices;links=p.networkPlan.links;seq=Number(p.networkPlan.seq)||devices.length;projectId=p.projectId||null;projectName=p.name||'Ofis Ağ Tasarımı';selected=null;connecting=false;connectFrom=null;dialogOpen=false;show();render();status.textContent='Ağ planı açıldı: '+projectName}
+async function saveProject(saveAs=false){try{await window.DTSStudio?.ready;const store=window.DTSStudio?.store;if(!store)throw Error('Ortak proje kayıt sistemi yüklenemedi.');const result=await store.save(packProject(),{saveAs});if(result.cancelled){status.textContent='Kaydetme iptal edildi; tasarım değişmedi.';return}if(result.project){projectId=result.project.projectId||null;projectName=result.project.name||projectName;try{localStorage.setItem('dts-network-workshop',JSON.stringify({projectId,projectName,devices,links,seq}))}catch{}}if(result.saved)status.textContent=result.name+' dosyasına .odsdevre biçiminde kaydedildi.';else if(result.download)status.textContent=result.requiresOpen?'Kopya .odsdevre olarak indirildi; düzenlemek için Dosya Aç ile aç.':result.name+' (.odsdevre) indirildi.';if(result.cacheWarning)status.textContent+=' Tarayıcı taslak yedeği oluşturulamadı.'}catch(e){status.textContent='Proje kaydedilemedi: '+e.message}}
+function save(){return saveProject(false)}
+function load(){try{const x=JSON.parse(localStorage.getItem('dts-network-workshop')||'null');if(x&&Array.isArray(x.devices)&&Array.isArray(x.links)){devices=x.devices;links=x.links;seq=x.seq||devices.length;projectId=x.projectId||null;projectName=x.projectName||'Ofis Ağ Tasarımı';selected=null;return true}}catch{}return false}
+async function openFile(){try{await window.DTSStudio?.ready;const store=window.DTSStudio?.store;if(!store)throw Error('Ortak proje kayıt sistemi yüklenemedi.');const result=await store.openFile({deferBinding:true});if(result.fallback){const input=root.createElement('input');input.type='file';input.accept='.odsdevre,.dtsproj,.json,application/json';input.onchange=async()=>{const file=input.files?.[0];if(!file)return;try{const text=await file.text();let p;try{p=Projects.parse(text)}catch{p=JSON.parse(text);if(!Array.isArray(p.devices)||!Array.isArray(p.links))throw Error('Dosya ağ planı biçiminde değil.');p={workspaceMode:'network',projectId:p.projectId||null,name:p.name||'Ağ Tasarımı',networkPlan:p}}applyProject(p)}catch(e){status.textContent='Proje açılamadı: '+e.message}};input.click();return}if(result.cancelled)return;const project=result.project;if(project?.workspaceMode!=='network'||!project.networkPlan)throw Error('Bu dosya ağ atölyesi projesi değil.');await result.bind?.();applyProject(project);status.textContent='Ağ projesi açıldı: '+projectName}catch(e){if(e.name!=='AbortError')status.textContent='Proje açılamadı: '+e.message}}
 function csv(){const rows=[['Cihaz','Tür','Görev','IP','Alt ağ maskesi','Ağ geçidi','Port sayısı','Not'],...devices.map(d=>[d.name,kinds[d.kind]?.[0],d.role,d.ip,d.mask,d.gateway,d.ports,d.note])];const text=rows.map(r=>r.map(v=>'"'+String(v??'').replaceAll('"','""')+'"').join(';')).join('\r\n');const a=root.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+text],{type:'text/csv;charset=utf-8'}));a.download='network-plani.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
 root.addEventListener('click',e=>{
  if(e.target.closest('[data-open-network]')){show();return}
@@ -97,15 +99,16 @@ root.addEventListener('click',e=>{
  const addButton=e.target.closest('[data-network-add]');if(addButton){add(addButton.dataset.networkAdd);status.textContent=kinds[addButton.dataset.networkAdd][0]+' eklendi. Açılan pencereden ayarlarını düzenle.';return}
  if(e.target.closest('[data-network-connect]')){connecting=!connecting;connectFrom=null;e.target.closest('[data-network-connect]').setAttribute('aria-pressed',String(connecting));status.textContent=connecting?'Bağlamak istediğin ilk cihazı seç.':'Bağlantı modu kapatıldı.';render();return}
  if(e.target.closest('[data-network-open]')){openFile();return}
- if(e.target.closest('[data-network-saveas]')){saveAs();return}
+ if(e.target.closest('[data-network-saveas]')){saveProject(true);return}
  if(e.target.closest('[data-network-check]')){check();return}
  if(e.target.closest('[data-network-example]')){example();return}
- if(e.target.closest('[data-network-new]')){devices=[];links=[];selected=null;seq=0;status.textContent='Boş ağ çalışma alanı hazır.';render();return}
+ if(e.target.closest('[data-network-new]')){devices=[];links=[];selected=null;seq=0;projectId=null;projectName='Ofis Ağ Tasarımı';status.textContent='Boş ağ çalışma alanı hazır.';render();return}
  if(e.target.closest('[data-network-save]')){save();return}
  if(e.target.closest('[data-network-export]')){csv();return}
  if(e.target.closest('#networkCanvas')&&!e.target.closest('.net-node')){selected=null;render()}
 });
 window.addEventListener('resize',()=>{if(!page.hidden)render()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&dialogOpen){dialogOpen=false;selected=null;render()}});
+window.DTSNetworkWorkshop={openProject:project=>{applyProject(project);return true},get isOpen(){return !page.hidden}};
 if(load())render();
 })();
