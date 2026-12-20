@@ -139,14 +139,42 @@ function show(){
 function hide(){dialogOpen=false;page.classList.remove('dialog-open');page.hidden=true;homeParts.forEach(sel=>{const el=dashboard.querySelector(sel);if(el)el.hidden=false});dashboard.scrollTop=0;window.DTSStudio?.renderProjects?.()}
 function check(){
  const errors=[],seen=new Map(),byId=new Map(devices.map(d=>[d.id,d]));
- devices.forEach(d=>{if(d.kind==='patch'||(d.kind==='pc'&&d.ipMode!=='static'))return;if(!validIp(d.ip))errors.push(d.name+': geçerli bir IPv4 adresi gir.');else if(seen.has(d.ip))errors.push(d.name+' ve '+seen.get(d.ip)+': IP adresi çakışıyor.');else seen.set(d.ip,d.name);if(!validMask(d.mask))errors.push(d.name+': geçerli ve ardışık bitlerden oluşan bir alt ağ maskesi gir.');if(d.gateway&&!validIp(d.gateway))errors.push(d.name+': ağ geçidi geçersiz.');else if(d.gateway&&validIp(d.ip)&&validMask(d.mask)&&validIp(d.gateway)&&!sameSubnet(d.ip,d.gateway,d.mask))errors.push(d.name+': ağ geçidi cihazla aynı alt ağda değil.');if(d.kind==='switch'){const ports=Number(d.ports);if(!Number.isInteger(ports)||ports<4||ports>48)errors.push(d.name+': switch port sayısı 4–48 arasında olmalı.');const vlan=Number(d.vlanId);if(!Number.isInteger(vlan)||vlan<1||vlan>4094)errors.push(d.name+': VLAN ID 1–4094 arasında olmalı.')}if(d.kind==='router'&&d.dhcpMode==='on'){if(!validIp(d.dhcpStart)||!validIp(d.dhcpEnd))errors.push(d.name+': DHCP havuzunun başlangıç ve bitiş adreslerini gir.');else if(!sameSubnet(d.ip,d.dhcpStart,d.mask)||!sameSubnet(d.ip,d.dhcpEnd,d.mask))errors.push(d.name+': DHCP havuzu router LAN alt ağıyla uyuşmuyor.');else if(ipNumber(d.dhcpStart)>ipNumber(d.dhcpEnd))errors.push(d.name+': DHCP havuz başlangıcı bitiş adresinden büyük olamaz.')}});
+ devices.forEach(d=>{
+  if(d.kind==='patch'||(d.kind==='pc'&&d.ipMode!=='static'))return;
+  if(!validIp(d.ip))errors.push(d.name+': geçerli bir IPv4 adresi gir.');
+  else if(seen.has(d.ip))errors.push(d.name+' ve '+seen.get(d.ip)+': IP adresi çakışıyor.');
+  else seen.set(d.ip,d.name);
+  if(!validMask(d.mask))errors.push(d.name+': geçerli ve ardışık bitlerden oluşan bir alt ağ maskesi gir.');
+  if(validIp(d.ip)&&validMask(d.mask)){
+   const address=ipNumber(d.ip),mask=ipNumber(d.mask),network=(address&mask)>>>0,hostBits=(~mask)>>>0,broadcast=(network|hostBits)>>>0;
+   if(hostBits>1&&(address===network||address===broadcast))errors.push(d.name+': IP adresi alt ağ veya yayın adresi olamaz.');
+  }
+  if(d.gateway&&!validIp(d.gateway))errors.push(d.name+': ağ geçidi geçersiz.');
+  else if(d.gateway&&d.gateway===d.ip)errors.push(d.name+': ağ geçidi cihazın kendi IP adresi olamaz.');
+  else if(d.gateway&&validIp(d.ip)&&validMask(d.mask)&&!sameSubnet(d.ip,d.gateway,d.mask))errors.push(d.name+': ağ geçidi cihazla aynı alt ağda değil.');
+  if(d.kind==='switch'){
+   const ports=Number(d.ports);if(!Number.isInteger(ports)||ports<4||ports>48)errors.push(d.name+': switch port sayısı 4–48 arasında olmalı.');
+   const vlan=Number(d.vlanId);if(!Number.isInteger(vlan)||vlan<1||vlan>4094)errors.push(d.name+': VLAN ID 1–4094 arasında olmalı.');
+  }
+  if(d.kind==='router'&&d.dhcpMode==='on'){
+   if(!validIp(d.dhcpStart)||!validIp(d.dhcpEnd))errors.push(d.name+': DHCP havuzunun başlangıç ve bitiş adreslerini gir.');
+   else if(!validIp(d.ip)||!validMask(d.mask)||!sameSubnet(d.ip,d.dhcpStart,d.mask)||!sameSubnet(d.ip,d.dhcpEnd,d.mask))errors.push(d.name+': DHCP havuzu router LAN alt ağıyla uyuşmuyor.');
+   else if(ipNumber(d.dhcpStart)>ipNumber(d.dhcpEnd))errors.push(d.name+': DHCP havuz başlangıcı bitiş adresinden büyük olamaz.');
+   else{
+    const mask=ipNumber(d.mask),network=(ipNumber(d.ip)&mask)>>>0,hostBits=(~mask)>>>0,broadcast=(network|hostBits)>>>0,first=ipNumber(d.dhcpStart),last=ipNumber(d.dhcpEnd);
+    if(hostBits>1&&(first===network||last===broadcast))errors.push(d.name+': DHCP havuzu alt ağ ve yayın adreslerini içeremez.');
+    const reserved=devices.find(other=>other.id!==d.id&&other.kind!=='patch'&&!(other.kind==='pc'&&other.ipMode!=='static')&&validIp(other.ip)&&sameSubnet(other.ip,d.ip,d.mask)&&ipNumber(other.ip)>=first&&ipNumber(other.ip)<=last);
+    if(reserved)errors.push(d.name+': DHCP havuzu '+reserved.name+' için ayrılmış statik IP adresini kapsıyor.');
+   }
+  }
+ });
  links.forEach(l=>{if(!byId.has(l.a)||!byId.has(l.b))errors.push('Bir bağlantının cihazı bulunamadı.')});
- status.textContent=errors.length?'Denetim: '+errors.join(' '):'Denetim tamam: '+devices.length+' cihaz, '+links.length+' bağlantı. IP çakışması, maske ve ağ geçidi denetimleri geçti.';
+ status.textContent=errors.length?'Denetim: '+errors.join(' '):'Denetim tamam: '+devices.length+' cihaz, '+links.length+' bağlantı. IP, alt ağ, DHCP ve ağ geçidi denetimleri geçti.';
  status.classList.toggle('has-errors',!!errors.length);
 }
 function validIp(v){if(!/^\d{1,3}(\.\d{1,3}){3}$/.test(v||''))return false;return v.split('.').every(n=>+n>=0&&+n<=255)}
 function ipNumber(v){return v.split('.').reduce((n,p)=>((n<<8)|Number(p))>>>0,0)}
-function validMask(v){if(!validIp(v))return false;const mask=ipNumber(v),inverse=(~mask)>>>0;return (inverse&(inverse+1))===0}
+function validMask(v){if(!validIp(v))return false;const mask=ipNumber(v);if(mask===0)return false;const inverse=(~mask)>>>0;return (inverse&(inverse+1))===0}
 function sameSubnet(a,b,mask){return (ipNumber(a)&ipNumber(mask))===(ipNumber(b)&ipNumber(mask))}
 function example(sample='small-office'){
  const before=historySnapshot();historyMuted=true;
@@ -161,7 +189,7 @@ function example(sample='small-office'){
 }
 function packProject(){validateNetworkPlan({devices,links});return {version:7,...(projectId?{projectId}:{}),name:projectName,workspaceMode:'network',components:[],wires:[],junctions:[],networkPlan:{devices,links,seq}}}
 function validateNetworkPlan(plan){if(!plan||!Array.isArray(plan.devices)||!Array.isArray(plan.links))throw Error('Ağ planı cihaz ve bağlantı listesi içermiyor.');if(plan.devices.length>200||plan.links.length>1000)throw Error('Ağ planı izin verilen cihaz veya bağlantı sınırını aşıyor.');const ids=new Set();for(const d of plan.devices){if(!d||typeof d!=='object'||typeof d.id!=='string'||!d.id||!kinds[d.kind]||!Number.isFinite(Number(d.x))||!Number.isFinite(Number(d.y))||Math.abs(Number(d.x))>50000||Math.abs(Number(d.y))>50000)throw Error('Ağ planında cihaz türü, kimliği veya konumu geçersiz.');if(ids.has(d.id))throw Error('Ağ planında yinelenen cihaz kimliği var: '+d.id);ids.add(d.id)}const seen=new Set();for(const l of plan.links){if(!l||!ids.has(l.a)||!ids.has(l.b)||l.a===l.b)throw Error('Ağ planında geçersiz veya boşa çıkan kablo bağlantısı var.');const key=[l.a,l.b].sort().join('|');if(seen.has(key))throw Error('Ağ planında aynı kablo bağlantısı birden fazla kez kayıtlı.');seen.add(key)}return true}
-function applyProject(p){if(p?.workspaceMode!=='network'||!p.networkPlan)throw Error('Bu dosya ağ atölyesi projesi değil.');undoStack=[];redoStack=[];propertyBefore=null;refreshHistoryButtons();validateNetworkPlan(p.networkPlan);devices=p.networkPlan.devices.map(d=>({...d}));links=p.networkPlan.links.map(l=>({...l}));seq=Number(p.networkPlan.seq)||devices.length;projectId=p.projectId||null;projectName=p.name||'Ofis Ağ Tasarımı';syncTitle();selected=null;selectedLink=-1;connecting=false;connectFrom=null;dialogOpen=false;try{localStorage.setItem('dts-network-workshop',JSON.stringify({projectId,projectName,devices,links,seq}))}catch{}show();render();status.textContent='Ağ planı açıldı: '+projectName}
+function applyProject(p){if(p?.workspaceMode!=='network'||!p.networkPlan)throw Error('Bu dosya ağ atölyesi projesi değil.');validateNetworkPlan(p.networkPlan);undoStack=[];redoStack=[];propertyBefore=null;refreshHistoryButtons();devices=p.networkPlan.devices.map(d=>({...d}));links=p.networkPlan.links.map(l=>({...l}));seq=Number(p.networkPlan.seq)||devices.length;projectId=p.projectId||null;projectName=p.name||'Ofis Ağ Tasarımı';syncTitle();selected=null;selectedLink=-1;connecting=false;connectFrom=null;dialogOpen=false;try{localStorage.setItem('dts-network-workshop',JSON.stringify({projectId,projectName,devices,links,seq}))}catch{}show();render();status.textContent='Ağ planı açıldı: '+projectName}
 async function saveProject(saveAs=false){try{await window.DTSStudio?.ready;const store=window.DTSStudio?.store;if(!store)throw Error('Ortak proje kayıt sistemi yüklenemedi.');const result=await store.save(packProject(),{saveAs});if(result.cancelled){status.textContent='Kaydetme iptal edildi; tasarım değişmedi.';return}if(result.project){projectId=result.project.projectId||null;projectName=result.project.name||projectName;syncTitle();try{localStorage.setItem('dts-network-workshop',JSON.stringify({projectId,projectName,devices,links,seq}))}catch{}}await window.DTSStudio?.renderProjects?.();if(result.saved)status.textContent=result.name+' dosyasına .odsdevre biçiminde kaydedildi.';else if(result.download)status.textContent=result.requiresOpen?'Kopya .odsdevre olarak indirildi; düzenlemek için Dosya Aç ile aç.':result.name+' (.odsdevre) indirildi.';if(result.cacheWarning)status.textContent+=' Tarayıcı taslak yedeği oluşturulamadı.'}catch(e){status.textContent='Proje kaydedilemedi: '+e.message}}
 function save(){return saveProject(false)}
 function load(){try{const x=JSON.parse(localStorage.getItem('dts-network-workshop')||'null');if(x&&Array.isArray(x.devices)&&Array.isArray(x.links)){validateNetworkPlan(x);devices=x.devices;links=x.links;seq=x.seq||devices.length;projectId=x.projectId||null;projectName=x.projectName||'Ofis Ağ Tasarımı';syncTitle();selected=null;return true}}catch{}return false}
@@ -192,7 +220,7 @@ root.addEventListener('click',e=>{
  if(e.target.closest('[data-network-new]')){const before=historySnapshot();devices=[];links=[];selected=null;selectedLink=-1;seq=0;projectId=null;projectName='Ofis Ağ Tasarımı';syncTitle();pushUndo(before);status.textContent='Boş ağ çalışma alanı hazır.';render();return}
  if(e.target.closest('[data-network-save]')){save();return}
  if(e.target.closest('[data-network-export]')){csv();return}
- if(e.target.closest('#networkCanvas')&&!e.target.closest('.net-node')){selected=null;render()}
+ if(e.target.closest('#networkCanvas')&&!e.target.closest('.net-node')){selected=null;selectedLink=-1;render()}
 });
 window.addEventListener('resize',()=>{if(!page.hidden)render()});
 document.addEventListener('keydown',e=>{const typing=/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName||'');if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'&&!typing){e.preventDefault();if(e.shiftKey)redo();else undo();return}if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='y'&&!typing){e.preventDefault();redo();return}if((e.key==='Delete'||e.key==='Backspace')&&!typing&&selectedLink>=0){e.preventDefault();removeLink(selectedLink);return}if(e.key!=='Escape')return;const explain=root.querySelector('#networkExplainDialog'),samples=root.querySelector('#networkSampleMenu');if(explain&&!explain.hidden){explain.hidden=true;return}closeContextMenu();if(samples)samples.hidden=true;root.querySelector('[data-network-example]')?.setAttribute('aria-expanded','false');if(dialogOpen){dialogOpen=false;selected=null;render()}});
