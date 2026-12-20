@@ -101,7 +101,7 @@
     }else if(/meter|indicator|layout-voltmeter|layout-ammeter/.test(id)){
       art=box(10,25,w-20,h-50,'#34434f')+`<rect x="18" y="34" width="${w-36}" height="${h-72}" rx="2" fill="#dce9dc"/><text x="${cx}" y="${cy+4}" font-family="monospace" font-size="13" text-anchor="middle" fill="#203c37">${/voltmeter/.test(id)?'V':/ammeter/.test(id)?'A':'0000'}</text>`;
     }else if(id==='sensor-diffuse'){
-      // Omron E3Z-D81 style diffuse sensor; pin labels/anchors below match BN1, BU3 and BK4.
+      // Omron E3Z-D87 style diffuse sensor; M8 pin positions 1/2/3/4 align with BN/WH/BU/BK.
       const active=!!c._closed;
       art=`<path d="M14 25h66l9 8v78H14z" fill="#23313c" stroke="#101820" stroke-width="2"/>
         <path d="M14 25h66l9 8H23z" fill="#4d5c66" stroke="#71808a"/>
@@ -114,9 +114,9 @@
         <rect x="52" y="34" width="12" height="4" rx="2" fill="${active?'#f5a623':'#69757c'}"/>
         <text x="49" y="100" text-anchor="middle" font-family="Arial,sans-serif" font-size="6" font-weight="bold" fill="#dce7ed">E3Z · DIFFUSE</text>
         <path d="M18 106h62v8H18z" fill="#1d252c" stroke="#64727b"/>
-        <path d="M26 114v6m24-6v6m24-6v6" stroke-width="3" stroke-linecap="round" stroke="${active?'#50c78a':'#8c9aa3'}"/>
-        <circle cx="26" cy="114" r="3" fill="#8b542d" stroke="#d8b188"/><circle cx="50" cy="114" r="3" fill="#315f9f" stroke="#b3d4ff"/><circle cx="74" cy="114" r="3" fill="#252a2e" stroke="#b5bec4"/>
-        <text x="18" y="19" font-size="6" font-weight="bold" fill="#26343d">E3Z-D81 · PNP</text>`;
+        <path d="M18 114v6m21-6v6m22-6v6m21-6v6" stroke-width="3" stroke-linecap="round" stroke="${active?'#50c78a':'#8c9aa3'}"/>
+        <circle cx="18" cy="114" r="3" fill="#8b542d" stroke="#d8b188"/><circle cx="39" cy="114" r="3" fill="#e7ebee" stroke="#9da8af"/><circle cx="61" cy="114" r="3" fill="#315f9f" stroke="#b3d4ff"/><circle cx="82" cy="114" r="3" fill="#252a2e" stroke="#b5bec4"/>
+        <text x="18" y="19" font-size="6" font-weight="bold" fill="#26343d">E3Z-D87 · PNP · M8</text>`;
     }else if(/sensor|knx-presence|knx-motion/.test(id)){
       art=box(14,25,w-28,h-50,'#416875')+`<circle cx="${cx}" cy="${cy}" r="18" fill="#1d303a" stroke="#9bc6d1" stroke-width="3"/><circle cx="${cx+11}" cy="${cy-21}" r="3" fill="${c._closed?'#4ade80':'#eab308'}"/>`;
     }else if(id==='panel-din-rail'){
