@@ -85,6 +85,13 @@
   function migrateProject(p){
     p=window.DTSProjects.migrate?.(p)||window.DTSProjects.normalizeLegacy?.(p)||p;
     p.junctions=Array.isArray(p.junctions)?p.junctions:[];p.components=Array.isArray(p.components)?p.components:[];p.wires=Array.isArray(p.wires)?p.wires:[];
+    const obsoleteStrainGaugeIds=new Set(p.components.filter(c=>c.typeId==='strain-gauge').map(c=>c.id));
+    if(obsoleteStrainGaugeIds.size){
+      p.components=p.components.filter(c=>!obsoleteStrainGaugeIds.has(c.id));
+      p.wires=p.wires.filter(w=>!obsoleteStrainGaugeIds.has(w.from?.c)&&!obsoleteStrainGaugeIds.has(w.to?.c));
+      for(const c of p.components)if(c.probeTarget&&obsoleteStrainGaugeIds.has(c.probeTarget.c))delete c.probeTarget;
+      if(Array.isArray(p.panel?.items))p.panel.items=p.panel.items.filter(c=>c.typeId!=='strain-gauge');
+    }
     window.DTSInstruments.migrate(p,byId);
     // Preserve the two original power wires when reopening the 3-pin diagram.
     const lasers=new Set(p.components.filter(c=>byId[c.typeId]?.laser).map(c=>c.id));

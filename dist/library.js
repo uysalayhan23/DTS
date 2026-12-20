@@ -381,6 +381,8 @@
     bookEntry(id,name,id.includes('indicator')||id==='encoder-counter'?'measurement':id.includes('converter')?'signal-conditioning':id.includes('controller')||id==='solid-state-relay'?'relays':'analog-sensors',glyph,bookSource('KP',pages,glyph==='thermocouple'?'Tablo 4.1 · termokupl simgesi':'Sensörler bölümü · bağlantı için işlevsel gösterim'),pins,{w,h:120,bookMark:mark,refPrefix:'B'});
   }
 
+  const obsoleteStrainGauge=classic.find(d=>d.id==='strain-gauge');if(obsoleteStrainGauge)obsoleteStrainGauge.catalogHidden=true;
+
   // Panel interior placement has its own group; these outlines are not wired
   // electrical substitutes. Keep terminal-free layout marks separate from circuits.
   for(const [id,name,mark] of [
