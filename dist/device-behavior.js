@@ -4,8 +4,8 @@
   const Thermal=typeof module==='object'&&module.exports?require('./thermal.js'):root.DTSThermal;
   const clamp=(v,a,b,f=a)=>Number.isFinite(Number(v))?Math.max(a,Math.min(b,Number(v))):f;
   const analogIds=new Set(['sensor-laser-distance','load-cell','sensor-level-analog','sensor-linear-position','sensor-ultrasonic-analog','sensor-ntc','sensor-ptc','thermocouple']);
-  const analog=d=>!!d.ptWires||analogIds.has(d.id),powered=d=>!!d.laser||['sensor','detector'].includes(d.kind)||['sensor-level-analog','sensor-linear-position','sensor-ultrasonic-analog'].includes(d.id);
-  const supplyPins=d=>d.laser?['L+','M']:(['sensor','detector'].includes(d.kind)||d.id==='sensor-ultrasonic-analog')?['BN','BU']:d.id==='sensor-linear-position'?['1','3']:['+','−'];
+  const analog=d=>!!d.ptWires||analogIds.has(d.id),powered=d=>!!d.laser||d.id==='encoder-absolute'||['sensor','detector'].includes(d.kind)||['sensor-level-analog','sensor-linear-position','sensor-ultrasonic-analog'].includes(d.id);
+  const supplyPins=d=>d.laser?['L+','M']:d.id==='encoder-absolute'?['+','−']:(['sensor','detector'].includes(d.kind)||d.id==='sensor-ultrasonic-analog')?['BN','BU']:d.id==='sensor-linear-position'?['1','3']:['+','−'];
   // One millimetre resolution. Hysteresis keeps the NPN switch closed on withdrawal
   // until the target has cleared the selected switch point by 10 mm.
   function laserOutput(c,d){

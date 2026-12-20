@@ -122,17 +122,26 @@
     if(p.type==='BPW34')return '<g data-real-package="BPW34"><path d="M40 80V'+h+'M80 80V'+h+'" stroke="#c8cdd0" stroke-width="6"/><rect x="22" y="14" width="76" height="70" rx="13" fill="#dcecf3" fill-opacity=".72" stroke="#7f98a4" stroke-width="3"/><rect x="36" y="28" width="48" height="37" rx="4" fill="#3b4650"/><text x="60" y="76" text-anchor="middle" font-size="8" font-weight="800" fill="#27343a">BPW34</text></g>';
     return null;
   }
-  function absoluteEncoderMarkup(d){
-    const w=Number(d.w)||80,h=Number(d.h)||100;
-    const iw=Math.max(1,w-8), ih=Math.max(1,h-22), ix=(w-iw)/2, iy=2;
-    return '<g class="material-layer absolute-encoder-material" data-material="encoder-absolute" aria-label="Mutlak döner enkoder; SSI veri arayüzü">'+
-      '<rect x="'+(w*.11)+'" y="'+(h*.77)+'" width="'+(w*.78)+'" height="'+(h*.18)+'" rx="4" fill="#e9eef1" stroke="#596873" stroke-width="1.2"/>'+
-      '<image href="assets/products/absolute-encoder-reference.png" x="'+ix+'" y="'+iy+'" width="'+iw+'" height="'+ih+'" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Temsilî metal gövdeli döner mutlak enkoder"/>'+
-      '<text x="'+(w/2)+'" y="'+(h*.86)+'" text-anchor="middle" font-size="'+Math.max(5,Math.min(8,w*.085))+'" font-weight="800" letter-spacing=".35" fill="#253947">MUTLAK · SSI</text>'+
+  function absoluteEncoderMarkup(d,c={}){
+    const w=Number(d.w)||100,h=Number(d.h)||120;
+    const angle=((Number(c.encoderAngle)||0)%360+360)%360;
+    const position=Math.max(0,Math.min(4095,Math.round(Number(c.encoderPosition??angle/360*4096))));
+    const gray=position^(position>>1),word=gray.toString(2).padStart(12,'0');
+    const powered=c._active===true,clock=c._ssiClock?1:0,data=c._ssiDataBit;
+    const readout=powered?'POS '+String(position).padStart(4,'0')+' · SSI '+word+' · CLK '+clock+' · D '+(data==null?'—':data):(position?'POS '+String(position).padStart(4,'0')+' · BESLEME YOK':'BESLEME YOK · POS 0000');
+    const fs=Math.max(5,Math.min(7,w*.068));
+    return '<g class="material-layer absolute-encoder-material" data-material="encoder-absolute" aria-label="Mutlak enkoder, döndürülebilir mil ve SSI terminal adları">'+
+      '<image href="assets/products/absolute-encoder-reference.png" x="2" y="2" width="'+(w-4)+'" height="'+(w-4)*2/3+'" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Altı vidalı bağlantı terminali bulunan temsilî mutlak enkoder"/>'+
+      '<g data-encoder-knob="ssi" role="slider" tabindex="0" aria-label="Enkoder milini sürükleyerek döndürün" style="cursor:grab" transform="rotate('+angle+' 72 34)"><circle cx="72" cy="34" r="5.5" fill="#dae2e5" fill-opacity=".58" stroke="#23323a" stroke-width="1.2"/><path d="M72 29.5V33" stroke="#14242d" stroke-width="1.6" stroke-linecap="round"/></g>'+
+      '<rect x="3" y="'+(h*.57)+'" width="'+(w-6)+'" height="'+(h*.40)+'" rx="4" fill="#edf3f6" stroke="#71818a" stroke-width="1"/>'+
+      '<text x="'+(w*.08)+'" y="'+(h*.66)+'" font-size="'+fs+'" font-weight="700" fill="#52616a">BESLEME</text><text x="'+(w*.42)+'" y="'+(h*.66)+'" text-anchor="middle" font-size="'+fs+'" font-weight="800" fill="#172b36">+</text><text x="'+(w*.76)+'" y="'+(h*.66)+'" text-anchor="middle" font-size="'+fs+'" font-weight="800" fill="#172b36">−</text>'+
+      '<text x="'+(w*.08)+'" y="'+(h*.76)+'" font-size="'+fs+'" font-weight="700" fill="#52616a">SSI SAAT</text><text x="'+(w*.42)+'" y="'+(h*.76)+'" text-anchor="middle" font-size="'+fs+'" font-weight="800" fill="#172b36">CLK+</text><text x="'+(w*.76)+'" y="'+(h*.76)+'" text-anchor="middle" font-size="'+fs+'" font-weight="800" fill="#172b36">CLK−</text>'+
+      '<text x="'+(w*.08)+'" y="'+(h*.86)+'" font-size="'+fs+'" font-weight="700" fill="#52616a">SSI VERİ</text><text x="'+(w*.42)+'" y="'+(h*.86)+'" text-anchor="middle" font-size="'+fs+'" font-weight="800" fill="#172b36">D+</text><text x="'+(w*.76)+'" y="'+(h*.86)+'" text-anchor="middle" font-size="'+fs+'" font-weight="800" fill="#172b36">D−</text>'+
+      '<text x="'+(w/2)+'" y="'+(h*.95)+'" text-anchor="middle" font-size="'+Math.max(4.4,Math.min(5.6,w*.055))+'" font-weight="800" fill="'+(powered?'#087b55':'#7a4d16')+'">'+readout+'</text>'+
       '</g>';
   }
   function baseMarkup(d,c={}){
-    if(d?.id==='encoder-absolute')return absoluteEncoderMarkup(d);
+    if(d?.id==='encoder-absolute')return absoluteEncoderMarkup(d,c);
     if(d.laser)return Modern.markup(d,c,sprite);
     if(['ac-virtual-source','ac-scr-trigger','ac-triac-trigger','opto-flasher-timer','opto-triac'].includes(d.kind))return Design.markup(d,c);
     const real=realPackageMarkup(d);if(real)return real;
