@@ -10,7 +10,7 @@
   <title>Devre Tasarım Stüdyosu</title>
   <link rel="icon" type="image/x-icon" href="assets/dts-shortcut.ico">
   <link rel="stylesheet" href="styles.css?rev=20261220-toolbar-native-menu2">
-  <link rel="stylesheet" href="studio.css?rev=20261030-timer-diagrams1-20261203-history-count1">\n  <link rel="stylesheet" href="network-workshop.css?rev=20261220-network1">
+  <link rel="stylesheet" href="studio.css?rev=20261030-timer-diagrams1-20261203-history-count1">\n  <link rel="stylesheet" href="network-workshop.css?rev=20261220-network-workbench2">
   <link rel="stylesheet" href="v20.css"><link rel="stylesheet" href="acs800.css">
   <link rel="stylesheet" href="arduino.css?rev=20261004-wp014shboard3">
   <link rel="stylesheet" href="tutorial.css?rev=20261010-measure-batch-d2">
@@ -35,12 +35,53 @@
         <button class="design-card network-card" type="button" data-open-network><span class="mode-number">06</span><svg viewBox="0 0 80 60" aria-hidden="true"><rect x="29" y="4" width="22" height="15" rx="3"/><rect x="7" y="40" width="22" height="15" rx="3"/><rect x="51" y="40" width="22" height="15" rx="3"/><path d="M40 19v11M18 40V30h44v10"/><circle cx="35" cy="11" r="1"/><circle cx="40" cy="11" r="1"/><circle cx="45" cy="11" r="1"/></svg><strong>NETWORK YAPILANDIRMA ATÖLYESİ</strong><span>IP adresi, alt ağ maskesi ve ağ geçidini düzenle.<br>PLC, HMI ve cihaz ağ planını oluştur.</span><b>Ağ planı oluştur →</b></button>
       </div>
       <section id="networkWorkshop" class="network-workshop" aria-labelledby="networkTitle" hidden>
-        <div class="network-nav"><button type="button" data-network-back>← Atölye ana sayfası</button><span>NETWORK YAPILANDIRMA · OFİS AĞI</span></div>
-        <header class="network-hero"><div><span class="network-kicker">YAKUB’UN ATÖLYESİ · 06</span><h2 id="networkTitle">Ofis ağını kur</h2><p>Cihazları çalışma alanına ekle, bağlantıları çiz ve her cihazın ağ ayarlarını yapılandır.</p></div><div class="network-actions"><div class="toolbar-action-menu network-file-wrap"><button id="networkFileToggle" class="tool toolbar-menu-toggle" type="button" aria-haspopup="menu" aria-controls="networkFileActions" popovertarget="networkFileActions" popovertargetaction="toggle">Dosya / Çıktı <span aria-hidden="true">▾</span></button><div id="networkFileActions" class="toolbar-actions-menu network-file-menu" role="menu" aria-label="Ağ dosyası ve çıktı işlemleri" popover="auto"><div class="toolbar-menu-head"><span>İŞLEM</span><span>AÇIKLAMA</span></div><button class="toolbar-menu-action" type="button" role="menuitem" data-network-new><span>Yeni</span><small>Yeni ağ tasarımı oluştur</small></button><button class="toolbar-menu-action" type="button" role="menuitem" data-network-open><span>Aç</span><small>.odsdevre ağ projesini aç</small></button><button class="toolbar-menu-action" type="button" role="menuitem" data-network-save><span>Kaydet</span><small>Proje klasörüne .odsdevre kaydet</small></button><button class="toolbar-menu-action" type="button" role="menuitem" data-network-saveas><span>Farklı kaydet</span><small>Proje adı ve kayıt klasörü seç</small></button><button class="toolbar-menu-action" type="button" role="menuitem" data-network-folder><span>Proje klasörü seç</span><small>Kumanda ekranıyla ortak proje klasörünü belirle</small></button><button class="toolbar-menu-action" type="button" role="menuitem" data-network-export><span>CSV dışa aktar</span><small>Cihaz listesini indir</small></button></div></div><button type="button" data-network-check>Ağı denetle</button><button type="button" data-network-example>Örnek ofis ağı</button></div></header>
+        <header class="network-editor-toolbar">
+          <div class="network-toolbar-left">
+            <span class="network-brand" aria-label="DTS">DTS</span>
+            <button type="button" class="network-home" data-network-back aria-label="Atölye ana sayfasına dön" title="Atölye ana sayfası">⌂</button>
+            <div class="toolbar-action-menu network-file-wrap">
+              <button id="networkFileToggle" class="tool toolbar-menu-toggle" type="button" aria-haspopup="menu" aria-controls="networkFileActions" popovertarget="networkFileActions" popovertargetaction="toggle">Dosya / Çıktı <span aria-hidden="true">▾</span></button>
+              <div id="networkFileActions" class="toolbar-actions-menu network-file-menu" role="menu" aria-label="Ağ projesi dosya işlemleri" popover="auto">
+                <div class="toolbar-menu-head"><span>İŞLEM</span><span>AÇIKLAMA</span></div>
+                <button class="toolbar-menu-action" type="button" role="menuitem" data-network-new><span>Yeni</span><small>Yeni ağ tasarımı oluştur</small></button>
+                <button class="toolbar-menu-action" type="button" role="menuitem" data-network-open><span>Aç</span><small>.odsdevre ağ projesini aç</small></button>
+                <button class="toolbar-menu-action" type="button" role="menuitem" data-network-save><span>Kaydet</span><small>Proje klasörüne .odsdevre kaydet</small></button>
+                <button class="toolbar-menu-action" type="button" role="menuitem" data-network-saveas><span>Farklı kaydet</span><small>Proje adı ve kayıt klasörü seç</small></button>
+                <button class="toolbar-menu-action" type="button" role="menuitem" data-network-folder><span>Proje klasörü seç</span><small>Kumanda ekranıyla ortak klasörü belirle</small></button>
+                <button class="toolbar-menu-action" type="button" role="menuitem" data-network-export><span>Envanteri dışa aktar</span><small>Cihaz listesini CSV olarak indir</small></button>
+              </div>
+            </div>
+          </div>
+          <div class="network-toolbar-right">
+            <button type="button" class="network-toolbar-secondary" data-network-example>Örnek ofis ağı</button>
+            <button type="button" class="network-toolbar-primary" data-network-check>✓ Ağı denetle</button>
+          </div>
+        </header>
+        <div class="network-editor-subbar">
+          <span class="network-project-tab"><i></i><b id="networkProjectName">Ofis Ağ Tasarımı</b></span>
+          <span class="network-editor-context">Ağ Yapılandırma Atölyesi</span>
+          <span class="network-editor-hint">Cihazı sürükle: taşı · Cihaza tıkla: özellikler · Kablo bağla: iki cihazı seç</span>
+        </div>
         <div class="network-workspace">
-          <aside class="network-palette"><h3>Cihaz ekle</h3><button type="button" data-network-add="pc"><span class="net-icon">▣</span><span><b>Bilgisayar</b><small>İstemci cihazı</small></span><kbd>+</kbd></button><button type="button" data-network-add="switch"><span class="net-icon">⇄</span><span><b>Switch</b><small>Yerel ağ dağıtımı</small></span><kbd>+</kbd></button><button type="button" data-network-add="router"><span class="net-icon">↗</span><span><b>Router</b><small>Ağlar arası yönlendirme</small></span><kbd>+</kbd></button><button type="button" data-network-add="server"><span class="net-icon">▤</span><span><b>Sunucu</b><small>DHCP / DNS / dosya</small></span><kbd>+</kbd></button><div class="network-help"><b>Bağlantı çiz</b><span>Bağlantı modunu açıp iki cihazı sırayla seç.</span><button type="button" data-network-connect aria-pressed="false">Kablo bağla</button></div></aside>
-          <div class="network-canvas-wrap"><div class="network-canvas-toolbar"><span><i></i> Ağ çalışma alanı</span><span>Cihaza tıkla: ayarlar · sürükle: taşı</span></div><svg id="networkCanvas" class="network-canvas" role="application" aria-label="Sürüklenebilir ağ topolojisi"></svg><div id="networkStatus" class="network-status" role="status">Cihaz ekleyerek ağını kurmaya başla.</div></div>
-          <aside id="networkProperties" class="network-properties"><div class="network-empty"><b>Cihaz özellikleri</b><p>Düzenlemek için çalışma alanında bir cihaz seç.</p></div></aside>
+          <aside class="network-palette" aria-label="Network ekipmanları kütüphanesi">
+            <header class="network-library-head"><div><b>Network Malzeme Kütüphanesi</b><small>4 cihaz türü</small></div><button type="button" class="network-library-collapse" aria-label="Kütüphaneyi daralt" title="Kütüphaneyi daralt">‹</button></header>
+            <label class="network-search"><span aria-hidden="true">⌕</span><input type="search" data-network-search placeholder="Network ekipmanı ara" aria-label="Network ekipmanı ara"></label>
+            <div class="network-library-filters"><button type="button" class="active">Network</button></div>
+            <div class="network-group-title"><b>Ağ ekipmanları</b><small>4</small></div>
+            <div class="network-device-list">
+              <button type="button" class="network-device-card" data-network-add="pc" draggable="true"><span class="net-icon">▣</span><span><b>Bilgisayar</b><small>İstemci · IPv4 / DNS</small></span></button>
+              <button type="button" class="network-device-card" data-network-add="switch" draggable="true"><span class="net-icon">⇄</span><span><b>Switch</b><small>Portlar · VLAN · Yönetim IP</small></span></button>
+              <button type="button" class="network-device-card" data-network-add="router" draggable="true"><span class="net-icon">↗</span><span><b>Router</b><small>WAN · LAN · DHCP · DNS</small></span></button>
+              <button type="button" class="network-device-card" data-network-add="server" draggable="true"><span class="net-icon">▤</span><span><b>Sunucu</b><small>Ağ kartı · DHCP / DNS</small></span></button>
+            </div>
+            <div class="network-library-footer"><button type="button" data-network-connect aria-pressed="false">＋ Kablo bağla</button><small>Cihazları seçtikten sonra bağlantı çizilir.</small></div>
+          </aside>
+          <main class="network-canvas-wrap">
+            <div class="network-canvas-toolbar"><span><i></i> AĞ ÇALIŞMA ALANI</span><span>Izgara · 20 px</span></div>
+            <svg id="networkCanvas" class="network-canvas" role="application" aria-label="Ağ cihazlarını yerleştirme ve bağlama alanı"></svg>
+            <div id="networkStatus" class="network-status" role="status">Network ekipmanlarını kütüphaneden çalışma alanına ekle.</div>
+          </main>
+          <aside id="networkProperties" class="network-properties" aria-label="Cihaz özellikleri"><div class="network-empty"><b>Özellikler</b><p>Düzenlemek için çalışma alanında bir network cihazı seç.</p></div></aside>
         </div>
       </section>
       <section id="tutorialDashboard" class="tutorial-dashboard tutorial-page" aria-labelledby="tutorialTitle" hidden>
@@ -495,7 +536,7 @@ AT+PSWD=1234</pre><p>AT ayarını tamamladıktan sonra normal veri kullanımı i
   <script src="panel-editor.js?rev=20261004-wp014"></script>
   <script src="starter-v115.js?rev=20261004-wp014"></script><script src="starter-v113.js"></script><script src="starter-v112.js?rev=20261004-wp014"></script><script src="starter-v111.js"></script><script src="starter-v110.js"></script><script src="starter-v116.js"></script><script src="starter-v117.js"></script><script src="dashboard-open-requests.js?rev=20261028-latest-selection1"></script>
   <script src="studio.js?rev=20261205-energy18-import-ownership1-energy19-file-operation1-energy24-latest-open1-energy25-download-status1-energy27-legacy-id1"></script>
-  <script src="workspace-modes.js?rev=20261028-right-panel1"></script>\n  <script src="network-workshop.js?rev=20261220-network1"></script>
+  <script src="workspace-modes.js?rev=20261028-right-panel1"></script>\n  <script src="network-workshop.js?rev=20261220-network-workbench2"></script>
   <script src="ladder-diagram.js?rev=20261028-safe-nop1"></script>
   <script src="ladder-monitor.js?rev=20261030-p0-02-trace-consistency1"></script><script src="teach-plc.js?rev=energy35"></script>
   <script src="ladder-program-io.js?rev=20261028-program-io-v1"></script>
