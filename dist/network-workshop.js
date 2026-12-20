@@ -4,7 +4,7 @@ const root=document, page=root.querySelector('#networkWorkshop'), dashboard=root
 if(!page||!dashboard)return;
 const canvas=root.querySelector('#networkCanvas'), props=root.querySelector('#networkProperties'), status=root.querySelector('#networkStatus');
 const homeParts=['.electrical-warning','.dashboard-welcome','.design-cards','.projects-section','.starter-section','.dashboard-footer'];
-let devices=[],links=[],selected=null,selectedLink=-1,connecting=false,connectFrom=null,seq=0,drag=null,suppressClick=false,dialogOpen=false,projectId=null,projectName='Ofis Ağ Tasarımı',contextTarget=null,contextLinkTarget=-1,zoom=1,undoStack=[],redoStack=[],historyMuted=false,propertyBefore=null;
+let devices=[],links=[],selected=null,selectedLink=-1,plannerCandidates=[],plannerPrefix=24,connecting=false,connectFrom=null,seq=0,drag=null,suppressClick=false,dialogOpen=false,projectId=null,projectName='Ofis Ağ Tasarımı',contextTarget=null,contextLinkTarget=-1,zoom=1,undoStack=[],redoStack=[],historyMuted=false,propertyBefore=null;
 function syncTitle(){const title=root.querySelector('#networkProjectName');if(title)title.textContent=projectName}
 function historySnapshot(){return JSON.stringify({devices,links,seq,projectId,projectName})}
 function refreshHistoryButtons(){const undo=root.querySelector('[data-network-undo]'),redo=root.querySelector('[data-network-redo]');if(undo)undo.disabled=!undoStack.length;if(redo)redo.disabled=!redoStack.length}
@@ -64,18 +64,49 @@ function nextFreePort(deviceId,peerId){
  return options.find(p=>!used.has(p))||options[0]||'Eth1';
 }
 function normalizeLinkMetadata(){
- links.forEach(l=>{const a=devices.find(d=>d.id===l.a),b=devices.find(d=>d.id===l.b);if(!l.aPort)l.aPort=nextFreePort(l.a,l.b);if(!l.bPort)l.bPort=nextFreePort(l.b,l.a);if(a?.kind==='switch'&&!l.aVlan)l.aVlan=String(a.vlanId||'1');if(b?.kind==='switch'&&!l.bVlan)l.bVlan=String(b.vlanId||'1')});
+ links.forEach(l=>{const a=devices.find(d=>d.id===l.a),b=devices.find(d=>d.id===l.b);if(!l.aPort)l.aPort=nextFreePort(l.a,l.b);if(!l.bPort)l.bPort=nextFreePort(l.b,l.a);for(const [side,d] of [['a',a],['b',b]])if(d?.kind==='switch'){if(!l[side+'Mode'])l[side+'Mode']=d.vlanMode==='trunk'?'trunk':'access';if(!l[side+'Vlan'])l[side+'Vlan']=String(d.vlanId||'10');if(!l[side+'AllowedVlans'])l[side+'AllowedVlans']=[d.managementVlan||'1',d.vlanId||'10'].filter((v,i,a)=>a.indexOf(v)===i).join(',')}});
 }
-function linkEndpointLabel(l,side,d){const p=l[side+'Port']||'Port';return d?.kind==='switch'?p+' · VLAN '+(l[side+'Vlan']||d.vlanId||'1'):p}
+function linkEndpointLabel(l,side,d){const p=l[side+'Port']||'Port';if(d?.kind!=='switch')return p;return l[side+'Mode']==='trunk'?p+' · Trunk '+(l[side+'AllowedVlans']||'—'):p+' · Access VLAN '+(l[side+'Vlan']||d.vlanId||'1')}
+function parseVlanSet(value){const parts=String(value||'').split(',').map(v=>v.trim()),values=parts.map(Number);return {values,valid:parts.length>0&&parts.every(v=>/^\d+$/.test(v))&&values.every(v=>Number.isInteger(v)&&v>=1&&v<=4094)&&new Set(values).size===values.length}}
 function linkLabelSvg(x,y,label){const width=Math.max(42,Math.min(112,label.length*5.8+12));return '<g class="net-link-label"><rect x="'+(x-width/2)+'" y="'+(y-9)+'" width="'+width+'" height="17" rx="4"/><text x="'+x+'" y="'+(y+3)+'" text-anchor="middle">'+esc(label)+'</text></g>'}
 function renderCableProperties(index){
  const l=links[index];if(!l){props.innerHTML='<div class="network-empty"><b>Kablo bulunamadı</b></div>';return}
  const a=devices.find(d=>d.id===l.a),b=devices.find(d=>d.id===l.b);if(!a||!b)return;
  const portField=(side,d)=>{const key=side+'Port',opts=portChoices(d),current=l[key]||opts[0];if(!opts.includes(current))opts.unshift(current);return '<label>'+esc(d.name)+' · Port<select data-link-field="'+key+'">'+opts.map(p=>'<option value="'+esc(p)+'" '+(p===current?'selected':'')+'>'+esc(p)+'</option>').join('')+'</select></label>'};
- const vlanField=(side,d)=>d.kind==='switch'?'<label>'+esc(d.name)+' · VLAN ID<input type="number" min="1" max="4094" step="1" data-link-field="'+side+'Vlan" value="'+esc(l[side+'Vlan']||d.vlanId||'1')+'"></label>':'';
- props.innerHTML='<div class="net-props-head"><div><small>AĞ BAĞLANTISI · KABLO</small><b>'+esc(a.name)+' ↔ '+esc(b.name)+'</b></div><button type="button" data-net-close aria-label="Bağlantı panelini kapat">×</button></div><p class="net-link-help">Kablo uçlarındaki portları seç. Switch bağlantılarında VLAN ID’yi de ayarlayabilirsin.</p>'+portField('a',a)+vlanField('a',a)+portField('b',b)+vlanField('b',b)+'<p class="net-link-help">Port adları ve switch VLAN bilgisi çizimde bağlantının yanında görünür.</p>';
+ const vlanField=(side,d)=>{if(d.kind!=='switch')return '';const mode=l[side+'Mode']||'access';return '<label>'+esc(d.name)+' · Port VLAN modu<select data-link-field="'+side+'Mode"><option value="access" '+(mode==='access'?'selected':'')+'>Access · tek VLAN</option><option value="trunk" '+(mode==='trunk'?'selected':'')+'>Trunk · çoklu VLAN</option></select></label><label class="net-link-access-field" '+(mode==='access'?'':'hidden')+'>'+esc(d.name)+' · VLAN ID<input type="number" min="1" max="4094" step="1" data-link-field="'+side+'Vlan" value="'+esc(l[side+'Vlan']||d.vlanId||'10')+'"></label><label class="net-link-trunk-field" '+(mode==='trunk'?'':'hidden')+'>'+esc(d.name)+' · İzin verilen VLAN ID’leri<input type="text" data-link-field="'+side+'AllowedVlans" value="'+esc(l[side+'AllowedVlans']||'1,10')+'" placeholder="1,10,20"></label>'};
+ props.innerHTML='<div class="net-props-head"><div><small>AĞ BAĞLANTISI · KABLO</small><b>'+esc(a.name)+' ↔ '+esc(b.name)+'</b></div><button type="button" data-net-close aria-label="Bağlantı panelini kapat">×</button></div><p class="net-link-help">Kablo uçlarındaki portları seç. Switch portunda Access VLAN’ı veya Trunk izin listesini ayarla.</p>'+portField('a',a)+vlanField('a',a)+portField('b',b)+vlanField('b',b)+'<p class="net-link-help">Port adları ve VLAN modu çizimde bağlantının yanında görünür.</p>';
  props.querySelectorAll('[data-link-field]').forEach(el=>el.addEventListener('change',()=>{const before=historySnapshot();l[el.dataset.linkField]=el.value;pushUndo(before);render()}));
  page.classList.remove('dialog-open','device-dialog-switch','device-dialog-router','device-dialog-server','device-dialog-pc');
+}
+function maskFromPrefix(prefix){if(prefix>=32)return 4294967295;return (4294967295<<(32-prefix))>>>0}
+function ipText(value){const n=value>>>0;return [(n>>>24)&255,(n>>>16)&255,(n>>>8)&255,n&255].join('.')}
+function prefixFromMask(value){if(!validIp(value))return null;const inverse=(~ipNumber(value))>>>0;if((inverse&(inverse+1))!==0)return null;const prefix=32-Math.log2(inverse+1);return prefix>=1?prefix:null}
+function toggleIpPlanner(){
+ const panel=root.querySelector('#networkIpPlanner'),button=root.querySelector('[data-network-ip-planner]');if(!panel||!button)return;
+ const opening=panel.hidden;panel.hidden=!opening;button.setAttribute('aria-expanded',String(opening));
+ if(opening){const d=devices.find(x=>x.id===selected),prefix=d?prefixFromMask(d.mask):null;root.querySelector('[data-network-plan-cidr]').value=d&&validIp(d.ip)&&prefix!==null?ipText((ipNumber(d.ip)&ipNumber(d.mask))>>>0)+'/'+prefix:'192.168.1.0/24';calculateIpPlan()}
+}
+function calculateIpPlan(){
+ const input=root.querySelector('[data-network-plan-cidr]'),output=root.querySelector('#networkPlanOutput'),assign=root.querySelector('[data-network-plan-assign]'),parts=(input?.value||'').trim().split('/'),prefix=Number(parts[1]);
+ plannerCandidates=[];plannerPrefix=prefix;
+ if(parts.length!==2||!validIp(parts[0])||!/^\d{1,2}$/.test(parts[1])||!Number.isInteger(prefix)||prefix<1||prefix>32){output.innerHTML='<p class="network-plan-error">CIDR biçimi geçersiz. Örnek: 192.168.1.0/24</p>';if(assign)assign.disabled=true;return}
+ const mask=maskFromPrefix(prefix),network=(ipNumber(parts[0])&mask)>>>0,hostBits=(~mask)>>>0,broadcast=(network|hostBits)>>>0,first=prefix<=30?network+1:network,last=prefix<=30?broadcast-1:broadcast;
+ const reserved=new Set(),dhcpRanges=[];
+ devices.forEach(d=>{if(d.kind!=='patch'&&!(d.kind==='pc'&&d.ipMode!=='static')&&validIp(d.ip))reserved.add(ipNumber(d.ip));if(validIp(d.gateway))reserved.add(ipNumber(d.gateway));if(d.kind==='router'&&d.dhcpMode==='on'&&validIp(d.dhcpStart)&&validIp(d.dhcpEnd))dhcpRanges.push([ipNumber(d.dhcpStart),ipNumber(d.dhcpEnd)])});
+ for(let address=first;address<=last&&plannerCandidates.length<5&&address<first+10000;address++){if(reserved.has(address)||dhcpRanges.some(([a,b])=>address>=a&&address<=b))continue;plannerCandidates.push(ipText(address))}
+ const usable=prefix<=30?Math.max(0,Math.pow(2,32-prefix)-2):prefix===31?2:1;
+ const suggestion=plannerCandidates[0]||'Kullanılabilir boş adres bulunamadı';
+ output.innerHTML='<div class="network-plan-summary"><strong>'+ipText(network)+'/'+prefix+'</strong><span>Ağ: '+ipText(network)+'</span><span>Maske: '+ipText(mask)+'</span><span>Kullanılabilir: '+ipText(first)+' – '+ipText(last)+' · '+usable.toLocaleString('tr-TR')+' adres</span><span>Broadcast: '+ipText(broadcast)+'</span><span>İlk boş IP: <b>'+suggestion+'</b></span></div>';
+ const d=devices.find(x=>x.id===selected);if(assign)assign.disabled=!d||d.kind==='patch'||!plannerCandidates.length;
+}
+function assignPlannedIp(){
+ const d=devices.find(x=>x.id===selected);if(!d||d.kind==='patch'){status.textContent='IP atamak için IP adresi olan bir cihaz seç.';return}
+ calculateIpPlan();const address=plannerCandidates[0];if(!address)return;
+ const input=root.querySelector('[data-network-plan-cidr]'),prefix=Number(input.value.split('/')[1]),mask=ipText(maskFromPrefix(prefix)),before=historySnapshot();
+ d.ip=address;d.mask=mask;if(d.kind==='pc')d.ipMode='static';if(d.kind==='switch')d.managementMode='static';
+ const router=devices.find(x=>x.id!==d.id&&x.kind==='router'&&validIp(x.ip)&&validMask(x.mask)&&sameSubnet(address,x.ip,mask));
+ if(router)d.gateway=router.ip;else if(d.gateway&&validIp(d.gateway)&&!sameSubnet(d.gateway,address,mask))d.gateway='';
+ pushUndo(before);render();calculateIpPlan();status.textContent=d.name+' için '+address+' IP adresi atandı. Kaydetmeyi unutma.';
 }
 function render(){
  const rect=canvas.getBoundingClientRect(),w=Math.max(720,rect.width||900),h=Math.max(450,rect.height||520),vw=w/zoom,vh=h/zoom;canvas.setAttribute('viewBox',((w-vw)/2)+' '+((h-vh)/2)+' '+vw+' '+vh);const zoomLabel=root.querySelector('#networkZoom');if(zoomLabel)zoomLabel.textContent=Math.round(zoom*100)+'%';
@@ -164,6 +195,7 @@ function renderProperties(d){
 function renderNodesOnly(){const d=devices.find(x=>x.id===selected);if(!d)return;const g=canvas.querySelector('[data-node="'+d.id+'"]');if(g){g.querySelector('.net-device-name').textContent=d.name;g.querySelector('.net-device-ip').textContent=d.ip||'IP yok · pasif ekipman'}}
 root.querySelectorAll('[data-network-add]').forEach(button=>button.addEventListener('dragstart',e=>{e.dataTransfer.effectAllowed='copy';e.dataTransfer.setData('text/plain',button.dataset.networkAdd)}));
 root.querySelector('[data-network-search]')?.addEventListener('input',e=>{const query=e.target.value.trim().toLocaleLowerCase('tr');root.querySelectorAll('[data-network-add]').forEach(button=>{button.hidden=!button.textContent.toLocaleLowerCase('tr').includes(query)})});
+canvas.addEventListener('wheel',e=>{if(page.hidden)return;e.preventDefault();const next=Math.max(.4,Math.min(2.5,Math.round((zoom+(e.deltaY<0?.1:-.1))*10)/10));if(next===zoom)return;zoom=next;render()},{passive:false});
 canvas.addEventListener('dragover',e=>e.preventDefault());
 canvas.addEventListener('drop',e=>{e.preventDefault();const kind=e.dataTransfer.getData('text/plain');if(!kinds[kind])return;const p=canvas.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const pt=p.matrixTransform(canvas.getScreenCTM().inverse());dialogOpen=false;const d=add(kind,Math.max(4,pt.x-62),Math.max(4,pt.y-52));if(d)status.textContent=kinds[kind][0]+' çalışma alanına eklendi.'});
 canvas.addEventListener('pointermove',e=>{if(!drag)return;if(!drag.moved&&Math.hypot(e.clientX-drag.startX,e.clientY-drag.startY)<5)return;drag.moved=true;const p=canvas.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const pt=p.matrixTransform(canvas.getScreenCTM().inverse()),d=devices.find(x=>x.id===drag.id);if(!d)return;d.x=Math.max(4,pt.x-drag.dx);d.y=Math.max(4,pt.y-drag.dy);render()});
@@ -204,8 +236,27 @@ function check(){
    }
   }
  });
- const usedPorts=new Map();links.forEach(l=>{for(const side of ['a','b']){const d=byId.get(l[side]),port=l[side+'Port'];if(!d){errors.push('Bir bağlantının cihazı bulunamadı.');continue}if(!portChoices(d).includes(port))errors.push(d.name+': '+(port||'Port')+' geçerli arayüz değil.');const key=d.id+'|'+port;if(usedPorts.has(key))errors.push(d.name+' '+port+' arayüzüne birden fazla kablo bağlanmış.');else usedPorts.set(key,true);if(d.kind==='switch'){const vlan=Number(l[side+'Vlan']);if(!Number.isInteger(vlan)||vlan<1||vlan>4094)errors.push(d.name+' '+port+': VLAN ID 1–4094 arasında olmalı.')}}});
- status.textContent=errors.length?'Denetim: '+errors.join(' '):'Denetim tamam: '+devices.length+' cihaz, '+links.length+' bağlantı. IP, alt ağ, DHCP, port ve VLAN denetimleri geçti.';
+ const usedPorts=new Map();links.forEach(l=>{
+  const endpointVlans={};
+  for(const side of ['a','b']){
+   const d=byId.get(l[side]),port=l[side+'Port'];if(!d){errors.push('Bir bağlantının cihazı bulunamadı.');continue}
+   if(!portChoices(d).includes(port))errors.push(d.name+': '+(port||'Port')+' geçerli arayüz değil.');
+   const key=d.id+'|'+port;if(usedPorts.has(key))errors.push(d.name+' '+port+' arayüzüne birden fazla kablo bağlanmış.');else usedPorts.set(key,true);
+   if(d.kind==='switch'){
+    const mode=l[side+'Mode']||'access';if(mode!=='access'&&mode!=='trunk'){errors.push(d.name+' '+port+': VLAN modu geçersiz.');continue}
+    const set=mode==='trunk'?parseVlanSet(l[side+'AllowedVlans']):{values:[Number(l[side+'Vlan'])],valid:Number.isInteger(Number(l[side+'Vlan']))&&Number(l[side+'Vlan'])>=1&&Number(l[side+'Vlan'])<=4094};
+    if(!set.valid)errors.push(d.name+' '+port+': '+(mode==='trunk'?'izin verilen VLAN listesi geçersiz; 1–4094 arasında benzersiz numaralar gir.':'VLAN ID 1–4094 arasında olmalı.'));
+    else endpointVlans[side]={mode,values:set.values};
+   }
+  }
+  const a=byId.get(l.a),b=byId.get(l.b),av=endpointVlans.a,bv=endpointVlans.b;
+  if(a?.kind==='switch'&&b?.kind==='switch'&&av&&bv){
+   const common=av.values.some(v=>bv.values.includes(v));
+   if(av.mode==='access'&&bv.mode==='access'&&av.values[0]!==bv.values[0])errors.push(a.name+' ile '+b.name+' arasındaki Access VLAN değerleri uyuşmuyor.');
+   else if(!common)errors.push(a.name+' ile '+b.name+' arasında ortak VLAN yok; Trunk izin listesini kontrol et.');
+  }
+ });
+ status.textContent=errors.length?'Denetim: '+errors.join(' '):'Denetim tamam: '+devices.length+' cihaz, '+links.length+' bağlantı. IP, alt ağ, DHCP, port, Access/Trunk ve VLAN uyumluluk denetimleri geçti.';
  status.classList.toggle('has-errors',!!errors.length);
 }
 function validIp(v){if(!/^\d{1,3}(\.\d{1,3}){3}$/.test(v||''))return false;return v.split('.').every(n=>+n>=0&&+n<=255)}
@@ -232,6 +283,11 @@ function load(){try{const x=JSON.parse(localStorage.getItem('dts-network-worksho
 async function openFile(){try{await window.DTSStudio?.ready;const store=window.DTSStudio?.store;if(!store)throw Error('Ortak proje kayıt sistemi yüklenemedi.');const result=await store.openFile({deferBinding:true});if(result.fallback){const input=root.createElement('input');input.type='file';input.accept='.odsdevre,.dtsproj,.json,application/json';input.onchange=async()=>{const file=input.files?.[0];if(!file)return;try{const text=await file.text();let p;try{p=Projects.parse(text)}catch{p=JSON.parse(text);if(!Array.isArray(p.devices)||!Array.isArray(p.links))throw Error('Dosya ağ planı biçiminde değil.');p={workspaceMode:'network',projectId:p.projectId||null,name:p.name||'Ağ Tasarımı',networkPlan:p}}applyProject(p)}catch(e){status.textContent='Proje açılamadı: '+e.message}};input.click();return}if(result.cancelled)return;const project=result.project;if(project?.workspaceMode!=='network'||!project.networkPlan)throw Error('Bu dosya ağ atölyesi projesi değil.');await result.bind?.();applyProject(project);status.textContent='Ağ projesi açıldı: '+projectName}catch(e){if(e.name!=='AbortError')status.textContent='Proje açılamadı: '+e.message}}
 function csv(){const rows=[['Cihaz','Tür','Görev','IP','Alt ağ maskesi','Ağ geçidi','Port sayısı','Not'],...devices.map(d=>[d.name,kinds[d.kind]?.[0],d.role,d.ip,d.mask,d.gateway,d.ports,d.note])];const text=rows.map(r=>r.map(v=>'"'+String(v??'').replaceAll('"','""')+'"').join(';')).join('\r\n');const a=root.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+text],{type:'text/csv;charset=utf-8'}));a.download='network-plani.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
 root.addEventListener('click',e=>{
+ const planner=root.querySelector('#networkIpPlanner'),plannerButton=root.querySelector('[data-network-ip-planner]');if(planner&&!planner.hidden&&!e.target.closest('.network-ip-planner-wrap')){planner.hidden=true;plannerButton?.setAttribute('aria-expanded','false')}
+ if(e.target.closest('[data-network-plan-close]')){if(planner)planner.hidden=true;plannerButton?.setAttribute('aria-expanded','false');return}
+ if(e.target.closest('[data-network-ip-planner]')){toggleIpPlanner();return}
+ if(e.target.closest('[data-network-plan-calc]')){calculateIpPlan();return}
+ if(e.target.closest('[data-network-plan-assign]')){assignPlannedIp();return}
  if(e.target.closest('[data-network-explain-close]')||e.target.id==='networkExplainDialog'){root.querySelector('#networkExplainDialog').hidden=true;return}
  if(e.target.closest('[data-network-context]')){const action=e.target.closest('[data-network-context]').dataset.networkContext;if(action==='delete-link'){removeLink(contextLinkTarget);return}const d=devices.find(item=>item.id===contextTarget);closeContextMenu();if(!d)return;if(action==='settings'){selected=d.id;dialogOpen=false;render()}else if(action==='explain')explainDevice(d);else if(action==='delete')deleteDevice(d.id);return}
  if(!e.target.closest('#networkContextMenu'))closeContextMenu();
@@ -259,7 +315,7 @@ root.addEventListener('click',e=>{
  if(e.target.closest('#networkCanvas')&&!e.target.closest('.net-node')){selected=null;selectedLink=-1;render()}
 });
 window.addEventListener('resize',()=>{if(!page.hidden)render()});
-document.addEventListener('keydown',e=>{const typing=/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName||'');if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'&&!typing){e.preventDefault();if(e.shiftKey)redo();else undo();return}if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='y'&&!typing){e.preventDefault();redo();return}if((e.key==='Delete'||e.key==='Backspace')&&!typing&&selectedLink>=0){e.preventDefault();removeLink(selectedLink);return}if(e.key!=='Escape')return;const explain=root.querySelector('#networkExplainDialog'),samples=root.querySelector('#networkSampleMenu');if(explain&&!explain.hidden){explain.hidden=true;return}closeContextMenu();if(samples)samples.hidden=true;root.querySelector('[data-network-example]')?.setAttribute('aria-expanded','false');if(dialogOpen){dialogOpen=false;selected=null;render()}});
+document.addEventListener('keydown',e=>{const typing=/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName||'');if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'&&!typing){e.preventDefault();if(e.shiftKey)redo();else undo();return}if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='y'&&!typing){e.preventDefault();redo();return}if((e.key==='Delete'||e.key==='Backspace')&&!typing&&selectedLink>=0){e.preventDefault();removeLink(selectedLink);return}if(e.key!=='Escape')return;const explain=root.querySelector('#networkExplainDialog'),samples=root.querySelector('#networkSampleMenu'),planner=root.querySelector('#networkIpPlanner');if(explain&&!explain.hidden){explain.hidden=true;return}if(planner&&!planner.hidden){planner.hidden=true;root.querySelector('[data-network-ip-planner]')?.setAttribute('aria-expanded','false');return}closeContextMenu();if(samples)samples.hidden=true;root.querySelector('[data-network-example]')?.setAttribute('aria-expanded','false');if(dialogOpen){dialogOpen=false;selected=null;render()}});
 window.DTSNetworkWorkshop={openProject:project=>{applyProject(project);return true},get isOpen(){return !page.hidden}};
 if(load())render();refreshHistoryButtons();
 })();
