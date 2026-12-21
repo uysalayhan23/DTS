@@ -558,17 +558,17 @@ function returnFromLearning(){
  if(typeof window.DTSStudio?.home==='function')Promise.resolve(window.DTSStudio.home()).catch(()=>{}).finally(restore);else restore();
 }
 function installLearningNavigation(){
- const handler=e=>{const target=e.target.closest?.('[data-learning-back],[data-lab-back],[data-learning-lab-open],[data-lab-reset],[data-lab-add],[data-lab-connect],[data-lab-config],[data-open-network]');if(!target)return;
+ const handler=e=>{const target=e.target.closest?.('[data-learning-back],[data-lab-back],[data-lab-reset],[data-lab-add],[data-lab-connect],[data-lab-config],[data-open-network]');if(!target)return;
  e.preventDefault();e.stopImmediatePropagation();
  if(target.matches('[data-learning-back]')){returnFromLearning();return}
  if(target.matches('[data-lab-back]')){closeLearningLab();return}
- if(target.matches('[data-learning-lab-open]')){openLearningLab(target.dataset.learningLabOpen);return}
  if(target.matches('[data-lab-reset]')){resetLearningLab();return}
  if(target.matches('[data-lab-add]')){addLearningLabDevice();return}
  if(target.matches('[data-lab-connect]')){connectLearningLab();return}
  if(target.matches('[data-lab-config]')){configureLearningLab();return}
  if(target.matches('[data-open-network]')){openLearningLab('ccna-1');return}
  };
+ root.querySelectorAll('[data-learning-lab-open]').forEach(button=>button.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();openLearningLab(button.dataset.learningLabOpen)},true));
  root.addEventListener('click',handler,true);
 }
 function initializeLearning(){
