@@ -257,7 +257,7 @@ function showLearning(){
  if(learningLabPage&&!learningLabPage.hidden)return;if(!learningPage)return;if(learningLabPage)learningLabPage.hidden=true;root.body.classList.add('dashboard-open');homeParts.forEach(sel=>{const el=dashboard.querySelector(sel);if(el)el.hidden=true});page.hidden=true;learningPage.hidden=false;dashboard.scrollTop=0;
 }
 function hideLearning(){
- dialogOpen=false;if(learningLabPage)learningLabPage.hidden=true;if(learningPage)learningPage.hidden=true;if(page){page.classList.remove('dialog-open');page.hidden=true}homeParts.forEach(sel=>{const el=dashboard.querySelector(sel);if(el)el.hidden=false});dashboard.hidden=false;dashboard.scrollTop=0;root.body.classList.remove('dashboard-open');window.scrollTo(0,0);root.documentElement.scrollTop=0;root.body.scrollTop=0;
+ dialogOpen=false;if(learningLabPage)learningLabPage.hidden=true;if(learningPage)learningPage.hidden=true;if(page){page.classList.remove('dialog-open');page.hidden=true}homeParts.forEach(sel=>{const el=dashboard.querySelector(sel);if(el)el.hidden=false});dashboard.hidden=false;dashboard.scrollTop=0;root.body.classList.add('dashboard-open');window.scrollTo(0,0);root.documentElement.scrollTop=0;root.body.scrollTop=0;
 }
 function show(){
  if(learningLabPage&&!learningLabPage.hidden)return;if(learningLabPage)learningLabPage.hidden=true;if(learningPage)learningPage.hidden=true;root.body.classList.add('dashboard-open');homeParts.forEach(sel=>{const el=dashboard.querySelector(sel);if(el)el.hidden=true});page.hidden=false;dashboard.scrollTop=0;render();
@@ -502,10 +502,10 @@ function labPhase(spec,state){
 }
 function openLearningLab(id){
  const spec=learningLabSpecs.find(x=>x.id===id);if(!spec||!learningLabPage||!learningLabBody)return;
- activeLearningLab=id;activeLearningLabState=readLabState(id);activeLearningLabMessage='';if(page){page.classList.remove('dialog-open');page.hidden=true}dashboard.hidden=false;learningPage.hidden=true;learningLabPage.hidden=false;root.body.classList.remove('dashboard-open');renderLearningLab();learningLabPage.scrollTop=0;
+ activeLearningLab=id;activeLearningLabState=readLabState(id);activeLearningLabMessage='';if(page){page.classList.remove('dialog-open');page.hidden=true}dashboard.hidden=false;learningPage.hidden=true;learningLabPage.hidden=false;root.body.classList.add('dashboard-open');renderLearningLab();learningLabPage.scrollTop=0;
 }
 function closeLearningLab(){
- if(!learningLabPage)return;dialogOpen=false;if(page){page.classList.remove('dialog-open');page.hidden=true}learningLabPage.hidden=true;dashboard.hidden=false;learningPage.hidden=false;root.body.classList.remove('dashboard-open');const details=root.querySelector('[data-learning-lesson="'+activeLearningLab+'"]');if(details){details.open=true;details.scrollIntoView({behavior:'smooth',block:'center'})}updateLearningProgress();
+ if(!learningLabPage)return;dialogOpen=false;if(page){page.classList.remove('dialog-open');page.hidden=true}learningLabPage.hidden=true;dashboard.hidden=false;learningPage.hidden=false;root.body.classList.add('dashboard-open');const details=root.querySelector('[data-learning-lesson="'+activeLearningLab+'"]');if(details){details.open=true;details.scrollIntoView({behavior:'smooth',block:'center'})}updateLearningProgress();
 }
 function markLabTaskStepsDone(id){
  const state=readLearningProgress();state.steps[id]=(learningTaskSteps[id]||[]).map(()=>true);if(!state.attempted.includes(id))state.attempted.push(id);state.last=id;saveLearningProgress(state);updateLearningProgress();
