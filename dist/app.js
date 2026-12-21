@@ -191,7 +191,7 @@
 
   let deferredInitialScene=false,bootstrapSceneAttempted=false;
   let pendingScenePaint=0,scenePaintGeneration=0;
-  function render(simulationTick=false,progressive=false,reuseRoutes=null){
+  function render(simulationTick=false,progressive=false,reuseRoutes=null,preserveConductorColors=false){
     window.DTSHistoryUI?.sync(history,future);
     // Bootstrap is hidden behind the dashboard; don't create the offscreen SVG.
     // Later manual renders (including project load) are always allowed.
@@ -203,7 +203,7 @@
     if(project.workspaceMode==='panel'){acSnapshot=null;acView?.clear();if(pendingScenePaint){cancelAnimationFrame(pendingScenePaint);pendingScenePaint=0}++scenePaintGeneration;running=false;clearTimeout(simulationTimer);syncSensorAnimation();sound.sync(project,byId,false);els.simulate.disabled=true;els.simulate.classList.remove('running');els.simulate.textContent='PANO YERLEŞİMİ';els.guard.hidden=true;window.DTSPanelEditor?.render();if(!simulationTick)scheduleSave();return}
     clearTimeout(simulationTimer);simulationTimer=null;
     window.DTSAssemblies.sync(project,byId,appearance);
-    Lines.synchronize(project,byId);syncMechanicalEncoderBindings();
+    if(!preserveConductorColors)Lines.synchronize(project,byId);syncMechanicalEncoderBindings();
     if(running)runSolver();
     syncSensorAnimation();
     if(!running){acSnapshot=null;acView?.clear();actuations.cancelAll();heldPointers.clear();project.components.forEach(c=>{c._pressed=false;if(byId[c.typeId]?.controlMode==='momentary'){c.state=false;if(byId[c.typeId]?.independentContacts)c.switchStates={}}});Simulation.clear(project);Arduino?.clear?.(project)}
@@ -444,7 +444,7 @@
       const speed=g.querySelector('[data-label-key="speed"] text');if(speed)speed.textContent=c._active?(c._motorSpeed==='high'?'YÜKSEK DEVİR':'DÜŞÜK DEVİR'):'';
       const light=g.querySelector('.custom-lamp-color');if(light){light.setAttribute('opacity',c._active?'.85':'.28');light.setAttribute('style',c._active?'filter:drop-shadow(0 0 7px '+Components.deviceColor(c,d)+')':'')}
       const analog=g.querySelector('.analog-device'),analogMarkup=window.DTSDeviceBehavior.markup(c,d,appearance);if(analog)analog.outerHTML=analogMarkup;else if(analogMarkup)g.insertAdjacentHTML('beforeend',analogMarkup);
-      const target=g.querySelector('.sensor-environment'),targetMarkup=d.laserDistanceSensor?'':Sensors.markup(c,d);
+      const target=g.querySelector('.sensor-environment'),targetMarkup=Sensors.markup(c,d);
       if(target)target.outerHTML=targetMarkup;else if(targetMarkup)g.insertAdjacentHTML('beforeend',targetMarkup);
     }
     renderNotes();updateSensorReadout();updateWireFlowReadout();refreshEnergyPanel();refreshSceneAC();
@@ -490,11 +490,11 @@
         if(!moved&&Math.hypot(ev.clientX-e.clientX,ev.clientY-e.clientY)<2)return;
         if(!moved){if(!snapshot(true))return;moved=true}
         const next=worldPoint(ev);Sensors.drag(c,d,start,{x:(next.x-point.x)/(c.materialScale||1),y:(next.y-point.y)/(c.materialScale||1)});
-        render(true);updateSensorProperties(c,d);
+        render(true,false,null,d.laserDistanceSensor);updateSensorProperties(c,d);
       },
       finish:cancelled=>{
         if(cancelled&&moved){c.sensing=previous;history=oldHistory;future=oldFuture}
-        if(moved){render(true);updateSensorProperties(c,d);scheduleSave()}
+        if(moved){render(true,false,null,d.laserDistanceSensor);updateSensorProperties(c,d);scheduleSave()}
       }
     });
   }
