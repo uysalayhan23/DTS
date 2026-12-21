@@ -107,3 +107,24 @@ test('Arduino bench supplies have distinct voltage roles and cannot be parallele
   assert.equal(result.ok,false);
   assert.match(result.reason,/Ayrı besleme kaynakları/);
 });
+
+
+test('B6 cable colors and labels stay stable across repeated obstacle-distance redraws',()=>{
+  const p=JSON.parse(JSON.stringify(source));
+  const b=p.components.find(c=>c.id==='laser');
+  Lines.initialize(p,byId);
+  for(const mm of [1242,2000,2010,1800]){
+    Sensors.setDistance(b,d,mm);
+    Lines.synchronize(p,byId);
+    assert.deepEqual(p.wires.filter(w=>['w1','w4','w5'].includes(w.id)).map(w=>[w.id,w.color,w.role]),[
+      ['w1','#1e88e5','0V'],['w4','#1e88e5','0V'],['w5','#e53935','+24V']
+    ]);
+  }
+});
+
+test('B6 obstacle drag and completion redraw explicitly skip conductor synchronization',()=>{
+  const app=fs.readFileSync(require.resolve('../dist/app.js'),'utf8');
+  assert.match(app,/if\(!preserveConductorColors\)Lines\.synchronize\(project,byId\);/);
+  const drag=app.slice(app.indexOf('function beginSensorDrag('),app.indexOf('function syncSensorAnimation'));
+  assert.equal((drag.match(/render\(true,false,null,!!\(d\.laserDistanceSensor\|\|d\.laser\)\)/g)||[]).length,2);
+});
