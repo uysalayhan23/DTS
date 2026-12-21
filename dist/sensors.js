@@ -34,6 +34,7 @@
        !Number.isFinite(start?.s?.mm)||start.s.mm<=0||
        ![start.worldV?.x,start.worldV?.y,start.worldN?.x,start.worldN?.y].every(Number.isFinite))return;
     c.sensing={...settings(c,d),auto:false,distance:clamp(start.s.distance+(delta.x*start.worldV.x+delta.y*start.worldV.y)/start.s.mm,0,d.laserDistanceSensor?10000:1000),offset:clamp(start.s.offset+(delta.x*start.worldN.x+delta.y*start.worldN.y)/start.s.mm,-200,200)};
+    if(d.laser&&d.laserDistanceSensor)c.distanceMeters=clamp(c.sensing.distance,d.laser.minMm,d.laser.maxMm,d.laser.initialMm)/1000;
   }
   function advance(c,d,dt){
     // Invalid or paused frames must not teleport or rewrite a virtual sensor target.
