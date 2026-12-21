@@ -10,7 +10,16 @@
   if(material&&definition&&Number(definition.w)>0&&Number(definition.h)>0){
    const sx=Number(definition.w)/181.6,sy=Number(definition.h)/321.8;
    const buttons=[['stop',45.1,122.4,16.9,15.8,'Durdur'],['run',65.8,122.4,16.9,15.8,'Çalıştır'],['params',86.5,122.4,16.9,15.8,'Parametreler'],['display',107.2,122.4,16.9,15.8,'Ekran değiştir / hata onayı'],['up',128.8,87.3,16.4,15.8,'Frekansı artır'],['down',128.8,112.3,16.4,15.8,'Frekansı azalt']];
-   return '<g class="v20-photo-controls" fill="transparent" stroke="none">'+buttons.map(([key,x,y,w,h,label])=>'<rect data-v20-action="'+key+'" role="button" tabindex="0" aria-label="V20 '+label+'" x="'+(x*sx)+'" y="'+(y*sy)+'" width="'+(w*sx)+'" height="'+(h*sy)+'" rx="2" pointer-events="all"/>').join('')+'</g>';
+   const v=V.peek(c),s=c._v20||{},read=readouts(c),r=read[[0,1,3,2,5][v.display||0]]||read[0];
+   // The approved front photo contains a baked-in "5.50". Repaint only the
+   // LCD area using the same live readout state as the BOP monitor, so power,
+   // frequency, faults and the display key all stay synchronized.
+   const imageScale=Math.min((Number(definition.w)-16)/280,(Number(definition.h)-16)/496);
+   const imageX=8+(Number(definition.w)-16-280*imageScale)/2,imageY=8+(Number(definition.h)-16-496*imageScale)/2;
+   const lx=imageX+77*imageScale,ly=imageY+125*imageScale,lw=121*imageScale,lh=51*imageScale;
+   const value=s.fault||(s.powered?number(r?.[2]):''),unit=s.powered&&!s.fault?(r?.[3]||''):'',sourceFont=Math.min(31,120/Math.max(4,String(value).length*.62));
+   const screen='<g class="v20-photo-display" data-v20-screen-reading="'+esc(r?.[0]||'r0024')+'" data-v20-screen-value="'+esc(value)+'" pointer-events="none"><rect class="v20-photo-lcd" x="'+lx.toFixed(3)+'" y="'+ly.toFixed(3)+'" width="'+lw.toFixed(3)+'" height="'+lh.toFixed(3)+'" rx="1.7" fill="'+(s.powered?'#cbd8aa':'#6c7959')+'"/><path d="M'+(lx+2).toFixed(3)+' '+(ly+2).toFixed(3)+'H'+(lx+lw-2).toFixed(3)+'" stroke="#edf3d8" stroke-opacity=".24" stroke-width="1"/>'+(value?'<text class="v20-photo-value" x="'+(imageX+181*imageScale).toFixed(3)+'" y="'+(imageY+164*imageScale).toFixed(3)+'" text-anchor="end" fill="#172018" font-family="monospace" font-size="'+(sourceFont*imageScale).toFixed(3)+'" font-weight="700">'+esc(value)+'</text>':'')+(unit?'<text class="v20-photo-unit" x="'+(imageX+185*imageScale).toFixed(3)+'" y="'+(imageY+140*imageScale).toFixed(3)+'" text-anchor="middle" fill="#172018" font-family="Arial,sans-serif" font-size="'+(8*imageScale).toFixed(3)+'" font-weight="700">'+esc(unit)+'</text>':'')+'</g>';
+   return screen+'<g class="v20-photo-controls" fill="transparent" stroke="none">'+buttons.map(([key,x,y,w,h,label])=>'<rect data-v20-action="'+key+'" role="button" tabindex="0" aria-label="V20 '+label+'" x="'+(x*sx)+'" y="'+(y*sy)+'" width="'+(w*sx)+'" height="'+(h*sy)+'" rx="2" pointer-events="all"/>').join('')+'</g>';
   }
   const s=c._v20||{},v=V.peek(c),read=readouts(c),at=[0,1,3,2,5][v.display||0],r=read[at],x=45,y=108,w=170,h=78;
   const state=s.fault||s.status||'ENERJİ YOK',color=s.fault?'#ff4747':s.powered?'#9eff61':'#506044';
