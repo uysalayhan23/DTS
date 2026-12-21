@@ -5,17 +5,17 @@
   const clamp=(v,a,b,f=a)=>Number.isFinite(Number(v))?Math.max(a,Math.min(b,Number(v))):f;
   const supported=d=>!!d&&(d.reedSensor||(['sensor','detector'].includes(d.kind)&&(['inductive','capacitive','optical','ultrasonic'].includes(d.sensorPrinciple)||(d.id==='sensor-hall'&&d.sensorPrinciple==='magnetic'))));
   function settings(c,d){
-    const s=c.sensing||{},range=clamp(s.range,.1,d.sensorMaxRange||(d.laserDistanceSensor?10000:400),d.sensingRange||(d.sensorPrinciple==='optical'?40:d.sensorPrinciple==='capacitive'?10:4));
+    const s=c.sensing||{},laser=!!(d.laserDistanceSensor||d.laser),laserMax=Number(d.laser?.maxMm)||10000,range=clamp(s.range,.1,d.sensorMaxRange||(laser?laserMax:400),d.sensingRange||(laser?laserMax:d.sensorPrinciple==='optical'?40:d.sensorPrinciple==='capacitive'?10:4));
     // Incomplete manufacturer pin metadata is not allowed to crash sensor controls.
     const pins=(Array.isArray(d.pins)?d.pins:[]).filter(p=>p&&typeof p==='object');
     const freeSide=['right','left','bottom','top'].sort((a,b)=>pins.filter(p=>p.side===a).length-pins.filter(p=>p.side===b).length)[0];
-    return {mm:d.laserDistanceSensor?.12:d.sensorPrinciple==='ultrasonic'?.35:MM,target:d.reedSensor?'magnet':materials.some(([v])=>v===s.target)?s.target:d.defaultSensorTarget||(d.laserDistanceSensor?'metal':'none'),range,distance:clamp(s.distance,0,d.sensorMaxRange||(d.laserDistanceSensor?10000:1000),d.defaultSensingDistance??(d.laserDistanceSensor?1000:range*1.5)),offset:clamp(s.offset,-200,200,0),face:['right','left','bottom','top'].includes(s.face)?s.face:d.laserDistanceSensor?'right':freeSide,auto:!!s.auto,travelDirection:s.travelDirection===-1?-1:1};
+    return {mm:laser?.12:d.sensorPrinciple==='ultrasonic'?.35:MM,target:d.reedSensor?'magnet':materials.some(([v])=>v===s.target)?s.target:d.defaultSensorTarget||(laser?'metal':'none'),range,distance:clamp(s.distance,0,d.sensorMaxRange||(laser?laserMax:1000),d.defaultSensingDistance??(laser?(Number(d.laser?.initialMm)||1000):range*1.5)),offset:clamp(s.offset,-200,200,0),face:['right','left','bottom','top'].includes(s.face)?s.face:laser?'right':freeSide,auto:!!s.auto,travelDirection:s.travelDirection===-1?-1:1};
   }
   function detect(c,d){
     if(!supported(d))return {enabled:false,detected:!!c.state};
-    const s=settings(c,d),enabled=s.target!=='none';
+    const s=settings(c,d),laser=!!(d.laserDistanceSensor||d.laser),enabled=s.target!=='none';
     const compatible=d.reedSensor?s.target==='magnet':d.id==='sensor-hall'&&d.sensorPrinciple==='magnetic'?s.target==='magnet':d.sensorPrinciple==='inductive'?s.target==='metal':d.sensorPrinciple==='optical'?['metal','plastic','wood','reflector'].includes(s.target):s.target!=='none';
-    const within=s.distance<=s.range+1e-8&&s.distance>=(d.sensorMinimum||0)&&Math.abs(s.offset)<=(d.laserDistanceSensor?15:d.sensorPrinciple==='ultrasonic'?Math.max(3,s.distance*Math.tan(Math.PI/30)):6);
+    const within=s.distance<=s.range+1e-8&&s.distance>=(d.sensorMinimum||0)&&Math.abs(s.offset)<=(laser?15:d.sensorPrinciple==='ultrasonic'?Math.max(3,s.distance*Math.tan(Math.PI/30)):6);
     return {...s,enabled,compatible,within,detected:enabled?compatible&&within:!!c.state};
   }
   const actuated=(c,d)=>{const result=detect(c,d);return result.enabled?result.detected:!!c.state};
@@ -33,7 +33,8 @@
        !Number.isFinite(start?.s?.distance)||!Number.isFinite(start?.s?.offset)||
        !Number.isFinite(start?.s?.mm)||start.s.mm<=0||
        ![start.worldV?.x,start.worldV?.y,start.worldN?.x,start.worldN?.y].every(Number.isFinite))return;
-    c.sensing={...settings(c,d),auto:false,distance:clamp(start.s.distance+(delta.x*start.worldV.x+delta.y*start.worldV.y)/start.s.mm,0,d.laserDistanceSensor?10000:1000),offset:clamp(start.s.offset+(delta.x*start.worldN.x+delta.y*start.worldN.y)/start.s.mm,-200,200)};
+    const laser=!!(d.laserDistanceSensor||d.laser),min=laser?(Number(d.laser?.minMm)||0):0,max=laser?(Number(d.laser?.maxMm)||10000):1000;
+    c.sensing={...settings(c,d),auto:false,distance:clamp(start.s.distance+(delta.x*start.worldV.x+delta.y*start.worldV.y)/start.s.mm,min,max),offset:clamp(start.s.offset+(delta.x*start.worldN.x+delta.y*start.worldN.y)/start.s.mm,-200,200)};
     if(d.laser)c.distanceMeters=clamp(c.sensing.distance,d.laser.minMm,d.laser.maxMm,d.laser.initialMm)/1000;
   }
   function advance(c,d,dt){
@@ -47,7 +48,7 @@
   }
   function markup(c,d){
     if(!supported(d)||!detect(c,d).enabled)return '';
-    if(d.laserDistanceSensor){
+    if(d.laserDistanceSensor||d.laser){
       const {s,origin,center,v,n}=geometry(c,d),reading=detect(c,d),hit=reading.compatible&&reading.within;
       const beamEnd={x:center.x-v.x*18,y:center.y-v.y*18};
       const barrier='<rect x="-8" y="-37" width="16" height="74" rx="2" fill="#8494a4" stroke="#3b5266" stroke-width="2"/><path d="M-5 -32v64M1 -32v64" stroke="#dce5ed" stroke-width="2" opacity=".8"/><rect x="-23" y="-43" width="46" height="9" rx="2" fill="#475569"/><rect x="-23" y="34" width="46" height="9" rx="2" fill="#475569"/>';
