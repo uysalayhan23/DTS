@@ -302,9 +302,9 @@
   const isProtected=p=>!!(p?.defaultTemplate?.id&&p.defaultTemplate.readOnly===true);
   function editableCopy(project){const p=clean(project);p.projectId=uid();if(isProtected(p)){p.sourceExample=p.defaultTemplate.id;p.name=(p.name||'Örnek')+' · Çalışma kopyam';delete p.defaultTemplate}return p}
   function create({storage=root.localStorage,indexedDB=root.indexedDB,env=root}={}){
-    let dbPromise=null,directory=null,readOnlyFiles=null,permissionNeeded=false,folderChoiceEpoch=0,folderPickerRequest=0,openFileRequest=0;const handles=new Map();
+    let dbPromise=null,directory=null,readOnlyFiles=null,permissionNeeded=false,folderChoiceEpoch=0,folderPickerRequest=0,openFileRequest=0;const handles=new Map(),indexFallback=new Map();
     const unboundKey=id=>'dts-handle-unbound:'+id;
-    const readIndex=()=>{try{const rows=JSON.parse(storage.getItem('dts-project-index')||'[]');if(!Array.isArray(rows))return [];const seen=new Set();return rows.filter(r=>{if(!r||typeof r!=='object'||Array.isArray(r)||!(typeof r.id==='string'||typeof r.id==='number')||!String(r.id).trim())return false;const id=String(r.id);if(seen.has(id))return false;seen.add(id);return true})}catch{return []}};
+    const readIndex=()=>{let rows=[];try{const parsed=JSON.parse(storage.getItem('dts-project-index')||'[]');if(Array.isArray(parsed))rows=parsed}catch{}const byId=new Map();for(const r of rows)if(r&&typeof r==='object'&&!Array.isArray(r)&&(typeof r.id==='string'||typeof r.id==='number')&&String(r.id).trim())byId.set(String(r.id),r);for(const r of indexFallback.values())byId.set(String(r.id),r);return [...byId.values()]};
     const readFolderIndex=()=>{try{const row=JSON.parse(storage.getItem('dts-folder-index')||'null');return row&&row.folderName===directory?.name&&Array.isArray(row.entries)?row.entries.filter(e=>e&&typeof e==='object'&&typeof e.key==='string'&&typeof e.name==='string'&&e.project&&typeof e.project==='object'):[]}catch{return []}};
     const writeFolderIndex=entries=>{try{storage.setItem('dts-folder-index',JSON.stringify({folderName:directory?.name||'',entries:entries.map(e=>({key:e.key,name:e.name,lastModified:e.lastModified||0,cached:true,project:{projectId:e.project?.projectId??'',name:e.project?.name||e.name,workspaceMode:e.project?.workspaceMode||'control',updatedAt:e.project?.updatedAt||''}}))}))}catch{}};
     const openDB=()=>{if(!indexedDB)return Promise.resolve(null);if(!dbPromise)dbPromise=new Promise((resolve,reject)=>{const r=indexedDB.open('dts-projects',1);r.onupgradeneeded=()=>r.result.createObjectStore('objects');r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)}).catch(()=>null);return dbPromise};
@@ -316,10 +316,17 @@
       let persisted=false;try{persisted=await db('put','project:'+copy.projectId,copy)}catch{}if(!persisted)storage.setItem('dts-project:'+copy.projectId,JSON.stringify(copy));
       // Publish generated ID/timestamp only after a draft has been persisted.
       project.projectId=copy.projectId;project.updatedAt=copy.updatedAt;
-      const rows=readIndex().filter(r=>String(r.id)!==String(copy.projectId));rows.unshift(metadata(copy));storage.setItem('dts-project-index',JSON.stringify(rows));return copy;
+      const row=metadata(copy),rows=readIndex().filter(r=>String(r.id)!==String(copy.projectId));indexFallback.set(String(copy.projectId),row);rows.unshift(row);try{storage.setItem('dts-project-index',JSON.stringify(rows))}catch{}return copy;
     }
     async function get(id){const sameId=p=>{if(p.projectId!==undefined&&p.projectId!==null&&p.projectId!==''&&String(p.projectId)!==String(id))throw Error('Taslak proje kimliği uyuşmuyor.');if(p.projectId===undefined||p.projectId===null||p.projectId==='')p.projectId=id;return p};let value,dbError=null;try{value=await db('get','project:'+id)}catch(e){dbError=e}let fromDB=null;if(value)try{fromDB=sameId(validate(migrate(value)))}catch(e){dbError=e}let raw=null,localError=null;try{raw=storage.getItem('dts-project:'+id)}catch(e){localError=e}let fromLocal=null;if(raw)try{fromLocal=sameId(parse(raw))}catch(e){localError=e}if(fromDB&&fromLocal){const dbTime=Date.parse(fromDB.updatedAt||'')||0,localTime=Date.parse(fromLocal.updatedAt||'')||0;return localTime>dbTime?fromLocal:fromDB}if(fromDB)return fromDB;if(fromLocal)return fromLocal;if(localError)throw localError;const legacy=storage.getItem('ods-project');if(legacy){try{const p=parse(legacy);if(p.projectId!=null&&String(p.projectId)===String(id))return p}catch{}}if(dbError)throw dbError;return null}
-    async function removeDraft(id){await db('delete','project:'+id);storage.removeItem?.('dts-project:'+id);storage.setItem('dts-project-index',JSON.stringify(readIndex().filter(r=>String(r.id)!==String(id))))}
+    async function hydrateIndex(){
+      const recovered=new Map(),accept=value=>{try{const p=validate(migrate(value));if(p.projectId!=null&&p.projectId!==''&&String(p.projectId).trim())recovered.set(String(p.projectId),metadata(p))}catch{}};
+      const database=await openDB();if(database)await new Promise(resolve=>{try{const tx=database.transaction('objects','readonly'),cursor=tx.objectStore('objects').openCursor();cursor.onsuccess=()=>{const item=cursor.result;if(!item)return;if(typeof item.key==='string'&&item.key.startsWith('project:'))accept(item.value);item.continue()};tx.oncomplete=resolve;tx.onerror=resolve;tx.onabort=resolve}catch{resolve()}});
+      try{for(let i=0;i<storage.length;i++){const key=storage.key(i);if(typeof key!=='string'||!key.startsWith('dts-project:'))continue;const raw=storage.getItem(key);if(raw)try{accept(parse(raw))}catch{}}}catch{}
+      for(const [id,row] of recovered)indexFallback.set(id,row);
+      const rows=readIndex();try{storage.setItem('dts-project-index',JSON.stringify(rows))}catch{}return rows;
+    }
+    async function removeDraft(id){await db('delete','project:'+id);try{storage.removeItem?.('dts-project:'+id)}catch{}indexFallback.delete(String(id));const rows=readIndex().filter(r=>String(r.id)!==String(id));try{storage.setItem('dts-project-index',JSON.stringify(rows))}catch{}}
     async function permission(handle,mode='read',request=false){if(!handle?.queryPermission)return true;if(await handle.queryPermission({mode})==='granted')return true;return !!(request&&await handle.requestPermission({mode})==='granted')}
     async function restoreFolder(){
       const epoch=folderChoiceEpoch,restored=await db('get','directory');
@@ -662,7 +669,7 @@
         if(e.name==='AbortError')return {cancelled:true};throw e
       }
     }
-    return {put,get,list:readIndex,removeDraft,restoreFolder,chooseFolder,useFolderFiles,scan,readEntry,openFile,remember,save,download,get folderName(){return directory?.name||(readOnlyFiles?.[0]?.webkitRelativePath||'').split('/')[0]||''},get permissionNeeded(){return permissionNeeded}};
+    return {put,get,list:readIndex,hydrateIndex,removeDraft,restoreFolder,chooseFolder,useFolderFiles,scan,readEntry,openFile,remember,save,download,get folderName(){return directory?.name||(readOnlyFiles?.[0]?.webkitRelativePath||'').split('/')[0]||''},get permissionNeeded(){return permissionNeeded}};
   }
   const api={CURRENT_VERSION,MIN_SUPPORTED_VERSION,LEGACY_BASELINE_VERSION,migrations,migrationPath,migrate,create,parse,validate,normalizeLegacy,clean,uid,filename,isProtected,editableCopy,legacyCollectorPullup,compatibilityWarnings};if(typeof module==='object'&&module.exports)module.exports=api;else root.DTSProjects=api;
 })(typeof window==='undefined'?globalThis:window);

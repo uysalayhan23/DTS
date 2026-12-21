@@ -40,6 +40,12 @@
       Number.isFinite(port.z)&&!!port.v);
   }
   function endpoint(p,byId,ref){const i=p.items.find(i=>i.id===ref?.c);return i&&ports(i,byId[i.typeId]).find(t=>t.p===ref.p)||null}
+  function canThreadThroughAccessory(p,byId,w){
+    const a=endpoint(p,byId,w?.from),b=endpoint(p,byId,w?.to);
+    // Duct and accessory coordinates belong to the mounting plate. A cable
+    // whose two ends are on the door cannot use these waypoints.
+    return !!a&&!!b&&(a.surface==='plate'||b.surface==='plate');
+  }
   function normalize(p,byId){
     if(p.wires===undefined)p.wires=[];
     if(!Array.isArray(p.wires)||p.wires.length>20000)throw Error('Pano kablo listesi geçersiz veya çok büyük.');
@@ -120,7 +126,9 @@
   function accessoryPoints(d){return [{x:d.x+(d.vertical?d.width/2:5),y:d.y+(d.vertical?5:d.width/2),surface:'plate'},{x:d.x+(d.vertical?d.width/2:d.length-5),y:d.y+(d.vertical?d.length-5:d.width/2),surface:'plate'}]}
   function routes(p,byId,w,used={plate:[],door:[]}){
     const a=endpoint(p,byId,w.from),b=endpoint(p,byId,w.to);if(!a||!b)return [];
-    const accessory=p.ducts.find(d=>d.id===w.accessoryId),points=accessory?accessoryPoints(accessory):(w.points||[]);
+    const accessory=p.ducts.find(d=>d.id===w.accessoryId);
+    if(accessory&&!canThreadThroughAccessory(p,byId,w))return [];
+    const points=accessory?accessoryPoints(accessory):(w.points||[]);
     const manual=s=>points.filter(q=>q.surface===s);
     if(a.surface===b.surface){const r=section(p,a,b,manual(a.surface),used[a.surface]);return r?[r]:[]}
     const lane=[...String(w.id||'')].reduce((n,c)=>(n*31+c.charCodeAt(0))>>>0,0)%12;
@@ -174,5 +182,5 @@
     if(draft){const a=endpoint(p,byId,draft.from);if(a&&a.surface===layer){const points=[a,{...a,x:a.x+a.v.x*12,y:a.y+a.v.y*12},...(draft.points||[]).filter(q=>q.surface===layer),...(draft.mouse?.surface===layer?[draft.mouse]:[])];art+=`<path class="panel-wire-draft" d="${rounded(points.map(q=>position(q,layer)))}" fill="none" stroke="${esc(draft.color)}" stroke-width="${Math.max(1.5,2.5*camera.scale)}" stroke-dasharray="7 4" pointer-events="none"/>`}}
     return art;
   }
-  const api={accessoryPoints,panelDefinition,panelDefinitions,ports,endpoint,normalize,synchronize,connect,recolor,setSize,remove,routes,nearestSegment,moveSegment,rounded,render,same,surface};if(typeof module==='object'&&module.exports)module.exports=api;else root.DTSPanelWiring=api;
+  const api={accessoryPoints,panelDefinition,panelDefinitions,ports,endpoint,canThreadThroughAccessory,normalize,synchronize,connect,recolor,setSize,remove,routes,nearestSegment,moveSegment,rounded,render,same,surface};if(typeof module==='object'&&module.exports)module.exports=api;else root.DTSPanelWiring=api;
 })(typeof window==='undefined'?globalThis:window);

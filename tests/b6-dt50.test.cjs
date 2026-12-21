@@ -10,6 +10,8 @@ const Symbols=require('../dist/symbols.js');
 const Physical=require('../dist/physical-metadata.js');
 const Devices=require('../dist/device-behavior.js');
 const Simulation=require('../dist/simulation.js');
+const Sensors=require('../dist/sensors.js');
+const Lines=require('../dist/conductors.js');
 const byId=Object.fromEntries(Symbols.prepareLibrary(context.window.COMPONENT_LIBRARY).map(d=>[d.id,d]));
 const d=byId['sensor-laser-distance'];
 const source=JSON.parse(fs.readFileSync(require.resolve('../Ornekler/B6_DT50.odsdevre'),'utf8'));
@@ -54,4 +56,54 @@ test('open Qa loop removes current and an unpowered sensor clears its reading',(
   Simulation.solve(p,byId,{now:1001});
   assert.equal(b._sensorSupply,'off');
   assert.equal(Devices.laserReadout(b,d).reading,'');
+});
+
+
+test('B6 distance edits keep the obstacle, display, and simulated distance in sync',()=>{
+  const b=JSON.parse(JSON.stringify(source.components.find(c=>c.id==='laser')));
+  b._powered=true;b._sensorSupply='ok';
+  assert.equal(Sensors.setDistance(b,d,1242),true);
+  assert.equal(b.sensing.distance,1242);
+  assert.equal(b.distanceMeters,1.242);
+  assert.equal(Devices.laserReadout(b,d).reading,'1.242 m');
+  assert.equal(Sensors.advance(b,d,.05),false,'manual movement is not advanced by the automatic loop');
+  b.sensing.auto=true;
+  assert.equal(Sensors.advance(b,d,.05),true);
+  assert.equal(b.distanceMeters,b.sensing.distance/1000,'automatic motion feeds the same sensor value to the solver');
+});
+
+test('B6 M conductor remains blue 0 V after initialization and wire edits',()=>{
+  const p=JSON.parse(JSON.stringify(source));
+  Lines.initialize(p,byId);
+  for(const id of ['w1','w4']){
+    const wire=p.wires.find(w=>w.id===id);
+    assert.equal(wire.color,'#1e88e5');
+    assert.equal(wire.role,'0V');
+  }
+  const supply=p.wires.find(w=>w.id==='w5');
+  assert.equal(supply.color,'#e53935');
+  assert.equal(supply.role,'+24V');
+  const m={c:'laser',p:'M'},other={c:'s',p:'M'};
+  const plan=Lines.plan(p,byId,m,other,'#111827',1.5);
+  assert.equal(plan.ok,true);
+  assert.equal(plan.color,'#1e88e5');
+  assert.equal(plan.role,'0V');
+});
+
+test('Arduino bench supplies have distinct voltage roles and cannot be paralleled',()=>{
+  const bench={id:'arduino-bench-supply',arduinoRole:'bench-supply',pins:[{id:'P'},{id:'M'}]};
+  const supplies={...byId,'arduino-bench-supply':bench};
+  const p={version:7,name:'test',components:[
+    {id:'g1',typeId:'arduino-bench-supply',dcVoltage:5},
+    {id:'g2',typeId:'arduino-bench-supply',dcVoltage:12}
+  ],wires:[]};
+  const a=Lines.sourceLines(p.components[0],bench,p);
+  const b=Lines.sourceLines({...p.components[1],dcVoltage:12},bench,p);
+  assert.equal(a[0].role,'+5V');
+  assert.equal(b[0].role,'+12V');
+  assert.notEqual(a[0].domain,b[0].domain);
+  p.components[1].dcVoltage=5;
+  const result=Lines.check(p,supplies,{c:'g1',p:'P'},{c:'g2',p:'P'});
+  assert.equal(result.ok,false);
+  assert.match(result.reason,/Ayrı besleme kaynakları/);
 });

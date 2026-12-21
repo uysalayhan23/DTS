@@ -14,7 +14,7 @@
   const width=s=>2.5*Math.sqrt(sizeNumber(s)/1.5);
   // Fixed DC supply colors are determined by an electrical power TERMINAL,
   // never from generic signal +/- names or AC L/N/PE wire roles.
-  const DC_POSITIVE='#e53935',DC_NEGATIVE='#111827',SC141_DC_POSITIVE='#8b5a2b';
+  const DC_POSITIVE='#e53935',DC_NEGATIVE='#111827',B6_M_BLUE='#1e88e5',SC141_DC_POSITIVE='#8b5a2b';
   const fixedSupplyRole=color=>color===DC_POSITIVE?'+24V':color===SC141_DC_POSITIVE?'DC+':'0V';
   // Only the authored SC141 dual-supply optocoupler has two DC+ rails.
   // SC142 has one separate 5V LED/timer supply and an isolated virtual AC one.
@@ -191,7 +191,13 @@
         return SC141_DC_POSITIVE;
       return DC_POSITIVE;
     }
-    return polarity.has('negative')?DC_NEGATIVE:null;
+    if(polarity.has('negative')){
+      // DT50 pin 3 is manufacturer-defined blue (0 V). Keep its physical
+      // conductor color through load, save, and later connection edits.
+      if(members.some(({c,p})=>byId[c?.typeId]?.id==='sensor-laser-distance'&&p?.id==='M'))return B6_M_BLUE;
+      return DC_NEGATIVE;
+    }
+    return null;
   }
   // EX/SIG wires are independently colored, but an actual supply or grounded
   // terminal in the same net must keep its fixed polarity color.
@@ -232,6 +238,13 @@
     if(sc147Supply(project,c,d))return [line('P','DC+','sc147-dc:'+c.id),line('M','0V','sc147-dc:'+c.id)];
     if(sc142Supply(project,c,d))return [line('P','DC+','sc142-dc'),line('M','0V','sc142-dc')];
     if(thermalSupply(project,c,d))return [line('P','+24V',sc144Project(project)?'sc144-dc':'sc143-dc'),line('M','0V',sc144Project(project)?'sc144-dc':'sc143-dc')];
+    // Generic bench supplies are independent sources; equal voltage does not
+    // make their outputs safe to parallel.
+    if(d.id==='arduino-bench-supply'&&d.arduinoRole==='bench-supply'){
+      const voltage=Number.isFinite(Number(c.dcVoltage))?Number(c.dcVoltage):5;
+      const label='+'+String(voltage).replace(/\.0+$/,'')+'V';
+      return [line('P',label,'arduino-bench:'+c.id),line('M','0V','arduino-bench:'+c.id)];
+    }
     if(sc142Project(project)&&c.id==='ac1'&&d.id==='virtual-isolated-ac-12v')
       return [line('AC','L1','sc142-ac'),line('RET','N','sc142-ac')];
     // Display L1/N using the existing project palette, but never join the

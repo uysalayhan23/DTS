@@ -797,12 +797,12 @@ window.COMPONENT_LIBRARY.push({"id": "abb-acs800-r5", "name": "ABB ACS800 · R5"
   {
     const threePoleBreakers=lib.filter(x=>x&&x.siemensPhoto==='5SL6316-7');
     for(const d of threePoleBreakers){
-      scaleOnly(d.id,54,70,undefined,'rect');
-      d.physicalModelSource='user-locked: Siemens 5SL6316-7 · 54 × 70 mm';
+      scaleOnly(d.id,54,90,undefined,'rect');
+      d.physicalModelSource='manufacturer-dimension: Siemens 5SL6316-7 · 54 × 90 mm';
       d.visualSourceStatus='calibrated-front-runtime';
       d.visualOrientationStatus='orthographic-front';
       d.visualFitMode='contain-no-distortion';
-      d.runtimeVisualCalibration={sourceAsset:'siemens-mcb3-v113.png',sourceViewBox:'0 115 594 770',targetFrameMm:{width:54,height:70},method:'center-crop family front + exact model/rating overlay; no aspect distortion'};
+      d.runtimeVisualCalibration={sourceAsset:'siemens-mcb3-v113.png',sourceViewBox:'0 115 594 770',targetFrameMm:{width:54,height:90},method:'calibrated family front + exact model/rating overlay; no aspect distortion'};
       d.visualInfo={...(d.visualInfo||{}),match:'calibrated-family-front',model:'Siemens 5SL6316-7 · 3P C16',source:'Siemens 5SL6316-7 official product/dimension reference + calibrated existing Siemens 3P family front',part:'5SL6316-7'};
     }
   }

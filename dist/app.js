@@ -479,12 +479,12 @@
   }
   function changeSensor(mutator){
     const c=project.components.find(c=>c.id===selected),d=c&&byId[c.typeId];if(!d||!Sensors.supported(d))return;
-    if(!snapshot())return;const s=Sensors.settings(c,d);mutator(s);c.sensing=s;render(true);updateSensorProperties(c,d);scheduleSave();
+    if(!snapshot())return;const s=Sensors.settings(c,d);mutator(s);c.sensing=s;render(true,false,null,!!(d.laserDistanceSensor||d.laser));updateSensorProperties(c,d);scheduleSave();
   }
   function beginSensorDrag(c,e){
     if(gesture||labelDragging)return;e.preventDefault();e.stopPropagation();
     selectedWire=null;setSelection([c.id]);refreshSelection();
-    const d=byId[c.typeId],start=Sensors.beginDrag(c,d),point=worldPoint(e),previous=clone(c.sensing||{}),oldHistory=[...history],oldFuture=[...future];let moved=false;
+    const d=byId[c.typeId],start=Sensors.beginDrag(c,d),point=worldPoint(e),restore=captureGestureFields(c,['sensing','distanceMeters','analogPosition']),oldHistory=[...history],oldFuture=[...future];let moved=false;
     trackGesture(e,{
       move:ev=>{
         if(!moved&&Math.hypot(ev.clientX-e.clientX,ev.clientY-e.clientY)<2)return;
@@ -493,7 +493,7 @@
         render(true,false,null,!!(d.laserDistanceSensor||d.laser));updateSensorProperties(c,d);
       },
       finish:cancelled=>{
-        if(cancelled&&moved){c.sensing=previous;history=oldHistory;future=oldFuture}
+        if(cancelled&&moved){restore();history=oldHistory;future=oldFuture}
         if(moved){render(true,false,null,!!(d.laserDistanceSensor||d.laser));updateSensorProperties(c,d);scheduleSave()}
       }
     });
@@ -1804,9 +1804,9 @@
     if(!d?.laser)return;
     const input=e.target,mm=Number(input.value);
     if(!input.value||!Number.isInteger(mm)||mm<Number(input.min)||mm>Number(input.max)||!snapshot(true)){updateProperties();return}
-    if(id==='laserDistanceMm'){c.distanceMeters=mm/1000;delete c.analogPosition}
+    if(id==='laserDistanceMm')Sensors.setDistance(c,d,mm)
     else c.laserThresholdMm=mm;
-    render(true);updateProperties();scheduleSave();
+    render(true,false,null,!!(d.laserDistanceSensor||d.laser));updateProperties();scheduleSave();
   });
   for(const [id,key,numeric] of [['propFlashOn','flashOn',true],['propFlashOff','flashOff',true],['propSensorOutput','sensorOutput'],['propAnalogMode','analogMode'],['propAnalogPosition','analogPosition',true],['propTemperature','temperature',true],['propTimerMode','timerMode'],['propDelayValue','delayValue',true],['propDelayUnit','delayUnit']])$('#'+id).addEventListener('change',e=>{const c=project.components.find(c=>c.id===selected);if(!c)return;if(!snapshot())return;c[key]=numeric?Number(e.target.value):e.target.value;delete c._timing;render(true);updateProperties();scheduleSave()});
   $('#propDeviceColor').addEventListener('change',e=>{const c=project.components.find(x=>x.id===selected);if(!c||!/^#[0-9a-f]{6}$/i.test(e.target.value))return;if(!snapshot())return;c.deviceColor=e.target.value;projectChanged()});
@@ -1864,7 +1864,7 @@
   $('#propSensorDistance').oninput=e=>{
     const c=project.components.find(c=>c.id===selected),d=c&&byId[c.typeId];if(!d||!Sensors.supported(d))return;
     if(sensorSliderBefore!==c.id){if(!snapshot())return;sensorSliderBefore=c.id}
-    c.sensing={...Sensors.settings(c,d),auto:false,distance:Number(e.target.value),offset:0};render(true);$('#propSensorAuto').checked=false;
+    Sensors.setDistance(c,d,Number(e.target.value));render(true,false,null,!!(d.laserDistanceSensor||d.laser));$('#propSensorAuto').checked=false;
   };
   $('#propSensorDistance').onchange=()=>{sensorSliderBefore=null;scheduleSave()};
   $('#propShowNote').addEventListener('change',e=>{editNote();const c=project.components.find(x=>x.id===selected);if(!c)return;noteEditId=null;if(!snapshot())return;c.showNote=e.target.checked;renderNotes();scheduleSave()});

@@ -1,7 +1,7 @@
 'use strict';
 const fs=require('node:fs'),path=require('node:path'),{spawn}=require('node:child_process');
 const root=path.resolve(__dirname,'..');
-const tests=fs.readdirSync(path.join(root,'tests')).filter(f=>f.endsWith('.test.cjs')).sort().map(f=>'tests/'+f);
+const tests=['tests','scripts'].flatMap(dir=>fs.readdirSync(path.join(root,dir)).filter(f=>f.endsWith('.test.cjs')).map(f=>dir+'/'+f)).sort();
 if(!tests.length)throw Error('Test dosyası bulunamadı.');
 fs.mkdirSync(path.join(root,'build'),{recursive:true});
 const report=fs.createWriteStream(path.join(root,'build','tests.tap'));

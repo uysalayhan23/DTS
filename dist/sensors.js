@@ -19,6 +19,14 @@
     return {...s,enabled,compatible,within,detected:enabled?compatible&&within:!!c.state};
   }
   const actuated=(c,d)=>{const result=detect(c,d);return result.enabled?result.detected:!!c.state};
+  function setDistance(c,d,value,{auto=false,offset=0}={}){
+    if(!supported(d)||!Number.isFinite(Number(value)))return false;
+    const laser=!!d.laser,min=laser?(Number(d.laser?.minMm)||0):0,max=laser?(Number(d.laser?.maxMm)||10000):(d.sensorMaxRange||1000);
+    const distance=clamp(Number(value),min,max,settings(c,d).distance);
+    c.sensing={...settings(c,d),distance,auto:!!auto,offset:clamp(offset,-200,200,0)};
+    if(laser){c.distanceMeters=distance/1000;delete c.analogPosition}
+    return true;
+  }
   function geometry(c,d){
     const s=settings(c,d),side=s.face,v={right:{x:1,y:0},left:{x:-1,y:0},top:{x:0,y:-1},bottom:{x:0,y:1}}[side],n={x:-v.y,y:v.x};
     const origin={x:side==='right'?d.w:side==='left'?0:d.w/2,y:side==='bottom'?d.h:side==='top'?0:d.h/2};
@@ -44,7 +52,9 @@
     const low=s.range*.2,high=s.range*1.8,span=high-low,speed=span/1.4;
     let next=s.distance+speed*Math.max(0,Math.min(.1,dt))*s.travelDirection,dir=s.travelDirection;
     if(next>high){next=high-(next-high);dir=-1}if(next<low){next=low+(low-next);dir=1}
-    c.sensing={...s,distance:clamp(next,low,high),offset:0,travelDirection:dir};return true;
+    c.sensing={...s,distance:clamp(next,low,high),offset:0,travelDirection:dir};
+    if(d.laser)c.distanceMeters=clamp(c.sensing.distance,d.laser.minMm,d.laser.maxMm,d.laser.initialMm)/1000;
+    return true;
   }
   function markup(c,d){
     if(!supported(d)||!detect(c,d).enabled)return '';
@@ -83,6 +93,6 @@
       : `<rect class="target-solid" x="-18" y="-18" width="36" height="36" rx="4" fill="${color}"/>${texture}`;
     return `<g class="sensor-environment ${active?'target-detected':''}" transform="rotate(${c.rotation||0} ${d.w/2} ${d.h/2})"><path class="sensor-range" d="M${origin.x} ${origin.y}L${end.x+n.x*14} ${end.y+n.y*14}L${end.x-n.x*14} ${end.y-n.y*14}Z"/><path class="sensor-beam" d="M${origin.x} ${origin.y}L${end.x} ${end.y}"/><line class="sensor-limit" x1="${end.x+n.x*18}" y1="${end.y+n.y*18}" x2="${end.x-n.x*18}" y2="${end.y-n.y*18}"/><g class="sensor-target" data-sensor-target="${attr(c.id)}" transform="translate(${center.x} ${center.y})" role="button" tabindex="0" aria-label="${d.id==='sensor-diffuse'?'Sürükle: '+targetName.toLocaleLowerCase('tr-TR')+' hedefi':'Sensör hedefini sürükleyin'}"><rect class="target-hit" x="-25" y="-25" width="50" height="50" rx="6"/>${targetArt}<path d="M-8 24h16m-5-4l5 4-5 4m-6-8l-5 4 5 4" fill="none" stroke="#64748b" stroke-width="1.5"/></g></g>`;
   }
-  const api={MM,materials,supported,settings,detect,actuated,geometry,beginDrag,drag,advance,markup};
+  const api={MM,materials,supported,settings,detect,actuated,setDistance,geometry,beginDrag,drag,advance,markup};
   if(typeof module==='object'&&module.exports)module.exports=api;else root.CCSSensors=api;
 })(typeof window==='undefined'?globalThis:window);
