@@ -567,7 +567,7 @@ function installLearningNavigation(){
  if(target.matches('[data-lab-add]')){addLearningLabDevice();return}
  if(target.matches('[data-lab-connect]')){connectLearningLab();return}
  if(target.matches('[data-lab-config]')){configureLearningLab();return}
- if(target.matches('[data-open-network]')){openLearningLab('ccna-1');return}
+ if(target.matches('[data-open-network]')){show();return}
  };
  root.addEventListener('click',handler,true);
 }
