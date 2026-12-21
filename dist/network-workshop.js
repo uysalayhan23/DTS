@@ -2,9 +2,9 @@
 'use strict';
 const root=document, page=root.querySelector('#networkWorkshop'), dashboard=root.querySelector('#dashboard'), Projects=window.DTSProjects;
 if(!page||!dashboard)return;
-const canvas=root.querySelector('#networkCanvas'), props=root.querySelector('#networkProperties'), status=root.querySelector('#networkStatus'), learningPage=root.querySelector('#networkLearning');
+const canvas=root.querySelector('#networkCanvas'), props=root.querySelector('#networkProperties'), status=root.querySelector('#networkStatus'), learningPage=root.querySelector('#networkLearning'), learningLabPage=root.querySelector('#networkLessonLab'), learningLabBody=root.querySelector('#networkLessonLabBody');
 const homeParts=['.electrical-warning','.dashboard-welcome','.design-cards','.projects-section','.starter-section','.dashboard-footer'];
-let devices=[],links=[],selected=null,selectedLink=-1,plannerCandidates=[],plannerPrefix=24,connecting=false,connectFrom=null,seq=0,drag=null,suppressClick=false,dialogOpen=false,projectId=null,projectName='Ofis Ağ Tasarımı',contextTarget=null,contextLinkTarget=-1,zoom=1,panX=0,panY=0,panDrag=null,undoStack=[],redoStack=[],historyMuted=false,propertyBefore=null;
+let devices=[],links=[],selected=null,selectedLink=-1,plannerCandidates=[],plannerPrefix=24,connecting=false,connectFrom=null,seq=0,drag=null,suppressClick=false,dialogOpen=false,projectId=null,projectName='Ofis Ağ Tasarımı',contextTarget=null,contextLinkTarget=-1,zoom=1,panX=0,panY=0,panDrag=null,undoStack=[],redoStack=[],historyMuted=false,propertyBefore=null,activeLearningLab=null,activeLearningLabState=null,activeLearningLabMessage='';
 function syncTitle(){const title=root.querySelector('#networkProjectName');if(title)title.textContent=projectName}
 function historySnapshot(){return JSON.stringify({devices,links,seq,projectId,projectName})}
 function refreshHistoryButtons(){const undo=root.querySelector('[data-network-undo]'),redo=root.querySelector('[data-network-redo]');if(undo)undo.disabled=!undoStack.length;if(redo)redo.disabled=!redoStack.length}
@@ -254,15 +254,15 @@ canvas.addEventListener('pointerup',e=>{if(panDrag&&e.pointerId===panDrag.pointe
 canvas.addEventListener('pointercancel',e=>{if(panDrag&&e.pointerId===panDrag.pointerId){panDrag=null;canvas.classList.remove('panning')}if(drag)drag=null});
 canvas.addEventListener('click',e=>{if(suppressClick){suppressClick=false;e.stopPropagation();return}const cable=e.target.closest?.('[data-link-index]');if(cable){e.stopPropagation();if(!connecting){selected=null;selectedLink=Number(cable.dataset.linkIndex);dialogOpen=false;status.textContent='Kablo seçildi. Delete ile sil veya sağ tıkla.';render()}return}const g=e.target.closest?.('[data-node]');if(!g)return;e.stopPropagation();if(!connecting){selected=g.dataset.node;selectedLink=-1;dialogOpen=false;render();return}const id=g.dataset.node,d=devices.find(x=>x.id===id);selected=id;if(!connectFrom){connectFrom=id;status.textContent=d.name+' seçildi. Şimdi bağlanacak ikinci cihazı seç.'}else if(connectFrom!==id){if(!links.some(l=>(l.a===connectFrom&&l.b===id)||(l.b===connectFrom&&l.a===id))){const before=historySnapshot();links.push({a:connectFrom,b:id,cableType:'Cat6 UTP'});normalizeLinkMetadata();pushUndo(before)}connectFrom=null;connecting=false;root.querySelector('[data-network-connect]').setAttribute('aria-pressed','false');status.textContent='Bağlantı eklendi.'}render()});
 function showLearning(){
- if(!learningPage)return;root.body.classList.add('dashboard-open');homeParts.forEach(sel=>{const el=dashboard.querySelector(sel);if(el)el.hidden=true});page.hidden=true;learningPage.hidden=false;dashboard.scrollTop=0;
+ if(!learningPage)return;if(learningLabPage)learningLabPage.hidden=true;root.body.classList.add('dashboard-open');homeParts.forEach(sel=>{const el=dashboard.querySelector(sel);if(el)el.hidden=true});page.hidden=true;learningPage.hidden=false;dashboard.scrollTop=0;
 }
 function hideLearning(){
- if(!learningPage)return;learningPage.hidden=true;homeParts.forEach(sel=>{const el=dashboard.querySelector(sel);if(el)el.hidden=false});dashboard.scrollTop=0;root.body.classList.remove('dashboard-open');
+ if(!learningPage)return;if(learningLabPage)learningLabPage.hidden=true;learningPage.hidden=true;homeParts.forEach(sel=>{const el=dashboard.querySelector(sel);if(el)el.hidden=false});dashboard.scrollTop=0;root.body.classList.remove('dashboard-open');
 }
 function show(){
- if(learningPage)learningPage.hidden=true;root.body.classList.add('dashboard-open');homeParts.forEach(sel=>{const el=dashboard.querySelector(sel);if(el)el.hidden=true});page.hidden=false;dashboard.scrollTop=0;render();
+ if(learningLabPage)learningLabPage.hidden=true;if(learningPage)learningPage.hidden=true;root.body.classList.add('dashboard-open');homeParts.forEach(sel=>{const el=dashboard.querySelector(sel);if(el)el.hidden=true});page.hidden=false;dashboard.scrollTop=0;render();
 }
-function hide(){dialogOpen=false;if(learningPage)learningPage.hidden=true;page.classList.remove('dialog-open');page.hidden=true;homeParts.forEach(sel=>{const el=dashboard.querySelector(sel);if(el)el.hidden=false});dashboard.scrollTop=0;window.DTSStudio?.renderProjects?.()}
+function hide(){dialogOpen=false;if(learningLabPage)learningLabPage.hidden=true;if(learningPage)learningPage.hidden=true;page.classList.remove('dialog-open');page.hidden=true;homeParts.forEach(sel=>{const el=dashboard.querySelector(sel);if(el)el.hidden=false});dashboard.scrollTop=0;window.DTSStudio?.renderProjects?.()}
 function check(){
  const errors=[],seen=new Map(),byId=new Map(devices.map(d=>[d.id,d]));
  devices.forEach(d=>{
@@ -377,6 +377,22 @@ root.addEventListener('toggle',e=>{const lesson=e.target.closest?.('details[data
 root.addEventListener('change',e=>{if(e.target.matches('[data-wizard-from],[data-wizard-to]'))updateWizard();if(e.target.matches('[data-wizard-cable]')){const a=devices.find(d=>d.id===root.querySelector('[data-wizard-from]').value),b=devices.find(d=>d.id===root.querySelector('[data-wizard-to]').value);root.querySelector('#networkWizardTip').textContent=cableTip(e.target.value,a,b)}});
 root.addEventListener('change',e=>{if(e.target.matches('[data-learning-task-step]'))toggleLearningStep(e.target.dataset.learningTaskStep,Number(e.target.dataset.stepIndex),e.target.checked)});
 root.addEventListener('click',e=>{
+ const openLab=e.target.closest('[data-learning-lab-open]');if(openLab){openLearningLab(openLab.dataset.learningLabOpen);return}
+ if(e.target.closest('[data-lab-back]')){closeLearningLab();return}
+ if(e.target.closest('[data-lab-reset]')){resetLearningLab();return}
+ if(e.target.closest('[data-lab-add]')){addLearningLabDevice();return}
+ if(e.target.closest('[data-lab-connect]')){connectLearningLab();return}
+ if(e.target.closest('[data-lab-config]')){configureLearningLab();return}
+});
+root.addEventListener('click',e=>{
+ const open=e.target.closest('[data-learning-lab-open]');if(open){openLearningLab(open.dataset.learningLabOpen);return}
+ if(e.target.closest('[data-lab-back]')){closeLearningLab();return}
+ if(e.target.closest('[data-lab-reset]')){resetLearningLab();return}
+ if(e.target.closest('[data-lab-add]')){addLearningLabDevice();return}
+ if(e.target.closest('[data-lab-connect]')){connectLearningLab();return}
+ if(e.target.closest('[data-lab-config]')){configureLearningLab();return}
+});
+root.addEventListener('click',e=>{
  const check=e.target.closest('[data-learning-check]');if(check){checkLearningAnswer(check.dataset.learningCheck);return}
  const complete=e.target.closest('[data-learning-complete]');if(complete){toggleLearningComplete(complete.dataset.learningComplete);return}
 });
@@ -420,7 +436,7 @@ root.addEventListener('click',e=>{
  if(e.target.closest('#networkCanvas')&&!e.target.closest('.net-node')){selected=null;selectedLink=-1;render()}
 });
 window.addEventListener('resize',()=>{if(!page.hidden)render()});
-document.addEventListener('keydown',e=>{const typing=/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName||'');if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'&&!typing){e.preventDefault();if(e.shiftKey)redo();else undo();return}if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='y'&&!typing){e.preventDefault();redo();return}if((e.key==='Delete'||e.key==='Backspace')&&!typing&&selectedLink>=0){e.preventDefault();removeLink(selectedLink);return}if(e.key!=='Escape')return;const explain=root.querySelector('#networkExplainDialog'),samples=root.querySelector('#networkSampleMenu'),planner=root.querySelector('#networkIpPlanner'),wizard=root.querySelector('#networkConnectionWizard');if(explain&&!explain.hidden){explain.hidden=true;return}if(wizard&&!wizard.hidden){wizard.hidden=true;return}if(planner&&!planner.hidden){planner.hidden=true;root.querySelector('[data-network-ip-planner]')?.setAttribute('aria-expanded','false');return}closeContextMenu();if(samples)samples.hidden=true;root.querySelector('[data-network-example]')?.setAttribute('aria-expanded','false');if(dialogOpen){dialogOpen=false;selected=null;render()}});
+document.addEventListener('keydown',e=>{const typing=/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName||'');if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'&&!typing){e.preventDefault();if(e.shiftKey)redo();else undo();return}if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='y'&&!typing){e.preventDefault();redo();return}if((e.key==='Delete'||e.key==='Backspace')&&!typing&&selectedLink>=0){e.preventDefault();removeLink(selectedLink);return}if(e.key!=='Escape')return;const explain=root.querySelector('#networkExplainDialog'),samples=root.querySelector('#networkSampleMenu'),planner=root.querySelector('#networkIpPlanner'),wizard=root.querySelector('#networkConnectionWizard');if(explain&&!explain.hidden){explain.hidden=true;return}if(wizard&&!wizard.hidden){wizard.hidden=true;return}if(learningLabPage&&!learningLabPage.hidden){closeLearningLab();return}if(planner&&!planner.hidden){planner.hidden=true;root.querySelector('[data-network-ip-planner]')?.setAttribute('aria-expanded','false');return}closeContextMenu();if(samples)samples.hidden=true;root.querySelector('[data-network-example]')?.setAttribute('aria-expanded','false');if(dialogOpen){dialogOpen=false;selected=null;render()}});
 const learningLessons=[
  {id:'ccna-1',level:'CCNA',question:'Router’ın temel görevi nedir?',options:['Aynı VLAN’daki çerçeveleri MAC adresine göre iletmek','Farklı IP ağları arasında paket yönlendirmek','Cihazlara yalnızca kablo bağlantısı vermek'],answer:1,why:'Router, hedef IP ağına göre paketleri ağlar arasında yönlendirir.'},
  {id:'ccna-2',level:'CCNA',question:'255.255.255.0 maskesi hangi prefix’e karşılık gelir?',options:['/8','/24','/30'],answer:1,why:'Maskede 24 adet 1 biti bulunduğu için gösterim /24’tür.'},
@@ -447,9 +463,94 @@ const learningTaskSteps={
  'ccnp-4':['Ses, video ve dosya akışlarını sınıflandır.','Gecikmeye duyarlı trafiğe öncelik verilecek politikayı tasarla.','Şube-merkez trafiği için VPN/SD-WAN yolunu ve güvenlik sınırını işaretle.'],
  'ccnp-5':['İzlenecek arayüz, hata ve erişim olaylarını seç.','Syslog/SNMP veya akış telemetrisiyle hangi kanıtı alacağını belirt.','Tekrarlanan yapılandırma adımı için API/otomasyon girdisini tasarla.']
 };
+const learningLabSpecs=[
+ {id:'ccna-1',level:'CCNA',title:'Cihazları ve temel Ethernet bağlantısını kur',summary:'Örnek ofiste router çıkışı switch’e, uç cihazlar switch’e bağlanır.',nodes:[['R1','router'],['SW1','switch'],['PC1','pc'],['PC2','pc'],['PR1','printer']],links:[['R1','LAN1','SW1','Gi0/1'],['SW1','Gi0/2','PC1','Eth1'],['SW1','Gi0/3','PC2','Eth1'],['SW1','Gi0/4','PR1','Eth1']],configs:[['R1','LAN IP adresi','192.168.10.1','Yerel ağdaki router arayüzü'],['PC1','IP adresi','192.168.10.10','192.168.10.0/24 içinden benzersiz host adresi'],['PC1','Varsayılan ağ geçidi','192.168.10.1','Router’ın yerel ağ IP adresi'],['PC2','IP adresi','192.168.10.11','PC1’den farklı benzersiz host adresi'],['PC2','Varsayılan ağ geçidi','192.168.10.1','Router’ın yerel ağ IP adresi'],['PR1','IP adresi','192.168.10.20','Aynı subnet içinde yazıcı için sabit adres']]},
+ {id:'ccna-2',level:'CCNA',title:'IPv4 ve subnet planını uygula',summary:'Tek bir /24 yerel ağda benzersiz adresler ver; gateway’i tüm uçlarda eşleştir.',nodes:[['R1','router'],['SW1','switch'],['PC1','pc'],['PC2','pc']],links:[['R1','LAN1','SW1','Gi0/1'],['SW1','Gi0/2','PC1','Eth1'],['SW1','Gi0/3','PC2','Eth1']],configs:[['R1','LAN IP adresi','192.168.10.1','IPv4 noktalı ondalık biçimi'],['SW1','Yönetim IP adresi','192.168.10.2','Ağ yönetimi için sabit host adresi'],['PC1','IP adresi','192.168.10.10','192.168.10.0/24 içinden boş host adresi'],['PC1','Alt ağ maskesi','255.255.255.0','/24 maskesi'],['PC1','Varsayılan ağ geçidi','192.168.10.1','Router’ın LAN adresi'],['PC2','IP adresi','192.168.10.11','PC1’den farklı boş host adresi']]},
+ {id:'ccna-3',level:'CCNA',title:'Access ve trunk VLAN bağlantısını yapılandır',summary:'İki VLAN uç cihaz portlarında Access, switch uplink’inde trunk olarak taşınır.',nodes:[['SW1','switch'],['SW2','switch'],['PC1','pc'],['PC2','pc']],links:[['SW1','Gi0/1','SW2','Gi0/1'],['SW1','Gi0/2','PC1','Eth1'],['SW2','Gi0/2','PC2','Eth1']],configs:[['SW1 Gi0/1 ↔ SW2 Gi0/1','Port modu','Trunk','İki switch uplink ucunda aynı mod'],['SW1 Gi0/1 ↔ SW2 Gi0/1','İzinli VLAN’lar','10,20','Virgülle ayrılmış VLAN ID listesi'],['SW1 Gi0/2','Port modu','Access','Uç cihaz portu tek VLAN taşır'],['SW1 Gi0/2','Access VLAN','10','Ofis VLAN ID’si'],['SW2 Gi0/2','Access VLAN','20','Yönetim VLAN ID’si']]},
+ {id:'ccna-4',level:'CCNA',title:'İki subnet arasında yönlendir',summary:'İki LAN’ı router’larla bağla ve her bilgisayara kendi router arayüzünü gateway yap.',nodes:[['R1','router'],['R2','router'],['PC1','pc'],['PC2','pc']],links:[['PC1','Eth1','R1','LAN1'],['R1','LAN2','R2','LAN1'],['R2','LAN2','PC2','Eth1']],configs:[['R1 ↔ R2','R1 transit IP','10.0.0.1/30','Routerlar arası küçük transit subnet'],['R1 ↔ R2','R2 transit IP','10.0.0.2/30','R1 ile aynı /30 bağlantı ağı'],['PC1','IP / mask','192.168.10.10/24','Sol LAN içinden host adresi ve /24'],['PC1','Varsayılan ağ geçidi','192.168.10.1','PC1 ile aynı subnet içindeki router'],['PC2','IP / mask','192.168.20.10/24','Sağ LAN içinden host adresi ve /24'],['PC2','Varsayılan ağ geçidi','192.168.20.1','PC2 ile aynı subnet içindeki router'],['R1 ↔ R2','Yönlendirme','Statik rota: 192.168.20.0/24 via 10.0.0.2','Uzak ağı komşu router üzerinden belirt']]},
+ {id:'ccna-5',level:'CCNA',title:'DHCP, DNS ve erişim kuralı ekle',summary:'Sunucu IP dağıtır ve isim çözer; misafir VLAN’ı iç sunuculardan ayrılır.',nodes:[['R1','router'],['SW1','switch'],['SRV1','server'],['PC1','pc']],links:[['R1','LAN1','SW1','Gi0/1'],['SW1','Gi0/2','SRV1','Eth1'],['SW1','Gi0/3','PC1','Eth1']],configs:[['SRV1','Sabit IP','192.168.10.2','Sunucuya sabit IPv4 ver'],['SRV1','DHCP havuzu','192.168.10.100–192.168.10.199','Ağ, gateway ve sunucu adreslerini havuz dışında tut'],['SRV1','DNS hizmeti','Etkin','İstemcilerin sorgulayacağı DNS hizmeti'],['PC1','Gateway / DNS','192.168.10.1 / 192.168.10.2','İstemci DHCP seçenekleri'],['SW1','Misafir ACL','Sunucu VLAN’ına erişimi engelle','İzin ve engel kurallarını kaynak/hedefe göre sırala']]},
+ {id:'ccna-6',level:'CCNA',title:'Bağlantı sorununu katman katman gider',summary:'Örnek hatalı istemcide fiziksel hat, IP ve DNS sırasıyla incelenir.',nodes:[['R1','router'],['SW1','switch'],['PC1','pc'],['DNS1','server']],links:[['R1','LAN1','SW1','Gi0/1'],['SW1','Gi0/2','PC1','Eth1'],['SW1','Gi0/3','DNS1','Eth1']],configs:[['PC1','Link durumu','Up · SW1 Gi0/2','Kabloyu ve iki portu kontrol et'],['PC1','IP / mask','192.168.10.20 / 255.255.255.0','PC1 ve DNS aynı yerel subnet içinde'],['PC1','Gateway','192.168.10.1','R1 LAN adresi'],['PC1','DNS sunucusu','192.168.10.2','DNS1 sabit adresi']]},
+ {id:'ccnp-1',level:'CCNP',title:'Kurumsal üç katmanlı ağı tasarla',summary:'Access, distribution ve core işlevlerini ayır; yedeklilik ve etki alanını incele.',nodes:[['CORE1','switch'],['DIST1','switch'],['ACC1','switch'],['PC1','pc']],links:[['CORE1','Gi0/1','DIST1','Gi0/1'],['DIST1','Gi0/2','ACC1','Gi0/1'],['ACC1','Gi0/2','PC1','Eth1'],['CORE1','Gi0/2','DIST1','Gi0/2']],configs:[['CORE1','Katman görevi','Core · hızlı omurga','Dağıtım katmanları arasında taşıma'],['DIST1','Katman görevi','Distribution · politika ve yönlendirme','Access ile core arasında sınır'],['ACC1','Katman görevi','Access · uç cihaz bağlantısı','İstemciler switch’e burada bağlanır'],['CORE1 ↔ DIST1','Yedeklilik','İki ayrı uplink','Tek link/cihaz arızasının etkisini azalt']]},
+ {id:'ccnp-2',level:'CCNP',title:'STP ve EtherChannel yedekliliğini kur',summary:'Yedekli Layer 2 bağlantıda döngüyü önle; toplulaştırma hedefini doğrula.',nodes:[['SW1','switch'],['SW2','switch'],['PC1','pc']],links:[['SW1','Gi0/1','SW2','Gi0/1'],['SW1','Gi0/2','SW2','Gi0/2'],['SW1','Gi0/3','PC1','Eth1']],configs:[['SW1','STP rolü','Root bridge · VLAN 10','Root seçimini ve port durumlarını incele'],['SW1 Gi0/1 + Gi0/2 ↔ SW2','EtherChannel','LACP · Port-channel 1','İki uçta aynı üyeler ve uyumlu ayar'],['SW1 Gi0/3','Uç portu','Access · VLAN 10','PC portunda trunk kullanma']]},
+ {id:'ccnp-3',level:'CCNP',title:'OSPF ile şube ağlarını yönlendir',summary:'Merkez ve şube LAN’larını OSPF komşuluğu ve doğru ağ duyurularıyla bağla.',nodes:[['R1','router'],['R2','router'],['PC1','pc'],['PC2','pc']],links:[['PC1','Eth1','R1','LAN1'],['R1','LAN2','R2','LAN1'],['R2','LAN2','PC2','Eth1']],configs:[['R1','OSPF router ID','1.1.1.1','Benzersiz router ID'],['R2','OSPF router ID','2.2.2.2','Komşudan farklı router ID'],['R1 ↔ R2','OSPF area','Area 0','Komşu arayüzlerde ortak area'],['R1','Duyurulacak LAN','192.168.10.0/24','Merkez LAN prefix’i'],['R2','Duyurulacak LAN','192.168.20.0/24','Şube LAN prefix’i']]},
+ {id:'ccnp-4',level:'CCNP',title:'Ses trafiği ve SD-WAN yolunu planla',summary:'Ofis uçlarını bağla, ses VLAN’ını ayır ve gecikmeye duyarlı trafiğe öncelik tanımla.',nodes:[['R1','router'],['SW1','switch'],['AP1','ap'],['PC1','pc'],['PHONE1','phone']],links:[['R1','LAN1','SW1','Gi0/1'],['SW1','Gi0/2','AP1','Eth1'],['SW1','Gi0/3','PC1','Eth1'],['SW1','Gi0/4','PHONE1','Eth1']],configs:[['SW1 Gi0/4','Voice VLAN','20','Ses uçları için ayrılmış VLAN'],['SW1','QoS sınıfı','Voice · DSCP EF · yüksek öncelik','Ses paketleri için sınıflandırma ve öncelik'],['R1','WAN politika yolu','SD-WAN · SLA’ya göre yol seçimi','Gecikme/kayıp ölçümüne göre tünel yolu']]},
+ {id:'ccnp-5',level:'CCNP',title:'Ağ izleme ve otomasyon akışını kur',summary:'Cihaz telemetrisini merkezi sunucuya gönder; tekrarlı ayarı otomasyonla uygula.',nodes:[['R1','router'],['SW1','switch'],['NMS1','server']],links:[['R1','LAN1','SW1','Gi0/1'],['SW1','Gi0/2','NMS1','Eth1']],configs:[['NMS1','Syslog hedefi','192.168.50.10','Merkezi log sunucusu IP’si'],['SW1','SNMPv3','Etkin · kimlik doğrulama ve gizlilik','Güvenli izleme kullanıcısı/kimliği'],['R1','Otomasyon arayüzü','HTTPS API · yetkili kullanıcı','Yalnız gerekli rol ve erişim kaynağı'],['R1','İzlenecek ölçüm','Port durumu, hata sayacı, CPU','Arıza belirtisi ve kanıtı eşleştir']]}
+];
 const learningProgressKey='dts-network-learning-progress-v1';
 function readLearningProgress(){try{const value=JSON.parse(localStorage.getItem(learningProgressKey)||'{}');return {done:Array.isArray(value.done)?value.done:[],passed:Array.isArray(value.passed)?value.passed:[],attempted:Array.isArray(value.attempted)?value.attempted:[],steps:value.steps&&typeof value.steps==='object'?value.steps:{},last:typeof value.last==='string'?value.last:''}}catch{return {done:[],passed:[],attempted:[],steps:{},last:''}}}
 function saveLearningProgress(value){try{localStorage.setItem(learningProgressKey,JSON.stringify(value))}catch{}}
+const learningLabsKey='dts-network-interactive-labs-v1';
+const labKindNames={router:'Router',switch:'Switch',pc:'Bilgisayar',server:'Sunucu',ap:'Erişim noktası',phone:'IP telefon',printer:'Yazıcı'};
+function labPorts(kind){if(kind==='router')return ['WAN','LAN1','LAN2','LAN3'];if(kind==='switch')return Array.from({length:8},(_,i)=>'Gi0/'+(i+1));return ['Eth1','Eth2']}
+function readLabState(id){try{const all=JSON.parse(localStorage.getItem(learningLabsKey)||'{}'),saved=all[id]||{};return {nodes:Array.isArray(saved.nodes)?saved.nodes:[],links:Array.isArray(saved.links)?saved.links:[],config:saved.config&&typeof saved.config==='object'?saved.config:{}}}catch{return {nodes:[],links:[],config:{}}}}
+function saveLabState(){try{const all=JSON.parse(localStorage.getItem(learningLabsKey)||'{}');all[activeLearningLab]=activeLearningLabState;localStorage.setItem(learningLabsKey,JSON.stringify(all))}catch{}}
+function labNodeText(node){return node[0]+' · '+(labKindNames[node[1]]||node[1])}
+function labLinkDone(actual,expected){return actual.some(l=>(l.a===expected[0]&&l.ap===expected[1]&&l.b===expected[2]&&l.bp===expected[3])||(l.a===expected[2]&&l.ap===expected[3]&&l.b===expected[0]&&l.bp===expected[1]))}
+function labReferenceSvg(spec,student){
+ const coords=[[24,105],[160,105],[310,34],[425,105],[310,190],[24,25]],items=student?spec.nodes.filter(n=>activeLearningLabState.nodes.includes(n[0])):spec.nodes,edges=student?activeLearningLabState.links:spec.links;
+ const nodePositions={};items.forEach((n,i)=>nodePositions[n[0]]=coords[i]||[24+(i%3)*165,25+Math.floor(i/3)*95]);
+ const wires=edges.map(l=>{const [a,ap,b,bp]=student?[l.a,l.ap,l.b,l.bp]:l;const p1=nodePositions[a],p2=nodePositions[b];if(!p1||!p2)return '';const x1=p1[0]+52,y1=p1[1]+28,x2=p2[0]+52,y2=p2[1]+28;return '<g><path d="M'+x1+' '+y1+' L'+x2+' '+y2+'" class="lab-wire"/><text x="'+((x1+x2)/2)+'" y="'+((y1+y2)/2-5)+'" class="lab-wire-label">'+esc(ap)+' ↔ '+esc(bp)+' · Cat6 UTP</text></g>'}).join('');
+ const boxes=items.map(n=>{const pos=nodePositions[n[0]],kind=n[1],name=student?n[0]:n[0],kindText=labKindNames[kind]||kind,settings=student?learningLabSpecs.find(x=>x.id===activeLearningLab).configs.map((x,i)=>({x,i})).filter(q=>q.x[0]===n[0]&&activeLearningLabState.config[q.i]).map(q=>q.x[2]):[];return '<g><rect class="lab-device lab-'+esc(kind)+'" x="'+pos[0]+'" y="'+pos[1]+'" width="104" height="56" rx="7"/><text class="lab-device-name" x="'+(pos[0]+8)+'" y="'+(pos[1]+19)+'">'+esc(name)+'</text><text class="lab-device-type" x="'+(pos[0]+8)+'" y="'+(pos[1]+34)+'">'+esc(kindText)+'</text><text class="lab-device-ip" x="'+(pos[0]+8)+'" y="'+(pos[1]+48)+'">'+esc(settings[0]||'')+'</text></g>'}).join('');
+ return '<svg class="network-learning-topology" viewBox="0 0 550 270" role="img" aria-label="'+(student?'Öğrenci uygulama topolojisi':'Önceden kurulmuş çalışan örnek')+'">'+wires+boxes+'</svg>';
+}
+function labPhase(spec,state){
+ if(spec.nodes.some(n=>!state.nodes.includes(n[0])))return 'devices';
+ if(spec.links.some(l=>!labLinkDone(state.links,l)))return 'links';
+ if(spec.configs.some((_,i)=>!state.config[i]))return 'settings';
+ return 'done';
+}
+function openLearningLab(id){
+ const spec=learningLabSpecs.find(x=>x.id===id);if(!spec||!learningLabPage||!learningLabBody)return;
+ activeLearningLab=id;activeLearningLabState=readLabState(id);activeLearningLabMessage='';learningPage.hidden=true;learningLabPage.hidden=false;renderLearningLab();learningLabPage.scrollTop=0;
+}
+function closeLearningLab(){
+ if(!learningLabPage)return;learningLabPage.hidden=true;learningPage.hidden=false;const details=root.querySelector('[data-learning-lesson="'+activeLearningLab+'"]');if(details){details.open=true;details.scrollIntoView({behavior:'smooth',block:'center'})}updateLearningProgress();
+}
+function markLabTaskStepsDone(id){
+ const state=readLearningProgress();state.steps[id]=(learningTaskSteps[id]||[]).map(()=>true);if(!state.attempted.includes(id))state.attempted.push(id);state.last=id;saveLearningProgress(state);updateLearningProgress();
+}
+function renderLearningLab(){
+ const spec=learningLabSpecs.find(x=>x.id===activeLearningLab);if(!spec||!activeLearningLabState)return;
+ const state=activeLearningLabState,phase=labPhase(spec,state),doneNodes=spec.nodes.filter(n=>state.nodes.includes(n[0])).length,doneLinks=spec.links.filter(l=>labLinkDone(state.links,l)).length,doneConfigs=spec.configs.filter((_,i)=>state.config[i]).length;
+ const reference=labReferenceSvg(spec,false),student=labReferenceSvg(spec,true);
+ let step='';
+ if(phase==='devices'){
+  const next=spec.nodes.find(n=>!state.nodes.includes(n[0]));step='<div class="learning-lab-step"><small>ADIM 1 · CİHAZLARI YERLEŞTİR</small><h3>'+esc(labNodeText(next))+' ekle</h3><p>Örnek topolojideki bu cihazı çalışma alanına ekle. Cihaz sayısı tamamlanınca bağlantı adımına geçeceğiz.</p><button type="button" class="learning-lab-primary" data-lab-add>＋ '+esc(labNodeText(next))+' ekle</button></div>';
+ }else if(phase==='links'){
+  const target=spec.links.find(l=>!labLinkDone(state.links,l)),[a,ap,b,bp]=target,options=state.nodes.map(id=>'<option value="'+esc(id)+'">'+esc(id)+'</option>').join(''),ports=['Gi0/1','Gi0/2','Gi0/3','Gi0/4','Gi0/5','Gi0/6','Gi0/7','Gi0/8','LAN1','LAN2','LAN3','WAN','Eth1','Eth2'].map(p=>'<option value="'+esc(p)+'">'+esc(p)+'</option>').join('');
+  step='<div class="learning-lab-step"><small>ADIM 2 · PORTLARI BAĞLA · '+(doneLinks+1)+'/'+spec.links.length+'</small><h3>'+esc(a)+' '+esc(ap)+' ↔ '+esc(b)+' '+esc(bp)+'</h3><p>Örnekteki iki ucu aynı port sırasıyla seç ve Cat6 UTP kablosunu oluştur.</p><div class="learning-lab-connect"><label>Uç A<select data-lab-a><option value="">Cihaz seç</option>'+options+'</select></label><label>Port A<select data-lab-ap><option value="">Port seç</option>'+ports+'</select></label><span>↔</span><label>Uç B<select data-lab-b><option value="">Cihaz seç</option>'+options+'</select></label><label>Port B<select data-lab-bp><option value="">Port seç</option>'+ports+'</select></label></div><label class="learning-lab-cable">Kablo türü<select data-lab-cable><option>Cat5e UTP</option><option selected>Cat6 UTP</option><option>Fiber optik (SFP)</option></select></label><button type="button" class="learning-lab-primary" data-lab-connect>Bağlantıyı oluştur</button></div>';
+ }else if(phase==='settings'){
+  const index=spec.configs.findIndex((_,i)=>!state.config[i]),config=spec.configs[index];step='<div class="learning-lab-step"><small>ADIM 3 · CİHAZI YAPILANDIR · '+(doneConfigs+1)+'/'+spec.configs.length+'</small><h3>'+esc(config[0])+' · '+esc(config[1])+'</h3><p>'+esc(config[3])+'. Bu ayarı örnekte gösterilen değerle gir.</p><label>Yapılandırma değeri<input type="text" data-lab-value autocomplete="off" spellcheck="false" placeholder="Değeri yaz"></label><p class="learning-lab-instruction">Örnekteki ayar: <b>'+esc(config[2])+'</b></p><button type="button" class="learning-lab-primary" data-lab-config>Uygula ve kontrol et</button></div>';
+ }else step='<div class="learning-lab-step is-complete"><small>UYGULAMA TAMAMLANDI</small><h3>Topoloji çalışmaya hazır.</h3><p>Cihazları ekledin, bağlantı uçlarını seçtin ve istenen ayarları uyguladın. İstersen laboratuvarı sıfırlayıp yeniden kur.</p><button type="button" class="learning-lab-primary" data-lab-reset>Baştan tekrar et</button></div>';
+ const configRows=spec.configs.map(x=>'<li><b>'+esc(x[0])+' · '+esc(x[1])+':</b> '+esc(x[2])+'</li>').join('');
+ const currentStep=phase==='devices'?1:phase==='links'?2:phase==='settings'?3:4;
+ learningLabPage.querySelector('#networkLessonLabTitle').textContent=spec.level+' · '+spec.title;
+ learningLabBody.innerHTML='<div class="learning-lab-intro"><span>'+esc(spec.level)+' UYGULAMALI DERS</span><h2>'+esc(spec.title)+'</h2><p>'+esc(spec.summary)+' Üstte çalışan örneği incele, altta aynı ağı sırayla kur.</p></div><div class="learning-lab-columns"><article class="learning-lab-reference"><header><span>ÖRNEK</span><h3>Önceden kurulmuş çalışan ağ</h3></header><p>Cihazlar, port bağlantıları ve hedef ayarlar hazır. Bunu referans al.</p>'+reference+'<details><summary>Örnekteki ayarları gör</summary><ul>'+configRows+'</ul></details></article><article class="learning-lab-practice"><header><span>SIRA SENDE</span><h3>Aynı ağı adım adım kur</h3></header><div class="learning-lab-progress"><span class="'+(currentStep>=1?'active':'')+'">1 Cihazlar</span><span class="'+(currentStep>=2?'active':'')+'">2 Bağlantılar</span><span class="'+(currentStep>=3?'active':'')+'">3 Ayarlar</span></div><p class="learning-lab-count">Cihaz '+doneNodes+'/'+spec.nodes.length+' · bağlantı '+doneLinks+'/'+spec.links.length+' · ayar '+doneConfigs+'/'+spec.configs.length+'</p>'+student+step+(activeLearningLabMessage?'<div class="learning-lab-feedback" role="status">'+esc(activeLearningLabMessage)+'</div>':'')+'</article></div>';
+}
+function addLearningLabDevice(){
+ const spec=learningLabSpecs.find(x=>x.id===activeLearningLab),next=spec?.nodes.find(n=>!activeLearningLabState.nodes.includes(n[0]));if(!next)return;
+ activeLearningLabState.nodes.push(next[0]);activeLearningLabMessage=next[0]+' · '+labKindNames[next[1]]+' eklendi.';saveLabState();renderLearningLab();
+}
+function connectLearningLab(){
+ const spec=learningLabSpecs.find(x=>x.id===activeLearningLab),target=spec?.links.find(l=>!labLinkDone(activeLearningLabState.links,l));if(!target)return;
+ const a=root.querySelector('[data-lab-a]')?.value,ap=root.querySelector('[data-lab-ap]')?.value,b=root.querySelector('[data-lab-b]')?.value,bp=root.querySelector('[data-lab-bp]')?.value,cable=root.querySelector('[data-lab-cable]')?.value,[ea,eap,eb,ebp]=target;
+ if(!a||!ap||!b||!bp){activeLearningLabMessage='İki cihazı, iki portu ve kabloyu seç.';renderLearningLab();return}
+ const right=(a===ea&&ap===eap&&b===eb&&bp===ebp)||(a===eb&&ap===ebp&&b===ea&&bp===eap);
+ if(!right||cable!=='Cat6 UTP'){activeLearningLabMessage='Bağlantı örnekle uyuşmadı. Doğru uçlar: '+ea+' '+eap+' ↔ '+eb+' '+ebp+' · Cat6 UTP.';renderLearningLab();return}
+ activeLearningLabState.links.push({a,ap,b,bp,cable});activeLearningLabMessage='Doğru bağlantı. Bir sonraki port bağlantısına geç.';saveLabState();renderLearningLab();
+}
+function configureLearningLab(){
+ const spec=learningLabSpecs.find(x=>x.id===activeLearningLab),index=spec?.configs.findIndex((_,i)=>!activeLearningLabState.config[i]);if(index===undefined||index<0)return;
+ const config=spec.configs[index],value=(root.querySelector('[data-lab-value]')?.value||'').trim().toLowerCase();
+ if(!value){activeLearningLabMessage='Yapılandırma değerini gir.';renderLearningLab();return}
+ if(value!==config[2].trim().toLowerCase()){activeLearningLabMessage='Bu değer doğru değil. İstenen hedef: '+config[0]+' · '+config[1]+'. Örneği tekrar inceleyip düzelt.';renderLearningLab();return}
+ activeLearningLabState.config[index]=true;activeLearningLabMessage='Ayar doğru uygulandı.';saveLabState();
+ if(labPhase(spec,activeLearningLabState)==='done'){activeLearningLabMessage='Tüm cihazlar, bağlantılar ve ayarlar doğru. Bu dersin uygulama adımları tamamlandı.';markLabTaskStepsDone(activeLearningLab)}
+ renderLearningLab();
+}
+function resetLearningLab(){
+ if(!activeLearningLab)return;activeLearningLabState={nodes:[],links:[],config:{}};activeLearningLabMessage='Laboratuvar sıfırlandı. İlk cihazı ekleyerek başla.';saveLabState();renderLearningLab();
+}
 function initializeLearning(){
  const levels=[...root.querySelectorAll('#networkLearning .network-learning-level')];
  levels.forEach((level,index)=>{
@@ -463,7 +564,7 @@ function initializeLearning(){
    data.options.forEach((option,n)=>{const label=root.createElement('label'),input=root.createElement('input');input.type='radio';input.name='quiz-'+data.id;input.value=String(n);label.append(input,root.createTextNode(option));quiz.append(label)});
    const taskBox=root.createElement('div');taskBox.className='network-learning-step-list';const taskTitle=root.createElement('b');taskTitle.textContent='Görevi adım adım yap';taskBox.append(taskTitle);
    (learningTaskSteps[data.id]||[]).forEach((step,index)=>{const label=root.createElement('label'),input=root.createElement('input');input.type='checkbox';input.dataset.learningTaskStep=data.id;input.dataset.stepIndex=String(index);label.append(input,root.createTextNode(step));taskBox.append(label)});
-   quiz.before(taskBox);
+   quiz.before(taskBox);const labButton=root.createElement('button');labButton.type='button';labButton.className='network-learning-lab-open';labButton.dataset.learningLabOpen=data.id;labButton.textContent='Uygulama ekranını aç · örneği gör, ağı kur →';quiz.before(labButton);
    const controls=root.createElement('div');controls.className='network-learning-actions';
    const check=root.createElement('button');check.type='button';check.dataset.learningCheck=data.id;check.textContent='Cevabı kontrol et';
    const complete=root.createElement('button');complete.type='button';complete.dataset.learningComplete=data.id;complete.textContent='Dersi tamamladım';complete.disabled=true;
