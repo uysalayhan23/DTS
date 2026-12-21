@@ -257,7 +257,7 @@ function showLearning(){
  if(!learningPage)return;if(learningLabPage)learningLabPage.hidden=true;root.body.classList.add('dashboard-open');homeParts.forEach(sel=>{const el=dashboard.querySelector(sel);if(el)el.hidden=true});page.hidden=true;learningPage.hidden=false;dashboard.scrollTop=0;
 }
 function hideLearning(){
- dialogOpen=false;if(learningLabPage)learningLabPage.hidden=true;if(learningPage)learningPage.hidden=true;if(page){page.classList.remove('dialog-open');page.hidden=true}homeParts.forEach(sel=>{const el=dashboard.querySelector(sel);if(el)el.hidden=false});dashboard.hidden=false;dashboard.scrollTop=0;root.body.classList.remove('dashboard-open');window.DTSStudio?.renderProjects?.();window.scrollTo(0,0);root.documentElement.scrollTop=0;root.body.scrollTop=0;
+ dialogOpen=false;if(learningLabPage)learningLabPage.hidden=true;if(learningPage)learningPage.hidden=true;if(page){page.classList.remove('dialog-open');page.hidden=true}homeParts.forEach(sel=>{const el=dashboard.querySelector(sel);if(el)el.hidden=false});dashboard.hidden=false;dashboard.scrollTop=0;root.body.classList.remove('dashboard-open');window.scrollTo(0,0);root.documentElement.scrollTop=0;root.body.scrollTop=0;
 }
 function show(){
  if(learningLabPage)learningLabPage.hidden=true;if(learningPage)learningPage.hidden=true;root.body.classList.add('dashboard-open');homeParts.forEach(sel=>{const el=dashboard.querySelector(sel);if(el)el.hidden=true});page.hidden=false;dashboard.scrollTop=0;render();
@@ -552,10 +552,15 @@ function configureLearningLab(){
 function resetLearningLab(){
  if(!activeLearningLab)return;activeLearningLabState={nodes:[],links:[],config:{}};activeLearningLabMessage='Laboratuvar sıfırlandı. İlk cihazı ekleyerek başla.';saveLabState();renderLearningLab();
 }
+function returnFromLearning(){
+ hideLearning();
+ const restore=()=>{dashboard.hidden=false;homeParts.forEach(sel=>{const el=dashboard.querySelector(sel);if(el)el.hidden=false});window.scrollTo(0,0);root.documentElement.scrollTop=0;root.body.scrollTop=0};
+ if(typeof window.DTSStudio?.home==='function')Promise.resolve(window.DTSStudio.home()).catch(()=>{}).finally(restore);else restore();
+}
 function installLearningNavigation(){
  const handler=e=>{const target=e.target.closest?.('[data-learning-back],[data-lab-back],[data-learning-lab-open],[data-lab-reset],[data-lab-add],[data-lab-connect],[data-lab-config],[data-open-network]');if(!target)return;
  e.preventDefault();e.stopImmediatePropagation();
- if(target.matches('[data-learning-back]')){hideLearning();return}
+ if(target.matches('[data-learning-back]')){returnFromLearning();return}
  if(target.matches('[data-lab-back]')){closeLearningLab();return}
  if(target.matches('[data-learning-lab-open]')){openLearningLab(target.dataset.learningLabOpen);return}
  if(target.matches('[data-lab-reset]')){resetLearningLab();return}
