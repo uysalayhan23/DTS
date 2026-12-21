@@ -31,6 +31,10 @@ findstr /C:"arduino-card" "%INDEX%" >nul 2>&1 || goto :stale_package
 findstr /C:"tutorial-card" "%INDEX%" >nul 2>&1 || goto :stale_package
 if not exist "%ROOT%dist\studio.js" goto :stale_package
 findstr /C:"window.DTSStudio" "%ROOT%dist\studio.js" >nul 2>&1 || goto :stale_package
+if not exist "%ROOT%dist\app.js" goto :stale_package
+if not exist "%ROOT%dist\workspaces.js" goto :stale_package
+if not exist "%ROOT%dist\project-store.js" goto :stale_package
+if not exist "%ROOT%dist\safety.js" goto :stale_package
 
 rem Tani/smoke modu: tarayici acmadan tum paket on-kontrollerinin gectigini kanitlar.
 if /I "%DTS_LAUNCHER_TEST%"=="1" (
@@ -134,7 +138,8 @@ goto :launch_error
 
 :stale_package
 echo.
-echo HATA: Bu klasor guncel v1.19.20 dashboardu degil veya paket dosyalari karisik.
+echo HATA: Bu klasorde guncel dashboard icin gerekli uygulama modullerinden biri eksik.
+echo dist\app.js, workspaces.js, project-store.js ve safety.js dosyalarini kontrol edin.
 echo Lutfen ZIP arsivini yeni ve bos bir klasore Tumunu ayikla secenegiyle cikarin.
 echo.
 pause

@@ -23,7 +23,13 @@
     host.prepend(box);
   }
   if(!dashboardReady){startupFault('Beş onaylı dashboard bölümünden biri eksik. ZIP paketini yeniden çıkarın.');return}
-  if(!E||!W||!Projects||!window.DTSSafety){startupFault('Gerekli uygulama modüllerinden biri yüklenemedi. Paket eski, eksik veya karışmış olabilir.');return}
+  const missingModules=[
+    !E&&'dist/app.js → DTSEditor',
+    !W&&'dist/workspaces.js → DTSWorkspaces',
+    !Projects&&'dist/project-store.js → DTSProjects',
+    !window.DTSSafety&&'dist/safety.js → DTSSafety'
+  ].filter(Boolean);
+  if(missingModules.length){startupFault('Yüklenemeyen uygulama modülü: '+missingModules.join(', ')+'. Dosyalar eksik ya da farklı paketlerden karışmış olabilir. ZIP’i yeni ve boş bir klasöre tamamen çıkarıp aynı klasördeki BASLAT.bat ile açın.');return}
   const store=Projects.create(),safety=window.DTSSafety.create({document,storage:localStorage});
   const projectRequests=window.DTSDashboardOpenRequests?.create?.();
   if(!projectRequests){startupFault('Dashboard proje seçim denetleyicisi yüklenemedi.');return}

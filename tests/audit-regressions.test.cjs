@@ -76,6 +76,7 @@ test('auxiliary contact uses the current DTS assembly module and follows parent 
 test('index HTML has no literal newline text and points at the fresh fix scripts',()=>{
   const html=fs.readFileSync(path.join(__dirname,'../dist/index.html'),'utf8');
   assert.doesNotMatch(html,/\\n\s*<script/);
-  for(const file of ['project-store','library','sensors','conductors','physical-metadata','panel-wiring','app','panel-editor','studio'])
+  for(const file of ['project-store','library','sensors','conductors','physical-metadata','panel-wiring','app','panel-editor'])
     assert.match(html,new RegExp(file+'\\.js\\?rev=20261221-dts-audit-fix1'));
+  assert.match(html,/studio\.js\?rev=20261221-startup-module-diagnostic1/);
 });
