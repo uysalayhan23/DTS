@@ -373,8 +373,9 @@ function report(){
  }catch(e){status.textContent='Ağ raporu oluşturulamadı: '+e.message}
 }
 function csv(){const rows=[['Cihaz','Tür','Görev','IP','Alt ağ maskesi','Ağ geçidi','Port sayısı','Not'],...devices.map(d=>[d.name,kinds[d.kind]?.[0],d.role,d.ip,d.mask,d.gateway,d.ports,d.note])];const text=rows.map(r=>r.map(v=>'"'+String(v??'').replaceAll('"','""')+'"').join(';')).join('\\r\\n');const a=root.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+text],{type:'text/csv;charset=utf-8'}));a.download='network-plani.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+root.addEventListener('toggle',e=>{const lesson=e.target.closest?.('details[data-learning-lesson]');if(lesson?.open){const state=readLearningProgress();state.last=lesson.dataset.learningLesson;saveLearningProgress(state);updateLearningProgress()}},true);
 root.addEventListener('change',e=>{if(e.target.matches('[data-wizard-from],[data-wizard-to]'))updateWizard();if(e.target.matches('[data-wizard-cable]')){const a=devices.find(d=>d.id===root.querySelector('[data-wizard-from]').value),b=devices.find(d=>d.id===root.querySelector('[data-wizard-to]').value);root.querySelector('#networkWizardTip').textContent=cableTip(e.target.value,a,b)}});
-root.addEventListener('change',e=>{if(e.target.matches('[data-learning-task-check]'))toggleLearningTask(e.target.dataset.learningTaskCheck,e.target.checked)});
+root.addEventListener('change',e=>{if(e.target.matches('[data-learning-task-step]'))toggleLearningStep(e.target.dataset.learningTaskStep,Number(e.target.dataset.stepIndex),e.target.checked)});
 root.addEventListener('click',e=>{
  const check=e.target.closest('[data-learning-check]');if(check){checkLearningAnswer(check.dataset.learningCheck);return}
  const complete=e.target.closest('[data-learning-complete]');if(complete){toggleLearningComplete(complete.dataset.learningComplete);return}
@@ -382,6 +383,7 @@ root.addEventListener('click',e=>{
 root.addEventListener('click',e=>{
  const planner=root.querySelector('#networkIpPlanner'),plannerButton=root.querySelector('[data-network-ip-planner]');if(planner&&!planner.hidden&&!e.target.closest('.network-ip-planner-wrap')){planner.hidden=true;plannerButton?.setAttribute('aria-expanded','false')}
  if(e.target.closest('[data-wizard-close]')||e.target.id==='networkConnectionWizard'){root.querySelector('#networkConnectionWizard').hidden=true;return}
+ if(e.target.closest('[data-learning-resume]')){resumeLearning();return}
  if(e.target.closest('[data-network-wizard-open]')){openConnectionWizard();return}
  if(e.target.closest('[data-wizard-create]')){createWizardLink();return}
  if(e.target.closest('[data-network-plan-close]')){if(planner)planner.hidden=true;plannerButton?.setAttribute('aria-expanded','false');return}
@@ -432,8 +434,21 @@ const learningLessons=[
  {id:'ccnp-4',level:'CCNP',question:'QoS politikasının amacı nedir?',options:['Trafiği sınıflandırıp önemli akışlara öncelik vermek','IP adreslerini otomatik silmek','VLAN’ları tek ağa birleştirmek'],answer:0,why:'QoS ses ve video gibi gecikmeye duyarlı trafiğin davranışını yönetmeye yardımcı olur.'},
  {id:'ccnp-5',level:'CCNP',question:'Ağ otomasyonunda API ve veri modeli ne sağlar?',options:['Tekrarlanan yapılandırma ve denetim işlerini tutarlı biçimde yürütmek','Kablo portlarını fiziksel olarak çoğaltmak','Her cihazı internete açık hale getirmek'],answer:0,why:'API ve standart veri modelleri ağ ayarlarını programlı ve tekrarlanabilir şekilde yönetmeyi sağlar.'}
 ];
+const learningTaskSteps={
+ 'ccna-1':['Router, switch, iki PC ve yazıcıyı çalışma planına ekle.','PC ve yazıcıları switch’e bağla.','Router’ın LAN portunu ve varsayılan gateway görevini not et.'],
+ 'ccna-2':['192.168.10.0/24 ağını ve kullanılabilir host aralığını yaz.','Router, switch yönetimi ve iki istemciye farklı IP’ler seç.','Her cihazın maskesini ve gateway değerini kontrol et.'],
+ 'ccna-3':['Ofis ve yönetim için iki VLAN ID belirle.','PC portlarını doğru Access VLAN’a ata.','Switchler arası bağlantının iki ucunda Trunk ve izinli VLAN’ları eşleştir.'],
+ 'ccna-4':['İki ayrı IP alt ağı ve her biri için gateway belirle.','Ağları router’ın LAN arayüzlerine yerleştir.','Bir ağdan diğerine giden paketin izleyeceği yolu çiz.'],
+ 'ccna-5':['DHCP havuzunu ağ ve gateway adreslerini dışarıda bırakarak planla.','İstemci ve DNS sunucusu ayarlarını belirle.','Misafir ağının erişmesi gereken ve engellenecek hedefleri listele.'],
+ 'ccna-6':['Önce kablo, port ve link durumunu kontrol et.','IP, subnet ve gateway değerlerini karşılaştır.','IP erişimi varsa DNS çözümlemesini ayrıca kontrol et.'],
+ 'ccnp-1':['Erişim, dağıtım ve çekirdek katmanlarını çiz.','Dağıtım/çekirdek katmanında yedekli bağlantıları göster.','Tek cihaz arızasında hangi kullanıcıların etkileneceğini işaretle.'],
+ 'ccnp-2':['Switchler arasında iki fiziksel uplink planla.','STP’nin döngüyü önlemek için hangi yolu bloklayacağını belirle.','Uygun noktada LACP EtherChannel kullanımını değerlendir.'],
+ 'ccnp-3':['Merkez ve şube için farklı subnetler belirle.','Router’lar arasında OSPF komşuluğu ve duyurulacak ağları yaz.','Bir link kesildiğinde beklenen alternatif yolu takip et.'],
+ 'ccnp-4':['Ses, video ve dosya akışlarını sınıflandır.','Gecikmeye duyarlı trafiğe öncelik verilecek politikayı tasarla.','Şube-merkez trafiği için VPN/SD-WAN yolunu ve güvenlik sınırını işaretle.'],
+ 'ccnp-5':['İzlenecek arayüz, hata ve erişim olaylarını seç.','Syslog/SNMP veya akış telemetrisiyle hangi kanıtı alacağını belirt.','Tekrarlanan yapılandırma adımı için API/otomasyon girdisini tasarla.']
+};
 const learningProgressKey='dts-network-learning-progress-v1';
-function readLearningProgress(){try{const value=JSON.parse(localStorage.getItem(learningProgressKey)||'{}');return {done:Array.isArray(value.done)?value.done:[],passed:Array.isArray(value.passed)?value.passed:[],attempted:Array.isArray(value.attempted)?value.attempted:[]}}catch{return {done:[],passed:[],attempted:[]}}}
+function readLearningProgress(){try{const value=JSON.parse(localStorage.getItem(learningProgressKey)||'{}');return {done:Array.isArray(value.done)?value.done:[],passed:Array.isArray(value.passed)?value.passed:[],attempted:Array.isArray(value.attempted)?value.attempted:[],steps:value.steps&&typeof value.steps==='object'?value.steps:{},last:typeof value.last==='string'?value.last:''}}catch{return {done:[],passed:[],attempted:[],steps:{},last:''}}}
 function saveLearningProgress(value){try{localStorage.setItem(learningProgressKey,JSON.stringify(value))}catch{}}
 function initializeLearning(){
  const levels=[...root.querySelectorAll('#networkLearning .network-learning-level')];
@@ -446,7 +461,9 @@ function initializeLearning(){
    const title=root.createElement('b');title.textContent='Mini kontrol';quiz.append(title);
    const question=root.createElement('p');question.textContent=data.question;quiz.append(question);
    data.options.forEach((option,n)=>{const label=root.createElement('label'),input=root.createElement('input');input.type='radio';input.name='quiz-'+data.id;input.value=String(n);label.append(input,root.createTextNode(option));quiz.append(label)});
-   const taskLabel=root.createElement('label');taskLabel.className='network-learning-task-check';const taskInput=root.createElement('input');taskInput.type='checkbox';taskInput.dataset.learningTaskCheck=data.id;taskLabel.append(taskInput,root.createTextNode('Uygulama görevini denedim'));quiz.append(taskLabel);
+   const taskBox=root.createElement('div');taskBox.className='network-learning-step-list';const taskTitle=root.createElement('b');taskTitle.textContent='Görevi adım adım yap';taskBox.append(taskTitle);
+   (learningTaskSteps[data.id]||[]).forEach((step,index)=>{const label=root.createElement('label'),input=root.createElement('input');input.type='checkbox';input.dataset.learningTaskStep=data.id;input.dataset.stepIndex=String(index);label.append(input,root.createTextNode(step));taskBox.append(label)});
+   quiz.before(taskBox);
    const controls=root.createElement('div');controls.className='network-learning-actions';
    const check=root.createElement('button');check.type='button';check.dataset.learningCheck=data.id;check.textContent='Cevabı kontrol et';
    const complete=root.createElement('button');complete.type='button';complete.dataset.learningComplete=data.id;complete.textContent='Dersi tamamladım';complete.disabled=true;
@@ -465,7 +482,12 @@ function updateLearningProgress(){
   if(label)label.textContent=done+'/'+ids.length+' tamamlandı · '+passed+'/'+ids.length+' mini kontrol';
  });
  const overall=root.querySelector('#networkLearningOverall'),completed=learningLessons.filter(x=>state.done.includes(x.id)).length;if(overall)overall.textContent=completed+' / '+learningLessons.length+' ders tamamlandı';
- learningLessons.forEach(lesson=>{const complete=root.querySelector('[data-learning-complete="'+lesson.id+'"]'),feedback=root.querySelector('[data-learning-feedback="'+lesson.id+'"]');if(!complete)return;const done=state.done.includes(lesson.id),passed=state.passed.includes(lesson.id),attempted=state.attempted.includes(lesson.id),taskInput=root.querySelector('[data-learning-task-check="'+lesson.id+'"]');if(taskInput)taskInput.checked=attempted;complete.disabled=!(passed&&attempted);complete.textContent=done?'Tamamlandı ✓':!passed?'Mini kontrolü tamamla':!attempted?'Görevi dene':'Dersi tamamladım';complete.setAttribute('aria-pressed',String(done));if(feedback&&passed&&!feedback.textContent)feedback.textContent='Mini kontrol doğru. Görevi denediğini işaretleyince dersi tamamlayabilirsin.'});
+ const resume=root.querySelector('#networkLearningResume'),active=learningLessons.find(x=>x.id===state.last&&!state.done.includes(x.id))||learningLessons.find(x=>!state.done.includes(x.id))||learningLessons[0],activeSummary=root.querySelector('[data-learning-lesson="'+active.id+'"] summary');if(resume&&activeSummary)resume.textContent='Kaldığın derse devam et · '+activeSummary.textContent;
+ learningLessons.forEach(lesson=>{const complete=root.querySelector('[data-learning-complete="'+lesson.id+'"]'),feedback=root.querySelector('[data-learning-feedback="'+lesson.id+'"]');if(!complete)return;const done=state.done.includes(lesson.id),passed=state.passed.includes(lesson.id),attempted=state.attempted.includes(lesson.id),savedSteps=state.steps[lesson.id]||[];root.querySelectorAll('[data-learning-task-step="'+lesson.id+'"]').forEach(input=>{input.checked=savedSteps[Number(input.dataset.stepIndex)]===true||attempted});complete.disabled=!(passed&&attempted);complete.textContent=done?'Tamamlandı ✓':!passed?'Mini kontrolü tamamla':!attempted?'Görev adımlarını tamamla':'Dersi tamamladım';complete.setAttribute('aria-pressed',String(done));if(feedback&&passed&&!feedback.textContent)feedback.textContent='Mini kontrol doğru. Görevi denediğini işaretleyince dersi tamamlayabilirsin.'});
+}
+function resumeLearning(){
+ const state=readLearningProgress(),lesson=learningLessons.find(x=>x.id===state.last&&!state.done.includes(x.id))||learningLessons.find(x=>!state.done.includes(x.id))||learningLessons[0],target=root.querySelector('[data-learning-lesson="'+lesson.id+'"]');if(!target)return;
+ state.last=lesson.id;saveLearningProgress(state);target.open=true;updateLearningProgress();target.scrollIntoView({behavior:'smooth',block:'center'});target.querySelector('summary')?.focus();
 }
 function checkLearningAnswer(id){
  const lesson=learningLessons.find(x=>x.id===id),quiz=root.querySelector('[data-learning-quiz="'+id+'"]'),feedback=root.querySelector('[data-learning-feedback="'+id+'"]'),choice=quiz?.querySelector('input:checked');if(!lesson||!feedback)return;
@@ -475,7 +497,12 @@ function checkLearningAnswer(id){
  else{feedback.className='network-learning-feedback is-warning';feedback.textContent='Henüz değil. Doğru cevap: '+lesson.options[lesson.answer]+'. '+lesson.why}
  updateLearningProgress();
 }
-function toggleLearningTask(id,checked){const state=readLearningProgress();state.attempted=checked?[...new Set([...state.attempted,id])]:state.attempted.filter(x=>x!==id);if(!checked)state.done=state.done.filter(x=>x!==id);saveLearningProgress(state);updateLearningProgress()}
+function toggleLearningStep(id,index,checked){
+ const state=readLearningProgress(),items=[...(state.steps[id]||learningTaskSteps[id].map(()=>false))];items[index]=checked;state.steps[id]=items;
+ const complete=items.length===learningTaskSteps[id].length&&items.every(Boolean);
+ state.attempted=complete?[...new Set([...state.attempted,id])]:state.attempted.filter(x=>x!==id);
+ if(!complete)state.done=state.done.filter(x=>x!==id);saveLearningProgress(state);updateLearningProgress();
+}
 function toggleLearningComplete(id){
  const state=readLearningProgress();if(!state.passed.includes(id)||!state.attempted.includes(id))return;
  state.done=state.done.includes(id)?state.done.filter(x=>x!==id):[...state.done,id];saveLearningProgress(state);updateLearningProgress();
