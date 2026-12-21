@@ -257,7 +257,7 @@ function showLearning(){
  if(!learningPage)return;if(learningLabPage)learningLabPage.hidden=true;root.body.classList.add('dashboard-open');homeParts.forEach(sel=>{const el=dashboard.querySelector(sel);if(el)el.hidden=true});page.hidden=true;learningPage.hidden=false;dashboard.scrollTop=0;
 }
 function hideLearning(){
- if(!learningPage)return;if(learningLabPage)learningLabPage.hidden=true;learningPage.hidden=true;homeParts.forEach(sel=>{const el=dashboard.querySelector(sel);if(el)el.hidden=false});dashboard.scrollTop=0;root.body.classList.remove('dashboard-open');
+ dialogOpen=false;if(learningLabPage)learningLabPage.hidden=true;if(learningPage)learningPage.hidden=true;if(page){page.classList.remove('dialog-open');page.hidden=true}homeParts.forEach(sel=>{const el=dashboard.querySelector(sel);if(el)el.hidden=false});dashboard.hidden=false;dashboard.scrollTop=0;root.body.classList.remove('dashboard-open');window.DTSStudio?.renderProjects?.();
 }
 function show(){
  if(learningLabPage)learningLabPage.hidden=true;if(learningPage)learningPage.hidden=true;root.body.classList.add('dashboard-open');homeParts.forEach(sel=>{const el=dashboard.querySelector(sel);if(el)el.hidden=true});page.hidden=false;dashboard.scrollTop=0;render();
@@ -501,10 +501,10 @@ function labPhase(spec,state){
 }
 function openLearningLab(id){
  const spec=learningLabSpecs.find(x=>x.id===id);if(!spec||!learningLabPage||!learningLabBody)return;
- activeLearningLab=id;activeLearningLabState=readLabState(id);activeLearningLabMessage='';learningPage.hidden=true;learningLabPage.hidden=false;renderLearningLab();learningLabPage.scrollTop=0;
+ activeLearningLab=id;activeLearningLabState=readLabState(id);activeLearningLabMessage='';if(page){page.classList.remove('dialog-open');page.hidden=true}dashboard.hidden=false;learningPage.hidden=true;learningLabPage.hidden=false;root.body.classList.remove('dashboard-open');renderLearningLab();learningLabPage.scrollTop=0;
 }
 function closeLearningLab(){
- if(!learningLabPage)return;learningLabPage.hidden=true;learningPage.hidden=false;const details=root.querySelector('[data-learning-lesson="'+activeLearningLab+'"]');if(details){details.open=true;details.scrollIntoView({behavior:'smooth',block:'center'})}updateLearningProgress();
+ if(!learningLabPage)return;dialogOpen=false;if(page){page.classList.remove('dialog-open');page.hidden=true}learningLabPage.hidden=true;dashboard.hidden=false;learningPage.hidden=false;root.body.classList.remove('dashboard-open');const details=root.querySelector('[data-learning-lesson="'+activeLearningLab+'"]');if(details){details.open=true;details.scrollIntoView({behavior:'smooth',block:'center'})}updateLearningProgress();
 }
 function markLabTaskStepsDone(id){
  const state=readLearningProgress();state.steps[id]=(learningTaskSteps[id]||[]).map(()=>true);if(!state.attempted.includes(id))state.attempted.push(id);state.last=id;saveLearningProgress(state);updateLearningProgress();
@@ -551,6 +551,20 @@ function configureLearningLab(){
 function resetLearningLab(){
  if(!activeLearningLab)return;activeLearningLabState={nodes:[],links:[],config:{}};activeLearningLabMessage='Laboratuvar sıfırlandı. İlk cihazı ekleyerek başla.';saveLabState();renderLearningLab();
 }
+function installLearningNavigation(){
+ const handler=e=>{const target=e.target.closest?.('[data-learning-back],[data-lab-back],[data-learning-lab-open],[data-lab-reset],[data-lab-add],[data-lab-connect],[data-lab-config],[data-open-network]');if(!target)return;
+ e.preventDefault();e.stopImmediatePropagation();
+ if(target.matches('[data-learning-back]')){hideLearning();return}
+ if(target.matches('[data-lab-back]')){closeLearningLab();return}
+ if(target.matches('[data-learning-lab-open]')){openLearningLab(target.dataset.learningLabOpen);return}
+ if(target.matches('[data-lab-reset]')){resetLearningLab();return}
+ if(target.matches('[data-lab-add]')){addLearningLabDevice();return}
+ if(target.matches('[data-lab-connect]')){connectLearningLab();return}
+ if(target.matches('[data-lab-config]')){configureLearningLab();return}
+ if(target.matches('[data-open-network]')){hideLearning();show();return}
+ };
+ root.addEventListener('click',handler,true);
+}
 function initializeLearning(){
  const levels=[...root.querySelectorAll('#networkLearning .network-learning-level')];
  levels.forEach((level,index)=>{
@@ -564,7 +578,7 @@ function initializeLearning(){
    data.options.forEach((option,n)=>{const label=root.createElement('label'),input=root.createElement('input');input.type='radio';input.name='quiz-'+data.id;input.value=String(n);label.append(input,root.createTextNode(option));quiz.append(label)});
    const taskBox=root.createElement('div');taskBox.className='network-learning-step-list';const taskTitle=root.createElement('b');taskTitle.textContent='Görevi adım adım yap';taskBox.append(taskTitle);
    (learningTaskSteps[data.id]||[]).forEach((step,index)=>{const label=root.createElement('label'),input=root.createElement('input');input.type='checkbox';input.dataset.learningTaskStep=data.id;input.dataset.stepIndex=String(index);label.append(input,root.createTextNode(step));taskBox.append(label)});
-   quiz.before(taskBox);const labButton=root.createElement('button');labButton.type='button';labButton.className='network-learning-lab-open';labButton.dataset.learningLabOpen=data.id;labButton.textContent='Uygulama ekranını aç · örneği gör, ağı kur →';quiz.before(labButton);
+   quiz.before(taskBox);let labButton=lesson.querySelector('[data-learning-lab-open]');if(!labButton){labButton=root.createElement('button');labButton.type='button';labButton.className='network-learning-lab-open';labButton.dataset.learningLabOpen=data.id;labButton.textContent='Uygulama ekranını aç · örneği gör, ağı kur →';quiz.before(labButton)}else labButton.dataset.learningLabOpen=data.id;
    const controls=root.createElement('div');controls.className='network-learning-actions';
    const check=root.createElement('button');check.type='button';check.dataset.learningCheck=data.id;check.textContent='Cevabı kontrol et';
    const complete=root.createElement('button');complete.type='button';complete.dataset.learningComplete=data.id;complete.textContent='Dersi tamamladım';complete.disabled=true;
@@ -611,5 +625,6 @@ function toggleLearningComplete(id){
 
 window.DTSNetworkWorkshop={openProject:project=>{applyProject(project);return true},get isOpen(){return !page.hidden}};
 initializeLearning();
+installLearningNavigation();
 if(load())render();refreshHistoryButtons();
 })();
