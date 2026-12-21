@@ -412,7 +412,13 @@
       }
       if(n.freeColor){for(const w of n.wires){w.color=normalizeColor(w.color);w.role='FREE';w.freeColor=true;w.roleBound=false;w.size=project.colorSizes[w.color]||sizeLabel(w.size);w._lineConflict=false}for(const {c,p} of n.members)c._terminalLines[p.id]={role:'FREE',freeColor:true,color:n.wires[0].color,size:n.wires[0].size};continue}
       for(const w of n.wires)delete w.freeColor;
-      const role=[...n.roles][0]||project.colorRoles[n.color]||'CONTROL',color=chooseColor(project,role,n.color);
+      const role=[...n.roles][0]||project.colorRoles[n.color]||'CONTROL';
+      // Independent nets may share a generic role (such as SIGNAL) while using different cable colors.
+      // Keep a consistent existing net color; role preferences select colors for new or mixed-color nets.
+      const existingColors=new Set(n.wires.map(w=>normalizeColor(w.color)));
+      const existingColor=existingColors.size===1&&n.wires.every(w=>/^#[0-9a-f]{6}$/i.test(w.color||''))?[...existingColors][0]:null;
+      const color=existingColor&&(!project.colorLocks?.[existingColor]||project.colorLocks[existingColor]===role)
+        ?existingColor:chooseColor(project,role,n.color);
       bind(project,role,color);
       if(!project.colorSizes[color])project.colorSizes[color]=sizeLabel(n.wires.find(w=>w.size)?.size||1.5);
       const bound=!!n.anchors.length||n.wires.some(w=>w.roleBound);
