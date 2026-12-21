@@ -444,7 +444,7 @@
       const speed=g.querySelector('[data-label-key="speed"] text');if(speed)speed.textContent=c._active?(c._motorSpeed==='high'?'YÜKSEK DEVİR':'DÜŞÜK DEVİR'):'';
       const light=g.querySelector('.custom-lamp-color');if(light){light.setAttribute('opacity',c._active?'.85':'.28');light.setAttribute('style',c._active?'filter:drop-shadow(0 0 7px '+Components.deviceColor(c,d)+')':'')}
       const analog=g.querySelector('.analog-device'),analogMarkup=window.DTSDeviceBehavior.markup(c,d,appearance);if(analog)analog.outerHTML=analogMarkup;else if(analogMarkup)g.insertAdjacentHTML('beforeend',analogMarkup);
-      const target=g.querySelector('.sensor-environment'),targetMarkup=Sensors.markup(c,d);
+      const target=g.querySelector('.sensor-environment'),targetMarkup=d.laserDistanceSensor?'':Sensors.markup(c,d);
       if(target)target.outerHTML=targetMarkup;else if(targetMarkup)g.insertAdjacentHTML('beforeend',targetMarkup);
     }
     renderNotes();updateSensorReadout();updateWireFlowReadout();refreshEnergyPanel();refreshSceneAC();
