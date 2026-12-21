@@ -24,6 +24,23 @@ test('startup diagnostics name every required application module and global',()=
   assert.doesNotMatch(studio,/Gerekli uygulama modüllerinden biri yüklenemedi\./);
 });
 
+test('dashboard keeps project, starter-example, and editor entry points',()=>{
+  for(const id of [
+    'projectCards','folderStatus','folderNotice','dashboardOpen',
+    'chooseProjectFolder','refreshProjects','homeBtn','newBtn','saveBtn',
+    'openBtn','exportBtn','exampleProtection','saveExampleCopy',
+    'safetyModal','safetyAcknowledge','showOpeningWarning','replayOpeningWarning',
+    'componentLibrary','workspace','propertiesPanel'
+  ]) assert.ok(html.includes('id="'+id+'"'),'dashboard is missing #'+id);
+
+  for(const example of [
+    'control','acs800panel','v20bop','ht2115',
+    'hcfa_x2e_pulse_npn','dold_bg5933','encoder_control_119'
+  ]) assert.ok(html.includes('data-example="'+example+'"'),'starter example is missing: '+example);
+
+  assert.ok((html.match(/data-example=/g)||[]).length>=47,'prepared example groups are incomplete');
+});
+
 test('changed startup modules have fresh cache revisions',()=>{
   assert.match(html,/safety\.js\?rev=20261221-startup-module-reload1/);
   assert.match(html,/studio\.js\?rev=20261221-startup-module-diagnostic1/);
