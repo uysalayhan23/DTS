@@ -490,11 +490,11 @@
         if(!moved&&Math.hypot(ev.clientX-e.clientX,ev.clientY-e.clientY)<2)return;
         if(!moved){if(!snapshot(true))return;moved=true}
         const next=worldPoint(ev);Sensors.drag(c,d,start,{x:(next.x-point.x)/(c.materialScale||1),y:(next.y-point.y)/(c.materialScale||1)});
-        render(true,false,null,d.laserDistanceSensor);updateSensorProperties(c,d);
+        render(true,false,null,!!(d.laserDistanceSensor||d.laser));updateSensorProperties(c,d);
       },
       finish:cancelled=>{
         if(cancelled&&moved){c.sensing=previous;history=oldHistory;future=oldFuture}
-        if(moved){render(true,false,null,d.laserDistanceSensor);updateSensorProperties(c,d);scheduleSave()}
+        if(moved){render(true,false,null,!!(d.laserDistanceSensor||d.laser));updateSensorProperties(c,d);scheduleSave()}
       }
     });
   }
