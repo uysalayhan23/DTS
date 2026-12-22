@@ -24,12 +24,13 @@
   }
   if(!dashboardReady){startupFault('Beş onaylı dashboard bölümünden biri eksik. ZIP paketini yeniden çıkarın.');return}
   const missingModules=[
-    !E&&'dist/app.js → DTSEditor',
-    !W&&'dist/workspaces.js → DTSWorkspaces',
-    !Projects&&'dist/project-store.js → DTSProjects',
-    !window.DTSSafety&&'dist/safety.js → DTSSafety'
-  ].filter(Boolean);
-  if(missingModules.length){startupFault('Yüklenemeyen uygulama modülü: '+missingModules.join(', ')+'. Dosyalar eksik ya da farklı paketlerden karışmış olabilir. ZIP’i yeni ve boş bir klasöre tamamen çıkarıp aynı klasördeki BASLAT.bat ile açın.');return}
+    [E,'app.js','DTSEditor'],
+    [W,'workspaces.js','DTSWorkspaces'],
+    [Projects,'project-store.js','DTSProjects'],
+    [window.DTSSafety,'safety.js','DTSSafety']
+  ].filter(([value])=>!value).map(([,file,global])=>
+    window.DTSStartupDiagnostics?.describe(file,global)||'dist/'+file+' başlatılamadı ('+global+')');
+  if(missingModules.length){startupFault(missingModules.join(' · ')+'. Ayrıntı için tarayıcı konsolunu kontrol edin. Paket eksikse ZIP’i yeni ve boş bir klasöre tamamen çıkarıp BASLAT.bat ile açın.');return}
   const store=Projects.create(),safety=window.DTSSafety.create({document,storage:localStorage});
   const projectRequests=window.DTSDashboardOpenRequests?.create?.();
   if(!projectRequests){startupFault('Dashboard proje seçim denetleyicisi yüklenemedi.');return}

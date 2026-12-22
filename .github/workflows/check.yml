@@ -43,7 +43,6 @@ jobs:
           node scripts/check-v11920-lock.cjs
 
           declare -A expected
-          expected[main]="aa62ddeb68de4211d66e92ecc8e0adebc3f901fa"
           expected[v1.19.0]="faeef90ef3ed037c71a1715610ee0f9d33913aa4"
           expected[v1.19.1]="ddd822ea124072a43a6a7bd501b73290110e3480"
 
@@ -59,6 +58,18 @@ jobs:
 
           for b in main v1.19.0 v1.19.1; do
             actual="$(gh api "repos/${GITHUB_REPOSITORY}/branches/$b" --jq '.commit.sha')"
+            if [[ ! "$actual" =~ ^[0-9a-f]{40}$ ]]; then
+              echo "::error::$b geçerli bir commit SHA döndürmedi."
+              exit 1
+            fi
+            if [[ "$b" == main ]]; then
+              if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch && "$GITHUB_REF_NAME" == main && "$actual" != "$GITHUB_SHA" ]]; then
+                echo "::error::main doğrulama sırasında değişti. Güncel commit için tekrar çalıştırın."
+                exit 1
+              fi
+              echo "[LOCK] main = $actual"
+              continue
+            fi
             if [[ "$actual" != "${expected[$b]}" ]]; then
               echo "::error::$b kilitli referansı değişmiş. Beklenen ${expected[$b]}, gerçek $actual"
               exit 1
@@ -107,8 +118,9 @@ jobs:
       - name: G1–G4 Master Quality kapıları
         run: node scripts/quality-gates-v11920.cjs
 
-      - name: İlk açılış ve güvenlik uyarısı smoke testi
+      - name: Başlangıç ve dashboard sözleşmesi
         run: |
+          node --test tests/startup-integrity.test.cjs tests/startup-diagnostics.test.cjs tests/ci-ref-policy.test.cjs
           node --test --test-name-pattern="first launch opens dashboard" tests/studio.test.cjs
 
       - name: Regresyon testleri

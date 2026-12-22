@@ -24,11 +24,23 @@ exit /b 2
 
 rem Karisik/eski paketleri tarayici acilmadan once reddet.
 rem Verify all five approved dashboard modules before launching.
+rem Verify essential dashboard and editor markup before opening the browser.
+findstr /C:"projectCards" "%INDEX%" >nul 2>&1 || goto :stale_package
+findstr /C:"folderStatus" "%INDEX%" >nul 2>&1 || goto :stale_package
+findstr /C:"dashboardOpen" "%INDEX%" >nul 2>&1 || goto :stale_package
+findstr /C:"homeBtn" "%INDEX%" >nul 2>&1 || goto :stale_package
+findstr /C:"safetyModal" "%INDEX%" >nul 2>&1 || goto :stale_package
+findstr /C:"safetyAcknowledge" "%INDEX%" >nul 2>&1 || goto :stale_package
+findstr /C:"componentLibrary" "%INDEX%" >nul 2>&1 || goto :stale_package
+findstr /C:"workspace" "%INDEX%" >nul 2>&1 || goto :stale_package
+findstr /C:"propertiesPanel" "%INDEX%" >nul 2>&1 || goto :stale_package
+findstr /C:"v20bop" "%INDEX%" >nul 2>&1 || goto :stale_package
 findstr /C:"control-card" "%INDEX%" >nul 2>&1 || goto :stale_package
 findstr /C:"building-card" "%INDEX%" >nul 2>&1 || goto :stale_package
 findstr /C:"panel-card" "%INDEX%" >nul 2>&1 || goto :stale_package
 findstr /C:"arduino-card" "%INDEX%" >nul 2>&1 || goto :stale_package
 findstr /C:"tutorial-card" "%INDEX%" >nul 2>&1 || goto :stale_package
+if not exist "%ROOT%dist\startup-diagnostics.js" goto :stale_package
 if not exist "%ROOT%dist\studio.js" goto :stale_package
 findstr /C:"window.DTSStudio" "%ROOT%dist\studio.js" >nul 2>&1 || goto :stale_package
 if not exist "%ROOT%dist\app.js" goto :stale_package
@@ -138,8 +150,8 @@ goto :launch_error
 
 :stale_package
 echo.
-echo HATA: Bu klasorde guncel dashboard icin gerekli uygulama modullerinden biri eksik.
-echo dist\app.js, workspaces.js, project-store.js ve safety.js dosyalarini kontrol edin.
+echo HATA: Dashboard veya gerekli uygulama dosyalari eksik ya da uyumsuz.
+echo dist\index.html ve dist klasorundeki baslangic dosyalarini kontrol edin.
 echo Lutfen ZIP arsivini yeni ve bos bir klasore Tumunu ayikla secenegiyle cikarin.
 echo.
 pause

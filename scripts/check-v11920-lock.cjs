@@ -35,14 +35,21 @@ for (const [path, expected] of Object.entries(EXPECTED)) {
   }
 }
 
+function validateRef({ref='',base='',event=''}={}) {
+  if (base && (event !== 'pull_request' || base !== 'v1.19.20')) {
+    return 'PR hedef dalı v1.19.20 olmalıdır. Gerçek: '+base;
+  }
+  if (!base && ref && ref !== 'v1.19.20' && !(event === 'workflow_dispatch' && ref === 'main')) {
+    return 'Bu kalite workflowu v1.19.20 veya elle başlatılan main için geçerlidir. Gerçek: '+ref;
+  }
+  return null;
+}
+
 const ref = process.env.GITHUB_REF_NAME || '';
 const base = process.env.GITHUB_BASE_REF || '';
-if (base && base !== 'v1.19.20') {
-  console.error('[LOCK] PR hedef dalı v1.19.20 olmalıdır. Gerçek:', base);
-  failed = true;
-}
-if (!base && ref && ref !== 'v1.19.20') {
-  console.error('[LOCK] Bu kalite workflowu yalnız v1.19.20 için geçerlidir. Gerçek:', ref);
+const refError = validateRef({ref,base,event:process.env.GITHUB_EVENT_NAME || ''});
+if (refError) {
+  console.error('[LOCK]',refError);
   failed = true;
 }
 

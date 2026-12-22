@@ -78,5 +78,5 @@ test('index HTML has no literal newline text and points at the fresh fix scripts
   assert.doesNotMatch(html,/\\n\s*<script/);
   for(const file of ['project-store','library','sensors','conductors','physical-metadata','panel-wiring','app','panel-editor'])
     assert.match(html,new RegExp(file+'\\.js\\?rev=20261221-dts-audit-fix1'));
-  assert.match(html,/studio\.js\?rev=20261221-startup-module-diagnostic1/);
+  assert.match(html,/studio\.js\?rev=20261222-startup-diagnostic2/);
 });
