@@ -463,3 +463,13 @@ body.tutorial-micro-dismissed #tutorialReferenceStage .tutorial-ref-side{visibil
 /* Compact instructional vector diagram: illustrative, not a real photographed device. */
 #tutorialCoach .measurement-workbench-figure{margin:8px 0;max-width:100%;overflow:hidden}
 #tutorialCoach .measurement-workbench-sketch{display:block;width:100%;max-width:265px;height:auto;margin:0 auto;border:1px solid #cee3ed;border-radius:9px}
+
+/* Lesson-specific questions and evidence from the existing curriculum. */
+.tutorial-learning-guide{margin:12px 0;padding:12px;border:1px solid #cbdde8;border-left:4px solid #377b91;border-radius:8px;background:#f2f8fa;color:#243c4d}
+.tutorial-learning-guide h3{margin:0 0 8px!important}
+.tutorial-learning-guide p,.tutorial-learning-guide li{font-size:12.5px;line-height:1.5}
+.tutorial-learning-guide p{margin:6px 0!important}
+.tutorial-learning-guide .tutorial-learning-scope{color:#465e6d}
+.tutorial-learning-guide details{margin-top:7px}
+.tutorial-learning-guide summary{cursor:pointer;font-size:12.5px;font-weight:650;color:#185b73}
+.tutorial-learning-guide ul{padding-left:20px;margin:6px 0}
