@@ -10,8 +10,8 @@
  // A two-wire HMT loop has no independent supply terminals. Follow the
  // external series path through wires, probe contacts, meters and resistors.
  // The transmitter itself must never be used to close that path.
- function hmtLoop(c,project,byId,net){
-  if(!project?.components||!byId||!net)return null;
+ function passiveNetwork(c,project,byId){
+  if(!project?.components||!byId)return null;
   const edges=new Map(),key=(id,p)=>JSON.stringify([id,p]);
   const endpoint=e=>e?.j?JSON.stringify(['junction',e.j]):e?.c&&e?.p?key(e.c,e.p):null;
   const join=(a,b,r=0)=>{if(!a||!b||a===b)return;for(const [x,y] of [[a,b],[b,a]]){if(!edges.has(x))edges.set(x,[]);edges.get(x).push([y,r]);}};
@@ -19,7 +19,7 @@
   for(const w of project.wires||[])if(!w.mechanical&&w.role!=='MECHANICAL'&&valid(w.from)&&valid(w.to))join(endpoint(w.from),endpoint(w.to));
   for(const x of project.components){
    const d=byId[x.typeId];if(!d||x===c)continue;
-   if(d.probeColor&&valid(x.probeTarget)){join(key(x.id,'TIP'),endpoint(x.probeTarget));if(x.hmtLoopProbe===true||x.sc11MeasurementProbe===true||x.mq07ThermocoupleMeterProbe===true)join(key(x.id,'PLUG'),key(x.id,'TIP'));}
+   if(d.probeColor&&valid(x.probeTarget)){join(key(x.id,'TIP'),endpoint(x.probeTarget));if(x.hmtLoopProbe===true||x.sc11MeasurementProbe===true||x.mq07ThermocoupleMeterProbe===true||x.seriesMeasurementProbe===true)join(key(x.id,'PLUG'),key(x.id,'TIP'));}
    if(d.kind==='resistor'){const r=Number(x.resistance??d.resistance??1000);if(Number.isFinite(r)&&r>=0)join(key(x.id,'1'),key(x.id,'2'),r);}
    if(d.kind==='meter-a')join(key(x.id,d.pins[0].id),key(x.id,d.pins[1].id),.01);
    if(d.kind==='multimeter'&&UT?.setting(x,d)[0]==='DCA'){
@@ -33,6 +33,31 @@
    while(queue.length){const a=queue.shift(),v=out.get(a);for(const [b,r] of edges.get(a)||[]){if(!out.has(b)||v+r<out.get(b)){out.set(b,v+r);queue.push(b);}}}
    return out;
   }
+  return {key,distances};
+ }
+ // WAZ5 8540300000: manufacturer specifies a maximum 600 ohm current load.
+ // Outside that range the model cannot guarantee a calibrated output.
+ // https://datasheet.weidmueller.com/pdf/en/8540300000/scope/1/
+ function wazLoop(c,project,byId){
+  const graph=passiveNetwork(c,project,byId);
+  if(!graph)return 'Çıkış döngüsü doğrulanamadı';
+  const {key,distances}=graph,from=distances(key(c.id,'7')),to=distances(key(c.id,'8'));
+  const resistance=from.get(key(c.id,'8'));
+  if(resistance===undefined)return 'Çıkış döngüsü açık / seri ölçer bağlantısı eksik';
+  if(resistance<=0)return 'Çıkış kısa devre / seri ölçüm yolu yok';
+  if(resistance>600)return 'WAZ5 toplam yükü 600 Ω sınırını aşıyor';
+  for(const x of project.components){
+   const d=byId[x.typeId];
+   if(d&&(d.arduinoRole==='bench-supply'||d.kind==='supply-dc-plus')&&
+      ['P','M'].some(p=>from.has(key(x.id,p))||to.has(key(x.id,p))))
+    return 'Aktif çıkışa harici besleme bağlanmış';
+  }
+  return '';
+ }
+ function hmtLoop(c,project,byId,net){
+  if(!net)return null;
+  const graph=passiveNetwork(c,project,byId);if(!graph)return null;
+  const {key,distances}=graph;
   const plus=distances(key(c.id,'2')),minus=distances(key(c.id,'1'));
   if(plus.has(key(c.id,'1')))return null;
   for(const src of project.components){
@@ -131,8 +156,10 @@
    s.temperature=num(cfg(c,'temperature',25),-40,80,25);s.humidity=num(cfg(c,'humidity',50),0,100,50);
    const mode=cfg(c,'output','4-20mA');s.t=signal('T','−',output((s.temperature+40)/120,mode));s.rh=signal('RH','−',output(s.humidity/100,mode));
   }else if(type==='waz5'){
-   s.input=cfg(c,'source','manual')==='manual'?num(cfg(c,'inputValue',5),0,10,5):net.dcVoltage(c,'2','3');
+   const seriesLesson=c.wazSeriesModel===true;
+   s.input=!seriesLesson&&cfg(c,'source','manual')==='manual'?num(cfg(c,'inputValue',5),0,10,5):net.dcVoltage(c,'2','3');
    if(s.input===null||s.input<0||s.input>10){s.error='Giriş yok / 0–10 V dışında';return s}
+   if(seriesLesson){s.error=wazLoop(c,project,byId);if(s.error)return s;}
    s.output=signal('7','8',output(s.input/10));
   }else if(type==='hmt'){
    const r=sensor(c,d,project,byId,net);if(r.error){s.error=r.error;return s}s.temperature=r.value;

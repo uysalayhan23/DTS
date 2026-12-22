@@ -94,7 +94,7 @@
     if(d.instrument)return Instruments.links(c,d,actuators);
     // Opt-in SC11 and SC22 only: virtual plug-to-tip mV measurement path.
     // All other probes retain the existing electrical behavior.
-    if(d.probeColor&&(c.sc11MeasurementProbe===true||c.mq07ThermocoupleMeterProbe===true||c.hmtLoopProbe===true))return [['PLUG','TIP']];
+    if(d.probeColor&&(c.sc11MeasurementProbe===true||c.mq07ThermocoupleMeterProbe===true||c.hmtLoopProbe===true||c.seriesMeasurementProbe===true))return [['PLUG','TIP']];
     if(d.doldSafety)return DoldSafety.links(c,d,!!actuators.get('@'+c.id),c._solveNow??Date.now());
     if(d.isPLC&&PLC)return PLC.links(c,d);
     if(d.terminalCount)return Array.from({length:d.terminalCount},(_,i)=>[String(2*i+1),String(2*i+2)]);

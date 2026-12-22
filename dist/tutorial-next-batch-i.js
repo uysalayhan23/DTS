@@ -545,3 +545,31 @@ L._nextBatchI=true;
  }
  L._twoWireLoopRepair=true;
 })(typeof window==='undefined'?globalThis:window);
+
+
+/* WAZ5 active output: validate the external current path and its rated burden. */
+(function(root){
+ 'use strict';
+ const L=root.DTSTutorialLessons;if(!L||L._wazSeriesRepair)return;
+ const plans=[3,4].map(n=>{
+  const l=L.byId['active-passive-'+n],p=l?.project,part=id=>p?.components.find(c=>c.id===id);
+  const tx=part('tx'),red=part('m-red'),black=part('m-black');
+  if(tx?.typeId!=='converter-pressure'||part('m')?.typeId!=='unit-ut33d-plus'||
+     red?.probeTarget?.p!=='7'||black?.probeTarget?.p!=='8'||part('g2')?.typeId!=='arduino-bench-supply')
+   throw Error('WAZ5 ders bağlantısı değişmiş: '+n);
+  return {l,p,tx,red,black};
+ });
+ for(const {l,p,tx,red,black} of plans){
+  tx.wazSeriesModel=true;red.seriesMeasurementProbe=true;black.seriesMeasurementProbe=true;
+  const note='P1 akım ölçerken U1/7 ile U1/8 arasındaki dış döngüyü tamamlar. '+
+   'WAZ5 için toplam yük en çok 600 Ω olmalıdır. Döngü açılırsa veya yük sınırı aşılırsa geçerli akım ölçümü beklemeyelim. '+
+   'Probları ters bağlarsak ampermetre negatif değer gösterir.';
+  l.explanation+=' '+note;
+  l.measurementUpgrade={...l.measurementUpgrade,task:l.explanation,
+   observationPoints:[...(l.measurementUpgrade?.observationPoints||[]),
+    'Seri döngü açıkken ve toplam yük 600 Ω üzerindeyken ölçüm geçersizdir.']};
+  l.beginnerSteps=[...(l.beginnerSteps||[]),note];
+  l.pedagogyReview={...l.pedagogyReview,wazSeriesRepair:'WAZ5_600_OHM_V1',simulationAcceptance:false,visualAcceptance:false};
+ }
+ L._wazSeriesRepair=true;
+})(typeof window==='undefined'?globalThis:window);
