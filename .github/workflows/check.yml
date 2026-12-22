@@ -36,7 +36,7 @@ jobs:
       - name: v1.19.20 repo kilidi — integrity, dosya ve dal politikası
         env:
           GH_TOKEN: ${{ github.token }}
-          DTS_LOCK_BASELINE_COMMIT: d0187ef869b3bbf5e0f2461365e991f9029b25c4
+          DTS_LOCK_BASELINE_COMMIT: 7ba4c8ba9f9e640f3ae9dac452638b83528b95da
         run: |
           set -euo pipefail
           node scripts/check-v11920-integrity.cjs
