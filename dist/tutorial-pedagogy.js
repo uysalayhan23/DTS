@@ -2044,7 +2044,7 @@ for(const l of L.lessons){
  }
  if(changed){
   l.materials=materialRows(l.project);l.realElectronicsParts=true;
-  l.pedagogyReview={...(l.pedagogyReview||{}),realElectronicsParts:true,realPackagePolicy:'orthographic-top-pin-aligned'};
+  l.pedagogyReview={...(l.pedagogyReview||{}),componentIds:l.project.components.map(c=>c.typeId),realElectronicsParts:true,realPackagePolicy:'orthographic-top-pin-aligned'};
  }
 }
 
