@@ -1,12 +1,52 @@
 (function(root){
  'use strict';
  const T=typeof module==='object'&&module.exports?require('./thermal.js'):root.DTSThermal;
+ const UT=typeof module==='object'&&module.exports?require('./multimeter.js'):root.DTSMultimeter;
  const num=(v,a,b,f)=>Number.isFinite(Number(v))?Math.max(a,Math.min(b,Number(v))):f;
  const key=(c,p)=>JSON.stringify([c.id,p]);
  const same=(net,a,ap,b,bp)=>net.find(key(a,ap))===net.find(key(b,bp));
  const cfg=(c,k,f)=>c.instrumentSettings?.[k]??f;
  const output=(fraction,mode='4-20mA')=>{const f=num(fraction,0,1,0);return mode==='0-10V'?{value:10*f,unit:'V'}:mode==='2-10V'?{value:2+8*f,unit:'V'}:mode==='0-20mA'?{value:20*f,unit:'mA'}:{value:4+16*f,unit:'mA'}};
- function powered(c,d,net){
+ // A two-wire HMT loop has no independent supply terminals. Follow the
+ // external series path through wires, probe contacts, meters and resistors.
+ // The transmitter itself must never be used to close that path.
+ function hmtLoop(c,project,byId,net){
+  if(!project?.components||!byId||!net)return null;
+  const edges=new Map(),key=(id,p)=>JSON.stringify([id,p]);
+  const endpoint=e=>e?.j?JSON.stringify(['junction',e.j]):e?.c&&e?.p?key(e.c,e.p):null;
+  const join=(a,b,r=0)=>{if(!a||!b||a===b)return;for(const [x,y] of [[a,b],[b,a]]){if(!edges.has(x))edges.set(x,[]);edges.get(x).push([y,r]);}};
+  const valid=e=>e?.j?(project.junctions||[]).some(j=>j.id===e.j):!!byId[project.components.find(x=>x.id===e?.c)?.typeId]?.pins?.some(p=>p.id===e?.p);
+  for(const w of project.wires||[])if(!w.mechanical&&w.role!=='MECHANICAL'&&valid(w.from)&&valid(w.to))join(endpoint(w.from),endpoint(w.to));
+  for(const x of project.components){
+   const d=byId[x.typeId];if(!d||x===c)continue;
+   if(d.probeColor&&valid(x.probeTarget)){join(key(x.id,'TIP'),endpoint(x.probeTarget));if(x.hmtLoopProbe===true||x.sc11MeasurementProbe===true||x.mq07ThermocoupleMeterProbe===true)join(key(x.id,'PLUG'),key(x.id,'TIP'));}
+   if(d.kind==='resistor'){const r=Number(x.resistance??d.resistance??1000);if(Number.isFinite(r)&&r>=0)join(key(x.id,'1'),key(x.id,'2'),r);}
+   if(d.kind==='meter-a')join(key(x.id,d.pins[0].id),key(x.id,d.pins[1].id),.01);
+   if(d.kind==='multimeter'&&UT?.setting(x,d)[0]==='DCA'){
+    const jack=UT.jack(x,d),other=jack==='V'?'10A':'V';
+    const wired=p=>(project.wires||[]).some(w=>[w.from,w.to].some(e=>e?.c===x.id&&e.p===p));
+    if(wired(jack)&&wired('COM')&&!wired(other))join(key(x.id,jack),key(x.id,'COM'),UT.setting(x,d)[1]===10?.01:1);
+   }
+  }
+  function distances(start){
+   const out=new Map([[start,0]]),queue=[start];
+   while(queue.length){const a=queue.shift(),v=out.get(a);for(const [b,r] of edges.get(a)||[]){if(!out.has(b)||v+r<out.get(b)){out.set(b,v+r);queue.push(b);}}}
+   return out;
+  }
+  const plus=distances(key(c.id,'2')),minus=distances(key(c.id,'1'));
+  if(plus.has(key(c.id,'1')))return null;
+  for(const src of project.components){
+   const d=byId[src.typeId];
+   if(!d||!(d.arduinoRole==='bench-supply'||d.kind==='supply-dc-plus')||src.sourceEnabled===false)continue;
+   const rp=plus.get(key(src.id,'P')),rm=minus.get(key(src.id,'M'));
+   if(rp===undefined||rm===undefined||plus.has(key(src.id,'M'))||minus.has(key(src.id,'P')))continue;
+   const voltage=net.dcVoltage(src,'P','M'),min=cfg(c,'input','PT100')==='PT100'?8:10;
+   if(Number.isFinite(voltage)&&voltage>=min&&voltage<=36)return {voltage,resistance:rp+rm,min};
+  }
+  return null;
+ }
+ function powered(c,d,net,project,byId){
+  if(d.instrument==='hmt'&&project)return !!hmtLoop(c,project,byId,net);
   const pins=d.instrument==='waz5'?['4','5']:d.instrument==='hmt'?['2','1']:d.instrument==='et4420'?['11','12']:['+','−'];
   const dc=net.dcVoltage(c,...pins);
   if(d.instrument==='et4420'&&cfg(c,'supply','UV')==='UV')return net.at(c,pins[0]).some(a=>a.type==='ac'&&/^L/.test(a.leg)&&a.volts>=90&&a.volts<=250&&net.at(c,pins[1]).some(b=>b.domain===a.domain&&b.leg==='N'));
@@ -84,7 +124,7 @@
   return {error:pt?'PT100 bağlantısı açık / köprü eksik':'Termokupl bağlantısı açık'};
  }
  function state(c,d,project,byId,net){
-  const on=powered(c,d,net),type=d.instrument,s={on,voltage:[],current:[],error:on?'':'Besleme yok / geçersiz'};
+  const on=powered(c,d,net,project,byId),type=d.instrument,s={on,voltage:[],current:[],error:on?'':'Besleme yok / geçersiz'};
   const signal=(a,b,o)=>{s[o.unit==='V'?'voltage':'current'].push({a,b,value:o.unit==='V'?o.value:o.value/1000});return o};
   if(!on)return s;
   if(type==='ht2'){
@@ -97,7 +137,11 @@
   }else if(type==='hmt'){
    const r=sensor(c,d,project,byId,net);if(r.error){s.error=r.error;return s}s.temperature=r.value;
    const lo=num(cfg(c,'low',0),-200,1800,0),hi=num(cfg(c,'high',100),-199,1800,100);if(hi<=lo){s.error='Üst sınır alt sınırdan büyük olmalı';return s}
-   s.output=signal('1','2',output((r.value-lo)/(hi-lo)));s.model=cfg(c,'input','PT100')==='PT100'?'HMT-R':'HMT-T';
+   const loop=hmtLoop(c,project,byId,net);if(!loop){s.error='Seri loop dönüşü açık / besleme geçersiz';return s;}
+   const requested=output((r.value-lo)/(hi-lo)),limit=loop.resistance>0?(loop.voltage-loop.min)/loop.resistance*1000:Infinity;
+   if(limit<4){s.error='Loop yükü için gerilim payı yetersiz';return s;}
+   if(requested.value>limit){requested.value=limit;s.error='Loop yükü nedeniyle çıkış akımı sınırlı';}
+   s.output=signal('1','2',requested);s.model=cfg(c,'input','PT100')==='PT100'?'HMT-R':'HMT-T';
   }else if(type==='tx11'){
    s.voltage.push({a:'EX+',b:'EX−',value:5});
    const cell=project.components.find(p=>byId[p.typeId]?.id==='load-cell'&&same(net,p,'EX+',c,'EX+')&&same(net,p,'EX−',c,'EX−')&&same(net,p,'SIG+',c,'S+')&&same(net,p,'SIG−',c,'S−'));
@@ -169,5 +213,5 @@
   c._pid=pid;return c._controller={on,pv,sp,power,error,main:!displayOnly&&(ssr?a2:active),alarm1:a1,alarm2:!displayOnly&&a2,ssr:ssr&&active,manual,displayOnly,tune:tune?.status};
  }
  function migrate(project,byId){for(const c of project.components){const d=byId[c.typeId];if(!d?.instrument)continue;if(project.wires.some(w=>[w.from,w.to].some(e=>e.c===c.id&&!d.pins.some(p=>p.id===e.p)))&&byId[c.typeId+'-legacy-v114'])c.typeId+='-legacy-v114'}return project}
- const api={cfg,num,output,powered,sensor,state,links,controller,limits,migrate};if(typeof module==='object'&&module.exports)module.exports=api;else root.DTSInstruments=api;
+ const api={cfg,num,output,hmtLoop,powered,sensor,state,links,controller,limits,migrate};if(typeof module==='object'&&module.exports)module.exports=api;else root.DTSInstruments=api;
 })(typeof window==='undefined'?globalThis:window);

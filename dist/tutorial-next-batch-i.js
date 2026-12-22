@@ -480,3 +480,68 @@ for(const id of ['active-passive-3','active-passive-4']){
 }
 L._nextBatchI=true;
 })(typeof window==='undefined'?globalThis:window);
+
+/* Two-wire loop lessons: the transmitter is powered by its series loop.
+ * Probe tips participate in the circuit only for these authored examples.
+ * Keep physical/visual acceptance open until independently checked. */
+(function(root){
+ 'use strict';
+ const L=root.DTSTutorialLessons;if(!L||L._twoWireLoopRepair)return;
+ const ids=[...['loop-420','loop-powered'].flatMap(t=>[1,2,3,4].map(n=>t+'-'+n)),'active-passive-1','active-passive-2'];
+ const copy=x=>JSON.parse(JSON.stringify(x));
+ const plans=ids.map(id=>{
+  const l=L.byId[id],p=l?.project,part=k=>p?.components.find(c=>c.id===k);
+  const tx=part('tx'),g=part('g1'),m=part('m'),red=part('m-red'),black=part('m-black'),pt=part('pt'),r=part('r');
+  const loaded=id.endsWith('-2')||id.endsWith('-4');
+  if(!p||tx?.typeId!=='converter-temperature'||g?.typeId!=='arduino-bench-supply'||
+     m?.typeId!=='unit-ut33d-plus'||red?.typeId!=='test-probe-red'||black?.typeId!=='test-probe-black'||
+     pt?.typeId!=='sensor-pt100-2wire'||(loaded&&r?.typeId!=='resistor')||
+     red.probeTarget?.c!=='tx'||red.probeTarget?.p!=='1'||
+     black.probeTarget?.c!==(loaded?'r':'g1')||black.probeTarget?.p!==(loaded?'1':'M')||
+     m.meterPosition!==10||part('v-loop')||
+     !p.wires.some(w=>w.from?.c==='g1'&&w.from.p==='P'&&w.to?.c==='tx'&&w.to.p==='2')||
+     (loaded&&!p.wires.some(w=>w.from?.c==='r'&&w.from.p==='2'&&w.to?.c==='g1'&&w.to.p==='M')))
+   throw Error('İki telli loop kaynak grafiği değişmiş: '+id);
+  return {id,l,p,tx,g,m,red,black,loaded};
+ });
+ for(const {id,l,p,red,black,loaded} of plans){
+  red.hmtLoopProbe=true;black.hmtLoopProbe=true;
+  const voltage=id.endsWith('-4');
+  if(voltage){
+   const C=(id,typeId,x,y,extra)=>({id,typeId,x,y,rotation:0,state:false,...extra});
+   p.components.push(
+    C('v-loop','unit-ut33d-plus',1130,380,{ref:'V1',label:'UNI-T · yük gerilimi',meterPosition:3}),
+    C('v-loop-red','test-probe-red',1100,590,{ref:'PRV1',label:'Gerilim kırmızı prob',hmtLoopProbe:true,probeTarget:{c:'r',p:'1'}}),
+    C('v-loop-black','test-probe-black',1320,590,{ref:'PBV1',label:'Gerilim siyah prob',hmtLoopProbe:true,probeTarget:{c:'r',p:'2'}})
+   );
+   for(const [i,probe,jack] of [[1,'v-loop-red','V'],[2,'v-loop-black','COM']]){
+    p.wires.push({id:'loop-voltage-'+i,from:{c:'v-loop',p:jack},to:{c:probe,p:'PLUG'},
+     role:'MEASURE',color:i===1?'#e53935':'#111827',size:'1.5',points:[],
+     tutorialHint:'V1 '+jack+' → '+(i===1?'kırmızı':'siyah')+' prob',
+     tutorialWhy:'Gerilim ölçer R1 uçlarına paralel temas eder; ampermetre seri kalır.'});
+   }
+   l.materials=(l.materials||[]).concat({componentId:'v-loop',typeId:'unit-ut33d-plus',label:'V1',why:'R1 üzerindeki gerilimi paralel ölçer.'});
+  }
+  l.steps=p.wires.map(w=>({from:copy(w.from),to:copy(w.to),hint:w.tutorialHint||'Bağlantıyı tamamla.',
+   why:w.tutorialWhy||'Seri döngü yolunu izle.',color:w.color,role:w.role,size:w.size}));
+  const task='G1/P → B1/2; B1/1 → P1 kırmızı probu; P1 COM siyah probu → '+
+   (loaded?'R1/1, R1/2 → G1/M.':'G1/M.')+
+   ' P1 DC mA kademesindedir. PT100, B1/4–5 girişindedir; 5–6 köprüsü iki telli giriş içindir. '+
+   '0, 25, 50 ve 100 °C için ideal akımlar 4, 8, 12 ve 20 mA olur. Açık dönüşte akım akmaz.'+
+   (voltage?' V1 probları R1/1–2 üzerinde paraleldir. 250 Ω yükte ideal gerilim 1–5 V olur.':'');
+  l.explanation=task;
+  l.beginnerSteps=['G1 beslemesini, B1 vericiyi ve seri P1 ölçerini bul.',
+   'PT100 bağlantısını ve B1/5–6 köprüsünü izle.',
+   'Kırmızı probu B1/1, siyah probu '+(loaded?'R1/1':'G1/M')+' ucuna yerleştir.',
+   'Sıcaklığı değiştir ve P1 akımını karşılaştır.'+
+    (voltage?' V1 ile R1 üzerindeki gerilimi paralel ölç.':''),
+   'Dönüşü açınca akımın kesildiğini, bağlantı kapanınca yeniden oluştuğunu gözlemle.'];
+  l.measurementUpgrade={...l.measurementUpgrade,task,observationPoints:[
+   'G1/P → B1/2; B1/1 → P1 → '+(loaded?'R1 → ':'')+'G1/M.',
+   'PT100 0/25/50/100 °C → ideal 4/8/12/20 mA.',
+   ...(loaded?['250 Ω üzerinde 4–20 mA için ideal 1–5 V.']:[])]};
+  l.pedagogyReview={...l.pedagogyReview,componentIds:p.components.map(c=>c.typeId),
+   twoWireLoopRepair:'SERIES_PROBE_RETURN_V1',simulationAcceptance:false,visualAcceptance:false};
+ }
+ L._twoWireLoopRepair=true;
+})(typeof window==='undefined'?globalThis:window);

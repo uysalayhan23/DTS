@@ -94,7 +94,7 @@
     if(d.instrument)return Instruments.links(c,d,actuators);
     // Opt-in SC11 and SC22 only: virtual plug-to-tip mV measurement path.
     // All other probes retain the existing electrical behavior.
-    if(d.probeColor&&(c.sc11MeasurementProbe===true||c.mq07ThermocoupleMeterProbe===true))return [['PLUG','TIP']];
+    if(d.probeColor&&(c.sc11MeasurementProbe===true||c.mq07ThermocoupleMeterProbe===true||c.hmtLoopProbe===true))return [['PLUG','TIP']];
     if(d.doldSafety)return DoldSafety.links(c,d,!!actuators.get('@'+c.id),c._solveNow??Date.now());
     if(d.isPLC&&PLC)return PLC.links(c,d);
     if(d.terminalCount)return Array.from({length:d.terminalCount},(_,i)=>[String(2*i+1),String(2*i+2)]);
@@ -228,7 +228,7 @@
           if(has('3V3')){seed(c,'3V3','arduino33:'+c.id,'+','dc',3.3);for(const p of groundPins)seed(c,p,'arduino33:'+c.id,'0','dc',3.3)}
           for(const [p,v] of Object.entries(c._arduinoRuntime?.outputs||{})){if(!has(p))continue;const volts=Math.max(0,Math.min(255,Number(v)||0))/255*5,domain='arduino-out:'+c.id+':'+p;seed(c,p,domain,'+','dc',volts);for(const gp of groundPins)seed(c,gp,domain,'0','dc',volts)}
         }else if(d.arduinoRole==='bench-supply'){
-          const volts=Math.max(0,Math.min(30,Number(c.dcVoltage??d.defaultVoltage??5)));seed(c,'P','arduino-bench:'+c.id,'+','dc',volts);seed(c,'M','arduino-bench:'+c.id,'0','dc',volts);
+          if(c.sourceEnabled!==false){const volts=Math.max(0,Math.min(30,Number(c.dcVoltage??d.defaultVoltage??5)));seed(c,'P','arduino-bench:'+c.id,'+','dc',volts);seed(c,'M','arduino-bench:'+c.id,'0','dc',volts);}
         }else if(d.arduinoRole==='signal-generator'){
           const volts=Math.max(0,Math.min(5,Number(c._signalVoltage??0)));seed(c,'OUT','arduino-generator:'+c.id,'+','dc',volts);seed(c,'GND','arduino-generator:'+c.id,'0','dc',volts);
         }else if(d.id==='arduino-reed'&&c.mq07ReedDigitalModel===true){
