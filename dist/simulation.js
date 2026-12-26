@@ -727,6 +727,13 @@
 
   const TutorialBjtDc=typeof module==='object'&&module.exports?require('./tutorial-bjt-dc-model.js'):root.DTSTutorialBjtDc;
   function solve(project,byId,options={}){
+    // These source-bound lessons are conceptual references, including stale saved copies
+    // that still contain an unrelated three-phase or bell circuit.
+    const referenceId=project?.tutorialLesson?.id;
+    if(typeof referenceId==='string'&&(/^(?:installation-systems-outline-(?:099|10[0-9]|11[0-4])|motor-special-outline-01[3-6])$/.test(referenceId))){
+      clear(project);
+      return {blocked:true,stable:false,shortCircuit:false,oscillating:false,timed:false,damaged:[],nativeModel:'smart-motor-reference-only',physicalAcceptance:false,reason:'reference-only'};
+    }
     // Reject stale unrelated three-phase graphs saved under this teaching lesson.
     if(['motor-special-outline-010','motor-special-outline-011','motor-special-outline-012'].includes(project?.tutorialLesson?.id)&&project.components?.some(c=>c.typeId==='motor-3p'||c.typeId==='supply-3p')){
       clear(project);

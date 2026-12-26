@@ -43,7 +43,8 @@ function evaluate(c,d,net,now=Date.now()){
    const disabled=R(7,1),sel=R(11)|(R(10)<<1)|(R(9)<<2),pins=[4,3,2,1,15,14,13,12],v=disabled?0:R(pins[sel]);put(out,5,v);put(out,6,!v);s.outputs=out;break}
   case 'decoder138':{
    const enabled=R(6)&&!R(4,1)&&!R(5,1),sel=R(1)|(R(2)<<1)|(R(3)<<2);
-   for(let i=0;i<8;i++)put(out,15-i,!(enabled&&i===sel));s.outputs=out;break}
+   const pins=[15,14,13,12,11,10,9,7];
+   for(let i=0;i<8;i++)put(out,pins[i],!(enabled&&i===sel));s.outputs=out;break}
   case 'priority148':{
    const enabled=!R(15,1);let chosen=-1;if(enabled)for(let i=7;i>=0;i--){const pin=i<=3?11+i:i-3;if(!R(pin,1)){chosen=i;break}}
    const code=chosen<0?0:chosen;put(out,10,!(code&1));put(out,9,!(code&2));put(out,7,!(code&4));put(out,6,chosen<0);put(out,5,!(enabled&&chosen<0));s.outputs=out;break}

@@ -222,7 +222,7 @@
  if(ctx){
   const {project,byId,g,b}=ctx,connected=(id1,p1,id2,p2)=>g.find(key(id1,p1))===g.find(key(id2,p2));
   powered=connected(c.id,'VCC',b.id,'5V')&&connected(c.id,'GND',b.id,'GND')&&
-   project.components.some(s=>byId[s.typeId]?.arduinoRole==='bench-supply'&&
+   project.components.some(s=>byId[s.typeId]?.arduinoRole==='bench-supply'&&s.sourceEnabled!==false&&
     Math.abs(Number(s.dcVoltage??byId[s.typeId]?.defaultVoltage??5)-5)<.01&&
     connected(c.id,'VCC',s.id,'P')&&connected(c.id,'GND',s.id,'M'));
  }
@@ -296,7 +296,7 @@
         const ps=project.components.find(c=>c.id==='ps'&&c.typeId==='arduino-bench-supply'),
          lm=project.components.find(c=>c.id==='s1'&&c.typeId==='arduino-lm35'&&c.mq07Lm35Model===true),
          same=(a,ap,z,zp)=>g.find(key(a.id,ap))===g.find(key(z.id,zp));
-        const connected=!!(ps&&lm&&b.typeId==='arduino-uno'&&Number(ps.dcVoltage)===5&&
+        const connected=!!(ps&&lm&&b.typeId==='arduino-uno'&&ps.sourceEnabled!==false&&Number(ps.dcVoltage)===5&&
          same(ps,'P',lm,'VCC')&&same(ps,'P',b,'5V')&&same(ps,'M',lm,'GND')&&same(ps,'M',b,'GND')&&
          same(lm,'AO',b,'A0')&&new Set([g.find(key(ps.id,'P')),g.find(key(ps.id,'M')),g.find(key(lm.id,'AO'))]).size===3&&
          !['3V3','VIN'].some(pin=>same(lm,'AO',b,pin))&&
