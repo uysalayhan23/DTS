@@ -112,6 +112,83 @@
 
   if(mode==='OFF'){c._meter={display:'',warning:'',beep:false};return}
 
+  // 074/091: ideal unpowered BJT junction tests; no physical health or gain claim.
+  const bjtJunctionSpec={
+    'electronic-switching-outline-074':{marker:'NPN-UNPOWERED-JUNCTION-V1',type:'bd139-npn',polarity:'NPN'},
+    'electronic-switching-outline-091':{marker:'PNP-UNPOWERED-JUNCTION-V1',type:'bd140-pnp',polarity:'PNP'}
+  }[project?.tutorialLesson?.id];
+  if(bjtJunctionSpec&&project.virtualBjtJunction===bjtJunctionSpec.marker&&c.id==='pg1'&&d.id==='unit-ut33d-plus'){
+    const part=project.components.find(x=>x.id==='pg0'&&x.typeId===bjtJunctionSpec.type);
+    const redProbe=project.components.find(x=>x.id==='pg1-red'&&x.typeId==='test-probe-red');
+    const blackProbe=project.components.find(x=>x.id==='pg1-black'&&x.typeId==='test-probe-black');
+    const linked=(a,ap,b,bp)=>project.wires.some(w=>
+      (w.from?.c===a&&w.from.p===ap&&w.to?.c===b&&w.to.p===bp)||
+      (w.to?.c===a&&w.to.p===ap&&w.from?.c===b&&w.from.p===bp));
+    const allowed=new Set(['pg0','pg1','pg1-red','pg1-black']);
+    const isolated=project.components.length===4&&project.components.every(x=>allowed.has(x.id))&&
+      project.wires.length===2&&linked('pg1','V','pg1-red','PLUG')&&linked('pg1','COM','pg1-black','PLUG');
+    const rp=redProbe?.probeTarget,bp=blackProbe?.probeTarget;
+    const touched=!!part&&rp?.c==='pg0'&&bp?.c==='pg0'&&['B','C','E'].includes(rp.p)&&['B','C','E'].includes(bp.p);
+    if(mode!=='diode'||c.meterContinuity||!isolated||!touched){
+      c._meter={display:'OL',unit:'V',value:null,beep:false,mode,range,
+       warning:!isolated?'BJT testi için harici bağlantıları kaldırın.':!touched?'İki probu transistör uçlarına değdirin.':'Diyot kademesini seçin.'};
+      return;
+    }
+    const forward=bjtJunctionSpec.polarity==='PNP'
+      ? ['E','C'].includes(rp.p)&&bp.p==='B'
+      : rp.p==='B'&&['E','C'].includes(bp.p);
+    const value=rp.p===bp.p?0:forward?.65:Infinity;
+    const formatted=format(value,'diode',range,false);
+    c._meter={display:formatted.display,unit:formatted.unit,value,beep:false,mode,range,
+     warning:rp.p===bp.p?'İki prob aynı uçta.':formatted.display==='OL'?'Bu yönde ideal birleşim iletimi yok.':'Sanal birleşim gerilimi. E/C ayrımını veya yükte sağlamlığı doğrulamaz.'};
+    return;
+  }
+
+  // 087: low-voltage resistance check only, never a breakover certificate.
+  if(project?.tutorialLesson?.id==='electronic-switching-outline-087'&&
+     project.virtualDiacAvo==='DIAC-UNPOWERED-OHMS-V1'&&c.id==='pg1'&&d.id==='unit-ut33d-plus'){
+    const part=project.components.find(x=>x.id==='pg0'&&x.typeId==='db3-diac');
+    const red=project.components.find(x=>x.id==='pg1-red'&&x.typeId==='test-probe-red');
+    const black=project.components.find(x=>x.id==='pg1-black'&&x.typeId==='test-probe-black');
+    const linked=(a,ap,b,bp)=>project.wires.some(w=>
+     (w.from?.c===a&&w.from.p===ap&&w.to?.c===b&&w.to.p===bp)||
+     (w.to?.c===a&&w.to.p===ap&&w.from?.c===b&&w.from.p===bp));
+    const isolated=project.components.length===4&&project.components.every(x=>['pg0','pg1','pg1-red','pg1-black'].includes(x.id))&&
+     project.wires.length===2&&linked('pg1','V','pg1-red','PLUG')&&linked('pg1','COM','pg1-black','PLUG');
+    const a=red?.probeTarget,b=black?.probeTarget,touched=!!part&&a?.c==='pg0'&&b?.c==='pg0'&&
+     ((a.p==='A1'&&b.p==='A2')||(a.p==='A2'&&b.p==='A1'));
+    if(mode!=='Ω'||c.meterContinuity||!isolated||!touched){
+      c._meter={display:'OL',unit:'Ω',value:null,beep:false,mode,range,
+       warning:!isolated?'Harici bağlantıları kaldırın.':!touched?'Probları A1 ve A2 uçlarına değdirin.':'Direnç kademesini seçin.'};return;
+    }
+    const value=part.virtualFault==='short'?1.5:Infinity,formatted=format(value,'Ω',range,false);
+    c._meter={display:formatted.display,unit:formatted.unit,value,beep:false,mode,range,
+     warning:formatted.display==='OL'?'Bu test kırılma gerilimini doğrulamaz.':'Sanal düşük direnç kısa devre olasılığına işaret eder.'};return;
+  }
+
+  // 085: unpowered, virtual MT1–MT2 resistance check, not a health certificate.
+  if(project?.tutorialLesson?.id==='electronic-switching-outline-085'&&
+     project.virtualTriacAvo==='TRIAC-UNPOWERED-FLEX-V1'&&c.id==='pg1'&&d.id==='unit-ut33d-plus'){
+    const part=project.components.find(x=>x.id==='pg0'&&x.typeId==='bta16-600b-triac');
+    const red=project.components.find(x=>x.id==='pg1-red'&&x.typeId==='test-probe-red');
+    const black=project.components.find(x=>x.id==='pg1-black'&&x.typeId==='test-probe-black');
+    const linked=(a,ap,b,bp)=>project.wires.some(w=>
+     (w.from?.c===a&&w.from.p===ap&&w.to?.c===b&&w.to.p===bp)||
+     (w.to?.c===a&&w.to.p===ap&&w.from?.c===b&&w.from.p===bp));
+    const isolated=project.components.length===4&&project.components.every(x=>['pg0','pg1','pg1-red','pg1-black'].includes(x.id))&&
+     project.wires.length===2&&linked('pg1','V','pg1-red','PLUG')&&linked('pg1','COM','pg1-black','PLUG');
+    const a=red?.probeTarget,b=black?.probeTarget;
+    const touched=!!part&&a?.c==='pg0'&&b?.c==='pg0'&&
+     ((a.p==='MT1'&&b.p==='MT2')||(a.p==='MT2'&&b.p==='MT1'));
+    if(mode!=='Ω'||c.meterContinuity||!isolated||!touched){
+      c._meter={display:'OL',unit:'Ω',value:null,beep:false,mode,range,
+       warning:!isolated?'Harici bağlantıları kaldırın.':!touched?'Probları MT1 ve MT2 uçlarına değdirin.':'Direnç kademesini seçin.'};return;
+    }
+    const value=part.virtualFault==='mt-shorted'?1.5:Infinity,formatted=format(value,'Ω',range,false);
+    c._meter={display:formatted.display,unit:formatted.unit,value,beep:false,mode,range,
+     warning:formatted.display==='OL'?'Bu ölçümde kısa devre görülmedi. Tetikleme işlevi doğrulanmaz.':'Sanal düşük direnç kısa devre olasılığına işaret eder.'};return;
+  }
+
   // SC424–425: strictly scoped unpowered TRIAC model, only after real probe
   // wiring validation. A diode/ohm reading is not a physical health certificate.
   if(['electronic-switching-outline-052','electronic-switching-outline-053'].includes(project?.tutorialLesson?.id)&&

@@ -136,3 +136,9 @@ Kullanıcının açık kararı: [Zorunlu Ürün Bütünleşme Protokolü V1.0](d
 
 ## 2026-12-13 — Merkezi DTS V3 koordinasyonu V1.0 (LOCKED)
 Kullanıcının açık talimatı: [Merkezi Geliştirme ve Bütünleşme Sistemi](docs/dts-integration/PROTOCOL.md) ANA, LAB, SEN, SEC, SCALE ve Öğretici Modu için her manuel/saatlik turda bağlayıcıdır. Canlı main doğrulamasından sonra merkezi kayıtları ve altı latest işaretçisini oku. Her yeni aday için kendi hat dizinine değişmez devir kaydı ve latest işaretçisi, doğrulanmış metadata-only [skip ci] expected-HEAD teslimi; mevcut runtime yayın/kabul, dosya sahipliği, otomasyon, Golden ve diğer kilitler korunur. Her tur sonunda yeni sohbet promptu bu protokolü ve aynı tur sonu zincirini taşır.
+
+
+## 2026-12-26 — Kullanıcı kararı: kaynak aktarımı ve nihai Windows/Edge kabulü ayrı
+
+- Tek aktif repo `uysalayhan23/DTS`, tek dal `main`. Kullanıcı bu tarihli açık kararıyla doğrulanmış kaynak/test değişikliklerinin koşullu, force olmayan main aktarımında Windows/Edge görsel kabulünü ön koşul olmaktan çıkarmıştır. Diğer uygulanabilir regresyon, kaynak bütünlüğü, paket ve güvenlik kapıları korunur; bilinen ürün hatası yayımlanmaz.
+- Windows/Edge görsel kabulü nihai sürüm/COMPLETE/ENTEGRE_KABUL için zorunlu kalır; yapılmadığında açıkça REVIEW olarak belirtilir. `docs/dts-integration/PROTOCOL.md` içindeki runtime yayın engeli yalnız bu ayrım kapsamında güncel kullanıcı talimatına tabi; diğer kilitleri değiştirme. Tek seferlik 0fa6374 kabul izni başka Actions çalıştırma yetkisi değildir. Yeni dal, PR, force-push ve otomasyon değişikliği yasak.

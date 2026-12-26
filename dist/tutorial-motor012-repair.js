@@ -1,0 +1,22 @@
+(function(root){
+'use strict';
+const L=root.DTSTutorialLessons,l=L?.byId?.['motor-special-outline-012'];
+if(l?.kind!=='wiring'||l.project.wires.length!==30||!l.project.components.some(c=>c.typeId==='motor-3p')||l.batch110Practice?.model!=='selector')return;
+const clone=x=>JSON.parse(JSON.stringify(x)),c=(id,typeId,ref,label,x)=>({id,typeId,ref,label,x,y:180,rotation:0,state:false,address:'',note:''});
+const components=[c('g1','supply-1p','G1','Sanal L / N / PE',100),{...c('sw','packet-reversing-1p','S1','Sanal 0 / ileri / geri paket şalter',400),position:0},{...c('motor','motor-1p','M1','Ana ve yardımcı sargılı sanal motor',750),windingConnection:'external'}];
+const rows=[['g1','L','sw','L','L','#b45309'],['g1','N','sw','N','N','#1e88e5'],['sw','U1','motor','U','L','#b45309'],['sw','U2','motor','N','N','#1e88e5'],['sw','Z1','motor','Z1','CONTROL','#808080'],['sw','Z2','motor','Z2','CONTROL','#808080'],['g1','PE','motor','PE','PE','#16a34a']];
+const wires=rows.map(([a,ap,b,bp,role,color],i)=>({id:'motor012-'+(i+1),from:{c:a,p:ap},to:{c:b,p:bp},role,color,size:'1.5',points:[],tutorialHint:a+'/'+ap+' → '+b+'/'+bp,tutorialWhy:'Sanal tek fazlı paket şalter bağlantısı.'}));
+l.project={...l.project,components,wires,junctions:[],colorRoles:{...l.project.colorRoles,'#b45309':'L','#1e88e5':'N','#808080':'CONTROL','#16a34a':'PE'}};
+l.steps=wires.map(w=>({from:w.from,to:w.to,hint:w.tutorialHint,why:w.tutorialWhy,color:w.color,role:w.role,size:w.size}));
+l.summary=l.learningGoal='Tek fazlı motorda paket şalterle sanal yön seçimini incelemek.';
+l.explanation='Sanal paket şalter 0 konumunda devreyi açar; 1 ve 2 konumlarında yardımcı sargı uçlarının bağlantısı değişir ve sanal yön göstergesi tersine döner. Bu ideal model gerçek kondansatör, kalkış momenti veya faz açısını hesaplamaz. PE kopukluğu motoru durdurmaz; fiziksel koruma kabulü değildir.';
+const steps=['Tahmin et: Şalter 0, 1 ve 2 konumlarında ne olur?','Örnek kanıt: Sanal motorun durma ve yön göstergesini her konumda karşılaştır.','Neden-sonuç: Yardımcı sargının bağlantı yönü değişince göstergenin neden terslendiğini açıkla.','Kendini değerlendir: Kopuk bağlantı ve gerçek motor için hangi kanıt eksik?'];
+l.beginnerSteps=steps.slice();l.quiz={question:'Sanal şalter 0 konumundayken motor ne yapar?',options:['Durur','İleri döner','Geri döner'],answer:0,why:'0 konumunda sanal motor besleme yolu açılır.'};
+l.practiceGuide={...l.practiceGuide,version:'motor012-reversing-v1',method:'virtual-circuit-check',virtualOnly:true,canonicalGraphUnchanged:false,physicalTestAccepted:false,pedagogicalAcceptance:false,fullyRich:false,steps:steps.slice()};
+l.pedagogyReview={...l.pedagogyReview,componentIds:components.map(c=>c.typeId),titleTopologyStatus:'REVIEW',physicalAcceptance:false,windowsVisualAcceptance:false,independentPedagogicalAcceptance:false};l.topicReview={...l.topicReview,sourceCircuitPreserved:false,simulationAcceptance:false,visualAcceptance:false,previousTopology:'unrelated three-phase reversal',correction:'single-phase virtual packet switch'};
+l.meb={...l.meb,appLearningGoal:l.learningGoal};l.materials=components.map(c=>({componentId:c.id,typeId:c.typeId,label:c.label,why:'Sanal tek fazlı yön seçimi deneyindeki görevi.'}));l.concepts=['tek faz','yardımcı sargı','paket şalter','sanal yön'];l.safety='Yalnız sanal eğitim. Gerçek motor, şalter, kondansatör ve PE seçimi yetkili uzman ve üretici verisine göre doğrulanmalıdır.';l.powerSteps=[];l.powerExplanation='Sanal tek faz besleme ve yön seçimi; gerçek faz veya hız ölçümü değildir.';
+const historicalInspect=l.batch110Practice.inspect,reference=clone(l.project),key=JSON.stringify;
+const inspect=project=>{if(!project||!Array.isArray(project.components)||!Array.isArray(project.wires))throw TypeError('project');const got=project.wires.map(key),expected=reference.wires.map(key),missing=expected.filter(w=>!got.includes(w)),extra=got.filter(w=>!expected.includes(w)),duplicates=got.filter((w,i)=>got.indexOf(w)!==i),componentsMatch=key(project.components)===key(reference.components);return {match:componentsMatch&&!missing.length&&!extra.length&&!duplicates.length,componentsMatch,missing,extra,duplicates};};
+l.batch110Practice={...l.batch110Practice,historicalInspect,inspect,topologyCorrection:'Previous three-phase graph replaced by virtual single-phase reversing switch.'};
+L._motor012Repair=true;
+})(typeof window==='undefined'?globalThis:window);

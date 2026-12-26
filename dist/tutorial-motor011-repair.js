@@ -1,0 +1,22 @@
+(function(root){
+'use strict';
+const L=root.DTSTutorialLessons,l=L?.byId?.['motor-special-outline-011'];
+if(l?.kind!=='wiring'||l.project.wires.length!==30||!l.project.components.some(c=>c.typeId==='motor-3p')||l.batch110Practice?.model!=='relative')return;
+const clone=x=>JSON.parse(JSON.stringify(x)),c=(id,typeId,ref,label,x)=>({id,typeId,ref,label,x,y:180,rotation:0,state:false,address:'',note:''});
+const components=[c('g1','supply-1p','G1','Sanal L / N / PE',130),{...c('motor','motor-1p','M1','Ana ve yardımcı sargılı sanal motor',600),windingConnection:'external'}];
+const rows=[['g1','L','motor','U','L','#b45309'],['g1','N','motor','N','N','#1e88e5'],['g1','L','motor','Z1','L','#b45309'],['g1','N','motor','Z2','N','#1e88e5'],['g1','PE','motor','PE','PE','#16a34a']];
+const wires=rows.map(([a,ap,b,bp,role,color],i)=>({id:'motor011-'+(i+1),from:{c:a,p:ap},to:{c:b,p:bp},role,color,size:'1.5',points:[],tutorialHint:a+'/'+ap+' → '+b+'/'+bp,tutorialWhy:'Sanal tek faz sargı bağlantısı.'}));
+l.project={...l.project,components,wires,junctions:[],colorRoles:{...l.project.colorRoles,'#b45309':'L','#1e88e5':'N','#16a34a':'PE'}};
+l.steps=wires.map(w=>({from:w.from,to:w.to,hint:w.tutorialHint,why:w.tutorialWhy,color:w.color,role:w.role,size:w.size}));
+l.summary=l.learningGoal='Sanal tek fazlı motorda yardımcı sargı bağlantısının yönle ilişkisini incelemek.';
+l.explanation='Sanal modelde ana sargı bağlantısı sabitken yardımcı sargı uçlarının yerini değiştirmek sanal yön göstergesini tersine çevirir. Bu, yalnızca sanal yeniden kablolama deneyidir. Gerçek kondansatör, kalkış momenti, faz açısı ve PE güvenliği modellenmez; PE kopukluğu sanal motoru durdurmaz.';
+const steps=['Tahmin et: Yardımcı sargının bağlantı yönü değişirse gösterge ne olur?','Örnek kanıt: Sanal Z1 ve Z2 bağlantılarını karşılaştır.','Neden-sonuç: Ana ve yardımcı sargıların göreli bağlantısını açıkla.','Kendini değerlendir: Fiziksel motor için hangi kanıtlar eksiktir?'];
+l.beginnerSteps=steps.slice();l.quiz={question:'Sanal modelde yön örneğini değiştirmek için hangi sargının bağlantısı değiştirilir?',options:['Yardımcı sargı','PE iletkeni','Hiçbir bağlantı'],answer:0,why:'Ana sargı sabitken yardımcı sargı bağlantısının yönü değiştirilir.'};
+l.practiceGuide={...l.practiceGuide,version:'motor011-reversing-v1',method:'virtual-circuit-check',virtualOnly:true,canonicalGraphUnchanged:false,physicalTestAccepted:false,pedagogicalAcceptance:false,fullyRich:false,steps:steps.slice()};
+l.pedagogyReview={...l.pedagogyReview,componentIds:components.map(c=>c.typeId),titleTopologyStatus:'REVIEW',physicalAcceptance:false,windowsVisualAcceptance:false,independentPedagogicalAcceptance:false};l.topicReview={...l.topicReview,sourceCircuitPreserved:false,simulationAcceptance:false,visualAcceptance:false,previousTopology:'unrelated three-phase reversal',correction:'single-phase virtual manually rewired auxiliary winding'};
+l.meb={...l.meb,appLearningGoal:l.learningGoal};l.materials=components.map(c=>({componentId:c.id,typeId:c.typeId,label:c.label,why:'Sanal tek fazlı yön örneğindeki görevi.'}));l.concepts=['tek faz','ana sargı','yardımcı sargı','sanal yön'];l.safety='Yalnız sanal eğitim. Gerçek motor bağlantıları, enerjisizlik doğrulaması ve PE yetkili uzman ve üretici verisine göre yapılmalıdır.';l.powerSteps=[];l.powerExplanation='Sanal tek faz besleme; fiziksel faz veya hız ölçümü değildir.';
+const historicalInspect=l.batch110Practice.inspect,reference=clone(l.project),key=JSON.stringify;
+const inspect=project=>{if(!project||!Array.isArray(project.components)||!Array.isArray(project.wires))throw TypeError('project');const got=project.wires.map(key),expected=reference.wires.map(key),missing=expected.filter(w=>!got.includes(w)),extra=got.filter(w=>!expected.includes(w)),duplicates=got.filter((w,i)=>got.indexOf(w)!==i),componentsMatch=key(project.components)===key(reference.components);return {match:componentsMatch&&!missing.length&&!extra.length&&!duplicates.length,componentsMatch,missing,extra,duplicates};};
+l.batch110Practice={...l.batch110Practice,historicalInspect,inspect,topologyCorrection:'Previous three-phase graph replaced by virtual single-phase auxiliary winding example.'};
+L._motor011Repair=true;
+})(typeof window==='undefined'?globalThis:window);

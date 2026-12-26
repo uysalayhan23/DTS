@@ -1,0 +1,20 @@
+(function(root){
+'use strict';
+const L=root.DTSTutorialLessons,l=L?.byId?.['motor-special-outline-010'],donor=L?.byId?.['motor-special-outline-009'];
+if(l?.kind!=='wiring'||l.project.wires.length!==30||!l.project.components.some(c=>c.typeId==='motor-3p')||donor?.project?.wires.length!==12||donor.project.components.map(c=>c.typeId).join('|')!=='supply-1p|push-nc|push-no|coil-contactor|contact-no|contact-no|motor-1p'||l.batch110Practice?.model!=='seal')return;
+const clone=x=>JSON.parse(JSON.stringify(x)),p=clone(donor.project),old=l.project;
+l.project={...old,components:p.components,wires:p.wires.map((w,i)=>({...w,id:'motor010-'+(i+1)})),junctions:[],colorRoles:p.colorRoles};
+l.steps=l.project.wires.map(w=>({from:w.from,to:w.to,hint:w.tutorialHint,why:w.tutorialWhy,color:w.color,role:w.role,size:w.size}));
+l.summary=l.learningGoal='Tek fazlı motorun START/STOP ve mühürleme mantığını incelemek.';
+l.explanation='Sanal START K1 bobinini etkinleştirir; K1 yardımcı kontağı START bırakılınca bobini tutar. STOP açılınca bobin ve motor durur. Ana ve yardımcı sargı uçları sanal modele bağlanmıştır. Kondansatör, gerçek kalkış torku ve faz farkı modellenmemiştir. PE kopukluğu bu çözücüde motoru durdurmaz; fiziksel koruma kabulü değildir.';
+const steps=['Tahmin et: START bırakılırsa motor ne yapar?','Örnek kanıt: K1 mühürleme kontağının durumunu START ve STOP sırasında incele.','Neden-sonuç: Yardımcı kontak bobin beslemesini neden sürdürür?','Kendini değerlendir: Kopuk mühürleme hattı ve gerçek motor modeli için hangi kanıt eksiktir?'];
+l.beginnerSteps=steps.slice();l.quiz={question:'START bırakıldıktan sonra bobini sanal olarak hangi yol besler?',options:['K1 mühürleme kontağı','PE iletkeni','Açık STOP kontağı'],answer:0,why:'K1 yardımcı NO kontağı kapalı kaldığı sürece bobin besleme yolu sürer.'};
+l.practiceGuide={...l.practiceGuide,version:'motor010-seal-v1',method:'virtual-circuit-check',virtualOnly:true,canonicalGraphUnchanged:false,physicalTestAccepted:false,pedagogicalAcceptance:false,fullyRich:false,steps:steps.slice()};
+l.pedagogyReview={...l.pedagogyReview,componentIds:l.project.components.map(c=>c.typeId),titleTopologyStatus:'REVIEW',physicalAcceptance:false,windowsVisualAcceptance:false,independentPedagogicalAcceptance:false};
+l.topicReview={...l.topicReview,sourceCircuitPreserved:false,simulationAcceptance:false,visualAcceptance:false,previousTopology:'unrelated 3-phase reversal',correction:'009 single-phase ideal seal example'};
+l.meb={...l.meb,appLearningGoal:l.learningGoal};l.safety='Yalnız sanal eğitim. Gerçek motor bağlantısı, kondansatör ve PE koruması üretici verisi ve yetkili uzman tarafından doğrulanmalıdır.';
+l.powerExplanation='Sanal tek fazlı motor, START/STOP, K1 mühürleme ve ayrı PE referansı.';l.powerSteps=[];l.materials=l.project.components.map(c=>({componentId:c.id,typeId:c.typeId,label:c.label,why:'Sanal START/STOP mühürleme deneyindeki görevi.'}));l.concepts=['tek faz','ana ve yardımcı sargı','START/STOP','mühürleme'];const historicalInspect=l.batch110Practice.inspect,reference=clone(l.project),key=JSON.stringify;
+const inspect=project=>{if(!project||!Array.isArray(project.components)||!Array.isArray(project.wires))throw TypeError('project');const got=project.wires.map(key),expected=reference.wires.map(key),missing=expected.filter(w=>!got.includes(w)),extra=got.filter(w=>!expected.includes(w)),duplicates=got.filter((w,i)=>got.indexOf(w)!==i),componentsMatch=key(project.components)===key(reference.components);return {match:componentsMatch&&!missing.length&&!extra.length&&!duplicates.length,componentsMatch,missing,extra,duplicates};};
+l.batch110Practice={...l.batch110Practice,historicalInspect,inspect,topologyCorrection:'Previous three-phase graph replaced by 009 single-phase seal reference; prior history preserved.'};
+L._motor010Repair=true;
+})(typeof window==='undefined'?globalThis:window);

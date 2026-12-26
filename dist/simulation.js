@@ -679,11 +679,19 @@
   // SC793: strictly opt-in SANAL capacitor-run single-phase topology check.
   // Not a phase angle, inrush, torque or measured RPM simulation.
   function solveSc793CapacitorMotor(project,byId){
-    if(project?.tutorialLesson?.id!=='motor-direct-power-outline-049'||
-       project.sc793CapacitorModel!=='SC793-IDEAL-CAPACITOR-RUN-TOPOLOGY-V1')return null;
+    const motor019=project?.tutorialLesson?.id==='motor-special-outline-019';
+    const motor020=project?.tutorialLesson?.id==='motor-special-outline-020';
+    const tutorialMotor=motor019||motor020;
+    const modelName=motor020?'motor020':motor019?'motor019':'sc793';
+    const sc793=project?.tutorialLesson?.id==='motor-direct-power-outline-049'&&
+      project.sc793CapacitorModel==='SC793-IDEAL-CAPACITOR-RUN-TOPOLOGY-V1';
+    if(!tutorialMotor&&!sc793)return null;
+    // 019 and 020 are fail-closed even for stale lessons without the explicit marker.
+    // This is a teaching connection check, not physical motor or protection simulation.
     const parts=Object.fromEntries((project.components||[]).map(x=>[x.id,x])),
       supply=parts.g,motor=parts.motor,cap=parts.cap,
-      componentOk=project.components.length===3&&
+      componentOk=(!tutorialMotor||((motor019?project.motor019CapacitorModel==='MOTOR019-IDEAL-CAPACITOR-RUN-TOPOLOGY-V1':project.motor020CapacitorModel==='MOTOR020-IDEAL-CAPACITOR-RUN-TOPOLOGY-V1')&&
+       supply?.sourceEnabled!==false&&!(project.junctions||[]).length))&&project.components.length===3&&
        supply?.typeId==='supply-1p'&&motor?.typeId==='motor-1p'&&
        motor.windingConnection==='external'&&cap?.typeId==='capacitor'&&
        Number.isFinite(Number(cap.capacitance))&&
@@ -698,24 +706,40 @@
        (w.from?.c===b&&w.from?.p===bp&&w.to?.c===a&&w.to?.p===ap)));
     const allConnected=componentOk&&ws.length===links.length&&
       links.every(([a,ap,b,bp])=>pair(a,ap,b,bp));
+    if(tutorialMotor)clear(project); // clear all stale displays, not only motor animation
     for(const x of project.components){
       x._active=false;x._powered=false;x._spin=0;
-      if(x.id==='motor'){delete x._motorRPM;x._sc793CapacitorRunValid=false;}
+      if(tutorialMotor){delete x._motorRPM;delete x._motor019CapacitorRunValid;delete x._motor020CapacitorRunValid;delete x._sc793CapacitorRunValid;if(x.id==='motor')x['_'+modelName+'CapacitorRunValid']=false;}
+      else if(x.id==='motor'){delete x._motorRPM;x._sc793CapacitorRunValid=false;}
     }
     if(motor){motor._active=motor._powered=!!allConnected;
       motor._spin=allConnected?1:0;
-      motor._sc793CapacitorRunValid=!!allConnected;
-      motor._sc793PhysicalPhaseShiftSolved=false;}
+      if(tutorialMotor){motor['_'+modelName+'CapacitorRunValid']=!!allConnected;motor['_'+modelName+'PhysicalPhaseShiftSolved']=false;}
+      else {motor._sc793CapacitorRunValid=!!allConnected;motor._sc793PhysicalPhaseShiftSolved=false;}}
     if(cap){cap._active=cap._powered=!!allConnected;}
     return {blocked:false,stable:true,shortCircuit:false,oscillating:false,
-      nativeModel:'sc793-virtual-capacitor-wiring',
+      nativeModel:modelName+'-virtual-capacitor-wiring',
       idealEducationalModel:true,physicalAcceptance:false,
       phaseShiftSolved:false,torqueSolved:false,rotorRpmSolved:false,
       auxiliaryWindingConnected:!!allConnected,
-      reason:allConnected?null:'sc793-open-or-invalid-capacitor-branch'};
+      reason:allConnected?null:(modelName+'-open-or-invalid-capacitor-branch')};
   }
 
+  const TutorialBjtDc=typeof module==='object'&&module.exports?require('./tutorial-bjt-dc-model.js'):root.DTSTutorialBjtDc;
   function solve(project,byId,options={}){
+    // Reject stale unrelated three-phase graphs saved under this teaching lesson.
+    if(['motor-special-outline-010','motor-special-outline-011','motor-special-outline-012'].includes(project?.tutorialLesson?.id)&&project.components?.some(c=>c.typeId==='motor-3p'||c.typeId==='supply-3p')){
+      clear(project);
+      return {blocked:true,stable:false,shortCircuit:false,oscillating:false,timed:false,damaged:[],reason:project.tutorialLesson.id==='motor-special-outline-010'?'obsolete-three-phase-motor010':project.tutorialLesson.id==='motor-special-outline-011'?'obsolete-three-phase-motor011':'obsolete-three-phase-motor012'};
+    }
+
+    // This lesson is a diagram-only synchronous speed exercise, including old
+    // saved versions whose unrelated reversal graph must never run.
+    if(project?.tutorialLesson?.id==='motor-special-outline-022'){
+      clear(project);
+      return {blocked:true,stable:false,shortCircuit:false,oscillating:false,timed:false,damaged:[],nativeModel:'motor022-reference-only',physicalAcceptance:false,reason:'reference-only'};
+    }
+    if(TutorialBjtDc?.own(project))return TutorialBjtDc.solve(project,byId,options,clear,Multimeter,Leads);
     // Explicit ownership of scoped educational instruments. Exact project topology
     // still belongs to the individual model; unknown aliases cannot fall through
     // into a generic solver. R5 may legitimately reuse R4 parts, so newest scope
@@ -1212,7 +1236,7 @@ for(const c of project.components){c._solveNow=now;const ed=definition(byId,c);i
         const polarity=phaseMotors.has(k)?net.phaseDirection(c,k==='motor-dahlender'&&c._motorSpeed==='high'?['X','Y','Z']:ids.slice(0,3)):d.id==='motor-1p'?(net.find(pinKey(c.id,'U'))===net.find(pinKey(c.id,'Z1'))?1:-1):k==='motor-dc'?net.dcDirection(c,ids[0],ids[1]):1;
         c._spin=polarity*(c.direction==='ccw'?-1:1);
         const source=net.at(c,ids[0]).find(v=>v.domain.startsWith('out:')),physicalHCFA=d.id===HCFA.motorId?project.components.find(x=>definition(byId,x)?.id===HCFA.id&&['U','V','W'].every((p,i)=>net.find(pinKey(x.id,p))===net.find(pinKey(c.id,p)))):null,drive=source&&project.components.find(x=>'out:'+x.id===source.domain&&isDrive(definition(byId,x)))||physicalHCFA;
-        if(drive){c._motorDrive=drive.id;const ds=driveState(drive)||{},signedRpm=Number(ds.rpm||0);c._motorHz=Math.abs(Number(ds.hz||0));c._motorRPM=Math.abs(signedRpm);if(signedRpm<0)c._spin=-Math.abs(c._spin||1);else if(signedRpm>0)c._spin=Math.abs(c._spin||1)}else if(project.projectId==='tutorial-session-source-electronic-switching-src-11'||project.tutorialLesson?.id==='electronic-switching-src-11'){delete c._motorRPM;}else c._motorRPM=Math.abs(Number(c.motorRatedRpm??d.motorSpec?.ratedRpm??d.ratedRpm??1500));c._motorAngle=((c._motorAngle||0)+Number(c._motorRPM||0)*.12*(options.now?1:.3)*Math.sign(c._spin||1))%360;
+        if(k==='motor-dahlender'&&['motor-start-speed-outline-024','motor-start-speed-outline-025'].includes(project.tutorialLesson?.id)){delete c._motorRPM;}else if(drive){c._motorDrive=drive.id;const ds=driveState(drive)||{},signedRpm=Number(ds.rpm||0);c._motorHz=Math.abs(Number(ds.hz||0));c._motorRPM=Math.abs(signedRpm);if(signedRpm<0)c._spin=-Math.abs(c._spin||1);else if(signedRpm>0)c._spin=Math.abs(c._spin||1)}else if(project.projectId==='tutorial-session-source-electronic-switching-src-11'||project.tutorialLesson?.id==='electronic-switching-src-11'){delete c._motorRPM;}else c._motorRPM=Math.abs(Number(c.motorRatedRpm??d.motorSpec?.ratedRpm??d.ratedRpm??1500));c._motorAngle=((c._motorAngle||0)+Number(c._motorRPM||0)*.12*(options.now?1:.3)*Math.sign(c._spin||1))%360;
       }
     }
     for(const c of project.components){const d=definition(byId,c);if(!d?.incrementalEncoder38mm)continue;const motor=IncrementalEncoder.motorCoupling?.(project,byId,c);if(motor)IncrementalEncoder.syncMotor(c,d,project,byId,now,true);else{delete c._encoderMotorId;delete c._encoderMotorRef;}}
@@ -1636,12 +1660,12 @@ for(const c of project.components){c._solveNow=now;const ed=definition(byId,c);i
   // SC17 opt-in: bipolar AC TRIAC with two *independent* half-cycle firings.
   // Educational low-voltage virtual source; not a product SPICE or mains model.
   function solveSc17TriacDimmerCycle(project,byId,options={}){
-    const scene=['electronic-switching-src-17','electronic-switching-outline-047','electronic-switching-outline-050','electronic-switching-outline-051',
+    const scene=['electronic-switching-src-17','electronic-switching-outline-047','electronic-switching-outline-050','electronic-switching-outline-051','electronic-switching-outline-083','electronic-switching-outline-084',
       'electronic-switching-outline-055'].includes(project?.tutorialLesson?.id)||
       ['tutorial-electronic-switching-src-17','tutorial-session-source-electronic-switching-src-17',
        'tutorial-session-source-electronic-switching-outline-047',
        'tutorial-session-source-electronic-switching-outline-050',
-       'tutorial-session-source-electronic-switching-outline-051',
+       'tutorial-session-source-electronic-switching-outline-051','tutorial-session-source-electronic-switching-outline-083','tutorial-session-source-electronic-switching-outline-084',
        'tutorial-session-source-electronic-switching-outline-055'].includes(project?.projectId);
     if(!scene&&!(options._energy37r2Base&&project.energy37r2==='e33-r37-phase'&&Energy37R2?.matches(project,byId)))return {result:solve(project,byId,options),verified:false};
     const result=solve(project,byId,options),part=id=>project.components.find(c=>c.id===id);
@@ -1738,9 +1762,9 @@ for(const c of project.components){c._solveNow=now;const ed=definition(byId,c);i
   // SC18 opto model: two isolated virtual supplies, LED-to-phototransistor
   // coupling ONLY through an illustrative CTR; never connect the DC rails.
   function solveSc18OptocouplerCycle(project,byId,options={}){
-    const scene=['electronic-switching-src-18','electronic-switching-outline-057','electronic-switching-outline-061','electronic-switching-outline-059'].includes(project?.tutorialLesson?.id)||
+    const scene=['electronic-switching-src-18','electronic-switching-outline-057','electronic-switching-outline-061','electronic-switching-outline-059','electronic-switching-outline-076','electronic-switching-outline-077'].includes(project?.tutorialLesson?.id)||
       ['tutorial-electronic-switching-src-18','tutorial-session-source-electronic-switching-src-18',
-       'tutorial-session-source-electronic-switching-outline-057','tutorial-session-source-electronic-switching-outline-061','tutorial-session-source-electronic-switching-outline-059'].includes(project?.projectId);
+       'tutorial-session-source-electronic-switching-outline-057','tutorial-session-source-electronic-switching-outline-061','tutorial-session-source-electronic-switching-outline-059','tutorial-session-source-electronic-switching-outline-076','tutorial-session-source-electronic-switching-outline-077'].includes(project?.projectId);
     if(!scene&&!(options._energy37r2Base&&project.energy37r2==='e33-r37-opto'&&Energy37R2?.matches(project,byId)))return {result:solve(project,byId,options),verified:false};
     const result=solve(project,byId,options),part=id=>project.components.find(c=>c.id===id);
     const g1=part('g1'),g2=part('g2'),sg=part('sg'),rin=part('rin'),rout=part('rout'),u=part('u1');

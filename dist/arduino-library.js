@@ -96,6 +96,10 @@
     part('arduino-soil','Toprak Nem Sensörü','FC-28 tarzı toprak nem probu + LM393 modülü','arduino-inputs','arduino-analog-sensor',250,150,[P('VCC','VCC',250,34,'right'),P('AO','AO',250,75,'right'),P('GND','GND',250,116,'right')],{arduinoRole:'analog',arduinoLabel:'Nem',arduinoDefault:220,soilInteractive:true,refPrefix:'SEN',searchTerms:'toprak nem sensörü soil moisture FC-28 probe water',visualInfo:{match:'photo-reference-redraw',model:'FC-28 soil moisture probe + comparator module',source:'FC-28 gerçek ürün formu referanslı yerel SVG; hareketli prob ve 1 ölçekli su kabı eğitim etkileşimi'}}),
     part('arduino-rain','Yağmur Sensörü','Yağmur algılama modülü','arduino-inputs','arduino-analog-sensor',120,85,[P('VCC','VCC',0,20,'left'),P('AO','AO',0,43,'left'),P('GND','GND',0,66,'left')],{arduinoRole:'analog',arduinoLabel:'Yağmur',arduinoDefault:200}),
     part('arduino-mq2','MQ-2 Gaz Sensörü','MQ-2 analog gaz modülü','arduino-inputs','arduino-analog-sensor',120,90,[P('VCC','VCC',0,22,'left'),P('AO','AO',0,45,'left'),P('GND','GND',0,68,'left')],{arduinoRole:'analog',arduinoLabel:'Gaz',arduinoDefault:180}),
+    // SEN0466 terminal identities follow the manufacturer's pinout; this is a symbolic virtual training part.
+    part('arduino-sen0466-co','SEN0466 CO Sensörü (sanal)','DFRobot SEN0466 · ham analog çıkış','arduino-inputs','arduino-analog-sensor',180,150,[
+      ...left(['D/T','C/R','-','+'],180,150),...right(['VCC','GND','V0','ALA','NA'],180,150)
+    ],{arduinoRole:'analog',arduinoLabel:'Sanal CO',coRawAnalog:true,visualInfo:{match:'symbolic-reference',source:'https://wiki.dfrobot.com/sen0466/',physicalAcceptance:false}}),
     // Tutorial-only optical components: real 2/3-pin connection model, virtual
     // 38 kHz carrier and no certified distance/ambient optical behavior.
     part('arduino-ir-tx-38khz','IR 38 kHz verici','940 nm 38 kHz sanal modüle IR verici','arduino-inputs','arduino-ir-transmitter',108,82,[P('A','Anot',0,25,'left'),P('K','Katot',0,58,'left')],{arduinoRole:'ir-emitter',virtualCarrierHz:38000,arduinoLabel:'IR TX'}),
@@ -410,6 +414,10 @@
     }
     if(d.id==='arduino-lm35'){
       return '<g class="arduino-material arduino-orthographic lm35-photo-redraw"><path d="M35 62V96M55 62V96M75 62V96" stroke="#111" stroke-width="3.2" stroke-linecap="round"/><path d="M23 23q32-23 64 0v39H23Z" fill="#23282c" stroke="#0b0f12" stroke-width="3"/><path d="M29 27q24-14 49-1" stroke="#627179" stroke-width="3" opacity=".55"/><text x="55" y="47" text-anchor="middle" font-size="11" fill="#e7eef1">LM35</text><text x="35" y="91" text-anchor="middle" font-size="5.5" fill="#444">VCC</text><text x="55" y="91" text-anchor="middle" font-size="5.5" fill="#444">OUT</text><text x="75" y="91" text-anchor="middle" font-size="5.5" fill="#444">GND</text></g>';
+    }
+    if(d.coRawAnalog){
+      const r=c._co139,reading=r?.valid?'ADC '+r.adc+' · '+r.voltage.toFixed(2)+' V':'ÖLÇÜM YOK';
+      return '<g class="arduino-material"><rect x="12" y="8" width="156" height="134" rx="5" fill="#255c70" stroke="#173d48"/><text x="90" y="42" text-anchor="middle" fill="white" font-size="13">SEN0466 · SANAL</text><text x="90" y="78" text-anchor="middle" fill="white" font-size="12">CO</text><text x="90" y="110" text-anchor="middle" fill="#d9ffef" font-size="10">'+esc(reading)+'</text></g>';
     }
     if(d.id==='arduino-mq2'){
       return '<g class="arduino-material arduino-orthographic mq2-photo-redraw"><rect x="6" y="6" width="'+(W-12)+'" height="'+(H-12)+'" rx="5" fill="#215f96" stroke="#123e68" stroke-width="3"/><circle cx="43" cy="44" r="27" fill="#c6cbcd" stroke="#6d767b" stroke-width="3"/><circle cx="43" cy="44" r="21" fill="#dce0e2" stroke="#8f979b"/><path d="M25 30l36 28M25 58l36-28M22 39h42M22 49h42M34 21v46M51 21v46" stroke="#7e878b" stroke-width="1.4"/><rect x="78" y="21" width="25" height="34" rx="3" fill="#247ac7"/><circle cx="90.5" cy="31" r="5" fill="#b9893b"/><rect x="77" y="62" width="28" height="13" rx="2" fill="#22282b"/><text x="91" y="71" text-anchor="middle" font-size="5.5" fill="#eef2f4">LM393</text><text x="43" y="79" text-anchor="middle" font-size="6.5" fill="#fff">MQ-2</text></g>';
