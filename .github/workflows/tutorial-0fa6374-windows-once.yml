@@ -1,0 +1,95 @@
+name: TUTORIAL 0fa6374 Windows Edge acceptance (one time)
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/tutorial-0fa6374-windows-once.yml'
+permissions:
+  contents: read
+jobs:
+  windows-edge:
+    if: github.event.before == '1449545735f1fc8103ad9d33fe52f1e8a7cbd59a'
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: '0fa63744305eec5964b380abac1c7dedda3371a8'
+          persist-credentials: false
+      - name: Verify pinned source and package
+        shell: pwsh
+        run: |
+          if ((git rev-parse HEAD).Trim() -ne '0fa63744305eec5964b380abac1c7dedda3371a8') { throw 'Wrong commit' }
+          if ((git rev-parse 'HEAD^{tree}').Trim() -ne '57b76bfdd82a58f036487dd8afe51cb1f88bd5fa') { throw 'Wrong tree' }
+          python scripts/package.py --output build/TUTORIAL_Windows.zip
+          if ($LASTEXITCODE -ne 0) { throw 'Package failed' }
+          Expand-Archive build/TUTORIAL_Windows.zip -DestinationPath product
+      - name: Native Windows launcher
+        shell: cmd
+        working-directory: product/Devre_Tasarim_Studyosu
+        run: |
+          set DTS_LAUNCHER_TEST=1
+          call BASLAT.bat
+          if errorlevel 1 exit /b 1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Offline Edge actual browser and screenshots
+        shell: pwsh
+        run: |
+          npm install --no-save --no-package-lock --ignore-scripts --no-audit --no-fund playwright@1.51.1
+          if ($LASTEXITCODE -ne 0) { throw 'Playwright install failed' }
+          New-Item -ItemType Directory -Force evidence | Out-Null
+          @'
+          const {chromium}=require('playwright');
+          const assert=require('node:assert/strict');
+          const fs=require('node:fs');
+          const {pathToFileURL}=require('node:url');
+          const path=require('node:path');
+          (async()=>{
+            const browser=await chromium.launch({channel:'msedge',headless:false});
+            try {
+              const context=await browser.newContext({viewport:{width:1600,height:900},offline:true});
+              const page=await context.newPage();
+              const errors=[];page.on('pageerror',e=>errors.push(e.message));
+              await page.goto(pathToFileURL(path.resolve('product/Devre_Tasarim_Studyosu/dist/index.html')).href);
+              await page.waitForFunction(()=>window.DTSStudio&&window.DTSEditor);
+              await page.locator('#safetyAcknowledge').click({timeout:1500}).catch(()=>{});
+              await page.locator('[data-open-tutorial]').first().waitFor({state:'visible'});
+              assert.equal(await page.locator('.dashboard-startup-fault').count(),0);
+              await page.screenshot({path:'evidence/dashboard.png'});
+              await page.locator('[data-open-tutorial]').first().click();
+              await page.waitForFunction(()=>document.querySelectorAll('#tutorialTopicGrid .tutorial-topic-card').length>20,null,{timeout:60000});
+              await page.screenshot({path:'evidence/tutorial.png'});
+              const count=await page.evaluate(()=>Object.keys(DTSTutorialLessons.byId).length);
+              assert.ok(count>1000);
+              const ids=['sensor-analog-apps-outline-139','motor-special-outline-010','motor-special-outline-011','motor-special-outline-012'];
+              for(const id of ids){
+                await page.evaluate(id=>DTSTutorialMode.open(id),id);
+                await page.waitForFunction(id=>DTSEditor.getProject().tutorialLesson?.id===id,id);
+                await page.locator('#tutorialCoach').waitFor({state:'visible'});
+                if(id===ids[0]){
+                  const p=await page.evaluate(()=>DTSEditor.getProject());
+                  assert.equal(p.wires.length,5);
+                  assert.ok(p.components.some(c=>c.typeId==='arduino-sen0466-co'));
+                }
+                await page.screenshot({path:'evidence/'+id+'.png'});
+              }
+              assert.deepEqual(errors,[]);
+              fs.writeFileSync('evidence/report.json',JSON.stringify({browser:browser.version(),platform:process.platform,offline:true,count,ids,errors},null,2));
+              console.log('Windows Edge offline dashboard and lessons PASS',count,ids);
+            } finally {await browser.close()}
+          })().catch(e=>{console.error(e);process.exitCode=1});
+          '@ | Set-Content -Encoding utf8 tutorial-edge-once.cjs
+          node tutorial-edge-once.cjs
+          if ($LASTEXITCODE -ne 0) { throw 'Edge check failed' }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: TUTORIAL-0fa6374-Windows-Edge
+          path: |
+            evidence/
+            build/TUTORIAL_Windows.json
+            build/TUTORIAL_Windows.sha256
+          if-no-files-found: warn
+          retention-days: 14
