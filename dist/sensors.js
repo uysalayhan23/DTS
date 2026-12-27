@@ -14,6 +14,15 @@
   function detect(c,d){
     if(!supported(d))return {enabled:false,detected:!!c.state};
     const s=settings(c,d),laser=!!(d.laserDistanceSensor||d.laser),enabled=s.target!=='none';
+    // Authored Hall exercises require a real virtual magnetic target, never
+    // a stale manual state or a clamped malformed persisted value.
+    if(d.id==='sensor-hall'&&c.tutorialHallTarget===true){
+      const raw=c.sensing||{},numeric=v=>typeof v==='number'&&Number.isFinite(v);
+      const valid=numeric(raw.distance)&&raw.distance>=0&&raw.distance<=1000&&
+        numeric(raw.offset)&&Math.abs(raw.offset)<=200&&numeric(raw.range)&&raw.range>=.1&&raw.range<=400;
+      const compatible=raw.target==='magnet',within=valid&&raw.distance>=(d.sensorMinimum||0)&&raw.distance<=raw.range+1e-8&&Math.abs(raw.offset)<=6;
+      return {...s,enabled:true,compatible,within,detected:compatible&&within,valid};
+    }
     const compatible=d.reedSensor?s.target==='magnet':d.id==='sensor-hall'&&d.sensorPrinciple==='magnetic'?s.target==='magnet':d.sensorPrinciple==='inductive'?s.target==='metal':d.sensorPrinciple==='optical'?['metal','plastic','wood','reflector'].includes(s.target):s.target!=='none';
     const within=s.distance<=s.range+1e-8&&s.distance>=(d.sensorMinimum||0)&&Math.abs(s.offset)<=(laser?15:d.sensorPrinciple==='ultrasonic'?Math.max(3,s.distance*Math.tan(Math.PI/30)):6);
     return {...s,enabled,compatible,within,detected:enabled?compatible&&within:!!c.state};
@@ -48,6 +57,7 @@
   function advance(c,d,dt){
     // Invalid or paused frames must not teleport or rewrite a virtual sensor target.
     if(!Number.isFinite(dt)||dt<=0||!supported(d))return false;
+    if(d.id==='sensor-hall'&&c.tutorialHallTarget===true&&!detect(c,d).valid)return false;
     const s=settings(c,d);if(s.target==='none'||!s.auto)return false;
     const low=s.range*.2,high=s.range*1.8,span=high-low,speed=span/1.4;
     let next=s.distance+speed*Math.max(0,Math.min(.1,dt))*s.travelDirection,dir=s.travelDirection;
@@ -57,7 +67,7 @@
     return true;
   }
   function markup(c,d){
-    if(!supported(d)||!detect(c,d).enabled)return '';
+    if(!supported(d)||!detect(c,d).enabled||(d.id==='sensor-hall'&&c.tutorialHallTarget===true&&settings(c,d).target==='none'))return '';
     if(d.laserDistanceSensor||d.laser){
       const {s,origin,center,v,n}=geometry(c,d),reading=detect(c,d),hit=reading.compatible&&reading.within;
       const beamEnd={x:center.x-v.x*18,y:center.y-v.y*18};
@@ -93,6 +103,29 @@
       : `<rect class="target-solid" x="-18" y="-18" width="36" height="36" rx="4" fill="${color}"/>${texture}`;
     return `<g class="sensor-environment ${active?'target-detected':''}" transform="rotate(${c.rotation||0} ${d.w/2} ${d.h/2})"><path class="sensor-range" d="M${origin.x} ${origin.y}L${end.x+n.x*14} ${end.y+n.y*14}L${end.x-n.x*14} ${end.y-n.y*14}Z"/><path class="sensor-beam" d="M${origin.x} ${origin.y}L${end.x} ${end.y}"/><line class="sensor-limit" x1="${end.x+n.x*18}" y1="${end.y+n.y*18}" x2="${end.x-n.x*18}" y2="${end.y-n.y*18}"/><g class="sensor-target" data-sensor-target="${attr(c.id)}" transform="translate(${center.x} ${center.y})" role="button" tabindex="0" aria-label="${d.id==='sensor-diffuse'?'Sürükle: '+targetName.toLocaleLowerCase('tr-TR')+' hedefi':'Sensör hedefini sürükleyin'}"><rect class="target-hit" x="-25" y="-25" width="50" height="50" rx="6"/>${targetArt}<path d="M-8 24h16m-5-4l5 4-5 4m-6-8l-5 4 5 4" fill="none" stroke="#64748b" stroke-width="1.5"/></g></g>`;
   }
-  const api={MM,materials,supported,settings,detect,actuated,setDistance,geometry,beginDrag,drag,advance,markup};
+  const hallLesson=project=>['sensor-analog-apps-src-20','sensor-analog-apps-src-07','sensor-analog-apps-outline-035','sensor-analog-apps-outline-037','sensor-analog-apps-outline-039','sensor-analog-apps-outline-083','sensor-analog-apps-outline-112','sensor-analog-apps-outline-129'].includes(project?.tutorialLesson?.id);
+  // Distinct wire-only nets: positive supply, return, sensor signal, switched load.
+  // Open wires are allowed as teaching faults. Active switches are not merged.
+  function hallWiring(project,from,to,ignoreWireId,byId){
+    if(!hallLesson(project))return true;
+    const groups=[['g1/P','s1/BN','ka1/13'],['g1/M','s1/BU','k1/A2','h1/X2'],['s1/BK','k1/A1'],['ka1/14','h1/X1']];
+    const parent=new Map(),find=x=>{if(!parent.has(x))parent.set(x,x);let y=x;while(parent.get(y)!==y)y=parent.get(y);return y};
+    const ep=r=>r?.j?'J/'+r.j:r?.c&&r?.p?r.c+'/'+r.p:null;
+    const join=(a,b)=>{a=ep(a);b=ep(b);if(a&&b)parent.set(find(a),find(b))};
+    for(const w of project.wires||[])if((ignoreWireId===undefined||w.id!==ignoreWireId)&&!w.mechanical&&w.role!=='MECHANICAL'&&!w.probeLead)join(w.from,w.to);
+    if(from&&to)join(from,to);
+    const seen=new Map();
+    for(const [i,group] of groups.entries())for(const pin of group){const r=find(pin);if(seen.has(r)&&seen.get(r)!==i)return false;seen.set(r,i);}
+    // A saved graph may bypass editor checks with an independent supply.
+    // Reject external source terminals merged into any authored net.
+    const sourceKinds=new Set(['supply','supply3','supply-dc-plus','supply-dc-minus','battery','bell-transformer','ac-virtual-source','virtual-bipolar-study-source','power24','rectifier']);
+    if(byId)for(const c of project.components||[]){
+      const d=byId[c.typeId];
+      if(c.id==='g1'||!d||!(sourceKinds.has(d.kind)||d.arduinoRole==='bench-supply'||d.excitationSource===true))continue;
+      if((d.pins||[]).some(p=>p?.id&&seen.has(find(c.id+'/'+p.id))))return false;
+    }
+    return true;
+  }
+  const api={MM,materials,supported,settings,detect,actuated,setDistance,geometry,beginDrag,drag,advance,markup,hallLesson,hallWiring};
   if(typeof module==='object'&&module.exports)module.exports=api;else root.CCSSensors=api;
 })(typeof window==='undefined'?globalThis:window);

@@ -735,9 +735,18 @@
     // These source-bound lessons are conceptual references, including stale saved copies
     // that still contain an unrelated three-phase or bell circuit.
     const referenceId=project?.tutorialLesson?.id;
-    if(typeof referenceId==='string'&&(/^(?:installation-systems-outline-(?:099|10[0-9]|11[0-9]|12[0-9]|13[0-9])|motor-special-outline-01[3-6])$/.test(referenceId))){
+    if(typeof referenceId==='string'&&(/^(?:installation-systems-outline-(?:099|10[0-9]|11[0-9]|12[0-9]|13[0-9]|14[0-9]|150)|motor-special-outline-01[3-6])$/.test(referenceId))){
       clear(project);
       return {blocked:true,stable:false,shortCircuit:false,oscillating:false,timed:false,damaged:[],nativeModel:'smart-motor-reference-only',physicalAcceptance:false,reason:'reference-only'};
+    }
+    if(Sensors.hallLesson(project)){
+      const hall=project.components.filter(c=>c.id==='s1'&&c.typeId==='sensor-hall');
+      // Restore the lesson marker in old saved exercises, not ordinary designs.
+      if(hall.length===1)hall[0].tutorialHallTarget=true;
+      if(!Sensors.hallWiring(project,undefined,undefined,undefined,byId)){
+        clear(project);
+        return {blocked:true,stable:false,shortCircuit:false,oscillating:false,timed:false,damaged:[],reason:'hall-lesson-net-bridge',physicalAcceptance:false};
+      }
     }
     // Reject stale unrelated three-phase graphs saved under this teaching lesson.
     if(['motor-special-outline-010','motor-special-outline-011','motor-special-outline-012'].includes(project?.tutorialLesson?.id)&&project.components?.some(c=>c.typeId==='motor-3p'||c.typeId==='supply-3p')){

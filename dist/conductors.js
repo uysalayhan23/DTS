@@ -1,5 +1,6 @@
 (function(root){
   'use strict';
+  const Sensors=typeof module==='object'&&module.exports?require('./sensors.js'):root.CCSSensors;
   const Leads=typeof module==='object'&&module.exports?require('./probe-leads.js'):root.DTSProbeLeads;
   const defaults={'#e53935':'L1','#f97316':'L2','#f4c430':'L3','#1e88e5':'N','#16a34a':'PE','#8b5a2b':'+24V','#111827':'0V','#8b5cf6':'SIGNAL','#808080':'CONTROL','#b57b40':'DC+'};
   const colorNames={'#e53935':'Kırmızı','#f97316':'Turuncu','#f4c430':'Sarı','#1e88e5':'Mavi','#16a34a':'Yeşil','#8b5a2b':'Kahverengi','#111827':'Siyah','#8b5cf6':'Mor','#808080':'Gri','#b57b40':'Bakır','#ffffff':'Beyaz','#f472b6':'Pembe','#22d3ee':'Açık mavi','#0d9488':'Turkuaz','#1e3a8a':'Lacivert','#65a30d':'Zeytin','#fbbf24':'Kehribar','#7f1d1d':'Bordo','#c0c0c0':'Gümüş','#d6b48c':'Bej'};
@@ -318,6 +319,7 @@
       return {ok:false,reason:'SC146 PT100 üç ayrı sanal ölçüm teli ile 230 V besleme netleri köprülenemez.'};
     const socketCheck=Leads.check(project,byId,from,to,ignoreWireId);if(!socketCheck.ok)return socketCheck;
     const lead=Leads.info(project,byId,{from,to});if(lead)return {ok:true,...lead,probeLead:true};
+    if(!Sensors.hallWiring(project,from,to,ignoreWireId,byId))return {ok:false,reason:'Hall deneyinde besleme, BK sinyali ve NO yük yolu doğrudan köprülenemez.'};
     const graph=analyze(project,byId,{ignoreWireId});if(graph.invalidCatalog)return {ok:false,reason:'Katalog terminal listesi bozuk.'};const a=graph.at(from),b=graph.at(to);
     // Protect the authored temperature-input nets even if a separate source
     // was added after the original graph was saved.
