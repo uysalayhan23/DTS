@@ -17,10 +17,10 @@
   // never from generic signal +/- names or AC L/N/PE wire roles.
   const DC_POSITIVE='#e53935',DC_NEGATIVE='#111827',B6_M_BLUE='#1e88e5',SC141_DC_POSITIVE='#8b5a2b';
   const fixedSupplyRole=color=>color===DC_POSITIVE?'+24V':color===SC141_DC_POSITIVE?'DC+':'0V';
-  // Only the authored SC141 dual-supply optocoupler has two DC+ rails.
+  // SC141 optocoupler lessons use separate modeled DC+ rails.
   // SC142 has one separate 5V LED/timer supply and an isolated virtual AC one.
   // General bench supplies and earlier lessons are unchanged.
-  const sc141Supply=(project,c,d)=>project?.tutorialLesson?.id==='electronic-switching-src-18'&&
+  const sc141Supply=(project,c,d)=>Sensors.optoLesson(project)&&
     ['g1','g2'].includes(c?.id)&&c?.typeId==='arduino-bench-supply'&&
     c?.dcVoltage===5&&d?.arduinoRole==='bench-supply';
   const sc142Project=p=>p?.tutorialLesson?.id==='electronic-switching-src-19'&&
@@ -318,6 +318,7 @@
     if(!sc146SeparateNets(project,from,to,ignoreWireId))
       return {ok:false,reason:'SC146 PT100 üç ayrı sanal ölçüm teli ile 230 V besleme netleri köprülenemez.'};
     const socketCheck=Leads.check(project,byId,from,to,ignoreWireId);if(!socketCheck.ok)return socketCheck;
+    if(!Sensors.optoWiring(project,from,to,ignoreWireId))return {ok:false,reason:'TLP521 deneyinde giriş ve çıkış hatları ile ayrı düğümler birleştirilemez.'};
     const lead=Leads.info(project,byId,{from,to});if(lead)return {ok:true,...lead,probeLead:true};
     if(!Sensors.photoWiring(project,from,to,ignoreWireId))return {ok:false,reason:'BPW34 deneyinde ters polarma, okuma ve dönüş düğümleri köprülenemez.'};
     if(!Sensors.ldrWiring(project,from,to,ignoreWireId,byId))return {ok:false,reason:'LDR deneyinde ölçüm, referans ve yük düğümleri köprülenemez.'};

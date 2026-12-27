@@ -221,6 +221,56 @@
     const get=id=>project.components.find(c=>c.id===id),lux=get('pd').illuminationLux;
     return get('g1').sourceEnabled!==false&&get('g1').dcVoltage===5&&get('r1').resistance===10000&&typeof lux==='number'&&Number.isFinite(lux)&&lux>=0&&lux<=1000&&photoTopology(project).complete;
   }
-  const api={MM,materials,supported,settings,detect,actuated,setDistance,geometry,beginDrag,drag,advance,markup,hallLesson,hallWiring,proximityMode,proximityWiring,ldrMode,ldrWiring,photoLesson,photoWiring,photoReady};
+  const optoIds=['electronic-switching-src-18',...['057','059','061','076','077'].map(n=>'electronic-switching-outline-'+n)];
+  function optoLesson(project){
+    return optoIds.includes(project?.tutorialLesson?.id)||
+      optoIds.some(id=>project?.projectId==='tutorial-session-source-'+id)||
+      project?.projectId==='tutorial-electronic-switching-src-18';
+  }
+  const optoGroups=[['g1/P','sg/13'],['sg/14','rin/1'],['rin/2','u1/1'],['g1/M','u1/2'],
+    ['g2/P','rout/1'],['rout/2','u1/4'],['g2/M','u1/3']];
+  const optoPins=new Set(optoGroups.flat());
+  function optoWiring(project,from,to,ignoreWireId){
+    if(!optoLesson(project))return true;
+    const meterLesson=project.tutorialLesson?.id==='electronic-switching-outline-059'||
+      project.projectId==='tutorial-session-source-electronic-switching-outline-059';
+    const types=new Map(project.components.map(c=>[c.id,c.typeId]));
+    if(types.size!==project.components.length)return false;
+    const junctions=new Set((project.junctions||[]).map(j=>j.id));
+    const parent=new Map();
+    function find(x){
+      if(!parent.has(x))parent.set(x,x);
+      while(parent.get(x)!==x)x=parent.get(x);
+      return x;
+    }
+    const key=e=>e?.j?(junctions.has(e.j)?'J/'+e.j:null):e?.c&&e?.p?e.c+'/'+e.p:null;
+    function validLead(a,b){
+      if(!meterLesson||types.get('v1')!=='unit-ut33d-plus')return false;
+      if(b.startsWith('v1/'))[a,b]=[b,a];
+      return ((a==='v1/V'||a==='v1/10A')&&b==='v1-red/PLUG'&&types.get('v1-red')==='test-probe-red')||
+        (a==='v1/COM'&&b==='v1-black/PLUG'&&types.get('v1-black')==='test-probe-black');
+    }
+    function add(a,b){
+      a=key(a);b=key(b);
+      if(!a||!b)return false;
+      if(validLead(a,b))return true;
+      if(!(optoPins.has(a)||a.startsWith('J/'))||!(optoPins.has(b)||b.startsWith('J/')))return false;
+      parent.set(find(a),find(b));
+      return true;
+    }
+    for(const w of project.wires||[]){
+      if(w.id===ignoreWireId&&ignoreWireId!==undefined||w.mechanical||w.role==='MECHANICAL')continue;
+      if(!add(w.from,w.to))return false;
+    }
+    if(from&&to&&!add(from,to))return false;
+    const groups=new Map();
+    for(const [index,terminals] of optoGroups.entries())for(const pin of terminals){
+      const node=find(pin);
+      if(groups.has(node)&&groups.get(node)!==index)return false;
+      groups.set(node,index);
+    }
+    return true;
+  }
+  const api={MM,materials,supported,settings,detect,actuated,setDistance,geometry,beginDrag,drag,advance,markup,hallLesson,hallWiring,proximityMode,proximityWiring,ldrMode,ldrWiring,photoLesson,photoWiring,photoReady,optoLesson,optoWiring};
   if(typeof module==='object'&&module.exports)module.exports=api;else root.CCSSensors=api;
 })(typeof window==='undefined'?globalThis:window);

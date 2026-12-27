@@ -1022,6 +1022,7 @@ const MQ07_TOPOLOGY_REVIEW_REASONS=Object.freeze({
  NO_WIRED_CIRCUIT:'Bu dersin doğrulanmış bir işlevsel kablolu deneyi yok; mevcut görseller yalnız kavram veya referans olabilir.',
  NO_RC_TIMING_EVIDENCE:'Devrede RC zamanlama ağı bulunmuyor; gecikmeli açma veya bırakma davranışı bu şemayla doğrulanamaz.',
  TITLE_MISSING_REQUIRED_PART:'Ders piezo sensörü anlatıyor, fakat mevcut şemada endüktif yakınlık sensörü kullanılıyor; piezo işlevi doğrulanmış değildir.',
+ TLP521_METER_DISPLAY_AND_WINDOWS_3D_ACCEPTANCE_PENDING:'Sanal prob ölçümünü V1’den izle. Windows/Edge ekranı, prob hizası ve görsel kabul açık.',
  MISSING_DIMMER_POWER_STAGE:'LDR karşılaştırıcısı var, fakat dimmer güç ve anahtarlama katı yok; gerçek ışık kısma işlevi doğrulanmış değildir.'
 });
 function topologyReviewNotice(l){
@@ -1380,15 +1381,18 @@ function setSc19Timer(project,key,value){
  if(!['dutyPercent','frequencyHz'].includes(key))return false;
  timer[key]=n;root.DTSEditor?.render?.();sync(project);return true;
 }
+const sc18LessonIds=['electronic-switching-src-18',...['057','059','061','076','077'].map(n=>'electronic-switching-outline-'+n)];
 function sc18OptoPanel(project){
  const u=project?.components?.find(c=>c.id==='u1'),sg=project?.components?.find(c=>c.id==='sg');
- const led=Number.isFinite(u?._sc18LedCurrentA)?(u._sc18LedCurrentA*1000).toFixed(2)+' mA':'—';
- const col=Number.isFinite(u?._sc18CollectorCurrentA)?(u._sc18CollectorCurrentA*1000).toFixed(2)+' mA':'—';
+ const led=u?._sc18InputReady&&Number.isFinite(u._sc18LedCurrentA)?(u._sc18LedCurrentA*1000).toFixed(2)+' mA':'—';
+ const col=u?._sc18OutputReady&&Number.isFinite(u._sc18CollectorCurrentA)?(u._sc18CollectorCurrentA*1000).toFixed(2)+' mA':'—';
  const vc=Number.isFinite(u?._sc18CollectorVoltageV)?u._sc18CollectorVoltageV.toFixed(2)+' V':'—';
  const isolated=u?._sc18Isolated===true?'ayrı sanal devreler':'doğrulanmadı';
+ const probe=project?.components?.find(c=>c.id==='v1'&&c.typeId==='unit-ut33d-plus')?._meter;
  return '<section class="tutorial-sc11-pwm"><h3>TLP521-1 · LED / fototransistör testi</h3>'+
  '<p>SG giriş: <strong>'+(sg?.state?'ON':'OFF')+'</strong> · LED akımı <strong>'+led+'</strong></p>'+
- '<p>Fototransistör kolektör akımı <strong>'+col+'</strong> · C–E '+vc+'</p>'+
+ '<p>Fototransistör kolektör akımı <strong>'+col+'</strong> · Model C–E '+vc+'</p>'+
+ (probe?.mode==='DCV'?'<p>V1 DCV <strong>'+esc(probe.display)+' '+esc(probe.unit)+'</strong></p>':'')+
  '<p>G1 ve G2 dönüş hatları: <strong>'+isolated+'</strong> · İletim '+(u?._sc18TransistorOn?'ON':'OFF')+'</p>'+
  '<div class="tutorial-sc11-pwm-actions"><button type="button" data-sc18-opto-input="on">SG giriş LED aç</button>'+
  '<button type="button" data-sc18-opto-input="off">SG giriş LED kapat</button></div>'+
@@ -1396,8 +1400,13 @@ function sc18OptoPanel(project){
 }
 function setSc18OptoInput(project,value){
  const lesson=lessonFor(project),sw=project?.components?.find(c=>c.id==='sg'&&c.typeId==='push-no');
- if(!['electronic-switching-src-18','electronic-switching-outline-076'].includes(lesson?.id)||!sw||!['on','off'].includes(value))return false;
- sw.state=value==='on';root.DTSEditor?.render?.();sync(project);return true;
+ if(!sc18LessonIds.includes(lesson?.id)||!sw||!['on','off'].includes(value))return false;
+ const solve=root.CCSSimulation?.solveSc18OptocouplerCycle,defs=root.DTSEditor?.byId;
+ if(typeof solve!=='function'||!defs)return false;
+ sw.state=value==='on';
+ const cycle=solve(project,defs,{now:1000});
+ root.DTSEditor?.render?.();sync(project);
+ return !cycle.result.blocked;
 }
 function sc17TriacDimmerPanel(project){
  const src=project?.components?.find(c=>c.id==='ac1'),t=project?.components?.find(c=>c.id==='trg1'),
@@ -1561,7 +1570,7 @@ function noteHtml(l,session,project){
  (l.id==='electronic-switching-src-15'?sc15AcPanel(project):'')+
  (l.id==='electronic-switching-src-16'?sc16TriacPanel(project):'')+
  (l.id==='electronic-switching-src-17'?sc17TriacDimmerPanel(project):'')+
- (['electronic-switching-src-18','electronic-switching-outline-076'].includes(l.id)?sc18OptoPanel(project):'')+
+ (sc18LessonIds.includes(l.id)?sc18OptoPanel(project):'')+
  (l.id==='electronic-switching-src-19'?sc19OptoTriacPanel(project):'')+
  (isBpw34Lesson(l)?bpw34Panel(l,session,project):'')+
  (isLdrDarkLesson(l)?ldrDarkPanel(l,session,project):'')+

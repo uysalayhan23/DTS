@@ -390,5 +390,34 @@ for(const [id,mode] of [['sensor-analog-apps-outline-050','divider'],['sensor-an
  l.ldrBookComparisonV1={sourceTopologyEquivalenceVerified:false,physicalAcceptance:false,windowsVisualAcceptance:false};
 }
 
+// Restore SC141 guidance after the authored source layers and retain the
+// SC431 UT33D+ variant, including its original probe leads and acceptance gate.
+for(const id of ['electronic-switching-src-18',...['057','059','061','076'].map(n=>'electronic-switching-outline-'+n)]){
+ const l=L.byId[id],p=l?.project,withMeter=id.endsWith('059');
+ const types=['arduino-bench-supply','push-no','resistor','arduino-tlp521-1','arduino-bench-supply','resistor'];
+ const wires=['g1/P>sg/13','sg/14>rin/1','rin/2>u1/1','u1/2>g1/M','g2/P>rout/1','rout/2>u1/4','u1/3>g2/M'];
+ if(withMeter){types.push('unit-ut33d-plus','test-probe-red','test-probe-black');wires.push('v1/V>v1-red/PLUG','v1/COM>v1-black/PLUG');}
+ const edge=w=>w.from.c+'/'+w.from.p+'>'+w.to.c+'/'+w.to.p;
+ if(l?.kind!=='wiring'||p.components.map(c=>c.typeId).join()!==types.join()||
+    p.wires.map(edge).join()!==wires.join()||l.steps.length!==wires.length||
+    p.components.find(c=>c.id==='rin')?.resistance!==1000||p.components.find(c=>c.id==='rout')?.resistance!==4700)
+  throw Error('TLP521 kaynak tabanı değişti: '+id);
+ const goal='SG düğmesinden çıkış gerilimine kadar sinyalin yolunu izle. Giriş akımı ile çıkış akımının ayrı 5 V kaynaklardan geldiğini göster.';
+ const story='G1, SG ve 1 kΩ RIN üzerinden iç LED’i besler. U1/1 anot, U1/2 katottur. SG basılıyken sanal 1,2 V LED düşümüyle giriş akımı (5 − 1,2) / 1000 = 3,8 mA olur. LED ışığı karşı taraftaki fototransistörü sürer. G2, 4,7 kΩ ROUT üzerinden U1/4 kolektörünü besler. U1/3 emetör G2’nin dönüşüne bağlıdır. Modelde CTR (akım aktarım oranı) %50 iken ROUT çıkışı yaklaşık 1,02 mA ile sınırlar ve kolektör-emetör gerilimi 0,2 V’a iner. SG bırakıldığında ROUT kolektörü yaklaşık 5 V’a çeker. G1 ile G2’nin dönüşlerini ayrı tut.';
+ const meter=withMeter?' V1 DCV kademesinde kırmızı probu U1/4’e, siyah probu U1/3’e yerleştir. Prob uçlarını ters tuttuğunda aynı gerilim eksi işaretle görünür. Prob, çıkış dönüşü veya G2 beslemesi açıldığında ölçüm geçersizdir.':' C–E değerini öğretici paneldeki sanal modelden oku.';
+ const steps=[
+  'Tahmin et: SG kapalıyken C–E gerilimi yaklaşık 5 V. SG’ye basınca LED akımı, kolektör akımı ve C–E gerilimi nasıl değişir?',
+  'Kanıt: SG’yi açıp kapat. LED akımını ve C–E gerilimini iki durum için kaydet.'+meter,
+  'Neden-sonuç: LED akımını G1, kolektör akımını G2 sağlar. G1 kapandığında çalışan G2 kolektörü 5 V’a çeker. G2 kapandığında G1’in LED’i yanabilir, fakat C–E ölçümü geçersizdir.',
+  'Öz değerlendirme: LED akımı 3,8 mA iken kolektör akımı neden yaklaşık 1,02 mA? G2 yokken LED’in yanması çıkış ölçümü için yeterli mi?'
+ ];
+ l.summary=goal;l.learningGoal=goal;l.explanation=story+meter+' Bu deney sabit CTR ile sanal davranışı gösterir. Üretici CTR eğrisi, fiziksel yalıtım ve bileşen sağlamlığı için ayrı ölçüm gerekir.';
+ l.beginnerSteps=steps;
+ l.practiceGuide={...l.practiceGuide,steps:steps.slice(),observations:[
+  'SG bırakılmış: LED 0 mA, C–E yaklaşık 5 V. SG basılı: LED yaklaşık 3,8 mA, C–E yaklaşık 0,2 V.',
+  'Sanal modelde G1 ve G2 beslemelerini ayrı keserek LED akımı ile çıkış gerilimini karşılaştır.'
+ ]};
+ if(id.endsWith('061'))l.pedagogyReview={...l.pedagogyReview,optoIndependentNetGuide:'TLP521-7-NET-V1'};
+}
 L._smartMotorReference=true;
 })(typeof window==='undefined'?globalThis:window);

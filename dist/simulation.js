@@ -52,6 +52,7 @@
     });
   }
   function clear(project){
+    if(Sensors.optoLesson(project))for(const c of project.components){delete c._sc18InputReady;delete c._sc18OutputReady;}
     if(Sensors.photoLesson(project))for(const c of project.components){delete c._photocurrentA;delete c._diodeForward;}
     if(['sensor-analog-apps-src-10','sensor-analog-apps-src-11','sensor-analog-apps-outline-050','sensor-analog-apps-outline-051','sensor-analog-apps-outline-052'].includes(project?.tutorialLesson?.id))for(const c of project.components)for(const k of ['_ldrResistance','_dimmerGateV','_dimmerResistanceOhm','_dimmerDissipationW','_dimmerBrightnessPct','_dimmerPowerW','_dimmerCurrentA'])delete c[k];
     Energy37R9?.clear(project);
@@ -740,6 +741,10 @@
     if(typeof referenceId==='string'&&(/^(?:installation-systems-outline-(?:099|10[0-9]|11[0-9]|12[0-9]|13[0-9]|14[0-9]|150)|motor-special-outline-01[3-6])$/.test(referenceId))){
       clear(project);
       return {blocked:true,stable:false,shortCircuit:false,oscillating:false,timed:false,damaged:[],nativeModel:'smart-motor-reference-only',physicalAcceptance:false,reason:'reference-only'};
+    }
+    if(!Sensors.optoWiring(project)){
+      clear(project);
+      return {blocked:true,stable:false,shortCircuit:false,oscillating:false,timed:false,damaged:[],reason:'tlp521-net-bridge',physicalAcceptance:false};
     }
     if(Sensors.photoLesson(project)&&!Sensors.photoReady(project)){clear(project);return {blocked:true,stable:false,shortCircuit:false,oscillating:false,timed:false,damaged:[],reason:'bpw34-open-or-invalid-reverse-bias',physicalAcceptance:false};}
     if(!Sensors.ldrWiring(project,undefined,undefined,undefined,byId)){clear(project);return {blocked:true,stable:false,shortCircuit:false,oscillating:false,timed:false,damaged:[],reason:'ldr-lesson-net-bridge',physicalAcceptance:false};}
@@ -1797,9 +1802,7 @@ for(const c of project.components){c._solveNow=now;const ed=definition(byId,c);i
   // SC18 opto model: two isolated virtual supplies, LED-to-phototransistor
   // coupling ONLY through an illustrative CTR; never connect the DC rails.
   function solveSc18OptocouplerCycle(project,byId,options={}){
-    const scene=['electronic-switching-src-18','electronic-switching-outline-057','electronic-switching-outline-061','electronic-switching-outline-059','electronic-switching-outline-076','electronic-switching-outline-077'].includes(project?.tutorialLesson?.id)||
-      ['tutorial-electronic-switching-src-18','tutorial-session-source-electronic-switching-src-18',
-       'tutorial-session-source-electronic-switching-outline-057','tutorial-session-source-electronic-switching-outline-061','tutorial-session-source-electronic-switching-outline-059','tutorial-session-source-electronic-switching-outline-076','tutorial-session-source-electronic-switching-outline-077'].includes(project?.projectId);
+    const scene=Sensors.optoLesson(project);
     if(!scene&&!(options._energy37r2Base&&project.energy37r2==='e33-r37-opto'&&Energy37R2?.matches(project,byId)))return {result:solve(project,byId,options),verified:false};
     const result=solve(project,byId,options),part=id=>project.components.find(c=>c.id===id);
     const g1=part('g1'),g2=part('g2'),sg=part('sg'),rin=part('rin'),rout=part('rout'),u=part('u1');
@@ -1824,7 +1827,7 @@ for(const c of project.components){c._solveNow=now;const ed=definition(byId,c);i
     const requiredNets=['g1/P','sg/14','rin/2','g1/M','g2/P','rout/2','g2/M'];
     const unshorted=requiredNets.every((n,i)=>
       requiredNets.slice(i+1).every(other=>find(n)!==find(other)));
-    const separate=!!(match&&unshorted&&
+    const separate=!!(match&&Sensors.optoWiring(project)&&unshorted&&
       !linked('g1','M','g2','M')&&!linked('g1','P','g2','P')&&
       !linked('g1','P','g2','M')&&!linked('g2','P','g1','M')&&
       !linked('u1','1','u1','4')&&!linked('u1','2','u1','3')&&
@@ -1835,34 +1838,59 @@ for(const c of project.components){c._solveNow=now;const ed=definition(byId,c);i
       linked('rout','2','u1','4')&&linked('u1','3','g2','M'));
     const vin=g1?.dcVoltage,vout=g2?.dcVoltage,ri=rin?.resistance,ro=rout?.resistance,
       ctr=u?.mq07VirtualCtr,ledDrop=u?.mq07VirtualLedDropV,vceSat=u?.mq07VirtualVceSatV;
-    const validParams=!!(result.stable&&!result.shortCircuit&&!result.blocked&&!result.oscillating&&
-      typeof vin==='number'&&Number.isFinite(vin)&&vin>=1&&vin<=12&&
-      typeof vout==='number'&&Number.isFinite(vout)&&vout>=1&&vout<=12&&
-      typeof ri==='number'&&Number.isFinite(ri)&&ri>=100&&ri<=100000&&
-      typeof ro==='number'&&Number.isFinite(ro)&&ro>=100&&ro<=100000&&
-      typeof ctr==='number'&&Number.isFinite(ctr)&&ctr>0&&ctr<=2&&
-      typeof ledDrop==='number'&&Number.isFinite(ledDrop)&&ledDrop>=.5&&ledDrop<=2.5&&
-      typeof vceSat==='number'&&Number.isFinite(vceSat)&&vceSat>=.05&&vceSat<=1);
-    const inputReady=inputWired&&validParams,outputReady=outputWired&&validParams;
+    const stable=result.stable&&!result.shortCircuit&&!result.blocked&&!result.oscillating;
+    const within=(value,min,max)=>typeof value==='number'&&Number.isFinite(value)&&value>=min&&value<=max;
+    const inputReady=!!(inputWired&&stable&&g1.sourceEnabled!==false&&
+      within(vin,1,12)&&within(ri,100,100000)&&within(ledDrop,.5,2.5));
+    const outputReady=!!(outputWired&&stable&&g2.sourceEnabled!==false&&
+      within(vout,1,12)&&within(ro,100,100000)&&within(vceSat,.05,1));
+    const validCtr=within(ctr,Number.MIN_VALUE,2);
     const ledA=inputReady&&sg.state===true?Math.max(0,(vin-ledDrop)/ri):0;
     const limitA=outputReady?Math.max(0,(vout-vceSat)/ro):0;
-    const collectorA=inputReady&&outputReady?Math.min(limitA,ledA*ctr):0;
+    const collectorA=inputReady&&outputReady&&validCtr?Math.min(limitA,ledA*ctr):0;
     const conducting=collectorA>0.00001;
     // No manufacturer CTR transfer curve or real isolation breakdown physics.
-    const collectorV=outputReady?Math.max(vceSat,vout-collectorA*ro):null;
+    const collectorV=outputReady&&(!ledA||validCtr)?Math.max(vceSat,vout-collectorA*ro):null;
     if(u){
       u._sc18LedCurrentA=ledA;u._sc18CollectorCurrentA=collectorA;
       u._sc18CollectorVoltageV=collectorV;u._sc18LedOn=ledA>0;
       u._sc18TransistorOn=conducting;u._sc18Isolated=separate;
-      u._sc18VirtualCtr=validParams?ctr:null;u._active=conducting;
+      u._sc18InputReady=inputReady;u._sc18OutputReady=collectorV!==null;
+      u._sc18VirtualCtr=validCtr?ctr:null;u._active=conducting;
     }
     if(rin){rin._sc18CurrentA=ledA;rin._currentValue=ledA;rin._active=ledA>0}
     if(rout){rout._sc18CurrentA=collectorA;rout._currentValue=collectorA;
-      rout._voltageValue=collectorA*ro;rout._active=conducting}
-    return {result:{...result,timed:false},verified:!!(inputReady&&outputReady),
+      rout._voltageValue=outputReady?collectorA*ro:undefined;rout._active=conducting}
+    const meter=part('v1'),def=meter&&byId[meter.typeId];
+    if(scene&&meter?.typeId==='unit-ut33d-plus'&&def){
+      const [mode,range]=Multimeter.setting(meter,def);
+      const probe=(jack,id,type)=>{
+        const component=part(id);
+        if(component?.typeId!==type)return null;
+        const leads=project.wires.filter(w=>!w.mechanical&&w.role!=='MECHANICAL'&&[w.from,w.to].some(e=>e?.c==='v1'&&e.p===jack));
+        if(leads.length!==1||![leads[0].from,leads[0].to].some(e=>e?.c===id&&e.p==='PLUG'))return null;
+        const terminal=Leads.resolve(project,byId,component.probeTarget);
+        const node=key(terminal);
+        if(!node||collectorV===null)return null;
+        if(find(node)===find('u1/4'))return collectorV;
+        if(find(node)===find('u1/3'))return 0;
+        return null;
+      };
+      if(mode==='DCV'){
+        const red=probe('V','v1-red','test-probe-red'),black=probe('COM','v1-black','test-probe-black');
+        const value=red!==null&&black!==null?red-black:null;
+        const formatted=Multimeter.format(value,mode,range);
+        meter._meter={...formatted,value,mode,range,beep:false,
+          warning:value===null?'G2 beslemesini, C–E uçlarını ve prob bağlantılarını kontrol et.':''};
+      }else if(mode!=='OFF'){
+        meter._meter={display:'OL',value:null,unit:'V',mode,range,beep:false,
+          warning:'Bu deneyde DCV kademesi ve V/COM yuvaları kullanılır.'};
+      }
+    }
+    return {result:{...result,timed:false},verified:!!(inputReady&&outputReady&&validCtr),
       isolated:separate,inputReady,outputReady,ledOn:ledA>0,transistorOn:conducting,
       ledCurrentA:ledA,collectorCurrentA:collectorA,collectorVoltageV:collectorV,
-      virtualCtr:validParams?ctr:null};
+      virtualCtr:validCtr?ctr:null};
   }
 
 
