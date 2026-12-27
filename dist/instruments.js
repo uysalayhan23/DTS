@@ -89,7 +89,7 @@
   if(pt&&d.instrument==='et4420'&&c.mq07Pt100ThreeWireInput===true){
    const sensors=project.components.filter(s=>byId[s.typeId]?.id==='sensor-pt100'&&byId[s.typeId]?.ptWires===3);
    if(sensors.length!==1)return {error:'PT100 3 telli sensör eksik / belirsiz'};
-   const s=sensors[0],sc146=project?.tutorialLesson?.id==='sensor-analog-apps-src-04'&&
+   const s=sensors[0],sc146=['sensor-analog-apps-src-04','electronic-component-basics-outline-025'].includes(project?.tutorialLesson?.id)&&
      c.id==='ctl'&&s.id==='pt';
    let findWire;
    if(sc146){
@@ -116,8 +116,8 @@
      const anchors=['pt/A','pt/B1','pt/B2','g1/L','g1/N'];
      const roots=anchors.map(s=>{const [id,p]=s.split('/');return findWire(id,p)});
      if(new Set(roots).size!==roots.length||
-        ['8','9','10'].some(p=>net.at(c,p).some(a=>a.type==='ac')))
-       return {error:'PT100 üç telli giriş kısa devre / 230 V şebeke köprüsü'};
+        ['8','9','10'].some(p=>net.at(c,p).some(a=>a.type==='ac'||a.type==='dc')))
+       return {error:'PT100 üç telli giriş kısa devre / harici besleme köprüsü'};
    }
    const value=num(s.temperature,-200,850,25);
    return {value,source:s.id,resistance:T.resistance(value),leadModel:'ideal-3-wire-no-resistance-compensation'};
@@ -137,11 +137,11 @@
    if(!pt&&sd.id==='thermocouple'){
     // SC145's 230 VAC display input must never certify a shorted mV pair
     // or a thermocouple input bridged to the mains as a valid temperature.
-    if(project?.tutorialLesson?.id==='sensor-analog-apps-src-03'&&
+    if(['sensor-analog-apps-src-03','sensor-analog-apps-outline-029'].includes(project?.tutorialLesson?.id)&&
        c.id==='ctl'&&s.id==='tc'&&(
         same(net,s,'+',s,'−')||
-        ['9','10'].some(p=>net.at(c,p).some(a=>a.type==='ac'))))
-      return {error:'Termokupl girişi kısa devre / şebekeye bağlı'};
+        ['9','10'].some(p=>net.at(c,p).some(a=>a.type==='ac'||(a.type==='dc'&&!String(a.domain).startsWith('tc:'+s.id+':'))))))
+      return {error:'Termokupl girişi kısa devre / harici beslemeye bağlı'};
     for(let j=0;j+1<sd.pins.length;j+=2){const plus=sd.pins[j].id,minus=sd.pins[j+1].id;
       if(same(net,s,plus,c,a)&&same(net,s,minus,c,b))return (s.thermocoupleType||'K')===cfg(c,'input','K')?{value:num(s.temperature,...T.range(sd,s),25),source:s.id}:{error:'Sensör tipi uyuşmuyor'};
       if(same(net,s,plus,c,b)&&same(net,s,minus,c,a))return {error:'Termokupl polaritesi ters'};
@@ -210,8 +210,8 @@
   const lo=Number(cfg(c,'setLow',0)),hi=Number(cfg(c,'setHigh',600)),sp=num(cfg(c,second?'set2':'set',400),lo,Math.max(lo,hi),400),heat=cfg(c,'direction','heat')==='heat',pb=num(cfg(c,'pb',4),0,100,4),hy=num(cfg(c,'hy',2),1,50,2);
   let pid=c._pid||{at:now,start:now,integral:0,lastPV:pv,power:0,filtered:pv};
   const authoredDisplay=c.id==='ctl'&&cfg(c,'displayOnly','off')==='on'&&(
-    project?.tutorialLesson?.id==='sensor-analog-apps-src-03'||
-    project?.tutorialLesson?.id==='sensor-analog-apps-src-04'&&
+    ['sensor-analog-apps-src-03','sensor-analog-apps-outline-029'].includes(project?.tutorialLesson?.id)||
+    ['sensor-analog-apps-src-04','electronic-component-basics-outline-025'].includes(project?.tutorialLesson?.id)&&
       c.mq07Pt100ThreeWireInput===true&&cfg(c,'input','')==='PT100');
   if(!error&&Number.isFinite(pv)&&authoredDisplay){
    // The authored display-only lesson has no PID-controlled process to wait

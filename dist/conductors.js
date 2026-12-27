@@ -34,9 +34,11 @@
   const sc144Project=p=>p?.tutorialLesson?.id==='sensor-analog-apps-src-02'&&
     p?.components?.length===13;
   const thermalProject=p=>sc143Project(p)||sc144Project(p);
-  const sc145Project=p=>p?.tutorialLesson?.id==='sensor-analog-apps-src-03'&&
-    p?.components?.length===6;
-  const sc146Project=p=>p?.tutorialLesson?.id==='sensor-analog-apps-src-04';
+  const sc145Lesson=p=>['sensor-analog-apps-src-03','sensor-analog-apps-outline-029'].includes(p?.tutorialLesson?.id);
+  const sc145Project=p=>sc145Lesson(p)&&
+    p?.components?.some(c=>c.id==='tc'&&c.typeId==='thermocouple')&&
+    p.components.some(c=>c.id==='ctl'&&c.typeId==='temperature-controller');
+  const sc146Project=p=>['sensor-analog-apps-src-04','electronic-component-basics-outline-025'].includes(p?.tutorialLesson?.id);
   // SC147 only: truthful role for the authored LM35 / UNO common 5 V rail.
   const reedLesson=project=>['sensor-analog-apps-src-06','sensor-analog-apps-outline-036','sensor-analog-apps-outline-038'].includes(project?.tutorialLesson?.id);
   const sc147Supply=(project,c,d)=>(sc147Project(project)||reedLesson(project))&&
@@ -317,6 +319,14 @@
     const socketCheck=Leads.check(project,byId,from,to,ignoreWireId);if(!socketCheck.ok)return socketCheck;
     const lead=Leads.info(project,byId,{from,to});if(lead)return {ok:true,...lead,probeLead:true};
     const graph=analyze(project,byId,{ignoreWireId});if(graph.invalidCatalog)return {ok:false,reason:'Katalog terminal listesi bozuk.'};const a=graph.at(from),b=graph.at(to);
+    // Protect the authored temperature-input nets even if a separate source
+    // was added after the original graph was saved.
+    const temperatureInput=({c,p})=>sc145Lesson(project)?
+      (c.id==='tc'&&['+','−'].includes(p.id)||c.id==='ctl'&&['9','10'].includes(p.id)):
+      sc146Project(project)&&(c.id==='pt'&&['A','B1','B2'].includes(p.id)||c.id==='ctl'&&['8','9','10'].includes(p.id));
+    if((sc145Lesson(project)||sc146Project(project))&&
+       [...a.members,...b.members].some(temperatureInput)&&[...a.anchors,...b.anchors].length)
+      return {ok:false,reason:'Sıcaklık sensörü ölçüm girişine harici besleme bağlanamaz.'};
     if(sc147NetConflict(project,[...a.members,...b.members]))return {ok:false,reason:'SC147 LM35 AO/A0 sinyali 5 V veya 0 V beslemeye köprülenemez.'};
     const provisional=n=>!n.anchors.length&&n.wires.every(w=>!w.roleBound);
     if(a.anchors.length&&provisional(b)){b.roles=new Set();b.conflict=false}

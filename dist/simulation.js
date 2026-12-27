@@ -735,7 +735,7 @@
     // These source-bound lessons are conceptual references, including stale saved copies
     // that still contain an unrelated three-phase or bell circuit.
     const referenceId=project?.tutorialLesson?.id;
-    if(typeof referenceId==='string'&&(/^(?:installation-systems-outline-(?:099|10[0-9]|11[0-4])|motor-special-outline-01[3-6])$/.test(referenceId))){
+    if(typeof referenceId==='string'&&(/^(?:installation-systems-outline-(?:099|10[0-9]|11[0-9]|12[0-7])|motor-special-outline-01[3-6])$/.test(referenceId))){
       clear(project);
       return {blocked:true,stable:false,shortCircuit:false,oscillating:false,timed:false,damaged:[],nativeModel:'smart-motor-reference-only',physicalAcceptance:false,reason:'reference-only'};
     }
