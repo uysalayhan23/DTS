@@ -1,0 +1,167 @@
+{
+  "schemaVersion": 1,
+  "line": "TUTORIAL",
+  "candidate": "9d6547ce232f2bec70f65019b07454a52e3a474a",
+  "tree": "67c5b5be3447c8af2ad7130ddaecab2c876062bf",
+  "parent": "3a413c15ee7b7eec6aed27a0654cf0275c019adc",
+  "baseTree": "40b25eaf1175ff0c6fd1527e444adc52d187f515",
+  "previousCandidate": "173061e981d66cb5f445698b815b874a338fedc5",
+  "status": "BAGLANTI_VAR_KABUL_ACIK",
+  "acceptanceStatus": "REVIEW",
+  "summary": "Restore B129 temperature aliases: instant display-only PV, wire-only PT100 separate lead validation, TC polarity and short/external AC/DC protections; extend authored TC editor guard to survive extra unrelated parts. Preserve original graphs. Replace generic KNX 115–127 cards with topic-specific catalog references and inquiry; block stale unrelated saved graphs.",
+  "changedPaths": [
+    {
+      "path": "dist/conductors.js",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "8aa8a661b109604228ee7911c02e5cf733a7c83b"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "7a747525ff69260f8cb8aa85bca1062a020da68d"
+      }
+    },
+    {
+      "path": "dist/instruments.js",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "88220fe211956e290a5c67b406a0f527d9c27ca3"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "97b8e1d2704e7d01aca815e065be13521b3ca0da"
+      }
+    },
+    {
+      "path": "dist/simulation.js",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "0ab641371ab7f4156bcc8c4558f8782e8961dcbd"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "f7ddf1022036ff6335a863ff306b1086ae026741"
+      }
+    },
+    {
+      "path": "dist/tutorial-installation-smart-motor.js",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "3eca397f15ad696de07be644856293653487a512"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "f75632a2cc1efdf8d7190af809b1c0928e4d1eef"
+      }
+    },
+    {
+      "path": "tests/tutorial-installation-knx-continuation.test.cjs",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "ba3c16d12cd43d20c5ee05121a8d293b38507e13"
+      }
+    },
+    {
+      "path": "tests/tutorial-temperature-aliases.test.cjs",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "992aa170b157743ce8ec98e4cc6759589f670aab"
+      }
+    }
+  ],
+  "deletedPaths": [],
+  "featureIds": [
+    "sensor-analog-apps-outline-029",
+    "electronic-component-basics-outline-025",
+    "sensor-analog-apps-src-03",
+    "sensor-analog-apps-src-04",
+    "installation-systems-outline-115..127"
+  ],
+  "entry": "Öğretici Modu > Sensör / Elektronik / Tesisat",
+  "back": "Konu listesine dön",
+  "category": "Analog / Elektronik / Tesisat",
+  "dashboardChanges": [],
+  "storage": {
+    "schemaChanged": false,
+    "migration": false
+  },
+  "offline": true,
+  "dependencies": [
+    "dist/conductors.js",
+    "dist/instruments.js",
+    "dist/simulation.js",
+    "dist/tutorial-installation-smart-motor.js"
+  ],
+  "evidence": {
+    "tests": {
+      "command": "taskset -c 0-3 node scripts/run-tests.cjs",
+      "passed": 210,
+      "failed": 0,
+      "durationMs": 45738.756946
+    },
+    "targeted": {
+      "passed": 18,
+      "failed": 0,
+      "baseline": "Temperature 6 PASS/6 FAIL before alias repair, independent external DC failed before repair, extra unrelated component short guard failed before identity-based scope repair; KNX two initial tests FAIL before repair.",
+      "scenarios": "Same-now PV 0/25/50/100/200 °C, source originals, all sensor-pair and AC bridges (14), nine open signal/supply cases, ten external DC input/rail cases, TC polarity/mV, B1/B2 exchange and missing B lead, phase OFF/ON, unrelated component short, both actual lesson opens. All 13 KNX reference symbols/catalog and inquiry topics, actual mode.open 13/13, stale circuit suppression and ordinary graph behavior; source temperature graphs exact equality."
+    },
+    "check": {
+      "command": "node scripts/check.cjs",
+      "passed": true,
+      "syntaxFiles": 439,
+      "localDependencies": 171,
+      "libraryDefinitions": 749,
+      "protectedProjects": 76
+    },
+    "qualityGates": {
+      "command": "node scripts/quality-gates-v11920.cjs",
+      "passed": true
+    },
+    "acceptanceGate": {
+      "command": "node scripts/lesson-acceptance-gate.cjs",
+      "passed": true,
+      "certifiedLessons": 0,
+      "historical": "77/1686",
+      "records": 70,
+      "evidence": 25
+    },
+    "package": {
+      "profile": "runtime-allowlist-v1",
+      "version": "1.19.20",
+      "files": 850,
+      "bytes": 95465428,
+      "sha256": "7c09cfd1bfb813064a8ada1ae0c8b7473c817756b7953c31ce351e215e503cb8",
+      "crc": "passed",
+      "extractedFileHashes": "passed"
+    },
+    "sourceTree": "Local exact runtime/tree matches remote source tree; 6 changed blobs match; independent MQ-13 32 original paths/workflows/locks matched; no workflow change.",
+    "review": "Technical lead, cross-domain read-only reviews, test-first QA and independent repo review; no physical or visual final acceptance",
+    "windowsEdge": {
+      "status": "NOT_RUN",
+      "scope": "New candidate tree; previous smoke not reused"
+    }
+  },
+  "integrationDebt": {
+    "reference": "20879b6a9ddf88c460ca822f49eb80a0c2f7473e",
+    "recovered": "Temperature alias instrument and conductor guards narrowed to current source, plus new tests for independent DC and extra component guard.",
+    "remaining": "Other B129 changed/absent candidates need semantic classification. Four central registries and five other-line latest remote 404 UNKNOWN."
+  },
+  "open": [
+    "Windows/Edge visual and physical/independent pedagogical acceptance pending; no COMPLETE claim.",
+    "KNX 115–127 are truthful conceptual references, not simulated telegrams, HVAC, security or physical installations.",
+    "Tesisat 128–150 remaining; 138/139 previously identified wrong single-phase reference components. Remaining historical integration candidates need safe semantic review."
+  ],
+  "next": "Audit and repair installation 128–137 and 138/139 three-phase reference errors; compare remaining B129 candidate source semantics; keep all existing graphs and locks."
+}
