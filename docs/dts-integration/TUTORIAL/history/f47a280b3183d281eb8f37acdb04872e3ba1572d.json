@@ -1,0 +1,185 @@
+{
+  "schemaVersion": 1,
+  "line": "TUTORIAL",
+  "candidate": "f47a280b3183d281eb8f37acdb04872e3ba1572d",
+  "tree": "97198041b0b824338710c6959c1d81a094f6de3f",
+  "parent": "158efc45b42c3e1dc7eac8258e4c2f780685c654",
+  "baseTree": "325aaff60d29a860e0e12d93d8c0529ff3af8bec",
+  "previousCandidate": "212e1978a941d90f85ca27672ad1cc8988764885",
+  "status": "BAGLANTI_VAR_KABUL_ACIK",
+  "acceptanceStatus": "REVIEW",
+  "summary": "Restore eight Hall exercises' missing marker, strict magnetic target and raw validity, automatic animation guard, four-net intentional bridge block in editor and native solver, independently powered saved bridge block. Restore outline-039 real opening, retain 5 parts/7 wires. Improve outdoor lighting 140–150 reference cards; replace wrong PNP sensor in 150 with LDR and relay reference, no simulated mains claims.",
+  "changedPaths": [
+    {
+      "path": "dist/app.js",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "ccb4b855fd9556adc0f2b6a9e1e063821995f04e"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "efc552d04792959baa927c00efc155583df66ad3"
+      }
+    },
+    {
+      "path": "dist/conductors.js",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "7a747525ff69260f8cb8aa85bca1062a020da68d"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "ff8bad05f36d1c528a7cb19ba7bfe7f4fbf5fe73"
+      }
+    },
+    {
+      "path": "dist/sensors.js",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "ff0176502e08fe16119b71ed319895d4aa551d1c"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "116f536e13ab87cea6e9d6ae9281ef555df217ef"
+      }
+    },
+    {
+      "path": "dist/simulation.js",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d664e48b10a34ce74ee8b59cac83cd0dc0abc5a4"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "065a5aa2fc16413923d23bc16c3cb0e3594a7987"
+      }
+    },
+    {
+      "path": "dist/tutorial-installation-smart-motor.js",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "5a56d55684a16f71652411f4165979162251b4ad"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "fb8e6ba4286fe0f3397853e36d97fe03b9b44147"
+      }
+    },
+    {
+      "path": "tests/tutorial-hall-recovery.test.cjs",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "3b56dce36d934a4ac39ff00089c23b8fb1ccd8d1"
+      }
+    },
+    {
+      "path": "tests/tutorial-installation-outdoor-reference.test.cjs",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "c2ce7566a2034ad4bbbf4f3ad1f059e64049479c"
+      }
+    }
+  ],
+  "deletedPaths": [],
+  "featureIds": [
+    "sensor-analog-apps-src-20",
+    "sensor-analog-apps-src-07",
+    "sensor-analog-apps-outline-035",
+    "sensor-analog-apps-outline-037",
+    "sensor-analog-apps-outline-039",
+    "sensor-analog-apps-outline-083",
+    "sensor-analog-apps-outline-112",
+    "sensor-analog-apps-outline-129",
+    "installation-systems-outline-140..150"
+  ],
+  "entry": "Öğretici Modu > Sensör / Tesisat",
+  "back": "Konu listesine dön",
+  "category": "Analog sensörler / Tesisat",
+  "dashboardChanges": [],
+  "storage": {
+    "schemaChanged": false,
+    "migration": false,
+    "note": "Existing tutorial identity restores Hall marker when solving older saved copies; ordinary design mode not changed."
+  },
+  "offline": true,
+  "dependencies": [
+    "dist/app.js",
+    "dist/conductors.js",
+    "dist/sensors.js",
+    "dist/simulation.js",
+    "dist/tutorial-installation-smart-motor.js"
+  ],
+  "evidence": {
+    "tests": {
+      "command": "taskset -c 0-3 node scripts/run-tests.cjs",
+      "passed": 226,
+      "failed": 0,
+      "durationMs": 81046.271174
+    },
+    "targeted": {
+      "passed": 12,
+      "failed": 0,
+      "baseline": "Hall initial 1 pass/5 fail; independent extra supply and auto invalid raw tests each failed before targeted fixes. Outdoor 1 pass/3 fail.",
+      "scenarios": "8 unchanged Hall graph SHA256s, 8 native near/far thresholds, target none/plastic, invalid raw distance/range/offset, 7 mm offset, independent BN/BU/BK and NO load open/reconnect, forced BK power/return/NO bridges and saved junctions, external bench supply fault, no-target art, auto invalid raw, old saved unmarked scope and ordinary design unchanged, 8 real opens incl 039. 11 outdoor real opens, distinct questions, catalog references, stale saved graphs blocked and ordinary motor unaffected."
+    },
+    "check": {
+      "command": "node scripts/check.cjs",
+      "passed": true,
+      "syntaxFiles": 442,
+      "localDependencies": 171,
+      "libraryDefinitions": 749,
+      "protectedProjects": 76
+    },
+    "qualityGates": {
+      "command": "node scripts/quality-gates-v11920.cjs",
+      "passed": true
+    },
+    "acceptanceGate": {
+      "command": "node scripts/lesson-acceptance-gate.cjs",
+      "passed": true,
+      "certifiedLessons": 0,
+      "historical": "77/1686",
+      "records": 70,
+      "evidence": 25
+    },
+    "package": {
+      "profile": "runtime-allowlist-v1",
+      "version": "1.19.20",
+      "files": 850,
+      "bytes": 95473706,
+      "sha256": "2b906e5fc9b50dab841edd48dfc2f50b2d4dfe04379f32e3e1aeff8b5489f863",
+      "crc": "passed",
+      "extractedFileHashes": "passed"
+    },
+    "sourceTree": "Local tree equals GitHub candidate tree, 7 exact changed blobs, no deletion, AGENTS/PROTOCOL/workflows unchanged. Technical and cross-expert, test-first MQ12 and MQ13 read-only review.",
+    "windowsEdge": {
+      "status": "NOT_RUN"
+    }
+  },
+  "integrationDebt": {
+    "reference": "20879b6a9ddf88c460ca822f49eb80a0c2f7473e",
+    "recovered": "Eight Hall lesson markers, strict magnetic target, wire-only independent net guards and native/editor preflight adapted; additionally negative saved external source and invalid animation guards.",
+    "remaining": "Proximity/BERO, optical target modes, LDR/photo and other changed historical source semantics need review. Not all B129 integration debt closed."
+  },
+  "open": [
+    "Windows/Edge visual and physical acceptance pending; no COMPLETE claim.",
+    "140–150 outdoor lighting are reference-only, not real lighting installation or light measurement. 150 is functional LDR/relay reference, not a calibrated twilight relay.",
+    "B129 other semantic differences: proximity/BERO and optical mode target and wiring guards are next candidates; historical evidence is not equivalent to current native acceptance. Hall tested for authored circuit, not arbitrary added active devices.",
+    "Four central registries and five other-line latest records return 404 UNKNOWN."
+  ],
+  "next": "Audit remaining B129 proximity/BERO and optical teaching lessons, identify exact scoped target/NO-NC/wire/power faults, recover only verified missing semantics with positive/negative tests; preserve B6, Hall, ordinary sensor behavior and completed installation 001–150."
+}
