@@ -1,0 +1,190 @@
+{
+  "schemaVersion": 1,
+  "line": "TUTORIAL",
+  "candidate": "49b380a61fd5dbd11326af0bef41e3c4eeacf0e7",
+  "tree": "27a5dfcfbdef5318ab21e7887a10dcb6fd7a38a2",
+  "status": "BAGLANTI_VAR_KABUL_ACIK",
+  "acceptanceStatus": "REVIEW",
+  "parent": "add931d29ba498e48565ca9ae40fff7c94fe739f",
+  "baseTree": "2de0c494bdc554b84c1e3a3b01ec8f1ce08dfaa9",
+  "previousCandidate": "9bc6a1df98315260f91bbde236bcf1cbb7ec4c7c",
+  "summary": "Repair TLP521 lesson 059 app dispatch and signed UT33D+ C–E readout, 061 authored-source open contract, independent supply readiness, and editor/solver seven-net isolation. Preserve five authored graphs, including 059's real probe leads. Extend SG interaction and inquiry teaching.",
+  "changedPaths": [
+    {
+      "path": "dist/app.js",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "42d448a9830b047077f24e3c2f0821b82a9b5bf1"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d658ad5d792ada6fb3068df3c9ed7cf4114f0c12"
+      }
+    },
+    {
+      "path": "dist/conductors.js",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d6393447daa207110229d953f02e55a97267e1cb"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "a6967f58e4fa7811ea2266187efdd12d3d09384f"
+      }
+    },
+    {
+      "path": "dist/sensors.js",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "1972bb7f2b24470ae2a94f132ac523384e1b3f02"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "c7105e35911ed162581f1c66e1a4d323a66ca0c4"
+      }
+    },
+    {
+      "path": "dist/simulation.js",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "a6ca7fdb41c7f873e7f1213dca82b1736d6149e3"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "28f6feea292f80a3beee5e3ab8645a30dbcc4cbd"
+      }
+    },
+    {
+      "path": "dist/tutorial-installation-smart-motor.js",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "32ed363a78766614ea936399062c482a57ca2e11"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "8cf7776639b0c9cde1b33b5abf5318cd90d61114"
+      }
+    },
+    {
+      "path": "dist/tutorial-mode.js",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "b05c7d1084e04abb11b511bb67bfa0b45541c7f7"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "55b96f21bd8e0a646cc90862c3841639cdfd0594"
+      }
+    },
+    {
+      "path": "tests/tutorial-tlp521-recovery.test.cjs",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "c0327cd02350849ed64c18150f44469a06716ce4"
+      }
+    }
+  ],
+  "deletedPaths": [],
+  "featureIds": [
+    "electronic-switching-src-18",
+    "electronic-switching-outline-057",
+    "electronic-switching-outline-059",
+    "electronic-switching-outline-061",
+    "electronic-switching-outline-076"
+  ],
+  "entry": "Öğretici Modu > Elektronik Anahtarlama",
+  "back": "Konu listesine dön",
+  "category": "TUTORIAL",
+  "dashboardChanges": [],
+  "storage": {
+    "schemaChanged": false,
+    "migration": false
+  },
+  "offline": true,
+  "dependencies": [
+    "dist/app.js",
+    "dist/conductors.js",
+    "dist/sensors.js",
+    "dist/simulation.js",
+    "dist/tutorial-installation-smart-motor.js",
+    "dist/tutorial-mode.js"
+  ],
+  "evidence": {
+    "tests": {
+      "command": "taskset -c 0-3 node scripts/run-tests.cjs",
+      "passed": 290,
+      "failed": 0,
+      "durationMs": 210334.685146
+    },
+    "targeted": {
+      "passed": 14,
+      "failed": 0,
+      "newCases": 7,
+      "baseline": "2 PASS / 4 FAIL at initial test-first revision. 059 generic meter held 4.997651 V while scoped optocoupler switched to 0.2 V, 061 failed its open contract, and source OFF/partial bridges were not rejected correctly.",
+      "scenarios": "Authored graphs and pins; SG off/on/off; signed actual probe measurements and open lead/target; each wire open and restore; G1/G2 disabled independently; direct/junction and forged-role bridges; reversed terminal pairs; all five normal opens and learner controls; adjacent BJT/077."
+    },
+    "offlineDom": {
+      "status": "PASS",
+      "scenario": "Actual app.js START 5 V; SG ON 0.2 V and 3.8 mA; SG OFF 5 V; STOP clears."
+    },
+    "railNormalization": {
+      "status": "PASS",
+      "scope": "Five target lessons plus 077, each with separate DC+ rails."
+    },
+    "check": {
+      "passed": true,
+      "syntaxFiles": 448,
+      "localDependencies": 171,
+      "libraryDefinitions": 749,
+      "protectedProjects": 76
+    },
+    "qualityGates": {
+      "passed": true
+    },
+    "acceptanceGate": {
+      "passed": true,
+      "certifiedLessons": 0,
+      "historical": "77/1686",
+      "records": 70,
+      "evidence": 25
+    },
+    "package": {
+      "profile": "runtime-allowlist-v1",
+      "version": "1.19.20",
+      "files": 850,
+      "bytes": 95491421,
+      "sha256": "4855e7bc32fa78f1e9afcd17cbffdd57c1e4858bbc0af0b520f1de64eaec23be",
+      "crc": "passed",
+      "extractedFileHashes": "passed"
+    },
+    "windowsEdge": {
+      "status": "NOT_RUN"
+    },
+    "review": "Lead source and integration, independent electrical and pedagogical review, test-first MQ-12, GitHub tree and scope verification."
+  },
+  "integrationDebt": {
+    "reference": "20879b6a9ddf88c460ca822f49eb80a0c2f7473e",
+    "recovered": "TLP521 seven-network guard, learner interaction, signed UT33D+ reading, safe independent supply behavior and 061 source lock reconciliation.",
+    "remaining": "The B129 comparator/UI and further historical candidates await scoped work."
+  },
+  "open": [
+    "Windows/Edge visual acceptance, 059 probe geometry, manufacturer transfer, physical isolation, and independent pedagogy acceptance remain REVIEW.",
+    "059 retains the original nine-part, nine-wire topology and its Windows/3D rebuild gate. UT33D+ C–E reads the modeled output for supported signed DCV probe contacts; simulated CTR remains fixed.",
+    "The four central registries, five other-line latest records and two linked coordination documents returned 404 UNKNOWN."
+  ],
+  "next": "Audit LDR comparator opamp-apps-src-07 and sensor-analog-apps-outline-054. Verify darkness/light input, fixed reference, probe validity and spare channel while preserving authored graphs and B52/B53 locks. Run regression, fast-forward main and verify readback."
+}
