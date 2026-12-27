@@ -1,0 +1,131 @@
+{
+  "schemaVersion": 1,
+  "line": "TUTORIAL",
+  "candidate": "212e1978a941d90f85ca27672ad1cc8988764885",
+  "tree": "341a41894cb292250d301129fde734eb6146ac7d",
+  "parent": "b6a4fcb11425f21d4d021872f2c6057a9405636a",
+  "baseTree": "bfabac64ab677f01346e84a4e969659970e339ae",
+  "previousCandidate": "9d6547ce232f2bec70f65019b07454a52e3a474a",
+  "status": "BAGLANTI_VAR_KABUL_ACIK",
+  "acceptanceStatus": "REVIEW",
+  "summary": "Repair 12 installation learning cards 128–139; replace unrelated single-phase references in 138–139 with actual three-phase source, panel, three-pole protection, five distinctly labeled one-pole example outgoing circuits and separate N/PE bars. Topic-specific inquiry and native fail-closed for stale saved energized graphs. Preserve reference-only scope and ordinary circuits.",
+  "changedPaths": [
+    {
+      "path": "dist/simulation.js",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "f7ddf1022036ff6335a863ff306b1086ae026741"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d664e48b10a34ce74ee8b59cac83cd0dc0abc5a4"
+      }
+    },
+    {
+      "path": "dist/tutorial-installation-smart-motor.js",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "f75632a2cc1efdf8d7190af809b1c0928e4d1eef"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "5a56d55684a16f71652411f4165979162251b4ad"
+      }
+    },
+    {
+      "path": "tests/tutorial-installation-threephase-reference.test.cjs",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "e6082082f64d13d4dd91edfa50482f876441fa72"
+      }
+    }
+  ],
+  "deletedPaths": [],
+  "featureIds": [
+    "installation-systems-outline-128..139"
+  ],
+  "entry": "Öğretici Modu > Tesisat > Kuvvet tesisatları",
+  "back": "Konu listesine dön",
+  "category": "Tesisat",
+  "dashboardChanges": [],
+  "storage": {
+    "schemaChanged": false,
+    "migration": false
+  },
+  "offline": true,
+  "dependencies": [
+    "dist/simulation.js",
+    "dist/tutorial-installation-smart-motor.js"
+  ],
+  "evidence": {
+    "tests": {
+      "command": "taskset -c 0-3 node scripts/run-tests.cjs",
+      "passed": 214,
+      "failed": 0,
+      "durationMs": 73786.303611
+    },
+    "targeted": {
+      "passed": 4,
+      "failed": 0,
+      "baseline": "1 pass, 3 fail before fix",
+      "scenarios": "12 actual lesson opens, catalog types and four-step inquiry, distinct quizzes, no wires/junctions, guided wiring denied, five outgoing linye and N/PE references, stale saved motor graphs blocked and state cleared, ordinary motor unaffected"
+    },
+    "check": {
+      "command": "node scripts/check.cjs",
+      "passed": true,
+      "syntaxFiles": 440,
+      "localDependencies": 171,
+      "libraryDefinitions": 749,
+      "protectedProjects": 76
+    },
+    "qualityGates": {
+      "command": "node scripts/quality-gates-v11920.cjs",
+      "passed": true
+    },
+    "acceptanceGate": {
+      "command": "node scripts/lesson-acceptance-gate.cjs",
+      "passed": true,
+      "certifiedLessons": 0,
+      "historical": "77/1686",
+      "records": 70,
+      "evidence": 25
+    },
+    "package": {
+      "profile": "runtime-allowlist-v1",
+      "version": "1.19.20",
+      "files": 850,
+      "bytes": 95468598,
+      "sha256": "bdc612eccdb506349f397365409f69c142bc33db6548f1719d24fc4d08358c66",
+      "crc": "passed",
+      "extractedFileHashes": "passed"
+    },
+    "sourceTree": "Local tree equals GitHub candidate tree, three exact changed blobs, no deletion; independent MQ13 verified scope and unchanged lock/workflow.",
+    "review": "Technical lead, independent cross-domain catalog/electrical review, MQ12 test-first, MQ13 repo review.",
+    "windowsEdge": {
+      "status": "NOT_RUN"
+    }
+  },
+  "integrationDebt": {
+    "reference": "20879b6a9ddf88c460ca822f49eb80a0c2f7473e",
+    "classification": {
+      "total": 114,
+      "exact": 41,
+      "semanticChangedRuntime": 20,
+      "absentHistoricalTestsEvidence": 53
+    },
+    "remaining": "Confirmed Hall defect in eight lessons; historical sensor, conductors and simulation guards and markers need narrow current-source recovery. Do not overwrite B6 or ordinary Hall. Other semantic differences not yet resolved."
+  },
+  "open": [
+    "Windows/Edge visual and physical acceptance pending; no COMPLETE claim.",
+    "128–139 are reference-only; no live mains, physical mounting, protection selection or measurements are modeled. 135 has no lug/press model.",
+    "B129 Hall defect reproduced in sensor-analog-apps-src-20/src-07 and outline-035/037/039/083/112/129: stale manual state or invalid raw distance can falsely actuate; editor accepts forced BK supply bridge. Separate scoped repair/test required.",
+    "Tesisat 140–150 remain. Four central registries and five other-line latest paths returned 404 UNKNOWN."
+  ],
+  "next": "Audit installation 140–150 outdoor lighting and repair eight scoped Hall lessons from B129, including stale manual state, invalid targets and forced BK wiring; protect ordinary Hall, B6 and earlier lessons."
+}
