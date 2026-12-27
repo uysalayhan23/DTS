@@ -23,6 +23,14 @@
       const compatible=raw.target==='magnet',within=valid&&raw.distance>=(d.sensorMinimum||0)&&raw.distance<=raw.range+1e-8&&Math.abs(raw.offset)<=6;
       return {...s,enabled:true,compatible,within,detected:compatible&&within,valid};
     }
+    if((c.tutorialProximityTarget===true&&['inductive','capacitive'].includes(d.sensorPrinciple))||(d.sensorPrinciple==='optical'&&['diffuse','barrier','retro','fiber'].includes(c.tutorialOpticalMode))){
+      const raw=c.sensing||{},numeric=v=>typeof v==='number'&&Number.isFinite(v);
+      const valid=numeric(raw.distance)&&raw.distance>=0&&raw.distance<=1000&&numeric(raw.offset)&&Math.abs(raw.offset)<=200&&numeric(raw.range)&&raw.range>=.1&&raw.range<=400;
+      const mode=c.tutorialOpticalMode,optical=!!mode,reflection=mode==='diffuse'||mode==='fiber';
+      const compatible=optical?(reflection?['metal','plastic','wood','reflector']:['metal','plastic','wood']).includes(raw.target):d.sensorPrinciple==='inductive'?raw.target==='metal':['metal','plastic','wood','liquid','reflector','magnet'].includes(raw.target);
+      const within=valid&&raw.distance>=(d.sensorMinimum||0)&&raw.distance<=raw.range+1e-8&&Math.abs(raw.offset)<=6,detected=compatible&&within;
+      return {...s,enabled:true,compatible,within,detected,valid,...(optical?{opticalMode:mode,opticalValid:valid,beamInterrupted:!reflection&&detected,lightReturned:reflection?detected:valid&&!detected}:{})};
+    }
     const compatible=d.reedSensor?s.target==='magnet':d.id==='sensor-hall'&&d.sensorPrinciple==='magnetic'?s.target==='magnet':d.sensorPrinciple==='inductive'?s.target==='metal':d.sensorPrinciple==='optical'?['metal','plastic','wood','reflector'].includes(s.target):s.target!=='none';
     const within=s.distance<=s.range+1e-8&&s.distance>=(d.sensorMinimum||0)&&Math.abs(s.offset)<=(laser?15:d.sensorPrinciple==='ultrasonic'?Math.max(3,s.distance*Math.tan(Math.PI/30)):6);
     return {...s,enabled,compatible,within,detected:enabled?compatible&&within:!!c.state};
@@ -57,7 +65,7 @@
   function advance(c,d,dt){
     // Invalid or paused frames must not teleport or rewrite a virtual sensor target.
     if(!Number.isFinite(dt)||dt<=0||!supported(d))return false;
-    if(d.id==='sensor-hall'&&c.tutorialHallTarget===true&&!detect(c,d).valid)return false;
+    if((c.tutorialHallTarget===true||c.tutorialProximityTarget===true||c.tutorialOpticalMode)&&detect(c,d).valid===false)return false;
     const s=settings(c,d);if(s.target==='none'||!s.auto)return false;
     const low=s.range*.2,high=s.range*1.8,span=high-low,speed=span/1.4;
     let next=s.distance+speed*Math.max(0,Math.min(.1,dt))*s.travelDirection,dir=s.travelDirection;
@@ -67,7 +75,32 @@
     return true;
   }
   function markup(c,d){
-    if(!supported(d)||!detect(c,d).enabled||(d.id==='sensor-hall'&&c.tutorialHallTarget===true&&settings(c,d).target==='none'))return '';
+    if(!supported(d)||!detect(c,d).enabled||((c.tutorialHallTarget===true||c.tutorialProximityTarget===true)&&settings(c,d).target==='none'))return '';
+    if(d.sensorPrinciple==='optical'&&['diffuse','barrier','retro','fiber'].includes(c.tutorialOpticalMode)){
+      const {s,origin,center,v,n}=geometry(c,d),status=detect(c,d),mode=status.opticalMode;
+      const point=(dist,offset=0)=>({x:origin.x+v.x*dist+n.x*offset,y:origin.y+v.y*dist+n.y*offset});
+      const line=(a,b,color,dash='')=>'<line x1="'+a.x+'" y1="'+a.y+'" x2="'+b.x+'" y2="'+b.y+'" stroke="'+color+'" stroke-width="2.5" stroke-dasharray="'+dash+'"/>';
+      const end=point(s.range*s.mm+20),hit=point(s.distance*s.mm+20);
+      const near=point(Math.max(0,s.distance*s.mm+2)),targetColor={metal:'#94a3b8',plastic:'#f59e0b',wood:'#ad7046',liquid:'#38bdf8',reflector:'#ef4444',magnet:'#cbd5e1'}[s.target]||'#64748b';
+      let rays='',fixture='';
+      if((mode==='diffuse'||mode==='fiber')){
+        rays=line(origin,status.detected?near:end,'#d97706',status.detected?'':'5 5');
+        if(status.lightReturned)rays+=line(near,point(0,9),'#0284c7');
+      }else{
+        const label=mode==='barrier'?'Sanal verici':'Pasif reflektör';
+        fixture='<g data-optical-fixture="'+mode+'" transform="translate('+end.x+' '+end.y+')"><rect x="-9" y="-23" width="18" height="46" rx="3" fill="'+(mode==='barrier'?'#334155':'#94a3b8')+'" stroke="#475569"/><circle r="5" fill="#fbbf24"/><text y="-30" font-size="11" text-anchor="middle" fill="#334155">'+label+'</text></g>';
+        if(mode==='barrier')rays=status.beamInterrupted?line(end,point(Math.min(s.range*s.mm+20,s.distance*s.mm+38)),'#d97706'):line(end,origin,'#d97706');
+        else {rays=line(origin,status.beamInterrupted?near:end,'#d97706');rays+=status.beamInterrupted?'':line(end,point(0,9),'#0284c7');}
+      }
+      if(mode==='fiber'){
+        const head=point(55),returnHead=point(55,9);
+        fixture='<g data-fiber-guides="1"><path d="M'+origin.x+' '+origin.y+' Q'+head.x+' '+(head.y-30)+' '+head.x+' '+head.y+'" fill="none" stroke="#d97706" stroke-width="4"/><path d="M'+point(0,9).x+' '+point(0,9).y+' Q'+returnHead.x+' '+(returnHead.y+28)+' '+returnHead.x+' '+returnHead.y+'" fill="none" stroke="#0284c7" stroke-width="4"/><text x="'+head.x+'" y="'+(head.y+42)+'" font-size="11" fill="#334155">Temsili fiber uçları</text></g>';
+        rays=line(head,status.detected?near:end,'#d97706',status.detected?'':'5 5')+(status.lightReturned?line(near,returnHead,'#0284c7'):'');
+      }
+      const target=s.target==='none'?'':'<g class="sensor-target" data-sensor-target="'+attr(c.id)+'" transform="translate('+center.x+' '+center.y+')" role="button" tabindex="0" aria-label="Optik hedefi sürükleyin"><rect class="target-hit" x="-25" y="-25" width="50" height="50" rx="5"/><rect x="-18" y="-18" width="36" height="36" rx="4" fill="'+targetColor+'" stroke="#475569"/><text y="32" text-anchor="middle" font-size="11" fill="#334155">'+attr(materials.find(x=>x[0]===s.target)?.[1]||'Hedef')+'</text></g>';
+      const caption=!status.opticalValid?'Geçersiz sanal konum':(mode==='diffuse'||mode==='fiber')?(status.detected?'Hedeften geri dönüş var':'Hedeften geri dönüş yok'):(status.beamInterrupted?'Işık yolu kesik':'Işık yolu açık');
+      return '<g class="sensor-environment" data-optical-mode="'+mode+'" transform="rotate('+(c.rotation||0)+' '+d.w/2+' '+d.h/2+')">'+rays+fixture+target+'<text x="'+origin.x+'" y="'+(origin.y-32)+'" font-size="12" fill="#334155">'+caption+' · temsili</text></g>';
+    }
     if(d.laserDistanceSensor||d.laser){
       const {s,origin,center,v,n}=geometry(c,d),reading=detect(c,d),hit=reading.compatible&&reading.within;
       const beamEnd={x:center.x-v.x*18,y:center.y-v.y*18};
@@ -103,6 +136,21 @@
       : `<rect class="target-solid" x="-18" y="-18" width="36" height="36" rx="4" fill="${color}"/>${texture}`;
     return `<g class="sensor-environment ${active?'target-detected':''}" transform="rotate(${c.rotation||0} ${d.w/2} ${d.h/2})"><path class="sensor-range" d="M${origin.x} ${origin.y}L${end.x+n.x*14} ${end.y+n.y*14}L${end.x-n.x*14} ${end.y-n.y*14}Z"/><path class="sensor-beam" d="M${origin.x} ${origin.y}L${end.x} ${end.y}"/><line class="sensor-limit" x1="${end.x+n.x*18}" y1="${end.y+n.y*18}" x2="${end.x-n.x*18}" y2="${end.y-n.y*18}"/><g class="sensor-target" data-sensor-target="${attr(c.id)}" transform="translate(${center.x} ${center.y})" role="button" tabindex="0" aria-label="${d.id==='sensor-diffuse'?'Sürükle: '+targetName.toLocaleLowerCase('tr-TR')+' hedefi':'Sensör hedefini sürükleyin'}"><rect class="target-hit" x="-25" y="-25" width="50" height="50" rx="6"/>${targetArt}<path d="M-8 24h16m-5-4l5 4-5 4m-6-8l-5 4 5 4" fill="none" stroke="#64748b" stroke-width="1.5"/></g></g>`;
   }
+  const proximityModes={"sensor-analog-apps-outline-067":"pnp","sensor-analog-apps-outline-049":"relay","sensor-analog-apps-outline-084":"relay","sensor-analog-apps-outline-131":"relay","sensor-analog-apps-outline-063":"pnp","sensor-analog-apps-outline-064":"pnp","sensor-analog-apps-outline-125":"pnp","inductive-capacitive-3":"dual","bero-2":"dual","inductive-capacitive-1":"pnp","inductive-capacitive-2":"npn","inductive-capacitive-4":"nc","bero-1":"pnp","sensor-analog-apps-src-13":"relay","sensor-analog-apps-outline-081":"relay","sensor-analog-apps-outline-082":"relay"};
+  function proximityMode(project){const id=project?.tutorialLesson?.id;return Object.prototype.hasOwnProperty.call(proximityModes,id)?proximityModes[id]:null}
+  function proximityWiring(project,from,to,ignoreWireId,byId){
+    const mode=proximityMode(project);if(!mode)return true;
+    const groups=mode==='dual'?[['g1/P','s/BN'],['g1/M','s/BU','h/X2','h2/X2'],['s/BK','h/X1'],['s/WH','h2/X1']]:mode==='relay'?[['g1/P','s1/BN','ka1/13'],['g1/M','s1/BU','k1/A2','h1/X2'],['s1/BK','k1/A1'],['ka1/14','h1/X1']]:mode==='npn'?[['g1/P','s/BN','h/X1'],['g1/M','s/BU'],['s/BK','h/X2']]:[['g1/P','s/BN'],['g1/M','s/BU','h/X2'],['s/BK','h/X1']];
+    const parent=new Map(),find=x=>{if(!parent.has(x))parent.set(x,x);let y=x;while(parent.get(y)!==y)y=parent.get(y);return y};
+    const ep=r=>r?.j?'J/'+r.j:r?.c&&r?.p?r.c+'/'+r.p:null;
+    const join=(a,b)=>{a=ep(a);b=ep(b);if(a&&b)parent.set(find(a),find(b))};
+    for(const w of project.wires||[])if((ignoreWireId===undefined||w.id!==ignoreWireId)&&!w.mechanical&&w.role!=='MECHANICAL'&&!w.probeLead)join(w.from,w.to);
+    if(from&&to)join(from,to);
+    const seen=new Map();for(const [i,group] of groups.entries())for(const pin of group){const r=find(pin);if(seen.has(r)&&seen.get(r)!==i)return false;seen.set(r,i);}
+    const sourceKinds=new Set(['supply','supply3','supply-dc-plus','supply-dc-minus','battery','bell-transformer','ac-virtual-source','virtual-bipolar-study-source','power24','rectifier']);
+    if(byId)for(const c of project.components||[]){const d=byId[c.typeId];if(c.id==='g1'||!d||!(sourceKinds.has(d.kind)||d.arduinoRole==='bench-supply'||d.excitationSource===true))continue;if((d.pins||[]).some(p=>p?.id&&seen.has(find(c.id+'/'+p.id))))return false;}
+    return true;
+  }
   const hallLesson=project=>['sensor-analog-apps-src-20','sensor-analog-apps-src-07','sensor-analog-apps-outline-035','sensor-analog-apps-outline-037','sensor-analog-apps-outline-039','sensor-analog-apps-outline-083','sensor-analog-apps-outline-112','sensor-analog-apps-outline-129'].includes(project?.tutorialLesson?.id);
   // Distinct wire-only nets: positive supply, return, sensor signal, switched load.
   // Open wires are allowed as teaching faults. Active switches are not merged.
@@ -126,6 +174,6 @@
     }
     return true;
   }
-  const api={MM,materials,supported,settings,detect,actuated,setDistance,geometry,beginDrag,drag,advance,markup,hallLesson,hallWiring};
+  const api={MM,materials,supported,settings,detect,actuated,setDistance,geometry,beginDrag,drag,advance,markup,hallLesson,hallWiring,proximityMode,proximityWiring};
   if(typeof module==='object'&&module.exports)module.exports=api;else root.CCSSensors=api;
 })(typeof window==='undefined'?globalThis:window);

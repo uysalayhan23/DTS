@@ -190,5 +190,148 @@ for(const id of ['sensor-analog-apps-src-20','sensor-analog-apps-src-07','sensor
  l.practiceGuide={...l.practiceGuide,steps:[...(l.practiceGuide?.steps||[]),...guide]};
  l.pedagogyReview={...l.pedagogyReview,hallTargetAndNetGuide:'HALL-MAGNET-PNP-NO-FAULT-V1'};
 }
+
+const clone=v=>JSON.parse(JSON.stringify(v));
+const C=(id,typeId,x,y,ref,label,extra={})=>({id,typeId,x,y,rotation:0,ref,label:label||ref,state:false,address:'',note:'',...extra});
+let wi=67000;
+const W=(a,ap,b,bp,hint,why,color='#8b5a2b',role='CONTROL',size='1.5')=>({id:'pgw'+(++wi),from:{c:a,p:ap},to:{c:b,p:bp},color,role,size,points:[],tutorialHint:hint,tutorialWhy:why});
+const materialRows=p=>p.components.map(c=>({componentId:c.id,typeId:c.typeId,label:c.label||c.ref,why:'Sanal deneyde bileşen işlevini incele.'}));
+function setLesson(l,p,opt={}){
+ p.projectId='tutorial-session-source-'+l.id;p.name='Öğretici · '+l.title;p.tutorialLesson={id:l.id,topicId:l.topicId,phase:'demo',step:0,level:l.variant};l.project=p;l.workspaceMode=p.workspaceMode;l.kind='wiring';
+ l.steps=p.wires.map(w=>({from:clone(w.from),to:clone(w.to),hint:w.tutorialHint,why:w.tutorialWhy,color:w.color,role:w.role,size:w.size}));
+ l.summary=opt.summary;l.explanation=opt.explanation;l.learningGoal=opt.goal;l.beginnerSteps=opt.beginnerSteps;l.quiz=opt.quiz;l.materials=materialRows(p);
+ l.pedagogyReview={...l.pedagogyReview,version:'v1.19.0-pedagogy10',reviewed:true,title:l.title,componentIds:p.components.map(c=>c.typeId),noSubstitute:true};
+}
+// Existing single-output proximity lessons: distinguish actual target, output
+// polarity and independent load wiring. Four-wire exercises are separate.
+for(const [id,type,target,range,mode] of [["inductive-capacitive-1","proximity","metal",4,"pnp"],["inductive-capacitive-2","sensor-capacitive-npn","plastic",10,"npn"],["inductive-capacitive-4","sensor-capacitive-nc","liquid",10,"nc"],["bero-1","proximity","metal",4,"pnp"],["sensor-analog-apps-src-13","proximity","metal",4,"relay"],["sensor-analog-apps-outline-081","proximity","metal",4,"relay"],["sensor-analog-apps-outline-082","capacitive-detector","liquid",10,"relay"]]){
+ const l=L.byId[id],p=l?.project,relay=mode==='relay',sid=relay?'s1':'s',s=p?.components.find(c=>c.id===sid),g=p?.components.find(c=>c.id==='g1');
+ const pairs=relay?[['g1','P','s1','BN'],['g1','M','s1','BU'],['s1','BK','k1','A1'],['k1','A2','g1','M'],['g1','P','ka1','13'],['ka1','14','h1','X1'],['h1','X2','g1','M']]:[['g1','P','s','BN'],['s','BU','g1','M'],...(mode==='npn'?[['g1','P','h','X1'],['h','X2','s','BK']]:[['s','BK','h','X1'],['h','X2','g1','M']])];
+ if(l?.kind!=='wiring'||p.tutorialLesson?.id!==id||p.components.length!==(relay?5:3)||p.wires.length!==pairs.length||l.steps.length!==pairs.length||s?.typeId!==type||g?.typeId!=='arduino-bench-supply'||g.dcVoltage!==24||!pairs.every(([a,ap,b,bp])=>p.wires.some(w=>w.from.c===a&&w.from.p===ap&&w.to.c===b&&w.to.p===bp)))throw Error('Proximity baseline changed '+id);
+ s.tutorialProximityTarget=true;s.state=false;
+ s.sensing={target,range,distance:2*range,offset:0,face:'right',auto:false,travelDirection:-1};
+ const inductive=type==='proximity',nc=mode==='nc',npn=mode==='npn';
+ const principle=inductive?'Endüktif sensör, metal hedefin bobin alanında oluşturduğu değişimi algılar. Plastik ve ahşap bu sanal modelde algılanmaz.':'Kapasitif sensör elektrik alanındaki kapasite değişimine tepki verir. Sanal model metal, plastik, ahşap ve sıvıyı kabul eder; aynı mesafe eşiği kullanılması gerçek malzeme hassasiyeti değildir.';
+ const output=npn?'NPN BK çıkışı yükün X2 ucunu 0 V tarafına çeker; H/X1 doğrudan +24 V hattındadır.':relay?'PNP BK çıkışı K1/A1 bobinine pozitif sinyal verir; K1 NO 13/14 ayrı lamba yolunu kapatır.':'PNP BK çıkışı H/X1 ucuna pozitif sinyal verir; H/X2 0 V hattındadır.';
+ const normal=nc?'NC çıkış besleme sağlamken hedef yoksa veya uzaktaysa aktiftir; hedef algılanınca kesilir. Besleme yoksa NC çıkış da enerji veremez.':'NO çıkış hedef algılanınca aktiftir; hedef yoksa veya uzaktaysa pasiftir.';
+ l.summary=principle.split('. ')[0]+'. '+(npn?'NPN':nc?'PNP NC': 'PNP NO')+' bağlantısı ve sanal hedef deneyi.';
+ l.explanation=principle+' BN/BU uçları 24 V DC beslemedir. '+output+' '+normal+' '+range+' mm ve 6 mm yanal sınır yalnız eğitim ayarıdır; üretici menzili, histerezis, yük akımı ve saha kabulü değildir. Hedef yok seçimi eski elle tetikleme durumunu geçersiz kılar. Kopuk BK hattı ile besleme veya yük hattı arızasını birbirinden ayır.';
+ l.learningGoal='Algılama, '+(npn?'akım çeken NPN':nc?'normalde kapalı PNP':'akım veren PNP')+' çıkış ve yük besleme yollarını ayırt etmek.';
+ l.beginnerSteps=['BN ve BU beslemesini, BK çıkışını ve yük dönüşünü takip et. '+output,
+ 'Hedefi '+(2*range)+' mm uzakta, '+range+' mm sınırında ve '+(range/2)+' mm yakında dene. '+normal,
+ 'Hedef yok seç, sonra '+(inductive?'plastik hedef seç; metal ile karşılaştır.':'plastik, ahşap ve sıvı hedeflerini karşılaştır.'),
+ 'Uygun hedefi yakında tut, 7 mm yana kaydır ve geri hizala; algılama ile yük durumunu ayrı izle.',
+ 'BK kablosunu ayır; yük tepkisini gözle ve geri bağla.',
+ ...(relay?['Yalnız K1/14–H1/X1 hattını ayır. K1 çekebilir ama H1 yanmaz; yük kablosunu geri bağla.']:[]),
+ 'BN veya BU kablosunu ayrı ayrı ayır ve geri bağla. Sanal 0 V besleme ile 24 V durumunu karşılaştır; NC de besleme gerektirir.',
+ 'Besleme ve çıkış düğümlerini köprüleme; sanal sonuçları gerçek üretici kalibrasyonu olarak yorumlama.'];
+ l.quiz={question:nc?'Kapasitif NC sensörde besleme sağlıklı ve hedef yakındaysa yük ne yapar?':npn?'NPN çıkış aktifken yük akımı hangi hatta döner?':'Uygun hedef yakın fakat yük çalışmıyor. Önce hangi yolu kontrol edelim?',options:nc?['NC çıkış kesilir, yük söner.','NC çıkış her durumda enerji verir.','Sensör 230 V üretir.']:npn?['BK üzerinden BU/0 V hattına.','BK üzerinden +24 V üretir.','BN ile BU köprülenir.']:['BN/BU besleme, BK ve bağımsız yük dönüşünü.','BN ile BK uçlarını köprüleyelim.','Her hedefi metal kabul edelim.'],answer:0,why:output+' '+normal};
+ l.pedagogyReview={...l.pedagogyReview,proximityTargetAndNetGuide:'PROXIMITY-SINGLE-OUTPUT-V1',nativeDynamicAcceptance:false,physicalAcceptance:false,windowsVisualAcceptance:false,manufacturerCalibrationVerified:false};
+}
+
+// Four-wire PNP lessons: both complementary outputs have independent loads.
+for(const id of ["inductive-capacitive-3","bero-2"]){
+ const l=L.byId[id],p=l?.project,s=p?.components.find(c=>c.id==='s'),h=p?.components.find(c=>c.id==='h'),g=p?.components.find(c=>c.id==='g1');
+ const pairs=[['g1','P','s','BN'],['s','BU','g1','M'],['s','BK','h','X1'],['h','X2','g1','M']];
+ if(l?.kind!=='wiring'||p.tutorialLesson?.id!==id||p.components.length!==3||p.wires.length!==4||l.steps.length!==4||s?.typeId!=='sensor-inductive-4wire-pnp'||h?.typeId!=='lamp-green'||g?.dcVoltage!==24||!pairs.every(([a,ap,b,bp])=>p.wires.some(w=>w.from.c===a&&w.from.p===ap&&w.to.c===b&&w.to.p===bp)))throw Error('Four-wire proximity baseline changed '+id);
+ s.label='PNP · BK NO / WH NC';s.tutorialProximityTarget=true;s.state=false;s.sensorOutput='PNP';s.contactModes={output:'NO'};
+ s.sensing={target:'metal',range:4,distance:8,offset:0,face:'right',auto:false,travelDirection:-1};
+ h.label='H1 · BK / NO';h.x=780;h.y=170;
+ p.components.push(C('h2','lamp-red',780,440,'H2','H2 · WH / NC'));
+ const more=[W('s','WH','h2','X1','WH → H2/X1','Beyaz WH fiziksel NC çıkışını ayrı H2 yüküne taşır; mor çizgi sanal işaret rengidir.','#7c3aed','SIGNAL'),W('h2','X2','g1','M','H2/X2 → 0 V','NC yükünün bağımsız dönüş bağlantısı.','#111827','0V')];
+ for(const w of more){if(p.wires.some(x=>x.id===w.id))throw Error('Duplicate wire ID');p.wires.push(w);l.steps.push({from:clone(w.from),to:clone(w.to),hint:w.tutorialHint,why:w.tutorialWhy,color:w.color,role:w.role,size:w.size});}
+ l.materials=materialRows(p).map(m=>({...m,why:m.componentId==='s'?'BN/BU besleme; BK normalde açık, WH normalde kapalı PNP çıkış.':m.componentId==='h'?'Yeşil H1, BK/NO yükünü gösterir.':m.componentId==='h2'?'Kırmızı H2, WH/NC yükünü gösterir; tek başına arıza alarmı değildir.':m.why}));
+ l.summary='Dört telli PNP endüktif sensör: BK/NO yeşil H1 ve WH/NC kırmızı H2 ile tamamlayıcı yük deneyi.';
+ l.explanation=(id==='bero-2'?'BERO yaklaşım algılayıcı adlandırmasıdır; sahne belirli bir üretici modelinin kalibrasyonu değildir. ':'')+'Endüktif sensör metal hedefin bobin alanına etkisini algılar. BN kahverengi +24 V, BU mavi 0 V, BK siyah NO, WH beyaz NC çıkışıdır. Her PNP çıkış ayrı 24 V sanal göstergeyi besler; iki X2 ucu ortak 0 V dönüşüne gider. 8 mm uzakta H1 sönük, H2 yanar; 4 mm ve yakınında H1 yanar, H2 söner. Hedef yokken veya plastik hedefte NC çıkış besleme varsa etkindir. BN ya da BU beslemesi kesilirse her iki çıkış enerjisizdir. BK ve WH birbirine veya besleme raylarına köprülenmez. WH kablosunun fiziksel rengi beyazdır; çizimde mor işaret hattı olarak ayrılır. 4 mm ve 6 mm yanal sınır yalnız sanal eğitim değerleridir; çıkış akım sınırı, fiziksel histerezis, üretici menzili veya saha güvenliği doğrulanmamıştır.';
+ l.learningGoal='BK NO ve WH NC tamamlayıcı PNP çıkışlarının, iki bağımsız yükün ve ortak dönüşün ilişkisini gözlemlemek; besleme kaybını hedef yok durumundan ayırmak.';
+ l.beginnerSteps=['BN/+24 V ile BU/0 V beslemesini, BK→H1 ve WH→H2 işaret hatlarını, iki X2 dönüşünü ayrı takip et.',
+ 'Metal hedefi 8 mm uzakta tut: H1 sönük, H2 yanar.',
+ '4 mm sınırına ve 2 mm yakına getir: H1 yanar, H2 söner.',
+ 'Plastik veya hedef yok seç: H1 sönük, H2 yanar; metal hedefi geri seç.',
+ 'Hedef yakındayken BK kablosunu ayır; H1 söner. Geri bağla. Hedef uzaktayken WH kablosunu ayır; H2 söner. Geri bağla.',
+ 'BN ya da BU beslemesini ayrı kes; her iki gösterge de sönük kalmalı. Bağlantıyı geri kur ve 24 V beslemeyi doğrula.',
+ 'BK ile WH uçlarını köprüleme. NC aktif olması beslemenin yokluğunda enerji üretilmesi anlamına gelmez.'];
+ l.quiz={question:'Hedef yokken H2 yanıyor. BN beslemesi koparsa iki lamba ne yapar?',options:['İkisi de söner; NC çıkışın da beslemeye ihtiyacı vardır.','H2 her koşulda yanar.','BK ve WH birbirine bağlanmalıdır.'],answer:0,why:'Tamamlayıcı elektronik çıkışlar BN/BU beslemesine bağlıdır; NC pasif bir kuru kontak değildir.'};
+ l.safety='Yalnız sanal 24 V eğitim devresi; gerçek sensör ve yük akım kapasitesi üretici belgesiyle ayrıca doğrulanır.';
+ l.pedagogyReview={...l.pedagogyReview,componentIds:p.components.map(c=>c.typeId),proximityTargetAndNetGuide:'PROXIMITY-DUAL-OUTPUT-V1',nativeDynamicAcceptance:false,physicalAcceptance:false,windowsVisualAcceptance:false,manufacturerCalibrationVerified:false};
+}
+
+// Existing reference cards: replace unrelated unconnected parts with a
+// minimal PNP target-to-load experiment, keeping each lesson identity.
+for(const [id,type,target,range] of [["sensor-analog-apps-outline-063","proximity","metal",4],["sensor-analog-apps-outline-064","capacitive-detector","plastic",10],["sensor-analog-apps-outline-125","capacitive-detector","liquid",10]]){
+ const l=L.byId[id],old=l?.project;
+ if(l?.kind!=='quiz'||old?.referenceOnly!==true||old.wires.length!==0||old.components.map(c=>c.typeId).join('|')!=='proximity|capacitive-detector|photoeye')throw Error('Proximity reference baseline changed '+id);
+ const p=clone(old);delete p.referenceOnly;
+ p.components=[C('g1','arduino-bench-supply',80,220,'G1','24 V sanal DC kaynak',{dcVoltage:24,currentLimit:1}),C('s',type,360,240,'B1',type==='proximity'?'Endüktif PNP NO':'Kapasitif PNP NO',{sensorOutput:'PNP',outputType:'PNP',tutorialProximityTarget:true,sensing:{target,range,distance:2*range,offset:0,face:'right',auto:false,travelDirection:-1}}),C('h','lamp-green',940,240,'H1','BK çıkış göstergesi')];
+ p.wires=[W('g1','P','s','BN','G1/P → BN','Pozitif 24 V sanal besleme.','#8b5a2b','+24V'),W('s','BU','g1','M','BU → G1/M','Sensör beslemesinin 0 V dönüşü.','#111827','0V'),W('s','BK','h','X1','BK → H1/X1','PNP NO çıkışı yük girişine enerji verir.','#43a047','SIGNAL'),W('h','X2','g1','M','H1/X2 → G1/M','Bağımsız yük dönüş yolu.','#111827','0V')];
+ const ind=type==='proximity',principle=ind?'Endüktif sensörün bobin alanına iletken metal girdiğinde girdap akımları oluşur ve osilatörün davranışı değişir. Bu sanal deneyde yalnız metal hedef algılanır.':'Kapasitif sensör elektrik alanı ve kapasite değişimine tepki verir. Metal, plastik, ahşap ve sıvı bu sanal modelde algılanabilir; gerçek malzemelerde eşik farklı olabilir.';
+ const intro=id.endsWith('125')?'Burada PNP çıkışın yükü nasıl beslediğine odaklanıyoruz. ': '';
+ const story=intro+principle+' G1/P, BN ucunu +24 V ile besler; BU, G1/M dönüşüne bağlıdır. Hedef algılanınca BK normalde açık PNP çıkışı H1/X1 ucuna pozitif sinyal verir. H1/X2 dönüşü 0 V olmalıdır. Hedef yok veya uzaktaysa BK pasiftir. '+range+' mm eşik ve 6 mm yanal sınır örnek yazılım ayarıdır; gerçek üretici kalibrasyonu, histerezis veya yük akım kapasitesi değildir. Açık besleme ya da yük kablosu, hedef algılaması ile yükün çalışması arasındaki farkı gösterir.';
+ const quiz=ind?{question:'Aynı sanal mesafede metal algılanıyor fakat plastik algılanmıyor. Neden?',options:['Endüktif model metalin bobin alanına etkisini izler.','Plastik her zaman +24 V üretir.','BN ve BU aynı uçtur.'],answer:0,why:principle}:id.endsWith('125')?{question:'PNP NO çıkış aktif olduğunda H1 yükünün dönüşü nereye bağlanır?',options:['G1/M yani 0 V hattına.','BK ile BN köprülenir.','H1 iki ucu +24 V hattına bağlanır.'],answer:0,why:'PNP çıkış pozitif besleme sağlar; yükün ayrı 0 V dönüşü gerekir.'}:{question:'Kapasitif algılamanın endüktif algılamadan temel farkı nedir?',options:['Elektrik alanındaki kapasite değişimini algılayabilir; metal dışı hedefler de mümkün.','Yalnız demir algılar.','Beslemesiz her zaman 24 V verir.'],answer:0,why:principle};
+ setLesson(l,p,{kind:'wiring',summary:(ind?'Endüktif metal':'Kapasitif malzeme')+' algılama ve üç telli PNP NO gösterge devresi.',explanation:story,goal:ind?'Metal ve metal dışı hedeflerin algılama farkını gerçek bağlantılı sanal deneyde gözlemek.':id.endsWith('125')?'PNP BK çıkış, pozitif besleme ve ayrı yük dönüşünü açıklamak.':'Farklı hedef malzemelerinin sanal kapasitif algılamasını karşılaştırmak.',quiz,beginnerSteps:['BN/+24 V ve BU/0 V besleme uçlarını, BK çıkışını ve H1 dönüşünü takip et.',
+ 'Hedefi '+(range*2)+' mm uzakta tut; '+range+' mm sınırına ve '+(range/2)+' mm yakına getir. Algılama ile H1 durumunu karşılaştır.',
+ ind?'Aynı yakın mesafede plastik ve ahşap seç; metal hedefle karşılaştır.':'Aynı yakın mesafede metal, plastik, ahşap ve sıvıyı karşılaştır; gerçek eşiklerin eşit olduğunu varsayma.',
+ 'Hedef yok seç ve geri getir; eski elle tetikleme durumu algılama değildir.',
+ 'Uygun hedef yakınken BK kablosunu ayır, H1 durumunu gözle ve geri bağla. Ardından H1/X2 dönüşünü ayrı ayır ve geri bağla.',
+ 'BN ve BU beslemesini ayrı ayrı ayır; geçerli deney için ikisi de bağlı olmalıdır. Besleme ile BK çıkışını köprüleme.']});
+ l.safety='Yalnız 24 V sanal eğitim devresi; fiziksel ürün ve akım sınırı kabulü yapılmamıştır.';
+ l.pedagogyReview={...l.pedagogyReview,proximityTargetAndNetGuide:'PROXIMITY-SINGLE-OUTPUT-REFERENCE-V1',titleTopologyStatus:'REVIEW_VIRTUAL_PNP_TARGET_LOAD',nativeDynamicAcceptance:false,physicalAcceptance:false,windowsVisualAcceptance:false,manufacturerCalibrationVerified:false};
+}
+
+// Optical teaching modes: do not present beam interruption as a proximity
+// reflection measurement. The remote optical element is explicitly virtual.
+for(const [id,type,mode] of [["sensor-analog-apps-outline-049","sensor-diffuse","diffuse"],["sensor-analog-apps-outline-084","sensor-through-beam","barrier"],["sensor-analog-apps-outline-131","sensor-retroreflective","retro"]]){
+ const l=L.byId[id],p=l?.project,s=p?.components.find(c=>c.id==='s1');
+ const pairs=[['g1','P','s1','BN'],['g1','M','s1','BU'],['s1','BK','k1','A1'],['k1','A2','g1','M'],['g1','P','ka1','13'],['ka1','14','h1','X1'],['h1','X2','g1','M']];
+ if(l?.kind!=='wiring'||p.tutorialLesson?.id!==id||p.components.length!==5||p.wires.length!==7||l.steps.length!==7||s?.typeId!=='sensor-through-beam'||p.components.find(c=>c.id==='g1')?.dcVoltage!==24||!pairs.every(([a,ap,b,bp])=>p.wires.some(w=>w.from.c===a&&w.from.p===ap&&w.to.c===b&&w.to.p===bp)))throw Error('Optical mode baseline changed '+id);
+ s.typeId=type;s.tutorialOpticalMode=mode;s.sensorOutput='PNP';s.contactModes={output:'NO'};s.state=false;
+ s.sensing={target:'plastic',range:40,distance:80,offset:0,face:'right',auto:false,travelDirection:-1};
+ const label=mode==='diffuse'?'Cisimden yansımalı':mode==='barrier'?'Karşılıklı ışık bariyeri':'Reflektörlü optik';
+ s.label=label+' · PNP';s.x=330;s.y=130;
+ p.components.find(c=>c.id==='k1').y=440;p.components.find(c=>c.id==='ka1').y=650;p.components.find(c=>c.id==='h1').y=650;
+ const principle=mode==='diffuse'?'Verici ve alıcı aynı gövdededir; ışığın hedeften geri dönmesiyle algılama oluşur. Sanal modelde metal, opak plastik, ahşap ve reflektör geri dönüş sağlayan örnek hedeflerdir. Gerçek yansıma yüzey, renk ve açıya bağlıdır.':mode==='barrier'?'Ayrı verici ve alıcı karşı karşıyadır. Sanal verici sabit karşı uçta gösterilir; opak hedef aradaki ışığı kesince karanlıkta çalışan çıkış (dark-on) etkinleşir. Vericinin ayrı elektriksel beslemesi bu modelde çözülmez; verici ideal ve sürekli ışık veren çevre elemanıdır.':'Verici ve alıcı aynı gövdededir; karşıdaki pasif reflektör ışığı geri gönderir. Opak hedef dönüş yolunu kesince karanlıkta çalışan çıkış (dark-on) etkinleşir. Sabit reflektör sanal çevre elemanıdır, ayrı elektriksel terminali yoktur.';
+ const action=mode==='diffuse'?'Cisimden geri gelen ışık oluştuğunda':'Işık yolu uygun opak hedef tarafından kesildiğinde';
+ l.summary=label+' sensörde '+(mode==='diffuse'?'geri dönüş':'ışık kesilmesi')+' ve bağımsız PNP röle/lamba kontrolü.';
+ l.explanation=principle+' '+action+' B1/BK pozitif sinyal verir, K1 bobini çeker ve NO 13/14 üzerinden H1 beslenir. BN/BU 24 V beslemesi zorunludur. Hedef yoksa elle tetikleme algılama sayılmaz. 40 mm ve 6 mm yanal sınır yalnız sanal eğitim geometrisidir; ışık şiddeti, şeffaflık, gerçek menzil ve üretici kalibrasyonu çözülmez. Açık BK veya yük kablosu, optik olayla elektriksel yükün ayrı olduğunu gösterir.';
+ l.learningGoal=label+' optik yolunu, algılama kararını ve bağımsız PNP elektriksel yük yolunu ayırt etmek.';
+ l.beginnerSteps=['BN/BU beslemesini, BK–K1/A1 sinyal hattını ve K1 NO 13/14 üzerinden H1 yük yolunu bul.',
+ 'Hedefi 80 mm uzakta tut; sonra 20 mm yakına ve sıfır yanal kaçıklığa getir. '+action+' çıkışın etkinleşmesini izle.',
+ 'Hedefi 7 mm yana kaydır ve geri getir. '+(mode==='diffuse'?'Geri dönüşün hedef hizasına bağlı olduğunu incele.':'Işık yolunun yeniden açıldığını ve kesildiğini incele.'),
+ 'Hedef yok seç: BK pasif olmalı; '+(mode==='diffuse'?'geri dönen hedef ışığı yoktur.':'sabit optik yol açık kalır.'),
+ 'Opak plastik hedefi geri getir; BK kablosunu ayır ve geri bağla. K1/14–H1/X1 kablosunu ayrı ayır: bobin çekebilir ama lamba yanmaz.',
+ 'BN veya BU beslemesini ayrı kes ve geri bağla. Optik olayın varlığı besleme olmadan çıkış enerjisi üretmez.',
+ 'Sanal optik yol temsili bir öğretim çizimidir; gerçek ışın ölçümü ya da üretici kalibrasyonu değildir.'];
+ l.quiz={question:mode==='diffuse'?'Cisimden yansımalı sensörde alıcıya ışık nasıl ulaşır?':mode==='barrier'?'Karşılıklı dark-on bariyerde H1 hangi durumda yanar?':'Reflektörlü dark-on sensörde opak cisim neyi değiştirir?',options:mode==='diffuse'?['Hedef yüzeyinden geri döner.','Ayrı sabit karşı vericiden doğrudan gelir.','BN ve BU birbirine bağlanır.']:mode==='barrier'?['Hedef karşı verici ile alıcı arasındaki ışığı kesince.','Hedef yokken ışık kesilmiş sayılır.','Sensör beslemesizken.']:['Reflektörden dönen ışık yolunu keser.','Reflektöre elektriksel BK çıkışı ekler.','Her hedef kendi başına ışık üretir.'],answer:0,why:principle};
+ l.materials=materialRows(p).map(m=>m.componentId==='s1'?{...m,why:principle}:m);
+ l.pedagogyReview={...l.pedagogyReview,componentIds:p.components.map(c=>c.typeId),opticalModeGuide:'OPTICAL-'+mode.toUpperCase()+'-V1',nativeDynamicAcceptance:false,physicalAcceptance:false,windowsVisualAcceptance:false,manufacturerCalibrationVerified:false};
+}
+
+// Repair two existing misidentified reference cards using real catalog parts.
+{
+ const id='sensor-analog-apps-outline-067',l=L.byId[id],old=l.project;
+ if(l.kind!=='quiz'||old.wires.length||old.components.length!==1||old.components[0].typeId!=='sensor-through-beam')throw Error('Fiber baseline changed');
+ const p=clone(old);delete p.referenceOnly;
+ p.components=[C('g1','arduino-bench-supply',80,220,'G1','24 V sanal kaynak',{dcVoltage:24}),C('s','sensor-fiber',330,180,'B1','Fiber optik yükselteç · PNP NO',{sensorOutput:'PNP',tutorialOpticalMode:'fiber',state:false,sensing:{target:'plastic',range:40,distance:80,offset:0,face:'right',auto:false,travelDirection:-1}}),C('h','lamp-green',940,410,'H1','BK çıkış göstergesi')];
+ p.wires=[W('g1','P','s','BN','+24 V → BN','Yükseltecin elektriksel beslemesi.','#8b5a2b','+24V'),W('s','BU','g1','M','BU → 0 V','Besleme dönüşü.','#111827','0V'),W('s','BK','h','X1','BK → H1/X1','PNP NO çıkış sinyali.','#43a047','SIGNAL'),W('h','X2','g1','M','H1/X2 → 0 V','Yük dönüşü.','#111827','0V')];
+ const story='Fiber optik yükselteçte ışık, elektriksel iletken olmayan optik liflerle algılama ucuna taşınır. Bu sanal örnek cisimden yansımalı fiber düzenidir: hedefin geri gönderdiği ışık diğer lif üzerinden alıcıya ulaşır. BN/BU 24 V elektriksel besleme, BK ise PNP NO çıkışıdır; lifler elektriksel terminal değildir. 40 mm ve 6 mm yanal sınır örnek eğitim geometrisidir; gerçek fiber menzili, bükülme kaybı, ışık şiddeti veya üretici kalibrasyonu değildir. Hedef yoksa çıkış pasiftir. Besleme kesilirse ışık olayı elektriksel çıkış üretemez.';
+ setLesson(l,p,{kind:'wiring',summary:'Fiber optik yükselteç, iki temsili ışık yolu ve PNP gösterge devresi.',explanation:story,goal:'Optik lif ile elektriksel BN/BU/BK hatlarını ve yansıma ile yük kontrolünü ayırmak.',beginnerSteps:['BN/BU beslemesini ve BK–H1 elektriksel yolunu izle.','Çizimdeki gidiş ve dönüş liflerinin elektrik kablosu olmadığını belirle.','Hedefi 80 mm uzaktan 20 mm yakına getir; geri dönüş ile BK durumunu izle.','Hedefi yana kaydır veya hedef yok seç; geri dönüşün kaybolmasını gözle.','BK ve BN kablolarını ayrı ayırıp geri bağla; hedef ile yük arasındaki farkı incele.'],quiz:{question:'Fiber optik uçtan yükseltece taşınan bilgi nedir?',options:['Işık; elektriksel çıkış yükseltecin BK ucundadır.','24 V besleme akımı.','Röle bobin akımı.'],answer:0,why:story}});
+ l.pedagogyReview={...l.pedagogyReview,opticalModeGuide:'OPTICAL-FIBER-REFLECTION-V1',nativeDynamicAcceptance:false,physicalAcceptance:false,windowsVisualAcceptance:false,manufacturerCalibrationVerified:false};
+}
+
+for(const [id,kind] of [['inductive-capacitive-1','prox'],['inductive-capacitive-2','prox'],['inductive-capacitive-3','prox'],['inductive-capacitive-4','prox'],['bero-1','prox'],['bero-2','prox'],['sensor-analog-apps-src-13','prox'],['sensor-analog-apps-outline-081','prox'],['sensor-analog-apps-outline-082','prox'],['sensor-analog-apps-outline-063','prox'],['sensor-analog-apps-outline-064','prox'],['sensor-analog-apps-outline-125','prox'],['sensor-analog-apps-outline-049','opt'],['sensor-analog-apps-outline-084','opt'],['sensor-analog-apps-outline-131','opt'],['sensor-analog-apps-outline-067','opt']]){
+ const l=L.byId[id],s=l.project.components.find(c=>c.id==='s'||c.id==='s1'),r=s.sensing.range;
+ const steps=['Tahmin et: Hedef '+(2*r)+' mm uzaktan '+(r/2)+' mm yakına gelirse algılama ve yük nasıl değişir?',
+ 'Kanıt: Hedef türünü ve mesafesini değiştir; BK çıkışını, yükü ve varsa WH çıkışını ayrı ayrı gözle. BN, BU ve BK bağlantılarını sanal olarak ayrı kesip geri bağla.',
+ 'Neden-sonuç: '+(kind==='opt'?'Optik yansıma veya ışın kesilmesi, beslemeli elektriksel çıkışa dönüşür.':'Hedef uygunluğu algılamayı, NO/NC seçimi beslemeli çıkış tepkisini belirler.')+' Besleme veya yük yolu koparsa algılama tek başına yükün çalışmasını garantilemez.',
+ 'Öz değerlendirme: Hedef yokken NC ile besleme kesikken NC davranışını karşılaştır. Ölçümün sanal eğitim değerleri olduğunu ve fiziksel doğrulamanın neden ayrı olduğunu açıkla.'];
+ if(kind==='opt')steps[3]='Öz değerlendirme: Hedef yokken ve BK kopukken gösterge neden sönük olabilir? Sanal ışık yolu ile gerçek ölçümün farkını açıkla.';
+ l.beginnerSteps=[...(l.beginnerSteps||[]),...steps];l.practiceGuide={...l.practiceGuide,method:'guided-wiring',virtualOnly:true,canonicalGraphUnchanged:false,physicalTestAccepted:false,pedagogicalAcceptance:false,fullyRich:false,steps:[...(l.practiceGuide?.steps||[]),...steps]};
+ l.pedagogyReview={...l.pedagogyReview,physicalAcceptance:false,windowsVisualAcceptance:false,manufacturerCalibrationVerified:false};
+ l.meb={...l.meb,appLearningGoal:l.learningGoal};
+ if(['sensor-analog-apps-outline-063','sensor-analog-apps-outline-064','sensor-analog-apps-outline-125','sensor-analog-apps-outline-067'].includes(id)){
+  l.practiceGuide={...l.practiceGuide,steps:l.beginnerSteps.slice(),observations:['24 V sanal besleme, sensör çıkışı ve bağımsız yük dönüşünü incele.','Gerçek ürün kalibrasyonu ve fiziksel bağlantı doğrulanmadı.']};
+  l.topicReview={...l.topicReview,sourceCircuitPreserved:false,simulationAcceptance:false,visualAcceptance:false};
+ }
+}
 L._smartMotorReference=true;
 })(typeof window==='undefined'?globalThis:window);

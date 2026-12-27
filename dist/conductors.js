@@ -319,6 +319,7 @@
       return {ok:false,reason:'SC146 PT100 üç ayrı sanal ölçüm teli ile 230 V besleme netleri köprülenemez.'};
     const socketCheck=Leads.check(project,byId,from,to,ignoreWireId);if(!socketCheck.ok)return socketCheck;
     const lead=Leads.info(project,byId,{from,to});if(lead)return {ok:true,...lead,probeLead:true};
+    if(!Sensors.proximityWiring(project,from,to,ignoreWireId,byId))return {ok:false,reason:'Sensör deneyinde besleme, çıkış ve yük hatları doğrudan köprülenemez.'};
     if(!Sensors.hallWiring(project,from,to,ignoreWireId,byId))return {ok:false,reason:'Hall deneyinde besleme, BK sinyali ve NO yük yolu doğrudan köprülenemez.'};
     const graph=analyze(project,byId,{ignoreWireId});if(graph.invalidCatalog)return {ok:false,reason:'Katalog terminal listesi bozuk.'};const a=graph.at(from),b=graph.at(to);
     // Protect the authored temperature-input nets even if a separate source

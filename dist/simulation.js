@@ -739,6 +739,16 @@
       clear(project);
       return {blocked:true,stable:false,shortCircuit:false,oscillating:false,timed:false,damaged:[],nativeModel:'smart-motor-reference-only',physicalAcceptance:false,reason:'reference-only'};
     }
+    const proximityMode=Sensors.proximityMode(project);
+    if(proximityMode){
+      const sid=proximityMode==='relay'?'s1':'s',sensor=project.components.find(c=>c.id===sid);
+      const optical={'sensor-analog-apps-outline-049':['sensor-diffuse','diffuse'],'sensor-analog-apps-outline-084':['sensor-through-beam','barrier'],'sensor-analog-apps-outline-131':['sensor-retroreflective','retro'],'sensor-analog-apps-outline-067':['sensor-fiber','fiber']}[project.tutorialLesson.id];
+      if(sensor&&optical&&sensor.typeId===optical[0])sensor.tutorialOpticalMode=optical[1];
+      else if(sensor&&!optical&&['sensor','detector'].includes(byId[sensor.typeId]?.kind))sensor.tutorialProximityTarget=true;
+      if((optical&&sensor&&sensor.typeId!==optical[0])||!Sensors.proximityWiring(project,undefined,undefined,undefined,byId)){
+        clear(project);return {blocked:true,stable:false,shortCircuit:false,oscillating:false,timed:false,damaged:[],reason:'sensor-lesson-net-or-source',physicalAcceptance:false};
+      }
+    }
     if(Sensors.hallLesson(project)){
       const hall=project.components.filter(c=>c.id==='s1'&&c.typeId==='sensor-hall');
       // Restore the lesson marker in old saved exercises, not ordinary designs.
@@ -1162,7 +1172,7 @@ for(const c of project.components){c._solveNow=now;const ed=definition(byId,c);i
           c._laserQFault=request&&net.at(c,'Q').some(v=>v.leg!=='0');
           if(request&&!c._laserQFault)nextSensors.add(c.id);
         }
-        if(!d.laser&&['sensor','detector'].includes(d.kind)&&(d.dualSensor||Components.contactStates(c,d,Sensors.actuated(c,d)).output)&&Devices.supply(c,d,net)==='ok')nextSensors.add(c.id);
+        if(!d.laser&&['sensor','detector'].includes(d.kind)&&Sensors.detect(c,d).valid!==false&&(d.dualSensor||Components.contactStates(c,d,Sensors.actuated(c,d)).output)&&Devices.supply(c,d,net)==='ok')nextSensors.add(c.id);
         if(d.incrementalEncoder38mm&&IncrementalEncoder.supply(c,d,net)==='ok')nextSensors.add(c.id);
       }
       if(equalMap(next,actuators)&&equalSet(nextSensors,sensors)&&!bjtChanged&&!semiconductorChanged&&!plcChanged&&net.settled){stable=true;break}

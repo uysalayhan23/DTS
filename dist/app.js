@@ -468,7 +468,8 @@
     const hallGuide=Sensors.hallLesson(project)&&c.id==='s1'&&d.id==='sensor-hall';
     if(hallGuide)c.tutorialHallTarget=true;
     const none=$('#propSensorTarget').querySelector('option[value="none"]');
-    if(none)none.textContent=hallGuide?'Hedef yok · algılama kapalı':Sensors.materials.find(([value])=>value==='none')[1];
+    const targetGuide=hallGuide||((c.tutorialProximityTarget===true||!!c.tutorialOpticalMode)&&!!Sensors.proximityMode(project));
+    if(none)none.textContent=targetGuide?'Hedef yok · algılama kapalı':Sensors.materials.find(([value])=>value==='none')[1];
     if(hallGuide)$('#sensorPrincipleHelp').textContent='Mıknatısı sürükleyin. Yalnız geçerli mıknatıs hedefi algılanır; hedef yokken elle tetikleme yoktur. Mesafe eşikleri sanal eğitim değerleridir.';
     const s=Sensors.settings(c,d);$('#propSensorTarget').value=s.target;$('#propSensorTarget').disabled=!!d.reedSensor;$('#propSensorRange').max=d.sensorMaxRange||400;$('#propSensorRange').value=s.range;
     $('#propSensorFace').value=s.face;$('#propSensorAuto').checked=s.auto;
@@ -480,7 +481,7 @@
     const c=project.components.find(c=>c.id===selected),d=c&&byId[c.typeId];if(!d||!Sensors.supported(d))return;
     const s=Sensors.detect(c,d);$('#sensorDistanceOutput').textContent=(d.laserDistanceSensor||d.laser)?(s.distance/1000).toFixed(3)+' m · '+s.distance.toFixed(0)+' mm':s.distance.toFixed(1)+' mm'+(d.sensorPrinciple==='ultrasonic'?' · yankı '+(2*s.distance/.343).toFixed(0)+' µs':'');
     $('#propSensorDistance').value=s.distance;
-    $('#sensorDetection').textContent=d.id==='sensor-hall'&&c.tutorialHallTarget===true&&s.target==='none'?'Hedef yok · algılama kapalı':s.valid===false?'Geçersiz hedef ayarı · algılama kapalı':!s.enabled?'Elle tetikleme':!s.compatible?'Bu malzeme algılanmaz':!s.within?'Hedef algılama alanının dışında':!running?'Hedef algılama alanında':d.reedSensor?'Mıknatıs yakın · pasif kontak':!c._active?'Hedef algılama alanında · Sensör beslemesiz':s.detected?'Hedef algılandı':'Hedef algılanmadı';
+    $('#sensorDetection').textContent=(c.tutorialHallTarget===true||c.tutorialProximityTarget===true||!!c.tutorialOpticalMode)&&s.target==='none'?'Hedef yok · algılama kapalı':s.valid===false?'Geçersiz hedef ayarı · algılama kapalı':!s.enabled?'Elle tetikleme':!s.compatible?'Bu malzeme algılanmaz':!s.within?'Hedef algılama alanının dışında':!running?'Hedef algılama alanında':d.reedSensor?'Mıknatıs yakın · pasif kontak':!c._active?'Hedef algılama alanında · Sensör beslemesiz':s.detected?'Hedef algılandı':'Hedef algılanmadı';
   }
   function changeSensor(mutator){
     const c=project.components.find(c=>c.id===selected),d=c&&byId[c.typeId];if(!d||!Sensors.supported(d))return;
