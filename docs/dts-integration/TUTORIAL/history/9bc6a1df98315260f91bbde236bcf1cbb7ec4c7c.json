@@ -1,0 +1,189 @@
+{
+  "schemaVersion": 1,
+  "line": "TUTORIAL",
+  "candidate": "9bc6a1df98315260f91bbde236bcf1cbb7ec4c7c",
+  "tree": "cac464b1de553b1030af99927ef217f0aab54608",
+  "parent": "0e06b87504cd13fbb85e354c56731f3755723f4b",
+  "baseTree": "ae08ebce5f760112ae2e2bcc574137e7bcf8314c",
+  "previousCandidate": "cdf741d148ea0553fb219467ddf4b6e2a1ac7295",
+  "status": "BAGLANTI_VAR_KABUL_ACIK",
+  "acceptanceStatus": "REVIEW",
+  "summary": "Recover BPW34 outline 028/113 as actual 4-part, 5-wire 5 V reverse-bias lessons, accurate native reverse current, polarity/bridge/open/supply checks, real learner illumination preset controls and stale clearing. Recover five LDR book comparison lessons without changing graphs, historical locks or physical status; add LDR 050/051/052 learner controls and no stale readouts.",
+  "changedPaths": [
+    {
+      "path": "dist/conductors.js",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "4572675c3fcc73ee1910218b4fd909b94fd4f0aa"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d6393447daa207110229d953f02e55a97267e1cb"
+      }
+    },
+    {
+      "path": "dist/current-model.js",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "b70a24575f0088ac40fd5bdbb7610af8ab55c932"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "aa64753aae61ecb946365d9fd3c53508d3bda3d4"
+      }
+    },
+    {
+      "path": "dist/sensors.js",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "01b57aaca8bf6b97f103f792297f9d4a97b16342"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "1972bb7f2b24470ae2a94f132ac523384e1b3f02"
+      }
+    },
+    {
+      "path": "dist/simulation.js",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "82dbf39cc8064b590ae1f7f53bd527f36beae464"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "a6ca7fdb41c7f873e7f1213dca82b1736d6149e3"
+      }
+    },
+    {
+      "path": "dist/tutorial-installation-smart-motor.js",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "812a92bfc036dcb8054845e5df37f2e4a990c3cd"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "32ed363a78766614ea936399062c482a57ca2e11"
+      }
+    },
+    {
+      "path": "dist/tutorial-mode.js",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "dffc67a5f771e3bc0501317c9602b2752587b454"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "b05c7d1084e04abb11b511bb67bfa0b45541c7f7"
+      }
+    },
+    {
+      "path": "tests/tutorial-bpw34-recovery.test.cjs",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "54fca4fdc62a5a7e56f668b0365def301ad6f273"
+      }
+    }
+  ],
+  "deletedPaths": [],
+  "featureIds": [
+    "electronic-component-basics-outline-028",
+    "electronic-component-basics-outline-113",
+    "sensor-analog-apps-outline-050",
+    "sensor-analog-apps-outline-051",
+    "sensor-analog-apps-outline-052",
+    "sensor-analog-apps-src-10",
+    "sensor-analog-apps-src-11"
+  ],
+  "entry": "Öğretici Modu > Elektronik Devre Elemanları / Analog ve Sensör Uygulamaları",
+  "back": "Konu listesine dön",
+  "category": "TUTORIAL",
+  "dashboardChanges": [],
+  "storage": {
+    "schemaChanged": false,
+    "migration": false,
+    "note": "Old BPW34 static reference session is not valid for numeric reverse-bias experiment; reopen updated lesson. Ordinary circuits unaffected by new readiness guard."
+  },
+  "offline": true,
+  "dependencies": [
+    "dist/conductors.js",
+    "dist/current-model.js",
+    "dist/sensors.js",
+    "dist/simulation.js",
+    "dist/tutorial-installation-smart-motor.js",
+    "dist/tutorial-mode.js"
+  ],
+  "evidence": {
+    "tests": {
+      "command": "taskset -c 0-3 node scripts/run-tests.cjs",
+      "passed": 283,
+      "failed": 0,
+      "durationMs": 201685.410538
+    },
+    "targeted": {
+      "passed": 14,
+      "failed": 0,
+      "baseline": "1 PASS / 9 FAIL on first 10 BPW34 tests before source repairs; independent actual 1000 lux solver measured 0.699320679 V but diode current showed 0",
+      "scenarios": "Both real lesson opens and guided rebuild, 0/100/500/1000 lux numeric V and KCL, 70.002 µA at 1000 lux, correct reverse direction, source off, each wire open, invalid setting, reversed polarity, direct/junction/foreign source/forged measurement bridge, STOP stale clearing, ordinary circuit isolation, native student preset controls, LDR book comparison and blocked gates. Earlier combined target 22/22 PASS."
+    },
+    "check": {
+      "command": "node scripts/check.cjs",
+      "passed": true,
+      "syntaxFiles": 447,
+      "localDependencies": 171,
+      "libraryDefinitions": 749,
+      "protectedProjects": 76
+    },
+    "qualityGates": {
+      "command": "node scripts/quality-gates-v11920.cjs",
+      "passed": true
+    },
+    "acceptanceGate": {
+      "command": "node scripts/lesson-acceptance-gate.cjs",
+      "passed": true,
+      "certifiedLessons": 0,
+      "historical": "77/1686",
+      "records": 70,
+      "evidence": 25
+    },
+    "package": {
+      "profile": "runtime-allowlist-v1",
+      "version": "1.19.20",
+      "files": 850,
+      "bytes": 95488820,
+      "sha256": "fb16e3a04cf0193c395e338e91c9940cb7a30093aca9f3d160aede41c75fa984",
+      "crc": "passed",
+      "extractedFileHashes": "passed"
+    },
+    "windowsEdge": {
+      "status": "NOT_RUN"
+    },
+    "review": "Lead source, independent electrical cross-review/MQ13, historical B52/53 read-only audit, test-first MQ12. Local staged tree and remote candidate tree exactly equal."
+  },
+  "integrationDebt": {
+    "reference": "20879b6a9ddf88c460ca822f49eb80a0c2f7473e",
+    "recovered": "BPW34 numerical source and scoped readiness, original LDR five lesson comparison content and actual illumination controls. No historical gate reclassification.",
+    "remaining": "TLP521 optocoupler 059/076 plus related independent nets, other B129 candidates, and original historical B52/53 full-source mismatch."
+  },
+  "open": [
+    "Windows/Edge and physical/manufacturer/independent pedagogy acceptance not run; REVIEW.",
+    "BPW34 is a fixed 5 V reverse-bias 0–1000 lux numerical teaching model, not manufacturer-lux calibration; existing saved quiz/reference copies must reopen the updated source lesson.",
+    "LDR 052 uses the original 12 V DC MOSFET model, not AC phase angle control. Historical B52/53 whole-source locks still BLOCKED_SOURCE_MISMATCH; five LDR lessons recovered selectively, the prior optical 049 repair is preserved.",
+    "Four central registries, five other-line latest records and two linked coordination documents returned 404 UNKNOWN; not modified.",
+    "Remaining B129 TLP521 optocoupler/photo-transistor 059/076 and neighbouring independent supply/net guards need separate source audit."
+  ],
+  "next": "Audit B129 TLP521 optocoupler 059/076 and 057/061/src-18: optically separate input/output supplies, wiring, actual native collector measurement and student controls; preserve locks and tests, main fast-forward/readback; report Windows/Edge and next prompt."
+}
