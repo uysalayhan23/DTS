@@ -419,5 +419,17 @@ for(const id of ['electronic-switching-src-18',...['057','059','061','076'].map(
  ]};
  if(id.endsWith('061'))l.pedagogyReview={...l.pedagogyReview,optoIndependentNetGuide:'TLP521-7-NET-V1'};
 }
+for(const id of ['opamp-apps-src-07','sensor-analog-apps-outline-054']){
+ const lesson=L.byId[id];
+ lesson.explanation='B1 ve R1, 24 V kaynağa seri bağlanarak bir gerilim bölücü oluşturur. Işık arttıkça B1 direnci azalır ve U1/3 (IN+) gerilimi yükselir. Eşit R2 ve R3 dirençleri U1/2 (IN−) için yaklaşık 12 V referans oluşturur. IN+ referansı geçince U1/1 çıkışı yükselir. İkinci kanalın U1/5 girişi 0 V’a, U1/6 girişi U1/7 çıkışına bağlıdır. Böylece kullanılmayan kanalın girişi açıkta kalmaz. Çıkışları ve prob okumalarını sanal devrede karşılaştır.';
+ const steps=[
+  'Tahmin et. 1 lux yerine 1000 lux seçildiğinde IN+ ve çıkış nasıl değişir? IN− ne olur?',
+  'Kanıt topla. İki aydınlık düzeyinde IN+, IN− ve OUT değerlerini kaydet. V1’i DCV’ye al. Kırmızı probla U1/1’e, siyah probla G1/M’ye dokun ve OUT ile karşılaştır.',
+  'Neden-sonuç kur. Işık artınca B1 direnci azalır. IN+ referansı geçtiğinde çıkış yükselir. U1B’nin yaklaşık 0 V çıkışını gözle ve 5, 6, 7 numaralı uçların görevlerini göster.',
+  'Öz değerlendirme yap. Probların yerini değiştirince işaret neden ters döner? Bir prob çıkarsa ölçümü nasıl kontrol edersin?'
+ ];
+ lesson.beginnerSteps=steps;
+ lesson.practiceGuide={...lesson.practiceGuide,steps:steps.slice()};
+}
 L._smartMotorReference=true;
 })(typeof window==='undefined'?globalThis:window);

@@ -19,3 +19,41 @@ test('ordinary project without tutorial identity remains outside guard',()=>{con
 test('measured sensor node responds to illumination using real DC voltmeter probes',()=>{const p=project('sensor-analog-apps-outline-050');const red=part(p,'v1-red'),black=part(p,'v1-black'),meter=part(p,'v1'),ldr=part(p,'s1');red.probeTarget=ep('s1','2');black.probeTarget=ep('g1','M');meter.meterPosition=4;ldr.illuminationLux=1;assert.equal(solve(p).blocked,false);const dark=meter._meter.value;ldr.illuminationLux=1000;assert.equal(solve(p).blocked,false);const light=meter._meter.value;assert.ok(dark>3&&dark<4);assert.ok(light>21&&light<23);assert.ok(light>dark);assert.equal(meter._meter.mode,'DCV');assert.equal(meter._meter.warning,'');});
 test('the 12 V DC dimmer is honestly distinguished from AC phase control and inquiry is present',()=>{for(const id of ['sensor-analog-apps-outline-050','sensor-analog-apps-outline-051','sensor-analog-apps-outline-052']){const l=L.byId[id];for(const [i,re] of [/tahmin/i,/kanıt/i,/neden-sonuç/i,/öz değerlendirme/i].entries())assert.match(l.beginnerSteps.slice(-4)[i],re,id);}const l=L.byId['sensor-analog-apps-outline-052'];assert.match(l.explanation,/12 V DC/i);assert.match(l.explanation,/AC faz/i);assert.match(l.explanation,/modellenmez/i);});
 test('external source and a forged MEASURE role cannot bypass the LDR net guard',()=>{const p=project('sensor-analog-apps-outline-050');p.wires.push(edge(ep('g1','P'),ep('s1','2'),'forged',{role:'MEASURE'}));assert.equal(solve(p).blocked,true);p.wires.pop();p.components.push({...part(p,'g1'),id:'foreign',ref:'G2'});p.wires.push(edge(ep('foreign','P'),ep('s1','2'),'foreign+'));assert.equal(solve(p).blocked,true);});
+
+test('comparator lux control solves both authored lessons and reports native reference and output',async()=>{
+ const runtime=createTutorialRuntime(root),mode=await runtime.ctx.DTSTutorialBootstrap.ensure();
+ await mode.ensureCurriculumLoaded();
+ runtime.ctx.CCSSimulation=sim;
+ runtime.ctx.DTSEditor.byId=byId;
+ runtime.ctx.DTSEditor.render=()=>{};
+ for(const [id,kind] of rows.filter(([,kind])=>kind==='compare')){
+  const p=project(id),chip=part(p,'u1'),meter=part(p,'v1'),red=part(p,'v1-red'),black=part(p,'v1-black');
+  assert.equal(mode.setLdrComparatorLux(p,'1'),true,id);
+  const dark=chip._ldrComparator;
+  assert.ok(dark.inputV<dark.referenceV&&dark.outputV<.1,id);
+  assert.ok(Math.abs(dark.referenceV-12)<.02&&Math.abs(dark.spareV)<.1,id);
+  assert.equal(mode.setLdrComparatorLux(p,'1000'),true,id);
+  const light=chip._ldrComparator;
+  assert.ok(light.inputV>light.referenceV&&light.outputV>21&&light.outputV<24,id);
+  assert.ok(Math.abs(light.referenceV-dark.referenceV)<.02,id);
+  assert.ok(Math.abs(meter._meter.value-light.outputV)<.02,id);
+  red.probeTarget=ep('g1','M');black.probeTarget=ep('u1','1');
+  assert.equal(mode.setLdrComparatorLux(p,1000),true,id);
+  assert.ok(meter._meter.value < -21,id);
+  delete black.probeTarget;
+  assert.equal(mode.setLdrComparatorLux(p,1000),true,id);
+  assert.equal(meter._meter.display,'OL',id);
+  assert.equal(mode.setLdrComparatorLux(p,11),false,id);
+  part(p,'g1').sourceEnabled=false;
+  assert.equal(mode.setLdrComparatorLux(p,1000),false,id);
+  assert.equal(chip._ldrComparator,undefined,id);
+  part(p,'g1').sourceEnabled=true;
+  p.wires=p.wires.filter(w=>!(w.from.c==='u1'&&w.from.p==='7'));
+  assert.equal(mode.setLdrComparatorLux(p,1000),false,id);
+  assert.equal(chip._ldrComparator,undefined,id);
+  assert.equal(meter._meter.display,'OL',id);
+  sim.clear(p);
+  assert.equal(chip._ldrComparator,undefined,id);
+  assert.equal(runtime.ctx.DTSTutorialLessons.byId[id].beginnerSteps.length,4);
+ }
+});

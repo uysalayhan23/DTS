@@ -1725,6 +1725,43 @@
     }
   }
   for(const b of cts){const a=pin(b.c,'S1'),z=pin(b.c,'S2'),adj=new Map();for(const v of branches){if(!adj.has(v.a))adj.set(v.a,[]);if(!adj.has(v.b))adj.set(v.b,[]);adj.get(v.a).push(v.b);adj.get(v.b).push(v.a)}const seen=new Set(),q=[a];while(q.length){const n=q.pop();if(seen.has(n))continue;seen.add(n);q.push(...(adj.get(n)||[]))}b.c._secondaryOpen=!seen.has(z);}
+  // Report the solved comparator nodes only for a powered source graph.
+  if(!options.sampleOnly&&['opamp-apps-src-07','sensor-analog-apps-outline-054'].includes(project.tutorialLesson?.id)){
+    const get=id=>project.components.find(c=>c.id===id);
+    const chip=get('u1'),supply=get('g1'),sensor=get('s1');
+    if(chip)delete chip._ldrComparator;
+    const nets=[
+      [['g1','P'],['s1','1'],['r2','1'],['u1','8']],
+      [['g1','M'],['r1','2'],['r3','2'],['u1','4'],['u1','5']],
+      [['s1','2'],['r1','1'],['u1','3']],
+      [['r2','2'],['r3','1'],['u1','2']],
+      [['u1','7'],['u1','6']]
+    ];
+    if(chip?.typeId==='lm358p-dip8'&&sensor?.typeId==='ldr-gl5528'&&
+       supply?.typeId==='arduino-bench-supply'&&supply.sourceEnabled!==false&&
+       ['r1','r2','r3'].every(id=>get(id)?.typeId==='resistor')&&
+       nets.every(group=>group.every(([id,terminal])=>pin(get(id),terminal)===pin(get(group[0][0]),group[0][1])))&&
+       chip._opampChannels?.['1']?.powered&&chip._opampChannels?.['7']?.powered){
+      const ground=secondary.get(pin(supply,'M'))?.[0];
+      const at=terminal=>secondary.get(pin(chip,terminal))?.[0]-ground;
+      const data={inputV:at('3'),referenceV:at('2'),outputV:at('1'),spareV:at('7')};
+      if(Object.values(data).every(Number.isFinite))chip._ldrComparator=data;
+    }
+    const meter=get('v1'),reading=meter?._meter;
+    if(meter?.typeId==='unit-ut33d-plus'&&reading?.mode==='DCV'){
+      const leads=typeof module==='object'&&module.exports?require('./probe-leads.js'):root.DTSProbeLeads;
+      const hasContact=(id,jack)=>{
+        const probe=get(id);
+        const connected=project.wires.filter(w=>!w.mechanical&&w.role!=='MECHANICAL'&&
+          [w.from,w.to].some(e=>e?.c==='v1'&&e.p===jack));
+        return connected.length===1&&[connected[0].from,connected[0].to].some(e=>e?.c===id&&e.p==='PLUG')&&
+          !!leads?.resolve(project,byId,probe?.probeTarget);
+      };
+      if(!chip?._ldrComparator||!hasContact('v1-red','V')||!hasContact('v1-black','COM')){
+        meter._meter={...reading,display:'OL',value:null,warning:'Beslemeyi, U1 bağlantılarını ve iki probun temasını kontrol et.'};
+      }
+    }
+  }
   const terminalCurrents=new Map(),addTerminal=(c,p,v)=>{if(!c||!p||!v)return;const k=key(c.id,p),old=terminalCurrents.get(k)||[0,0];terminalCurrents.set(k,[old[0]+v[0],old[1]+v[1]])};
   if(photoScope)for(const {c} of diodes)if(c.typeId==='bpw34-photodiode'&&Number.isFinite(c._photocurrentA)){addTerminal(c,'A',[-c._photocurrentA,0]);addTerminal(c,'K',[c._photocurrentA,0]);}
   for(const b of branches){if(!b.c||!b.ap||!b.bp||b.role==='opamp-output')continue;let i=b._signedFlowCurrent||signedCurrent(b,secondary);if(b.role==='current-source'&&b.source)i=[i[0]-Number(b.source.delivered??b.source.value??0),i[1]];addTerminal(b.c,b.ap,i);addTerminal(b.c,b.bp,[-i[0],-i[1]])}

@@ -52,6 +52,7 @@
     });
   }
   function clear(project){
+    if(Sensors.ldrMode(project)==='compare')for(const c of project.components)delete c._ldrComparator;
     if(Sensors.optoLesson(project))for(const c of project.components){delete c._sc18InputReady;delete c._sc18OutputReady;}
     if(Sensors.photoLesson(project))for(const c of project.components){delete c._photocurrentA;delete c._diodeForward;}
     if(['sensor-analog-apps-src-10','sensor-analog-apps-src-11','sensor-analog-apps-outline-050','sensor-analog-apps-outline-051','sensor-analog-apps-outline-052'].includes(project?.tutorialLesson?.id))for(const c of project.components)for(const k of ['_ldrResistance','_dimmerGateV','_dimmerResistanceOhm','_dimmerDissipationW','_dimmerBrightnessPct','_dimmerPowerW','_dimmerCurrentA'])delete c[k];
