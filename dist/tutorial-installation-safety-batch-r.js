@@ -83,7 +83,16 @@ const authoredCards=authoredReferences.every((parts,i)=>{
   JSON.stringify(p.components?.map(c=>[c.id,c.typeId,c.ref]))===JSON.stringify(parts)&&
   l.materials?.length===parts.length&&parts.every(([id,type],j)=>l.materials[j]?.componentId===id&&l.materials[j]?.typeId===type);
 });
-if(protectedCards||authoredCards){L._installationSafetyBatchR=true;L._installationSafetyBatchRProtected=true;return;}
+// Preserve the earlier authored reference cards from the recovered pedagogy layer.
+const historicalCards=authoredReferences.every((parts,i)=>{
+ const l=L.byId[specs[i].id],p=l?.project,r=l?.pedagogyReview;
+ return l?.kind==='quiz'&&p?.referenceOnly===true&&p.wires?.length===0&&p.junctions?.length===0&&l.steps?.length===0&&
+  r?.noSubstitute===true&&r.version==='v1.19.0-pedagogy10'&&r.reviewed===true&&r.physicalAcceptance===false&&r.windowsVisualAcceptance===false&&
+  r.simulationAcceptance!==true&&r.visualAcceptance!==true&&r.independentPedagogicalAcceptance!==true&&l.beginnerSteps?.length===3&&
+  JSON.stringify(p.components?.map(c=>[c.id,c.typeId,c.ref]))===JSON.stringify(parts)&&
+  l.materials?.length===parts.length&&parts.every(([id,type],j)=>l.materials[j]?.componentId===id&&l.materials[j]?.typeId===type);
+});
+if(protectedCards||authoredCards||historicalCards){L._installationSafetyBatchR=true;L._installationSafetyBatchRProtected=true;return;}
 for(const spec of specs){
  const l=L.byId[spec.id],old=l?.project;
  if(!old||old.components?.length!==6||old.wires?.length!==6||!['push-no','coil-relay','contact-no','lamp-red'].every(t=>old.components.some(c=>c.typeId===t)))

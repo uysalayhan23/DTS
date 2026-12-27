@@ -85,5 +85,26 @@ for(const id of ['digital-logic-apps-src-10','digital-logic-apps-src-13']){
  l.explanation+=' '+pinMap+' Bu sahne kablosuz kavram incelemesidir; fiziksel ölçüm değildir.';
  l.beginnerSteps=[...l.beginnerSteps,...inquiry];l.practiceGuide={...l.practiceGuide,steps:[...(l.practiceGuide?.steps||[]),...inquiry],observations:[...(l.practiceGuide?.observations||[]),pinMap]};
 }
+// Reed voltage and valid LOW/fault learning: keep all authored terminals.
+for(const id of ['sensor-analog-apps-src-06','sensor-analog-apps-outline-036','sensor-analog-apps-outline-038']){
+ const l=L.byId[id],p=l?.project,positive=p?.wires.filter(w=>w.from.c==='ps'&&w.from.p==='P');
+ if(l?.kind!=='wiring'||p.wires.length!==5||p.components.find(c=>c.id==='ps')?.dcVoltage!==5||positive.length!==2||!positive.every(w=>w.role==='+24V'))throw Error('Reed kaynak tabanı değişti: '+id);
+ for(const w of positive){w.role='DC+';p.colorRoles={...p.colorRoles,[w.color]:'DC+'};const step=l.steps.find(s=>s.from.c===w.from.c&&s.from.p===w.from.p&&s.to.c===w.to.c&&s.to.p===w.to.p);if(!step)throw Error('Reed bağlantı rehberi eksik');step.role='DC+';}
+ const guide=['Tahmin et: Mıknatıs ayarı 64 iken ve 65 iken D2 hangi değeri okur?','Kanıt: 5 V kaynak açıkken 64 → 0, 65 → 1. 80 iken yalnız DO–D2 bağlantısını sanal olarak ayır; DO=1 olabilir ama D2=0 ve HATA olur.','Neden-sonuç: Kaynak kapalıysa sensör beslenmez; geçerli LOW ile geçersiz girişi HATA durumundan ayır.','Öz değerlendirme: Kaynağı yeniden aç ve doğru bağlantıyı kur. D2=0 her zaman mıknatıs uzakta mı demektir? Gerekçeni açıkla.'];
+ l.beginnerSteps=[...l.beginnerSteps,...guide];l.practiceGuide={...l.practiceGuide,steps:[...(l.practiceGuide?.steps||[]),...guide]};
+ l.explanation+=' Kahverengi DC+ burada 5 V anlamındadır, 24 V değil. D2=0 tek başına geçerli ölçüm kanıtı değildir. 65 yalnız eğitimsel sürgü eşiğidir, gerçek mesafe değildir.';
+ l.quiz={question:'D2=0 okuması mıknatısın kesinlikle uzakta olduğunu gösterir mi?',options:['Hayır; bağlantı, besleme ve HATA durumunu da kontrol et.','Evet, kablo kopsa bile geçerli ölçümdür.','D2 doğrudan sıcaklık değeridir.'],answer:0,why:'Mıknatıs uzak olduğunda geçerli LOW; besleme veya DO bağlantısı kesildiğinde geçersiz ölçüm olabilir.'};
+ l.pedagogyReview={...l.pedagogyReview,reedRailAndFaultGuide:'REED-5V-D2-VALIDITY-V1'};
+}
+// Inquiry for the same ten HMT and three TX11 real lesson graphs.
+const hmtLessons=[...['loop-420','loop-powered'].flatMap(k=>[1,2,3,4].map(n=>k+'-'+n)),'active-passive-1','active-passive-2'];
+for(const [ids,type,guide] of [
+ [hmtLessons,'hmt-transmitter',['Tahmin et: 0, 25, 50 ve 100 °C için 4, 8, 12 ve 20 mA sırasını tahmin et.','Kanıt: Seri ampermetrede değerleri karşılaştır. 25 °C iken sanal PT100 girişinin 4–5 uçlarını köprüleyip hata durumunu gözle.','Neden-sonuç: Giriş kısa devreyse 25 °C ölçümü geçerli değildir; doğru giriş ve kapalı akım yolu birlikte gereklidir.','Öz değerlendirme: Köprüyü kaldırınca 8 mA geri geldi mi? 4 mA ile ölçüm yok durumunu ayırt et.']],
+ [['sensor-analog-apps-src-09','sensor-analog-apps-outline-046','sensor-analog-apps-outline-048'],'weighing-indicator',['Tahmin et: 0, 500 ve 1000 kg yük için 4, 12 ve 20 mA bekler misin?','Kanıt: Sanal göstergede değerleri karşılaştır; SIG+ ile SIG− uçlarını köprülediğinde hata oluşmalı, geçerli 0 kg gösterimi sayılmamalı.','Neden-sonuç: Besleme ve uyartım uçlarıyla ölçüm sinyali ayrı olmalıdır; çıkış akımı geçerli yük ölçümüne bağlıdır.','Öz değerlendirme: Köprüyü kaldırıp 500 kg ve 12 mA değerinin geri geldiğini kontrol et. Sonucu gerekçelendir.']]
+]){
+ for(const id of ids){const l=L.byId[id];if(l?.kind!=='wiring'||!l.project.components.some(c=>c.id==='tx'))throw Error('Analog ölçüm kaynak tabanı değişti: '+id);
+  l.beginnerSteps=[...(l.beginnerSteps||[]),...guide];l.practiceGuide={...l.practiceGuide,steps:[...(l.practiceGuide?.steps||[]),...guide]};
+ }
+}
 L._smartMotorReference=true;
 })(typeof window==='undefined'?globalThis:window);

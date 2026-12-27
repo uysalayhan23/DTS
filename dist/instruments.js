@@ -123,6 +123,8 @@
    return {value,source:s.id,resistance:T.resistance(value),leadModel:'ideal-3-wire-no-resistance-compensation'};
   }
 
+  // An RTD input tied to itself or an external rail is not a temperature sample.
+  if(pt&&d.instrument==='hmt'&&(same(net,c,'4',c,'5')||['4','5','6'].some(p=>net.at(c,p).some(v=>v.type==='ac'||v.type==='dc'))))return {error:'PT100 girişi kısa devre / harici beslemeye bağlı'};
   for(const s of project.components){const sd=byId[s.typeId];if(!sd)continue;
    if(pt&&sd.ptWires){
     const direct=same(net,s,'A',c,a)&&same(net,s,'B1',c,b),reverse=same(net,s,'A',c,b)&&same(net,s,'B1',c,a);
@@ -170,6 +172,8 @@
    if(requested.value>limit){requested.value=limit;s.error='Loop yükü nedeniyle çıkış akımı sınırlı';}
    s.output=signal('1','2',requested);s.model=cfg(c,'input','PT100')==='PT100'?'HMT-R':'HMT-T';
   }else if(type==='tx11'){
+   const authoredLoad=['sensor-analog-apps-src-09','sensor-analog-apps-outline-046','sensor-analog-apps-outline-048'].includes(project?.tutorialLesson?.id);
+   if(authoredLoad&&new Set(['+','−','EX+','EX−','S+','S−'].map(p=>net.find(key(c,p)))).size!==6){s.error='Loadcell ölçüm / besleme uçları kısa devre';return s;}
    s.voltage.push({a:'EX+',b:'EX−',value:5});
    const cell=project.components.find(p=>byId[p.typeId]?.id==='load-cell'&&same(net,p,'EX+',c,'EX+')&&same(net,p,'EX−',c,'EX−')&&same(net,p,'SIG+',c,'S+')&&same(net,p,'SIG−',c,'S−'));
    if(!cell){s.error='Loadcell bağlantısı eksik / ters';return s}

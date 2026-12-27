@@ -9,9 +9,20 @@ const specs={
  'open-collector':['Open collector ve pull-up','Open collector çıkışın yalnız akım çekebildiğini, pull-up direncinin de pasif çıkışı tanımlı bir seviyede tutabildiğini gözlemle.','Pull-up direncinin görevi nedir?',['Açık çıkış için tanımlı yüksek seviye sağlamak','Sensörü AC kaynağa dönüştürmek','Ölçüm probunu devreden çıkarmak']]
 };
 const clone=v=>JSON.parse(JSON.stringify(v));
+// Earlier source-authored target/net lessons take precedence over legacy four-wire guides.
+const preservedProximitySpecs=[["inductive-capacitive-1",[["g1","arduino-bench-supply","G1"],["s","proximity","B1"],["h","lamp-green","H1"]],[["g1","P","s","BN"],["s","BU","g1","M"],["s","BK","h","X1"],["h","X2","g1","M"]],"PROXIMITY-SINGLE-OUTPUT-V1"],["inductive-capacitive-2",[["g1","arduino-bench-supply","G1"],["s","sensor-capacitive-npn","B1"],["h","lamp-green","H1"]],[["g1","P","s","BN"],["s","BU","g1","M"],["g1","P","h","X1"],["h","X2","s","BK"]],"PROXIMITY-SINGLE-OUTPUT-V1"],["inductive-capacitive-3",[["g1","arduino-bench-supply","G1"],["s","sensor-inductive-4wire-pnp","B1"],["h","lamp-green","H1"],["h2","lamp-red","H2"]],[["g1","P","s","BN"],["s","BU","g1","M"],["s","BK","h","X1"],["h","X2","g1","M"],["s","WH","h2","X1"],["h2","X2","g1","M"]],"PROXIMITY-DUAL-OUTPUT-V1"],["inductive-capacitive-4",[["g1","arduino-bench-supply","G1"],["s","sensor-capacitive-nc","B1"],["h","lamp-green","H1"]],[["g1","P","s","BN"],["s","BU","g1","M"],["s","BK","h","X1"],["h","X2","g1","M"]],"PROXIMITY-SINGLE-OUTPUT-V1"],["bero-1",[["g1","arduino-bench-supply","G1"],["s","proximity","B1"],["h","lamp-green","H1"]],[["g1","P","s","BN"],["s","BU","g1","M"],["s","BK","h","X1"],["h","X2","g1","M"]],"PROXIMITY-SINGLE-OUTPUT-V1"],["bero-2",[["g1","arduino-bench-supply","G1"],["s","sensor-inductive-4wire-pnp","B1"],["h","lamp-green","H1"],["h2","lamp-red","H2"]],[["g1","P","s","BN"],["s","BU","g1","M"],["s","BK","h","X1"],["h","X2","g1","M"],["s","WH","h2","X1"],["h2","X2","g1","M"]],"PROXIMITY-DUAL-OUTPUT-V1"]];
+function preserveAuthoredProximity(id){
+ const e=preservedProximitySpecs.find(x=>x[0]===id),l=L.byId[id],p=l?.project,r=l?.pedagogyReview;
+ if(!e||!r?.proximityTargetAndNetGuide)return false;
+ const edges=p?.wires?.map(v=>[v.from.c,v.from.p,v.to.c,v.to.p]);
+ if(l.kind!=='wiring'||r.version!=='v1.19.0-pedagogy10'||r.noSubstitute!==true||r.proximityTargetAndNetGuide!==e[3]||r.nativeDynamicAcceptance!==false||r.physicalAcceptance!==false||r.windowsVisualAcceptance!==false||r.manufacturerCalibrationVerified!==false||JSON.stringify(p?.components?.map(c=>[c.id,c.typeId,c.ref]))!==JSON.stringify(e[1])||JSON.stringify(edges)!==JSON.stringify(e[2])||JSON.stringify(l.steps?.map(v=>[v.from.c,v.from.p,v.to.c,v.to.p]))!==JSON.stringify(e[2])||!l.quiz||!l.beginnerSteps?.length)throw Error('Authored proximity graph mismatch '+id);
+ return true;
+}
+
 for(const [topic,config] of Object.entries(specs)){
  for(let n=1;n<=4;n++){
   const id=topic+'-'+n,lesson=L.byId[id];if(!lesson||lesson.topicId!==topic)throw Error('Sensor lesson not found '+id);
+  if(preserveAuthoredProximity(id))continue;
   const p=lesson.project,components=p?.components,wires=p?.wires,steps=lesson.steps;
   if(!Array.isArray(components)||!Array.isArray(wires)||!Array.isArray(steps)||!wires.length||wires.length!==steps.length)throw Error('Canonical graph unavailable '+id);
   const ids=new Set(components.map(c=>c.id));
@@ -254,6 +265,7 @@ const sensorLessonDetails={
 };
 for(const [id,t] of Object.entries(sensorLessonDetails)){
   const lesson=L.byId[id];
+  if(preserveAuthoredProximity(id))continue;
   if(!lesson||lesson.project?.wires?.length!==4||lesson.steps?.length!==4)throw Error('Sensor lesson changed: '+id);
   lesson.learningGoal=t.goal;lesson.summary=t.goal;
   lesson.explanation=t.task+' Yalnız sanal eğitim devresinde incele.';
@@ -335,6 +347,7 @@ const beroLessonDetails={
 };
 for(const [id,t] of Object.entries(beroLessonDetails)){
   const l=L.byId[id];
+  if(preserveAuthoredProximity(id))continue;
   if(!l||l.project?.wires?.length!==4||l.steps?.length!==4)throw Error('BERO lesson graph mismatch '+id);
   l.learningGoal=t.goal;l.summary=t.goal;l.explanation=t.text+' Yalnız sanal eğitim devresidir.';
   l.measurementUpgrade={...l.measurementUpgrade,goal:t.goal,task:t.text,question:t.question,options:clone(t.answers),simulationOnly:true,canonicalCircuitPreserved:true};

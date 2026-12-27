@@ -38,15 +38,16 @@
     p?.components?.length===6;
   const sc146Project=p=>p?.tutorialLesson?.id==='sensor-analog-apps-src-04';
   // SC147 only: truthful role for the authored LM35 / UNO common 5 V rail.
-  const sc147Supply=(project,c,d)=>project?.tutorialLesson?.id==='sensor-analog-apps-src-05'&&
+  const reedLesson=project=>['sensor-analog-apps-src-06','sensor-analog-apps-outline-036','sensor-analog-apps-outline-038'].includes(project?.tutorialLesson?.id);
+  const sc147Supply=(project,c,d)=>(sc147Project(project)||reedLesson(project))&&
     c?.id==='ps'&&c.typeId==='arduino-bench-supply'&&c.dcVoltage===5&&d?.arduinoRole==='bench-supply';
   const sc147Rail=(project,byId,members)=>members.some(({c,p})=>
     sc147Supply(project,c,byId[c.typeId])&&p.id==='P')&&members.every(({c,p})=>
       (sc147Supply(project,c,byId[c.typeId])&&p.id==='P')||
-      (c.id==='s1'&&c.typeId==='arduino-lm35'&&p.id==='VCC')||
+      (c.id==='s1'&&(c.typeId==='arduino-lm35'||(reedLesson(project)&&c.typeId==='arduino-reed'))&&p.id==='VCC')||
       (c.id==='u1'&&c.typeId==='arduino-uno'&&p.id==='5V'));
   // SC147: the three independent virtual LM35 nets cannot be bridged.
-  const sc147Project=p=>p?.tutorialLesson?.id==='sensor-analog-apps-src-05';
+  const sc147Project=p=>['sensor-analog-apps-src-05','sensor-analog-apps-outline-030','electronic-component-basics-outline-027'].includes(p?.tutorialLesson?.id);
   const sc147NetClass=(c,p)=>({ps:{P:1,M:2},s1:{VCC:1,GND:2,AO:3},u1:{'5V':1,IOREF:1,ICSP_5V:1,USBICSP_5V:1,GND:2,GND2:2,DGND:2,ICSP_GND:2,USBICSP_GND:2,A0:3,'3V3':4,VIN:5}}[c]?.[p]||0);
   const sc147NetConflict=(project,members)=>sc147Project(project)&&
     new Set(members.map(({c,p})=>sc147NetClass(c.id,p.id)).filter(Boolean)).size>1;

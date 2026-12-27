@@ -234,14 +234,19 @@
         }else if(d.id==='arduino-reed'&&c.mq07ReedDigitalModel===true){
  const feed=at(c,'VCC').filter(x=>x.type==='dc'&&x.leg==='+');
  const returns=at(c,'GND').filter(x=>x.type==='dc'&&x.leg==='0');
- const supply=feed.find(x=>Math.abs(x.volts-5)<.01&&returns.some(y=>y.domain===x.domain));
+ const lessonId=project?.tutorialLesson?.id;
+ const authoredReed=['sensor-analog-apps-src-06','sensor-analog-apps-outline-036','sensor-analog-apps-outline-038','sensor-analog-apps-outline-027'].includes(lessonId);
+ const bench=authoredReed?project.components.find(x=>x.typeId==='arduino-bench-supply'):null;
+ const supply=feed.find(x=>Math.abs(x.volts-5)<.01&&returns.some(y=>y.domain===x.domain)&&(!authoredReed||(bench&&bench.sourceEnabled!==false&&Number(bench.dcVoltage)===5&&x.domain==='arduino-bench:'+bench.id)));
  const near=Math.max(0,Math.min(100,Number(c.reedMagnet??0)))>=65,high=!!(supply&&near);
  c._mq07ReedPowered=!!supply;c._mq07ReedMagnetNear=near;c._mq07ReedDO=high?1:0;
  if(supply){seed(c,'DO','mq07-reed:'+c.id,high?'+':'0','dc',5);seed(c,'GND','mq07-reed:'+c.id,'0','dc',5)}
  }else if(d.id==='arduino-lm35'&&c.mq07Lm35Model===true){
  const feed=at(c,'VCC').filter(x=>x.type==='dc'&&x.leg==='+');
  const returns=at(c,'GND').filter(x=>x.type==='dc'&&x.leg==='0');
- const supply=feed.find(x=>Math.abs(x.volts-5)<.01&&returns.some(y=>y.domain===x.domain));
+ const authoredMixed=project?.tutorialLesson?.id==='sensor-analog-apps-outline-027';
+ const bench=authoredMixed?project.components.find(x=>x.typeId==='arduino-bench-supply'):null;
+ const supply=feed.find(x=>Math.abs(x.volts-5)<.01&&returns.some(y=>y.domain===x.domain)&&(!authoredMixed||(bench&&bench.sourceEnabled!==false&&Number(bench.dcVoltage)===5&&x.domain==='arduino-bench:'+bench.id)));
  const input=Object.prototype.hasOwnProperty.call(c,'arduinoValue')?c.arduinoValue:d.arduinoDefault;
  const rawTemp=typeof input==='number'?input:(typeof input==='string'&&input.trim()!==''?Number(input):NaN);
  const validTemp=Number.isFinite(rawTemp)&&rawTemp>=0&&rawTemp<=125;
