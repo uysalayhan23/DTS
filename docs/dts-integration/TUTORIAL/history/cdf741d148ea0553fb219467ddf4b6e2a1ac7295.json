@@ -1,0 +1,172 @@
+{
+  "schemaVersion": 1,
+  "line": "TUTORIAL",
+  "candidate": "cdf741d148ea0553fb219467ddf4b6e2a1ac7295",
+  "tree": "2bc42f6b0cc845ac9648e1341fe2114fdd89b629",
+  "parent": "5f6c858e9b1b0cf3c7b7d06543678565d3a8c9b9",
+  "baseTree": "4518b268d8c18cacf68d14679b8ecfff077180a8",
+  "previousCandidate": "4a8391881834b7f1c896cc252529669883f92866",
+  "status": "BAGLANTI_VAR_KABUL_ACIK",
+  "acceptanceStatus": "REVIEW",
+  "summary": "Recover BERO-3 and BERO-4 strict magnetic target behavior and honest inquiry while preserving original 3-component/4-wire graphs. Restore opening of LDR 050/051/052, preserve source circuits and quizzes, recover 7-lesson independent sensor/reference/gate/load net guard, probe exemptions and saved bypass preflight. Explain DC dimmer vs AC.",
+  "changedPaths": [
+    {
+      "path": "dist/conductors.js",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "633dbb9d232c30730b6a69c51861c281e2d8edc6"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "4572675c3fcc73ee1910218b4fd909b94fd4f0aa"
+      }
+    },
+    {
+      "path": "dist/sensors.js",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "61f075ecd7a0de177eb72ea4e07e0cca08e1c276"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "01b57aaca8bf6b97f103f792297f9d4a97b16342"
+      }
+    },
+    {
+      "path": "dist/simulation.js",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "77f2aaa2674fc92db44b7a02109aae66d7393d93"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "82dbf39cc8064b590ae1f7f53bd527f36beae464"
+      }
+    },
+    {
+      "path": "dist/tutorial-installation-smart-motor.js",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "efc32537e253fad87c9b032a3ba7b835a2971fb3"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "812a92bfc036dcb8054845e5df37f2e4a990c3cd"
+      }
+    },
+    {
+      "path": "tests/tutorial-bero-advanced-recovery.test.cjs",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "9998ef0a0c553ab593d66c46223ae61b2a30b2c7"
+      }
+    },
+    {
+      "path": "tests/tutorial-ldr-recovery.test.cjs",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "f9da515a941246ba02806a681d630272a846dcfd"
+      }
+    }
+  ],
+  "deletedPaths": [],
+  "featureIds": [
+    "bero-3",
+    "bero-4",
+    "sensor-analog-apps-outline-050",
+    "sensor-analog-apps-outline-051",
+    "sensor-analog-apps-outline-052",
+    "sensor-analog-apps-src-10",
+    "sensor-analog-apps-src-11",
+    "opamp-apps-src-07",
+    "sensor-analog-apps-outline-054"
+  ],
+  "entry": "Öğretici Modu > Sensörler > BERO/LDR",
+  "back": "Konu listesine dön",
+  "category": "Sensörler",
+  "dashboardChanges": [],
+  "storage": {
+    "schemaChanged": false,
+    "migration": false,
+    "note": "Existing saved BERO lesson identity applies proximity guard; ordinary sensor projects remain unchanged."
+  },
+  "offline": true,
+  "dependencies": [
+    "dist/conductors.js",
+    "dist/sensors.js",
+    "dist/simulation.js",
+    "dist/tutorial-installation-smart-motor.js"
+  ],
+  "evidence": {
+    "tests": {
+      "command": "taskset -c 0-3 node scripts/run-tests.cjs",
+      "passed": 269,
+      "failed": 0,
+      "durationMs": 130191.207755
+    },
+    "targeted": {
+      "passed": 15,
+      "failed": 0,
+      "repeatPassed": 15,
+      "baseline": "BERO 1 PASS / 4 FAIL plus legacy-saved bridge failure; LDR 1 PASS / 5 FAIL before repair",
+      "scenarios": "BERO original graph hashes, 4 mm threshold, target type, supply and BK disconnect/reconnect, saved old state and rail bridge, manual transition count, binary position and real lesson opens; LDR 7 original graph hashes, 7 mode opens, light/dark behavior, independent nodes, forced/junction/foreign-source bridge fail-closed, intact probe measurement 1 lux 3.44 V and 1000 lux 21.92 V, AC/DC scope, ordinary project unaffected."
+    },
+    "check": {
+      "command": "node scripts/check.cjs",
+      "passed": true,
+      "syntaxFiles": 446,
+      "localDependencies": 171,
+      "libraryDefinitions": 749,
+      "protectedProjects": 76
+    },
+    "qualityGates": {
+      "command": "node scripts/quality-gates-v11920.cjs",
+      "passed": true
+    },
+    "acceptanceGate": {
+      "command": "node scripts/lesson-acceptance-gate.cjs",
+      "passed": true,
+      "certifiedLessons": 0,
+      "historical": "77/1686",
+      "records": 70,
+      "evidence": 25
+    },
+    "package": {
+      "profile": "runtime-allowlist-v1",
+      "version": "1.19.20",
+      "files": 850,
+      "bytes": 95484788,
+      "sha256": "066118a134fffafa7413e14da707d5c056a10cae042752f2de420e142caa1e83",
+      "crc": "passed",
+      "extractedFileHashes": "passed"
+    },
+    "windowsEdge": {
+      "status": "NOT_RUN"
+    },
+    "review": "Technical lead, independent sensor cross-review, test-first MQ12, repo/source checks. Candidate six blobs re-read in resumed session."
+  },
+  "integrationDebt": {
+    "reference": "20879b6a9ddf88c460ca822f49eb80a0c2f7473e",
+    "recovered": "LDR independent net guard and three source opening contract markers, with measurement and explanatory lessons.",
+    "remaining": "BPW34 028/113 and batch52/53 supplements require distinct semantic integration; do not claim entire B129 recovered."
+  },
+  "open": [
+    "Windows/Edge and independent physical acceptance not run; REVIEW.",
+    "BERO-3 teaches observed edge counts manually; no automatic counter is present. BERO-4 WH/NC remains unconnected; no continuous position measurement.",
+    "LDR 052 is a 12 V DC teaching model; book AC phase control is not modeled.",
+    "B129 batch52/53 original historical supplement locks remain blocked; BPW34 lessons electronic-component-basics-outline-028/113 remain generic reference cards and need scoped integration. Four central registries and five other-line latest paths returned 404 UNKNOWN."
+  ],
+  "next": "Repair BPW34 photodiode lessons 028/113 with verified reverse-biased virtual measurement, preserve LDR guards and evaluate blocked batch52/53 supplements; tests, main fast-forward, readback and next prompt."
+}
