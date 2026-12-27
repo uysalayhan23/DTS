@@ -52,6 +52,8 @@
     });
   }
   function clear(project){
+    if(Sensors.photoLesson(project))for(const c of project.components){delete c._photocurrentA;delete c._diodeForward;}
+    if(['sensor-analog-apps-src-10','sensor-analog-apps-src-11','sensor-analog-apps-outline-050','sensor-analog-apps-outline-051','sensor-analog-apps-outline-052'].includes(project?.tutorialLesson?.id))for(const c of project.components)for(const k of ['_ldrResistance','_dimmerGateV','_dimmerResistanceOhm','_dimmerDissipationW','_dimmerBrightnessPct','_dimmerPowerW','_dimmerCurrentA'])delete c[k];
     Energy37R9?.clear(project);
     Energy37R8?.clear(project);
     Energy37R7?.clear(project);
@@ -739,6 +741,7 @@
       clear(project);
       return {blocked:true,stable:false,shortCircuit:false,oscillating:false,timed:false,damaged:[],nativeModel:'smart-motor-reference-only',physicalAcceptance:false,reason:'reference-only'};
     }
+    if(Sensors.photoLesson(project)&&!Sensors.photoReady(project)){clear(project);return {blocked:true,stable:false,shortCircuit:false,oscillating:false,timed:false,damaged:[],reason:'bpw34-open-or-invalid-reverse-bias',physicalAcceptance:false};}
     if(!Sensors.ldrWiring(project,undefined,undefined,undefined,byId)){clear(project);return {blocked:true,stable:false,shortCircuit:false,oscillating:false,timed:false,damaged:[],reason:'ldr-lesson-net-bridge',physicalAcceptance:false};}
     const proximityMode=Sensors.proximityMode(project);
     if(proximityMode){

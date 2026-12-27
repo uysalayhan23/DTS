@@ -360,5 +360,35 @@ for(const [id,mode,parts,wires,voltage] of [['sensor-analog-apps-outline-050','d
  l.practiceGuide={...l.practiceGuide,method:'guided-wiring',virtualOnly:true,canonicalGraphUnchanged:true,physicalTestAccepted:false,pedagogicalAcceptance:false,fullyRich:false,steps:[...(l.practiceGuide?.steps||[]),...steps]};
  l.pedagogyReview={...l.pedagogyReview,ldrIndependentNetGuide:'LDR-'+mode.toUpperCase()+'-NET-V1'};
 }
+// BPW34: replace two unwired reference cards with the recovered reverse-bias experiment.
+for(const id of ['electronic-component-basics-outline-028','electronic-component-basics-outline-113']){
+ const l=L.byId[id],old=l?.project;
+ if(l?.kind!=='quiz'||old?.referenceOnly!==true||old.wires.length||l.steps.length||old.components.map(c=>c.typeId).join(',')!=='bpw34-photodiode,photoeye')throw Error('BPW34 kaynak tabanı değişti: '+id);
+ const p=clone(old);delete p.referenceOnly;p.colorRoles['#8b5a2b']='DC+';
+ p.components=[C('g1','arduino-bench-supply',100,190,'G1','5 V sanal DC kaynak',{dcVoltage:5}),C('pd','bpw34-photodiode',490,160,'PD1','BPW34 PIN fotodiyot',{illuminationLux:100}),C('r1','resistor',570,405,'R1','10 kΩ okuma direnci',{resistance:10000}),C('v1','meter-voltmeter',930,405,'V1','R1 DC gerilimi')];
+ p.wires=[W('g1','P','pd','K','G1/P → PD1/K','Katodu +5 V ile ters polarmala.','#8b5a2b','DC+'),W('pd','A','r1','1','PD1/A → R1/1','Fotoakım ölçüm direncine ulaşır.','#43a047','SIGNAL'),W('r1','2','g1','M','R1/2 → G1/M','Akımın 0 V dönüşünü kur.','#111827','0V'),W('r1','1','v1','1','R1/1 → V1/1','Direnç üst ucunu ölç.','#43a047','SIGNAL'),W('r1','2','v1','2','R1/2 → V1/2','Ortak 0 V ölçüm referansı.','#111827','0V')];
+ const goal='Işık, ters polarma, fotoakım ve paralel voltmetre arasındaki ilişkiyi sanal devrede keşfetmek.';
+ const story='Fotodiyot ışığı algılar; LED gibi ışık yayması beklenmez. Bu deneyde katot (K) +5 V, anot (A) 10 kΩ dirence bağlıdır. Işıkla oluşan ters yönlü akım K’den A’ya akar; R1 akımı gerilime çevirir. V1 R1’e paraleldir; 10 MΩ iç direnci küçük bir ölçüm farkı oluşturur. Eğitim modeli 70 µA × lux/1000 + 2 nA varsayar. 0, 100, 500 ve 1000 lux için yaklaşık 0,020 mV; 0,070 V; 0,350 V ve 0,699 V beklenir. Gerçek fotoakım ışığın spektrumuna, geometriye ve üretici koşullarına bağlıdır; kalibre edilmiş BPW34 ölçümü değildir. Açık kablo, ters bağlantı veya beslemesiz durumda bu ters polarma deneyi geçersizdir.';
+ const steps=['Tahmin et: Aynı 10 kΩ dirençte ışık artarsa V1 gerilimi yükselir mi? Neden?', 'Kanıt: PD1 katodu +5 V, anodu R1’e bağlı iken 0, 100, 500 ve 1000 lux seç; V1 değerini ve fotoakımı not et. Sanal olarak PD1/A veya V1 bağlantısını ayır; geçersiz sonucu ölçüm kabul etme. Doğru uçları geri bağla.', 'Neden-sonuç: V1 paraleldir; U≈I×R. 500 lux ile 1000 lux değerlerini karşılaştır; voltmetrenin küçük yükü nedeniyle ideal değerden az fark olur.', 'Öz değerlendirme: Neden katot pozitif, anot daha düşük gerilimde? Işık yokken küçük akımın ve açık kabloda geçersiz ölçümün farkını anlat.'];
+ setLesson(l,p,{kind:'wiring',summary:'BPW34 ters polarma ve fotoakımın direnç üzerindeki gerilime dönüşümü.',explanation:story,goal,beginnerSteps:steps,quiz:{question:'Ters polarmalı bu devrede ışık artarken V1’de ne beklenir?',options:['Fotoakım arttığı için direnç gerilimi yükselir.','Fotodiyot mutlaka ışık yayar.','V1 her zaman 5 V gösterir.'],answer:0,why:'Fotoakım R1 üzerinden gerilim oluşturur; besleme ve ölçüm bağlantıları doğru olmalıdır.'}});
+ l.materials=materialRows(p).map((m,i)=>({...m,why:['Katoda pozitif 5 V ters polarma sağlar.','Işık enerjisini fotoakıma dönüştürür.','Fotoakımı gerilime çevirir.','R1 gerilimini paralel olarak ölçer.'][i]}));
+ l.practiceGuide={...l.practiceGuide,method:'guided-wiring',heading:'Sanal devrede bağlantı ve gözlem rehberi',virtualOnly:true,canonicalGraphUnchanged:false,physicalTestAccepted:false,pedagogicalAcceptance:false,fullyRich:false,steps:steps.slice(),observations:['Işık ile gerilimi karşılaştır.','Ölçüm gerçek üretici kalibrasyonu değildir.']};
+ l.topicReview={...l.topicReview,sourceCircuitPreserved:false,simulationAcceptance:false,visualAcceptance:false};l.meb={...l.meb,appLearningGoal:goal};
+ l.pedagogyReview={...l.pedagogyReview,photodiodeConceptGuide:'BPW34-NATIVE-REVERSE-CURRENT-V1',titleTopologyStatus:'REVIEW_BPW34_NUMERIC_MEASUREMENT',titleTopologyIssue:null,nativeDynamicAcceptance:false,physicalAcceptance:false,windowsVisualAcceptance:false,manufacturerCalibrationVerified:false,independentPedagogicalAcceptance:false};
+ l.safety='Yalnız 5 V sanal eğitim devresi; gerçek ürün ve fiziksel güvenlik kabulü yapılmamıştır.';
+}
+// Preserve the historical supplement locks: recover only truthful book comparisons
+// for the already repaired LDR graphs, without claiming the original circuits match.
+for(const [id,mode] of [['sensor-analog-apps-outline-050','divider'],['sensor-analog-apps-src-10','dark'],['sensor-analog-apps-outline-051','dark'],['sensor-analog-apps-src-11','dim'],['sensor-analog-apps-outline-052','dim']]){
+ const l=L.byId[id],p=l?.project,d=mode==='dim';
+ if(l?.kind!=='wiring'||p.components.length!==(d?5:13)||p.wires.length!==(d?7:19)||p.components.find(c=>c.id==='g1')?.dcVoltage!==(d?12:24)||!p.components.some(c=>c.id==='s1'&&c.typeId==='ldr-gl5528'))throw Error('LDR ek anlatım tabanı değişti: '+id);
+ const divider='İdeal üst LDR ve alt 10 kΩ dirençte U=24×10k/(R_LDR+10k). LDR 100 kΩ olduğunda 2,18 V, 1 kΩ olduğunda 21,82 V, 10 kΩ olduğunda 12 V hesaplanır. Bunlar örnek direnç hesaplarıdır; lux kalibrasyonu ve kesin anahtarlama eşiği değildir.';
+ const compare=mode==='divider'?divider:mode==='dark'?divider+' Kitaptaki 12 V BC237’li karanlık algılama örneğinde LDR alt koldadır: karanlıkta yüklenmemiş bölücü düğümünün gerilimi yükselir. Bizim 24 V üst-LDR karşılaştırıcı devremizde ise karanlıkta düğüm gerilimi düşer. Transistörün gerçek baz yükü nedeniyle kitaptaki düğümün ideal bölücü değeri gerçek baz gerilimi değildir. Bu iki devre aynı topoloji değildir.':'Kitaptaki AC faz kontrolünde ateşleme açısı sinüsün iletim süresini değiştirir. İdeal direnç yükü için 0°, 90°, 180° açılarındaki güç sırasıyla %100, %50, %0 olur. Bu yalnız kavram hesabıdır; ekrandaki 12 V DC MOSFET örneğinde faz açısı, sıfır geçişi ve AC dalga şekli yoktur. Elektrik gücü yüzdesi gerçek lümen ölçümü değildir.';
+ const question=mode==='dark'?'Karşılaştır: Karanlıkta iki farklı LDR konumunda düğüm gerilimlerinin neden zıt yönde değiştiğini anlat.':mode==='dim'?'Karşılaştır: DC yük gücü ile AC faz açısı aynı şey mi? Ekranda hangi değeri gerçekten gözledin?':'Hesapla: LDR direnci 10 kΩ olduğunda ideal bölücüde ne beklenir? Bu sayı neden lux ölçümü değildir?';
+ l.explanation+=' '+compare;const prior=l.beginnerSteps||[],n=id.includes('-outline-')?Math.max(0,prior.length-4):prior.length;l.beginnerSteps=[...prior.slice(0,n),question,...prior.slice(n)];
+ l.practiceGuide={...l.practiceGuide,steps:[...(l.practiceGuide?.steps||[]),question]};
+ l.ldrBookComparisonV1={sourceTopologyEquivalenceVerified:false,physicalAcceptance:false,windowsVisualAcceptance:false};
+}
+
 L._smartMotorReference=true;
 })(typeof window==='undefined'?globalThis:window);

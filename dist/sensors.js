@@ -199,6 +199,28 @@
     }
     return true;
   }
-  const api={MM,materials,supported,settings,detect,actuated,setDistance,geometry,beginDrag,drag,advance,markup,hallLesson,hallWiring,proximityMode,proximityWiring,ldrMode,ldrWiring};
+  const photoLesson=project=>['electronic-component-basics-outline-028','electronic-component-basics-outline-113'].includes(project?.tutorialLesson?.id);
+  const photoGroups=[['g1/P','pd/K'],['pd/A','r1/1','v1/1'],['g1/M','r1/2','v1/2']];
+  // Closed, scoped teaching graph. Missing edges may be rebuilt, but different
+  // nets, unknown terminal/junction IDs and foreign sources must never merge.
+  function photoTopology(project,from,to,ignoreWireId){
+    const parent=new Map(),find=x=>{if(!parent.has(x))parent.set(x,x);let y=x;while(parent.get(y)!==y)y=parent.get(y);return y};
+    const pins=new Set(photoGroups.flat()),junctions=new Set((project.junctions||[]).map(j=>j.id));
+    const ep=r=>r?.j?(junctions.has(r.j)?'J/'+r.j:null):r?.c&&r?.p&&pins.has(r.c+'/'+r.p)?r.c+'/'+r.p:null;
+    let valid=true;const join=(a,b)=>{a=ep(a);b=ep(b);if(a&&b)parent.set(find(a),find(b));else valid=false};
+    for(const w of project.wires||[])if((ignoreWireId===undefined||w.id!==ignoreWireId)&&!w.mechanical&&w.role!=='MECHANICAL')join(w.from,w.to);
+    if(from&&to)join(from,to);
+    const seen=new Map();for(const [i,g] of photoGroups.entries())for(const pin of g){const r=find(pin);if(seen.has(r)&&seen.get(r)!==i)valid=false;seen.set(r,i);}
+    return {valid,complete:valid&&photoGroups.every(g=>g.every(pin=>find(pin)===find(g[0])))};
+  }
+  function photoWiring(project,from,to,ignoreWireId){return !photoLesson(project)||photoTopology(project,from,to,ignoreWireId).valid}
+  function photoReady(project){
+    if(!photoLesson(project))return true;
+    const parts=[['g1','arduino-bench-supply'],['pd','bpw34-photodiode'],['r1','resistor'],['v1','meter-voltmeter']];
+    if(project.components.length!==parts.length||!parts.every(([id,type])=>project.components.filter(c=>c.id===id&&c.typeId===type).length===1))return false;
+    const get=id=>project.components.find(c=>c.id===id),lux=get('pd').illuminationLux;
+    return get('g1').sourceEnabled!==false&&get('g1').dcVoltage===5&&get('r1').resistance===10000&&typeof lux==='number'&&Number.isFinite(lux)&&lux>=0&&lux<=1000&&photoTopology(project).complete;
+  }
+  const api={MM,materials,supported,settings,detect,actuated,setDistance,geometry,beginDrag,drag,advance,markup,hallLesson,hallWiring,proximityMode,proximityWiring,ldrMode,ldrWiring,photoLesson,photoWiring,photoReady};
   if(typeof module==='object'&&module.exports)module.exports=api;else root.CCSSensors=api;
 })(typeof window==='undefined'?globalThis:window);

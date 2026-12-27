@@ -1104,15 +1104,49 @@ function setRcTimingPhase(project,action){
   (firstTransition===null?'':' · ilk durum değişimi '+firstTransition+' ms');
  root.DTSEditor?.render?.();sync(project);return true;
 }
-function isLdrVirtualDimmerLesson(l){return l?.id==='sensor-analog-apps-src-11'&&!!l?.pedagogyReview?.ldrVirtualDimmer}
+function isBpw34Lesson(l){return ['electronic-component-basics-outline-028','electronic-component-basics-outline-113'].includes(l?.id)&&l?.pedagogyReview?.photodiodeConceptGuide==='BPW34-NATIVE-REVERSE-CURRENT-V1'}
+function bpw34Panel(l,session,project){
+ const pd=project?.components?.find(c=>c.id==='pd'),v=project?.components?.find(c=>c.id==='v1');
+ const ready=Number.isFinite(pd?._currentValue)&&Number.isFinite(v?._voltageValue),lux=pd?.illuminationLux;
+ return '<section class="tutorial-ldr-virtual"><h3>BPW34 · sanal aydınlık deneyi</h3><p>Önce tahmin et, sonra ışık seviyesini seç. V1, 10 kΩ dirence paralel bağlıdır.</p>'+
+ '<p><strong>'+esc(Number.isFinite(lux)?lux:'—')+' lux</strong> · Fotoakım: '+(ready?esc((pd._currentValue*1e6).toFixed(3))+' µA':'—')+' · V1: '+(ready?esc((v._voltageValue*1000).toFixed(3))+' mV':'— (ölçüm yok/geçersiz)')+'</p>'+
+ '<div class="tutorial-ldr-presets">'+[0,100,500,1000].map(x=>'<button type="button" data-bpw34-lux="'+x+'" aria-pressed="'+(lux===x)+'">'+x+' lux</button>').join('')+'</div><small>Sanal değerlerdir; gerçek lux kalibrasyonu değildir.</small></section>';
+}
+function setBpw34Lux(project,value){
+ const l=lessonFor(project),pd=project?.components?.find(c=>c.id==='pd'),v=project?.components?.find(c=>c.id==='v1');
+ if(!isBpw34Lesson(l)||!pd||!v||!(typeof value==='number'||typeof value==='string'&&value.trim()!==''))return false;
+ const lux=Number(value);if(![0,100,500,1000].includes(lux))return false;
+ const solver=root.CCSSimulation?.solve,defs=root.DTSEditor?.byId;
+ if(typeof solver!=='function'||!defs){project.tutorialLesson.lastFeedback='Çözücü hazır değil; fotoakım doğrulanamadı.';sync(project);return false;}
+ pd.illuminationLux=lux;const r=solver(project,defs,{now:1000});
+ const ok=r?.stable&&!r.blocked&&!r.shortCircuit&&!r.oscillating&&Number.isFinite(pd._currentValue)&&Number.isFinite(v._voltageValue);
+ project.tutorialLesson.lastFeedback=ok?'✓ '+lux+' lux · Fotoakım '+(pd._currentValue*1e6).toFixed(3)+' µA · V1 '+(v._voltageValue*1000).toFixed(3)+' mV (sanal)':'Ölçüm geçersiz; G1, PD1 polaritesi, R1 ve V1 bağlantılarını kontrol et.';
+ root.DTSEditor?.render?.();sync(project);return !!ok;
+}
+function isLdrDarkLesson(l){return ['sensor-analog-apps-src-10','sensor-analog-apps-outline-050','sensor-analog-apps-outline-051'].includes(l?.id)&&l.project?.components?.some(c=>c.id==='s1'&&c.typeId==='ldr-gl5528')}
+function ldrDarkPanel(l,session,project){
+ const sensor=project?.components?.find(c=>c.id==='s1'),h=project?.components?.find(c=>c.id==='h1'),lux=sensor?.illuminationLux;
+ const ready=Number.isFinite(sensor?._ldrResistance),g=project?.components?.find(c=>c.id==='g1');
+ return '<section class="tutorial-ldr-virtual"><h3>LDR · aydınlık ve karanlık</h3><p>Aydınlığı değiştir, LDR direncini ve H1 lambasını karşılaştır. V1 problarıyla algılama ve referans düğümlerini ayrıca ölç.</p><p>'+esc(lux??'—')+' lux · LDR: '+(ready?esc(sensor._ldrResistance.toFixed(1))+' Ω':'—')+' · H1: '+(ready&&g?.sourceEnabled!==false?(h?._active?'YANIK':'SÖNÜK'):'—')+'</p><div class="tutorial-ldr-presets">'+[1,10,100,1000].map(x=>'<button type="button" data-ldr-dark-lux="'+x+'" aria-pressed="'+(lux===x)+'">'+x+' lux</button>').join('')+'</div><small>Sanal eğitim değerleri; üretici kalibrasyonu değildir.</small></section>';
+}
+function setLdrDarkLux(project,value){
+ const l=lessonFor(project),s=project?.components?.find(c=>c.id==='s1'),h=project?.components?.find(c=>c.id==='h1'),lux=Number(value);
+ if(!isLdrDarkLesson(l)||!s||!h||![1,10,100,1000].includes(lux))return false;
+ const solver=root.CCSSimulation?.solve,defs=root.DTSEditor?.byId;if(typeof solver!=='function'||!defs)return false;
+ s.illuminationLux=lux;const r=solver(project,defs,{now:1000});const ok=r?.stable&&!r.blocked&&!r.shortCircuit&&!r.oscillating&&Number.isFinite(s._ldrResistance);
+ project.tutorialLesson.lastFeedback=ok?'✓ '+lux+' lux · LDR '+s._ldrResistance.toFixed(1)+' Ω · H1 '+(h._active?'yanık':'sönük')+' (sanal)':'LDR deneyinde ölçüm geçersiz; bağlantıları kontrol et.';
+ root.DTSEditor?.render?.();sync(project);return !!ok;
+}
+function isLdrVirtualDimmerLesson(l){return ['sensor-analog-apps-src-11','sensor-analog-apps-outline-052'].includes(l?.id)&&l.project?.components?.some(c=>c.id==='q1'&&c.virtualLdrDimmer===true)}
 function ldrDimmerPanel(l,session,project){
  const sensor=project?.components?.find(c=>c.id==='s1'),q=project?.components?.find(c=>c.id==='q1'),
   lamp=project?.components?.find(c=>c.id==='h1'),lux=Number(sensor?.illuminationLux??10);
- const pct=Number(lamp?._dimmerBrightnessPct)||0,power=Number(lamp?._dimmerPowerW)||0;
+ const ready=Number.isFinite(sensor?._ldrResistance)&&Number.isFinite(q?._dimmerGateV)&&Number.isFinite(lamp?._dimmerBrightnessPct),pct=lamp?._dimmerBrightnessPct,power=lamp?._dimmerPowerW;
+ const reading=(x,dp)=>ready&&Number.isFinite(x)?esc(x.toFixed(dp)):'—';
  return '<section class="tutorial-ldr-virtual"><h3>LDR · DC sanal karartma</h3>'+
  '<p>GL5528 LDR kontrol düğümünü sürer; Q1/G–D–S sanal lineer güç katı H1 yüküne enerji sağlar. AC faz kontrolü değildir.</p>'+
- '<p><strong>Aydınlık: '+esc(lux)+' lux</strong> · LDR: '+esc((Number(sensor?._ldrResistance)||0).toFixed(1))+' Ω · Q1/G: '+esc((Number(q?._dimmerGateV)||0).toFixed(3))+' V</p>'+
- '<p><strong>H1 parlaklık: %'+esc(pct.toFixed(2))+'</strong> · I='+esc((Number(lamp?._dimmerCurrentA)||0).toFixed(5))+' A · P='+esc(power.toFixed(3))+' W</p>'+
+ '<p><strong>Aydınlık: '+esc(lux)+' lux</strong> · LDR: '+reading(sensor?._ldrResistance,1)+' Ω · Q1/G: '+reading(q?._dimmerGateV,3)+' V</p>'+
+ '<p><strong>H1 parlaklık: %'+reading(pct,2)+'</strong> · I='+reading(lamp?._dimmerCurrentA,5)+' A · P='+reading(power,3)+' W</p>'+
  '<div class="tutorial-ldr-presets">'+[0.1,1,10,100,1000].map(v=>'<button type="button" data-ldr-dimmer-lux="'+v+'" aria-pressed="'+(lux===v)+'">'+esc(v)+' lux</button>').join('')+'</div>'+
  '<small>Yüzde, sanal lamba elektrik gücünden hesaplanır; fiziksel lümen/üretici kabulü değildir.</small></section>';
 }
@@ -1529,6 +1563,8 @@ function noteHtml(l,session,project){
  (l.id==='electronic-switching-src-17'?sc17TriacDimmerPanel(project):'')+
  (['electronic-switching-src-18','electronic-switching-outline-076'].includes(l.id)?sc18OptoPanel(project):'')+
  (l.id==='electronic-switching-src-19'?sc19OptoTriacPanel(project):'')+
+ (isBpw34Lesson(l)?bpw34Panel(l,session,project):'')+
+ (isLdrDarkLesson(l)?ldrDarkPanel(l,session,project):'')+
  (isLdrVirtualDimmerLesson(l)?ldrDimmerPanel(l,session,project):'')+
  (isRelayMotorReversal(l)?relayMotorPanel(l,session,project):'')+
  '<div class="tutorial-concepts">'+l.concepts.map(x=>'<span>'+esc(x)+'</span>').join('')+'</div>'+(l.sourceDocs?.length?'<div class="tutorial-source"><strong>Kaynak kapsamı:</strong> '+l.sourceDocs.map(esc).join(' · ')+'</div>':'')+(l.powerExplanation?'<div class="tutorial-power"><h3>Motor güç bağlantısı nasıl yapıldı?</h3><p>'+esc(l.powerExplanation)+'</p>'+(l.powerSteps?.length?'<ol>'+l.powerSteps.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol>':'')+'</div>':'')+(l.safety?'<div class="tutorial-safety">⚠ '+esc(l.safety)+'</div>':'')+'</section>'+
@@ -1907,6 +1943,8 @@ function bind(){
    const coachClose=e.target.closest?.('[data-tutorial-coach-close]');if(coachClose){e.preventDefault();setCoachVisible(false);return}
    const coachMin=e.target.closest?.('[data-tutorial-coach-minimize]');if(coachMin){e.preventDefault();toggleCoachMinimize();return}
    const relayButton=e.target.closest?.('[data-mq07-motor-direction]');if(relayButton){e.preventDefault();setRelayMotorDirection(root.DTSEditor?.getProject?.(),relayButton.dataset.mq07MotorDirection);return}
+   const photoButton=e.target.closest?.('[data-bpw34-lux]');if(photoButton){e.preventDefault();setBpw34Lux(root.DTSEditor?.getProject?.(),photoButton.dataset.bpw34Lux);return}
+   const darkButton=e.target.closest?.('[data-ldr-dark-lux]');if(darkButton){e.preventDefault();setLdrDarkLux(root.DTSEditor?.getProject?.(),darkButton.dataset.ldrDarkLux);return}
    const ldrButton=e.target.closest?.('[data-ldr-dimmer-lux]');if(ldrButton){e.preventDefault();setLdrDimmerLux(root.DTSEditor?.getProject?.(),ldrButton.dataset.ldrDimmerLux);return}
    const sc19Duty=e.target.closest?.('[data-sc19-duty]');if(sc19Duty){e.preventDefault();setSc19Timer(root.DTSEditor?.getProject?.(),'dutyPercent',sc19Duty.dataset.sc19Duty);return}
    const sc19Hz=e.target.closest?.('[data-sc19-hz]');if(sc19Hz){e.preventDefault();setSc19Timer(root.DTSEditor?.getProject?.(),'frequencyHz',sc19Hz.dataset.sc19Hz);return}
@@ -2004,6 +2042,6 @@ function bind(){
  const search=root.document.querySelector('#tutorialSearch');if(search)search.addEventListener('input',e=>{query=e.target.value;renderDashboard()});
  root.addEventListener('pageshow',()=>{if(curriculumLoaded&&root.document.body.classList.contains('tutorial-page-open'))renderDashboard()});
 }
-const api={renderDashboard,open,openHub,closeHub,sync,locksEditing,allowsGuidedWiring,explainLock,canStart,beforeWire,afterWire,startRebuild,showExample,restart,progress,ensureCurriculumLoaded,ensureGuidedLesson,topologyReviewNotice,setPiezoVirtualSample,setRcTimingPhase,setLdrDimmerLux,setRelayMotorDirection,setFetRcDelayPhase,setMosfetHealthPhase,setSc11PwmDuty,setSc15PhaseAngle,setSc16TriacContact,setSc17PhaseAngle,setSc18OptoInput,setSc19Timer,getCoachVisible:()=>!coachUiState().hidden,setCoachVisible};
+const api={renderDashboard,open,openHub,closeHub,sync,locksEditing,allowsGuidedWiring,explainLock,canStart,beforeWire,afterWire,startRebuild,showExample,restart,progress,ensureCurriculumLoaded,ensureGuidedLesson,topologyReviewNotice,setPiezoVirtualSample,setRcTimingPhase,setBpw34Lux,setLdrDarkLux,setLdrDimmerLux,setRelayMotorDirection,setFetRcDelayPhase,setMosfetHealthPhase,setSc11PwmDuty,setSc15PhaseAngle,setSc16TriacContact,setSc17PhaseAngle,setSc18OptoInput,setSc19Timer,getCoachVisible:()=>!coachUiState().hidden,setCoachVisible};
 root.DTSTutorialMode=api;if(root.document?.readyState==='loading')root.document.addEventListener('DOMContentLoaded',bind,{once:true});else bind();
 })(typeof window==='undefined'?globalThis:window);

@@ -21,6 +21,7 @@
   return result;
  }
  function update(project,byId,net,options={}){
+  const photoScope=['electronic-component-basics-outline-028','electronic-component-basics-outline-113'].includes(project?.tutorialLesson?.id);
   const Devices=typeof module==='object'&&module.exports?require('./device-behavior.js'):root.DTSDeviceBehavior;
   const UT=typeof module==='object'&&module.exports?require('./multimeter.js'):root.DTSMultimeter;
   const Clamp=typeof module==='object'&&module.exports?require('./clamp-meter.js'):root.DTSClampMeter;
@@ -1444,7 +1445,7 @@
    }
   }
 
-  for(const {c} of diodes){const a=secondary.get(pin(c,'A'))||[0,0],k=secondary.get(pin(c,'K'))||[0,0],b=branches.find(x=>x.c===c&&x.role==='diode');c._voltageValue=Math.abs(a[0]-k[0]);c._currentValue=b?current(b,secondary):0}
+  for(const {c} of diodes){const a=secondary.get(pin(c,'A'))||[0,0],k=secondary.get(pin(c,'K'))||[0,0],b=branches.find(x=>x.c===c&&x.role==='diode');c._voltageValue=Math.abs(a[0]-k[0]);c._currentValue=photoScope&&c.typeId==='bpw34-photodiode'&&c.illuminationLux>=0&&k[0]>a[0]?Math.abs(Number(c._photocurrentA)||0):b?current(b,secondary):0}
   for(const b of branches.filter(b=>b.role==='load'&&['resistor','lamp'].includes(byId[b.c.typeId]?.kind))){const a=secondary.get(b.a),z=secondary.get(b.b);b.c._currentValue=current(b,secondary);b.c._voltageValue=a&&z?Math.hypot(a[0]-z[0],a[1]-z[1]):0}
   for(const b of branches.filter(b=>['speaker-load','crystal-bvd','crystal-dc-open'].includes(b.role))){const a=secondary.get(b.a)||[0,0],z=secondary.get(b.b)||[0,0],vm=Math.hypot(a[0]-z[0],a[1]-z[1]),amps=current(b,secondary);b.c._currentValue=amps;b.c._voltageValue=vm;if(b.role==='speaker-load'){const nativeRms=b.c._sc81NativePower||b.c._sc82NativePower;
     b.c._speakerPowerW=(nativeRms?.model==='native-TDA2030-complex-feedback-RMS'||nativeRms?.model==='native-TDA7293-linear-RC-RMS')?
@@ -1725,6 +1726,7 @@
   }
   for(const b of cts){const a=pin(b.c,'S1'),z=pin(b.c,'S2'),adj=new Map();for(const v of branches){if(!adj.has(v.a))adj.set(v.a,[]);if(!adj.has(v.b))adj.set(v.b,[]);adj.get(v.a).push(v.b);adj.get(v.b).push(v.a)}const seen=new Set(),q=[a];while(q.length){const n=q.pop();if(seen.has(n))continue;seen.add(n);q.push(...(adj.get(n)||[]))}b.c._secondaryOpen=!seen.has(z);}
   const terminalCurrents=new Map(),addTerminal=(c,p,v)=>{if(!c||!p||!v)return;const k=key(c.id,p),old=terminalCurrents.get(k)||[0,0];terminalCurrents.set(k,[old[0]+v[0],old[1]+v[1]])};
+  if(photoScope)for(const {c} of diodes)if(c.typeId==='bpw34-photodiode'&&Number.isFinite(c._photocurrentA)){addTerminal(c,'A',[-c._photocurrentA,0]);addTerminal(c,'K',[c._photocurrentA,0]);}
   for(const b of branches){if(!b.c||!b.ap||!b.bp||b.role==='opamp-output')continue;let i=b._signedFlowCurrent||signedCurrent(b,secondary);if(b.role==='current-source'&&b.source)i=[i[0]-Number(b.source.delivered??b.source.value??0),i[1]];addTerminal(b.c,b.ap,i);addTerminal(b.c,b.bp,[-i[0],-i[1]])}
   return {branches,fixed,voltages:secondary,pin,terminalCurrents,signedCurrent,dc:(c,a,b)=>{const x=secondary.get(pin(c,a)),y=secondary.get(pin(c,b));return x&&y?x[0]-y[0]:0}};
  }
