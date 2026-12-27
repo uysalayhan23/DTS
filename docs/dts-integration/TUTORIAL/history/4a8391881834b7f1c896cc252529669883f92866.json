@@ -1,0 +1,188 @@
+{
+  "schemaVersion": 1,
+  "line": "TUTORIAL",
+  "candidate": "4a8391881834b7f1c896cc252529669883f92866",
+  "tree": "4b5b6c7b1dc3f1d0c88fd9957fd1358a6ed298ac",
+  "parent": "fe3f392df6d22f9c1ee3283f0039877aef042a89",
+  "baseTree": "6ccbe23cfbdc17806e20b4387edfd651db4f9e4c",
+  "previousCandidate": "f47a280b3183d281eb8f37acdb04872e3ba1572d",
+  "status": "BAGLANTI_VAR_KABUL_ACIK",
+  "acceptanceStatus": "REVIEW",
+  "summary": "Recover 12 B129 proximity and 4 optical lessons with scoped valid target, real PNP/NPN and dual NO/NC examples, four optical light modes and editor/native independent net protection. Preserve ordinary sensors and Hall/B6. Convert three incorrect generic reference cards and the fiber reference to topic-specific 24V virtual wired graphs; correct learning guides and report non-preserved source topology.",
+  "changedPaths": [
+    {
+      "path": "dist/app.js",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "efc552d04792959baa927c00efc155583df66ad3"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "42d448a9830b047077f24e3c2f0821b82a9b5bf1"
+      }
+    },
+    {
+      "path": "dist/conductors.js",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "ff8bad05f36d1c528a7cb19ba7bfe7f4fbf5fe73"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "633dbb9d232c30730b6a69c51861c281e2d8edc6"
+      }
+    },
+    {
+      "path": "dist/sensors.js",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "116f536e13ab87cea6e9d6ae9281ef555df217ef"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "61f075ecd7a0de177eb72ea4e07e0cca08e1c276"
+      }
+    },
+    {
+      "path": "dist/simulation.js",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "065a5aa2fc16413923d23bc16c3cb0e3594a7987"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "77f2aaa2674fc92db44b7a02109aae66d7393d93"
+      }
+    },
+    {
+      "path": "dist/tutorial-installation-smart-motor.js",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "fb8e6ba4286fe0f3397853e36d97fe03b9b44147"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "efc32537e253fad87c9b032a3ba7b835a2971fb3"
+      }
+    },
+    {
+      "path": "tests/tutorial-optical-recovery.test.cjs",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "e81399b186b7923ab8edb20ccdc147b1eb1bbb92"
+      }
+    },
+    {
+      "path": "tests/tutorial-proximity-recovery.test.cjs",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "cbee5fad039e5ba953e2135a739569cdc87c6fa4"
+      }
+    }
+  ],
+  "deletedPaths": [],
+  "featureIds": [
+    "inductive-capacitive-1..4",
+    "bero-1..2",
+    "sensor-analog-apps-src-13",
+    "sensor-analog-apps-outline-049",
+    "sensor-analog-apps-outline-063",
+    "sensor-analog-apps-outline-064",
+    "sensor-analog-apps-outline-067",
+    "sensor-analog-apps-outline-081",
+    "sensor-analog-apps-outline-082",
+    "sensor-analog-apps-outline-084",
+    "sensor-analog-apps-outline-125",
+    "sensor-analog-apps-outline-131"
+  ],
+  "entry": "Öğretici Modu > Sensörler",
+  "back": "Konu listesine dön",
+  "category": "Endüktif / Kapasitif / Optik",
+  "dashboardChanges": [],
+  "storage": {
+    "schemaChanged": false,
+    "migration": false,
+    "note": "Exact lesson IDs recover sensor markers for older saved projects; mismatched old optical source is blocked. User ordinary manual sensor behavior preserved."
+  },
+  "offline": true,
+  "dependencies": [
+    "dist/app.js",
+    "dist/conductors.js",
+    "dist/sensors.js",
+    "dist/simulation.js",
+    "dist/tutorial-installation-smart-motor.js"
+  ],
+  "evidence": {
+    "tests": {
+      "command": "taskset -c 0-3 node scripts/run-tests.cjs",
+      "passed": 254,
+      "failed": 0,
+      "durationMs": 149449.785551
+    },
+    "targeted": {
+      "passed": 28,
+      "failed": 0,
+      "baseline": "1 pass, 24 fail across initial 25 tests; added actual optical open and two guide consistency checks.",
+      "scenarios": "12 proximity and four optical lesson runtime opens; correct PNP/NPN and complementary NO/NC, supply and independent signal/load fault cases, no-target stale state, invalid raw sensor input fail-safe, editor and saved/junction/extra source bridge rejection, optical reflection/beam obstruction and single movable target. Generic ordinary manual behavior, Hall and B6 regression maintained."
+    },
+    "check": {
+      "command": "node scripts/check.cjs",
+      "passed": true,
+      "syntaxFiles": 444,
+      "localDependencies": 171,
+      "libraryDefinitions": 749,
+      "protectedProjects": 76
+    },
+    "qualityGates": {
+      "command": "node scripts/quality-gates-v11920.cjs",
+      "passed": true
+    },
+    "acceptanceGate": {
+      "command": "node scripts/lesson-acceptance-gate.cjs",
+      "passed": true,
+      "certifiedLessons": 0,
+      "historical": "77/1686",
+      "records": 70,
+      "evidence": 25
+    },
+    "package": {
+      "profile": "runtime-allowlist-v1",
+      "version": "1.19.20",
+      "files": 850,
+      "bytes": 95482795,
+      "sha256": "0b17444574bee2b49e0206e52d35c832ea162daa7f137d3eb8fc6f6c7da3e0dc",
+      "crc": "passed",
+      "extractedFileHashes": "passed"
+    },
+    "windowsEdge": {
+      "status": "NOT_RUN"
+    },
+    "review": "Existing AGENTS/PROTOCOL/workflow files unchanged; cross-review findings applied. Final tree matches source blobs, real user acceptance outstanding."
+  },
+  "integrationDebt": {
+    "reference": "20879b6a9ddf88c460ca822f49eb80a0c2f7473e",
+    "recovered": "12 proximity and four optical B129 lessons and scoped target/wiring semantics.",
+    "remaining": "Other B129 candidate integrations and BERO-3/4 are unverified; preserve all existing prior integrations and assess before modifying."
+  },
+  "open": [
+    "Windows/Edge and independent physical acceptance not run; status REVIEW.",
+    "Four prior reference cards converted to virtual wired examples; they do not certify actual equipment, optical calibration, transmitter power or physical installation.",
+    "Remaining B129 candidate semantics and BERO-3/4 plus other sensor lessons still need independent audit; this delivery does not close all B129 integration debt.",
+    "Four central registries and five other-line latest records previously returned 404 UNKNOWN."
+  ],
+  "next": "Audit BERO-3/4 counting/position learning objectives and remaining B129 proximity/optical and other lesson integration candidates; retain Hall, B6 and prior delivered sensor tests, verify actual counters and honest conceptual scope."
+}
