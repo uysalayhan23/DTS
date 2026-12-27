@@ -136,7 +136,7 @@
       : `<rect class="target-solid" x="-18" y="-18" width="36" height="36" rx="4" fill="${color}"/>${texture}`;
     return `<g class="sensor-environment ${active?'target-detected':''}" transform="rotate(${c.rotation||0} ${d.w/2} ${d.h/2})"><path class="sensor-range" d="M${origin.x} ${origin.y}L${end.x+n.x*14} ${end.y+n.y*14}L${end.x-n.x*14} ${end.y-n.y*14}Z"/><path class="sensor-beam" d="M${origin.x} ${origin.y}L${end.x} ${end.y}"/><line class="sensor-limit" x1="${end.x+n.x*18}" y1="${end.y+n.y*18}" x2="${end.x-n.x*18}" y2="${end.y-n.y*18}"/><g class="sensor-target" data-sensor-target="${attr(c.id)}" transform="translate(${center.x} ${center.y})" role="button" tabindex="0" aria-label="${d.id==='sensor-diffuse'?'Sürükle: '+targetName.toLocaleLowerCase('tr-TR')+' hedefi':'Sensör hedefini sürükleyin'}"><rect class="target-hit" x="-25" y="-25" width="50" height="50" rx="6"/>${targetArt}<path d="M-8 24h16m-5-4l5 4-5 4m-6-8l-5 4 5 4" fill="none" stroke="#64748b" stroke-width="1.5"/></g></g>`;
   }
-  const proximityModes={"sensor-analog-apps-outline-067":"pnp","sensor-analog-apps-outline-049":"relay","sensor-analog-apps-outline-084":"relay","sensor-analog-apps-outline-131":"relay","sensor-analog-apps-outline-063":"pnp","sensor-analog-apps-outline-064":"pnp","sensor-analog-apps-outline-125":"pnp","inductive-capacitive-3":"dual","bero-2":"dual","inductive-capacitive-1":"pnp","inductive-capacitive-2":"npn","inductive-capacitive-4":"nc","bero-1":"pnp","sensor-analog-apps-src-13":"relay","sensor-analog-apps-outline-081":"relay","sensor-analog-apps-outline-082":"relay"};
+  const proximityModes={"sensor-analog-apps-outline-067":"pnp","sensor-analog-apps-outline-049":"relay","sensor-analog-apps-outline-084":"relay","sensor-analog-apps-outline-131":"relay","sensor-analog-apps-outline-063":"pnp","sensor-analog-apps-outline-064":"pnp","sensor-analog-apps-outline-125":"pnp","inductive-capacitive-3":"dual","bero-2":"dual","inductive-capacitive-1":"pnp","inductive-capacitive-2":"npn","inductive-capacitive-4":"nc","bero-1":"pnp","bero-3":"pnp","bero-4":"pnp","sensor-analog-apps-src-13":"relay","sensor-analog-apps-outline-081":"relay","sensor-analog-apps-outline-082":"relay"};
   function proximityMode(project){const id=project?.tutorialLesson?.id;return Object.prototype.hasOwnProperty.call(proximityModes,id)?proximityModes[id]:null}
   function proximityWiring(project,from,to,ignoreWireId,byId){
     const mode=proximityMode(project);if(!mode)return true;
@@ -147,6 +147,31 @@
     for(const w of project.wires||[])if((ignoreWireId===undefined||w.id!==ignoreWireId)&&!w.mechanical&&w.role!=='MECHANICAL'&&!w.probeLead)join(w.from,w.to);
     if(from&&to)join(from,to);
     const seen=new Map();for(const [i,group] of groups.entries())for(const pin of group){const r=find(pin);if(seen.has(r)&&seen.get(r)!==i)return false;seen.set(r,i);}
+    const sourceKinds=new Set(['supply','supply3','supply-dc-plus','supply-dc-minus','battery','bell-transformer','ac-virtual-source','virtual-bipolar-study-source','power24','rectifier']);
+    if(byId)for(const c of project.components||[]){const d=byId[c.typeId];if(c.id==='g1'||!d||!(sourceKinds.has(d.kind)||d.arduinoRole==='bench-supply'||d.excitationSource===true))continue;if((d.pins||[]).some(p=>p?.id&&seen.has(find(c.id+'/'+p.id))))return false;}
+    return true;
+  }
+  const ldrMode=project=>{
+    const id=project?.tutorialLesson?.id;
+    return ["sensor-analog-apps-src-10","sensor-analog-apps-outline-050","sensor-analog-apps-outline-051"].includes(id)?'dark':["sensor-analog-apps-src-11","sensor-analog-apps-outline-052"].includes(id)?'dim':["opamp-apps-src-07","sensor-analog-apps-outline-054"].includes(id)?'compare':null;
+  };
+  function ldrWiring(project,from,to,ignoreWireId,byId){
+    const mode=ldrMode(project);if(!mode)return true;
+    const groups=mode==='dim'?
+      [['g1/P','s1/1','h1/X1'],['g1/M','r1/2','q1/S'],['s1/2','r1/1','q1/G'],['h1/X2','q1/D']]:
+      mode==='dark'?
+      [['g1/P','s1/1','r2/1','u1/8','h1/X1'],['g1/M','r1/2','r3/2','u1/4','rp/2','q1/S'],
+       ['s1/2','r1/1','u1/2'],['r2/2','r3/1','u1/3'],['u1/1','rg/1'],['rg/2','rp/1','q1/G'],['h1/X2','q1/D']]:
+      [['g1/P','s1/1','r2/1','u1/8'],['g1/M','r1/2','r3/2','u1/4','u1/5'],
+       ['s1/2','r1/1','u1/3'],['r2/2','r3/1','u1/2'],['u1/1'],['u1/7','u1/6']];
+    const parent=new Map(),find=x=>{if(!parent.has(x))parent.set(x,x);let y=x;while(parent.get(y)!==y)y=parent.get(y);return y};
+    const ep=r=>r?.j?'J/'+r.j:r?.c&&r?.p?r.c+'/'+r.p:null;
+    const join=(a,b)=>{a=ep(a);b=ep(b);if(a&&b)parent.set(find(a),find(b))};
+    const leads=typeof module==='object'&&module.exports?require('./probe-leads.js'):root.DTSProbeLeads;
+    for(const w of project.wires||[])if((ignoreWireId===undefined||w.id!==ignoreWireId)&&!w.mechanical&&w.role!=='MECHANICAL'&&!(byId?leads?.info(project,byId,w):w.role==='MEASURE'))join(w.from,w.to);
+    if(from&&to)join(from,to);
+    const seen=new Map();
+    for(const [i,group] of groups.entries())for(const pin of group){const r=find(pin);if(seen.has(r)&&seen.get(r)!==i)return false;seen.set(r,i);}
     const sourceKinds=new Set(['supply','supply3','supply-dc-plus','supply-dc-minus','battery','bell-transformer','ac-virtual-source','virtual-bipolar-study-source','power24','rectifier']);
     if(byId)for(const c of project.components||[]){const d=byId[c.typeId];if(c.id==='g1'||!d||!(sourceKinds.has(d.kind)||d.arduinoRole==='bench-supply'||d.excitationSource===true))continue;if((d.pins||[]).some(p=>p?.id&&seen.has(find(c.id+'/'+p.id))))return false;}
     return true;
@@ -174,6 +199,6 @@
     }
     return true;
   }
-  const api={MM,materials,supported,settings,detect,actuated,setDistance,geometry,beginDrag,drag,advance,markup,hallLesson,hallWiring,proximityMode,proximityWiring};
+  const api={MM,materials,supported,settings,detect,actuated,setDistance,geometry,beginDrag,drag,advance,markup,hallLesson,hallWiring,proximityMode,proximityWiring,ldrMode,ldrWiring};
   if(typeof module==='object'&&module.exports)module.exports=api;else root.CCSSensors=api;
 })(typeof window==='undefined'?globalThis:window);

@@ -333,5 +333,32 @@ for(const [id,kind] of [['inductive-capacitive-1','prox'],['inductive-capacitive
   l.topicReview={...l.topicReview,sourceCircuitPreserved:false,simulationAcceptance:false,visualAcceptance:false};
  }
 }
+// BERO-3/4: preserve the authored sensor and lamp graph; teach its actual scope.
+for(const id of ['bero-3','bero-4']){
+ const l=L.byId[id],p=l?.project,c=p?.components.find(x=>x.id==='s'),g=p?.components.find(x=>x.id==='g1');
+ const type=id==='bero-3'?'proximity':'sensor-inductive-4wire-pnp';
+ const pairs=[['g1','P','s','BN'],['s','BU','g1','M'],['s','BK','h','X1'],['h','X2','g1','M']];
+ if(l?.kind!=='wiring'||p.components.length!==3||p.wires.length!==4||l.steps.length!==4||c?.typeId!==type||g?.dcVoltage!==24||!pairs.every(([a,ap,b,bp])=>p.wires.some(w=>w.from.c===a&&w.from.p===ap&&w.to.c===b&&w.to.p===bp)))throw Error('BERO kaynak tabanı değişti: '+id);
+ c.tutorialProximityTarget=true;c.state=false;c.sensing={target:'metal',range:4,distance:8,offset:0,face:'right',auto:false,travelDirection:-1};
+ const counting=id==='bero-3';
+ const goal=counting?'Bir metal hedefin algılama geçişlerini gözleyerek elle saymak ve bu devrede otomatik sayaç bulunmadığını ayırt etmek.':'Metal hedefin belirlenen sanal algılama bölgesinde var/yok durumunu BK ve H1 ile gözlemlemek.';
+ const story=counting?'Sanal 24 V kaynak BN/BU uçlarını besler. Metal hedef 4 mm eğitim eşiğine yaklaşınca BK çıkışı H1 lambasını yakar. Hedef uzaklaşıp yeniden yaklaşırsa yeni bir açık-kapalı geçişi görülür; her ayrı geçişi elle say. Bu devrede otomatik sayaç veya kayıtlı sayım bulunmaz. Aynı hedefin tek bir yaklaşmasında lamba yanık kaldıkça tekrar sayma.':'Bu sanal deneyde dört telli endüktif sensör, metal hedefin 4 mm eğitim bölgesine girip girmediğini BK ve H1 ile gösterir. Bu bir ikili konum/var-yok bilgisidir; sürekli analog konum ölçümü değildir. WH/NC ucu devrede boşta, yani bağlı değildir; ikinci bir yükün durumu gösterilmez.';
+ const steps=['Tahmin et: Metal hedef 8 mm uzaktan 4 mm sınırına gelirse H1 nasıl değişir?', 'Kanıt: 24 V besleme açıkken 8 mm, 4 mm ve 2 mm konumlarında H1 durumunu karşılaştır. Plastik hedefi aynı yerde dene; BK kablosunu ayırıp geri bağla.', counting?'Neden-sonuç: Bir yaklaşmada H1 bir kez yanmaya geçer; yanık kaldığı her anda yeni parça sayılmaz. Yeni geçiş için hedef önce uzaklaşır.':'Neden-sonuç: H1 yalnız BK çıkışına bağlıdır; hedefin belirlenen bölgeye girişi var/yok bilgisi verir. WH bağlı olmadığı için ikinci gösterge oluşmaz.', counting?'Öz değerlendirme: Üç ayrı yaklaşmayı elle say. Devrede neden otomatik sayaç sonucu veya gerçek kalibrasyon iddia edilemez?':'Öz değerlendirme: Hedef yokken, plastik hedefte ve besleme kesikken H1 durumlarını karşılaştır. Neden gerçek analog mesafe ölçümü değildir?'];
+ l.summary=goal;l.learningGoal=goal;l.explanation=story+' 4 mm ve 6 mm yanal sınır yalnız eğitim modelidir; fiziksel sensör mesafesi, gerçek parça sayımı ve cihaz kalibrasyonu değildir.';l.beginnerSteps=steps;
+ l.quiz=counting?{question:'H1 bir yaklaşma boyunca yanık kalırsa kaç yeni geçiş sayarsın?',options:['Yalnız ilk kapalıdan açığa geçişi','Her gözlem anını ayrı parça','Besleme kapalıyken bir geçiş'],answer:0,why:'Yeni geçiş için çıkış önce kapanıp yeniden açılmalıdır; devrede otomatik sayaç yoktur.'}:{question:'Bu devrede hangi konum bilgisi gösterilir?',options:['Hedefin sanal bölgede var/yok durumu','Sürekli analog milimetre ölçümü','Bağlı olmayan WH çıkışına ait ikinci lamba'],answer:0,why:'BK ve H1 anahtarlama gösterir; WH bağlı değildir.'};
+ l.meb={...l.meb,appLearningGoal:goal};l.measurementUpgrade={...l.measurementUpgrade,goal,task:story,question:l.quiz.question,options:l.quiz.options,simulationOnly:true,canonicalCircuitPreserved:true};
+ l.practiceGuide={...l.practiceGuide,method:'guided-wiring',virtualOnly:true,canonicalGraphUnchanged:true,physicalTestAccepted:false,pedagogicalAcceptance:false,fullyRich:false,steps:steps.slice(),observations:[counting?'H1 geçişlerini öğrenci elle sayar; otomatik sayaç yoktur.':'BK var/yok gösterir; WH boşta.','Fiziksel kalibrasyon yapılmadı.']};
+ l.pedagogyReview={...l.pedagogyReview,proximityTargetAndNetGuide:'PROXIMITY-BERO-3-4-V1',sourceCircuitPreserved:true,physicalAcceptance:false,windowsVisualAcceptance:false,simulationAcceptance:false};
+}
+// Restore missing LDR guide contracts without changing authored circuits or quizzes.
+for(const [id,mode,parts,wires,voltage] of [['sensor-analog-apps-outline-050','dark',13,19,24],['sensor-analog-apps-outline-051','dark',13,19,24],['sensor-analog-apps-outline-052','dim',5,7,12]]){
+ const l=L.byId[id],p=l?.project;
+ if(l?.kind!=='wiring'||p.components.length!==parts||p.wires.length!==wires||p.components.find(c=>c.id==='g1')?.dcVoltage!==voltage||!p.components.some(c=>c.id==='s1'&&c.typeId==='ldr-gl5528'))throw Error('LDR kaynak tabanı değişti: '+id);
+ const dark=mode==='dark',story=dark?'24 V sanal devrede LDR/R1 algılama düğümü ve R2/R3 karşılaştırma referansı ayrıdır. Karanlıkta sensör düğümü azalır, karşılaştırıcı ve MOSFET yük yolunu etkiler.':'Bu deney 12 V DC sanal LDR/MOSFET yük kontrolüdür. Kitaptaki AC faz dimmeriyle aynı devre değildir; AC faz açısı ve şebeke yükü burada modellenmez.';
+ const steps=['Tahmin et: Aydınlık ve karanlıkta LDR direnci ve H1 nasıl değişir?',dark?'Kanıt: Sanal 1 lux ve 1000 lux değerlerinde H1 durumunu karşılaştır; sensör ve referans düğümlerini ölçüm uçlarıyla ayrı incele.':'Kanıt: Sanal 1 lux ve 1000 lux değerlerinde H1 durumunu karşılaştır; LDR/R1 düğümü ile MOSFET yük kolunu ayrı izle.','Neden-sonuç: LDR direnci ışığa bağlı değişir; algılama, kontrol ve yük yolu farklı görevlerdir. Bu düğümleri kabloyla köprülemek geçerli ölçüm değildir.','Öz değerlendirme: Besleme veya yük kablosu koparsa gözlediğin sonuç neyi kanıtlar? Sanal modelin neden gerçek kalibrasyon ve güvenlik kabulü olmadığını açıkla.'];
+ l.explanation+=' '+story+' Sanal devre gerçek LDR kalibrasyonu veya fiziksel kabul değildir.';l.beginnerSteps=[...(l.beginnerSteps||[]),...steps];
+ l.practiceGuide={...l.practiceGuide,method:'guided-wiring',virtualOnly:true,canonicalGraphUnchanged:true,physicalTestAccepted:false,pedagogicalAcceptance:false,fullyRich:false,steps:[...(l.practiceGuide?.steps||[]),...steps]};
+ l.pedagogyReview={...l.pedagogyReview,ldrIndependentNetGuide:'LDR-'+mode.toUpperCase()+'-NET-V1'};
+}
 L._smartMotorReference=true;
 })(typeof window==='undefined'?globalThis:window);

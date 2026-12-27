@@ -739,6 +739,7 @@
       clear(project);
       return {blocked:true,stable:false,shortCircuit:false,oscillating:false,timed:false,damaged:[],nativeModel:'smart-motor-reference-only',physicalAcceptance:false,reason:'reference-only'};
     }
+    if(!Sensors.ldrWiring(project,undefined,undefined,undefined,byId)){clear(project);return {blocked:true,stable:false,shortCircuit:false,oscillating:false,timed:false,damaged:[],reason:'ldr-lesson-net-bridge',physicalAcceptance:false};}
     const proximityMode=Sensors.proximityMode(project);
     if(proximityMode){
       const sid=proximityMode==='relay'?'s1':'s',sensor=project.components.find(c=>c.id===sid);
