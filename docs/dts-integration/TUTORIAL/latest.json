@@ -1,21 +1,17 @@
 {
   "schemaVersion": 1,
   "line": "TUTORIAL",
-  "candidate": "0fa63744305eec5964b380abac1c7dedda3371a8",
-  "tree": "57b76bfdd82a58f036487dd8afe51cb1f88bd5fa",
-  "history": "docs/dts-integration/TUTORIAL/history/0fa63744305eec5964b380abac1c7dedda3371a8.json",
+  "candidate": "8dc03b91e246a5d3032ca69ed7899eba7b7eb063",
+  "tree": "f215f382b415512637cd0e4722a07fbf5ef6d2c2",
+  "history": "docs/dts-integration/TUTORIAL/history/8dc03b91e246a5d3032ca69ed7899eba7b7eb063.json",
   "status": "BAGLANTI_VAR_KABUL_ACIK",
   "acceptanceStatus": "REVIEW",
   "sourceIntegration": {
-    "scope": "46 exact candidate path blobs; no deletion",
+    "scope": "15 source/test paths, no deletion; exact source tree; 172/172 regression",
     "windowsEdgeSmoke": {
-      "runId": 52002214464,
-      "jobId": 160784882968,
-      "artifactId": 17932859275,
-      "status": "PASS",
-      "scope": "Windows launcher; offline Edge dashboard; 1656 records; CO139 and special motor 010–012 opened; screenshot artifacts generated",
+      "status": "NOT_RUN",
       "fullVisualAndPhysicalAcceptance": false
     },
-    "remaining": "Physical/independent pedagogical and broader visual acceptance not established"
+    "remaining": "Windows/Edge visual, physical and independent pedagogy acceptance pending; no COMPLETE claim. RF, KNX and motor reference scenes are conceptual, not actual physical simulation. Remaining B129 guards and historical changed/absent paths require semantic review, not blind overwrite."
   }
 }

@@ -1,0 +1,293 @@
+{
+  "schemaVersion": 1,
+  "line": "TUTORIAL",
+  "candidate": "8dc03b91e246a5d3032ca69ed7899eba7b7eb063",
+  "tree": "f215f382b415512637cd0e4722a07fbf5ef6d2c2",
+  "parent": "5b16b7e3c7557c20da51da45b69211a116a14aef",
+  "baseTree": "b49d9ae48f30f575504a4d161453e8bbff96215b",
+  "previousCandidate": "0fa63744305eec5964b380abac1c7dedda3371a8",
+  "status": "BAGLANTI_VAR_KABUL_ACIK",
+  "acceptanceStatus": "REVIEW",
+  "summary": "Recover two exact B129 source blobs; fix LM35 supply validity and teaching roles, replace unrelated installation/motor concept topologies with topic-specific reference scenes, preserve prior motor observation metadata.",
+  "changedPaths": [
+    {
+      "path": "dist/arduino-runtime.js",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "c92184640b8faa601bcffd8b18c071d0fc734a5b"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d10f1392e0e73a950938bd16c754c2d35ec17316"
+      }
+    },
+    {
+      "path": "dist/digital-ic-runtime-v11920.js",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "939d819d9cbfaa036f5e77ae719cee5a86689d4a"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "ffcb3db19df141f609d466c00aabb8ec76da9dba"
+      }
+    },
+    {
+      "path": "dist/index.html",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "3ab7a3b57a3fdb1d36d1ed3ea62fb6275d4c18f9"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "cffb4d1cc5695123c559dd4cced345373244227c"
+      }
+    },
+    {
+      "path": "dist/simulation.js",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "4e56c568e8e0dd72c1b012457daf6ac861a2253d"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "421b9c183ee841444a193e7803797dc663f2c5e0"
+      }
+    },
+    {
+      "path": "dist/tutorial-bootstrap.js",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "898c6b882854ea112e1c8677064315af91b40456"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "8e1cd896c59ea8f2665bbcc5d0954b54906a760a"
+      }
+    },
+    {
+      "path": "dist/tutorial-installation-smart-motor.js",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "72171670ebe64db74545db80b2a8849069a59fe2"
+      }
+    },
+    {
+      "path": "dist/tutorial-mode.js",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "7b7c866803729ca73ded54bf1df3a92d375942d4"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "dffc67a5f771e3bc0501317c9602b2752587b454"
+      }
+    },
+    {
+      "path": "dist/tutorial-motor010-repair.js",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "17892ed76b544f18dc8c7df51f3209bb3ee70c72"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "64c348f75e2612b2b838f4282432b2b1de1a3839"
+      }
+    },
+    {
+      "path": "dist/tutorial-motor011-repair.js",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "db05db55a0fceba266a9298fdedab4141a6f0157"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "ede25f1d52b24c23277f660bda88a98c950f9ce8"
+      }
+    },
+    {
+      "path": "dist/tutorial-motor012-repair.js",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "35cf4c503fa170d56b7cea30aedd15e7d97ebb91"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "11090b6ec3ae91c2e689645e235c2b5d4fb3c1b1"
+      }
+    },
+    {
+      "path": "dist/tutorial-next50-guidance.js",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "a2482c12f02a937fd299440e025ca7ce2a6e6500"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "ad713567a9d4bd6e0fe49fd0f943c242326529dc"
+      }
+    },
+    {
+      "path": "tests/tutorial-b129-supplement-recovery.test.cjs",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "ffdbeeed9d709f801cd650abb247f2b758536a9a"
+      }
+    },
+    {
+      "path": "tests/tutorial-decoder138-recovery.test.cjs",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "e439f7e8ce52c464e2802d15283d7ba67a5e9f19"
+      }
+    },
+    {
+      "path": "tests/tutorial-lm35-supply.test.cjs",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "956b79894c43da36a7612317093f2d9184a03fae"
+      }
+    },
+    {
+      "path": "tests/tutorial-smart-home-motor-reference.test.cjs",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "652cd8dcd430339ebef1bea78dc5779f5e888d91"
+      }
+    }
+  ],
+  "deletedPaths": [],
+  "featureIds": [
+    "sensor-analog-apps-src-05",
+    "sensor-analog-apps-outline-030",
+    "electronic-component-basics-outline-027",
+    "installation-systems-outline-099-114",
+    "motor-special-outline-010-016",
+    "SN74HC138-Y7-pin7",
+    "B129-next50-guidance-batches13-17"
+  ],
+  "entry": "Öğretici Modu > ilgili konu/ders",
+  "back": "Konu listesine dön",
+  "category": "Analog / Elektronik / Tesisat / Özel Motorlar",
+  "dashboardChanges": [],
+  "storage": {
+    "schemaChanged": false,
+    "migration": false
+  },
+  "offline": true,
+  "dependencies": [
+    "dist/arduino-runtime.js",
+    "dist/digital-ic-runtime-v11920.js",
+    "dist/index.html",
+    "dist/simulation.js",
+    "dist/tutorial-bootstrap.js",
+    "dist/tutorial-installation-smart-motor.js",
+    "dist/tutorial-mode.js",
+    "dist/tutorial-motor010-repair.js",
+    "dist/tutorial-motor011-repair.js",
+    "dist/tutorial-motor012-repair.js",
+    "dist/tutorial-next50-guidance.js"
+  ],
+  "evidence": {
+    "tests": {
+      "command": "taskset -c 0-3 node scripts/run-tests.cjs",
+      "passed": 172,
+      "failed": 0,
+      "durationMs": 175639.68796,
+      "firstAttempt": "171/172; decoder VM timeout under concurrent load, isolated test passed and full retry 172/172"
+    },
+    "check": {
+      "command": "node scripts/check.cjs",
+      "passed": true,
+      "syntax": 434,
+      "localDependencies": 171,
+      "library": 749,
+      "protected": 76
+    },
+    "gates": {
+      "command": "node scripts/quality-gates-v11920.cjs",
+      "passed": true
+    },
+    "acceptanceGate": {
+      "command": "node scripts/lesson-acceptance-gate.cjs",
+      "passed": true,
+      "certifiedRecords": 0,
+      "historicalProgress": "77/1686"
+    },
+    "targeted": "LM35 isolated 6/6, decoder isolated 1/1, all 19 new targeted cases in full suite; 82/82 recovered guidance markers, 5 frozen topology hashes unchanged; 8 decoder addresses, enable and power-off; LM35 5 open-wire scenarios, source-off, wrong voltage, restore.",
+    "package": {
+      "profile": "runtime-allowlist-v1",
+      "version": "1.19.20",
+      "zip": "Devre_Tasarim_Studyosu_v1.19.20_Windows.zip",
+      "files": 850,
+      "bytes": 95441230,
+      "sha256": "60b1df504760dddceaa29ffc75c8642106ffd468234b189b3e5b42156743b339",
+      "crc": "passed",
+      "extractedFileHashes": "passed"
+    },
+    "sourceTree": "Local and GitHub candidate tree exact match",
+    "review": "Source/topology, historical candidate debt and targeted QA cross-checks completed; physical and independent pedagogy acceptance not established.",
+    "windowsEdge": {
+      "status": "NOT_RUN",
+      "scope": "This source tree; previous candidate smoke result does not certify it"
+    }
+  },
+  "integrationDebt": {
+    "recentHistory": "23 records; 51 distinct source paths present at base; 46 exact latest + 5 exact earlier",
+    "B129": {
+      "reference": "20879b6a9ddf88c460ca822f49eb80a0c2f7473e",
+      "recoveredExact": [
+        "dist/digital-ic-runtime-v11920.js",
+        "dist/tutorial-next50-guidance.js"
+      ],
+      "remainingGuards": [
+        "dist/tutorial-active-filter-wired-batch-ag.js",
+        "dist/tutorial-filter-source-batch-ac.js",
+        "dist/tutorial-installation-safety-batch-r.js",
+        "dist/tutorial-modulation-concepts-batch-ad.js",
+        "dist/tutorial-ne555-filter-concepts-batch-af.js",
+        "dist/tutorial-oscillator-temrin-truth-batch-ae.js",
+        "dist/tutorial-sensor-batch-j.js"
+      ],
+      "changedForSemanticReview": 19,
+      "absentForClassification": 53,
+      "whyNotBlindRestore": "Guard depends on authored source not present: oscillator-filter-apps-outline-058; naive restoration breaks loader."
+    }
+  },
+  "open": [
+    "Windows/Edge visual, physical and independent pedagogy acceptance pending; no COMPLETE claim.",
+    "RF, KNX and motor reference scenes are conceptual, not actual physical simulation.",
+    "Remaining B129 guards and historical changed/absent paths require semantic review, not blind overwrite."
+  ],
+  "next": "Recover missing authored sources for seven B129 guards with test-first semantic comparison; verify remaining candidates before next lesson group."
+}
