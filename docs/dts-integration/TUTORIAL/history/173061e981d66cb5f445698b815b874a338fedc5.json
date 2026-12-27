@@ -1,0 +1,301 @@
+{
+  "schemaVersion": 1,
+  "line": "TUTORIAL",
+  "candidate": "173061e981d66cb5f445698b815b874a338fedc5",
+  "tree": "ec1b01fb80f49c2d5d8915147907755df14cfdc1",
+  "parent": "600490aa159ce4857a87d482a6fab7dd1e62eb01",
+  "baseTree": "7567094400643425440aa0c43e4cbcd14164b14f",
+  "previousCandidate": "8dc03b91e246a5d3032ca69ed7899eba7b7eb063",
+  "status": "BAGLANTI_VAR_KABUL_ACIK",
+  "acceptanceStatus": "REVIEW",
+  "summary": "Recover seven historical B129 authored-source protection layers (six exact blobs, one marker-specific compatibility merge). Correct Reed false supply/validity, locked 038 lesson opening and six Reed/LM35 5 V rail roles. Reject HMT-R sensor shorts/external supplies and TX11 measurement/supply net bridges; preserve positive series loop model and educational topology.",
+  "changedPaths": [
+    {
+      "path": "dist/arduino-runtime.js",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d10f1392e0e73a950938bd16c754c2d35ec17316"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "df699e602a35113a2ad759925aa6c3854222a227"
+      }
+    },
+    {
+      "path": "dist/conductors.js",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "c67429a1e561b488ec84cf13328536f7cb42465d"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "8aa8a661b109604228ee7911c02e5cf733a7c83b"
+      }
+    },
+    {
+      "path": "dist/instruments.js",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "f866585dc3e2dc0ad07450918365d1672b9d390e"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "88220fe211956e290a5c67b406a0f527d9c27ca3"
+      }
+    },
+    {
+      "path": "dist/simulation.js",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "421b9c183ee841444a193e7803797dc663f2c5e0"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "0ab641371ab7f4156bcc8c4558f8782e8961dcbd"
+      }
+    },
+    {
+      "path": "dist/tutorial-active-filter-wired-batch-ag.js",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "61d02e605d9e6a288bca7d5e0a821f7a229f0aa4"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "f6b19b3883fcc79ab5b700f1d99f161de034a3af"
+      }
+    },
+    {
+      "path": "dist/tutorial-filter-source-batch-ac.js",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "3393642b85f723deeab278b9b67d7b52340fc064"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "cebc054c2bfd3fea2fb38a316bc2d25a8cc45273"
+      }
+    },
+    {
+      "path": "dist/tutorial-installation-safety-batch-r.js",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "09c861653b5ee4b443d8ea4e1a8dc1e1bd00d3cf"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "06ef982c566a710019dbefa1ae82d2c91e94df89"
+      }
+    },
+    {
+      "path": "dist/tutorial-installation-smart-motor.js",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "72171670ebe64db74545db80b2a8849069a59fe2"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "3eca397f15ad696de07be644856293653487a512"
+      }
+    },
+    {
+      "path": "dist/tutorial-modulation-concepts-batch-ad.js",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d2bab9bbd3770fa3f0638e3d84fec1ea005df545"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "1d97fa5201eb4ec7e1496c49ef69148d2bf8d347"
+      }
+    },
+    {
+      "path": "dist/tutorial-ne555-filter-concepts-batch-af.js",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "4b56b7c751fed68c9643d70d88ce9ade4417e22f"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "db7faaa121e2455814cd33f13e005ccbd7d81eb9"
+      }
+    },
+    {
+      "path": "dist/tutorial-oscillator-temrin-truth-batch-ae.js",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "c0902fcc40fd79d3113b96fa3a37d98784e0bd31"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "17176aece78f3c5f15a4dfd1b1ecc9a488e3bec0"
+      }
+    },
+    {
+      "path": "dist/tutorial-sensor-batch-j.js",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "6c5f5f73936a0e7de086647acb12096503743df9"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "0a94b134eb390c349e81be7d23ba2ec375b53976"
+      }
+    },
+    {
+      "path": "tests/tutorial-b129-guard-recovery.test.cjs",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "384f72fef1648a42f17e083e9032394817ea6a94"
+      }
+    },
+    {
+      "path": "tests/tutorial-reed-supply.test.cjs",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "e5048675c27f2e25b8687eb633a93df633d323bd"
+      }
+    },
+    {
+      "path": "tests/tutorial-tx11-hmt-fault.test.cjs",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "485d4a1dcb1202d5c0738ba30aada083af254b7b"
+      }
+    }
+  ],
+  "deletedPaths": [],
+  "featureIds": [
+    "sensor-analog-apps-src-06",
+    "sensor-analog-apps-outline-036",
+    "sensor-analog-apps-outline-038",
+    "sensor-analog-apps-outline-027",
+    "sensor-analog-apps-src-05",
+    "sensor-analog-apps-outline-030",
+    "electronic-component-basics-outline-027",
+    "loop-420-1..4",
+    "loop-powered-1..4",
+    "active-passive-1..2",
+    "sensor-analog-apps-src-09",
+    "sensor-analog-apps-outline-046",
+    "sensor-analog-apps-outline-048",
+    "B129-guard-AG-AC-R-AD-AF-AE-J"
+  ],
+  "entry": "Öğretici Modu > Analog/Elektronik/Tesisat dersleri",
+  "back": "Konu listesine dön",
+  "category": "Analog / Elektronik / Tesisat",
+  "dashboardChanges": [],
+  "storage": {
+    "schemaChanged": false,
+    "migration": false
+  },
+  "offline": true,
+  "dependencies": [
+    "dist/arduino-runtime.js",
+    "dist/conductors.js",
+    "dist/instruments.js",
+    "dist/simulation.js",
+    "dist/tutorial-active-filter-wired-batch-ag.js",
+    "dist/tutorial-filter-source-batch-ac.js",
+    "dist/tutorial-installation-safety-batch-r.js",
+    "dist/tutorial-installation-smart-motor.js",
+    "dist/tutorial-modulation-concepts-batch-ad.js",
+    "dist/tutorial-ne555-filter-concepts-batch-af.js",
+    "dist/tutorial-oscillator-temrin-truth-batch-ae.js",
+    "dist/tutorial-sensor-batch-j.js"
+  ],
+  "evidence": {
+    "tests": {
+      "command": "taskset -c 0-3 node scripts/run-tests.cjs",
+      "passed": 192,
+      "failed": 0,
+      "durationMs": 51668.597492
+    },
+    "targeted": {
+      "tests": 20,
+      "passed": 20,
+      "failed": 0,
+      "baseline": "Reed 7/7 failed due off-source false validity and role; synchronization +5V/red mismatch reproduced; HMT/TX11 2 PASS, 2 FAIL; B129 test 1 PASS, 6 FAIL due missing authored snapshots.",
+      "scenarios": "Reed threshold 64/65, explicit supply off, open DO, restore, wrong voltage, mixed Reed/LM35 supply, four actual mode.open calls, six DC+ role synchronization. 10 HMT x4 short/external bridge + 3 TX11 x6 bridge/restoration, 55 positive values; same-now recovery. Guard authentic snapshots 4 AG, 7 AD, 9 AF and unauthorized change rejection, 30 live oscillator lesson hashes unchanged; full loaded catalog remains 1656 records."
+    },
+    "check": {
+      "command": "node scripts/check.cjs",
+      "passed": true,
+      "syntaxFiles": 437,
+      "localDependencies": 171,
+      "libraryDefinitions": 749,
+      "protectedProjects": 76
+    },
+    "qualityGates": {
+      "command": "node scripts/quality-gates-v11920.cjs",
+      "passed": true
+    },
+    "acceptanceGate": {
+      "command": "node scripts/lesson-acceptance-gate.cjs",
+      "passed": true,
+      "certifiedLessons": 0,
+      "historical": "77/1686",
+      "records": 70,
+      "evidence": 25
+    },
+    "package": {
+      "profile": "runtime-allowlist-v1",
+      "version": "1.19.20",
+      "files": 850,
+      "bytes": 95461172,
+      "sha256": "241cb1fc550a976652838173e8197cca126624c8fa05e2320d58318ff96fa757",
+      "crc": "passed",
+      "extractedFileHashes": "passed"
+    },
+    "sourceTree": "Exact locally staged/GitHub tree equality; 15 exact blob uploads verified; independent MQ-13 37/37 original path/workflow blobs; AGENTS, PROTOCOL, lock and workflow unchanged.",
+    "review": "Technical lead review, cross-domain source/debt audit, test-first QA, independent repo review; no physical or Windows/Edge final acceptance",
+    "windowsEdge": {
+      "status": "NOT_RUN",
+      "scope": "This candidate source tree; earlier smoke not reused"
+    }
+  },
+  "integrationDebt": {
+    "reference": "20879b6a9ddf88c460ca822f49eb80a0c2f7473e",
+    "guardPathsRecovered": 7,
+    "exactHistoricalGuards": 6,
+    "adapted": "AD: use the expected authored batch marker per suffix, original generic path retained; exact authored snapshots still rejected if altered.",
+    "remaining": "B129 changed paths need semantic review (previous 19 changed classification; partial instruments/conductor runtime gains now integrated); 53 historically absent paths must be classified (not assumed missing runtime). Central registries and ANA/LAB/SEN/SEC/SCALE latest each remote 404 UNKNOWN."
+  },
+  "open": [
+    "Windows/Edge visual, physical, manufacturer-related and independent pedagogy acceptance not established; no COMPLETE claim.",
+    "Thermocouple outline-029 and RTD electronic-component-basics-outline-025 instant PV and sensor-short negative scenarios independently reproduced; next priority.",
+    "Installation 115–150 generic reference cards remain, 127 incorrect blind motor and 138/139 incorrect 1-phase components; next pedagogy group after debt.",
+    "Mixed Reed/LM35 lesson: virtual output samples invalidate after tick, full separate validity UX and independent physical proof not established."
+  ],
+  "next": "Test-first thermocouple/RTD aliases and remaining B129 physical/sensor gain semantic review before installation 115–127 topic-specific pedagogy; retain protected graphs and all earlier gains."
+}
