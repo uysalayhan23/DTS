@@ -749,7 +749,7 @@
     }
     // These authored cards contain no live circuit. Reject stale saved
     // graphs with the same lesson identity, regardless of the saved flag.
-    if(typeof referenceId==='string'&&/^sensor-analog-apps-outline-(?:0(?:69|7[0-9]|80|87|88|9[0-9])|10[0-2]|10[6-9]|11[01])$/.test(referenceId)){
+    if(typeof referenceId==='string'&&/^sensor-analog-apps-outline-(?:0(?:69|7[0-9]|80|87|88|9[0-9])|10[0-2]|10[6-9]|11[0145])$/.test(referenceId)){
       clear(project);
       return {blocked:true,stable:false,shortCircuit:false,oscillating:false,timed:false,damaged:[],nativeModel:'analog-sensor-reference-only',physicalAcceptance:false,reason:'reference-only'};
     }
@@ -770,12 +770,12 @@
     const proximityMode=Sensors.proximityMode(project);
     if(proximityMode){
       const sid=['relay','ultrasonic-relay'].includes(proximityMode)?'s1':'s',sensor=project.components.find(c=>c.id===sid);
-      const optical={'sensor-analog-apps-outline-103':['photoeye','diffuse'],'sensor-analog-apps-outline-060':['sensor-through-beam','barrier'],'sensor-analog-apps-outline-049':['sensor-diffuse','diffuse'],'sensor-analog-apps-outline-084':['sensor-through-beam','barrier'],'sensor-analog-apps-outline-131':['sensor-retroreflective','retro'],'sensor-analog-apps-outline-067':['sensor-fiber','fiber']}[project.tutorialLesson.id];
-      const fixedType={'sensor-analog-apps-outline-103':'photoeye','sensor-analog-apps-outline-104':'sensor-hall','sensor-analog-apps-outline-086':'proximity','sensor-analog-apps-outline-089':'ultrasonic-switch'}[project.tutorialLesson.id];
+      const optical={'sensor-analog-apps-outline-113':['sensor-through-beam','barrier'],'sensor-analog-apps-outline-103':['photoeye','diffuse'],'sensor-analog-apps-outline-060':['sensor-through-beam','barrier'],'sensor-analog-apps-outline-049':['sensor-diffuse','diffuse'],'sensor-analog-apps-outline-084':['sensor-through-beam','barrier'],'sensor-analog-apps-outline-131':['sensor-retroreflective','retro'],'sensor-analog-apps-outline-067':['sensor-fiber','fiber']}[project.tutorialLesson.id];
+      const fixedType={'sensor-analog-apps-outline-112':'sensor-hall','sensor-analog-apps-outline-113':'sensor-through-beam','sensor-analog-apps-outline-103':'photoeye','sensor-analog-apps-outline-104':'sensor-hall','sensor-analog-apps-outline-086':'proximity','sensor-analog-apps-outline-089':'ultrasonic-switch'}[project.tutorialLesson.id];
       if(fixedType&&(!sensor||sensor.typeId!==fixedType||(sensor.sensorOutput&&sensor.sensorOutput!=='PNP')||Object.values(sensor.contactModes||{}).some(mode=>mode!=='NO'))){
         clear(project);return {blocked:true,stable:false,shortCircuit:false,oscillating:false,timed:false,damaged:[],reason:'sensor-lesson-net-or-source',physicalAcceptance:false};
       }
-      if(['sensor-analog-apps-outline-103','sensor-analog-apps-outline-104'].includes(referenceId)){
+      if(['sensor-analog-apps-outline-103','sensor-analog-apps-outline-104','sensor-analog-apps-outline-112','sensor-analog-apps-outline-113'].includes(referenceId)){
         const contact=project.components.find(c=>c.id==='ka1');
         if((sensor.outputType&&sensor.outputType!=='PNP')||contact?.typeId!=='contact-no'||Object.values(contact.contactModes||{}).some(mode=>mode!=='NO')){
           clear(project);return {blocked:true,stable:false,shortCircuit:false,oscillating:false,timed:false,damaged:[],reason:'sensor-lesson-net-or-source',physicalAcceptance:false};
