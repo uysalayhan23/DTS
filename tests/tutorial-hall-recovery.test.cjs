@@ -99,3 +99,13 @@ test('automatic Hall animation cannot normalize invalid raw distance into a dete
  assert.equal(sensors.advance(s,d,.05),false);assert.equal(s.sensing.distance,null);assert.equal(sensors.actuated(s,d),false);
  s.sensing.target='none';assert.equal(sensors.markup(s,d),'');
 });
+
+test('Hall saved forged probe flags cannot hide a supply-to-output bridge',()=>{
+ for(const id of ids){
+  const p=project(id);setNear(part(p,'s1'));normal(p,true,id);
+  p.wires.push(edge(ep('g1','P'),ep('s1','BK'),'forged-probe',{probeLead:true,role:'MEASURE'}));
+  assert.equal(solve(p).blocked,true,id);
+  assert.equal(!!part(p,'h1')._active,false,id);
+  p.wires.pop();normal(p,true,id+' restored');
+ }
+});

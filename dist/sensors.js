@@ -222,7 +222,15 @@
     const parent=new Map(),find=x=>{if(!parent.has(x))parent.set(x,x);let y=x;while(parent.get(y)!==y)y=parent.get(y);return y};
     const ep=r=>r?.j?'J/'+r.j:r?.c&&r?.p?r.c+'/'+r.p:null;
     const join=(a,b)=>{a=ep(a);b=ep(b);if(a&&b)parent.set(find(a),find(b))};
-    for(const w of project.wires||[])if((ignoreWireId===undefined||w.id!==ignoreWireId)&&!w.mechanical&&w.role!=='MECHANICAL'&&!w.probeLead)join(w.from,w.to);
+    // Saved probeLead flags are untrusted. A normal wire carrying that flag
+    // must still participate in the Hall supply/signal net checks.
+    const probeLeads=typeof module==='object'&&module.exports?require('./probe-leads.js'):root.DTSProbeLeads;
+    for(const w of project.wires||[]){
+      if(ignoreWireId!==undefined&&w.id===ignoreWireId||w.mechanical||w.role==='MECHANICAL')continue;
+      const lead=byId&&probeLeads?.info(project,byId,w);
+      if(lead?.meter&&lead?.probe)continue;
+      join(w.from,w.to);
+    }
     if(from&&to)join(from,to);
     const seen=new Map();
     for(const [i,group] of groups.entries())for(const pin of group){const r=find(pin);if(seen.has(r)&&seen.get(r)!==i)return false;seen.set(r,i);}

@@ -539,5 +539,18 @@ for(const [suffix,kind] of [['033','tc'],['034','rtd']]){
  L.lessons.splice(anchor<0?L.lessons.length:anchor+Number(suffix)-31,0,l);L.byId[id]=l;
 }
 delete L._thermalRepairSeeds;
+// Explain the two distinct current paths without modifying the Hall circuits.
+for(const suffix of ['035','037']){
+ const l=L.byId['sensor-analog-apps-outline-'+suffix];
+ if(!l||l.project?.components?.find(c=>c.id==='s1')?.typeId!=='sensor-hall')throw Error('Hall lesson baseline changed '+suffix);
+ const steps=[
+  'Tahmin et: mıknatıs uzaktayken K1 ve H1 nasıl davranır? Yaklaştırınca ne değişir?',
+  'Kanıt topla: mıknatısı algılama sınırının dışına ve içine taşı. BN/BU beslemesini, BK sinyalini, K1 bobinini ve H1 göstergesini karşılaştır.',
+  'Neden-sonuç kur: PNP çıkış BK üzerinden K1/A1 yolunu besler. K1/A2, 0 V dönüşüdür. K1 çekince 13–14 kapanır ve ayrı H1 yük yolu tamamlanır.',
+  'Öz değerlendirme: BK hattı koparsa hangi bilgi kaybolur? K1 çekili olduğu halde H1 sönükse 13–14 ve yük dönüşünü nasıl kontrol edersin?'
+ ];
+ l.beginnerSteps=steps;
+ l.practiceGuide={...l.practiceGuide,heading:'Hall sensöründe besleme, sinyal ve yük',steps:steps.slice()};
+}
 L._smartMotorReference=true;
 })(typeof window==='undefined'?globalThis:window);
