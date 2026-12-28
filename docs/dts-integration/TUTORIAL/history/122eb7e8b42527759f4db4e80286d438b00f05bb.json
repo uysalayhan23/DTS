@@ -1,0 +1,148 @@
+{
+  "schemaVersion": 1,
+  "line": "TUTORIAL",
+  "candidate": "122eb7e8b42527759f4db4e80286d438b00f05bb",
+  "tree": "3882c27f7314f9e3b4287e7affa999156384fa7d",
+  "parent": "01efe3eb263d1c8ca091e19769e86215c37c10c9",
+  "baseTree": "9875f9e92d366746063e840c8a1bd9c911682c29",
+  "previousCandidate": "af15cd043203123afb4c9939f166a331baa2c45d",
+  "status": "BAGLANTI_VAR_KABUL_ACIK",
+  "acceptanceStatus": "REVIEW",
+  "summary": "Sensor outlines 076–080 distance, laser, ultrasonic, analog level and reed float reference material corrections, inquiry and exact native reference-only guard; B6 and 081–084 unchanged",
+  "featureIds": [
+    "sensor-analog-apps-outline-076",
+    "sensor-analog-apps-outline-077",
+    "sensor-analog-apps-outline-078",
+    "sensor-analog-apps-outline-079",
+    "sensor-analog-apps-outline-080"
+  ],
+  "entry": {
+    "module": "Öğretici Modu",
+    "navigation": "Existing lesson list",
+    "return": "Existing tutorial return path"
+  },
+  "changedPaths": [
+    {
+      "path": "dist/index.html",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "26c1be69b495e31c9fdf5520409d82af4ebad10f"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "36cc8ddfaba4292062b04a175bf1d191af8b928f"
+      }
+    },
+    {
+      "path": "dist/simulation.js",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "624d4cc96639bbc52159d484cab79d9580193266"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "8b2f45a7b21414c9e52f40af92f46bb15664fb68"
+      }
+    },
+    {
+      "path": "dist/tutorial-bootstrap.js",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "e7fb8988840cb8ccd8a661569cb58a8fc13151e5"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d944e98e9c08afaec47fea6c319b0cefd413db99"
+      }
+    },
+    {
+      "path": "dist/tutorial-installation-smart-motor.js",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "e3714a0847c44838054809ef41d125eaef9e29bc"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "00c0e76581b8d8c54da061fdadb37beb972470e1"
+      }
+    },
+    {
+      "path": "dist/tutorial-mode.js",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "b2716759a21afd6c430beaaeba7c5be48e0d6aa9"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "867fd7fc0cdb201f755c48b20a736cf49d31afd3"
+      }
+    },
+    {
+      "path": "tests/tutorial-distance-level-reference.test.cjs",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "f422b4ad2575b3c394cb0b02ef5a92d8ca6d005e"
+      }
+    }
+  ],
+  "deletedPaths": [],
+  "offline": true,
+  "storage": {
+    "schemaChanged": false,
+    "migration": false
+  },
+  "dependencies": {
+    "externalRuntime": false,
+    "cacheRevisionsUpdated": true,
+    "dashboardChanges": false
+  },
+  "evidence": {
+    "tests": {
+      "passed": 353,
+      "failed": 0,
+      "command": "taskset -c 0-3 node scripts/run-tests.cjs"
+    },
+    "targeted": {
+      "passed": 71,
+      "failed": 0,
+      "command": "node --test tests/tutorial-distance-level-reference.test.cjs tests/tutorial-sensor-analog-reference.test.cjs tests/tutorial-proximity-recovery.test.cjs tests/tutorial-hall-recovery.test.cjs tests/tutorial-optical-recovery.test.cjs tests/b6-dt50.test.cjs",
+      "beforeFix": "8 failing reference tests reproduced on baseline; 9 new tests and 62 adjacent pass after fix",
+      "nativeReferenceCases": "5 real reference projects and 10 stale motor projects blocked, ordinary motor and wired 081–084 unaffected",
+      "analogFixture": "Existing catalog models tested on independent copied test fixture: 4/12/20 mA at 0/50/100%, 1/3/5 V on 250Ω, voltage helper 0/5/10 V, open series path, no supply, reversed supply, restored current",
+      "b6": "8/8 existing B6 tests pass; approval PNG, library, sensor model and B6 example unchanged"
+    },
+    "check": true,
+    "qualityGates": true,
+    "acceptanceGate": true,
+    "package": {
+      "files": 850,
+      "sha256": "dfbbe3262bd0a70737e164708e79f59582b2efd23feef469c023575dbd4a6bbd",
+      "crc": "passed",
+      "extractedFileHashes": "passed"
+    },
+    "windowsEdge": {
+      "status": "NOT_RUN"
+    },
+    "review": {
+      "sourceAudit": "Three read-only experts (distance, level, native reference & adjacent B6); root test-first scoped repair and full regression"
+    }
+  },
+  "open": [
+    "Windows/Edge and physical acceptance remain REVIEW.",
+    "076–080 remain no-wire reference cards. No new lab or physical calibration. 078 analog educational adapter is not U1KT003 manufacturer analog specification; 080 generic float and reed pieces are conceptual, not a simulated integrated magnetic float mechanism.",
+    "Required central registries and other line latest records absent from verified repository tree; no unrelated metadata fabricated."
+  ],
+  "next": "Audit 085–090 (NTC comparator, sensor series/parallel, temperature/light, ultrasonic buzzer and transducer), preserve validated 081–084 and B6."
+}
