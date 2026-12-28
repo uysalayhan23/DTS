@@ -1,0 +1,154 @@
+{
+  "schemaVersion": 1,
+  "line": "TUTORIAL",
+  "candidate": "b149928b80f21d8ed1eb39c89d571f72c19e9af1",
+  "tree": "bd30cce8a9d2630ea942e1147a004e0159a6c7b9",
+  "parent": "cfa584c94be5695ce26419fc502639a6c2b7aba1",
+  "baseTree": "fc611344add2decedf5a8a96b54d3a309dd24cbb",
+  "previousCandidate": "9f8f6fd9815bbda3b9ebc49a414e49ee875bac3e",
+  "status": "BAGLANTI_VAR_KABUL_ACIK",
+  "acceptanceStatus": "REVIEW",
+  "summary": "Sensor outlines 091–100: topic-specific concepts, SI quantities, conversion, selection and classification; exact native stale-circuit guard, preserved unwired quiz topology and four-step inquiry",
+  "featureIds": [
+    "sensor-analog-apps-outline-091",
+    "sensor-analog-apps-outline-092",
+    "sensor-analog-apps-outline-093",
+    "sensor-analog-apps-outline-094",
+    "sensor-analog-apps-outline-095",
+    "sensor-analog-apps-outline-096",
+    "sensor-analog-apps-outline-097",
+    "sensor-analog-apps-outline-098",
+    "sensor-analog-apps-outline-099",
+    "sensor-analog-apps-outline-100"
+  ],
+  "entry": {
+    "module": "Öğretici Modu",
+    "navigation": "Existing lesson list",
+    "return": "Existing tutorial return path"
+  },
+  "changedPaths": [
+    {
+      "path": "dist/index.html",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "47632bb55c7e620e9185c32debe28b67c5b5b19d"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "c4901457756d966e5bf552ecb8fd560e545023e7"
+      }
+    },
+    {
+      "path": "dist/simulation.js",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "93a704b6fe23a4c98c6c99526347de4870cee35e"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "eecdb6b91dd9f9af19c414bdcca81e8cd9674760"
+      }
+    },
+    {
+      "path": "dist/tutorial-bootstrap.js",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "46b933155557ff88439dcd7be508574359e12384"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "9d32f76019b1f8a70c1107190426ffb4bde867c8"
+      }
+    },
+    {
+      "path": "dist/tutorial-installation-smart-motor.js",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "7aa984ccf4b4684f9059e8ba69b884e7e7e37361"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "a0451e4465fa61eee4b8e6704ee8cbf28d19bb64"
+      }
+    },
+    {
+      "path": "dist/tutorial-mode.js",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d23d2090db3f9ca9af4825e8d6b6de3e9720062d"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "3ff818393d3aef0ce757c8bd35705afe9e4bbb6f"
+      }
+    },
+    {
+      "path": "tests/tutorial-sensor-091-100.test.cjs",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "8fdd866e077a2cd36cbb45723f3c17488c8f84f2"
+      }
+    }
+  ],
+  "deletedPaths": [],
+  "offline": true,
+  "storage": {
+    "schemaChanged": false,
+    "migration": false
+  },
+  "dependencies": {
+    "externalRuntime": false,
+    "cacheRevisionsUpdated": true,
+    "dashboardChanges": false
+  },
+  "evidence": {
+    "tests": {
+      "passed": 382,
+      "failed": 0,
+      "command": "taskset -c 0-3 node scripts/run-tests.cjs",
+      "durationMs": 121299.013015
+    },
+    "targeted": {
+      "passed": 22,
+      "failed": 0,
+      "command": "node --test tests/tutorial-sensor-091-100.test.cjs",
+      "beforeFix": "21/22 fail, 1 pass on exact baseline; after topic/native source fix, layout test found two load-cell slot overlaps; final 22/22 pass",
+      "native": "10 canonical reference cards and 20 previously energized 089 stale projects (both saved flags) blocked and cleared; ordinary graph and original 089 operate; exact neighboring ID patterns do not block",
+      "pedagogy": "10 distinct topic questions, evidence steps and explanations; actual catalog material and pin groups, real mode.open and rejected wiring, scene IDs and unwired graph retained; 093/098 corrected logical scene overlap",
+      "b6": "Existing eight B6 tests included in 382-test regression; B6 image, project, material definitions and target settings unchanged"
+    },
+    "check": true,
+    "qualityGates": true,
+    "acceptanceGate": true,
+    "package": {
+      "files": 850,
+      "sha256": "9249693a8c4cd8c0414f61e7d0a057ed1882ffc5465d983ebf828d3251f38014",
+      "crc": "passed",
+      "extractedFileHashes": "passed"
+    },
+    "windowsEdge": {
+      "status": "NOT_RUN"
+    },
+    "review": {
+      "sourceAudit": "Independent read-only 091–095, 096–100 and native/UI risk audits; root test-first repair, cross-check of final patch, exact tree, persisted complete regression and candidate remote blob verification"
+    }
+  },
+  "open": [
+    "Windows/Edge and physical acceptance remain REVIEW.",
+    "091–100 intentionally remain reference-only cards: example calculations and models are not live measurements or manufacturer calibration; 097 is a conceptual comparison rather than proved historical chronology.",
+    "Central registries and other five line latest records remain absent in the live tree; no invented metadata or unrelated changes."
+  ],
+  "next": "Audit sensor outlines 101–105 (sensor characteristics, selection criteria, energy conversion, automotive sensor applications, temperature measurement selection). Preserve prior B6 and reference-only/live graph distinction."
+}
