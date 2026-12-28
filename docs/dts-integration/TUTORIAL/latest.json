@@ -1,17 +1,17 @@
 {
   "schemaVersion": 1,
   "line": "TUTORIAL",
-  "candidate": "620b708d7f2828d6b5e231c1bbb07a3c3e3793d0",
-  "tree": "ca4ed4ea39f3b052ad62ae81b60d91e13f321861",
+  "candidate": "e8e5abcf20c9e92906fe33d3d93fb18c6c95efab",
+  "tree": "5b07ca1a2036f3441cbdeea5627aee1a178d43cd",
   "status": "BAGLANTI_VAR_KABUL_ACIK",
   "acceptanceStatus": "REVIEW",
-  "history": "docs/dts-integration/TUTORIAL/history/620b708d7f2828d6b5e231c1bbb07a3c3e3793d0.json",
+  "history": "docs/dts-integration/TUTORIAL/history/e8e5abcf20c9e92906fe33d3d93fb18c6c95efab.json",
   "sourceIntegration": {
-    "scope": "7 source/test paths, 294/294 regression, 13/13 targeted",
+    "scope": "7 source/test paths, 298/298 regression, 17 distinct targeted checks",
     "windowsEdgeSmoke": {
       "status": "NOT_RUN",
       "fullVisualAndPhysicalAcceptance": false
     },
-    "remaining": "Windows/Edge visual and physical PTC/LM358/IRF540N acceptance remain REVIEW. Original lamp circuit leaves unused LM358 B pins unconnected. The virtual lamp is not a hardware fail-safe. Four central registries, five other-line latest records, and two coordination documents returned 404 UNKNOWN."
+    "remaining": "Windows/Edge visual and physical PTC/LM358 acceptance NOT_RUN / REVIEW. The dual comparator is not a functional safety device; opened R6 return can keep B HIGH. The fault action solves a transient clone and does not change authored teaching wiring. Four central registries, five other-line latest records, and two coordination documents returned 404 UNKNOWN."
   }
 }

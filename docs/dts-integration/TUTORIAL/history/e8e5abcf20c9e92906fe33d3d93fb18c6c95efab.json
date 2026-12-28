@@ -1,0 +1,179 @@
+{
+  "schemaVersion": 1,
+  "line": "TUTORIAL",
+  "candidate": "e8e5abcf20c9e92906fe33d3d93fb18c6c95efab",
+  "tree": "5b07ca1a2036f3441cbdeea5627aee1a178d43cd",
+  "status": "BAGLANTI_VAR_KABUL_ACIK",
+  "acceptanceStatus": "REVIEW",
+  "parent": "7f76178fb49c1495e6a27d184d7e57664a268d89",
+  "baseTree": "d44dc4d4cac3ec7fc28a0afd184a797dc51d21e8",
+  "previousCandidate": "620b708d7f2828d6b5e231c1bbb07a3c3e3793d0",
+  "summary": "Repair independently wired PTC dual comparator 032. Reject false sensor/reference bridges and counterfeit probe connections, report both native comparator channels and valid signed DCV readings, and run a protected-copy upper-feed-open experiment. Preserve the 13-component/21-wire graph.",
+  "changedPaths": [
+    {
+      "path": "dist/conductors.js",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "b54d7531785c5e8c5fd072a3c11aa5efd2e41d0e"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "aa03c10a19b277e939882f52d552fee943c2ae8d"
+      }
+    },
+    {
+      "path": "dist/current-model.js",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "60d7722258645f3e4df753f7f505204f4af75901"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "a971623e01591dce2c1babcf9050acdb6d39f42b"
+      }
+    },
+    {
+      "path": "dist/sensors.js",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "11405e81a76455b3ef93fd1c9c278279d4c212ac"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "db63eb6a3b1ec3f2639930d3f62d27867d01e1f2"
+      }
+    },
+    {
+      "path": "dist/simulation.js",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d46c1c10dfbb8dbeff601801700c243fad0d82e2"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "a7aa1a43c82849b5cca65ff0c07ea5fbc28ac32b"
+      }
+    },
+    {
+      "path": "dist/tutorial-installation-smart-motor.js",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d752e932fd3757dc616498bac19d0446fd91811b"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "964a052e28a293b5569f1b3c82794c812ae3878b"
+      }
+    },
+    {
+      "path": "dist/tutorial-mode.js",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "de58345de21ecdce47af94d70b3072e82c5cfa32"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "c6e1c8f653913acd915d2fa9ba56226b13ebf14c"
+      }
+    },
+    {
+      "path": "tests/tutorial-ldr-recovery.test.cjs",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "5a26d919063d9173628292b8d73c83a3f6384158"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "1f1d97b7a79059742a194f21ab0efbeaa1ee6ebf"
+      }
+    }
+  ],
+  "deletedPaths": [],
+  "featureIds": [
+    "sensor-analog-apps-outline-032"
+  ],
+  "entry": "Öğretici Modu > 21. TEMRİN PTC’li Sıcaklıkta Çalışan Devre Uygulaması",
+  "back": "Konu listesine dön",
+  "category": "TUTORIAL",
+  "dashboardChanges": [],
+  "storage": {
+    "schemaChanged": false,
+    "migration": false
+  },
+  "offline": true,
+  "dependencies": [
+    "dist/conductors.js",
+    "dist/current-model.js",
+    "dist/sensors.js",
+    "dist/simulation.js",
+    "dist/tutorial-installation-smart-motor.js",
+    "dist/tutorial-mode.js"
+  ],
+  "evidence": {
+    "team": {
+      "lead": "PTC native audit",
+      "cross": "pedagogy and UI audit",
+      "test": "MQ-12 test-first; baseline 1 passed / 2 failed",
+      "continuity": "MQ-13 staged seven source/test paths and exact tree cross-check; no blocking issue"
+    },
+    "authoredGraphSha256": "c4fe55071fe86f359a2d8153f2c755b405494c437278b7c7087265923d117c4a",
+    "tests": {
+      "command": "taskset -c 0-3 node scripts/run-tests.cjs",
+      "passed": 298,
+      "failed": 0,
+      "durationMs": 89696.81619
+    },
+    "targeted": {
+      "command": "node --test tests/tutorial-ldr-recovery.test.cjs; node --test --test-name-pattern='PTC dual' tests/tutorial-ldr-recovery.test.cjs",
+      "passed": 17,
+      "failed": 0,
+      "notes": "16/16 then 4/4 with 3 overlapping cases; 17 distinct; full regression includes all 17.",
+      "scenarios": "Real card open, 35/65/35 C B 0.02/21.45/0.02 V; open upper feed while A remains ~21.99 V; reject distinct nets, forged MEASURE, fake socket and junction bridges; legal real probes; reverse and disconnected DCV, source off, U1 return open, restore feed, R6 return fault HIGH, transient demonstration without original wire/temperature mutation, age-14 inquiry and quiz."
+    },
+    "check": {
+      "passed": true,
+      "syntaxFiles": 448,
+      "localDependencies": 171,
+      "libraryDefinitions": 749,
+      "protectedProjects": 76
+    },
+    "qualityGates": {
+      "passed": true
+    },
+    "acceptanceGate": {
+      "passed": true,
+      "complete": 0,
+      "historical": "77/1686"
+    },
+    "package": {
+      "version": "1.19.20",
+      "files": 850,
+      "bytes": 95498199,
+      "sha256": "ffd0136afd914c8b9cc5944b37b4720f251128e6f16822b8c0eb5550122a6425",
+      "crc": "passed",
+      "extractedFileHashes": "passed"
+    },
+    "windowsEdge": {
+      "status": "NOT_RUN"
+    }
+  },
+  "open": [
+    "Windows/Edge visual and physical PTC/LM358 acceptance NOT_RUN / REVIEW. The dual comparator is not a functional safety device; opened R6 return can keep B HIGH. The fault action solves a transient clone and does not change authored teaching wiring.",
+    "Four central registries, five other-line latest records, and two coordination documents returned 404 UNKNOWN."
+  ],
+  "next": "Verify why separate thermocouple outline-033 and two-wire PT100 outline-034 are absent from the loaded current lesson list despite archived batch-N definitions; preserve intentional duplicate retirement and only restore genuine missing instructional content. Audit temperature sweep, signed/open measurement, series current, polarity and source isolation."
+}
