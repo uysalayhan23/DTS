@@ -1,0 +1,163 @@
+{
+  "schemaVersion": 1,
+  "line": "TUTORIAL",
+  "candidate": "aef4227ea504c7a5e2991200d96cc7ac8b208722",
+  "tree": "d2036e550453d8be8d01c36ba6fe37d4b9b0eaf1",
+  "parent": "9d6db7308fc879448a3f2d099543d7b6becfbc85",
+  "baseTree": "513597d368a40b97f641ccdb714e0debfa32933e",
+  "previousCandidate": "b149928b80f21d8ed1eb39c89d571f72c19e9af1",
+  "status": "BAGLANTI_VAR_KABUL_ACIK",
+  "acceptanceStatus": "REVIEW",
+  "summary": "Sensor outlines 101–105: topic-specific characteristics/selection references, actual optical and Hall native relay practices, restored NTC/PTC voltage divider measurement; B125/B126 models preserved",
+  "featureIds": [
+    "sensor-analog-apps-outline-101",
+    "sensor-analog-apps-outline-102",
+    "sensor-analog-apps-outline-103",
+    "sensor-analog-apps-outline-104",
+    "sensor-analog-apps-outline-105"
+  ],
+  "entry": {
+    "module": "Öğretici Modu",
+    "navigation": "Existing lesson list",
+    "return": "Existing tutorial return path"
+  },
+  "changedPaths": [
+    {
+      "path": "dist/index.html",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "c4901457756d966e5bf552ecb8fd560e545023e7"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "661023cfedc579387e250db3857234aeb00aac5c"
+      }
+    },
+    {
+      "path": "dist/sensors.js",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "926b1d382f74c49c7d7071c6f6daea134ae88b6a"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d791a1bf69862e556e54d1704bc1bcb34b26ce8b"
+      }
+    },
+    {
+      "path": "dist/simulation.js",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "eecdb6b91dd9f9af19c414bdcca81e8cd9674760"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "5cba31a6c5b9a7208ba3c368c135a3388079d288"
+      }
+    },
+    {
+      "path": "dist/tutorial-bootstrap.js",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "9d32f76019b1f8a70c1107190426ffb4bde867c8"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "3d715245ede3610c4308586de56afdac78a4946a"
+      }
+    },
+    {
+      "path": "dist/tutorial-installation-smart-motor.js",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "a0451e4465fa61eee4b8e6704ee8cbf28d19bb64"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "20a8c63e219a0002fab58d55cdb2b18f4f45e717"
+      }
+    },
+    {
+      "path": "dist/tutorial-mode.js",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "3ff818393d3aef0ce757c8bd35705afe9e4bbb6f"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "568a966f964034a027d7d33e2dfae0ca69e82d02"
+      }
+    },
+    {
+      "path": "tests/tutorial-sensor-101-105.test.cjs",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "54d40f51ec4f97a44f740472663a4649c9183995"
+      }
+    }
+  ],
+  "deletedPaths": [],
+  "offline": true,
+  "storage": {
+    "schemaChanged": false,
+    "migration": false
+  },
+  "dependencies": {
+    "externalRuntime": false,
+    "cacheRevisionsUpdated": true,
+    "dashboardChanges": false
+  },
+  "evidence": {
+    "tests": {
+      "passed": 388,
+      "failed": 0,
+      "command": "taskset -c 0-3 node scripts/run-tests.cjs",
+      "durationMs": 122583.19582
+    },
+    "targeted": {
+      "passed": 6,
+      "failed": 0,
+      "command": "node --test tests/tutorial-sensor-101-105.test.cjs",
+      "beforeFix": "0/6 pass on exact live baseline; fix 6/6; combined 085–105 35/35",
+      "native": "101/102 stale live 089 both reference flags blocked; 103 optical and 104 Hall near/far/absent/incompatible/malformed target, open BN/BU/BK, zero/off source, load open, reversed source, wrong PNP/NO/type and forged bridge negatives; 105 two 10k independent branches 25/60/25°C ~11.99→4.78→11.99 V and ~2.18→4.64→2.18 V, open meter/readout, open branch, off/zero supply, malformed temperature, stale relay and bridged nodes. 103/104 wire graph retained, native component types corrected; 105 replaces unrelated proximity graph with intended NTC/PTC graph.",
+      "pedagogy": "Five different four-step inquiry cards and actual opening/rebuild check. B125/B126 observe scenarios, prior/frozen inspection and new exact canonical inspection preserved; ideal models distinguished from native evidence.",
+      "prior": "All previous regression including B6, Hall and earlier analog lessons passed, no catalog/asset changes."
+    },
+    "check": true,
+    "qualityGates": true,
+    "acceptanceGate": true,
+    "package": {
+      "files": 850,
+      "sha256": "1294e9b0fc36826aef97fbcb4653fd38e290100a9f605c136299591f3db69d49",
+      "crc": "passed",
+      "extractedFileHashes": "passed"
+    },
+    "windowsEdge": {
+      "status": "NOT_RUN"
+    },
+    "review": {
+      "sourceAudit": "Independent concept, native topology and MQ12/MQ13 read-only audits. Root test-first source recovery and combined full regression; candidate 7/7 remote blob readback confirmed."
+    }
+  },
+  "open": [
+    "Windows/Edge and physical/manufacturer acceptance remain REVIEW; automotive model is not ECU or RPM measurement; 103 is digital optical threshold not analog calibration; 105 ideal thermistor models are not calibrated physical sensors.",
+    "101/102 remain unwired reference cards.",
+    "103/104 preserve seven wire endpoints but correct unrelated sensor types; 105 intentionally changes erroneous five-component relay topology to seven-component ten-wire thermal practice; stale wrong graph blocked, reopen canonical lesson.",
+    "Central registries and other five line latest records absent; no invented metadata or unrelated changes."
+  ],
+  "next": "Audit 106–111 sensor working principles, sensory organ analogy, output signal formation by voltage, capacitance and magnetism; preserve 101–105 and protocol, repeat proof and readback."
+}
