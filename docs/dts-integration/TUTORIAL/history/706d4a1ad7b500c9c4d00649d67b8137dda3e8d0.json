@@ -1,0 +1,150 @@
+{
+  "schemaVersion": 1,
+  "line": "TUTORIAL",
+  "candidate": "706d4a1ad7b500c9c4d00649d67b8137dda3e8d0",
+  "tree": "29cb46c9d362027f77edc51039b42da3adf4a054",
+  "parent": "68dbdfa1e6b4e827ab639fa495cc63230e87b09b",
+  "baseTree": "dedd7afb0245e28a0df8a0579cd3024d146f2a26",
+  "previousCandidate": "aef4227ea504c7a5e2991200d96cc7ac8b208722",
+  "status": "BAGLANTI_VAR_KABUL_ACIK",
+  "acceptanceStatus": "REVIEW",
+  "summary": "Sensor outlines 106–111: working principles, sensory organ comparison, output formation, voltage, capacitance and magnetic effect reference cards; exact stale native reference blockade and four-stage inquiry",
+  "featureIds": [
+    "sensor-analog-apps-outline-106",
+    "sensor-analog-apps-outline-107",
+    "sensor-analog-apps-outline-108",
+    "sensor-analog-apps-outline-109",
+    "sensor-analog-apps-outline-110",
+    "sensor-analog-apps-outline-111"
+  ],
+  "entry": {
+    "module": "Öğretici Modu",
+    "navigation": "Existing lesson list",
+    "return": "Existing tutorial return path"
+  },
+  "changedPaths": [
+    {
+      "path": "dist/index.html",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "661023cfedc579387e250db3857234aeb00aac5c"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "515aed5353f99b55ee7bd828b881da974cf74e6f"
+      }
+    },
+    {
+      "path": "dist/simulation.js",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "5cba31a6c5b9a7208ba3c368c135a3388079d288"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d3f7947d5c11c8719310c782b57f0bd783f2cbab"
+      }
+    },
+    {
+      "path": "dist/tutorial-bootstrap.js",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "3d715245ede3610c4308586de56afdac78a4946a"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d06006c6f191583330c71c7af5b1d87f63393168"
+      }
+    },
+    {
+      "path": "dist/tutorial-installation-smart-motor.js",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "20a8c63e219a0002fab58d55cdb2b18f4f45e717"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d7a52782a767c6029b17432bc6efe21c70e659f2"
+      }
+    },
+    {
+      "path": "dist/tutorial-mode.js",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "568a966f964034a027d7d33e2dfae0ca69e82d02"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "e0b6bd8e914252759c627cfac8c645617844364a"
+      }
+    },
+    {
+      "path": "tests/tutorial-sensor-106-111.test.cjs",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "767a09294baf01a9fff8d7292e92e075f9d4e290"
+      }
+    }
+  ],
+  "deletedPaths": [],
+  "offline": true,
+  "storage": {
+    "schemaChanged": false,
+    "migration": false
+  },
+  "dependencies": {
+    "externalRuntime": false,
+    "cacheRevisionsUpdated": true,
+    "dashboardChanges": false
+  },
+  "evidence": {
+    "tests": {
+      "passed": 402,
+      "failed": 0,
+      "command": "taskset -c 0-3 node scripts/run-tests.cjs",
+      "durationMs": 128867.976631
+    },
+    "targeted": {
+      "passed": 14,
+      "failed": 0,
+      "command": "node --test tests/tutorial-sensor-106-111.test.cjs",
+      "beforeFix": "1/14 pass, 13/14 fail on exact live baseline; final 14/14; 085–111 combined 49/49",
+      "native": "Six canonical reference cards and twelve stale formerly energized 089 graphs (both saved flags) blocked and cleared. Normal 089, 103, 104, 105 and 112 operate; unrelated near-match IDs not caught. No graph changes in reference projects.",
+      "pedagogy": "Six distinct topic cards, catalogue pins and scene slots, actual mode.open and rejected guided wiring, four inquiry stages. 106 retained material kinds; 107–111 topic material correction. No native measurement or manufacturer calibration claimed.",
+      "prior": "Full 402-test regression includes previous B6, Hall, 103–105 and analog lessons; no catalogue or assets edited."
+    },
+    "check": true,
+    "qualityGates": true,
+    "acceptanceGate": true,
+    "package": {
+      "files": 850,
+      "sha256": "7c9c6f4214bdaa1493f18916d14b278bd7c1ee3be5a89e749fb538fd19b4b5c4",
+      "crc": "passed",
+      "extractedFileHashes": "passed"
+    },
+    "windowsEdge": {
+      "status": "NOT_RUN"
+    },
+    "review": {
+      "sourceAudit": "Read-only independent 106–108 concept, 109–111 technical, MQ12/MQ13 native/repo audits; independent post-fix review no material flaw. Root test-first repair, full regression, and candidate 6/6 remote blob readback."
+    }
+  },
+  "open": [
+    "Windows/Edge and physical/manufacturer acceptance remain REVIEW.",
+    "106–111 are reference-only cards; ideal examples (4–20 mA, potentiometer, capacitance, count, induction) are not live measurements or calibrated product values.",
+    "Central registries and other five line latest records absent; no invented metadata or unrelated changes."
+  ],
+  "next": "Audit 112–115 Hall and optical sensor practices and sensor/transducer working-principle assessment; preserve 106–111 and protocol, repeat proof and readback."
+}
