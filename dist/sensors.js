@@ -161,6 +161,7 @@
   }
   const ldrMode=project=>{
     const id=project?.tutorialLesson?.id;
+    if(id==='sensor-analog-apps-outline-055')return 'ntc-compare';
     if(id==='sensor-analog-apps-src-02')return 'ptc-lamp';
     if(id==='sensor-analog-apps-outline-032')return 'ptc-dual';
     if(['sensor-analog-apps-src-01','sensor-analog-apps-outline-031','sensor-analog-apps-outline-085'].includes(id))return 'ntc-lamp';
@@ -183,6 +184,10 @@
        ['s1/2','r1/1','u1/2'],['r2/2','r3/1','u1/3'],['u1/1','rg/1'],['rg/2','rp/1','q1/G'],['h1/X2','q1/D']]:
       [['g1/P','s1/1','r2/1','u1/8'],['g1/M','r1/2','r3/2','u1/4','u1/5'],
        ['s1/2','r1/1','u1/3'],['r2/2','r3/1','u1/2'],['u1/1'],['u1/7','u1/6']];
+    if(mode==='ntc-compare'){
+      groups[0].push('rb/1');
+      groups[3].push('rb/2');
+    }
     const parent=new Map(),find=x=>{if(!parent.has(x))parent.set(x,x);let y=x;while(parent.get(y)!==y)y=parent.get(y);return y};
     const ep=r=>r?.j?'J/'+r.j:r?.c&&r?.p?r.c+'/'+r.p:null;
     const join=(a,b)=>{a=ep(a);b=ep(b);if(a&&b)parent.set(find(a),find(b))};

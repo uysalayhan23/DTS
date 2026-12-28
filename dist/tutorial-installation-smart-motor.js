@@ -585,5 +585,25 @@ for(const [suffix,question,options,why,clarify] of [
  l.quiz={question,options,answer:0,why};
  l.explanation=l.explanation.replace('Buton ve yardımcı kontaklar kumanda yolunu açıp kapatır; bobin enerjilenince ilişkili kontak davranışı değişir.','K1 bobini çekince 13–14 NO kontağı ayrı H1 yük yolunu tamamlar.')+' '+clarify;
 }
+// NTC comparator: distinguish the sensing divider, reference bias and probe evidence.
+{
+ const l=L.byId['sensor-analog-apps-outline-055'],p=l?.project;
+ if(l?.kind!=='wiring'||p?.components.find(c=>c.id==='s1')?.typeId!=='sensor-ntc'||
+    p.components.find(c=>c.id==='rb')?.resistance!==100000||
+    !p.wires.some(w=>w.from.c==='r2'&&w.from.p==='2'&&w.to.c==='u1'&&w.to.p==='2'))
+  throw Error('NTC karşılaştırıcı kaynak tabanı değişti');
+ const steps=[
+  'Tahmin et: 15 °C’den 35 °C’ye çıkınca NTC direnci azalır. Üst kol NTC ise U1/3 gerilimi ve U1/1 çıkışı nasıl değişir?',
+  'Kanıt topla: Sıcaklık düğmeleriyle 15 → 25 → 35 → 15 °C seç. V1 DCV kırmızı probu U1/1, siyah probu G1/M üzerinde tut. U1/3 ve U1/2 gerilimlerini aynı 0 V’a göre ayrı ölç.',
+  'Neden-sonuç kur: NTC üst kolun direnci azalınca U1/3 yükselir. U1/3, U1/2’yi geçince çıkış yükselir. Sanal deneyde yalnız R2/2 → U1/2 telini ayır. RB hâlâ bağlıysa IN− yukarı çekilir; çıkışı yeniden ölç ve teli geri bağla.',
+  'Öz değerlendirme: Probları ters çevirince işaret neden değişir? RB de kopuksa aynı düşük çıkış sonucunu garanti edebilir misin? Bu sanal deneyi gerçek sensör kalibrasyonundan ayır.'
+ ];
+ l.beginnerSteps=steps;
+ l.practiceGuide={...l.practiceGuide,steps:steps.slice(),physicalTestAccepted:false};
+ l.quiz={question:'Yalnız R2/2 → U1/2 teli açık ve RB bağlıyken 35 °C’de çıkış neden düşer?',
+  options:['RB, IN− gerilimini yükseltir ve IN+ bunun altında kalır.','NTC kendi başına 24 V üretir.','Her kopuk tel çıkışı mutlaka düşürür.'],
+  answer:0,why:'Bu sonuç yalnız belirtilen bağlantı ve sanal model için geçerlidir. Diğer kopukluklarda girişler farklı davranabilir.'};
+ l.pedagogyReview={...l.pedagogyReview,ntcReferenceInquiry:'NTC-REFERENCE-OPEN-V1',physicalAcceptance:false,windowsVisualAcceptance:false};
+}
 L._smartMotorReference=true;
 })(typeof window==='undefined'?globalThis:window);
