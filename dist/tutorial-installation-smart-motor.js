@@ -840,5 +840,74 @@ for(const card of [
  l.pedagogyReview={...l.pedagogyReview,componentIds:card.types.slice(),sensorConceptInquiry:'ANALOG-SENSOR-REFERENCE-V1',sourceCircuitPreserved:!replaced,physicalAcceptance:false,windowsVisualAcceptance:false,manufacturerCalibrationVerified:false};
  l.topicReview={...l.topicReview,sourceCircuitPreserved:!replaced,simulationAcceptance:false,visualAcceptance:false,referenceMaterialCorrection:replaced};
 }
+// 085–090: source-bound virtual exercises, scoped target guards, and honest reference cards.
+{
+ const l=L.byId['sensor-analog-apps-outline-085'],p=l?.project;
+ if(l?.kind!=='wiring'||p.components.length!==13||p.wires.length!==19||p.components.find(c=>c.id==='s1')?.typeId!=='sensor-ntc')throw Error('085 NTC baseline changed');
+ l.explanation='NTC sıcaklığı arttıkça direnci azalır. Üst koldaki B1 ve R1, 24 V beslemede seri gerilim bölücüdür. 15, 25 ve 35 °C’de U1/3 (IN+) yaklaşık 9,29; 12,00; 14,54 V olur. U1/2 (IN−) yaklaşık 12 V referanstır. Bu ideal modelde eşitlikte çıkış düşük kalır; 35 °C’de U1/1 yaklaşık 22 V, Q1 G–S yaklaşık 11 V ve H1 akımı yaklaşık 100 mA olur. 15 ve 25 °C’de akım yaklaşık 0 mA’dır. Ayrı yük yolu G1/P → H1 → Q1/D → Q1/S → G1/M kapanmalıdır. Yük dönüşü açıkken kapı gerilimi yüksek kalabilir ama akım sıfırdır. Bölücü veya referans eksikse karşılaştırma geçersizdir; kopukluk her zaman güvenli sönme anlamına gelmez. Sanal modelde histerezis yoktur; gerçek parça toleransı, termal gecikme, kalibrasyon ve fiziksel donanım doğrulanmamıştır.';
+ l.beginnerSteps=['Tahmin et: 15 → 25 → 35 °C için IN+ ve lamba akımının nasıl değişeceğini yaz.',
+  'Kanıt topla: 15, 25, 35 ve tekrar 15 °C seç; IN+, IN−, OUT, Q1 G–S ve H1 akımını panelden kaydet. V1 DCV kırmızı probunu sırayla U1/3, U1/2 ve U1/1’e, siyah probu G1/M’ye dokundur.',
+  'Neden-sonuç kur: 35 °C · kopuk yük deneyi düğmesine bas. Sanal kopyada Q1 G–S ve H1 akımını karşılaştır; kapı gerilimi yüksek olsa bile kapalı seri yük yolu gerekir. Özgün devre değiştirilmez.',
+  'Öz değerlendirme: Problar tersken işaret neden değişir? Giriş kopukluğunda OL değerini sıcaklık sayabilir misin? Modelin histerezis ve gerçek kalibrasyon sınırını açıkla.'];
+ l.quiz={question:'35 °C’de Q1 kapısı yaklaşık 11 V iken kopuk yük deneyinde H1 akımı neden 0 mA?',options:['H1’in seri akım yolu açık.','NTC sıcaklıkla hiç değişmez.','Kapı gerilimi lamba akımıdır.'],answer:0,why:'Kapı gerilimi MOSFET’i kumanda eder, yük akımı ise kapalı bir yol ister.'};
+ l.practiceGuide={...l.practiceGuide,steps:l.beginnerSteps.slice(),observations:['15/25/35 °C: IN+ ≈ 9,29/12,00/14,54 V; referans ≈ 12 V.','35 °C: G–S ≈ 11 V, H1 ≈ 100 mA; kopuk yük kopyasında H1 = 0 mA.','Geçersiz giriş ve açık yük farklı durumlardır.'],physicalTestAccepted:false};
+ l.pedagogyReview={...l.pedagogyReview,ntcLoadOpenInquiry:'NTC-LOCKED-COPY-V1',sourceCircuitPreserved:true,physicalAcceptance:false,windowsVisualAcceptance:false};
+}
+for(const n of ['086','089']){
+ const l=L.byId['sensor-analog-apps-outline-'+n],p=l?.project,ultra=n==='089',s=p?.components.find(c=>c.id==='s1'),h=p?.components.find(c=>c.id==='h1');
+ if(l?.kind!=='wiring'||p.components.length!==5||p.wires.length!==7||l.steps.length!==7||s?.typeId!==(ultra?'ultrasonic-switch':'proximity')||h?.typeId!==(ultra?'buzzer':'lamp-green')||!l.batch125Practice?.inspect(p).match)throw Error('Sensor relay baseline changed '+n);
+ // Preserve frozen B125 scenario and original inspection, extend it to exactly the
+ // current canonical project (only target metadata is added; terminals unchanged).
+ s.tutorialProximityTarget=true;s.state=false;
+ if(!ultra)s.sensing={target:'metal',range:4,distance:8,offset:0,face:'right',auto:false};
+ const b=l.batch125Practice,current=JSON.stringify(p),parts=JSON.stringify(p.components),inspect=q=>{const original=b.inspect(q);return {...original,match:JSON.stringify(q)===current,componentsMatch:JSON.stringify(q?.components)===parts};};
+ l.batch125Practice={...b,observe:b.observe,historicalInspect:b.inspect,inspect};
+ l.summary=ultra?'Sanal ultrasonik eşik algılaması, PNP çıkış ve röle ile ayrı buzzer akım yolunu incele.':'Tek PNP sensörle röle yolunu incele; iki ideal NO kuru kontak için seri VE ve paralel VEYA mantığını karşılaştır.';
+ l.learningGoal=l.summary;
+ l.explanation=ultra?
+ 'G1 sanal 24 V: BN pozitif besleme, BU 0 V dönüş, BK (Q1) PNP NO çıkış → K1/A1; K1/A2 → 0 V. WH (Q2) kullanılmıyor. K1/13–14 NO kontağı ayrı BZ1/1–2 yük yolunu kapatır. Sanal 30–400 mm bölgesinde hedef uygunsa çıkış etkin olabilir; 20 mm kör bölgede, 1000 mm uzakta, yanal hizalama kaybında veya hedef yokken çıkış pasiftir. Buzzer için geçerli besleme, bobin yolu ve kapalı yük yolu ayrı gereklidir. Yankının gidiş-dönüş süresinden d = c × t / 2; 340 m/s ve 2 ms için 0,34 m yaklaşık mesafe örneğidir. Bu devre analog yankı süresini ölçmez; eşik anahtarlamasını gösterir. Gerçek U1KT003 kalibrasyonu, anma değeri ve ses seviyesi kabulü değildir.':
+ 'Mevcut bağlı devrede tek endüktif PNP NO sensör var: G1/P → BN, BU → G1/M, BK → K1/A1, A2 → 0 V; ayrı K1/13–14 NO kontak yolu H1 lambasını besler. İki sensörün seri veya paralel bağlandığı canlı bir devre değildir. İki ideal potansiyelsiz NO kuru kontak için ayrı düşünce tablosu: S1/S2=00 → VE 0, VEYA 0; 01 → VE 0, VEYA 1; 10 → VE 0, VEYA 1; 11 → VE 1, VEYA 1. Seride ikisi kapanırsa tek akım yolu tamamlanır; paralelde en az bir kol kapanınca yol oluşur. Aktif elektronik sensörlerin beslemeleri ve çıkışları kuru kontak değildir; doğrudan seri/paralel bağlanması her cihaz için geçerli sayılmaz. Bu sanal 4 mm metal hedef modeli üretici kalibrasyonu değildir.';
+ l.beginnerSteps=ultra?[
+  'Tahmin et: 1000, 150, 20 mm için BK, röle ve buzzer durumları nasıl değişir?',
+  'Kanıt topla: hedefi 1000 → 150 → 20 → 1000 mm sürükle; BK, K1 ve BZ1 durumlarını kaydet. BN/BU ve 1/2 terminal çiftlerini karşılaştır; yanal hizayı da dene.',
+  'Neden-sonuç kur: hedef uygun → BK etkin → K1 çekili → 13–14 kapalı → BZ1 enerjili. Besleme yok veya yük yolu açık ise uyarı oluşmaz. 340 × 0,002 / 2 hesabının 0,34 m olduğunu kontrol et.',
+  'Öz değerlendirme: hedef yokken eski manuel durum buzzeri neden çalıştırmamalı? WH bağlı mı? Eşik göstergesini gerçek mesafe ve ses kalibrasyonundan ayır.']:
+ ['Tahmin et: iki ideal NO kontak için 00, 01, 10, 11 durumlarında seri VE ve paralel VEYA nasıl olur?',
+  'Kanıt topla: tabloda dört satırı doldur. Tek sensörlü bağlı devrede metal hedefi 8 → 2 → 8 mm sürükle ve K1/H1 durumlarını yaz. Bu gözlem iki sensörlü devre ölçümü değildir.',
+  'Neden-sonuç kur: seri kontakların tamamı kapanınca akım akar; paralelde tek kapalı kol yeterli olabilir. Mevcut BN/BU besleme, BK bobin yolu ve 13–14 ayrı yük yolunu izle.',
+  'Öz değerlendirme: S1/S2=01 iken hangi düşünce devresi lambayı yakar? Neden üç telli PNP elektronik çıkışları ideal kuru kontak gibi bağlamamalıyız?'];
+ l.quiz=ultra?{question:'Hedef 20 mm mesafede ve sensör doğru besleniyor. BZ1 neden sönük?',options:['Sanal kör bölge içinde BK etkin değil.','WH daima BK yerine kullanılır.','Buzzer kendi enerjisini üretir.'],answer:0,why:'Örnek 30–400 mm aralığı ve uygun hizalama BK eşik kararını belirler.'}:{question:'İki ideal NO kuru kontak için S1/S2=01 iken hangi mantık etkin olur?',options:['Yalnız paralel VEYA.','Seri VE ve paralel VEYA.','Yalnız seri VE.'],answer:0,why:'Seri yolun iki kontağı da kapanmalıdır; paralelde tek kapalı kol yeterlidir.'};
+ l.practiceGuide={...l.practiceGuide,steps:l.beginnerSteps.slice(),observations:ultra?['1000/150/20 mm: BZ1 OFF/ON/OFF.','BK ayrı bobin yolu, 13–14 ayrı yük yolu, WH bağlı değil.']:['Tek PNP devre: 8/2/8 mm H1 OFF/ON/OFF.','İdeal kuru kontak tablosu: 00→0/0, 01→0/1, 10→0/1, 11→1/1 (VE/VEYA).'],canonicalGraphUnchanged:true,physicalTestAccepted:false};
+ l.meb={...l.meb,appLearningGoal:l.learningGoal};
+ l.pedagogyReview={...l.pedagogyReview,sensorRelayInquiry:'SENSOR-RELAY-INQUIRY-V1',sourceCircuitPreserved:true,physicalAcceptance:false,windowsVisualAcceptance:false};
+}
+for(const card of [
+ {n:'087',types:['sensor-ntc','sensor-ptc','sensor-pt100'],labels:['NTC · termistör','PTC · termistör','PT100 · direnç termometresi'],
+ summary:'Sıcaklığı direnç değişimine dönüştüren üç elemanı karşılaştır.',
+ explanation:'NTC ısındığında direnci azalır; PTC ısındığında direnci artar. PT100 platin direnç termometresidir; 0 °C’de nominal 100 Ω, 100 °C’de yaklaşık 138,5 Ω. Bu yalın direnç elemanları kendi başına besleme gerilimi üretmez; direnç ölçümü veya uygun uyarma devresi gerekir. NTC/PTC eğrileri aynı değildir; PT100’de kablo direnci ölçümü etkileyebilir. Gösterilen PT100 üç telli örnektir. Ölçüm cihazı ve izin verilen akım modele göre seçilir.',
+ steps:['Tahmin et: ısınan NTC, PTC ve PT100 dirençleri hangi yönde değişir?','Kanıt topla: üç parçanın uçlarını incele; 0 °C ve 100 °C PT100 nominal dirençlerini tabloya yaz. NTC ve PTC için artış/azalış okları çiz.','Neden-sonuç kur: direnç değişimi uygun ölçüm ya da uyarma devresinde elektriksel bilgiye dönüşür; kablo direnci sonucu etkileyebilir.','Öz değerlendirme: PT100’ün 100 Ω değeri her sıcaklıkta geçerli mi? NTC kendi gerilimini üretir mi?'],
+ quiz:{question:'Sıcaklık arttığında NTC ve PTC dirençleri nasıl değişir?',options:['NTC azalır, PTC artar.','İkisi de sabit kalır.','İkisi kendi besleme gerilimini üretir.'],answer:0,why:'Sıcaklık katsayılarının işaretleri farklıdır.'}},
+ {n:'088',types:['ldr-gl5528','bpw34-photodiode','photoeye'],labels:['GL5528 · LDR','BPW34 · fotodiyot','Optik sensör · dijital örnek'],
+ summary:'Aydınlık bilgisi, fotodiyot akımı ve dijital optik çıkışı ayır.',
+ explanation:'LDR’nin direnci aydınlık arttığında genellikle azalır; 1–2 uçları kutupsuz direnç elemanıdır. BPW34 fotodiyotta ışık elektrik akımına dönüşür; A anot, K katottur. Fotodiyot uygun ters kutuplamalı devrede ışıkla değişen akım veya fotovoltaik kipte küçük gerilim üretebilir. Beslemeli optik sensörün BN/BU uçları besleme, BK dijital eşik çıkışıdır; bu çıkış doğrudan lux değeri değildir. Işık şiddeti, yüzey, optik geometri ve cihaz kalibrasyonu farklıdır.',
+ steps:['Tahmin et: ışık artarsa LDR direnci ile fotodiyotun ışıkla oluşan akımı hangi yönde değişir?','Kanıt topla: LDR 1/2, fotodiyot A/K, optik sensör BN/BU/BK uçlarını karşılaştır. Aydınlık ve karanlık için örnek nitel değişim tablosu çiz.','Neden-sonuç kur: ışık LDR direncini ve fotodiyot akımını farklı biçimde etkiler; beslemeli optik sensör eşik kararını BK çıkışına verir.','Öz değerlendirme: BK=1 ifadesi tam lux değerini bildirir mi? Fotodiyot polaritesi LDR ile neden aynı değildir?'],
+ quiz:{question:'LDR’nin aydınlık arttığındaki tipik davranışı nedir?',options:['Direnci azalır.','Her zaman 24 V üretir.','Dijital BK ucu etkin olur.'],answer:0,why:'LDR ışığa bağlı dirençtir; BK ayrı bir beslemeli dijital sensörün çıkışıdır.'}},
+ {n:'090',types:['thermocouple','load-cell','tutorial-microphone'],labels:['Termokupl · sıcaklık','Yük hücresi · kuvvet','Mikrofon · ses'],
+ summary:'Fiziksel büyüklüklerin elektriksel bilgiye nasıl dönüştüğünü karşılaştır.',
+ explanation:'Sensör fiziksel büyüklüğü algılar; transdüser enerji veya bilgi biçimini dönüştüren daha genel bir elemandır. Termokupl sıcaklık farkından küçük gerilim üretir; +/− polaritesi ve referans eklemi önemlidir. Yük hücresinde kuvvet, köprü dirençlerini değiştirir; EX+/EX− uyarma, SIG+/SIG− küçük diferansiyel sinyal uçlarıdır. Mikrofon ses basıncını elektriksel sinyale dönüştürür; mikrofon türüne göre uygun besleme ve ölçüm gerekir. Buzzer gibi bir çıkış transdüseri ise elektriksel enerjiyi sese dönüştürür; her transdüser ölçüm sensörü değildir. Sinyal, fiziksel büyüklüğün kendisi değildir ve kalibrasyon gerektirebilir.',
+ steps:['Tahmin et: sıcaklık, kuvvet ve ses örneklerinde hangi fiziksel bilgi hangi elektriksel bilgiye dönüşür?','Kanıt topla: termokupl +/−, yük hücresi EX/SIG ve mikrofon uçlarını tanı; fiziksel giriş → elektriksel çıkış tablosu çiz.','Neden-sonuç kur: termokupl gerilim üretir, yük hücresi uygun uyarma ile fark sinyali verir; mikrofon sesi, buzzer ise ters yönde elektriği sese dönüştürür.','Öz değerlendirme: besleme yokken yük hücresinin SIG değeri neden anlamlı sayılmaz? Buzzer neden genel bir transdüserdir ama bu durumda ölçüm sensörü değildir?'],
+ quiz:{question:'Sensör ve transdüser ilişkisi hangisidir?',options:['Transdüser daha genel dönüşüm kavramıdır; sensör fiziksel büyüklüğü algılar.','Her transdüser mutlaka dijital PNP sensördür.','Her sensör kendi 24 V beslemesini üretir.'],answer:0,why:'Giriş ve çıkış transdüserleri farklı dönüşüm yönlerinde çalışabilir.'}}
+]){
+ const l=L.byId['sensor-analog-apps-outline-'+card.n],p=l?.project;
+ if(l?.kind!=='quiz'||p?.referenceOnly!==true||p.wires.length||p.junctions.length||l.steps.length||p.components.map(c=>c.typeId).join('|')!=='proximity|capacitive-detector|photoeye')throw Error('Sensor reference baseline changed '+card.n);
+ p.components=p.components.map((c,i)=>({...c,typeId:card.types[i],label:card.labels[i]}));
+ l.summary=card.summary;l.learningGoal=card.summary;l.explanation=card.explanation+' Bu kart kablosuz referans incelemesidir; canlı elektriksel ölçüm yapılmaz.';
+ l.beginnerSteps=card.steps;l.quiz=card.quiz;l.materials=materialRows(p);l.concepts=[l.title,...card.labels];
+ l.powerExplanation='Sadece kavram incelemesi; bağlı devre veya canlı ölçüm yok.';
+ l.practiceGuide={...l.practiceGuide,heading:'Kavram inceleme ve öz değerlendirme',method:'reference-only',virtualOnly:true,canonicalGraphUnchanged:false,physicalTestAccepted:false,pedagogicalAcceptance:false,fullyRich:false,steps:card.steps.slice(),observations:[card.summary,'Örnek değerler canlı ölçüm veya kalibrasyon değildir.']};
+ l.meb={...l.meb,appLearningGoal:l.learningGoal};
+ l.pedagogyReview={...l.pedagogyReview,componentIds:card.types.slice(),sensorConceptInquiry:'SENSOR-TRANSDUCER-REFERENCE-V1',sourceCircuitPreserved:false,physicalAcceptance:false,windowsVisualAcceptance:false};
+ l.topicReview={...l.topicReview,sourceCircuitPreserved:false,simulationAcceptance:false,visualAcceptance:false,referenceMaterialCorrection:true};
+}
 L._smartMotorReference=true;
 })(typeof window==='undefined'?globalThis:window);

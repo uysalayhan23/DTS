@@ -31,6 +31,13 @@
       const within=valid&&raw.distance>=(d.sensorMinimum||0)&&raw.distance<=raw.range+1e-8&&Math.abs(raw.offset)<=6,detected=compatible&&within;
       return {...s,enabled:true,compatible,within,detected,valid,...(optical?{opticalMode:mode,opticalValid:valid,beamInterrupted:!reflection&&detected,lightReturned:reflection?detected:valid&&!detected}:{})};
     }
+    if(c.tutorialProximityTarget===true&&d.id==='ultrasonic-switch'){
+      const raw=c.sensing||{},numeric=v=>typeof v==='number'&&Number.isFinite(v);
+      const valid=numeric(raw.distance)&&raw.distance>=0&&raw.distance<=1000&&numeric(raw.offset)&&Math.abs(raw.offset)<=200&&numeric(raw.range)&&raw.range>=.1&&raw.range<=400;
+      const compatible=['metal','plastic','wood','liquid','reflector','magnet'].includes(raw.target);
+      const within=valid&&raw.distance>=(d.sensorMinimum||30)&&raw.distance<=raw.range+1e-8&&Math.abs(raw.offset)<=Math.max(3,raw.distance*Math.tan(Math.PI/30));
+      return {...s,enabled:true,compatible,within,detected:compatible&&within,valid};
+    }
     const compatible=d.reedSensor?s.target==='magnet':d.id==='sensor-hall'&&d.sensorPrinciple==='magnetic'?s.target==='magnet':d.sensorPrinciple==='inductive'?s.target==='metal':d.sensorPrinciple==='optical'?['metal','plastic','wood','reflector'].includes(s.target):s.target!=='none';
     const within=s.distance<=s.range+1e-8&&s.distance>=(d.sensorMinimum||0)&&Math.abs(s.offset)<=(laser?15:d.sensorPrinciple==='ultrasonic'?Math.max(3,s.distance*Math.tan(Math.PI/30)):6);
     return {...s,enabled,compatible,within,detected:enabled?compatible&&within:!!c.state};
@@ -136,11 +143,11 @@
       : `<rect class="target-solid" x="-18" y="-18" width="36" height="36" rx="4" fill="${color}"/>${texture}`;
     return `<g class="sensor-environment ${active?'target-detected':''}" transform="rotate(${c.rotation||0} ${d.w/2} ${d.h/2})"><path class="sensor-range" d="M${origin.x} ${origin.y}L${end.x+n.x*14} ${end.y+n.y*14}L${end.x-n.x*14} ${end.y-n.y*14}Z"/><path class="sensor-beam" d="M${origin.x} ${origin.y}L${end.x} ${end.y}"/><line class="sensor-limit" x1="${end.x+n.x*18}" y1="${end.y+n.y*18}" x2="${end.x-n.x*18}" y2="${end.y-n.y*18}"/><g class="sensor-target" data-sensor-target="${attr(c.id)}" transform="translate(${center.x} ${center.y})" role="button" tabindex="0" aria-label="${d.id==='sensor-diffuse'?'Sürükle: '+targetName.toLocaleLowerCase('tr-TR')+' hedefi':'Sensör hedefini sürükleyin'}"><rect class="target-hit" x="-25" y="-25" width="50" height="50" rx="6"/>${targetArt}<path d="M-8 24h16m-5-4l5 4-5 4m-6-8l-5 4 5 4" fill="none" stroke="#64748b" stroke-width="1.5"/></g></g>`;
   }
-  const proximityModes={"sensor-analog-apps-outline-067":"pnp","sensor-analog-apps-outline-060":"relay","sensor-analog-apps-outline-049":"relay","sensor-analog-apps-outline-084":"relay","sensor-analog-apps-outline-131":"relay","sensor-analog-apps-outline-063":"pnp","sensor-analog-apps-outline-064":"pnp","sensor-analog-apps-outline-125":"pnp","inductive-capacitive-3":"dual","bero-2":"dual","inductive-capacitive-1":"pnp","inductive-capacitive-2":"npn","inductive-capacitive-4":"nc","bero-1":"pnp","bero-3":"pnp","bero-4":"pnp","sensor-analog-apps-src-13":"relay","sensor-analog-apps-outline-081":"relay","sensor-analog-apps-outline-082":"relay"};
+  const proximityModes={"sensor-analog-apps-outline-086":"relay","sensor-analog-apps-outline-089":"ultrasonic-relay","sensor-analog-apps-outline-067":"pnp","sensor-analog-apps-outline-060":"relay","sensor-analog-apps-outline-049":"relay","sensor-analog-apps-outline-084":"relay","sensor-analog-apps-outline-131":"relay","sensor-analog-apps-outline-063":"pnp","sensor-analog-apps-outline-064":"pnp","sensor-analog-apps-outline-125":"pnp","inductive-capacitive-3":"dual","bero-2":"dual","inductive-capacitive-1":"pnp","inductive-capacitive-2":"npn","inductive-capacitive-4":"nc","bero-1":"pnp","bero-3":"pnp","bero-4":"pnp","sensor-analog-apps-src-13":"relay","sensor-analog-apps-outline-081":"relay","sensor-analog-apps-outline-082":"relay"};
   function proximityMode(project){const id=project?.tutorialLesson?.id;return Object.prototype.hasOwnProperty.call(proximityModes,id)?proximityModes[id]:null}
   function proximityWiring(project,from,to,ignoreWireId,byId){
     const mode=proximityMode(project);if(!mode)return true;
-    const groups=mode==='dual'?[['g1/P','s/BN'],['g1/M','s/BU','h/X2','h2/X2'],['s/BK','h/X1'],['s/WH','h2/X1']]:mode==='relay'?[['g1/P','s1/BN','ka1/13'],['g1/M','s1/BU','k1/A2','h1/X2'],['s1/BK','k1/A1'],['ka1/14','h1/X1']]:mode==='npn'?[['g1/P','s/BN','h/X1'],['g1/M','s/BU'],['s/BK','h/X2']]:[['g1/P','s/BN'],['g1/M','s/BU','h/X2'],['s/BK','h/X1']];
+    const groups=mode==='ultrasonic-relay'?[['g1/P','s1/BN','ka1/13'],['g1/M','s1/BU','k1/A2','h1/2'],['s1/BK','k1/A1'],['ka1/14','h1/1'],['s1/WH']]:mode==='dual'?[['g1/P','s/BN'],['g1/M','s/BU','h/X2','h2/X2'],['s/BK','h/X1'],['s/WH','h2/X1']]:mode==='relay'?[['g1/P','s1/BN','ka1/13'],['g1/M','s1/BU','k1/A2','h1/X2'],['s1/BK','k1/A1'],['ka1/14','h1/X1']]:mode==='npn'?[['g1/P','s/BN','h/X1'],['g1/M','s/BU'],['s/BK','h/X2']]:[['g1/P','s/BN'],['g1/M','s/BU','h/X2'],['s/BK','h/X1']];
     const parent=new Map(),find=x=>{if(!parent.has(x))parent.set(x,x);let y=x;while(parent.get(y)!==y)y=parent.get(y);return y};
     const ep=r=>r?.j?'J/'+r.j:r?.c&&r?.p?r.c+'/'+r.p:null;
     const join=(a,b)=>{a=ep(a);b=ep(b);if(a&&b)parent.set(find(a),find(b))};

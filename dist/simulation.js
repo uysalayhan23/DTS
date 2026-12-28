@@ -747,9 +747,9 @@
       clear(project);
       return {blocked:true,stable:false,shortCircuit:false,oscillating:false,timed:false,damaged:[],nativeModel:'smart-motor-reference-only',physicalAcceptance:false,reason:'reference-only'};
     }
-    // These twelve authored cards contain no live circuit. Reject stale saved
+    // These authored cards contain no live circuit. Reject stale saved
     // graphs with the same lesson identity, regardless of the saved flag.
-    if(typeof referenceId==='string'&&/^sensor-analog-apps-outline-0(?:69|7[0-9]|80)$/.test(referenceId)){
+    if(typeof referenceId==='string'&&/^sensor-analog-apps-outline-0(?:69|7[0-9]|80|87|88|90)$/.test(referenceId)){
       clear(project);
       return {blocked:true,stable:false,shortCircuit:false,oscillating:false,timed:false,damaged:[],nativeModel:'analog-sensor-reference-only',physicalAcceptance:false,reason:'reference-only'};
     }
@@ -761,8 +761,13 @@
     if(!Sensors.ldrWiring(project,undefined,undefined,undefined,byId)){clear(project);return {blocked:true,stable:false,shortCircuit:false,oscillating:false,timed:false,damaged:[],reason:'ldr-lesson-net-bridge',physicalAcceptance:false};}
     const proximityMode=Sensors.proximityMode(project);
     if(proximityMode){
-      const sid=proximityMode==='relay'?'s1':'s',sensor=project.components.find(c=>c.id===sid);
+      const sid=['relay','ultrasonic-relay'].includes(proximityMode)?'s1':'s',sensor=project.components.find(c=>c.id===sid);
       const optical={'sensor-analog-apps-outline-060':['sensor-through-beam','barrier'],'sensor-analog-apps-outline-049':['sensor-diffuse','diffuse'],'sensor-analog-apps-outline-084':['sensor-through-beam','barrier'],'sensor-analog-apps-outline-131':['sensor-retroreflective','retro'],'sensor-analog-apps-outline-067':['sensor-fiber','fiber']}[project.tutorialLesson.id];
+      const fixedType={'sensor-analog-apps-outline-086':'proximity','sensor-analog-apps-outline-089':'ultrasonic-switch'}[project.tutorialLesson.id];
+      if(fixedType&&(!sensor||sensor.typeId!==fixedType||(sensor.sensorOutput&&sensor.sensorOutput!=='PNP')||Object.values(sensor.contactModes||{}).some(mode=>mode!=='NO'))){
+        clear(project);return {blocked:true,stable:false,shortCircuit:false,oscillating:false,timed:false,damaged:[],reason:'sensor-lesson-net-or-source',physicalAcceptance:false};
+      }
+      if(fixedType==='proximity'&&!Object.prototype.hasOwnProperty.call(sensor,'sensing'))sensor.sensing={target:'metal',range:4,distance:8,offset:0,face:'right',auto:false};
       if(sensor&&optical&&sensor.typeId===optical[0])sensor.tutorialOpticalMode=optical[1];
       else if(sensor&&!optical&&['sensor','detector'].includes(byId[sensor.typeId]?.kind))sensor.tutorialProximityTarget=true;
       if((optical&&sensor&&sensor.typeId!==optical[0])||!Sensors.proximityWiring(project,undefined,undefined,undefined,byId)){
