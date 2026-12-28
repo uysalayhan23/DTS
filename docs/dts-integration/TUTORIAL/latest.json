@@ -1,17 +1,17 @@
 {
   "schemaVersion": 1,
   "line": "TUTORIAL",
-  "candidate": "d57a8f467576af01c63a769963a9274b8bcd1404",
-  "tree": "4bef0c135981907f466e7688b7b98dff557fce19",
+  "candidate": "138093b7f2936fc35e5717843679fe6e3442c734",
+  "tree": "24cffd32ff0bd5756d282986cfc31fd181e34160",
   "status": "BAGLANTI_VAR_KABUL_ACIK",
   "acceptanceStatus": "REVIEW",
-  "history": "docs/dts-integration/TUTORIAL/history/d57a8f467576af01c63a769963a9274b8bcd1404.json",
+  "history": "docs/dts-integration/TUTORIAL/history/138093b7f2936fc35e5717843679fe6e3442c734.json",
   "sourceIntegration": {
-    "scope": "5 source/test paths, 292/292 regression, 11/11 targeted",
+    "scope": "8 source/test paths, 293/293 regression, 12/12 targeted",
     "windowsEdgeSmoke": {
       "status": "NOT_RUN",
       "fullVisualAndPhysicalAcceptance": false
     },
-    "remaining": "Windows/Edge and physical LM358/NTC calibration remain REVIEW. 055 single reference-lead fault is a simulated bias experiment, with no hardware fail-safe claim. Four central registries, five other-line latest records, and two coordination documents returned 404 UNKNOWN."
+    "remaining": "Windows/Edge and physical NTC/LM358/IRF540N calibration remain REVIEW. Unused B pins are open in the original three lamp graphs; this remains an open hardware lesson issue and those graphs are preserved. Four central registries, five other-line latest records, and two coordination documents returned 404 UNKNOWN."
   }
 }
