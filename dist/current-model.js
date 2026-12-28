@@ -1840,6 +1840,28 @@
         meter._meter={...reading,display:'OL',value:null,warning:'U1 beslemesini ve V/COM problarının temasını kontrol et.'};
     }
   }
+  // The two thermal exercises require a complete measurement path.
+  // A disconnected thermocouple is not a valid zero-millivolt reading.
+  const thermalId=project.tutorialLesson?.id;
+  if(['sensor-analog-apps-outline-033','sensor-analog-apps-outline-034'].includes(thermalId)){
+    const get=id=>project.components.find(c=>c.id===id),vm=get('vm');
+    const node=(id,p)=>get(id)?pin(get(id),p):null;
+    const same=(a,b)=>node(...a)!==null&&node(...a)===node(...b);
+    const tc=thermalId.endsWith('033');
+    const good=tc?
+      get('tc')?.typeId==='thermocouple'&&
+      ((same(['tc','+'],['vm','1'])&&same(['tc','−'],['vm','2']))||
+       (same(['tc','+'],['vm','2'])&&same(['tc','−'],['vm','1'])))&&
+      !same(['tc','+'],['tc','−']):
+      get('sensor')?.typeId==='sensor-pt100-2wire'&&get('g')?.sourceEnabled!==false&&
+      same(['g','P'],['am','1'])&&same(['am','2'],['sensor','A'])&&
+      same(['sensor','B1'],['r1','1'])&&same(['r1','2'],['g','M'])&&
+      ((same(['vm','1'],['sensor','A'])&&same(['vm','2'],['sensor','B1']))||
+       (same(['vm','2'],['sensor','A'])&&same(['vm','1'],['sensor','B1'])))&&
+      !same(['sensor','A'],['sensor','B1']);
+    if(vm&&!good){vm._voltageValue=null;vm._thermalOpen=true;}
+    else if(vm)delete vm._thermalOpen;
+  }
   const terminalCurrents=new Map(),addTerminal=(c,p,v)=>{if(!c||!p||!v)return;const k=key(c.id,p),old=terminalCurrents.get(k)||[0,0];terminalCurrents.set(k,[old[0]+v[0],old[1]+v[1]])};
   if(photoScope)for(const {c} of diodes)if(c.typeId==='bpw34-photodiode'&&Number.isFinite(c._photocurrentA)){addTerminal(c,'A',[-c._photocurrentA,0]);addTerminal(c,'K',[c._photocurrentA,0]);}
   for(const b of branches){if(!b.c||!b.ap||!b.bp||b.role==='opamp-output')continue;let i=b._signedFlowCurrent||signedCurrent(b,secondary);if(b.role==='current-source'&&b.source)i=[i[0]-Number(b.source.delivered??b.source.value??0),i[1]];addTerminal(b.c,b.ap,i);addTerminal(b.c,b.bp,[-i[0],-i[1]])}

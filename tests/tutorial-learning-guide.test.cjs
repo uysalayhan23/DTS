@@ -12,7 +12,7 @@ test.before(async()=>{
  lessons=runtime.ctx.DTSTutorialLessons.lessons;
 });
 test('every authored lesson receives grounded guidance without changing the curriculum',()=>{
- assert.equal(lessons.length,1655);
+ assert.equal(lessons.length,1657);
  const before=JSON.stringify(lessons);
  for(const l of lessons){
   const g=guide.build(l);

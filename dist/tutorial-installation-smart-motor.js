@@ -495,5 +495,49 @@ for(const id of ['sensor-analog-apps-src-01','sensor-analog-apps-outline-031','s
   'Diğer arızalar, gerçek bileşen toleransı ve fiziksel güvenlik bu deneyle doğrulanmaz.'
  ]};
 }
+// Publish separately authored thermal exercises after duplicate processing.
+for(const [suffix,kind] of [['033','tc'],['034','rtd']]){
+ const id='sensor-analog-apps-outline-'+suffix,l=L._thermalRepairSeeds?.[id];
+ if(!l||L.byId[id])throw Error('Thermal source identity changed '+id);
+ const C=(id,typeId,ref,label,x,y,extra={})=>({id,typeId,ref,label,x,y,rotation:0,state:false,address:'',note:'',...extra});
+ const p=JSON.parse(JSON.stringify(l.project));
+ let parts,lines,steps;
+ if(kind==='tc'){
+  parts=[C('tc','thermocouple','TC1','K tipi termokupl',400,210,{temperature:25,coldJunction:25,thermocoupleType:'K'}),
+    C('vm','meter-voltmeter','V1','Termokupl mV',825,310)];
+  lines=[['tc','+','vm','1'],['tc','−','vm','2']];
+  steps=['Tahmin et: soğuk uç 25 °C iken sıcak uç 0 °C olursa gerilimin işareti ne olur?',
+   'Kanıt topla: sanal sıcak ucu 0, 25, 50 ve 100 °C yap. Gerilimi mV olarak kaydet.',
+   'Neden-sonuç kur: sıcak ve referans uç sıcaklıkları eşitse gerilim sıfıra yakındır. Probları ters çevirince işaret değişir.',
+   'Öz değerlendirme: 0 mV okurken uçlar bağlı mı? Kopuk bağlantıda geçerli bir sıfır ölçümü beklenir mi?'];
+ }else{
+  parts=[C('g','supply-dc-plus','G1','Sanal 24 V',85,340),C('am','meter-ammeter','A1','Seri akım',315,195),
+   C('sensor','sensor-pt100-2wire','PT100','İki telli PT100',660,195,{temperature:25}),
+   C('r1','resistor','R1','1 kΩ',1020,195,{resistance:1000}),C('vm','meter-voltmeter','V1','PT100 gerilimi',730,500)];
+  lines=[['g','P','am','1'],['am','2','sensor','A'],['sensor','B1','r1','1'],['r1','2','g','M'],
+   ['vm','1','sensor','A'],['vm','2','sensor','B1']];
+  steps=['Tahmin et: PT100 0 °C’den 50 °C’ye çıkınca direnç ve seri akım nasıl değişir?',
+   'Kanıt topla: 0, 25 ve 50 °C seç. A1 akımını ve PT100 üzerindeki V1 gerilimini kaydet.',
+   'Neden-sonuç kur: PT100 direnci artınca seri akım biraz azalır, sensörün gerilim düşümü artar. A1 seri, V1 paraleldir.',
+   'Öz değerlendirme: sanal seri yolu açınca akım ne olur? Voltmetreyi seri bağlamak neden doğru ölçümü vermez?'];
+ }
+ p.components=parts;p.junctions=[];delete p.referenceOnly;
+ p.tutorialLesson={...p.tutorialLesson,id,phase:'demo',step:0};
+ p.wires=lines.map(([a,b,c,d],i)=>({id:'thermal-'+suffix+'-'+i,from:{c:a,p:b},to:{c,p:d},
+  color:'#43857f',role:'SIGNAL',size:'1.5',points:[],tutorialHint:a+'/'+b+' → '+c+'/'+d,
+  tutorialWhy:kind==='tc'?'Termokupl gerilim üretir.':'Akım ölçer seri, voltmetre sensöre paraleldir.'}));
+ l.project=p;l.kind='wiring';l.steps=p.wires.map(w=>({from:{...w.from},to:{...w.to},hint:w.tutorialHint,why:w.tutorialWhy,color:w.color,role:w.role,size:w.size}));
+ l.materials=parts.map(c=>({id:c.id,typeId:c.typeId,label:c.label,why:c.label}));
+ l.beginnerSteps=steps;l.learningGoal=steps[0];
+ l.summary=kind==='tc'?'K tipi termokuplun sıcaklık farkına bağlı milivolt gerilimini ölç.':'İki telli PT100 direncinin sıcaklıkla değişimini seri akım ve paralel gerilim ölçümüyle incele.';
+ l.explanation=steps.join(' ')+' Bu sanal deney fiziksel kalibrasyon içermez.';
+ l.quiz=kind==='tc'?{question:'İki uç aynı sıcaklıktaysa ideal termokupl gerilimi nedir?',options:['0 mV','24 V','100 V'],answer:0,why:'Sıcaklık farkı sıfırdır.'}:
+  {question:'PT100 ısındığında direnci nasıl değişir?',options:['Artar','Azalır','Sıfır olur'],answer:0,why:'Platin pozitif sıcaklık katsayısına sahiptir.'};
+ l.practiceGuide={heading:l.title,method:'virtual-circuit-check',virtualOnly:true,physicalTestAccepted:false,pedagogicalAcceptance:false,steps:steps.slice()};
+ l.pedagogyReview={...l.pedagogyReview,nativeDynamicAcceptance:false,physicalAcceptance:false,windowsVisualAcceptance:false,independentPedagogicalAcceptance:false};
+ const anchor=L.lessons.findIndex(x=>x.id==='sensor-analog-apps-outline-032');
+ L.lessons.splice(anchor<0?L.lessons.length:anchor+Number(suffix)-31,0,l);L.byId[id]=l;
+}
+delete L._thermalRepairSeeds;
 L._smartMotorReference=true;
 })(typeof window==='undefined'?globalThis:window);

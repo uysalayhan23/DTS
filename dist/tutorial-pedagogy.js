@@ -1501,6 +1501,8 @@ for(const group of duplicateGroups.values())if(group.length>1){
   for(const l of ranked.slice(1))removedDuplicateIds.add(l.id);
  }
 }
+// Keep distinct source placeholders available for their later native repairs.
+L._thermalRepairSeeds=Object.fromEntries(L.lessons.filter(l=>['sensor-analog-apps-outline-033','sensor-analog-apps-outline-034'].includes(l.id)).map(l=>[l.id,l]));
 if(removedDuplicateIds.size){L.lessons=L.lessons.filter(l=>!removedDuplicateIds.has(l.id));L.byId=Object.fromEntries(L.lessons.map(l=>[l.id,l]));}
 
 /* Faz 10: tüm derslerde genel ampermetre/voltmetre yer tutucularını gerçek UNI-T cihazlarıyla değiştir.

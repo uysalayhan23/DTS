@@ -10,7 +10,7 @@ test('offline tutorial bootstrap opens all topic cards even when supplementary g
  const mode=await runtime.ctx.DTSTutorialBootstrap.ensure();
  await mode.openHub();
  const lessons=runtime.ctx.DTSTutorialLessons;
- assert.equal(lessons.lessons.length,1655);
+ assert.equal(lessons.lessons.length,1657);
  assert.equal(lessons.topics.length,43);
  assert.equal((runtime.nodes['#tutorialTopicGrid'].innerHTML.match(/tutorial-topic-card/g)||[]).length,43);
  assert.deepEqual(runtime.errors,[]);
