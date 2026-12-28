@@ -77,3 +77,21 @@ test('ordinary optical manual indication and B6 single obstacle/measurement rema
 
 test('all optical lessons open through actual tutorial mode',async()=>{const r=createTutorialRuntime(root),m=await r.ctx.DTSTutorialBootstrap.ensure();await m.ensureCurriculumLoaded();const opened=[];r.ctx.DTSStudio={load(p){opened.push(p.tutorialLesson.id)}};r.ctx.setTimeout=()=>0;r.ctx.DTSEditor.getProject=()=>null;for(const [n] of samples)await m.open(name(n));assert.deepEqual(opened,samples.map(([n])=>name(n)));assert.deepEqual(r.errors,[]);});
 test('fiber conversion updates its original reference guide and application learning goal',()=>{const l=L.byId[name('067')];assert.equal(l.practiceGuide.method,'guided-wiring');assert.equal(l.meb.appLearningGoal,l.learningGoal);assert.equal(l.topicReview.sourceCircuitPreserved,false);assert.doesNotMatch(l.practiceGuide.steps.join(' '),/kablolu deney şeması bulunmuyor/i);});
+test('optical saved forged probe flags cannot hide a supply-to-BK or switched-load bridge',()=>{
+ for(const [n,,mode,sid] of samples){
+  const p=project(n);near(part(p,sid));normal(p,[n,,mode,sid,mode==='fiber'?'h':'h1'],true,'before');
+  for(const [a,b] of [[ep('g1','P'),ep(sid,'BK')],[ep(sid,'BK'),ep('g1','M')]]){
+   p.wires.push(edge(a,b,'forged',{probeLead:true,role:'MEASURE'}));
+   assert.equal(solve(p).blocked,true,n+' forged bridge');p.wires.pop();
+  }
+  normal(p,[n,,mode,sid,mode==='fiber'?'h':'h1'],true,'restored');
+ }
+});
+test('optical inquiry distinguishes dark-on interruption, reflected light and electrical faults',()=>{
+ for(const [n,,mode] of samples){
+  const l=L.byId[name(n)],steps=l.beginnerSteps.slice(-4),text=steps.join(' ');
+  assert.match(text,mode==='barrier'?/verici.*alıcı/i:mode==='retro'?/reflektör/i:mode==='fiber'?/lif/i:/hedef.*yans/i,n);
+  assert.match(text,/BK/,n);assert.match(text,/besleme/i,n);
+  assert.deepEqual(Array.from(l.practiceGuide.steps.slice(-4)),Array.from(steps),n);
+ }
+});

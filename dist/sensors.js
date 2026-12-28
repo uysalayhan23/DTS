@@ -144,7 +144,15 @@
     const parent=new Map(),find=x=>{if(!parent.has(x))parent.set(x,x);let y=x;while(parent.get(y)!==y)y=parent.get(y);return y};
     const ep=r=>r?.j?'J/'+r.j:r?.c&&r?.p?r.c+'/'+r.p:null;
     const join=(a,b)=>{a=ep(a);b=ep(b);if(a&&b)parent.set(find(a),find(b))};
-    for(const w of project.wires||[])if((ignoreWireId===undefined||w.id!==ignoreWireId)&&!w.mechanical&&w.role!=='MECHANICAL'&&!w.probeLead)join(w.from,w.to);
+    // Persisted probeLead flags cannot hide a physical bridge. Only an
+    // actual meter-to-probe lead is excluded from the wire-only net graph.
+    const leads=typeof module==='object'&&module.exports?require('./probe-leads.js'):root.DTSProbeLeads;
+    for(const w of project.wires||[]){
+      if((ignoreWireId!==undefined&&w.id===ignoreWireId)||w.mechanical||w.role==='MECHANICAL')continue;
+      const lead=byId&&leads?.info(project,byId,w);
+      if(lead?.meter&&lead?.probe)continue;
+      join(w.from,w.to);
+    }
     if(from&&to)join(from,to);
     const seen=new Map();for(const [i,group] of groups.entries())for(const pin of group){const r=find(pin);if(seen.has(r)&&seen.get(r)!==i)return false;seen.set(r,i);}
     const sourceKinds=new Set(['supply','supply3','supply-dc-plus','supply-dc-minus','battery','bell-transformer','ac-virtual-source','virtual-bipolar-study-source','power24','rectifier']);

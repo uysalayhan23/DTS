@@ -324,7 +324,15 @@ for(const [id,kind] of [['inductive-capacitive-1','prox'],['inductive-capacitive
  'Kanıt: Hedef türünü ve mesafesini değiştir; BK çıkışını, yükü ve varsa WH çıkışını ayrı ayrı gözle. BN, BU ve BK bağlantılarını sanal olarak ayrı kesip geri bağla.',
  'Neden-sonuç: '+(kind==='opt'?'Optik yansıma veya ışın kesilmesi, beslemeli elektriksel çıkışa dönüşür.':'Hedef uygunluğu algılamayı, NO/NC seçimi beslemeli çıkış tepkisini belirler.')+' Besleme veya yük yolu koparsa algılama tek başına yükün çalışmasını garantilemez.',
  'Öz değerlendirme: Hedef yokken NC ile besleme kesikken NC davranışını karşılaştır. Ölçümün sanal eğitim değerleri olduğunu ve fiziksel doğrulamanın neden ayrı olduğunu açıkla.'];
- if(kind==='opt')steps[3]='Öz değerlendirme: Hedef yokken ve BK kopukken gösterge neden sönük olabilir? Sanal ışık yolu ile gerçek ölçümün farkını açıkla.';
+ if(kind==='opt'){
+  const mode=s.tutorialOpticalMode,reflection=mode==='diffuse'||mode==='fiber';
+  const mechanism=mode==='barrier'?'Karşı verici ile alıcı arasındaki ışık yolu opak hedefle kesilir.':mode==='retro'?'Reflektör ışığı alıcıya geri gönderir; opak hedef bu yolu keser.':mode==='fiber'?'Hedefin yansıttığı ışık dönüş lifinden yükseltece gelir; lif elektrik kablosu değildir.':'Hedef ışığı yansıtır; geri dönen ışık alıcıya ulaşır.';
+  steps.splice(0,4,
+   'Tahmin et: '+mechanism+' Hedefi 80 mm uzaktan 20 mm yakına getirince BK ve H1 nasıl değişir?',
+   'Kanıt: Hedefi yana kaydırıp geri getir. '+(reflection?'Geri yansıyan ışığı':'Kesilen ışık yolunu')+' BK ve H1 ile karşılaştır. BN/BU beslemesini ayrı kesip geri bağla.',
+   'Neden-sonuç: '+(reflection?'Bu model geri dönen ışıkla':'Bu dark-on model ışık kesilince')+' algılar. BK yalnız besleme varken elektriksel çıkış verir. '+(mode==='fiber'?'H1 doğrudan BK yolundadır.':'K1 bobini ve 13–14 üzerinden H1 yükü ayrı yollardır.'),
+   'Öz değerlendirme: BK kopukken optik olay sürse de H1 neden sönük? '+(mode==='retro'?'Reflektörün elektrik üretmediğini':mode==='fiber'?'Lifin elektriksel terminal olmadığını':'Hedef yokken ışık yolunun durumunu')+' kendi cümlenle açıkla. Sanal mesafeyi gerçek kalibrasyonla karıştırma.');
+ }
  l.beginnerSteps=[...(l.beginnerSteps||[]),...steps];l.practiceGuide={...l.practiceGuide,method:'guided-wiring',virtualOnly:true,canonicalGraphUnchanged:false,physicalTestAccepted:false,pedagogicalAcceptance:false,fullyRich:false,steps:[...(l.practiceGuide?.steps||[]),...steps]};
  l.pedagogyReview={...l.pedagogyReview,physicalAcceptance:false,windowsVisualAcceptance:false,manufacturerCalibrationVerified:false};
  l.meb={...l.meb,appLearningGoal:l.learningGoal};
