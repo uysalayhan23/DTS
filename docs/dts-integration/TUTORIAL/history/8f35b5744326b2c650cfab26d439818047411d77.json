@@ -1,0 +1,126 @@
+{
+  "schemaVersion": 1,
+  "line": "TUTORIAL",
+  "candidate": "8f35b5744326b2c650cfab26d439818047411d77",
+  "tree": "50cc1e4c758a60498f9f6c5e0038fe080584cfcb",
+  "parent": "00fcbdc044b9f96db0bdfabf5bb38680c1522fdb",
+  "baseTree": "c4010908886299c8ba726e4a3f48551b4467e499",
+  "previousCandidate": "e8e5abcf20c9e92906fe33d3d93fb18c6c95efab",
+  "status": "BAGLANTI_VAR_KABUL_ACIK",
+  "acceptanceStatus": "REVIEW",
+  "summary": "Restore distinct 033 thermocouple and 034 two-wire PT100 lessons after duplicate filtering. Add native measurement path checks and inquiry-based teaching.",
+  "featureIds": [
+    "sensor-analog-apps-outline-033",
+    "sensor-analog-apps-outline-034"
+  ],
+  "changedPaths": [
+    {
+      "path": "dist/current-model.js",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "a971623e01591dce2c1babcf9050acdb6d39f42b"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "8c7a165af830458fb57d82f8b8f06ef6e3e6f4c4"
+      }
+    },
+    {
+      "path": "dist/tutorial-installation-smart-motor.js",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "964a052e28a293b5569f1b3c82794c812ae3878b"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "034f0844bab7a17a5471cc41bb0f4fdc27afa99c"
+      }
+    },
+    {
+      "path": "dist/tutorial-pedagogy.js",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "aa46cc9c9afde183593931941728067f9b226838"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "f9604bfee031ac4281fd38888d28e0f3e6043ed6"
+      }
+    },
+    {
+      "path": "tests/tutorial-learning-guide.test.cjs",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "2bd47391d0b97cbd9c3eeb2d3fb5178825c245b9"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "7e7db21e4df00fa9ace7dc46ad8419647b23e44c"
+      }
+    },
+    {
+      "path": "tests/tutorial-loading.test.cjs",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "2bba4d7203ed32048d3425ae5e3e59f8ddc807c5"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "1aec8c222747ff2880f40eada3f4fb50633bf09b"
+      }
+    },
+    {
+      "path": "tests/tutorial-thermal-033-034.test.cjs",
+      "before": {
+        "mode": "000000",
+        "type": "blob",
+        "sha": "0000000000000000000000000000000000000000"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "c14511c2ea5ed890402df0a06d5d7f9d73cebe6c"
+      }
+    }
+  ],
+  "deletedPaths": [],
+  "offline": true,
+  "storage": {
+    "schemaChanged": false,
+    "migration": false
+  },
+  "evidence": {
+    "tests": {
+      "passed": 299,
+      "failed": 0,
+      "command": "taskset -c 0-3 node scripts/run-tests.cjs"
+    },
+    "targeted": "Thermocouple signed temperature sweep, PT100 series current and parallel voltage, disconnected probe, lesson list and pedagogy",
+    "check": true,
+    "qualityGates": true,
+    "acceptanceGate": true,
+    "package": {
+      "files": 850,
+      "sha256": "f7bd152c5d9ee33850da872dc03f2028cdad39707dccd1c5264955fbc234476f",
+      "crc": "passed",
+      "extractedFileHashes": "passed"
+    },
+    "windowsEdge": {
+      "status": "NOT_RUN"
+    }
+  },
+  "open": [
+    "Windows/Edge visual and physical acceptance REVIEW. Native model only."
+  ],
+  "next": "Audit next sensor lessons in sequence."
+}
