@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "line": "TUTORIAL",
+  "candidate": "c47ba4c009799915526093309a78c9be91773861",
+  "tree": "0e2894f6e2b44249102f1c32269e13eeb2e0f3b4",
+  "parent": "2d084c5227a65eff7dab87c761ec0bdb0a742e81",
+  "baseTree": "ae975267d5432291aa296477c1d2a1a3b367b7ee",
+  "previousCandidate": "8f35b5744326b2c650cfab26d439818047411d77",
+  "status": "BAGLANTI_VAR_KABUL_ACIK",
+  "acceptanceStatus": "REVIEW",
+  "summary": "Reject forged probe flags in Hall wiring and explain separate PNP relay and load paths.",
+  "featureIds": [
+    "sensor-analog-apps-outline-035",
+    "sensor-analog-apps-outline-037"
+  ],
+  "changedPaths": [
+    {
+      "path": "dist/sensors.js",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "db63eb6a3b1ec3f2639930d3f62d27867d01e1f2"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "cff630e8b89637243f5e2e018101d264faeabfd4"
+      }
+    },
+    {
+      "path": "dist/tutorial-installation-smart-motor.js",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "034f0844bab7a17a5471cc41bb0f4fdc27afa99c"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "6b8c107995fe56ea3fdb7eec97ba0243f491d161"
+      }
+    },
+    {
+      "path": "tests/tutorial-hall-recovery.test.cjs",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "3b56dce36d934a4ac39ff00089c23b8fb1ccd8d1"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d00bc07ae3dd88b1f29466da89c84cffb35f49a1"
+      }
+    }
+  ],
+  "deletedPaths": [],
+  "offline": true,
+  "storage": {
+    "schemaChanged": false,
+    "migration": false
+  },
+  "evidence": {
+    "tests": {
+      "passed": 300,
+      "failed": 0,
+      "command": "taskset -c 0-3 node scripts/run-tests.cjs"
+    },
+    "targeted": {
+      "passed": 9,
+      "failed": 0
+    },
+    "check": true,
+    "qualityGates": true,
+    "acceptanceGate": true,
+    "package": {
+      "files": 850,
+      "sha256": "60c3623364b55a1f7a34c22c6b8a98b207f7fc818bb16817b05d7c6d2afa73f5",
+      "crc": "passed",
+      "extractedFileHashes": "passed"
+    },
+    "windowsEdge": {
+      "status": "NOT_RUN"
+    }
+  },
+  "open": [
+    "Windows/Edge and physical acceptance REVIEW. Hall magnetic field is simulated."
+  ],
+  "next": "Audit subsequent Reed and Hall lessons."
+}
