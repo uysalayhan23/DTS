@@ -1,0 +1,192 @@
+{
+  "schemaVersion": 1,
+  "line": "TUTORIAL",
+  "candidate": "7efb0e00abe04eb03795cca1cad1c9b409f65cac",
+  "tree": "3726e2773ed5fcfcd0dbbd5bcea17a8c358e6cbb",
+  "parent": "ed831b2aa453c339b8f231a71e3fe6b70e3ef160",
+  "baseTree": "98b4ab44f8020d0a1de30430bf1401b97a7365b1",
+  "previousCandidate": "a84b73083d08f8a6e6c0ecd4604e2a1d3e0774e0",
+  "status": "BAGLANTI_VAR_KABUL_ACIK",
+  "acceptanceStatus": "REVIEW",
+  "summary": "Repair SN74HC148 PDIP catalog/runtime, sound and PIR input/supply/output wiring, and inquiry content for 053, 056, 057, 059 and 068.",
+  "featureIds": [
+    "sensor-analog-apps-outline-053",
+    "sensor-analog-apps-outline-056",
+    "sensor-analog-apps-outline-057",
+    "sensor-analog-apps-outline-059",
+    "sensor-analog-apps-outline-068",
+    "sensor-analog-apps-src-16",
+    "electronic-component-basics-outline-033"
+  ],
+  "changedPaths": [
+    {
+      "path": "dist/arduino-runtime.js",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "052f2aac66eaa00e654bd89345c989533b461d25"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "27b5e9f789c36a705a0c6626b516c199f7587843"
+      }
+    },
+    {
+      "path": "dist/conductors.js",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "75800d9444e8d0b9be56d23f49b1a29645c629bc"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "b3b22520fdf2383a478383e82de17882924fb04f"
+      }
+    },
+    {
+      "path": "dist/digital-ic-runtime-v11920.js",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "ffcb3db19df141f609d466c00aabb8ec76da9dba"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "38c0ab6f380d9c3698dda85950ab55ff0568be81"
+      }
+    },
+    {
+      "path": "dist/electronics-ics-v11920.js",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "66943ed0dae92da39de14b82980d64b96428c928"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "21012b5d5e5d4b760c66a45d88af6883e0ea60cb"
+      }
+    },
+    {
+      "path": "dist/index.html",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "cffb4d1cc5695123c559dd4cced345373244227c"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "343ad9a3b1588289502c668bed1befd0eb13f58f"
+      }
+    },
+    {
+      "path": "dist/tutorial-bootstrap.js",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "8e1cd896c59ea8f2665bbcc5d0954b54906a760a"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "63a3faa1447b279cad3181677a00906fc2b3882e"
+      }
+    },
+    {
+      "path": "dist/tutorial-installation-smart-motor.js",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "1d035c69f1fb8df2e8ac2d8aa6083ebbaf4289d8"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "be0d61b30b069fb48cff7ea157017e6a2e2b58e9"
+      }
+    },
+    {
+      "path": "dist/tutorial-mode.js",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "c6e1c8f653913acd915d2fa9ba56226b13ebf14c"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "99a1545046065dd667f0d9bcf60aa07ca5ecefec"
+      }
+    },
+    {
+      "path": "tests/tutorial-encoder-reference.test.cjs",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "bed61a72a1c81fea303a7a3b6facec4ffca7ad02"
+      }
+    },
+    {
+      "path": "tests/tutorial-pir-sound-reference.test.cjs",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "cd2354338799fd82214d430874f8afe6da95fdec"
+      }
+    }
+  ],
+  "deletedPaths": [],
+  "offline": true,
+  "storage": {
+    "schemaChanged": false,
+    "migration": false
+  },
+  "dependencies": {
+    "source": "https://www.ti.com/lit/ds/symlink/sn74hc148.pdf",
+    "externalRuntime": false,
+    "cacheRevisionsUpdated": true,
+    "dashboardChanges": false
+  },
+  "evidence": {
+    "tests": {
+      "passed": 324,
+      "failed": 0,
+      "command": "taskset -c 0-3 node scripts/run-tests.cjs"
+    },
+    "targeted": {
+      "passed": 15,
+      "failed": 0,
+      "command": "node --test tests/tutorial-encoder-reference.test.cjs tests/tutorial-pir-sound-reference.test.cjs",
+      "beforeFix": "4 encoder failures, 8 sound/PIR failures, one editor guard failure",
+      "truthTableCases": 512
+    },
+    "check": true,
+    "qualityGates": true,
+    "acceptanceGate": true,
+    "package": {
+      "files": 850,
+      "sha256": "886d1e11d635dd2994dde0c2bf03ea84e40ee2de5f60582c03695b2526432a24",
+      "crc": "passed",
+      "extractedFileHashes": "passed"
+    },
+    "windowsEdge": {
+      "status": "NOT_RUN"
+    },
+    "review": {
+      "sourceAudit": "encoder and sound/PIR read-only audits; test-first scoped runtime repairs; root integration and final regression"
+    }
+  },
+  "open": [
+    "Windows/Edge visual and physical acceptance REVIEW; 056, 057 and 068 remain reference cards with no wired experiment.",
+    "Previously saved user projects based on incorrect SN74HC148 pin meanings require manual verification; numeric pin IDs are unchanged.",
+    "Required central registries and other line latest records absent from the verified repository tree; no unrelated metadata manufactured."
+  ],
+  "next": "Audit sensor outline 058, 060–062 and 065–066, preserving prior wiring and verification limits."
+}
