@@ -213,6 +213,28 @@
     if(byId)for(const c of project.components||[]){const d=byId[c.typeId];if(c.id==='g1'||!d||!(sourceKinds.has(d.kind)||d.arduinoRole==='bench-supply'||d.excitationSource===true))continue;if((d.pins||[]).some(p=>p?.id&&seen.has(find(c.id+'/'+p.id))))return false;}
     return true;
   }
+  // The authored KY-021 exercises use three separate nets. Open wires remain
+  // valid edits; bridges, foreign pins and phantom endpoints do not.
+  const reedLesson=project=>['sensor-analog-apps-src-06','sensor-analog-apps-outline-036','sensor-analog-apps-outline-038'].includes(project?.tutorialLesson?.id);
+  function reedWiring(project,from,to,ignoreWireId,byId){
+    if(!reedLesson(project))return true;
+    const groups=[['ps/P','s1/VCC','u1/5V'],['ps/M','s1/GND','u1/GND'],['s1/DO','u1/D2']];
+    const pins=new Set(groups.flat()),junctions=new Set((project.junctions||[]).map(j=>j.id));
+    const parent=new Map(),find=x=>{if(!parent.has(x))parent.set(x,x);let y=x;while(parent.get(y)!==y)y=parent.get(y);return y};
+    const ep=r=>r?.j?(junctions.has(r.j)?'J/'+r.j:null):r?.c&&r?.p?r.c+'/'+r.p:null;
+    let valid=true;
+    const join=(a,b)=>{const x=ep(a),y=ep(b);if(!x||!y){valid=false;return;}parent.set(find(x),find(y));};
+    for(const w of project.wires||[])if((ignoreWireId===undefined||w.id!==ignoreWireId)&&!w.mechanical&&w.role!=='MECHANICAL')join(w.from,w.to);
+    if(from&&to)join(from,to);
+    const seen=new Map();
+    for(const [i,g] of groups.entries())for(const pin of g){const r=find(pin);if(seen.has(r)&&seen.get(r)!==i)valid=false;seen.set(r,i);}
+    // A second pin on the board or an added source cannot share an authored net.
+    if(byId)for(const c of project.components||[])for(const pin of byId[c.typeId]?.pins||[]){
+      const name=c.id+'/'+pin.id;
+      if(!pins.has(name)&&seen.has(find(name))&&!byId[c.typeId]?.probeColor)valid=false;
+    }
+    return valid;
+  }
   const hallLesson=project=>['sensor-analog-apps-src-20','sensor-analog-apps-src-07','sensor-analog-apps-outline-035','sensor-analog-apps-outline-037','sensor-analog-apps-outline-039','sensor-analog-apps-outline-083','sensor-analog-apps-outline-112','sensor-analog-apps-outline-129'].includes(project?.tutorialLesson?.id);
   // Distinct wire-only nets: positive supply, return, sensor signal, switched load.
   // Open wires are allowed as teaching faults. Active switches are not merged.
@@ -316,6 +338,6 @@
     }
     return true;
   }
-  const api={MM,materials,supported,settings,detect,actuated,setDistance,geometry,beginDrag,drag,advance,markup,hallLesson,hallWiring,proximityMode,proximityWiring,ldrMode,ldrWiring,photoLesson,photoWiring,photoReady,optoLesson,optoWiring};
+  const api={MM,materials,supported,settings,detect,actuated,setDistance,geometry,beginDrag,drag,advance,markup,reedLesson,reedWiring,hallLesson,hallWiring,proximityMode,proximityWiring,ldrMode,ldrWiring,photoLesson,photoWiring,photoReady,optoLesson,optoWiring};
   if(typeof module==='object'&&module.exports)module.exports=api;else root.CCSSensors=api;
 })(typeof window==='undefined'?globalThis:window);

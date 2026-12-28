@@ -325,6 +325,7 @@
     if(!Sensors.photoWiring(project,from,to,ignoreWireId))return {ok:false,reason:'BPW34 deneyinde ters polarma, okuma ve dönüş düğümleri köprülenemez.'};
     if(!Sensors.ldrWiring(project,from,to,ignoreWireId,byId))return {ok:false,reason:'LDR deneyinde ölçüm, referans ve yük düğümleri köprülenemez.'};
     if(!Sensors.proximityWiring(project,from,to,ignoreWireId,byId))return {ok:false,reason:'Sensör deneyinde besleme, çıkış ve yük hatları doğrudan köprülenemez.'};
+    if(!Sensors.reedWiring(project,from,to,ignoreWireId,byId))return {ok:false,reason:'Reed deneyinde 5 V, GND ve D2 sinyal düğümleri ayrı kalmalıdır.'};
     if(!Sensors.hallWiring(project,from,to,ignoreWireId,byId))return {ok:false,reason:'Hall deneyinde besleme, BK sinyali ve NO yük yolu doğrudan köprülenemez.'};
     const graph=analyze(project,byId,{ignoreWireId});if(graph.invalidCatalog)return {ok:false,reason:'Katalog terminal listesi bozuk.'};const a=graph.at(from),b=graph.at(to);
     // Protect the authored temperature-input nets even if a separate source

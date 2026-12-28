@@ -763,6 +763,9 @@
         clear(project);return {blocked:true,stable:false,shortCircuit:false,oscillating:false,timed:false,damaged:[],reason:'sensor-lesson-net-or-source',physicalAcceptance:false};
       }
     }
+    if(!Sensors.reedWiring(project,undefined,undefined,undefined,byId)){
+      clear(project);return {blocked:true,stable:false,shortCircuit:false,oscillating:false,timed:false,damaged:[],reason:'reed-lesson-net-bridge',physicalAcceptance:false};
+    }
     if(Sensors.hallLesson(project)){
       const hall=project.components.filter(c=>c.id==='s1'&&c.typeId==='sensor-hall');
       // Restore the lesson marker in old saved exercises, not ordinary designs.

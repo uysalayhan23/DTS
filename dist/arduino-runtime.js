@@ -3,6 +3,8 @@
   const Library=typeof module==='object'&&module.exports?require('./arduino-library.js'):root.DTSArduinoLibrary;
   const Examples=typeof module==='object'&&module.exports?require('./arduino-examples.js'):root.DTSArduinoExamples;
   const IncrementalEncoder=typeof module==='object'&&module.exports?require('./incremental-encoder.js'):root.DTSIncrementalEncoder;
+  const SensorModels=typeof module==='object'&&module.exports?require('./sensors.js'):null;
+  const reedNetValid=(project,byId)=>(SensorModels||root.CCSSensors).reedWiring(project,undefined,undefined,undefined,byId);
   const clamp=(v,a,b,f=a)=>Number.isFinite(Number(v))?Math.max(a,Math.min(b,Number(v))):f;
   const uid=()=> 'arduino-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8);
   const sketches=Object.fromEntries((Examples?.catalog||[]).map(x=>[x.id,{name:x.title,title:x.title,code:x.code,circuit:x.circuit,compatibility:x.compatibility,simSupport:x.simSupport}]));
@@ -320,7 +322,7 @@
    const raw=s?.reedMagnet,magnet=(typeof raw==='number'||(typeof raw==='string'&&raw.trim()!==''))?Number(raw):NaN;
    const setting=Number.isFinite(magnet)&&magnet>=0&&magnet<=100,near=setting&&magnet>=65;
    const items=attached(project,byId,g,b,'D2');
-   const valid=!!(powered&&setting&&same(ps,'P',b,'5V')&&same(ps,'M',b,'GND')&&
+   const valid=!!(powered&&setting&&reedNetValid(project,byId)&&same(ps,'P',b,'5V')&&same(ps,'M',b,'GND')&&
     same(s,'DO',b,'D2')&&items.length===1&&items[0].c===s&&items[0].p==='DO'&&
     !['5V','GND','3V3','VIN','A0'].some(pin=>same(b,'D2',b,pin)));
    b._reedInputValid=valid;b._reedInputFault=valid?'':'Reed sanal D2 sinyali, 5 V/0 V bağlantısı veya mıknatıs ayarı geçersiz';

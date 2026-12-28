@@ -59,3 +59,33 @@ test('Reed and LM35 5 V authored rail keeps DC+ brown during conductor synchroni
   }
  }
 });
+test('Reed rejects a saved D2-to-other-pin bridge and restores after removal',()=>{
+ const p=clone(lessons.byId[ids[0]].project),b=part(p,'u1'),s=part(p,'s1');s.reedMagnet=80;
+ let now=1000;const tick=()=>{for(let n=0;n<4;n++)Arduino.tick(p,byId,{now:now+=100})};
+ tick();assert.equal(b._reedInputValid,true);
+ p.wires.push({id:'bad',from:{c:'u1',p:'D2'},to:{c:'u1',p:'D3'},role:'SIGNAL'});
+ tick();assert.equal(b._reedInputValid,false,'D2 must not share an unrelated board pin');
+ p.wires.pop();tick();assert.equal(b._reedInputValid,true);
+});
+test('Reed editor rejects cross-net and unrelated board pin bridges while allowing a broken wire to be rebuilt',()=>{
+ const C=require('../dist/conductors.js'),p=clone(lessons.byId[ids[0]].project);
+ const ep=(c,p)=>({c,p});
+ assert.equal(C.check(p,nativeById,ep('u1','D2'),ep('u1','D3')).ok,false);
+ assert.equal(C.check(p,nativeById,ep('ps','P'),ep('ps','M')).ok,false);
+ const i=p.wires.findIndex(w=>w.from.c==='s1'&&w.from.p==='DO'),w=p.wires.splice(i,1)[0];
+ assert.equal(C.check(p,nativeById,w.from,w.to).ok,true);
+});
+test('Reed bridge guard covers all lesson aliases, junctions, native solve and recovery',()=>{
+ const C=require('../dist/conductors.js'),S=require('../dist/sensors.js');
+ const ep=(c,p)=>({c,p}),wire=(from,to,id)=>({from,to,id,role:'SIGNAL',probeLead:true});
+ for(const id of ids){
+  const p=clone(lessons.byId[id].project),s=part(p,'s1');s.reedMagnet=80;
+  p.junctions.push({id:'j1',x:0,y:0});
+  p.wires.push(wire(ep('u1','D2'),{j:'j1'},'j-a'),wire({j:'j1'},ep('u1','D3'),'j-b'));
+  assert.equal(S.reedWiring(p,undefined,undefined,undefined,nativeById),false,id);
+  assert.equal(native.solve(p,nativeById,{now:1000}).blocked,true,id);
+  assert.equal(C.check(p,nativeById,ep('ps','P'),ep('ps','M')).ok,false,id);
+  p.wires.pop();p.wires.pop();assert.equal(S.reedWiring(p,undefined,undefined,undefined,nativeById),true,id);
+  assert.notEqual(native.solve(p,nativeById,{now:1100}).blocked,true,id);
+ }
+});
