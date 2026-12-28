@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "line": "TUTORIAL",
+  "candidate": "d446cbb7c7aeae7b0851f4a9a991b643b4c3aec4",
+  "tree": "913afbcaf02c87d0dc472b15d829edfcdf9da06a",
+  "parent": "011696d210e116e442d549732aa52ea52e837c83",
+  "baseTree": "075a659d0e014f9b9abeacc2fa42910def6c166c",
+  "previousCandidate": "0c96cacb1e0dfb6f2134d8f7b01348ec91388ad6",
+  "status": "BAGLANTI_VAR_KABUL_ACIK",
+  "acceptanceStatus": "REVIEW",
+  "summary": "Reject forged probe flags in proximity and optical wiring; distinguish reflected light, dark-on barriers and fiber in inquiry steps.",
+  "featureIds": [
+    "sensor-analog-apps-outline-049",
+    "sensor-analog-apps-outline-067",
+    "sensor-analog-apps-outline-084",
+    "sensor-analog-apps-outline-131"
+  ],
+  "changedPaths": [
+    {
+      "path": "dist/sensors.js",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "35cf8cb48714ca5d8eae8596e2b21ea4c713734e"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "c3b9d8205fbc2d101353109256567472b0dc1aeb"
+      }
+    },
+    {
+      "path": "dist/tutorial-installation-smart-motor.js",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "8787a0f81da40dae7cc0b9628c0695c249d8aeec"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "8702bcf013458011d70bc28453cd50d3ff35e19d"
+      }
+    },
+    {
+      "path": "tests/tutorial-optical-recovery.test.cjs",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "e81399b186b7923ab8edb20ccdc147b1eb1bbb92"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "6f935118a66c005fe372c3741cb7bdc9f3a86bd7"
+      }
+    }
+  ],
+  "deletedPaths": [],
+  "offline": true,
+  "storage": {
+    "schemaChanged": false,
+    "migration": false
+  },
+  "evidence": {
+    "tests": {
+      "passed": 306,
+      "failed": 0,
+      "command": "taskset -c 0-3 node scripts/run-tests.cjs"
+    },
+    "targeted": {
+      "passed": 30,
+      "failed": 0,
+      "command": "node --test tests/tutorial-optical-recovery.test.cjs tests/tutorial-proximity-recovery.test.cjs"
+    },
+    "check": true,
+    "qualityGates": true,
+    "acceptanceGate": true,
+    "package": {
+      "files": 850,
+      "sha256": "f1ec656c9bf7ebd313e441f15841fa85c5009591f11a8d1a2e0e5d73d4141388",
+      "crc": "passed",
+      "extractedFileHashes": "passed"
+    },
+    "windowsEdge": {
+      "status": "NOT_RUN"
+    }
+  },
+  "open": [
+    "Windows/Edge visual and physical acceptance REVIEW. Optical paths are virtual; illumination, real range and transmitter supply are not physically validated."
+  ],
+  "next": "Audit remaining optical and adjacent sensor lessons in source order."
+}
