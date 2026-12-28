@@ -1,0 +1,131 @@
+{
+  "schemaVersion": 1,
+  "line": "TUTORIAL",
+  "candidate": "42518c5cd0c455c8eb317416cf976dfa028f5be9",
+  "tree": "6eeb20a4600983e2f8e7a099cf637937bb8a21a8",
+  "parent": "3da75ad27454707eeb2048e3ed2b66ba55de69cb",
+  "baseTree": "1ecb1577246e32aa6fb3f12c33d4795299d26678",
+  "previousCandidate": "c47ba4c009799915526093309a78c9be91773861",
+  "status": "BAGLANTI_VAR_KABUL_ACIK",
+  "acceptanceStatus": "REVIEW",
+  "summary": "Reject Reed cross-net and unrelated board pin bridges in editor and native simulation; clarify passive contact and powered module.",
+  "featureIds": [
+    "sensor-analog-apps-src-06",
+    "sensor-analog-apps-outline-036",
+    "sensor-analog-apps-outline-038"
+  ],
+  "changedPaths": [
+    {
+      "path": "dist/arduino-runtime.js",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "df699e602a35113a2ad759925aa6c3854222a227"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "052f2aac66eaa00e654bd89345c989533b461d25"
+      }
+    },
+    {
+      "path": "dist/conductors.js",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "aa03c10a19b277e939882f52d552fee943c2ae8d"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "75800d9444e8d0b9be56d23f49b1a29645c629bc"
+      }
+    },
+    {
+      "path": "dist/sensors.js",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "cff630e8b89637243f5e2e018101d264faeabfd4"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "35cf8cb48714ca5d8eae8596e2b21ea4c713734e"
+      }
+    },
+    {
+      "path": "dist/simulation.js",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "a7aa1a43c82849b5cca65ff0c07ea5fbc28ac32b"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "40088267df338d581f0827177f2efedbc53fbd7b"
+      }
+    },
+    {
+      "path": "dist/tutorial-installation-smart-motor.js",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "6b8c107995fe56ea3fdb7eec97ba0243f491d161"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "8199c0506606af213e6f6e76d9b658ea2e29beb2"
+      }
+    },
+    {
+      "path": "tests/tutorial-reed-supply.test.cjs",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "e5048675c27f2e25b8687eb633a93df633d323bd"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "f64d11122da07557e94d8057a8a4c9cdfce53f54"
+      }
+    }
+  ],
+  "deletedPaths": [],
+  "offline": true,
+  "storage": {
+    "schemaChanged": false,
+    "migration": false
+  },
+  "evidence": {
+    "tests": {
+      "passed": 303,
+      "failed": 0,
+      "command": "taskset -c 0-3 node scripts/run-tests.cjs"
+    },
+    "targeted": {
+      "passed": 12,
+      "failed": 0,
+      "command": "node --test tests/tutorial-reed-supply.test.cjs"
+    },
+    "check": true,
+    "qualityGates": true,
+    "acceptanceGate": true,
+    "package": {
+      "files": 850,
+      "sha256": "dcb8e735a471b2157f7207ffac4148a6517945aec5b7b1f52ee0df29a30a189e",
+      "crc": "passed",
+      "extractedFileHashes": "passed"
+    },
+    "windowsEdge": {
+      "status": "NOT_RUN"
+    }
+  },
+  "open": [
+    "Windows/Edge visual and physical module acceptance REVIEW. KY-021 output polarity and magnetic threshold are virtual model assumptions."
+  ],
+  "next": "Audit remaining Hall and subsequent sensor lessons."
+}
