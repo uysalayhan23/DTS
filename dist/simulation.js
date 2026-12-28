@@ -756,7 +756,7 @@
     const proximityMode=Sensors.proximityMode(project);
     if(proximityMode){
       const sid=proximityMode==='relay'?'s1':'s',sensor=project.components.find(c=>c.id===sid);
-      const optical={'sensor-analog-apps-outline-049':['sensor-diffuse','diffuse'],'sensor-analog-apps-outline-084':['sensor-through-beam','barrier'],'sensor-analog-apps-outline-131':['sensor-retroreflective','retro'],'sensor-analog-apps-outline-067':['sensor-fiber','fiber']}[project.tutorialLesson.id];
+      const optical={'sensor-analog-apps-outline-060':['sensor-through-beam','barrier'],'sensor-analog-apps-outline-049':['sensor-diffuse','diffuse'],'sensor-analog-apps-outline-084':['sensor-through-beam','barrier'],'sensor-analog-apps-outline-131':['sensor-retroreflective','retro'],'sensor-analog-apps-outline-067':['sensor-fiber','fiber']}[project.tutorialLesson.id];
       if(sensor&&optical&&sensor.typeId===optical[0])sensor.tutorialOpticalMode=optical[1];
       else if(sensor&&!optical&&['sensor','detector'].includes(byId[sensor.typeId]?.kind))sensor.tutorialProximityTarget=true;
       if((optical&&sensor&&sensor.typeId!==optical[0])||!Sensors.proximityWiring(project,undefined,undefined,undefined,byId)){

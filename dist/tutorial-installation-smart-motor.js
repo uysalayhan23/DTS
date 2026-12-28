@@ -280,7 +280,7 @@ for(const [id,type,target,range] of [["sensor-analog-apps-outline-063","proximit
 
 // Optical teaching modes: do not present beam interruption as a proximity
 // reflection measurement. The remote optical element is explicitly virtual.
-for(const [id,type,mode] of [["sensor-analog-apps-outline-049","sensor-diffuse","diffuse"],["sensor-analog-apps-outline-084","sensor-through-beam","barrier"],["sensor-analog-apps-outline-131","sensor-retroreflective","retro"]]){
+for(const [id,type,mode] of [["sensor-analog-apps-outline-060","sensor-through-beam","barrier"],["sensor-analog-apps-outline-049","sensor-diffuse","diffuse"],["sensor-analog-apps-outline-084","sensor-through-beam","barrier"],["sensor-analog-apps-outline-131","sensor-retroreflective","retro"]]){
  const l=L.byId[id],p=l?.project,s=p?.components.find(c=>c.id==='s1');
  const pairs=[['g1','P','s1','BN'],['g1','M','s1','BU'],['s1','BK','k1','A1'],['k1','A2','g1','M'],['g1','P','ka1','13'],['ka1','14','h1','X1'],['h1','X2','g1','M']];
  if(l?.kind!=='wiring'||p.tutorialLesson?.id!==id||p.components.length!==5||p.wires.length!==7||l.steps.length!==7||s?.typeId!=='sensor-through-beam'||p.components.find(c=>c.id==='g1')?.dcVoltage!==24||!pairs.every(([a,ap,b,bp])=>p.wires.some(w=>w.from.c===a&&w.from.p===ap&&w.to.c===b&&w.to.p===bp)))throw Error('Optical mode baseline changed '+id);
@@ -318,7 +318,7 @@ for(const [id,type,mode] of [["sensor-analog-apps-outline-049","sensor-diffuse",
  l.pedagogyReview={...l.pedagogyReview,opticalModeGuide:'OPTICAL-FIBER-REFLECTION-V1',nativeDynamicAcceptance:false,physicalAcceptance:false,windowsVisualAcceptance:false,manufacturerCalibrationVerified:false};
 }
 
-for(const [id,kind] of [['inductive-capacitive-1','prox'],['inductive-capacitive-2','prox'],['inductive-capacitive-3','prox'],['inductive-capacitive-4','prox'],['bero-1','prox'],['bero-2','prox'],['sensor-analog-apps-src-13','prox'],['sensor-analog-apps-outline-081','prox'],['sensor-analog-apps-outline-082','prox'],['sensor-analog-apps-outline-063','prox'],['sensor-analog-apps-outline-064','prox'],['sensor-analog-apps-outline-125','prox'],['sensor-analog-apps-outline-049','opt'],['sensor-analog-apps-outline-084','opt'],['sensor-analog-apps-outline-131','opt'],['sensor-analog-apps-outline-067','opt']]){
+for(const [id,kind] of [['inductive-capacitive-1','prox'],['inductive-capacitive-2','prox'],['inductive-capacitive-3','prox'],['inductive-capacitive-4','prox'],['bero-1','prox'],['bero-2','prox'],['sensor-analog-apps-src-13','prox'],['sensor-analog-apps-outline-081','prox'],['sensor-analog-apps-outline-082','prox'],['sensor-analog-apps-outline-063','prox'],['sensor-analog-apps-outline-064','prox'],['sensor-analog-apps-outline-125','prox'],['sensor-analog-apps-outline-060','opt'],['sensor-analog-apps-outline-049','opt'],['sensor-analog-apps-outline-084','opt'],['sensor-analog-apps-outline-131','opt'],['sensor-analog-apps-outline-067','opt']]){
  const l=L.byId[id],s=l.project.components.find(c=>c.id==='s'||c.id==='s1'),r=s.sensing.range;
  const steps=['Tahmin et: Hedef '+(2*r)+' mm uzaktan '+(r/2)+' mm yakına gelirse algılama ve yük nasıl değişir?',
  'Kanıt: Hedef türünü ve mesafesini değiştir; BK çıkışını, yükü ve varsa WH çıkışını ayrı ayrı gözle. BN, BU ve BK bağlantılarını sanal olarak ayrı kesip geri bağla.',
@@ -661,6 +661,68 @@ for(const suffix of ['053','059']){
  l.beginnerSteps=steps;l.practiceGuide={...l.practiceGuide,steps:steps.slice(),observations:[sound?'120 → 800 → 120 sanal değerinde OFF → ON → OFF.':'Hareket yok → var → yok iken LED OFF → ON → OFF.',sound?'Ayrı buzzer beslemesi ve ortak 0 V gereklidir.':'LED katodu GND dönüşü olmadan yük akımı tamamlanmaz.','Gerçek sensör kalibrasyonu yapılmaz.'],physicalTestAccepted:false};
  l.quiz=sound?{question:'D9 sinyali HIGH olsa da buzzerın GND kablosu açık ise ne beklenir?',options:['Buzzer susar; besleme dönüşü tamamlanmaz.','Buzzer her durumda öter.','D2 gerçek dB ölçer.'],answer:0,why:'Sinyal komutu ile yükün besleme yolu farklıdır.'}:{question:'D9 HIGH ve LED katot dönüşü açık ise ne beklenir?',options:['LED sönük kalır; akım yolu tamamlanmaz.','PIR mutlaka arızalıdır.','LED daha parlak yanar.'],answer:0,why:'D9 komutu tek başına yeterli değildir; seri LED yük akımı için GND dönüşü gerekir.'};
  l.pedagogyReview={...l.pedagogyReview,digitalSensorInquiry:'INPUT-OUTPUT-SUPPLY-V1',sourceCircuitPreserved:true,physicalAcceptance:false,windowsVisualAcceptance:false};
+}
+// 060 is the introductory sensor/transducer example. Its standard PNP
+// barrier graph remains intact; replace stale analog formula content.
+{
+ const l=L.byId['sensor-analog-apps-outline-060'];
+ l.summary='Sensör ve transdüser kavramını karşılıklı optik bariyer ve dijital PNP yüküyle incele.';
+ l.explanation='Sensör bir fiziksel olayı algılar; transdüser bir büyüklüğü başka tür bir sinyale dönüştürür. Bu örnekte ışığın kesilip kesilmediği bilgisi dijital elektriksel çıkışa dönüşür; doğrusal analog gerilim ölçümü yapılmaz. '+l.explanation;
+ l.learningGoal='Işık olayının dijital bilgiye dönüşmesini, optik algılamayı, BN/BU beslemesini ve K1–H1 yük yolunu ayırt etmek.';
+ l.practiceGuide={...l.practiceGuide,heading:'Optik bariyer: fiziksel olaydan dijital sinyale',canonicalGraphUnchanged:true,steps:l.beginnerSteps.slice(),observations:['Sanal opak hedef hizalı ve 20 mm yakında: K1 ve H1 etkin; 80 mm uzakta: pasif.','Optik olay, BK çıkışı ve H1 yük yolu ayrı gözlemlenir.','Sanal verici ideal çevre elemanıdır; gerçek verici beslemesi ve üretici kalibrasyonu doğrulanmaz.']};
+ l.meb={...l.meb,appLearningGoal:l.learningGoal};
+ l.pedagogyReview={...l.pedagogyReview,sourceCircuitPreserved:true};
+}
+// Reference-only concept cards: do not imply a live circuit or a measured value.
+for(const card of [
+ {
+  n:'058',types:['proximity','capacitive-detector','photoeye'],
+  summary:'Algılanacak hedefe göre uygun sensörü seç ve örnek eşik kararını yorumla.',
+  explanation:'Endüktif sensör metal hedefe uygundur. Kapasitif sensör plastik gibi metal olmayan hedefleri de algılayabilir; optik sensör ışık yolunun kesilmesi veya geri dönmesiyle çalışabilir. Bir örnek aktif-yüksek eşik kuralında giriş 10 birimi bulduğunda çıkış 1, altında 0 olsun. 8 → 0, 10 → 1, 12 → 1; bunlar varsayımsal sayılardır, cihaz kalibrasyonu değildir.',
+  goal:'Hedefin özelliğine göre algılama ilkesini ve örnek eşik kararını açıklamak.',
+  steps:['Tahmin et: metal parça, plastik parça ve ışık yolunu kesen kutu için hangi sensörü seçersin?','Kanıt topla: üç malzemenin algılama ilkesini karttan karşılaştır; örnek eşik tablosunda 8, 10, 12 sayılarını sırayla işaretle.','Neden-sonuç kur: hedefin özelliği algılama yöntemini, belirlenen eşik kuralı dijital kararı etkiler.','Öz değerlendirme: plastik için endüktif sensörü neden ilk seçenek saymazsın? 10 örnek eşiği gerçek cihaz değeri mi?'],
+  quiz:{question:'Varsayımsal aktif-yüksek eşik 10 ve giriş 8 birim ise çıkış nedir?',options:['0; giriş eşik altında.','1; giriş eşiği aştı.','Kesin arıza.'],answer:0,why:'Bu varsayımsal örnekte 10 ve üstü 1, altı 0 olarak tanımlandı; gerçek model değerleri farklı olabilir.'}
+ },{
+  n:'061',types:['sensor-through-beam'],
+  summary:'Endüstriyel sensörü hedef, elektriksel özellikler ve çevre koşullarına göre seç.',
+  explanation:'Önce besleme gerilimi ve polarite, sonra çıkış türü (PNP/NPN, NO/NC) ve izin verilen yük akımı doğrulanır. Menzil hedefin algılanabildiği uzaklığı, tekrarlanabilirlik aynı koşulda benzer karar verme özelliğini anlatır. Kir, nem, sıcaklık ve montaj hizası da seçimi etkiler. Gösterilen optik sensör yalnız bir örnektir; gerçek değerler ürünün veri sayfasından okunur.',
+  goal:'Sensör seçiminde besleme, çıkış, menzil, yük ve ortam özelliklerini ayrı değerlendirmek.',
+  steps:['Tahmin et: aynı görünümlü iki sensörün beslemesi veya çıkış tipi farklı olabilir mi?','Kanıt topla: örnek gövdede BN/BU/BK uçlarını bul; veri sayfasında aranacak gerilim, çıkış, yük akımı, menzil ve ortam bilgilerini listele.','Neden-sonuç kur: doğru hedefi algılayan sensör bile besleme veya alıcı girişine uygun değilse kullanılabilir sinyal vermeyebilir.','Öz değerlendirme: yalnız gövde rengiyle seçim yapmak yeterli mi? Bilmediğin özellikleri nereden doğrularsın?'],
+  quiz:{question:'Bir sensörü seçmeden önce etiket ve veri sayfasında hangi bilgiler karşılaştırılır?',options:['Besleme, çıkış türü, yük sınırı, menzil ve ortam koşulları.','Yalnız gövdenin rengi.','Yalnız kablonun boyu.'],answer:0,why:'Veri sayfasındaki elektriksel ve çevresel özelliklerin hedefe ve alıcıya uygunluğu birlikte değerlendirilir.'}
+ },{
+  n:'062',types:['proximity','capacitive-detector','photoeye'],
+  summary:'Dijital çıkışın iki durumunu, NO/NC mantığını ve PNP/NPN akım yönünü ayırt et.',
+  explanation:'Dijital çıkış etkin veya pasif olabilir (1/0). Etkin PNP çıkış yük yolunu pozitif besleme tarafına, etkin NPN çıkış 0 V tarafına bağlayan elektronik anahtar gibi davranır. NO ve NC ise hedef yokken çıkışın normalde pasif ya da etkin olmasıyla ilgilidir; PNP/NPN ile aynı kavram değildir. Örnek üç telli 24 V modelde BN besleme, BU dönüş ve BK çıkış olarak kullanılır; her cihazın terminali ve elektriksel sınırı ayrıca doğrulanır. Elektronik çıkış mekanik kuru kontak değildir.',
+  goal:'Dijital etkin/pasif çıkışı, akım yönünü ve NO/NC davranışını ayrı açıklamak.',
+  steps:['Tahmin et: PNP-NO algıladığında ve PNP-NC algıladığında çıkış aynı durumda mıdır?','Kanıt topla: karttaki sensörlerin hedefini karşılaştır; örnek PNP/NPN akım yolu ve NO/NC durum tablosunu kâğıt üzerinde çiz.','Neden-sonuç kur: PNP/NPN etkin akım yolunu, NO/NC hedefe karşı hangi durumda etkin olunduğunu belirler. Besleme yokken etkinlik garanti edilmez.','Öz değerlendirme: NC bir sensörün beslemesi kesilirse çıkışının mutlaka etkin olduğunu neden söyleyemezsin?'],
+  quiz:{question:'PNP/NPN ile NO/NC arasındaki fark nedir?',options:['PNP/NPN akım yolunu, NO/NC hedefe göre çıkış davranışını anlatır.','İkisi de yalnız kablo rengini anlatır.','NC beslemesiz de mutlaka pozitif çıkış verir.'],answer:0,why:'Elektronik çıkışın akım yönü ile algılama mantığı ayrı özelliklerdir.'}
+ },{
+  n:'065',types:['sensor-hall','reed-no','reed-nc'],source:['proximity','capacitive-detector','photoeye'],
+  labels:['Hall etkili sensör · PNP','Reed manyetik kontak · NO','Reed manyetik kontak · NC'],
+  summary:'Mıknatısın etkisini elektronik Hall sensörü ile mekanik reed kontaklarda karşılaştır.',
+  explanation:'Hall etkili sensör manyetik alanı elektronik olarak algılar ve örnek PNP çıkışı için besleme ister. Reed kontakta manyetik alan ince kontakların konumunu değiştirebilir; yalın kontak kendi başına çıkış gerilimi üretmez. Gösterilen NO ve NC reed örneklerinin normal durumları farklıdır. Hall sensörünün elektronik çıkışı ile potansiyelsiz reed kontağı aynı biçimde değerlendirilmez.',
+  goal:'Manyetik algılama, elektronik Hall çıkışı ve NO/NC reed kontak farkını açıklamak.',
+  steps:['Tahmin et: aynı mıknatısı Hall ve NO reed yanına getirince hangi tür elektriksel değişiklik bekleriz?','Kanıt topla: Hall üzerindeki BN/BU/BK ve reed NO/NC kontak uçlarını ayrı bul; normal ve algılama durumlarını bir çizelgede karşılaştır.','Neden-sonuç kur: mıknatıs alanı Hall elektronik devresini veya reed kontağı etkiler. Hall için besleme, reed üzerinden yük akması için harici akım yolu gerekir.','Öz değerlendirme: reed kontağın kendi başına gerilim ürettiğini söylemek doğru mu? Hall ile NC reed aynı terminal yapısına sahip mi?'],
+  quiz:{question:'Mıknatıs yaklaştığında yalın reed kontak ile Hall sensörü arasındaki temel fark nedir?',options:['Reed kontak konumu değişebilir; beslemeli Hall elektronik bir çıkış verir.','İkisi de kendi besleme gerilimini üretir.','İkisi de aynı üç terminali kullanır.'],answer:0,why:'Mıknatıs her ikisinin girişidir; reed kontak ve elektronik Hall çıkışı farklı yapılardır.'}
+ },{
+  n:'066',types:['sensor-through-beam'],
+  summary:'Üç optik algılama ilkesini ve ışıkta/karanlıkta çalışan çıkış davranışını karşılaştır.',
+  explanation:'Karşılıklı ışık bariyerinde ayrı verici ışığı alıcıya gönderir. Reflektörlü düzende karşıdaki reflektör ışığı geri döndürür. Cisimden yansıma düzeninde algılanan hedef ışığı alıcıya geri yansıtır. Dark-on ışık alıcıya ulaşmadığında, light-on ışık alıcıya ulaştığında etkin olmayı anlatır; bu tercih PNP/NPN çıkış yönünden ayrıdır. Hizalama, yüzey ve kir ışık yolunu etkileyebilir. Gösterilen malzeme karşılıklı bariyer örneğidir.',
+  goal:'Optik yolun üç biçimini ve dark-on/light-on seçimini elektriksel çıkıştan ayırmak.',
+  steps:['Tahmin et: opak bir kutu karşılıklı bariyerin ortasına girerse alıcıya ulaşan ışık artar mı azalır mı?','Kanıt topla: karttaki karşılıklı sensör örneğini incele; üç optik ışık yolunu oklarla kâğıda çiz.','Neden-sonuç kur: bariyerde ışık kesilir, cisimden yansımalı düzende hedef ışığı geri gönderebilir. Dark-on ve light-on bu değişime farklı cevap verir.','Öz değerlendirme: kirli veya hizasız alıcı neden hedef varmış gibi davranabilir? Işık algılansa bile besleme ve yük yolu neden gereklidir?'],
+  quiz:{question:'Dark-on ile light-on arasındaki fark nedir?',options:['Dark-on ışık ulaşmadığında, light-on ulaştığında etkin olur.','İkisi PNP ve NPN ile tamamen aynı kavramdır.','Her ikisi de beslemesiz çalışır.'],answer:0,why:'Dark-on ve light-on optik kararın iki farklı biçimidir; çıkış devresinin türü ayrı belirlenir.'}
+ }
+]){
+ const l=L.byId['sensor-analog-apps-outline-'+card.n],p=l?.project,original=card.source||card.types;
+ if(l?.kind!=='quiz'||p?.referenceOnly!==true||p.wires.length||l.steps.length||p.components.map(c=>c.typeId).join('|')!==original.join('|'))throw Error('Sensor concept card baseline changed '+card.n);
+ if(card.source)p.components=p.components.map((c,i)=>({...c,typeId:card.types[i],label:card.labels[i]}));
+ l.summary=card.summary;l.explanation=card.explanation+' Bu kart kablosuz referans incelemesidir; canlı elektriksel ölçüm yapılmaz.';
+ l.learningGoal=card.goal;l.beginnerSteps=card.steps;l.quiz=card.quiz;
+ l.materials=materialRows(p);
+ l.practiceGuide={...l.practiceGuide,heading:'Kavram inceleme ve öz değerlendirme',method:'reference-only',virtualOnly:true,canonicalGraphUnchanged:!card.source,physicalTestAccepted:false,pedagogicalAcceptance:false,fullyRich:false,steps:card.steps.slice(),observations:[card.summary,'Kablosuz referans kartı; ölçülen elektriksel değer yoktur.']};
+ l.meb={...l.meb,appLearningGoal:l.learningGoal};
+ l.pedagogyReview={...l.pedagogyReview,componentIds:card.types.slice(),sensorConceptInquiry:'SENSOR-COMPARISON-V1',sourceCircuitPreserved:!card.source,physicalAcceptance:false,windowsVisualAcceptance:false};
+ if(card.source)l.topicReview={...l.topicReview,sourceCircuitPreserved:false,simulationAcceptance:false,visualAcceptance:false,referenceMaterialCorrection:true};
 }
 L._smartMotorReference=true;
 })(typeof window==='undefined'?globalThis:window);
