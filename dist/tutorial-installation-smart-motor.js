@@ -446,5 +446,23 @@ for(const id of ['opamp-apps-src-08','sensor-analog-apps-outline-055']){
  lesson.beginnerSteps=steps;
  lesson.practiceGuide={...lesson.practiceGuide,steps:steps.slice()};
 }
+for(const id of ['sensor-analog-apps-src-01','sensor-analog-apps-outline-031','sensor-analog-apps-outline-085']){
+ const lesson=L.byId[id];
+ lesson.explanation='B1 NTC ısındıkça direnci azalır ve R1 ile oluşturduğu bölücü U1/3 gerilimini yükseltir. Bu gerilim yaklaşık 12 V olan U1/2 referansını geçince U1/1 çıkışı yükselir. RG ve RP, Q1’in kapısındaki gerilimi belirler. Q1 iletimdeyken lamba akımı G1/P → H1 → Q1/D → Q1/S → G1/M yolunu izler. Akımın akması için yük yolunun kapanması gerekir. Gösterilen değerler sanal devreye aittir.';
+ const steps=[
+  'Tahmin et. 15 °C’den 35 °C’ye çıkınca NTC direnci, IN+ ve lamba akımı nasıl değişir?',
+  'Kanıt topla. 15 → 35 → 15 °C seç. Her adımda IN+, IN−, Q1 kapı gerilimi ve H1 akımını kaydet. DCV ölçümünde kırmızı probu U1/1’e, siyah probu G1/M’ye temas ettir.',
+  'Neden-sonuç kur. Q1’in kapı gerilimi yüksekken sanal H1 dönüş kablosunu ayır. Lamba akımının neden sıfıra düştüğünü akım yolunu izleyerek açıkla.',
+  'Öz değerlendirme yap. Kapı gerilimi yüksekken lamba sönükse hangi bağlantıyı ölçersin? Probları ters takarsan gerilimin işareti nasıl değişir?'
+ ];
+ lesson.beginnerSteps=steps;
+ lesson.quiz={
+  question:'Q1’in kapı gerilimi yüksek, ama H1 dönüş kablosu açık. Lamba neden sönük?',
+  options:['Yük devresi açık olduğu için H1’den akım geçmez.','NTC her sıcaklıkta aynı dirençtedir.','LM358’in referans gerilimi lamba akımıdır.'],
+  answer:0,
+  why:'Kapı gerilimi Q1’i kumanda eder. Lamba akımı kapalı yük yoluna ihtiyaç duyar.'
+ };
+ lesson.practiceGuide={...lesson.practiceGuide,steps:steps.slice()};
+}
 L._smartMotorReference=true;
 })(typeof window==='undefined'?globalThis:window);

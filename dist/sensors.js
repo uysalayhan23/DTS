@@ -153,12 +153,16 @@
   }
   const ldrMode=project=>{
     const id=project?.tutorialLesson?.id;
+    if(['sensor-analog-apps-src-01','sensor-analog-apps-outline-031','sensor-analog-apps-outline-085'].includes(id))return 'ntc-lamp';
     return ["sensor-analog-apps-src-10","sensor-analog-apps-outline-050","sensor-analog-apps-outline-051"].includes(id)?'dark':["sensor-analog-apps-src-11","sensor-analog-apps-outline-052"].includes(id)?'dim':["opamp-apps-src-07","sensor-analog-apps-outline-054"].includes(id)?'compare':null;
   };
   function ldrWiring(project,from,to,ignoreWireId,byId){
     const mode=ldrMode(project);if(!mode)return true;
     const groups=mode==='dim'?
       [['g1/P','s1/1','h1/X1'],['g1/M','r1/2','q1/S'],['s1/2','r1/1','q1/G'],['h1/X2','q1/D']]:
+      mode==='ntc-lamp'?
+      [['g1/P','s1/1','r2/1','u1/8','h1/X1'],['g1/M','r1/2','r3/2','u1/4','rp/2','q1/S'],
+       ['s1/2','r1/1','u1/3'],['r2/2','r3/1','u1/2'],['u1/1','rg/1'],['rg/2','rp/1','q1/G'],['h1/X2','q1/D']]:
       mode==='dark'?
       [['g1/P','s1/1','r2/1','u1/8','h1/X1'],['g1/M','r1/2','r3/2','u1/4','rp/2','q1/S'],
        ['s1/2','r1/1','u1/2'],['r2/2','r3/1','u1/3'],['u1/1','rg/1'],['rg/2','rp/1','q1/G'],['h1/X2','q1/D']]:
@@ -168,8 +172,25 @@
     const ep=r=>r?.j?'J/'+r.j:r?.c&&r?.p?r.c+'/'+r.p:null;
     const join=(a,b)=>{a=ep(a);b=ep(b);if(a&&b)parent.set(find(a),find(b))};
     const leads=typeof module==='object'&&module.exports?require('./probe-leads.js'):root.DTSProbeLeads;
-    for(const w of project.wires||[])if((ignoreWireId===undefined||w.id!==ignoreWireId)&&!w.mechanical&&w.role!=='MECHANICAL'&&!(byId?leads?.info(project,byId,w):w.role==='MEASURE'))join(w.from,w.to);
-    if(from&&to)join(from,to);
+    const wire=(w)=>{
+      const lead=byId&&leads?.info(project,byId,w);
+      if(mode==='ntc-lamp'&&lead){
+        const jack=[w.from,w.to].find(e=>e?.c==='v1')?.p;
+        return lead.meter?.id==='v1'&&
+          ((lead.probe?.id==='v1-red'&&['V','10A'].includes(jack))||
+           (lead.probe?.id==='v1-black'&&jack==='COM'));
+      }
+      if(!lead&&(byId||mode==='ntc-lamp'||w.role!=='MEASURE'))join(w.from,w.to);
+      return true;
+    };
+    for(const w of project.wires||[]){
+      if(ignoreWireId!==undefined&&w.id===ignoreWireId||w.mechanical||w.role==='MECHANICAL')continue;
+      if(!wire(w))return false;
+    }
+    if(from&&to){
+      if(mode==='ntc-lamp'){if(!wire({from,to}))return false;}
+      else join(from,to);
+    }
     const seen=new Map();
     for(const [i,group] of groups.entries())for(const pin of group){const r=find(pin);if(seen.has(r)&&seen.get(r)!==i)return false;seen.set(r,i);}
     const sourceKinds=new Set(['supply','supply3','supply-dc-plus','supply-dc-minus','battery','bell-transformer','ac-virtual-source','virtual-bipolar-study-source','power24','rectifier']);

@@ -1727,7 +1727,8 @@
   for(const b of cts){const a=pin(b.c,'S1'),z=pin(b.c,'S2'),adj=new Map();for(const v of branches){if(!adj.has(v.a))adj.set(v.a,[]);if(!adj.has(v.b))adj.set(v.b,[]);adj.get(v.a).push(v.b);adj.get(v.b).push(v.a)}const seen=new Set(),q=[a];while(q.length){const n=q.pop();if(seen.has(n))continue;seen.add(n);q.push(...(adj.get(n)||[]))}b.c._secondaryOpen=!seen.has(z);}
   // Report the solved comparator nodes only for a powered source graph.
   const comparatorId=project.tutorialLesson?.id;
-  const ntcComparator=['opamp-apps-src-08','sensor-analog-apps-outline-055'].includes(comparatorId);
+  const ntcLamp=['sensor-analog-apps-src-01','sensor-analog-apps-outline-031','sensor-analog-apps-outline-085'].includes(comparatorId);
+  const ntcComparator=ntcLamp||['opamp-apps-src-08','sensor-analog-apps-outline-055'].includes(comparatorId);
   if(!options.sampleOnly&&(ntcComparator||['opamp-apps-src-07','sensor-analog-apps-outline-054'].includes(comparatorId))){
     const get=id=>project.components.find(c=>c.id===id);
     const chip=get('u1'),supply=get('g1'),sensor=get('s1');
@@ -1742,23 +1743,40 @@
       [['r2','2'],['r3','1'],['u1','2']],
       [['u1','7'],['u1','6']]
     ];
+    const lamp=get('h1'),mosfet=get('q1');
+    if(ntcLamp){
+      nets.pop();
+      nets[1].push(['rp','2'],['q1','S']);
+      nets[1]=nets[1].filter(([id,terminal])=>id!=='u1'||terminal!=='5');
+      nets.push([['u1','1'],['rg','1']],[['rg','2'],['rp','1'],['q1','G']]);
+    }
     if(biased){
       nets[0].push(['rb','1']);
       if(referenceOpen){nets[3].pop();nets.push([['u1','2'],['rb','2']]);}
       else nets[3].push(['rb','2']);
     }
     const partsPresent=nets.every(group=>group.every(([id])=>!!get(id)));
-    const distinct=()=>new Set([...nets.map(group=>pin(get(group[0][0]),group[0][1])),pin(chip,'1')]).size===nets.length+1;
+    const distinct=()=>{
+      const nodes=nets.map(group=>pin(get(group[0][0]),group[0][1]));
+      if(!ntcLamp)nodes.push(pin(chip,'1'));
+      return new Set(nodes).size===nodes.length;
+    };
     if(chip?.typeId==='lm358p-dip8'&&sensor?.typeId===(ntcComparator?'sensor-ntc':'ldr-gl5528')&&
        (!biased||bias?.typeId==='resistor'&&bias.resistance===100000)&&partsPresent&&
        (!ntcComparator||distinct())&&
+       (!ntcLamp||lamp?.typeId==='standard-light'&&mosfet?.typeId==='irf540n-mosfet'&&
+        ['rg','rp'].every(id=>get(id)?.typeId==='resistor'))&&
        supply?.typeId==='arduino-bench-supply'&&supply.sourceEnabled!==false&&
        ['r1','r2','r3'].every(id=>get(id)?.typeId==='resistor')&&
        nets.every(group=>group.every(([id,terminal])=>pin(get(id),terminal)===pin(get(group[0][0]),group[0][1])))&&
-       chip._opampChannels?.['1']?.powered&&chip._opampChannels?.['7']?.powered){
+       chip._opampChannels?.['1']?.powered&&(ntcLamp||chip._opampChannels?.['7']?.powered)){
       const ground=secondary.get(pin(supply,'M'))?.[0];
       const at=terminal=>secondary.get(pin(chip,terminal))?.[0]-ground;
-      const data={inputV:at('3'),referenceV:at('2'),outputV:at('1'),spareV:at('7')};
+      const data={inputV:at('3'),referenceV:at('2'),outputV:at('1')};
+      if(ntcLamp){
+        data.gateV=secondary.get(pin(mosfet,'G'))?.[0]-ground;
+        data.lampCurrentA=lamp._currentValue;
+      }else data.spareV=at('7');
       if(Object.values(data).every(Number.isFinite)){
         chip[sampleKey]=ntcComparator?{...data,referenceOpen}:data;
       }

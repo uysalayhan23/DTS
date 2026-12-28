@@ -1140,7 +1140,8 @@ function setLdrDarkLux(project,value){
 }
 const ldrComparatorIds=['opamp-apps-src-07','sensor-analog-apps-outline-054'];
 const ldrComparatorPresets=[1,10,100,1000];
-const ntcComparatorIds=['opamp-apps-src-08','sensor-analog-apps-outline-055'];
+const ntcLampIds=['sensor-analog-apps-src-01','sensor-analog-apps-outline-031','sensor-analog-apps-outline-085'];
+const ntcComparatorIds=['opamp-apps-src-08','sensor-analog-apps-outline-055',...ntcLampIds];
 const ntcComparatorPresets=[15,25,35];
 function ldrComparatorPanel(project,ntc=false){
  const sensor=project?.components?.find(c=>c.id==='s1');
@@ -1151,9 +1152,12 @@ function ldrComparatorPanel(project,ntc=false){
  const unit=ntc?' °C':' lux',control=ntc?'data-ntc-comparator-temperature':'data-ldr-comparator-lux';
  const meter=project?.components?.find(c=>c.id==='v1')?._meter;
  const volts=v=>Number.isFinite(v)?esc(v.toFixed(2))+' V':'—';
+ const lampLesson=ntc&&ntcLampIds.includes(project?.tutorialLesson?.id);
+ const amps=Number.isFinite(sample?.lampCurrentA)?esc((sample.lampCurrentA*1000).toFixed(1))+' mA':'—';
+ const auxiliary=lampLesson?'Q1 G–S '+volts(sample?.gateV)+' · H1 akımı '+amps:'U1B çıkışı '+volts(sample?.spareV);
  return '<section class="tutorial-ldr-virtual"><h3>'+(ntc?'NTC':'LDR')+' · LM358 karşılaştırıcı</h3>'+
   '<p>IN+ '+volts(sample?.inputV)+' · IN− '+volts(sample?.referenceV)+' · OUT '+volts(sample?.outputV)+'</p>'+
-  '<p>U1B çıkışı '+volts(sample?.spareV)+' · V1 '+(meter?.mode==='DCV'?esc(meter.display)+' '+esc(meter.unit):'—')+'</p>'+
+  '<p>'+auxiliary+' · V1 '+(meter?.mode==='DCV'?esc(meter.display)+' '+esc(meter.unit):'—')+'</p>'+
   (sample?.referenceOpen?'<p>Referans kablosu açık. RB, IN− gerilimini beslemeye doğru çekiyor.</p>':'')+
   '<div class="tutorial-ldr-presets">'+presets.map(value=>
    '<button type="button" '+control+'="'+value+'" aria-pressed="'+(selected===value)+'">'+value+unit+'</button>'
