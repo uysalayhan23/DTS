@@ -747,6 +747,12 @@
       clear(project);
       return {blocked:true,stable:false,shortCircuit:false,oscillating:false,timed:false,damaged:[],nativeModel:'smart-motor-reference-only',physicalAcceptance:false,reason:'reference-only'};
     }
+    // These seven authored cards contain no live circuit. Reject stale saved
+    // graphs with the same lesson identity, regardless of the saved flag.
+    if(typeof referenceId==='string'&&/^sensor-analog-apps-outline-0(?:69|7[0-5])$/.test(referenceId)){
+      clear(project);
+      return {blocked:true,stable:false,shortCircuit:false,oscillating:false,timed:false,damaged:[],nativeModel:'analog-sensor-reference-only',physicalAcceptance:false,reason:'reference-only'};
+    }
     if(!Sensors.optoWiring(project)){
       clear(project);
       return {blocked:true,stable:false,shortCircuit:false,oscillating:false,timed:false,damaged:[],reason:'tlp521-net-bridge',physicalAcceptance:false};
