@@ -1,0 +1,148 @@
+{
+  "schemaVersion": 1,
+  "line": "TUTORIAL",
+  "candidate": "af15cd043203123afb4c9939f166a331baa2c45d",
+  "tree": "b7303ba5386c85c28429719ae4911b74b7e611f8",
+  "parent": "03e1d5aaf017bd0f336fae0811f15b2205509f3e",
+  "baseTree": "f3cb3247155bbfa39e52aecdcdbdb3b34c620a5b",
+  "previousCandidate": "79e55f9aa525ebd14f6415fafad179ccc53f2595",
+  "status": "BAGLANTI_VAR_KABUL_ACIK",
+  "acceptanceStatus": "REVIEW",
+  "summary": "Sensor outlines 069–075 reference materials, accurate analog measurement concepts, inquiry and scoped native reference-only safety",
+  "featureIds": [
+    "sensor-analog-apps-outline-069",
+    "sensor-analog-apps-outline-070",
+    "sensor-analog-apps-outline-071",
+    "sensor-analog-apps-outline-072",
+    "sensor-analog-apps-outline-073",
+    "sensor-analog-apps-outline-074",
+    "sensor-analog-apps-outline-075"
+  ],
+  "entry": {
+    "module": "Öğretici Modu",
+    "navigation": "Existing lesson list",
+    "return": "Existing tutorial return path"
+  },
+  "changedPaths": [
+    {
+      "path": "dist/index.html",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "7e0d6790f69f80363f3182f78eb3b56bb127fa14"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "26c1be69b495e31c9fdf5520409d82af4ebad10f"
+      }
+    },
+    {
+      "path": "dist/simulation.js",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "0582e74eb8a3db02a85ff30c796847b40bb1c02c"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "624d4cc96639bbc52159d484cab79d9580193266"
+      }
+    },
+    {
+      "path": "dist/tutorial-bootstrap.js",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "dc82ef479d2cf5d49653509f616453d57a53cb78"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "e7fb8988840cb8ccd8a661569cb58a8fc13151e5"
+      }
+    },
+    {
+      "path": "dist/tutorial-installation-smart-motor.js",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "8cdd7afd3746b8a3c0c4d83477f526494fedbc11"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "e3714a0847c44838054809ef41d125eaef9e29bc"
+      }
+    },
+    {
+      "path": "dist/tutorial-mode.js",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "6b62899b4ee4d5d6d1eadbbb119d54bc4f679305"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "b2716759a21afd6c430beaaeba7c5be48e0d6aa9"
+      }
+    },
+    {
+      "path": "tests/tutorial-sensor-analog-reference.test.cjs",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "45a25b79d63fdb51f1605cb1c9bbf74b2f3acade"
+      }
+    }
+  ],
+  "deletedPaths": [],
+  "offline": true,
+  "storage": {
+    "schemaChanged": false,
+    "migration": false
+  },
+  "dependencies": {
+    "externalRuntime": false,
+    "cacheRevisionsUpdated": true,
+    "dashboardChanges": false
+  },
+  "evidence": {
+    "tests": {
+      "passed": 344,
+      "failed": 0,
+      "command": "taskset -c 0-3 node scripts/run-tests.cjs"
+    },
+    "targeted": {
+      "passed": 42,
+      "failed": 0,
+      "command": "node --test tests/tutorial-sensor-analog-reference.test.cjs tests/tutorial-sensor-concepts.test.cjs tests/tutorial-optical-recovery.test.cjs tests/tutorial-thermal-033-034.test.cjs",
+      "beforeFix": "10 new tests failed on baseline; all 10 and 32 prior adjacent tests pass after repair",
+      "nativeReferenceCases": "All 7 actual reference projects and 14 stale unrelated motor projects (both saved flags) rejected; ordinary motor remains active"
+    },
+    "check": true,
+    "qualityGates": true,
+    "acceptanceGate": true,
+    "package": {
+      "files": 850,
+      "sha256": "af3d08269897155d1fd956e2c8c01c134059c9b8b743508d30d62c763073db90",
+      "crc": "passed",
+      "extractedFileHashes": "passed"
+    },
+    "windowsEdge": {
+      "status": "NOT_RUN"
+    },
+    "review": {
+      "sourceAudit": "Three independent read-only audits: 069–071 and 072–075 catalog/content, stale native reference graph. Root test-first scoped repairs; full regression."
+    }
+  },
+  "open": [
+    "Windows/Edge visual and physical acceptance remains REVIEW; no real hardware measurement/calibration accepted.",
+    "069–075 remain no-wire reference cards. Five incorrect material sets changed; 072/075 original materials retained. 073 is conceptual due to no true analog pressure transmitter in catalog; 074 uses load cell bridge concept, not deleted strain-gauge component. 069 actual color teach/detection not simulated.",
+    "Required central registries and other line latest records absent from verified repository tree; no unrelated metadata fabricated."
+  ],
+  "next": "Audit sensor outlines 076–080 distance, laser, ultrasonic, level and magnetic float level; preserve B6 behavior and all prior repairs; verify 081–084 previously repaired lessons by regression, no redundant edits."
+}
