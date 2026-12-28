@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "line": "TUTORIAL",
+  "candidate": "a84b73083d08f8a6e6c0ecd4604e2a1d3e0774e0",
+  "tree": "d5a2761d9e70bba43f63ac648dafa94edce029b3",
+  "parent": "55694c75a3db0479a22128ff1c0776b5d7932e46",
+  "baseTree": "bdd76e0a2e71c9556ce8e815ba9e8667c57ec9f5",
+  "previousCandidate": "d446cbb7c7aeae7b0851f4a9a991b643b4c3aec4",
+  "status": "BAGLANTI_VAR_KABUL_ACIK",
+  "acceptanceStatus": "REVIEW",
+  "summary": "Protect NTC comparator nets and clarify temperature, reference-open and probe inquiry.",
+  "featureIds": [
+    "sensor-analog-apps-outline-055"
+  ],
+  "changedPaths": [
+    {
+      "path": "dist/sensors.js",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "c3b9d8205fbc2d101353109256567472b0dc1aeb"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "6d210ad94a7b38c667251731e523a7c0e988c8ca"
+      }
+    },
+    {
+      "path": "dist/tutorial-installation-smart-motor.js",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "8702bcf013458011d70bc28453cd50d3ff35e19d"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "1d035c69f1fb8df2e8ac2d8aa6083ebbaf4289d8"
+      }
+    },
+    {
+      "path": "tests/tutorial-ntc-reference.test.cjs",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "efef88587b1e1856e1ab492ec09e21c81b04573e"
+      }
+    }
+  ],
+  "deletedPaths": [],
+  "offline": true,
+  "storage": {
+    "schemaChanged": false,
+    "migration": false
+  },
+  "evidence": {
+    "tests": {
+      "passed": 309,
+      "failed": 0,
+      "command": "taskset -c 0-3 node scripts/run-tests.cjs"
+    },
+    "targeted": {
+      "passed": 3,
+      "failed": 0,
+      "command": "node --test tests/tutorial-ntc-reference.test.cjs"
+    },
+    "check": true,
+    "qualityGates": true,
+    "acceptanceGate": true,
+    "package": {
+      "files": 850,
+      "sha256": "5b71a203d37fc0bf4625dff84aac6f521a1693bf563005cda92fe4d58b1fada4",
+      "crc": "passed",
+      "extractedFileHashes": "passed"
+    },
+    "windowsEdge": {
+      "status": "NOT_RUN"
+    }
+  },
+  "open": [
+    "Windows/Edge visual and physical acceptance REVIEW. NTC and LM358 model are virtual; manufacturer calibration not verified."
+  ],
+  "next": "Audit adjacent sensor lessons in source order."
+}
