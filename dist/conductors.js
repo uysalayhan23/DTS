@@ -56,6 +56,26 @@
     new Set(members.map(({c,p})=>sc147NetClass(c.id,p.id)).filter(Boolean)).size>1;
   // Three equivalent RTD sensor-side contacts do not authorize a *wire*
   // bridge between independent measurement leads, nor a 230 VAC bridge.
+  // PIR 059 has five electrically distinct nodes: supply, return,
+  // sensor input, output before the resistor, and LED anode.
+  function pir059SeparateNets(project,byId,from,to,ignoreWireId){
+    if(project?.tutorialLesson?.id!=='sensor-analog-apps-outline-059')return true;
+    const groups=[[['uno','5V'],['pir','VCC']],[['uno','GND'],['pir','GND'],['led','K']],
+      [['uno','D2'],['pir','OUT']],[['uno','D9'],['limit','1']],[['limit','2'],['led','A']]];
+    const parent=new Map(),find=k=>{if(!parent.has(k))parent.set(k,k);let x=k;while(parent.get(x)!==x)x=parent.get(x);return x;};
+    const join=(a,b)=>parent.set(find(key(a)),find(key(b)));
+    for(const w of project.wires||[]){
+      if((ignoreWireId!==undefined&&w.id===ignoreWireId)||w.mechanical||w.role==='MECHANICAL')continue;
+      if(Leads.info(project,byId,w))continue;
+      join(w.from,w.to);
+    }
+    if(!Leads.info(project,byId,{from,to}))join(from,to);
+    const seen=new Map();
+    for(const [i,group] of groups.entries())for(const [c,p] of group){
+      const r=find(key({c,p}));if(seen.has(r)&&seen.get(r)!==i)return false;seen.set(r,i);
+    }
+    return true;
+  }
   function sc146SeparateNets(project,from,to,ignoreWireId){
     if(!sc146Project(project))return true;
     const parents=new Map(),find=k=>{
@@ -309,6 +329,7 @@
     );
     if(!endpointValid(from)||!endpointValid(to))return {ok:false,reason:'Kablo ucu geçerli bir malzeme terminaline veya ek noktasına bağlı değil.'};
     if(key(from)===key(to))return {ok:false,reason:'Kablonun iki ucu aynı terminale bağlanamaz.'};
+    if(!pir059SeparateNets(project,byId,from,to,ignoreWireId))return {ok:false,reason:'PIR deneyinde besleme, giriş, çıkış ve LED akım düğümleri ayrı kalmalıdır.'};
     if(!sc142SeparateNets(project,from,to,ignoreWireId))
       return {ok:false,reason:'SC142 sanal DC flaşör, opto-triyak gate ve izole AC güç netleri kısa devreyle birleştirilemez.'};
     if(!thermalSeparateNets(project,from,to,ignoreWireId))

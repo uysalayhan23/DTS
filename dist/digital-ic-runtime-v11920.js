@@ -46,8 +46,9 @@ function evaluate(c,d,net,now=Date.now()){
    const pins=[15,14,13,12,11,10,9,7];
    for(let i=0;i<8;i++)put(out,pins[i],!(enabled&&i===sel));s.outputs=out;break}
   case 'priority148':{
-   const enabled=!R(15,1);let chosen=-1;if(enabled)for(let i=7;i>=0;i--){const pin=i<=3?11+i:i-3;if(!R(pin,1)){chosen=i;break}}
-   const code=chosen<0?0:chosen;put(out,10,!(code&1));put(out,9,!(code&2));put(out,7,!(code&4));put(out,6,chosen<0);put(out,5,!(enabled&&chosen<0));s.outputs=out;break}
+   // SN74HC148 PDIP-16, TI SCLS109H sections 5 and 8.3.
+   const enabled=!R(5,1);let chosen=-1;if(enabled)for(let i=7;i>=0;i--){const pin=i<=3?10+i:i-3;if(!R(pin,1)){chosen=i;break}}
+   const code=chosen<0?0:chosen;put(out,9,!(code&1));put(out,7,!(code&2));put(out,6,!(code&4));put(out,14,chosen<0);put(out,15,!(enabled&&chosen<0));s.outputs=out;break}
   case 'bcd4511':{
    const lt=R(3,1),bi=R(4,1),le=R(5),code=R(7)|(R(1)<<1)|(R(2)<<2)|(R(6)<<3);
    if(!s.channels.bcdLatch||!le)s.channels.bcdLatch=code;const n=s.channels.bcdLatch;

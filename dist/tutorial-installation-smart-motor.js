@@ -605,5 +605,62 @@ for(const [suffix,question,options,why,clarify] of [
   answer:0,why:'Bu sonuç yalnız belirtilen bağlantı ve sanal model için geçerlidir. Diğer kopukluklarda girişler farklı davranabilir.'};
  l.pedagogyReview={...l.pedagogyReview,ntcReferenceInquiry:'NTC-REFERENCE-OPEN-V1',physicalAcceptance:false,windowsVisualAcceptance:false};
 }
+// The digital-logic cards contain a priority IC. The industrial card contains a shaft sensor.
+for(const suffix of ['056','057']){
+ const l=L.byId['sensor-analog-apps-outline-'+suffix],p=l?.project;
+ if(l?.kind!=='quiz'||p?.wires.length!==0||p.components.length!==1||p.components[0].typeId!=='sn74hc148n')throw Error('Encoder kaynak tabanı değişti '+suffix);
+ const practice=suffix==='057';
+ const story='SN74HC148N sekiz girişten üç bitlik kod üreten öncelikli kodlayıcıdır. I0–I7 ve EI girişleri aktif düşük, yani 0 etkin durumdur. EI (pin 5) 0 iken birden çok giriş etkinse I7 en yüksek önceliklidir. A2/A1/A0 (pin 6/7/9) kod çıkışları terslenmiştir. Örneğin yalnız I2=0 ise A2 A1 A0=101; I2 ve I5 birlikte 0 ise I5 seçilir ve çıkış 010 olur. GS (pin 14) etkin bir giriş seçildiğinde 0, EO (pin 15) 1 olur. Yalnız I0 etkin iken ve hiçbir giriş etkin değilken kod 111 olsa da GS/EO farklıdır. EI=1 iken çıkışların hepsi 1 olur. VCC (16) ve GND (8) besleme uçlarıdır. Örnek ideal 5 V mantıktır; gerçek HC girişleri boşta bırakılmaz. Bu kart kablosuz referanstır ve tabloda verilen sonuçlar hesap örneğidir.';
+ const steps=[
+  practice?'Tahmin et: EI=0, I2 ve I5=0 iken hangi giriş seçilir? Üç kod bitini tahmin et.':'Tahmin et: 8 farklı girişi göstermek için kaç ikilik bit gerekir? I2 etkin olduğunda terslenmiş kod ne olur?',
+  'Kanıt topla: Malzeme üzerindeki EI, I0–I7, A2/A1/A0, GS ve EO pinlerini bul. Örnek tabloda I2 → 101, I5 → 010, I7 → 000 sonuçlarını karşılaştır. Bunlar hesap örneği; bu kartta gerilim ölçülmüyor.',
+  'Neden-sonuç kur: Aynı anda I2 ve I5 etkin olduğunda I5 seçilir; çıkış bitsel olarak terslenir. EI pasif olduğunda GS/EO ve kod bitlerinin durumunu kıyasla.',
+  'Öz değerlendirme: I0 seçimi ve hiçbir giriş seçilmemesi neden aynı kodu verebilir? GS ile EO neyi ayırt eder? Gerçek kablolu devreyi burada doğruladığını söyleyebilir misin?'
+ ];
+ l.summary=practice?'SN74HC148N için iki etkin girişin önceliğini ve terslenmiş çıkış kodunu tablo üzerinden çöz.':'Sekiz girişli öncelikli mantık kodlayıcının 3 bitlik çıkışını ve aktif düşük girişleri tanı.';
+ l.explanation=story;l.learningGoal='Giriş önceliği, terslenmiş 3 bitlik kod ve GS/EO durumlarını örneklerden açıklamak.';
+ const c=p.components[0];l.materials=[{componentId:c.id,typeId:c.typeId,label:'SN74HC148N · 8→3 öncelikli kodlayıcı',why:'Sekiz aktif düşük girişin en yüksek önceliklisini üç bitlik terslenmiş kodla gösterir.'}];
+ l.beginnerSteps=steps;l.practiceGuide={...l.practiceGuide,method:'reference-only',steps:steps.slice(),observations:['EI=0 ve I2 etkin: 101. I2 ve I5 etkin: 010.','GS ve EO, I0 seçimi ile hiçbir giriş seçilmemesini ayırt eder.','Bağlı devre veya gerçek ölçüm yoktur.'],physicalTestAccepted:false};
+ l.quiz=practice?{question:'EI=0, I2 ve I5 etkin, diğer girişler 1. A2 A1 A0 hangi kodu verir?',options:['010 (I5 seçilir)','101 (I2 seçilir)','111'],answer:0,why:'I5 daha yüksek önceliklidir. 5 sayısının 101 ikilik kodu çıkışta terslenerek 010 olur.'}:{question:'Sekiz girişli bu kodlayıcıda kaç kod biti vardır?',options:['3','8','2'],answer:0,why:'Üç bit ile 2³=8 farklı giriş kodlanabilir. SN74HC148N çıkışları aktif düşüktür.'};
+ l.pedagogyReview={...l.pedagogyReview,encoderConceptGuide:'PRIORITY-148-REFERENCE-V1',sourceCircuitPreserved:true,physicalAcceptance:false,windowsVisualAcceptance:false};
+}
+{
+ const l=L.byId['sensor-analog-apps-outline-068'],p=l?.project;
+ if(l?.kind!=='quiz'||p?.wires.length!==0||p.components.length!==1||p.components[0].typeId!=='encoder-incremental')throw Error('Rotary encoder kaynak tabanı değişti');
+ const steps=[
+  'Tahmin et: 100 PPR seçili bir enkoderin mili iki tur dönerse A kanalında kaç darbe çevrimi oluşur?',
+  'Kanıt topla: Katalogdaki A, B, Z çıkışlarını ve +V/0 V uçlarını bul. 100 PPR × 2 tur = 200 çevrim hesabını yap. Bu kartta bağlı ölçüm cihazı yoktur.',
+  'Neden-sonuç kur: A ve B arasındaki 90° faz farkı dönüş yönünü gösterir. Dört kenar sayan alıcı bir turda 400 sayım elde edebilir. Z indeks çıkışı bir tur referansını verir.',
+  'Öz değerlendirme: A hattı koparsa yön bilgisi güvenilir kalır mı? NPN açık kollektörün geçerli HIGH seviyesi için neden uygun çekme devresi gerekir?'
+ ];
+ l.summary='Artımlı mil enkoderinde darbe sayısı, A/B faz farkı ve Z indeks işaretini tanı.';
+ l.explanation='Mil döndüğünde A ve B çıkışları 90° faz farkıyla darbe üretir; sıralama ters dönünce yön bilgisi tersine döner. Z bir turda indeks işareti verir. Kütüphanedeki bu 38 mm sanal model 5–24 V DC besleme ve NPN açık kollektör çıkışlıdır. Çıkış etkin olduğunda 0 V yönüne akım çeker; HIGH için uygun bir çekme direnci veya uyumlu alıcı devresi gerekir. 100 PPR ayarı bir turda A kanalında 100 çevrim demektir; dört kenar sayan alıcı 400 sayım yapar. Mutlak enkoder doğrudan konum kodu verir; artımlı modelde konum sayımdan ve referanstan çıkarılır. Bu bağlantısız kartta besleme, mil hareketi, osiloskop veya gerçek cihaz kalibrasyonu ölçülmez.';
+ l.learningGoal='Darbe çevrimi, dört kenarlı sayım, dönüş yönü ve indeks işaretini ayırt etmek.';
+ l.materials=[{...l.materials[0],why:'Dönüşü A/B darbelerine, tur referansını Z indeksine dönüştüren açık kollektörlü model.'}];
+ l.beginnerSteps=steps;l.practiceGuide={...l.practiceGuide,steps:steps.slice(),observations:['100 PPR × 2 tur = 200 A çevrimi.','A/B faz sırası yönü gösterir; Z tur referansıdır.','Bağlı devre ve gerçek ölçüm yoktur.'],physicalTestAccepted:false};
+ l.quiz={question:'Artımlı enkoderin dönüş yönünü hangi bilgiyle çıkarabiliriz?',options:['A ve B kanallarının faz sırasıyla','Sadece besleme voltajıyla','Z işaretinin gövde rengiyle'],answer:0,why:'A/B 90° faz farkının hangi kanalda önce oluştuğu dönüş yönüne bağlıdır.'};
+ l.pedagogyReview={...l.pedagogyReview,encoderConceptGuide:'ROTARY-ABZ-REFERENCE-V1',sourceCircuitPreserved:true,physicalAcceptance:false,windowsVisualAcceptance:false};
+}
+// Match these inquiry steps to the existing digital input and output graphs.
+for(const suffix of ['053','059']){
+ const l=L.byId['sensor-analog-apps-outline-'+suffix],p=l?.project,sound=suffix==='053';
+ if(l?.kind!=='wiring'||p?.wires.length!==(sound?8:6)||!p.components.some(c=>c.typeId===(sound?'arduino-sound-sensor':'arduino-pir')))throw Error('Digital sensor lesson graph changed '+suffix);
+ const steps=sound?[
+  'Tahmin et: Sanal ses değeri 120’den 800’e çıkarsa DO, D2 ve buzzerın durumu nasıl değişir?',
+  'Kanıt topla: 5 V ve GND hatlarını sensörde, UNO’da ve buzzerda izle. Sanal ses değerini 120 → 800 → 120 yap; buzzerın OFF → ON → OFF durumunu kaydet.',
+  'Neden-sonuç kur: DO sinyali D2’de okunur; program D9 üzerinden buzzerın SIG girişini sürer. Düzenlenebilir sanal kopyada buzzer VCC veya GND hattını ayır; sinyal gelse de ses beklenmez.',
+  'Öz değerlendirme: D2 hattı açıkken buzzer neden susar? Ses modeli gerçek desibel ölçümü veya alkış tanıma yapıyor mu? Doğru bağlantıyı geri kur.'
+ ]:[
+  'Tahmin et: Sanal PIR algılaması pasiften aktife geçerse Arduino D2, D9 ve LED nasıl değişir?',
+  'Kanıt topla: PIR VCC ve GND uçlarını UNO 5V/GND ile eşleştir. Hareket durumunu yok → var → yok olarak değiştir. LED durumunu kaydet.',
+  'Neden-sonuç kur: PIR OUT → D2 girişinden hareket bilgisi gelir; D9 çıkışı 220 Ω seri direnç üzerinden LED anodunu sürer. LED katodu GND dönüşüdür. Düzenlenebilir sanal kopyada LED/K dönüşünü ayır ve sonucu karşılaştır.',
+  'Öz değerlendirme: PIR besleme veya OUT hattı koparsa LED’in yanmaması hangi bilgiyi gösterir? Bu sanal deney gerçek PIR menzili ve gecikmesini doğrular mı? Bağlantıları geri kur.'
+ ];
+ l.explanation=sound?'5 V sanal masa kaynağı KY-037/038 ses sensörünü, UNO’yu ve buzzerı besler. Sensörün DO çıkışı ayarlanan sanal eşik aşıldığında HIGH olur. UNO D2 girişini okur, D9 ile buzzer SIG ucunu sürer. 120 ve 800 değerleri birimsiz sanal uyaranlardır. Buzzerın ayrı VCC ve GND yolu tamamlanmalıdır. Mikrofon dalgası, dB kalibrasyonu ve alkış ayrıştırma bu deneyde modellenmez.':'Sanal Arduino UNO 5V/GND uçları PIR sensörünü besler. Sanal hareket algılandığında OUT üzerinden D2 HIGH olur. Program D9 çıkışını etkinleştirir. LED akım yolu D9 → 220 Ω direnç → LED A/K → GND şeklindedir. PIR besleme veya OUT yolu açıkken algılama bilgisi ulaşmaz; LED dönüşü açıksa D9 komutu olsa bile LED yanmaz. Bu sanal dijital deney gerçek PIR kalibrasyonu, ısınma, menzil veya gecikme testi değildir.';
+ l.learningGoal=sound?'Ses eşiği, dijital giriş, program komutu ve buzzer beslemesini ayrı gözlemlerle açıklamak.':'PIR beslemesi, D2 hareket bilgisi, D9 komutu ve LED akım yolunu ayırt etmek.';
+ l.beginnerSteps=steps;l.practiceGuide={...l.practiceGuide,steps:steps.slice(),observations:[sound?'120 → 800 → 120 sanal değerinde OFF → ON → OFF.':'Hareket yok → var → yok iken LED OFF → ON → OFF.',sound?'Ayrı buzzer beslemesi ve ortak 0 V gereklidir.':'LED katodu GND dönüşü olmadan yük akımı tamamlanmaz.','Gerçek sensör kalibrasyonu yapılmaz.'],physicalTestAccepted:false};
+ l.quiz=sound?{question:'D9 sinyali HIGH olsa da buzzerın GND kablosu açık ise ne beklenir?',options:['Buzzer susar; besleme dönüşü tamamlanmaz.','Buzzer her durumda öter.','D2 gerçek dB ölçer.'],answer:0,why:'Sinyal komutu ile yükün besleme yolu farklıdır.'}:{question:'D9 HIGH ve LED katot dönüşü açık ise ne beklenir?',options:['LED sönük kalır; akım yolu tamamlanmaz.','PIR mutlaka arızalıdır.','LED daha parlak yanar.'],answer:0,why:'D9 komutu tek başına yeterli değildir; seri LED yük akımı için GND dönüşü gerekir.'};
+ l.pedagogyReview={...l.pedagogyReview,digitalSensorInquiry:'INPUT-OUTPUT-SUPPLY-V1',sourceCircuitPreserved:true,physicalAcceptance:false,windowsVisualAcceptance:false};
+}
 L._smartMotorReference=true;
 })(typeof window==='undefined'?globalThis:window);
