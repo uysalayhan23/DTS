@@ -143,7 +143,7 @@
       : `<rect class="target-solid" x="-18" y="-18" width="36" height="36" rx="4" fill="${color}"/>${texture}`;
     return `<g class="sensor-environment ${active?'target-detected':''}" transform="rotate(${c.rotation||0} ${d.w/2} ${d.h/2})"><path class="sensor-range" d="M${origin.x} ${origin.y}L${end.x+n.x*14} ${end.y+n.y*14}L${end.x-n.x*14} ${end.y-n.y*14}Z"/><path class="sensor-beam" d="M${origin.x} ${origin.y}L${end.x} ${end.y}"/><line class="sensor-limit" x1="${end.x+n.x*18}" y1="${end.y+n.y*18}" x2="${end.x-n.x*18}" y2="${end.y-n.y*18}"/><g class="sensor-target" data-sensor-target="${attr(c.id)}" transform="translate(${center.x} ${center.y})" role="button" tabindex="0" aria-label="${d.id==='sensor-diffuse'?'Sürükle: '+targetName.toLocaleLowerCase('tr-TR')+' hedefi':'Sensör hedefini sürükleyin'}"><rect class="target-hit" x="-25" y="-25" width="50" height="50" rx="6"/>${targetArt}<path d="M-8 24h16m-5-4l5 4-5 4m-6-8l-5 4 5 4" fill="none" stroke="#64748b" stroke-width="1.5"/></g></g>`;
   }
-  const proximityModes={"sensor-analog-apps-outline-086":"relay","sensor-analog-apps-outline-089":"ultrasonic-relay","sensor-analog-apps-outline-067":"pnp","sensor-analog-apps-outline-060":"relay","sensor-analog-apps-outline-049":"relay","sensor-analog-apps-outline-084":"relay","sensor-analog-apps-outline-131":"relay","sensor-analog-apps-outline-063":"pnp","sensor-analog-apps-outline-064":"pnp","sensor-analog-apps-outline-125":"pnp","inductive-capacitive-3":"dual","bero-2":"dual","inductive-capacitive-1":"pnp","inductive-capacitive-2":"npn","inductive-capacitive-4":"nc","bero-1":"pnp","bero-3":"pnp","bero-4":"pnp","sensor-analog-apps-src-13":"relay","sensor-analog-apps-outline-081":"relay","sensor-analog-apps-outline-082":"relay"};
+  const proximityModes={"sensor-analog-apps-outline-103":"relay","sensor-analog-apps-outline-104":"relay","sensor-analog-apps-outline-086":"relay","sensor-analog-apps-outline-089":"ultrasonic-relay","sensor-analog-apps-outline-067":"pnp","sensor-analog-apps-outline-060":"relay","sensor-analog-apps-outline-049":"relay","sensor-analog-apps-outline-084":"relay","sensor-analog-apps-outline-131":"relay","sensor-analog-apps-outline-063":"pnp","sensor-analog-apps-outline-064":"pnp","sensor-analog-apps-outline-125":"pnp","inductive-capacitive-3":"dual","bero-2":"dual","inductive-capacitive-1":"pnp","inductive-capacitive-2":"npn","inductive-capacitive-4":"nc","bero-1":"pnp","bero-3":"pnp","bero-4":"pnp","sensor-analog-apps-src-13":"relay","sensor-analog-apps-outline-081":"relay","sensor-analog-apps-outline-082":"relay"};
   function proximityMode(project){const id=project?.tutorialLesson?.id;return Object.prototype.hasOwnProperty.call(proximityModes,id)?proximityModes[id]:null}
   function proximityWiring(project,from,to,ignoreWireId,byId){
     const mode=proximityMode(project);if(!mode)return true;
@@ -168,6 +168,7 @@
   }
   const ldrMode=project=>{
     const id=project?.tutorialLesson?.id;
+    if(id==='sensor-analog-apps-outline-105')return 'temperature-selection';
     if(id==='sensor-analog-apps-outline-055')return 'ntc-compare';
     if(id==='sensor-analog-apps-src-02')return 'ptc-lamp';
     if(id==='sensor-analog-apps-outline-032')return 'ptc-dual';
@@ -177,7 +178,9 @@
   function ldrWiring(project,from,to,ignoreWireId,byId){
     const mode=ldrMode(project);if(!mode)return true;
     const thermalLamp=mode==='ntc-lamp'||mode==='ptc-lamp',ptcDual=mode==='ptc-dual';
-    const groups=ptcDual?
+    const groups=mode==='temperature-selection'?
+      [['g1/P','rN/1','rP/1'],['g1/M','ntc/2','ptc/2','vN/2','vP/2'],['rN/2','ntc/1','vN/1'],['rP/2','ptc/1','vP/1']]:
+      ptcDual?
       [['g1/P','s1/1','r2/1','u1/8','rf/1','r5/1'],['g1/M','r1/2','r3/2','u1/4','r6/1'],
        ['s1/2','r1/1','rf/2','u1/2'],['r2/2','r3/1','u1/3','u1/6'],['u1/1','r4/1'],
        ['r4/2','r5/2','r6/2','u1/5'],['u1/7']]:
@@ -255,7 +258,7 @@
     }
     return valid;
   }
-  const hallLesson=project=>['sensor-analog-apps-src-20','sensor-analog-apps-src-07','sensor-analog-apps-outline-035','sensor-analog-apps-outline-037','sensor-analog-apps-outline-039','sensor-analog-apps-outline-083','sensor-analog-apps-outline-112','sensor-analog-apps-outline-129'].includes(project?.tutorialLesson?.id);
+  const hallLesson=project=>['sensor-analog-apps-outline-104','sensor-analog-apps-src-20','sensor-analog-apps-src-07','sensor-analog-apps-outline-035','sensor-analog-apps-outline-037','sensor-analog-apps-outline-039','sensor-analog-apps-outline-083','sensor-analog-apps-outline-112','sensor-analog-apps-outline-129'].includes(project?.tutorialLesson?.id);
   // Distinct wire-only nets: positive supply, return, sensor signal, switched load.
   // Open wires are allowed as teaching faults. Active switches are not merged.
   function hallWiring(project,from,to,ignoreWireId,byId){

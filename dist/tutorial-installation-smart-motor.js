@@ -992,5 +992,94 @@ for(const card of [
   l.topicReview={...l.topicReview,sourceCircuitPreserved:!replaced,simulationAcceptance:false,visualAcceptance:false,referenceMaterialCorrection:replaced};
  }
 }
+// 101–105: topic-specific reference cards and recovery of the originally
+// authored optical/Hall/thermal practices. Preserve the B125/B126 exercises
+// and lesson identities; the dormant 3-part repair no longer matches the 5-part base.
+{
+ const key=JSON.stringify,id=n=>'sensor-analog-apps-outline-'+n;
+ const cards=[
+ {n:101,types:['sensor-laser-distance','sensor-level-analog','proximity'],labels:['Lazer · mesafe','Analog seviye · 4–20 mA','Endüktif · eşik'],
+ why:['Mesafe ölçümü ve analog/dijital çıkış farkını temsil eder.','Ölçüm aralığı ve duyarlılık ilişkisini temsil eder.','Metal hedefin açma/kapama eşiği farklı olabilir.'],
+ goal:'Aralık, doğruluk, tekrarlanabilirlik, çözünürlük, duyarlılık, histerezis ve tepki süresini ayır.',
+ body:'Ölçüm aralığı en küçük ve en büyük kullanılabilir değerdir. Doğruluk gerçek değere yakınlığı, tekrarlanabilirlik aynı koşuldaki sonuçların birbirine yakınlığını belirtir. Çözünürlük ayırt edilebilen en küçük değişimdir; 1 mm çözünürlük tek başına ±1 mm doğruluk garantisi değildir. İdeal 0–100% seviye için 4–20 mA çıkış duyarlılığı (20−4)/100 = 0,16 mA/yüzde puanıdır. Histerezis yaklaşma ve uzaklaşmadaki eşik farkıdır: örnek olarak yaklaşırken 4 mm’de etkinleşen bir algılayıcı uzaklaşırken 5 mm’de bırakabilir. Tepki süresi değişimin çıkışa ulaşma gecikmesidir. Bunlar örnek sayılardır, cihazın gerçek katalog veya B6 kalibrasyonu değildir. B6 L+/M besleme, Qa analog çıkış, Q eşik çıkışı ve MF çok işlevli giriş; seviye +/− besleme ve Q akım çıkışı; endüktif BN/BU/BK besleme ve eşik uçlarıdır.',
+ steps:['Tahmin et: Ekranı 1 mm adımlı iki cihaz aynı doğruluğa sahip olabilir mi?','Kanıt topla: ideal gerçek mesafe 100 mm iken 102, 102, 102 mm sonuçlarını 99, 100, 101 mm ile karşılaştır; hangisi tekrarlanabilir, hangisi ortalamada gerçeğe yakın? 4–20 mA duyarlılığını hesapla.','Neden-sonuç kur: aynı değerleri tekrar okumak doğruluğu garanti etmez. 4 mm’de etkinleşip 5 mm’de bırakan ideal eşikte yaklaşma ve uzaklaşma yönü farklı karar yaratır.','Öz değerlendirme: 1 mm çözünürlük neden doğruluk değildir? Bir hızlı makinede tepki süresi neden önemlidir?'],
+ quiz:{question:'1 mm çözünürlüklü, her ölçümde 102 mm gösteren bir cihazda gerçek mesafe 100 mm ise ne söylenebilir?',options:['Tekrarlanabilir fakat 2 mm sapmalı; çözünürlük doğruluk değildir.','Kesinlikle ±1 mm doğru.','Histerezis sıfırdır.'],answer:0,why:'Tekrarlar birbirine yakınken gerçek değerden sapabilir; diğer özellikler bağımsızdır.'}},
+ {n:102,types:['proximity','sensor-pt100','sensor-level-analog'],labels:['Endüktif · metal','PT100 · sıcaklık','4–20 mA · seviye'],
+ why:['Metal var/yok için ayrık eşik örneği.','Üç telli platin direnç sıcaklık ölçümü örneği.','Sürekli seviye ve uyumlu akım alıcısı örneği.'],
+ goal:'Ölçülecek büyüklük, menzil, ortam ve elektriksel uyumdan sensör seçimi yap.',
+ body:'Önce ölçülecek büyüklüğü ve menzil gereksinimini belirle: metal parça var/yok, sürekli sıcaklık veya sürekli tank seviyesi farklı işlerdir. Ortam sıcaklığı, toz, nem, titreşim, yüzey, montaj ve koruma sınıfı (IP) ile gereken doğruluk, çözünürlük ve tepki süresini değerlendir. Endüktif BN/BU/BK örneğinde PNP pozitif tarafa, NPN negatif tarafa anahtarlayabilir; NO ve NC ise normal durumda açık/kapalı mantığıdır. Aynı şey değildir. PT100 A/B1/B2 direnç ölçüm girişine ve uygun uyarıma ihtiyaç duyar. 4–20 mA seviye örneğinde +/− besleme ile Q akım sinyali ve uyumlu alıcı yolu gerekir; 0 mA geçerli alt sınır değildir. Besleme aralığı, polarite, yük akımı, giriş türü ve gerçek veri sayfası kontrol edilmeden uygunluk kesinleşmez.',
+ steps:['Tahmin et: metal varlığı, tank doldurma oranı ve sıcaklık için hangi üç aday uygun olabilir?','Kanıt topla: adayları büyüklük, menzil, ortam, çıkış biçimi, besleme/uyarıma ve alıcı girişine göre tabloya yaz. İdeal 4–20 mA için %50 = 12 mA hesabını kontrol et.','Neden-sonuç kur: doğru fiziksel ilkeyi seçmek yetmez; örneğin direnç ölçümü bekleyen giriş BK eşik sinyalini sıcaklığa çeviremez.','Öz değerlendirme: 4–20 mA girişli bir seviye uygulamasında yalnız 24 V etiketi neden yeterli değil? PNP ile NO farkını açıkla.'],
+ quiz:{question:'Tankın doluluk oranını sürekli izlemek için hangi aday, diğer şartlar da doğrulanırsa uygun olabilir?',options:['Yalnız NO kontaklı metal algılayıcı.','Aralığı uygun 4–20 mA seviye sensörü ve uyumlu akım girişi.','PT100’ü doğrudan dijital girişe bağlamak.'],answer:1,why:'Sürekli seviye bilgisi, uygun menzil, besleme ve akım alıcısı birlikte gerekir.'}}
+ ];
+ for(const card of cards){
+  const l=L.byId[id(card.n)],p=l?.project;
+  if(l?.kind!=='quiz'||p?.referenceOnly!==true||p.tutorialLesson?.id!==l.id||p.wires.length||p.junctions.length||l.steps.length||l.powerSteps.length||p.components.map(c=>c.id+'='+c.typeId).join('|')!=='pg0=proximity|pg1=capacitive-detector|pg2=photoeye')throw Error('Sensor features reference baseline changed '+card.n);
+  p.components=p.components.map((c,i)=>({...c,typeId:card.types[i],label:card.labels[i],x:100+i*330}));
+  l.summary=l.learningGoal=card.goal;l.explanation=card.body+' Bu kartta bağlı devre yoktur; canlı elektriksel ölçüm yapılmaz.';l.beginnerSteps=card.steps;l.quiz=card.quiz;
+  l.materials=p.components.map((c,i)=>({componentId:c.id,typeId:c.typeId,label:c.label,why:card.why[i]}));l.concepts=[l.title,...card.labels];l.powerExplanation='Bağlantısız kavram ve ideal hesap çalışması; enerji verilmez.';
+  l.safety='Yalnız sanal inceleme. Gerçek cihaz seçimi ve bağlantısı için üretici sınırları yetkili öğretmen tarafından doğrulanmalıdır.';
+  l.practiceGuide={...l.practiceGuide,heading:'Kavram ve seçim incelemesi',method:'reference-only',canonicalGraphUnchanged:false,steps:card.steps.slice(),observations:[...card.why,'Sayılar örnektir; gerçek kalibrasyon değildir.']};
+  l.meb={...l.meb,appLearningGoal:l.learningGoal};l.pedagogyReview={...l.pedagogyReview,componentIds:card.types.slice(),sensorFeatureInquiry:'SENSOR-FEATURES-SELECTION-V1',sourceCircuitPreserved:false,physicalAcceptance:false,windowsVisualAcceptance:false,independentPedagogicalAcceptance:false};l.topicReview={...l.topicReview,sourceCircuitPreserved:false,referenceMaterialCorrection:true,simulationAcceptance:false,visualAcceptance:false};
+ }
+ const practices=[
+ {n:103,type:'photoeye',target:'plastic',range:40,far:80,label:'Optik sensör · PNP NO',heading:'Işıktan elektriksel bilgiye',
+ goal:'Işık algılama, elektriksel bilgi ve kaynak enerjisinin yükte dönüşümünü ayır.',
+ body:'Gösterilen sanal yansımalı optik örnekte uygun hedeften geri dönen ışık alıcıda elektriksel bilgiye dönüşür. Elektronik eşik katı, BN/BU üzerinden 24 V beslemeli PNP NO sensörün BK çıkışını etkinleştirir. K1 bobini hareket oluşturur, NO kontağı H1’in ayrı besleme yolunu kapatır. H1 elektrik enerjisini ışık ve ısıya dönüştürür; hedef lamba için enerji üretmez. İdeal B125 doğrusal dönüşüm hesabı ayrı bir düşünce örneğidir: y = 0,2 × x + 0,1; x=0, 1, 4 için y=0,1; 0,3; 0,9 (örnek birimler). BK bu sayıları ölçmez ve analog çıkış değildir.',
+ steps:['Tahmin et: optik hedef 80 → 12 → 80 mm hareket edince BK, K1 ve H1 nasıl değişir?','Kanıt topla: hedefi bu uzaklıklara sürükle; üç durumda çıkış ve lamba durumunu kaydet. Ayrı düşünce hesabında x=0 ve x=4 için y değerlerini hesapla.','Neden-sonuç kur: ışık alıcıya ulaşınca elektriksel karar oluşur, K1 ayrı akım yolunu kapatır. BN/BU beslemesi veya BK yolu yoksa H1 yanmaz; H1 dönüşü açıkken K1 çekebilir ama lamba yanmaz.','Öz değerlendirme: hedef lamba için güç kaynağı mı? BK’dan y=0,9 ölçtüğünü söyleyebilir misin?'],
+ quiz:{question:'Optik sensör hedefi algıladığında lambanın enerjisi nereden gelir?',options:['G1 beslemesinden, K1 NO kontak yoluyla.','Hedefin kendi ürettiği 24 V’tan.','İdeal y=0,9 hesabından.'],answer:0,why:'Işık bir bilgi girdisidir; lamba enerji kaynağına bağlı akım yolundan güç alır.'},
+ observations:['80/12/80 mm sanal hedef: H1 OFF/ON/OFF.','B125 doğrusal örnek canlı BK ölçümü değildir.']},
+ {n:104,type:'sensor-hall',target:'magnet',range:12,far:24,label:'Hall sensörü · PNP NO',heading:'Otomobilde fiziksel büyüklük ve darbe bilgisi',
+ goal:'Hall etkisiyle manyetik algılamayı, ideal hız hesabını ve otomobil sensör seçimini ayrı incele.',
+ body:'Bazı otomobil sistemlerinde Hall ilkesi dönme veya konum bilgisi; NTC soğutma sıvısı ya da hava sıcaklığı; uygun basınç sensörü basınç bilgisi verir. Bu devrede ise yalnız sanal 24 V endüstriyel Hall PNP NO örneği bulunur: mıknatıs yaklaştığında BK röleyi kumanda eder, K1 NO kontağı ayrı H1 yolunu kapatır. Mıknatıs uzaklaşınca H1 söner. Bu şema ECU, gerçek araç beslemesi veya ABS devresi değildir. Ayrı B126 ideal hız hesabı: bir turda 20 darbe, bir saniyede 100 darbe (100 Hz) varsayılırsa devir/dakika = 60 × 100 / 20 = 300. 0 Hz → 0 dev/dak; 50 Hz ve 10 darbe/tur → 300 dev/dak. Bu lambalı model darbe saymaz ve RPM ölçmez.',
+ steps:['Tahmin et: mıknatıs 24 → 4 → 24 mm iken Hall çıkışı ve H1 ne yapar?','Kanıt topla: bu üç uzaklıkta BK/K1/H1 durumlarını kaydet; metal veya plastik hedefi mıknatısla karşılaştır. 100 Hz ve 20 darbe/tur için ideal devir hesabını yap.','Neden-sonuç kur: Hall alan değişimini elektriksel bilgiye dönüştürür; dönüş hızı için birim zamanda darbe sayısı ve tur başına darbe sayısı da gerekir. Bu tek eşik devresi RPM ölçmez.','Öz değerlendirme: araç sıcaklığı için Hall mı NTC mi? 24 V eğitim modelini doğrudan bir araç sistemine bağlamak neden geçerli kabul değildir?'],
+ quiz:{question:'İdeal hız modelinde 100 Hz ve 20 darbe/tur kaç dev/dak eder?',options:['300 dev/dak','5 dev/dak','12000 dev/dak'],answer:0,why:'60 × frekans / tur başına darbe sayısı = 300 dev/dak; ayrı hesap, canlı H1 ölçümü değil.'},
+ observations:['24/4/24 mm sanal mıknatıs: H1 OFF/ON/OFF.','100 Hz, 20 darbe/tur → ideal 300 dev/dak; araç ECU modeli yok.']}
+ ];
+ const modelKey=n=>n===104?'batch126Practice':'batch125Practice';
+ const beforeTypes='g1=arduino-bench-supply|s1=proximity|k1=coil-relay|ka1=contact-no|h1=lamp-green';
+ for(const n of [103,104,105]){
+  const l=L.byId[id(n)],p=l?.project,b=l?.[modelKey(n)];
+  if(l?.kind!=='wiring'||p?.components.map(c=>c.id+'='+c.typeId).join('|')!==beforeTypes||p.wires.length!==7||l.steps.length!==7||p.junctions.length||!b?.inspect(p).match)throw Error('Sensor applications baseline changed '+n);
+ }
+ const preserveModel=(l,n)=>{
+  const k=modelKey(n),b=l[k],reference=JSON.parse(key(l.project)),want=reference.wires.map(key);
+  const inspect=q=>{if(!q||!Array.isArray(q.components)||!Array.isArray(q.wires))throw TypeError('project');const got=q.wires.map(key),missing=want.filter(w=>!got.includes(w)),extra=got.filter(w=>!want.includes(w)),duplicates=got.filter((w,i)=>got.indexOf(w)!==i),componentsMatch=key(q.components)===key(reference.components);return {match:key(q)===key(reference)&&componentsMatch&&!missing.length&&!extra.length&&!duplicates.length,componentsMatch,missing,extra,duplicates};};
+  l[k]={...b,observe:b.observe,historicalInspect:b.inspect,inspect,topologyCorrection:'Topic-specific native recovery; historical ideal model and inspection preserved.'};
+ };
+ const update=(l,n,entry,materials,graphPreserved)=>{
+  l.summary=l.learningGoal=entry.goal;l.explanation=entry.body+' Yalnız sanal eğitim modelidir; üretici kalibrasyonu ve fiziksel kabul doğrulanmadı.';l.beginnerSteps=entry.steps;l.quiz=entry.quiz;l.materials=materials;l.concepts=[l.title,...materials.map(x=>x.label)];
+  l.practiceGuide={...l.practiceGuide,heading:entry.heading,method:'virtual-circuit-check',virtualOnly:true,canonicalGraphUnchanged:graphPreserved,physicalTestAccepted:false,pedagogicalAcceptance:false,fullyRich:false,steps:entry.steps.slice(),observations:entry.observations};
+  l.meb={...l.meb,appLearningGoal:l.learningGoal};l.pedagogyReview={...l.pedagogyReview,componentIds:l.project.components.map(c=>c.typeId),sensorApplicationInquiry:'SENSOR-APPLICATION-RECOVERY-V1',sourceCircuitPreserved:false,wireGraphPreserved:graphPreserved,physicalAcceptance:false,windowsVisualAcceptance:false,independentPedagogicalAcceptance:false};l.topicReview={...l.topicReview,sourceCircuitPreserved:false,wireGraphPreserved:graphPreserved,simulationAcceptance:false,visualAcceptance:false};
+  l.safety='Sadece sanalda dene; canlı cihaz veya araç bağlantısı yapma. Gerçek besleme, yük, koruma ve kalibrasyon üretici verisi ve yetkili öğretmenle doğrulanmalıdır.';
+  preserveModel(l,n);
+ };
+ for(const a of practices){
+  const l=L.byId[id(a.n)],p=l.project,s=p.components.find(c=>c.id==='s1');
+  Object.assign(s,{typeId:a.type,label:a.label,state:false,sensing:{target:a.target,range:a.range,distance:a.far,offset:0,face:'right',auto:false},...(a.n===103?{tutorialOpticalMode:'diffuse'}:{tutorialHallTarget:true})});
+  const reasons=['G1 sanal 24 V beslemeyi sağlar.','Uygun hedefin etkisiyle BK PNP NO bilgisi oluşur.','BK etkinse A1/A2 kapalı bobin yolu üzerinden K1 çalışır.','13–14 NO kontağı K1 çektiğinde ayrı lamba yolunu kapatır.','H1 yük yolunda elektrik enerjisini görünür ışığa dönüştürür.'];
+  update(l,a.n,a,p.components.map((c,i)=>({componentId:c.id,typeId:c.typeId,label:c.label,why:reasons[i]})),true);
+  l.powerExplanation='G1/P → BN ve BU → G1/M besleme; BK → K1/A1, A2 → M; P → 13–14 → H1/X1 → X2 → M ayrı yük yolu.';
+ }
+ {
+  const n=105,l=L.byId[id(n)],p=l.project,g=p.components[0];
+  const C=(id,typeId,ref,label,x,y,extra={})=>({id,typeId,ref,label,x,y,rotation:0,state:false,address:'',note:'',...extra});
+  // Previously authored SC1185 idea: two independently supplied 10 kΩ dividers.
+  // Keep the existing adjustable source and lesson ID. Place meters clear of the
+  // temperature slider/readout; no new catalog entry or shared runtime model.
+  p.components=[g,C('rN','resistor','R1','10 kΩ seri direnç',330,100,{resistance:10000}),C('ntc','sensor-ntc','B1','NTC · sıcaklık',570,100,{temperature:25}),C('vN','meter-voltmeter','V1','NTC gerilimi',900,100),C('rP','resistor','R2','10 kΩ seri direnç',330,450,{resistance:10000}),C('ptc','sensor-ptc','B2','PTC · sıcaklık',570,450,{temperature:25}),C('vP','meter-voltmeter','V2','PTC gerilimi',900,450)];
+  const edges=[['g1','P','rN','1','+24V','NTC kolunun beslemesi.'],['rN','2','ntc','1','SIGNAL','NTC seri bölücü ara düğümü.'],['ntc','2','g1','M','0V','NTC kolunun dönüşü.'],['vN','1','ntc','1','SIGNAL','Voltmetre pozitif ölçüm ucu.'],['vN','2','ntc','2','0V','Voltmetre negatif ölçüm ucu.'],['g1','P','rP','1','+24V','PTC kolunun beslemesi.'],['rP','2','ptc','1','SIGNAL','PTC seri bölücü ara düğümü.'],['ptc','2','g1','M','0V','PTC kolunun dönüşü.'],['vP','1','ptc','1','SIGNAL','Voltmetre pozitif ölçüm ucu.'],['vP','2','ptc','2','0V','Voltmetre negatif ölçüm ucu.']];
+  const colors={'+24V':'#8b5a2b','0V':'#111827',SIGNAL:'#43a047'};
+  p.wires=edges.map(([a,ap,b,bp,role,why],i)=>({id:'sc1185-temp-'+(i+1),from:{c:a,p:ap},to:{c:b,p:bp},color:colors[role],role,size:'1.5',points:[],tutorialHint:a+'/'+ap+' → '+b+'/'+bp,tutorialWhy:why}));
+  l.steps=p.wires.map(w=>({from:{...w.from},to:{...w.to},hint:w.tutorialHint,why:w.tutorialWhy,color:w.color,role:w.role,size:w.size}));
+  const entry={heading:'Sıcaklık seçimi: NTC/PTC bölücü ve aralık',goal:'NTC/PTC direnç değişimlerini voltmetrelerle karşılaştır; ölçüm aralığının yeterliliğini ayrı değerlendir.',
+   body:'İki ayrı sanal 24 V bölücü vardır: her birinde 10 kΩ seri direnç ve sıcaklığa bağlı ayrı eleman, V1/V2 ise sensörün 1–2 uçlarına paralel bağlıdır. Akım yolu G1/P → R → termistör → G1/M. Gerilim bölücüsü yaklaşık V = 24 × R_sensör / (10000 + R_sensör). 25 °C’de NTC 10 kΩ, PTC 1 kΩ; voltmetreler yaklaşık 11,99 V ve 2,18 V gösterir. Her ikisini 60 °C’ye çıkarınca NTC gerilimi yaklaşık 4,78 V’a düşer, PTC gerilimi 4,64 V’a yükselir. Voltmetrenin sonlu giriş direnci küçük fark oluşturur. Açık seri yol ile çıkışı sıfır olan geçerli sıcaklığı karıştırma; kopuk ölçüm kablosunda geçerli okuma yoktur. NTC ve PTC farklı karakteristiklidir; PT100 ile direnç termometresi, termokupl ile sıcaklık farkına bağlı küçük gerilim ölçümü başka seçeneklerdir. Gerekli 0–100 °C aralığını −20–80 °C aday karşılamaz; −20–120 °C aralık açısından yeterli olsa da doğruluk, uyarma, ortam ve kalibrasyon ayrıca doğrulanır.',
+   steps:['Tahmin et: ikisini 25 °C’den 60 °C’ye çıkarınca NTC ve PTC gerilimleri hangi yönde değişir?','Kanıt topla: iki sıcaklık sürgüsünü 25 → 60 → 25 °C yap; V1 ve V2 değerlerini ayrı kaydet. G1 beslemesini sanalda kapatıp iki okumanın da sıfırlandığını gözle.','Neden-sonuç kur: NTC direnç azalınca bölücü payı azalır; PTC artınca payı artar. Voltmetre paralel, her 10 kΩ direnç seri olmalıdır. 0–100 °C gereksinimi için −20–80 ve −20–120 °C adaylarını karşılaştır.','Öz değerlendirme: besleme yokken 0 V değerini sıcaklık gibi yorumlayabilir misin? Yalnız ölçüm aralığının uygun olması seçimi neden bitirmez?'],
+   quiz:{question:'Gerekli sıcaklık 0–100 °C; aday aralığı −20–80 °C. Uygun mu?',options:['Hayır, 100 °C üst sınırı aşar.','Evet, 0 °C içerdiği için.','Evet, 24 V olduğu için.'],answer:0,why:'Tüm çalışma aralığı kapsanmalıdır; kapsama tek başına doğruluk veya uygunluk garantisi değildir.'},
+   observations:['25 °C: V1≈11,99 V, V2≈2,18 V; 60 °C: V1≈4,78 V, V2≈4,64 V.','Kopuk ölçüm kablosu geçerli değer değildir; gerçek cihaz kalibrasyonu yok.']};
+  const reasons=['24 V sanal kaynak, iki bağımsız kola besleme sağlar.','NTC ile seri 10 kΩ direnç.','Isıyla direnci azalan NTC.','NTC uçlarında paralel gerilim ölçümü.','PTC ile seri 10 kΩ direnç.','Isıyla direnci artan PTC.','PTC uçlarında paralel gerilim ölçümü.'];
+  update(l,n,entry,p.components.map((c,i)=>({componentId:c.id,typeId:c.typeId,label:c.label,why:reasons[i]})),false);
+  l.powerExplanation='İki ayrı seri direnç/termistör kolu; voltmetreler sensör uçlarına paralel.';
+ }
+}
 L._smartMotorReference=true;
 })(typeof window==='undefined'?globalThis:window);

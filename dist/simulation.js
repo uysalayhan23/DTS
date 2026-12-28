@@ -749,9 +749,17 @@
     }
     // These authored cards contain no live circuit. Reject stale saved
     // graphs with the same lesson identity, regardless of the saved flag.
-    if(typeof referenceId==='string'&&/^sensor-analog-apps-outline-(?:0(?:69|7[0-9]|80|87|88|9[0-9])|100)$/.test(referenceId)){
+    if(typeof referenceId==='string'&&/^sensor-analog-apps-outline-(?:0(?:69|7[0-9]|80|87|88|9[0-9])|10[0-2])$/.test(referenceId)){
       clear(project);
       return {blocked:true,stable:false,shortCircuit:false,oscillating:false,timed:false,damaged:[],nativeModel:'analog-sensor-reference-only',physicalAcceptance:false,reason:'reference-only'};
+    }
+    if(referenceId==='sensor-analog-apps-outline-105'){
+      const types={g1:'arduino-bench-supply',rN:'resistor',ntc:'sensor-ntc',vN:'meter-voltmeter',rP:'resistor',ptc:'sensor-ptc',vP:'meter-voltmeter'};
+      const parts=project.components||[];
+      if(Object.entries(types).some(([id,type])=>parts.filter(c=>c.id===id&&c.typeId===type).length!==1)||
+         parts.filter(c=>['ntc','ptc'].includes(c.id)).some(c=>typeof c.temperature!=='number'||!Number.isFinite(c.temperature)||c.temperature< -50||c.temperature>150)){
+        clear(project);return {blocked:true,stable:false,shortCircuit:false,oscillating:false,timed:false,damaged:[],reason:'temperature-selection-invalid-model',physicalAcceptance:false};
+      }
     }
     if(!Sensors.optoWiring(project)){
       clear(project);
@@ -762,10 +770,17 @@
     const proximityMode=Sensors.proximityMode(project);
     if(proximityMode){
       const sid=['relay','ultrasonic-relay'].includes(proximityMode)?'s1':'s',sensor=project.components.find(c=>c.id===sid);
-      const optical={'sensor-analog-apps-outline-060':['sensor-through-beam','barrier'],'sensor-analog-apps-outline-049':['sensor-diffuse','diffuse'],'sensor-analog-apps-outline-084':['sensor-through-beam','barrier'],'sensor-analog-apps-outline-131':['sensor-retroreflective','retro'],'sensor-analog-apps-outline-067':['sensor-fiber','fiber']}[project.tutorialLesson.id];
-      const fixedType={'sensor-analog-apps-outline-086':'proximity','sensor-analog-apps-outline-089':'ultrasonic-switch'}[project.tutorialLesson.id];
+      const optical={'sensor-analog-apps-outline-103':['photoeye','diffuse'],'sensor-analog-apps-outline-060':['sensor-through-beam','barrier'],'sensor-analog-apps-outline-049':['sensor-diffuse','diffuse'],'sensor-analog-apps-outline-084':['sensor-through-beam','barrier'],'sensor-analog-apps-outline-131':['sensor-retroreflective','retro'],'sensor-analog-apps-outline-067':['sensor-fiber','fiber']}[project.tutorialLesson.id];
+      const fixedType={'sensor-analog-apps-outline-103':'photoeye','sensor-analog-apps-outline-104':'sensor-hall','sensor-analog-apps-outline-086':'proximity','sensor-analog-apps-outline-089':'ultrasonic-switch'}[project.tutorialLesson.id];
       if(fixedType&&(!sensor||sensor.typeId!==fixedType||(sensor.sensorOutput&&sensor.sensorOutput!=='PNP')||Object.values(sensor.contactModes||{}).some(mode=>mode!=='NO'))){
         clear(project);return {blocked:true,stable:false,shortCircuit:false,oscillating:false,timed:false,damaged:[],reason:'sensor-lesson-net-or-source',physicalAcceptance:false};
+      }
+      if(['sensor-analog-apps-outline-103','sensor-analog-apps-outline-104'].includes(referenceId)){
+        const contact=project.components.find(c=>c.id==='ka1');
+        if((sensor.outputType&&sensor.outputType!=='PNP')||contact?.typeId!=='contact-no'||Object.values(contact.contactModes||{}).some(mode=>mode!=='NO')){
+          clear(project);return {blocked:true,stable:false,shortCircuit:false,oscillating:false,timed:false,damaged:[],reason:'sensor-lesson-net-or-source',physicalAcceptance:false};
+        }
+        if(!Object.prototype.hasOwnProperty.call(sensor,'sensing'))sensor.sensing=fixedType==='photoeye'?{target:'plastic',range:40,distance:80,offset:0,face:'right',auto:false}:{target:'magnet',range:12,distance:24,offset:0,face:'right',auto:false};
       }
       if(fixedType==='proximity'&&!Object.prototype.hasOwnProperty.call(sensor,'sensing'))sensor.sensing={target:'metal',range:4,distance:8,offset:0,face:'right',auto:false};
       if(sensor&&optical&&sensor.typeId===optical[0])sensor.tutorialOpticalMode=optical[1];
