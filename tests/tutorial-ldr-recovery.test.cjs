@@ -175,3 +175,56 @@ test('NTC lamp lessons separate a warm gate command from current through the lam
  }
  assert.deepEqual(opened,ids);
 });
+
+test('PTC lamp separates inverted sensing from the switched load and rejects fault readings',async()=>{
+ const runtime=createTutorialRuntime(root),mode=await runtime.ctx.DTSTutorialBootstrap.ensure();
+ await mode.ensureCurriculumLoaded();
+ runtime.ctx.CCSSimulation=sim;
+ runtime.ctx.DTSEditor.byId=byId;
+ runtime.ctx.DTSEditor.render=()=>{};
+ runtime.ctx.setTimeout=()=>0;
+ const id='sensor-analog-apps-src-02',opened=[];
+ runtime.ctx.DTSStudio={load:p=>opened.push(p.tutorialLesson.id)};
+ await mode.open(id);
+ assert.deepEqual(opened,[id]);
+ const lesson=runtime.ctx.DTSTutorialLessons.byId[id],p=clone(lesson.project);
+ const chip=part(p,'u1'),lamp=part(p,'h1'),meter=part(p,'v1');
+ const original=p.wires;
+ const graph=crypto.createHash('sha256').update(JSON.stringify({
+  components:p.components.map(c=>[c.id,c.typeId]),wires:p.wires,junctions:p.junctions
+ })).digest('hex');
+ assert.equal(graph,'8aab66621898a9ba14f95d397c6e338eb2162573c95c1bb27569fa11b86d7f3d');
+ for(const [temp,lit] of [[35,false],[65,true],[35,false]]){
+  assert.equal(mode.setPtcLampTemperature(p,temp),true);
+  const sample=chip._ptcLamp;
+  assert.equal(sample.inputV<sample.referenceV,lit);
+  assert.ok(Math.abs(sample.referenceV-12)<.02);
+  assert.equal(lamp._active,lit);
+  assert.equal(sample.lampCurrentA,lit?.1:0);
+ }
+ part(p,'v1-red').probeTarget=ep('g1','M');
+ part(p,'v1-black').probeTarget=ep('u1','1');
+ assert.equal(mode.setPtcLampTemperature(p,65),true);
+ assert.ok(meter._meter.value<-21);
+ delete part(p,'v1-red').probeTarget;
+ solve(p);
+ assert.equal(meter._meter.display,'OL');
+ part(p,'v1-red').probeTarget=ep('u1','1');
+ part(p,'v1-black').probeTarget=ep('g1','M');
+ p.wires=original.filter(w=>!(w.from.c==='h1'&&w.from.p==='X2'));
+ assert.equal(mode.setPtcLampTemperature(p,65),true);
+ assert.ok(chip._ptcLamp.gateV>10);
+ assert.equal(chip._ptcLamp.lampCurrentA,0);
+ p.wires=original;
+ assert.equal(mode.setPtcLampTemperature(p,35),true);
+ const bridge=edge(ep('g1','M'),ep('s1','2'),'ptc-forged',{role:'MEASURE',probeLead:true});
+ assert.equal(conductors.check(p,byId,bridge.from,bridge.to).ok,false);
+ p.wires=[...original,bridge];
+ assert.equal(solve(p).blocked,true);
+ assert.equal(lamp._active,false);
+ p.wires=original;
+ part(p,'g1').sourceEnabled=false;
+ assert.equal(mode.setPtcLampTemperature(p,65),false);
+ assert.equal(meter._meter.display,'OL');
+ assert.match(lesson.beginnerSteps.join(' '),/Tahmin.*Kanıt.*Neden-sonuç.*Öz değerlendirme/);
+});

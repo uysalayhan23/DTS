@@ -464,5 +464,16 @@ for(const id of ['sensor-analog-apps-src-01','sensor-analog-apps-outline-031','s
  };
  lesson.practiceGuide={...lesson.practiceGuide,steps:steps.slice()};
 }
+{
+ const lesson=L.byId['sensor-analog-apps-src-02'];
+ const steps=[
+  'Tahmin et. 35 °C’den 65 °C’ye çıkınca PTC direnci ve IN− ucuna bağlı sensör gerilimi nasıl değişir?',
+  'Kanıt topla. 35 → 65 → 35 °C seç. IN+ referansını, IN− sensör gerilimini ve H1 akımını yaz. DCV için kırmızı probu U1/1, siyah probu G1/M ucuna değdir.',
+  'Neden-sonuç kur. PTC direnci arttığında IN− gerilimi düşer. IN− yaklaşık 12 V referansın altına inince Q1’in kapı gerilimi yükselir. Yük dönüşünü sanal olarak ayır ve H1 akımını tekrar oku.',
+  'Öz değerlendirme yap. Q1 kapı gerilimi yüksek ve H1 akımı sıfırsa hangi yolu incelersin? Probların yerini değiştirirsen gerilimin işareti ne olur?'
+ ];
+ lesson.beginnerSteps=steps;
+ lesson.practiceGuide={...lesson.practiceGuide,steps:steps.slice()};
+}
 L._smartMotorReference=true;
 })(typeof window==='undefined'?globalThis:window);

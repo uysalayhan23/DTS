@@ -52,6 +52,7 @@
     });
   }
   function clear(project){
+    if(Sensors.ldrMode(project)==='ptc-lamp')for(const c of project.components)delete c._ptcLamp;
     if(['opamp-apps-src-08','sensor-analog-apps-outline-055','sensor-analog-apps-src-01','sensor-analog-apps-outline-031','sensor-analog-apps-outline-085'].includes(project?.tutorialLesson?.id))
       for(const c of project.components)delete c._ntcComparator;
     if(Sensors.ldrMode(project)==='compare')for(const c of project.components)delete c._ldrComparator;

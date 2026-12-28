@@ -153,16 +153,18 @@
   }
   const ldrMode=project=>{
     const id=project?.tutorialLesson?.id;
+    if(id==='sensor-analog-apps-src-02')return 'ptc-lamp';
     if(['sensor-analog-apps-src-01','sensor-analog-apps-outline-031','sensor-analog-apps-outline-085'].includes(id))return 'ntc-lamp';
     return ["sensor-analog-apps-src-10","sensor-analog-apps-outline-050","sensor-analog-apps-outline-051"].includes(id)?'dark':["sensor-analog-apps-src-11","sensor-analog-apps-outline-052"].includes(id)?'dim':["opamp-apps-src-07","sensor-analog-apps-outline-054"].includes(id)?'compare':null;
   };
   function ldrWiring(project,from,to,ignoreWireId,byId){
     const mode=ldrMode(project);if(!mode)return true;
+    const thermalLamp=mode==='ntc-lamp'||mode==='ptc-lamp';
     const groups=mode==='dim'?
       [['g1/P','s1/1','h1/X1'],['g1/M','r1/2','q1/S'],['s1/2','r1/1','q1/G'],['h1/X2','q1/D']]:
-      mode==='ntc-lamp'?
+      thermalLamp?
       [['g1/P','s1/1','r2/1','u1/8','h1/X1'],['g1/M','r1/2','r3/2','u1/4','rp/2','q1/S'],
-       ['s1/2','r1/1','u1/3'],['r2/2','r3/1','u1/2'],['u1/1','rg/1'],['rg/2','rp/1','q1/G'],['h1/X2','q1/D']]:
+       ['s1/2','r1/1',mode==='ptc-lamp'?'u1/2':'u1/3'],['r2/2','r3/1',mode==='ptc-lamp'?'u1/3':'u1/2'],['u1/1','rg/1'],['rg/2','rp/1','q1/G'],['h1/X2','q1/D']]:
       mode==='dark'?
       [['g1/P','s1/1','r2/1','u1/8','h1/X1'],['g1/M','r1/2','r3/2','u1/4','rp/2','q1/S'],
        ['s1/2','r1/1','u1/2'],['r2/2','r3/1','u1/3'],['u1/1','rg/1'],['rg/2','rp/1','q1/G'],['h1/X2','q1/D']]:
@@ -174,13 +176,13 @@
     const leads=typeof module==='object'&&module.exports?require('./probe-leads.js'):root.DTSProbeLeads;
     const wire=(w)=>{
       const lead=byId&&leads?.info(project,byId,w);
-      if(mode==='ntc-lamp'&&lead){
+      if(thermalLamp&&lead){
         const jack=[w.from,w.to].find(e=>e?.c==='v1')?.p;
         return lead.meter?.id==='v1'&&
           ((lead.probe?.id==='v1-red'&&['V','10A'].includes(jack))||
            (lead.probe?.id==='v1-black'&&jack==='COM'));
       }
-      if(!lead&&(byId||mode==='ntc-lamp'||w.role!=='MEASURE'))join(w.from,w.to);
+      if(!lead&&(byId||thermalLamp||w.role!=='MEASURE'))join(w.from,w.to);
       return true;
     };
     for(const w of project.wires||[]){
@@ -188,7 +190,7 @@
       if(!wire(w))return false;
     }
     if(from&&to){
-      if(mode==='ntc-lamp'){if(!wire({from,to}))return false;}
+      if(thermalLamp){if(!wire({from,to}))return false;}
       else join(from,to);
     }
     const seen=new Map();

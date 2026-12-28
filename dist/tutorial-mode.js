@@ -1143,44 +1143,45 @@ const ldrComparatorPresets=[1,10,100,1000];
 const ntcLampIds=['sensor-analog-apps-src-01','sensor-analog-apps-outline-031','sensor-analog-apps-outline-085'];
 const ntcComparatorIds=['opamp-apps-src-08','sensor-analog-apps-outline-055',...ntcLampIds];
 const ntcComparatorPresets=[15,25,35];
-function ldrComparatorPanel(project,ntc=false){
+function ldrComparatorPanel(project,ntc=false,ptc=false){
  const sensor=project?.components?.find(c=>c.id==='s1');
  const chip=project?.components?.find(c=>c.id==='u1');
- const sample=ntc?chip?._ntcComparator:chip?._ldrComparator;
- const presets=ntc?ntcComparatorPresets:ldrComparatorPresets;
- const selected=ntc?(sensor?.temperature??25):sensor?.illuminationLux;
- const unit=ntc?' °C':' lux',control=ntc?'data-ntc-comparator-temperature':'data-ldr-comparator-lux';
+ const sample=ptc?chip?._ptcLamp:ntc?chip?._ntcComparator:chip?._ldrComparator;
+ const presets=ptc?[35,53,65]:ntc?ntcComparatorPresets:ldrComparatorPresets;
+ const selected=ntc||ptc?(sensor?.temperature??25):sensor?.illuminationLux;
+ const unit=ntc||ptc?' °C':' lux',control=ptc?'data-ptc-lamp-temperature':ntc?'data-ntc-comparator-temperature':'data-ldr-comparator-lux';
  const meter=project?.components?.find(c=>c.id==='v1')?._meter;
  const volts=v=>Number.isFinite(v)?esc(v.toFixed(2))+' V':'—';
- const lampLesson=ntc&&ntcLampIds.includes(project?.tutorialLesson?.id);
+ const lampLesson=ptc||ntc&&ntcLampIds.includes(project?.tutorialLesson?.id);
  const amps=Number.isFinite(sample?.lampCurrentA)?esc((sample.lampCurrentA*1000).toFixed(1))+' mA':'—';
  const auxiliary=lampLesson?'Q1 G–S '+volts(sample?.gateV)+' · H1 akımı '+amps:'U1B çıkışı '+volts(sample?.spareV);
- return '<section class="tutorial-ldr-virtual"><h3>'+(ntc?'NTC':'LDR')+' · LM358 karşılaştırıcı</h3>'+
-  '<p>IN+ '+volts(sample?.inputV)+' · IN− '+volts(sample?.referenceV)+' · OUT '+volts(sample?.outputV)+'</p>'+
+ return '<section class="tutorial-ldr-virtual"><h3>'+(ptc?'PTC':ntc?'NTC':'LDR')+' · LM358 karşılaştırıcı</h3>'+
+  '<p>IN+ '+volts(ptc?sample?.referenceV:sample?.inputV)+' · IN− '+volts(ptc?sample?.inputV:sample?.referenceV)+' · OUT '+volts(sample?.outputV)+'</p>'+
   '<p>'+auxiliary+' · V1 '+(meter?.mode==='DCV'?esc(meter.display)+' '+esc(meter.unit):'—')+'</p>'+
   (sample?.referenceOpen?'<p>Referans kablosu açık. RB, IN− gerilimini beslemeye doğru çekiyor.</p>':'')+
   '<div class="tutorial-ldr-presets">'+presets.map(value=>
    '<button type="button" '+control+'="'+value+'" aria-pressed="'+(selected===value)+'">'+value+unit+'</button>'
   ).join('')+'</div></section>';
 }
-function setComparatorStimulus(project,value,ntc){
- const lesson=lessonFor(project),ids=ntc?ntcComparatorIds:ldrComparatorIds;
- const sensorType=ntc?'sensor-ntc':'ldr-gl5528',presets=ntc?ntcComparatorPresets:ldrComparatorPresets;
+function setComparatorStimulus(project,value,ntc,ptc=false){
+ const lesson=lessonFor(project),ids=ptc?['sensor-analog-apps-src-02']:ntc?ntcComparatorIds:ldrComparatorIds;
+ const sensorType=ptc?'sensor-ptc':ntc?'sensor-ntc':'ldr-gl5528',presets=ptc?[35,53,65]:ntc?ntcComparatorPresets:ldrComparatorPresets;
  const sensor=project?.components?.find(c=>c.id==='s1'&&c.typeId===sensorType);
  const chip=project?.components?.find(c=>c.id==='u1'),level=Number(value);
  if(!ids.includes(lesson?.id)||!sensor||!presets.includes(level))return false;
  const solve=root.CCSSimulation?.solve,defs=root.DTSEditor?.byId;
  if(typeof solve!=='function'||!defs)return false;
- sensor[ntc?'temperature':'illuminationLux']=level;
+ sensor[ntc||ptc?'temperature':'illuminationLux']=level;
  const result=solve(project,defs,{now:1000});
- const key=ntc?'_ntcComparator':'_ldrComparator';
+ const key=ptc?'_ptcLamp':ntc?'_ntcComparator':'_ldrComparator';
  const ok=!!(result?.stable&&!result.blocked&&!result.shortCircuit&&!result.oscillating&&chip?.[key]);
  if(!ok&&chip)delete chip[key];
- project.tutorialLesson.lastFeedback=ok?'✓ '+level+(ntc?' °C.':' lux.')+' IN+ ile IN− değerlerini karşılaştır.':'Karşılaştırıcı değerleri geçersiz. Beslemeyi ve U1 bağlantılarını kontrol et.';
+ project.tutorialLesson.lastFeedback=ok?'✓ '+level+(ntc||ptc?' °C.':' lux.')+' IN+ ile IN− değerlerini karşılaştır.':'Karşılaştırıcı değerleri geçersiz. Beslemeyi ve U1 bağlantılarını kontrol et.';
  root.DTSEditor?.render?.();sync(project);return ok;
 }
 const setLdrComparatorLux=(project,value)=>setComparatorStimulus(project,value,false);
 const setNtcComparatorTemperature=(project,value)=>setComparatorStimulus(project,value,true);
+const setPtcLampTemperature=(project,value)=>setComparatorStimulus(project,value,false,true);
 function isLdrVirtualDimmerLesson(l){return ['sensor-analog-apps-src-11','sensor-analog-apps-outline-052'].includes(l?.id)&&l.project?.components?.some(c=>c.id==='q1'&&c.virtualLdrDimmer===true)}
 function ldrDimmerPanel(l,session,project){
  const sensor=project?.components?.find(c=>c.id==='s1'),q=project?.components?.find(c=>c.id==='q1'),
@@ -1619,6 +1620,7 @@ function noteHtml(l,session,project){
  (isLdrDarkLesson(l)?ldrDarkPanel(l,session,project):'')+
  (ldrComparatorIds.includes(l.id)?ldrComparatorPanel(project):'')+
  (ntcComparatorIds.includes(l.id)?ldrComparatorPanel(project,true):'')+
+ (l.id==='sensor-analog-apps-src-02'?ldrComparatorPanel(project,false,true):'')+
  (isLdrVirtualDimmerLesson(l)?ldrDimmerPanel(l,session,project):'')+
  (isRelayMotorReversal(l)?relayMotorPanel(l,session,project):'')+
  '<div class="tutorial-concepts">'+l.concepts.map(x=>'<span>'+esc(x)+'</span>').join('')+'</div>'+(l.sourceDocs?.length?'<div class="tutorial-source"><strong>Kaynak kapsamı:</strong> '+l.sourceDocs.map(esc).join(' · ')+'</div>':'')+(l.powerExplanation?'<div class="tutorial-power"><h3>Motor güç bağlantısı nasıl yapıldı?</h3><p>'+esc(l.powerExplanation)+'</p>'+(l.powerSteps?.length?'<ol>'+l.powerSteps.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol>':'')+'</div>':'')+(l.safety?'<div class="tutorial-safety">⚠ '+esc(l.safety)+'</div>':'')+'</section>'+
@@ -1998,6 +2000,8 @@ function bind(){
    const coachMin=e.target.closest?.('[data-tutorial-coach-minimize]');if(coachMin){e.preventDefault();toggleCoachMinimize();return}
    const relayButton=e.target.closest?.('[data-mq07-motor-direction]');if(relayButton){e.preventDefault();setRelayMotorDirection(root.DTSEditor?.getProject?.(),relayButton.dataset.mq07MotorDirection);return}
    const photoButton=e.target.closest?.('[data-bpw34-lux]');if(photoButton){e.preventDefault();setBpw34Lux(root.DTSEditor?.getProject?.(),photoButton.dataset.bpw34Lux);return}
+   const ptcButton=e.target.closest?.('[data-ptc-lamp-temperature]');
+   if(ptcButton){e.preventDefault();setPtcLampTemperature(root.DTSEditor?.getProject?.(),ptcButton.dataset.ptcLampTemperature);return}
    const ntcButton=e.target.closest?.('[data-ntc-comparator-temperature]');
    if(ntcButton){e.preventDefault();setNtcComparatorTemperature(root.DTSEditor?.getProject?.(),ntcButton.dataset.ntcComparatorTemperature);return}
    const comparatorButton=e.target.closest?.('[data-ldr-comparator-lux]');
@@ -2100,6 +2104,6 @@ function bind(){
  const search=root.document.querySelector('#tutorialSearch');if(search)search.addEventListener('input',e=>{query=e.target.value;renderDashboard()});
  root.addEventListener('pageshow',()=>{if(curriculumLoaded&&root.document.body.classList.contains('tutorial-page-open'))renderDashboard()});
 }
-const api={renderDashboard,open,openHub,closeHub,sync,locksEditing,allowsGuidedWiring,explainLock,canStart,beforeWire,afterWire,startRebuild,showExample,restart,progress,ensureCurriculumLoaded,ensureGuidedLesson,topologyReviewNotice,setPiezoVirtualSample,setRcTimingPhase,setBpw34Lux,setLdrDarkLux,setLdrComparatorLux,setNtcComparatorTemperature,setLdrDimmerLux,setRelayMotorDirection,setFetRcDelayPhase,setMosfetHealthPhase,setSc11PwmDuty,setSc15PhaseAngle,setSc16TriacContact,setSc17PhaseAngle,setSc18OptoInput,setSc19Timer,getCoachVisible:()=>!coachUiState().hidden,setCoachVisible};
+const api={renderDashboard,open,openHub,closeHub,sync,locksEditing,allowsGuidedWiring,explainLock,canStart,beforeWire,afterWire,startRebuild,showExample,restart,progress,ensureCurriculumLoaded,ensureGuidedLesson,topologyReviewNotice,setPiezoVirtualSample,setRcTimingPhase,setBpw34Lux,setLdrDarkLux,setLdrComparatorLux,setNtcComparatorTemperature,setPtcLampTemperature,setLdrDimmerLux,setRelayMotorDirection,setFetRcDelayPhase,setMosfetHealthPhase,setSc11PwmDuty,setSc15PhaseAngle,setSc16TriacContact,setSc17PhaseAngle,setSc18OptoInput,setSc19Timer,getCoachVisible:()=>!coachUiState().hidden,setCoachVisible};
 root.DTSTutorialMode=api;if(root.document?.readyState==='loading')root.document.addEventListener('DOMContentLoaded',bind,{once:true});else bind();
 })(typeof window==='undefined'?globalThis:window);

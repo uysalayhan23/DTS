@@ -317,8 +317,8 @@
       return {ok:false,reason:'SC145 termokupl mV sensör uçları ile 230 V besleme ve birbirinden ayrı girişler kısa devreyle birleştirilemez.'};
     if(!sc146SeparateNets(project,from,to,ignoreWireId))
       return {ok:false,reason:'SC146 PT100 üç ayrı sanal ölçüm teli ile 230 V besleme netleri köprülenemez.'};
-    if(Sensors.ldrMode(project)==='ntc-lamp'&&!Sensors.ldrWiring(project,from,to,ignoreWireId,byId))
-      return {ok:false,reason:'NTC lamba deneyinde ayrı besleme, ölçüm ve yük düğümleri köprülenemez.'};
+    if(['ntc-lamp','ptc-lamp'].includes(Sensors.ldrMode(project))&&!Sensors.ldrWiring(project,from,to,ignoreWireId,byId))
+      return {ok:false,reason:'Sıcaklık deneyinde ayrı besleme, ölçüm ve yük düğümleri köprülenemez.'};
     const socketCheck=Leads.check(project,byId,from,to,ignoreWireId);if(!socketCheck.ok)return socketCheck;
     if(!Sensors.optoWiring(project,from,to,ignoreWireId))return {ok:false,reason:'TLP521 deneyinde giriş ve çıkış hatları ile ayrı düğümler birleştirilemez.'};
     const lead=Leads.info(project,byId,{from,to});if(lead)return {ok:true,...lead,probeLead:true};
