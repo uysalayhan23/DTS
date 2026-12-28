@@ -1,17 +1,17 @@
 {
   "schemaVersion": 1,
   "line": "TUTORIAL",
-  "candidate": "138093b7f2936fc35e5717843679fe6e3442c734",
-  "tree": "24cffd32ff0bd5756d282986cfc31fd181e34160",
+  "candidate": "620b708d7f2828d6b5e231c1bbb07a3c3e3793d0",
+  "tree": "ca4ed4ea39f3b052ad62ae81b60d91e13f321861",
   "status": "BAGLANTI_VAR_KABUL_ACIK",
   "acceptanceStatus": "REVIEW",
-  "history": "docs/dts-integration/TUTORIAL/history/138093b7f2936fc35e5717843679fe6e3442c734.json",
+  "history": "docs/dts-integration/TUTORIAL/history/620b708d7f2828d6b5e231c1bbb07a3c3e3793d0.json",
   "sourceIntegration": {
-    "scope": "8 source/test paths, 293/293 regression, 12/12 targeted",
+    "scope": "7 source/test paths, 294/294 regression, 13/13 targeted",
     "windowsEdgeSmoke": {
       "status": "NOT_RUN",
       "fullVisualAndPhysicalAcceptance": false
     },
-    "remaining": "Windows/Edge and physical NTC/LM358/IRF540N calibration remain REVIEW. Unused B pins are open in the original three lamp graphs; this remains an open hardware lesson issue and those graphs are preserved. Four central registries, five other-line latest records, and two coordination documents returned 404 UNKNOWN."
+    "remaining": "Windows/Edge visual and physical PTC/LM358/IRF540N acceptance remain REVIEW. Original lamp circuit leaves unused LM358 B pins unconnected. The virtual lamp is not a hardware fail-safe. Four central registries, five other-line latest records, and two coordination documents returned 404 UNKNOWN."
   }
 }

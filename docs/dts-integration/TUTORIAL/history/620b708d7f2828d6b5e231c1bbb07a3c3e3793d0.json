@@ -1,0 +1,165 @@
+{
+  "schemaVersion": 1,
+  "line": "TUTORIAL",
+  "candidate": "620b708d7f2828d6b5e231c1bbb07a3c3e3793d0",
+  "tree": "ca4ed4ea39f3b052ad62ae81b60d91e13f321861",
+  "status": "BAGLANTI_VAR_KABUL_ACIK",
+  "acceptanceStatus": "REVIEW",
+  "parent": "cdf2ecfc8227fbf61096dbcd480113dfee1d3cf6",
+  "baseTree": "b29bd339ae8d076290a9b358360f47dc98e15872",
+  "previousCandidate": "138093b7f2936fc35e5717843679fe6e3442c734",
+  "summary": "Show native PTC lamp readings for temperature input, inverted sensor voltage, reference, MOSFET gate, lamp current and signed DCV. Reject saved or edited false sensor bridges while keeping original 13-component/19-wire graph.",
+  "changedPaths": [
+    {
+      "path": "dist/conductors.js",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "288e32de79d82cea8cedd4e83f6570d55eca2377"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "b54d7531785c5e8c5fd072a3c11aa5efd2e41d0e"
+      }
+    },
+    {
+      "path": "dist/current-model.js",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "cc10c933360522e9e9229a95dc97be9ae233a778"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "60d7722258645f3e4df753f7f505204f4af75901"
+      }
+    },
+    {
+      "path": "dist/sensors.js",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "84aa62f753d351ef960338e7f4593aef91d04d3a"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "11405e81a76455b3ef93fd1c9c278279d4c212ac"
+      }
+    },
+    {
+      "path": "dist/simulation.js",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "e2aebdb1450c3480ef8b5259657063c156b7da1f"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d46c1c10dfbb8dbeff601801700c243fad0d82e2"
+      }
+    },
+    {
+      "path": "dist/tutorial-installation-smart-motor.js",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "fbbac925395cf9f171f3d62e1118d2a40ec59250"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d752e932fd3757dc616498bac19d0446fd91811b"
+      }
+    },
+    {
+      "path": "dist/tutorial-mode.js",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "b5a3ced3cbba99a53f3c203c9eee92abdb7b887a"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "de58345de21ecdce47af94d70b3072e82c5cfa32"
+      }
+    },
+    {
+      "path": "tests/tutorial-ldr-recovery.test.cjs",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "47f0165c096f12fafcfeac4cce73964af6387275"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "5a26d919063d9173628292b8d73c83a3f6384158"
+      }
+    }
+  ],
+  "deletedPaths": [],
+  "featureIds": [
+    "sensor-analog-apps-src-02"
+  ],
+  "entry": "Öğretici Modu > PTC lamba",
+  "back": "Konu listesine dön",
+  "category": "TUTORIAL",
+  "dashboardChanges": [],
+  "storage": {
+    "schemaChanged": false,
+    "migration": false
+  },
+  "offline": true,
+  "dependencies": [
+    "dist/conductors.js",
+    "dist/current-model.js",
+    "dist/sensors.js",
+    "dist/simulation.js",
+    "dist/tutorial-installation-smart-motor.js",
+    "dist/tutorial-mode.js"
+  ],
+  "evidence": {
+    "tests": {
+      "command": "taskset -c 0-3 node scripts/run-tests.cjs",
+      "passed": 294,
+      "failed": 0,
+      "durationMs": 67825.899804
+    },
+    "targeted": {
+      "command": "node --test tests/tutorial-ldr-recovery.test.cjs",
+      "passed": 13,
+      "failed": 0,
+      "scenarios": "Real lesson open, graph checkpoint, cold/hot/cold, 0/100/0 mA, load return open, reverse and lost probe, power off, ground bridge rejecting an invalid cold lamp activation."
+    },
+    "check": {
+      "passed": true
+    },
+    "qualityGates": {
+      "passed": true
+    },
+    "acceptanceGate": {
+      "passed": true
+    },
+    "package": {
+      "version": "1.19.20",
+      "files": 850,
+      "bytes": 95495692,
+      "sha256": "ba1c28c44cb74e60458d51fc50cc304daa3efc4cfc848b90e2a666b83cff1a61",
+      "crc": "passed",
+      "extractedFileHashes": "passed"
+    },
+    "windowsEdge": {
+      "status": "NOT_RUN"
+    }
+  },
+  "open": [
+    "Windows/Edge visual and physical PTC/LM358/IRF540N acceptance remain REVIEW. Original lamp circuit leaves unused LM358 B pins unconnected. The virtual lamp is not a hardware fail-safe.",
+    "Four central registries, five other-line latest records, and two coordination documents returned 404 UNKNOWN."
+  ],
+  "next": "Audit separately wired PTC dual-comparator outline-032, including second-channel supply monitoring and incorrect ground bridge behavior."
+}
