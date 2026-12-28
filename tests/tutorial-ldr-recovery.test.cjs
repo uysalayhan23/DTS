@@ -228,3 +228,171 @@ test('PTC lamp separates inverted sensing from the switched load and rejects fau
  assert.equal(meter._meter.display,'OL');
  assert.match(lesson.beginnerSteps.join(' '),/Tahmin.*Kanıt.*Neden-sonuç.*Öz değerlendirme/);
 });
+
+const ptcDualId='sensor-analog-apps-outline-032';
+test('PTC dual comparator preserves its own graph and native observable supply-open experiment',()=>{
+ const p=project(ptcDualId),meter=part(p,'v1'),sensor=part(p,'s1'),chip=part(p,'u1'),original=p.wires;
+ assert.equal(p.components.length,13);
+ assert.equal(p.wires.length,21);
+ assert.equal(part(p,'h1'),undefined);
+ assert.equal(part(p,'q1'),undefined);
+ assert.equal(crypto.createHash('sha256').update(JSON.stringify({
+  components:p.components.map(c=>[c.id,c.typeId]),wires:p.wires,junctions:p.junctions
+ })).digest('hex'),'c4fe55071fe86f359a2d8153f2c755b405494c437278b7c7087265923d117c4a');
+ assert.deepEqual(part(p,'v1-red').probeTarget,ep('u1','7'));
+ assert.deepEqual(part(p,'v1-black').probeTarget,ep('g1','M'));
+ for(const [temperature,high] of [[35,false],[65,true],[35,false]]){
+  sensor.temperature=temperature;
+  const result=solve(p);
+  assert.equal(result.blocked,false);
+  assert.equal(result.shortCircuit,false);
+  assert.equal(chip._opampChannels['1'].powered,true);
+  assert.equal(chip._opampChannels['7'].powered,true);
+  assert.ok(Math.abs(meter._meter.value-(high?21.4543:.02))<.08);
+ }
+ sensor.temperature=65;
+ const feed=original.find(w=>w.from.c==='g1'&&w.from.p==='P'&&w.to.c==='s1'&&w.to.p==='1');
+ assert.ok(feed);
+ p.wires=original.filter(w=>w!==feed);
+ assert.equal(solve(p).blocked,false);
+ assert.ok(chip._opampChannels['1'].output>21);
+ assert.ok(chip._opampChannels['7'].output<.1);
+ assert.ok(meter._meter.value<.1);
+ assert.equal(conductors.check(p,byId,feed.from,feed.to).ok,true);
+ p.wires=original;
+ assert.equal(solve(p).blocked,false);
+ assert.ok(meter._meter.value>21);
+});
+
+test('PTC dual comparator rejects distinct-net shorts and forged measurement leads while permitting true probes',()=>{
+ const p=project(ptcDualId),original=p.wires,sensor=part(p,'s1');
+ sensor.temperature=35;
+ assert.equal(solve(p).blocked,false);
+ const crossPairs=[
+  [ep('g1','M'),ep('s1','2')],
+  [ep('g1','P'),ep('s1','2')],
+  [ep('u1','2'),ep('u1','3')],
+  [ep('u1','1'),ep('u1','7')],
+  [ep('r5','1'),ep('r5','2')],
+  [ep('u1','5'),ep('u1','6')]
+ ];
+ for(const [a,b] of crossPairs){
+  assert.equal(conductors.check(p,byId,a,b).ok,false,JSON.stringify([a,b]));
+  for(const extra of [{},{role:'MEASURE',probeLead:true}]){
+   p.wires=[...original,edge(a,b,'bad',extra)];
+   assert.equal(solve(p).blocked,true,JSON.stringify([a,b,extra]));
+   p.wires=original;
+   assert.equal(solve(p).blocked,false);
+  }
+ }
+ assert.equal(sensors.ldrMode(p),'ptc-dual');
+ assert.equal(sensors.ldrWiring(p),true);
+ p.junctions.push({id:'testJ',x:0,y:0});
+ p.wires=[...original,edge(ep('g1','M'),{j:'testJ'},'j1'),edge({j:'testJ'},ep('s1','2'),'j2')];
+ assert.equal(solve(p).blocked,true);
+ p.junctions.pop();
+ p.wires=original;
+ // A meter's V jack is not a license to conductively join a lesson node.
+ const fake=[ep('v1','V'),ep('g1','P')];
+ assert.equal(conductors.check(p,byId,...fake).ok,false);
+ p.wires=[...original,edge(...fake,'bad',{role:'MEASURE',probeLead:true})];
+ assert.equal(solve(p).blocked,true);
+ p.wires=original;
+ const lead=original.find(w=>w.from.c==='v1'&&w.from.p==='V');
+ p.wires=original.filter(w=>w!==lead);
+ assert.equal(conductors.check(p,byId,lead.from,lead.to).ok,true);
+ p.wires=original;
+ part(p,'v1-red').probeTarget=ep('s1','2');
+ assert.equal(solve(p).blocked,false);
+ assert.equal(sensors.ldrWiring(p),true);
+});
+
+test('PTC dual comparator exposes both channels, supports temperature controls and authentic DCV observations',async()=>{
+ const runtime=createTutorialRuntime(root),mode=await runtime.ctx.DTSTutorialBootstrap.ensure();
+ await mode.ensureCurriculumLoaded();
+ runtime.ctx.CCSSimulation=sim;
+ runtime.ctx.DTSEditor.byId=byId;
+ runtime.ctx.DTSEditor.render=()=>{};
+ runtime.ctx.setTimeout=()=>0;
+ const opened=[];
+ runtime.ctx.DTSStudio={load:p=>opened.push(p.tutorialLesson.id)};
+ await mode.open(ptcDualId);
+ assert.deepEqual(opened,[ptcDualId]);
+ const lesson=runtime.ctx.DTSTutorialLessons.byId[ptcDualId],p=clone(lesson.project),chip=part(p,'u1'),meter=part(p,'v1'),original=p.wires;
+ for(const [temperature,high] of [[35,false],[65,true],[35,false]]){
+  assert.equal(mode.setPtcDualTemperature(p,temperature),true);
+  const sample=chip._ptcDual;
+  assert.equal(sample.inputV<sample.referenceV,high);
+  assert.ok(Math.abs(sample.referenceV-12)<.03);
+  assert.equal(sample.monitorInputV>sample.monitorReferenceV,high);
+  assert.ok(Math.abs(sample.monitorReferenceV-12)<.03);
+  assert.ok(Math.abs(sample.monitorOutputV-meter._meter.value)<.02);
+  assert.equal(sample.supplyOpen,false);
+ }
+ assert.equal(mode.setPtcDualTemperature(p,65),true);
+ p.wires=original.filter(w=>!(w.from.c==='g1'&&w.from.p==='P'&&w.to.c==='s1'&&w.to.p==='1'));
+ assert.equal(mode.setPtcDualTemperature(p,65),true);
+ assert.equal(chip._ptcDual.supplyOpen,true);
+ assert.ok(chip._ptcDual.outputV>21);
+ assert.ok(chip._ptcDual.monitorInputV<chip._ptcDual.monitorReferenceV);
+ assert.ok(chip._ptcDual.monitorOutputV<.1);
+ assert.ok(meter._meter.value<.1);
+ p.wires=original;
+ part(p,'v1-red').probeTarget=ep('g1','M');
+ part(p,'v1-black').probeTarget=ep('u1','7');
+ assert.equal(mode.setPtcDualTemperature(p,65),true);
+ assert.ok(meter._meter.value<-21);
+ delete part(p,'v1-red').probeTarget;
+ solve(p);
+ assert.equal(meter._meter.display,'OL');
+ part(p,'v1-red').probeTarget=ep('u1','7');
+ part(p,'v1-black').probeTarget=ep('g1','M');
+ const lead=original.find(w=>w.from.c==='v1'&&w.from.p==='COM');
+ p.wires=original.filter(w=>w!==lead);
+ solve(p);
+ assert.equal(meter._meter.display,'OL');
+ p.wires=original;
+ assert.equal(mode.setPtcDualTemperature(p,65),true);
+ part(p,'g1').sourceEnabled=false;
+ assert.equal(mode.setPtcDualTemperature(p,65),false);
+ assert.equal(chip._ptcDual,undefined);
+ assert.equal(meter._meter.display,'OL');
+ part(p,'g1').sourceEnabled=true;
+ assert.equal(mode.setPtcDualTemperature(p,65),true);
+ sim.clear(p);
+ assert.equal(chip._ptcDual,undefined);
+ assert.match(lesson.beginnerSteps.join(' '),/Tahmin.*Kanıt.*Neden-sonuç.*Öz değerlendirme/);
+});
+
+test('PTC dual protected lesson samples the upper-feed fault in a clone and keeps real other-fault readings',async()=>{
+ const runtime=createTutorialRuntime(root),mode=await runtime.ctx.DTSTutorialBootstrap.ensure();
+ await mode.ensureCurriculumLoaded();
+ runtime.ctx.CCSSimulation=sim;
+ runtime.ctx.DTSEditor.byId=byId;
+ runtime.ctx.DTSEditor.render=()=>{};
+ const lesson=runtime.ctx.DTSTutorialLessons.byId[ptcDualId];
+ const p=clone(lesson.project),chip=part(p,'u1'),meter=part(p,'v1'),original=p.wires;
+ assert.equal(mode.setPtcDualTemperature(p,35),true);
+ const before=JSON.stringify({wires:p.wires,components:p.components});
+ assert.equal(mode.samplePtcDualSupplyOpen(p),true);
+ assert.match(p.tutorialLesson.lastFeedback,/65 °C.*U1A OUT 21\.99 V, U1B OUT 0\.02 V/);
+ assert.equal(JSON.stringify({wires:p.wires,components:p.components}),before);
+ assert.equal(part(p,'s1').temperature,35);
+ assert.ok(meter._meter.value<.1);
+ // Losing R6 return can produce HIGH even when cold; do not fake safe LOW.
+ p.wires=original.filter(w=>!(w.from.c==='g1'&&w.from.p==='M'&&w.to.c==='r6'));
+ assert.equal(solve(p).blocked,false);
+ assert.ok(meter._meter.value>21);
+ assert.equal(chip._ptcDual,undefined);
+ p.wires=original.filter(w=>!(w.from.c==='g1'&&w.from.p==='M'&&w.to.c==='u1'&&w.to.p==='4'));
+ assert.equal(solve(p).blocked,false);
+ assert.equal(meter._meter.display,'OL');
+ assert.equal(chip._ptcDual,undefined);
+ p.wires=original;
+ assert.equal(mode.setPtcDualTemperature(p,35),true);
+ assert.match(lesson.quiz.question,/PTC üst/);
+ assert.match(lesson.quiz.options[lesson.quiz.answer],/0,02 V/);
+ assert.match(lesson.practiceGuide.steps.join(' '),/Tahmin.*Kanıt.*Neden-sonuç.*Öz değerlendirme/);
+ assert.equal(lesson.practiceGuide.physicalTestAccepted,false);
+ assert.equal(lesson.pedagogyReview.physicalAcceptance,false);
+});

@@ -1797,6 +1797,49 @@
       }
     }
   }
+  // PTC dual comparator: keep authored graph and report actual native A/B nodes.
+  // A missing sensor-feed or signal lead is a supported experiment, not a safety claim.
+  if(!options.sampleOnly&&comparatorId==='sensor-analog-apps-outline-032'){
+    const get=id=>project.components.find(c=>c.id===id),chip=get('u1'),source=get('g1'),meter=get('v1');
+    if(chip)delete chip._ptcDual;
+    const node=([id,p])=>get(id)?pin(get(id),p):null;
+    const joined=(group)=>group.every(x=>node(x)!==null&&node(x)===node(group[0]));
+    const powered=chip?.typeId==='lm358p-dip8'&&source?.typeId==='arduino-bench-supply'&&source.sourceEnabled!==false&&
+      joined([['g1','P'],['u1','8']])&&joined([['g1','M'],['u1','4']])&&
+      chip._opampChannels?.['1']?.powered&&chip._opampChannels?.['7']?.powered;
+    if(powered&&get('s1')?.typeId==='sensor-ptc'&&['r1','r2','r3','r4','r5','r6','rf'].every(id=>get(id)?.typeId==='resistor')){
+      const pos=[['g1','P'],['r2','1'],['u1','8'],['rf','1']],sensorFeed=[['s1','1'],['r5','1']],
+        sensorSignal=[['s1','2'],['r1','1']],input=[['rf','2'],['u1','2']];
+      const supplyOpen=node(pos[0])!==node(sensorFeed[0]),signalOpen=node(sensorSignal[0])!==node(input[0]);
+      const groups=[...(supplyOpen?[pos,sensorFeed]:[[...pos,...sensorFeed]]),
+        [['g1','M'],['r1','2'],['r3','2'],['u1','4'],['r6','1']],
+        ...(signalOpen?[sensorSignal,input]:[[...sensorSignal,...input]]),
+        [['r2','2'],['r3','1'],['u1','3'],['u1','6']],[['u1','1'],['r4','1']],
+        [['r4','2'],['r5','2'],['r6','2'],['u1','5']],[['u1','7']]];
+      if(groups.every(joined)&&new Set(groups.map(g=>node(g[0]))).size===groups.length){
+        const ground=secondary.get(node(['g1','M']))?.[0],
+          at=p=>secondary.get(pin(chip,p))?.[0]-ground;
+        const data={inputV:at('2'),referenceV:at('3'),outputV:at('1'),
+          monitorInputV:at('5'),monitorReferenceV:at('6'),monitorOutputV:at('7')};
+        if(Object.values(data).every(Number.isFinite))chip._ptcDual={...data,supplyOpen,signalOpen};
+      }
+    }
+    // Unpowered or detached probes cannot establish a lesson DCV measurement.
+    // Other open resistor branches may really yield HIGH; never fabricate LOW.
+    const reading=meter?._meter;
+    if(meter?.typeId==='unit-ut33d-plus'&&reading?.mode==='DCV'){
+      const leads=typeof module==='object'&&module.exports?require('./probe-leads.js'):root.DTSProbeLeads;
+      const contact=(id,jack,type)=>{
+        const probe=get(id),wires=project.wires.filter(w=>!w.mechanical&&w.role!=='MECHANICAL'&&
+          [w.from,w.to].some(e=>e?.c==='v1'&&e.p===jack));
+        return probe?.typeId===type&&wires.length===1&&
+          [wires[0].from,wires[0].to].some(e=>e?.c===id&&e.p==='PLUG')&&
+          !!leads?.resolve(project,byId,probe.probeTarget);
+      };
+      if(!powered||!contact('v1-red','V','test-probe-red')||!contact('v1-black','COM','test-probe-black'))
+        meter._meter={...reading,display:'OL',value:null,warning:'U1 beslemesini ve V/COM problarının temasını kontrol et.'};
+    }
+  }
   const terminalCurrents=new Map(),addTerminal=(c,p,v)=>{if(!c||!p||!v)return;const k=key(c.id,p),old=terminalCurrents.get(k)||[0,0];terminalCurrents.set(k,[old[0]+v[0],old[1]+v[1]])};
   if(photoScope)for(const {c} of diodes)if(c.typeId==='bpw34-photodiode'&&Number.isFinite(c._photocurrentA)){addTerminal(c,'A',[-c._photocurrentA,0]);addTerminal(c,'K',[c._photocurrentA,0]);}
   for(const b of branches){if(!b.c||!b.ap||!b.bp||b.role==='opamp-output')continue;let i=b._signedFlowCurrent||signedCurrent(b,secondary);if(b.role==='current-source'&&b.source)i=[i[0]-Number(b.source.delivered??b.source.value??0),i[1]];addTerminal(b.c,b.ap,i);addTerminal(b.c,b.bp,[-i[0],-i[1]])}

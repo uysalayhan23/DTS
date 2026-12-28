@@ -154,13 +154,18 @@
   const ldrMode=project=>{
     const id=project?.tutorialLesson?.id;
     if(id==='sensor-analog-apps-src-02')return 'ptc-lamp';
+    if(id==='sensor-analog-apps-outline-032')return 'ptc-dual';
     if(['sensor-analog-apps-src-01','sensor-analog-apps-outline-031','sensor-analog-apps-outline-085'].includes(id))return 'ntc-lamp';
     return ["sensor-analog-apps-src-10","sensor-analog-apps-outline-050","sensor-analog-apps-outline-051"].includes(id)?'dark':["sensor-analog-apps-src-11","sensor-analog-apps-outline-052"].includes(id)?'dim':["opamp-apps-src-07","sensor-analog-apps-outline-054"].includes(id)?'compare':null;
   };
   function ldrWiring(project,from,to,ignoreWireId,byId){
     const mode=ldrMode(project);if(!mode)return true;
-    const thermalLamp=mode==='ntc-lamp'||mode==='ptc-lamp';
-    const groups=mode==='dim'?
+    const thermalLamp=mode==='ntc-lamp'||mode==='ptc-lamp',ptcDual=mode==='ptc-dual';
+    const groups=ptcDual?
+      [['g1/P','s1/1','r2/1','u1/8','rf/1','r5/1'],['g1/M','r1/2','r3/2','u1/4','r6/1'],
+       ['s1/2','r1/1','rf/2','u1/2'],['r2/2','r3/1','u1/3','u1/6'],['u1/1','r4/1'],
+       ['r4/2','r5/2','r6/2','u1/5'],['u1/7']]:
+      mode==='dim'?
       [['g1/P','s1/1','h1/X1'],['g1/M','r1/2','q1/S'],['s1/2','r1/1','q1/G'],['h1/X2','q1/D']]:
       thermalLamp?
       [['g1/P','s1/1','r2/1','u1/8','h1/X1'],['g1/M','r1/2','r3/2','u1/4','rp/2','q1/S'],
@@ -174,15 +179,24 @@
     const ep=r=>r?.j?'J/'+r.j:r?.c&&r?.p?r.c+'/'+r.p:null;
     const join=(a,b)=>{a=ep(a);b=ep(b);if(a&&b)parent.set(find(a),find(b))};
     const leads=typeof module==='object'&&module.exports?require('./probe-leads.js'):root.DTSProbeLeads;
+    const usedSockets=new Set();
     const wire=(w)=>{
       const lead=byId&&leads?.info(project,byId,w);
+      if(ptcDual&&(lead||[w.from,w.to].some(e=>['v1','v1-red','v1-black'].includes(e?.c)))){
+        const a=w.from,b=w.to,jack=a?.c==='v1'?a:b?.c==='v1'?b:null,
+          probe=jack===a?b:jack===b?a:null;
+        if(!jack||probe?.p!=='PLUG'||(byId&&(!lead?.meter||!lead?.probe)))return false;
+        if(!(probe.c==='v1-red'&&['V','10A'].includes(jack.p)||probe.c==='v1-black'&&jack.p==='COM'))return false;
+        if(usedSockets.has(probe.c)||usedSockets.has(jack.p))return false;
+        usedSockets.add(probe.c);usedSockets.add(jack.p);return true;
+      }
       if(thermalLamp&&lead){
         const jack=[w.from,w.to].find(e=>e?.c==='v1')?.p;
         return lead.meter?.id==='v1'&&
           ((lead.probe?.id==='v1-red'&&['V','10A'].includes(jack))||
            (lead.probe?.id==='v1-black'&&jack==='COM'));
       }
-      if(!lead&&(byId||thermalLamp||w.role!=='MEASURE'))join(w.from,w.to);
+      if(!lead&&(byId||thermalLamp||ptcDual||w.role!=='MEASURE'))join(w.from,w.to);
       return true;
     };
     for(const w of project.wires||[]){
@@ -190,7 +204,7 @@
       if(!wire(w))return false;
     }
     if(from&&to){
-      if(thermalLamp){if(!wire({from,to}))return false;}
+      if(thermalLamp||ptcDual){if(!wire({from,to}))return false;}
       else join(from,to);
     }
     const seen=new Map();

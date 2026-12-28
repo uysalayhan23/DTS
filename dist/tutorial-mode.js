@@ -1182,6 +1182,51 @@ function setComparatorStimulus(project,value,ntc,ptc=false){
 const setLdrComparatorLux=(project,value)=>setComparatorStimulus(project,value,false);
 const setNtcComparatorTemperature=(project,value)=>setComparatorStimulus(project,value,true);
 const setPtcLampTemperature=(project,value)=>setComparatorStimulus(project,value,false,true);
+const ptcDualId='sensor-analog-apps-outline-032';
+function ptcDualPanel(project){
+ const sensor=project?.components?.find(c=>c.id==='s1'),chip=project?.components?.find(c=>c.id==='u1'),
+  sample=chip?._ptcDual,meter=project?.components?.find(c=>c.id==='v1')?._meter;
+ const volts=v=>Number.isFinite(v)?esc(v.toFixed(2))+' V':'—';
+ return '<section class="tutorial-ldr-virtual"><h3>PTC · LM358 çift karşılaştırıcı</h3>'+
+  '<p>U1A: IN+ (3) '+volts(sample?.referenceV)+' · IN− (2) '+volts(sample?.inputV)+' · OUT (1) '+volts(sample?.outputV)+'</p>'+
+  '<p>U1B: IN+ (5) '+volts(sample?.monitorInputV)+' · IN− (6) '+volts(sample?.monitorReferenceV)+' · OUT (7) '+volts(sample?.monitorOutputV)+'</p>'+
+  '<p>V1 DCV: '+(meter?.mode==='DCV'?esc(meter.display)+' '+(meter.display==='OL'?'':esc(meter.unit)):'—')+
+  (meter?.warning?' · '+esc(meter.warning):'')+'</p>'+
+  (sample?.supplyOpen?'<p>PTC üst besleme hattı açık.</p>':'')+
+  (sample?.signalOpen?'<p>PTC sinyal hattı açık.</p>':'')+
+  (!sample?'<p>Karşılaştırıcı ölçümü hazır değil; besleme ve bağlantıları kontrol et.</p>':'')+
+  '<div class="tutorial-ldr-presets">'+[35,65].map(v=>'<button type="button" data-ptc-dual-temperature="'+v+'" aria-pressed="'+(sensor?.temperature===v)+'">'+v+' °C</button>').join('')+
+  '<button type="button" data-ptc-dual-supply-open>65 °C · kopuk üst hat deneyi</button></div>'+
+  '<small>Arıza deneyi özgün kabloları değiştirmeyen bir sanal kopyada çözülür.</small></section>';
+}
+function setPtcDualTemperature(project,value){
+ const level=Number(value),sensor=project?.components?.find(c=>c.id==='s1'&&c.typeId==='sensor-ptc'),
+   chip=project?.components?.find(c=>c.id==='u1'),solve=root.CCSSimulation?.solve,defs=root.DTSEditor?.byId;
+ if(lessonFor(project)?.id!==ptcDualId||!sensor||![35,65].includes(level)||typeof solve!=='function'||!defs)return false;
+ sensor.temperature=level;
+ const r=solve(project,defs,{now:1000});
+ const ok=!!(r?.stable&&!r.blocked&&!r.shortCircuit&&!r.oscillating&&chip?._ptcDual);
+ if(!ok&&chip)delete chip._ptcDual;
+ project.tutorialLesson.lastFeedback=ok?'✓ '+level+' °C · U1A ve U1B girişlerini kendi referanslarıyla karşılaştır.':'Karşılaştırıcı değerleri geçersiz; beslemeyi ve bağlantıları kontrol et.';
+ root.DTSEditor?.render?.();sync(project);return ok;
+}
+function samplePtcDualSupplyOpen(project){
+ const solve=root.CCSSimulation?.solve,defs=root.DTSEditor?.byId;
+ if(lessonFor(project)?.id!==ptcDualId||typeof solve!=='function'||!defs)return false;
+ const copy=clone(project),sensor=copy.components.find(c=>c.id==='s1'&&c.typeId==='sensor-ptc'),
+   chip=copy.components.find(c=>c.id==='u1');
+ const isFeed=w=>[w.from,w.to].some(e=>e?.c==='g1'&&e.p==='P')&&[w.from,w.to].some(e=>e?.c==='s1'&&e.p==='1');
+ const n=copy.wires.filter(isFeed).length;
+ let ok=false;
+ if(sensor&&n===1){
+  sensor.temperature=65;copy.wires=copy.wires.filter(w=>!isFeed(w));
+  const r=solve(copy,defs,{now:1000}),sample=chip?._ptcDual;
+  ok=!!(r?.stable&&!r.blocked&&!r.shortCircuit&&!r.oscillating&&sample?.supplyOpen&&!sample.signalOpen);
+  if(ok)project.tutorialLesson.lastFeedback='✓ Sanal kopyada 65 °C, PTC üst hattı açık: U1A OUT '+sample.outputV.toFixed(2)+' V, U1B OUT '+sample.monitorOutputV.toFixed(2)+' V. Özgün devre değişmedi.';
+ }
+ if(!ok)project.tutorialLesson.lastFeedback='Kopuk hat deneyi için önce özgün devrenin bağlantılarını tamamla ve beslemeyi aç.';
+ sync(project);return ok;
+}
 function isLdrVirtualDimmerLesson(l){return ['sensor-analog-apps-src-11','sensor-analog-apps-outline-052'].includes(l?.id)&&l.project?.components?.some(c=>c.id==='q1'&&c.virtualLdrDimmer===true)}
 function ldrDimmerPanel(l,session,project){
  const sensor=project?.components?.find(c=>c.id==='s1'),q=project?.components?.find(c=>c.id==='q1'),
@@ -1621,6 +1666,7 @@ function noteHtml(l,session,project){
  (ldrComparatorIds.includes(l.id)?ldrComparatorPanel(project):'')+
  (ntcComparatorIds.includes(l.id)?ldrComparatorPanel(project,true):'')+
  (l.id==='sensor-analog-apps-src-02'?ldrComparatorPanel(project,false,true):'')+
+ (l.id===ptcDualId?ptcDualPanel(project):'')+
  (isLdrVirtualDimmerLesson(l)?ldrDimmerPanel(l,session,project):'')+
  (isRelayMotorReversal(l)?relayMotorPanel(l,session,project):'')+
  '<div class="tutorial-concepts">'+l.concepts.map(x=>'<span>'+esc(x)+'</span>').join('')+'</div>'+(l.sourceDocs?.length?'<div class="tutorial-source"><strong>Kaynak kapsamı:</strong> '+l.sourceDocs.map(esc).join(' · ')+'</div>':'')+(l.powerExplanation?'<div class="tutorial-power"><h3>Motor güç bağlantısı nasıl yapıldı?</h3><p>'+esc(l.powerExplanation)+'</p>'+(l.powerSteps?.length?'<ol>'+l.powerSteps.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol>':'')+'</div>':'')+(l.safety?'<div class="tutorial-safety">⚠ '+esc(l.safety)+'</div>':'')+'</section>'+
@@ -2000,6 +2046,10 @@ function bind(){
    const coachMin=e.target.closest?.('[data-tutorial-coach-minimize]');if(coachMin){e.preventDefault();toggleCoachMinimize();return}
    const relayButton=e.target.closest?.('[data-mq07-motor-direction]');if(relayButton){e.preventDefault();setRelayMotorDirection(root.DTSEditor?.getProject?.(),relayButton.dataset.mq07MotorDirection);return}
    const photoButton=e.target.closest?.('[data-bpw34-lux]');if(photoButton){e.preventDefault();setBpw34Lux(root.DTSEditor?.getProject?.(),photoButton.dataset.bpw34Lux);return}
+   const ptcDualButton=e.target.closest?.('[data-ptc-dual-temperature]');
+   if(ptcDualButton){e.preventDefault();setPtcDualTemperature(root.DTSEditor?.getProject?.(),ptcDualButton.dataset.ptcDualTemperature);return}
+   const ptcDualOpen=e.target.closest?.('[data-ptc-dual-supply-open]');
+   if(ptcDualOpen){e.preventDefault();samplePtcDualSupplyOpen(root.DTSEditor?.getProject?.());return}
    const ptcButton=e.target.closest?.('[data-ptc-lamp-temperature]');
    if(ptcButton){e.preventDefault();setPtcLampTemperature(root.DTSEditor?.getProject?.(),ptcButton.dataset.ptcLampTemperature);return}
    const ntcButton=e.target.closest?.('[data-ntc-comparator-temperature]');
@@ -2104,6 +2154,6 @@ function bind(){
  const search=root.document.querySelector('#tutorialSearch');if(search)search.addEventListener('input',e=>{query=e.target.value;renderDashboard()});
  root.addEventListener('pageshow',()=>{if(curriculumLoaded&&root.document.body.classList.contains('tutorial-page-open'))renderDashboard()});
 }
-const api={renderDashboard,open,openHub,closeHub,sync,locksEditing,allowsGuidedWiring,explainLock,canStart,beforeWire,afterWire,startRebuild,showExample,restart,progress,ensureCurriculumLoaded,ensureGuidedLesson,topologyReviewNotice,setPiezoVirtualSample,setRcTimingPhase,setBpw34Lux,setLdrDarkLux,setLdrComparatorLux,setNtcComparatorTemperature,setPtcLampTemperature,setLdrDimmerLux,setRelayMotorDirection,setFetRcDelayPhase,setMosfetHealthPhase,setSc11PwmDuty,setSc15PhaseAngle,setSc16TriacContact,setSc17PhaseAngle,setSc18OptoInput,setSc19Timer,getCoachVisible:()=>!coachUiState().hidden,setCoachVisible};
+const api={renderDashboard,open,openHub,closeHub,sync,locksEditing,allowsGuidedWiring,explainLock,canStart,beforeWire,afterWire,startRebuild,showExample,restart,progress,ensureCurriculumLoaded,ensureGuidedLesson,topologyReviewNotice,setPiezoVirtualSample,setRcTimingPhase,setBpw34Lux,setLdrDarkLux,setLdrComparatorLux,setNtcComparatorTemperature,setPtcLampTemperature,setPtcDualTemperature,samplePtcDualSupplyOpen,setLdrDimmerLux,setRelayMotorDirection,setFetRcDelayPhase,setMosfetHealthPhase,setSc11PwmDuty,setSc15PhaseAngle,setSc16TriacContact,setSc17PhaseAngle,setSc18OptoInput,setSc19Timer,getCoachVisible:()=>!coachUiState().hidden,setCoachVisible};
 root.DTSTutorialMode=api;if(root.document?.readyState==='loading')root.document.addEventListener('DOMContentLoaded',bind,{once:true});else bind();
 })(typeof window==='undefined'?globalThis:window);

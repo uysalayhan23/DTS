@@ -475,5 +475,25 @@ for(const id of ['sensor-analog-apps-src-01','sensor-analog-apps-outline-031','s
  lesson.beginnerSteps=steps;
  lesson.practiceGuide={...lesson.practiceGuide,steps:steps.slice()};
 }
+{
+ const lesson=L.byId['sensor-analog-apps-outline-032'];
+ const steps=[
+  'Tahmin et. 35 °C’den 65 °C’ye geçince PTC direnci ve A kanalının IN− (pin 2) gerilimi nasıl değişir? B kanalının çıkışı ne olur?',
+  'Kanıt topla. 35 → 65 → 35 °C seç. A kanalında 2/3/1, B kanalında 5/6/7 numaralı uçların gerilimlerini karşılaştır. V1 DCV için kırmızı probu U1/7’ye, siyah probu G1/M’ye temas ettir.',
+  'Neden-sonuç kur. PTC ısındığında direnci artar ve A IN− gerilimi düşer. A çıkışı ile PTC üst hat gerilimi, R4/R5/R6 üzerinden B IN+ girişini birlikte etkiler. 65 °C seç, kopuk üst hat deneyi düğmesine bas ve sanal kopyadaki A/B çıkışlarını karşılaştır.',
+  'Öz değerlendirme yap. 65 °C’de A çıkışı yüksekken kopuk üst hat deneyinde B çıkışı neden yaklaşık 0,02 V? Ters prob işareti ne olur? OL görüldüğünde önce neyi kontrol edersin? Bu deney, diğer bütün kopuklukların güvenli olduğu anlamına gelir mi?'
+ ];
+ // Keep the authored wiring practice; replace the inaccessible cable-removal instruction.
+ lesson.beginnerSteps=lesson.beginnerSteps.map((step,i)=>i===4?'65 °C’de kopuk üst hat deneyi düğmesini kullan: yalnız G1/P → S1/1 kablosunu sanal kopyada açar; V1’in ölçtüğü B çıkışının neden LOW olduğunu karşılaştır.':step).concat(steps);
+ lesson.explanation+=' V1’in kırmızı probu U1/7, siyah probu G1/M (0 V) üzerindedir. Problar ters çevrilirse ölçümün işareti değişir. OL, bu deneyde bağlantı, besleme veya ölçüm kademesinin kontrol edilmesi gerektiğini belirtir. R6 dönüşü koparsa soğukta bile B çıkışı yüksek olabilir; yalnız belirli üst besleme kopukluğunun sonucu öğretilir.';
+ lesson.quiz={question:'65 °C’de PTC üst +24 V kablosu koparılan sanal kopyada A çıkışı yüksek. B çıkışı ne olur?',
+  options:['B çıkışı yaklaşık 0,02 V olur; B girişinde üst hat bilgisi eksilmiştir.','A çıkışı yüksek olduğu için B her durumda yüksek kalır.','B çıkışı doğrudan PTC direncinin ohm değeridir.'],
+  answer:0,why:'R4/R5/R6 ağı A çıkışı ve PTC üst beslemesini birlikte izler. Üst hat açılınca B IN+ 12 V referansın altında kalır. Bu yalnız belirtilen sanal arıza için geçerlidir.'};
+ lesson.practiceGuide={...lesson.practiceGuide,heading:'İki kanalı karşılaştır: sanal PTC deneyi',steps:steps.slice(),observations:[
+  '35 °C: B çıkışı yaklaşık 0,02 V; 65 °C: yaklaşık 21,45 V; tekrar 35 °C: yaklaşık 0,02 V.',
+  '65 °C’de yalnız üst besleme hattı açılan sanal kopyada A yüksekken B düşer. Özgün devreyi değiştirme.',
+  'Diğer arızalar, gerçek bileşen toleransı ve fiziksel güvenlik bu deneyle doğrulanmaz.'
+ ]};
+}
 L._smartMotorReference=true;
 })(typeof window==='undefined'?globalThis:window);
