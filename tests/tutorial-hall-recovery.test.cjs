@@ -109,3 +109,16 @@ test('Hall saved forged probe flags cannot hide a supply-to-output bridge',()=>{
   p.wires.pop();normal(p,true,id+' restored');
  }
 });
+test('four later Hall cards ask distinct questions about their actual PNP circuit and model limits',()=>{
+ const later=['039','083','112','129'].map(n=>L.byId['sensor-analog-apps-outline-'+n]);
+ const questions=new Set();
+ for(const l of later){
+  assert.equal(l.quiz.options.length,3);assert.equal(l.quiz.answer,0);
+  assert.ok(l.quiz.why&&l.quiz.why.length>20);
+  assert.doesNotMatch(l.quiz.question,/hangi temel teknik ilke/i);
+  assert.doesNotMatch(l.explanation,/Buton ve yardımcı kontaklar kumanda yolunu/i);
+  assert.ok(l.beginnerSteps.some(x=>/öz değerlendirme/i.test(x)));
+  questions.add(l.quiz.question);
+ }
+ assert.equal(questions.size,4);
+});

@@ -552,5 +552,30 @@ for(const suffix of ['035','037']){
  l.beginnerSteps=steps;
  l.practiceGuide={...l.practiceGuide,heading:'Hall sensöründe besleme, sinyal ve yük',steps:steps.slice()};
 }
+// Later Hall cards share the same virtual PNP graph, but each source topic
+// needs its own question and explanation. Keep the authored circuit intact.
+for(const [suffix,question,options,why,clarify] of [
+ ['039','Bu PNP deneyinde mıknatıs uzaklaşınca K1 bırakıyor. US1881 gibi kilitlemeli bir Hall anahtarı da mutlaka bırakır mı?',
+  ['Hayır. Kilitlemeli model önceki durumu koruyabilir; bu deney yakınlıkla çalışır.','Evet. Tüm Hall sensörleri aynı çıkışı verir.','Hayır. K1 bobini mıknatısın enerjisini üretir.'],
+  'Bu sanal PNP yakınlık modeli hedef uzaklaşınca kapanır. US1881 örneğinde kutba bağlı durum hafızası ve aktif düşük çıkış ayrıdır.',
+  'Kitaptaki US1881 kilitlemeli aktif düşük çıkış ile bu PNP yakınlık modeli farklıdır.'],
+ ['083','Mıknatıs yakın ve K1 çekili, fakat H1 sönük. Önce hangi yolu incelersin?',
+  ['K1/13–14, H1 ve 0 V yük dönüşünü.','Mıknatısın kesinlikle uzak olduğunu.','BK ile +24 V arasına köprü koymayı.'],
+  'K1 bobin yolu çalışsa da ayrı lamba yolu açık olabilir. 13–14 ve yük dönüşü ayrı kontrol edilir.',
+  'K1 bobini ile 13–14 kontağının yük yolu ayrı izlenir.'],
+ ['112','Bu sanal Hall deneyinin çalışması neyi kanıtlar?',
+  ['Hedefin modellenen PNP çıkışı ve K1/H1 yoluna etkisini.','Gerçek Hall sensörünün üretici kalibrasyonunu.','Sensörün fiziksel olarak üretildiğini ve güvenlik onayını.'],
+  'Sanal devre davranışı incelenir. Gerçek sensör yapımı, alan ölçümü ve üretici kalibrasyonu ayrıca doğrulanmalıdır.',
+  'Bu çalışma Hall sensörü yapımının fiziksel kabulünü sağlamaz.'],
+ ['129','Mıknatıs yakınken yalnız BK–A1 kablosu ayrılırsa hangi sonuç beklenir?',
+  ['Algılama sürebilir, K1 bırakır ve H1 söner.','Sensör kendi beslemesini üretir ve H1 yanar.','K1 kesin çekili kalır, çünkü BN beslemesi vardır.'],
+  'BN ve BU sensörü besler. BK yolu açıkken bobin akımı tamamlanmaz; K1 kontağı ve H1 yükü ayrı aşamalardır.',
+  'Manyetik hedefin algılanması, BK sinyali ve yükün çalışması ayrı gözlemlerdir.']
+]){
+ const l=L.byId['sensor-analog-apps-outline-'+suffix];
+ if(!l||l.project?.components?.find(c=>c.id==='s1')?.typeId!=='sensor-hall')throw Error('Hall soru tabanı değişti '+suffix);
+ l.quiz={question,options,answer:0,why};
+ l.explanation=l.explanation.replace('Buton ve yardımcı kontaklar kumanda yolunu açıp kapatır; bobin enerjilenince ilişkili kontak davranışı değişir.','K1 bobini çekince 13–14 NO kontağı ayrı H1 yük yolunu tamamlar.')+' '+clarify;
+}
 L._smartMotorReference=true;
 })(typeof window==='undefined'?globalThis:window);
