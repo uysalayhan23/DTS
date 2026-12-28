@@ -749,7 +749,7 @@
     }
     // These authored cards contain no live circuit. Reject stale saved
     // graphs with the same lesson identity, regardless of the saved flag.
-    if(typeof referenceId==='string'&&/^sensor-analog-apps-outline-0(?:69|7[0-9]|80|87|88|90)$/.test(referenceId)){
+    if(typeof referenceId==='string'&&/^sensor-analog-apps-outline-(?:0(?:69|7[0-9]|80|87|88|9[0-9])|100)$/.test(referenceId)){
       clear(project);
       return {blocked:true,stable:false,shortCircuit:false,oscillating:false,timed:false,damaged:[],nativeModel:'analog-sensor-reference-only',physicalAcceptance:false,reason:'reference-only'};
     }
