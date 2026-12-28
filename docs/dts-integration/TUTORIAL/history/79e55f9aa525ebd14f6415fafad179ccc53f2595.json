@@ -1,0 +1,172 @@
+{
+  "schemaVersion": 1,
+  "line": "TUTORIAL",
+  "candidate": "79e55f9aa525ebd14f6415fafad179ccc53f2595",
+  "tree": "459c004990778140f283e44a23f285812e2bc74b",
+  "parent": "a7efa739ed2cdcae6ba7f00c156e4dc249a46a46",
+  "baseTree": "5f929f9b47ad700568709d8087d2363268232c84",
+  "previousCandidate": "7efb0e00abe04eb03795cca1cad1c9b409f65cac",
+  "status": "BAGLANTI_VAR_KABUL_ACIK",
+  "acceptanceStatus": "REVIEW",
+  "summary": "060 optical barrier virtual PNP graph/guards, 058/061/062/065/066 reference-only sensor concept correction and 14-year inquiry",
+  "featureIds": [
+    "sensor-analog-apps-outline-058",
+    "sensor-analog-apps-outline-060",
+    "sensor-analog-apps-outline-061",
+    "sensor-analog-apps-outline-062",
+    "sensor-analog-apps-outline-065",
+    "sensor-analog-apps-outline-066"
+  ],
+  "entry": {
+    "module": "Öğretici Modu",
+    "navigation": "Existing lesson list; no dashboard changes",
+    "return": "Existing tutorial return path"
+  },
+  "changedPaths": [
+    {
+      "path": "dist/index.html",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "343ad9a3b1588289502c668bed1befd0eb13f58f"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "7e0d6790f69f80363f3182f78eb3b56bb127fa14"
+      }
+    },
+    {
+      "path": "dist/sensors.js",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "6d210ad94a7b38c667251731e523a7c0e988c8ca"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "152f0ca0c14964fc5affdb9cf1f10630f7c8121f"
+      }
+    },
+    {
+      "path": "dist/simulation.js",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "40088267df338d581f0827177f2efedbc53fbd7b"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "0582e74eb8a3db02a85ff30c796847b40bb1c02c"
+      }
+    },
+    {
+      "path": "dist/tutorial-bootstrap.js",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "63a3faa1447b279cad3181677a00906fc2b3882e"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "dc82ef479d2cf5d49653509f616453d57a53cb78"
+      }
+    },
+    {
+      "path": "dist/tutorial-installation-smart-motor.js",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "be0d61b30b069fb48cff7ea157017e6a2e2b58e9"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "8cdd7afd3746b8a3c0c4d83477f526494fedbc11"
+      }
+    },
+    {
+      "path": "dist/tutorial-mode.js",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "99a1545046065dd667f0d9bcf60aa07ca5ecefec"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "6b62899b4ee4d5d6d1eadbbb119d54bc4f679305"
+      }
+    },
+    {
+      "path": "tests/tutorial-optical-recovery.test.cjs",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "6f935118a66c005fe372c3741cb7bdc9f3a86bd7"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "469c3cf7bd70b6174c6f9aeba0b21d6a8ea1b11c"
+      }
+    },
+    {
+      "path": "tests/tutorial-sensor-concepts.test.cjs",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "8b48b7526a53535f872499b89c8d86cdfe1a4ae0"
+      }
+    }
+  ],
+  "deletedPaths": [],
+  "offline": true,
+  "storage": {
+    "schemaChanged": false,
+    "migration": false
+  },
+  "dependencies": {
+    "externalRuntime": false,
+    "cacheRevisionsUpdated": true,
+    "dashboardChanges": false
+  },
+  "evidence": {
+    "tests": {
+      "passed": 334,
+      "failed": 0,
+      "command": "taskset -c 0-3 node scripts/run-tests.cjs"
+    },
+    "targeted": {
+      "passed": 31,
+      "failed": 0,
+      "command": "node --test tests/tutorial-optical-recovery.test.cjs tests/tutorial-sensor-concepts.test.cjs",
+      "beforeFix": "6 optical regression and 6 concept tests failed; after repair 31 pass including reversed source"
+    },
+    "check": true,
+    "qualityGates": true,
+    "acceptanceGate": true,
+    "package": {
+      "files": 850,
+      "sha256": "8816084ce2edc5130c9c027c5d0c5198aa6775868805696350166194c191987a",
+      "crc": "passed",
+      "extractedFileHashes": "passed"
+    },
+    "windowsEdge": {
+      "status": "NOT_RUN"
+    },
+    "review": {
+      "sourceAudit": "Two read-only audits, reproduction of actual native faults, scoped repair, source material and pedagogical review; full regression"
+    }
+  },
+  "open": [
+    "Windows/Edge visual and physical acceptance REVIEW; no actual hardware or manufacturer calibration verified.",
+    "058/061/062/065/066 remain reference-only; 065 replaces three inappropriate reference material types, no wiring added. 060 retains its 5 parts and 7 electrical connections; virtual light fixture is ideal.",
+    "Required central registries and other line latest records absent from the verified repository tree; no unrelated metadata manufactured."
+  ],
+  "next": "Audit sensor outlines 069–075 color, analog, temperature/thermocouple, pressure, strain gauge and load cell reference cards; preserve prior source fixes and acceptance limits."
+}
