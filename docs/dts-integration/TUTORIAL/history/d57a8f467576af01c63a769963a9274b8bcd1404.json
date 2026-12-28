@@ -1,0 +1,139 @@
+{
+  "schemaVersion": 1,
+  "line": "TUTORIAL",
+  "candidate": "d57a8f467576af01c63a769963a9274b8bcd1404",
+  "tree": "4bef0c135981907f466e7688b7b98dff557fce19",
+  "status": "BAGLANTI_VAR_KABUL_ACIK",
+  "acceptanceStatus": "REVIEW",
+  "parent": "56826c41e276579840be2d1132f2f3b81d275682",
+  "baseTree": "8214b227193afaa3c9d3aa9f70d064d28fcaceb7",
+  "previousCandidate": "d40cb643092ddb5befe9dd9d2c5b617b41573fb6",
+  "summary": "Expose native voltage readings and temperature presets in both authored NTC comparators. Reject invalid probe, supply and comparator connections while preserving the 055 single reference-signal open experiment with RB intact.",
+  "changedPaths": [
+    {
+      "path": "dist/current-model.js",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "5f2038e6ddd1b5607ff73df105fa7acdba444824"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "a67031ff2544f74812224794c5a826e65fd73f61"
+      }
+    },
+    {
+      "path": "dist/simulation.js",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "1f8a573f3e81146ef016293e2d59ae11d1927595"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "f4c28e994c73ec0a8bce586d2b7d453fac29fd68"
+      }
+    },
+    {
+      "path": "dist/tutorial-installation-smart-motor.js",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "93a29d5ee56fc76730fc13fe2ebff8c7337a9478"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "6cdf4eee6dfb80a8c3910687a56ae67fac8a6293"
+      }
+    },
+    {
+      "path": "dist/tutorial-mode.js",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d39ea9490184f2a79029bc64796d12d393449c78"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "461cfbbe4f082a206979b81c15900ce8f14d8b38"
+      }
+    },
+    {
+      "path": "tests/tutorial-ldr-recovery.test.cjs",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "ee336bf7ecd8d189eebec966b0c44e40afdae28c"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "28c8400433eb744e1abe8f6cc6950139f65aaf7f"
+      }
+    }
+  ],
+  "deletedPaths": [],
+  "featureIds": [
+    "opamp-apps-src-08",
+    "sensor-analog-apps-outline-055"
+  ],
+  "entry": "Öğretici Modu > NTC karşılaştırıcı",
+  "back": "Konu listesine dön",
+  "category": "TUTORIAL",
+  "dashboardChanges": [],
+  "storage": {
+    "schemaChanged": false,
+    "migration": false
+  },
+  "offline": true,
+  "dependencies": [
+    "dist/current-model.js",
+    "dist/simulation.js",
+    "dist/tutorial-installation-smart-motor.js",
+    "dist/tutorial-mode.js"
+  ],
+  "evidence": {
+    "tests": {
+      "command": "taskset -c 0-3 node scripts/run-tests.cjs",
+      "passed": 292,
+      "failed": 0,
+      "durationMs": 54086.968922
+    },
+    "targeted": {
+      "command": "node --test tests/tutorial-ldr-recovery.test.cjs",
+      "passed": 11,
+      "failed": 0,
+      "baseline": "10 PASS / 1 FAIL, missing NTC temperature exercise control.",
+      "scenarios": "Both actual lesson opens, authored graph checksums, 15/35/15 °C, biased and unbiased reference, reversed and detached DCV probes, U1 supply return, sensor input, spare channel opens and bench source off."
+    },
+    "check": {
+      "passed": true
+    },
+    "qualityGates": {
+      "passed": true
+    },
+    "acceptanceGate": {
+      "passed": true
+    },
+    "package": {
+      "version": "1.19.20",
+      "files": 850,
+      "bytes": 95494210,
+      "sha256": "1aa017e53666d6ac8176cf519f9d506dff7b65b6aa8c6d28e6c22c162ba5f84c",
+      "crc": "passed",
+      "extractedFileHashes": "passed"
+    },
+    "windowsEdge": {
+      "status": "NOT_RUN"
+    }
+  },
+  "open": [
+    "Windows/Edge and physical LM358/NTC calibration remain REVIEW. 055 single reference-lead fault is a simulated bias experiment, with no hardware fail-safe claim.",
+    "Four central registries, five other-line latest records, and two coordination documents returned 404 UNKNOWN."
+  ],
+  "next": "Audit NTC lamp and MOSFET lessons sensor-analog-apps-src-01, outline-031 and outline-085 for independent load path, thermal thresholds and signed measurements."
+}
