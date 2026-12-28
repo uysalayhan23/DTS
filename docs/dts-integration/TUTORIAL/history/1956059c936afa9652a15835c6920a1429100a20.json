@@ -1,0 +1,160 @@
+{
+  "schemaVersion": 1,
+  "line": "TUTORIAL",
+  "candidate": "1956059c936afa9652a15835c6920a1429100a20",
+  "tree": "fdd43fd32f17bd838e5e886b06257b52d98f8fbe",
+  "parent": "543234b07853eed18655ab9d8281f5e968039a7f",
+  "baseTree": "5e202dcf486d02690c2671007e95e6dbdbda0b75",
+  "previousCandidate": "706d4a1ad7b500c9c4d00649d67b8137dda3e8d0",
+  "status": "BAGLANTI_VAR_KABUL_ACIK",
+  "acceptanceStatus": "REVIEW",
+  "summary": "112–115 Hall/optical fault guards and four-stage assessment lessons",
+  "featureIds": [
+    "sensor-analog-apps-outline-112",
+    "sensor-analog-apps-outline-113",
+    "sensor-analog-apps-outline-114",
+    "sensor-analog-apps-outline-115"
+  ],
+  "entry": {
+    "module": "Öğretici Modu",
+    "navigation": "Existing lesson list",
+    "return": "Existing tutorial return path"
+  },
+  "changedPaths": [
+    {
+      "path": "dist/index.html",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "515aed5353f99b55ee7bd828b881da974cf74e6f"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "c97cfc44aeedab1499fded55bc05a783e204ef58"
+      }
+    },
+    {
+      "path": "dist/sensors.js",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d791a1bf69862e556e54d1704bc1bcb34b26ce8b"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "2d43bf0ade2f86b74ee002c9244fc7abc2484b9b"
+      }
+    },
+    {
+      "path": "dist/simulation.js",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d3f7947d5c11c8719310c782b57f0bd783f2cbab"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "7b3e93973b215e420d9b8a3e07394ccd925500a9"
+      }
+    },
+    {
+      "path": "dist/tutorial-bootstrap.js",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d06006c6f191583330c71c7af5b1d87f63393168"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "1e89a381cb0069ebf96dcb26481f6c189ea4c917"
+      }
+    },
+    {
+      "path": "dist/tutorial-installation-smart-motor.js",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d7a52782a767c6029b17432bc6efe21c70e659f2"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "fc44fb376634aaea6b3c523b7417c1ca0d3c9386"
+      }
+    },
+    {
+      "path": "dist/tutorial-mode.js",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "e0b6bd8e914252759c627cfac8c645617844364a"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "f797cc177f5329b761089b79794a21a4ae260ff7"
+      }
+    },
+    {
+      "path": "tests/tutorial-sensor-112-115.test.cjs",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "2dda6292f26a08200c580ac5ea3b3ea61e12671d"
+      }
+    }
+  ],
+  "deletedPaths": [],
+  "offline": true,
+  "storage": {
+    "schemaChanged": false,
+    "migration": false
+  },
+  "dependencies": {
+    "externalRuntime": false,
+    "dashboardChanges": false,
+    "cacheRevisionsUpdated": true
+  },
+  "evidence": {
+    "tests": {
+      "passed": 406,
+      "failed": 0,
+      "command": "taskset -c 0-3 node scripts/run-tests.cjs",
+      "durationMs": 81265.032849
+    },
+    "targeted": {
+      "passed": 4,
+      "failed": 0,
+      "neighborPassed": 34,
+      "command": "node --test tests/tutorial-sensor-112-115.test.cjs",
+      "native": "113 near/far/no-target stale manual, BN/BU/BK open, supply off, load open, forged bridge; 114/115 canonical and stale live graph both saved flags. 112 Hall seven-wire topology preserved.",
+      "pedagogy": "Distinct sensor and transducer, capacitive assessment, four-stage inquiry; B126 optical observe and prior inspection preserved."
+    },
+    "check": true,
+    "qualityGates": true,
+    "acceptanceGate": true,
+    "package": {
+      "files": 850,
+      "sha256": "860d3ef4f393cc1b29063393c730a87f24e5ef8796039596c5a6c291dc0aa61c",
+      "crc": "passed",
+      "extractedFileHashes": "passed"
+    },
+    "windowsEdge": {
+      "status": "NOT_RUN"
+    },
+    "review": {
+      "sourceAudit": "Independent practice, quiz and test audits; candidate 7/7 remote blob readback."
+    }
+  },
+  "open": [
+    "Windows/Edge and physical/manufacturer acceptance REVIEW.",
+    "112/113 model ready-made sensors, not physical sensor fabrication; 114/115 reference only.",
+    "Central registries and other five line latest records absent."
+  ],
+  "next": "Audit sensor lessons 116 onward; preserve previous gains and protocol."
+}
