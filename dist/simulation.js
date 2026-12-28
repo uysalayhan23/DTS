@@ -52,6 +52,8 @@
     });
   }
   function clear(project){
+    if(['opamp-apps-src-08','sensor-analog-apps-outline-055'].includes(project?.tutorialLesson?.id))
+      for(const c of project.components)delete c._ntcComparator;
     if(Sensors.ldrMode(project)==='compare')for(const c of project.components)delete c._ldrComparator;
     if(Sensors.optoLesson(project))for(const c of project.components){delete c._sc18InputReady;delete c._sc18OutputReady;}
     if(Sensors.photoLesson(project))for(const c of project.components){delete c._photocurrentA;delete c._diodeForward;}

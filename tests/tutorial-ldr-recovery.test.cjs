@@ -57,3 +57,61 @@ test('comparator lux control solves both authored lessons and reports native ref
   assert.equal(runtime.ctx.DTSTutorialLessons.byId[id].beginnerSteps.length,4);
  }
 });
+
+test('NTC lessons show native threshold crossings and distinguish the 055 reference-open experiment',async()=>{
+ const runtime=createTutorialRuntime(root),mode=await runtime.ctx.DTSTutorialBootstrap.ensure();
+ await mode.ensureCurriculumLoaded();
+ runtime.ctx.CCSSimulation=sim;
+ runtime.ctx.DTSEditor.byId=byId;
+ runtime.ctx.DTSEditor.render=()=>{};
+ runtime.ctx.setTimeout=()=>0;
+ const opened=[];
+ runtime.ctx.DTSStudio={load:p=>opened.push(p.tutorialLesson.id)};
+ for(const id of ['opamp-apps-src-08','sensor-analog-apps-outline-055']){
+  await mode.open(id);
+  const p=clone(runtime.ctx.DTSTutorialLessons.byId[id].project),chip=part(p,'u1'),meter=part(p,'v1');
+  const biased=id.endsWith('055');
+  const originalGraph=crypto.createHash('sha256').update(JSON.stringify({
+   components:p.components.map(c=>[c.id,c.typeId]),wires:p.wires,junctions:p.junctions
+  })).digest('hex');
+  assert.equal(originalGraph,biased?'6aa6755bdb67a41a493a1e10f645a56751f4991add9697207920450666556cdb':
+   '5bcbc56272dfc71db5bd2e86466ec3f9ca7faedc71992b6df2549b6b5bace206',id);
+  for(const [temperature,high] of [[15,false],[35,true],[15,false]]){
+   assert.equal(mode.setNtcComparatorTemperature(p,temperature),true,id);
+   const sample=chip._ntcComparator;
+   assert.equal(sample.inputV>sample.referenceV,high,id);
+   assert.ok(Math.abs(sample.referenceV-(biased?12.5714:12))<.02,id);
+   assert.ok(sample.spareV<.1,id);
+   assert.ok(high?meter._meter.value>21:meter._meter.value<.1,id);
+  }
+  assert.equal(mode.setNtcComparatorTemperature(p,35),true,id);
+  part(p,'v1-red').probeTarget=ep('g1','M');
+  part(p,'v1-black').probeTarget=ep('u1','1');
+  solve(p);
+  assert.ok(meter._meter.value < -21,id);
+  delete part(p,'v1-red').probeTarget;
+  solve(p);
+  assert.equal(meter._meter.display,'OL',id);
+  part(p,'v1-red').probeTarget=ep('u1','1');
+  part(p,'v1-black').probeTarget=ep('g1','M');
+  const original=p.wires;
+  p.wires=original.filter(w=>!(w.from.c==='r2'&&w.from.p==='2'&&w.to.c==='u1'));
+  assert.equal(mode.setNtcComparatorTemperature(p,35),biased,id);
+  if(biased){
+   assert.equal(chip._ntcComparator.referenceOpen,true,id);
+   assert.ok(chip._ntcComparator.referenceV>23&&meter._meter.value<.1,id);
+  }else assert.equal(meter._meter.display,'OL',id);
+  for(const [from,pin,to] of [['u1','7','u1'],['u1','5','g1'],['s1','2','u1'],['g1','M','u1']]){
+   p.wires=original.filter(w=>!(w.from.c===from&&w.from.p===pin&&w.to.c===to));
+   assert.equal(mode.setNtcComparatorTemperature(p,35),false,id+'/'+from+'/'+pin);
+   assert.equal(meter._meter.display,'OL',id);
+  }
+  p.wires=original;
+  part(p,'g1').sourceEnabled=false;
+  assert.equal(mode.setNtcComparatorTemperature(p,35),false,id);
+  assert.equal(chip._ntcComparator,undefined,id);
+  assert.equal(meter._meter.display,'OL',id);
+  assert.match(runtime.ctx.DTSTutorialLessons.byId[id].beginnerSteps.join(' '),/Tahmin.*Kanıt.*Neden-sonuç.*Öz değerlendirme/);
+ }
+ assert.deepEqual(opened,['opamp-apps-src-08','sensor-analog-apps-outline-055']);
+});

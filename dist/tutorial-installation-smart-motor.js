@@ -431,5 +431,20 @@ for(const id of ['opamp-apps-src-07','sensor-analog-apps-outline-054']){
  lesson.beginnerSteps=steps;
  lesson.practiceGuide={...lesson.practiceGuide,steps:steps.slice()};
 }
+for(const id of ['opamp-apps-src-08','sensor-analog-apps-outline-055']){
+ const lesson=L.byId[id],biased=id.endsWith('055');
+ const reference=biased?'RB 100 kΩ direnci referansı yaklaşık 12,57 V’a yükseltir.':'R2 ve R3 eşit olduğu için referans yaklaşık 12 V’tur.';
+ const experiment=biased?'Yalnız R2/2 → U1/2 kablosunu ayır. RB, IN− gerilimini beslemeye doğru çeker ve bu deneyde çıkış düşer.':'Devrede RB bulunmadığı için referans kablosu açıldığında eşik karşılaştırması geçersizdir.';
+ const sourceNote=biased?' Bu sonuç yalnız belirtilen kablonun açık olduğu sanal deney için geçerlidir.':' Kitap örneğinde NTC alt kolda ve eviren giriştedir, referans 3 V’tur. Buradaki sanal devrede NTC üst kolda ve IN+ girişindedir.';
+ lesson.explanation='B1 NTC ve R1, 24 V beslemede seri bir gerilim bölücü oluşturur. NTC ısındıkça direnci azalır ve U1/3 (IN+) gerilimi yükselir. Karşılaştırıcı bu gerilimi U1/2 (IN−) ile karşılaştırır. '+reference+' IN+ referansı geçince U1/1 çıkışı yükselir. U1B’nin pin 5 girişi 0 V’a, pin 6 girişi pin 7 çıkışına bağlıdır. '+experiment+sourceNote;
+ const steps=[
+  'Tahmin et. 15 °C’den 35 °C’ye çıkınca NTC direnci, IN+ ve OUT nasıl değişir?',
+  'Kanıt topla. 15 → 35 → 15 °C seç ve üç okumayı kaydet. V1 DCV kademesindeyken kırmızı probu U1/1’e, siyah probu G1/M’ye temas ettir.',
+  'Neden-sonuç kur. IN+ ile IN− değerlerini karşılaştır ve çıkışın ne zaman yükseldiğini açıkla. U1B çıkışını gözle. '+experiment,
+  'Öz değerlendirme yap. Probların yerini değiştirince işaret neden ters döner? '+(biased?'RB’nin etkisi diğer kablo kopuklukları için de kanıt sayılır mı?':'Bir probun teması kesilirse voltmetre sonucunu nasıl yorumlarsın?')
+ ];
+ lesson.beginnerSteps=steps;
+ lesson.practiceGuide={...lesson.practiceGuide,steps:steps.slice()};
+}
 L._smartMotorReference=true;
 })(typeof window==='undefined'?globalThis:window);
