@@ -62,3 +62,14 @@ test('ray ve kanalın derinliği yalnız 3D görünümde çizilir, kapak yönün
   assert.doesNotMatch(flat,/class="panel-accessory-depth"/);
   assert.equal(JSON.stringify(panel),before);
 });
+
+test('kablo kanalı gri plastik, DIN rayı metal görünümünde çizilir',()=>{
+  const {panel,byId}=fixture();panel.ducts[0].coverClosed=true;
+  const before=JSON.stringify(panel);
+  const svg=P.render(panel,byId,P.fit(panel,900,700,'3d'));
+  assert.match(svg,/<linearGradient id="panel-duct-finish"[^>]*><stop stop-color="#b8b9b8"/);
+  assert.match(svg,/<linearGradient id="panel-duct-cover"[^>]*><stop stop-color="#c0c1bf"/);
+  assert.match(svg,/fill="url\(#panel-duct-cover\)"/);
+  assert.match(svg,/fill="url\(#rail-metal\)"/);
+  assert.equal(JSON.stringify(panel),before);
+});
