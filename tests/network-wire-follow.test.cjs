@@ -9,7 +9,7 @@ const orthogonal=p=>p.slice(1).every((q,i)=>q.x===p[i].x||q.y===p[i].y);
 test('özel kablo güzergâhının iki ucu taşınan cihazları izler',()=>{
  const l=manual(),before=JSON.stringify(l),a=[140,130],b=[400,300],r=route(l,a,b);
  assert.deepEqual(r[0],point(...a));assert.deepEqual(r.at(-1),point(...b));assert.ok(orthogonal(r));
- assert.deepEqual(r[1],point(240,130));assert.ok(r.some(p=>p.x===300&&p.y===220));assert.equal(JSON.stringify(l),before);
+ assert.deepEqual(r.slice(1,5),[point(240,130),point(240,250),point(340,250),point(340,330)]);assert.equal(JSON.stringify(l),before);
 });
 test('diğer uç veya iki uç taşındığında rota ve bağlantılar korunur',()=>{
  const l=manual();
@@ -47,4 +47,31 @@ test('atölyede cihaz sürükleme önceden taşınmış kabloyu günceller ve ge
  const after=d();assert.notEqual(after,before);assert.match(after,/^M140 130/);assert.match(after,/L400 300$/);
  app.$('[data-network-undo]').click();assert.equal(d(),before);
  app.$('[data-network-redo]').click();assert.equal(d(),after);
+ app.$('[data-node="a"]').emit('pointerdown',{clientX:140,clientY:130});
+ canvas.emit('pointermove',{clientX:160,clientY:150});canvas.emit('pointerup',{button:0,clientX:160,clientY:150});
+ const again=d();assert.match(again,/^M160 150/);assert.match(again,/L260 150/);
+ assert.equal((again.match(/L/g)||[]).length,(after.match(/L/g)||[]).length);
+ app.$('[data-node="b"]').emit('pointerdown',{clientX:400,clientY:300});
+ canvas.emit('pointermove',{clientX:430,clientY:320});canvas.emit('pointerup',{button:0,clientX:430,clientY:320});
+ const other=d();assert.match(other,/^M160 150/);assert.match(other,/L430 320$/);
+ app.$('[data-network-undo]').click();assert.equal(d(),again);
+ app.$('[data-node="a"]').emit('pointerdown',{clientX:160,clientY:150});
+ canvas.emit('pointermove',{clientX:180,clientY:170});canvas.emit('pointercancel',{});
+ assert.equal(d(),again);
+});
+test('tekrar taşımada fazladan köşe birikmez ve diğer cihaz taşındığında geçiş korunur',()=>{
+ const l=manual();l.routeFollowSide='a';
+ const first=route(l,[140,130],[400,300]),next=route(l,[180,160],[400,300]);
+ assert.equal(next.length,first.length);
+ for(let i=0;i<4;i++)assert.deepEqual(next[i],point(first[i].x+40,first[i].y+30));
+ ctx.rebaseCableForDevice(l,device(180,160),device(400,300),'b');
+ assert.deepEqual(route(l,[180,160],[400,300]),next);
+ l.routeFollowSide='b';const movedB=route(l,[180,160],[430,320]);
+ assert.deepEqual(movedB[0],point(180,160));assert.deepEqual(movedB.at(-1),point(430,320));assert.ok(orthogonal(movedB));
+ for(let i=1;i<next.length-1;i++)assert.ok(movedB.some(p=>p.x===next[i].x+30&&p.y===next[i].y+20));
+});
+test('otomatik kablo cihazı takip etmeye devam eder',()=>{
+ const l={},before=route(l,[100,100],[400,300]),after=route(l,[150,125],[400,300]);
+ assert.deepEqual(after[0],point(150,125));assert.deepEqual(after.at(-1),point(400,300));
+ assert.ok(orthogonal(after));assert.notDeepEqual(after,before);assert.deepEqual(l,{});
 });

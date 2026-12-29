@@ -93,28 +93,35 @@ function netRoute(l,a,b){
  if(Array.isArray(l.routePoints)&&l.routePoints.length){
    const points=l.routePoints.filter(p=>Number.isFinite(p.x)&&Number.isFinite(p.y)).map(p=>({x:p.x,y:p.y}));
    if(points.length){
-     const oldStart=l.routeStart||start,oldEnd=l.routeEnd||end;
-     const source=[oldStart,...points,oldEnd],da={x:start.x-oldStart.x,y:start.y-oldStart.y},db={x:end.x-oldEnd.x,y:end.y-oldEnd.y};
-     // Preserve the manually shaped route while its ends follow their devices.
-     // The two halves translate with their respective endpoints. Only the
-     // middle transition stretches, and orthogonal corners are reconstructed.
-     const midpoint=(source.length-1)/2;
-     const moved=source.map((p,i)=>{const t=i<midpoint?0:i>midpoint?1:.5;return {x:p.x+da.x*(1-t)+db.x*t,y:p.y+da.y*(1-t)+db.y*t}});
-     moved[0]=start;moved[moved.length-1]=end;
-     const result=[moved[0]];
-     for(let i=1;i<moved.length;i++){
-       const a=moved[i-1],b=moved[i],oldA=source[i-1],oldB=source[i];
-       if(Math.abs(a.x-b.x)>1e-6&&Math.abs(a.y-b.y)>1e-6)
-         result.push(Math.abs(oldA.y-oldB.y)<1?{x:b.x,y:a.y}:{x:a.x,y:b.y});
-       result.push(b);
-     }
-     return result.filter((p,i)=>!i||Math.abs(p.x-result[i-1].x)>1e-6||Math.abs(p.y-result[i-1].y)>1e-6);
+     const oldStart=l.routeStart||start,oldEnd=l.routeEnd||end,source=[oldStart,...points,oldEnd];
+     const da={x:start.x-oldStart.x,y:start.y-oldStart.y},db={x:end.x-oldEnd.x,y:end.y-oldEnd.y};
+     const movedA=Math.hypot(da.x,da.y)>1e-6,movedB=Math.hypot(db.x,db.y)>1e-6;
+     // Move the route as a whole with the device, then connect the far end
+     // to the stationary device using one orthogonal bend if needed.
+     if(!movedA&&!movedB)return source;
+     if(movedA&&movedB&&Math.abs(da.x-db.x)<1e-6&&Math.abs(da.y-db.y)<1e-6)
+       return source.map(q=>({x:q.x+da.x,y:q.y+da.y}));
+     const fromB=movedB&&(!movedA||l.routeFollowSide==='b'),base=fromB?[...source].reverse():source,delta=fromB?db:da,fixed=fromB?start:end;
+     const result=base.slice(0,-1).map(q=>({x:q.x+delta.x,y:q.y+delta.y}));
+     const previous=result.at(-1),oldPrevious=base.at(-2),oldFixed=base.at(-1);
+     if(Math.abs(previous.x-fixed.x)>1e-6&&Math.abs(previous.y-fixed.y)>1e-6)
+       result.push(Math.abs(oldPrevious.y-oldFixed.y)<1?{x:previous.x,y:fixed.y}:{x:fixed.x,y:previous.y});
+     result.push(fixed);
+     const clean=result.filter((q,i)=>!i||Math.abs(q.x-result[i-1].x)>1e-6||Math.abs(q.y-result[i-1].y)>1e-6);
+     return fromB?clean.reverse():clean;
    }
  }
  const dx=end.x-start.x,dy=end.y-start.y;
  if(Math.abs(dy)<1||Math.abs(dx)<1)return [start,{x:start.x+dx/3,y:start.y+dy/3},{x:start.x+2*dx/3,y:start.y+2*dy/3},end];
  if(Math.abs(dx)>=Math.abs(dy)){const x=(start.x+end.x)/2;return [start,{x,y:start.y},{x,y:end.y},end]}
  const y=(start.y+end.y)/2;return [start,{x:start.x,y},{x:end.x,y},end];
+}
+// When the opposite device is moved, freeze the currently visible shape as
+// the new baseline. Repeated moves of the same device use the same baseline,
+// so extra bends do not accumulate on every drag.
+function rebaseCableForDevice(l,a,b,side){
+ if(!Array.isArray(l.routePoints)||!l.routePoints.length||!l.routeFollowSide||l.routeFollowSide===side)return;
+ const full=netRoute(l,a,b);l.routePoints=full.slice(1,-1);l.routeStart=full[0];l.routeEnd=full.at(-1);
 }
 function netPath(points){return points.map((p,i)=>(i?'L':'M')+p.x+' '+p.y).join(' ')}
 function netLabelPoint(points){
@@ -321,15 +328,17 @@ canvas.addEventListener('pointermove',e=>{
   const ma=vertical?{x:target.x,y:a.y}:{x:a.x,y:target.y},mb=vertical?{x:target.x,y:b.y}:{x:b.x,y:target.y};
   if(devices.some(d=>d.id!==links[g.index].a&&d.id!==links[g.index].b&&Layout.intersects(ma,mb,{l:d.x-3,r:d.x+127,t:d.y-3,b:d.y+107})))return;
   const full=Layout.shift(g.route,g.segment,target);if(!full)return;
-  const l=links[g.index];l.routePoints=full.slice(1,-1);l.routeStart=full[0];l.routeEnd=full.at(-1);g.moved=true;canvas.classList.add('wire-dragging');render();return;
+  const l=links[g.index];l.routePoints=full.slice(1,-1);l.routeStart=full[0];l.routeEnd=full.at(-1);delete l.routeFollowSide;g.moved=true;canvas.classList.add('wire-dragging');render();return;
  }
-if(panDrag&&e.pointerId===panDrag.pointerId){const dx=e.clientX-panDrag.startX,dy=e.clientY-panDrag.startY;if(!panDrag.moved&&Math.hypot(dx,dy)<4)return;panDrag.moved=true;panX=panDrag.originX+dx/zoom;panY=panDrag.originY+dy/zoom;render();return}if(!drag)return;if(!drag.moved&&Math.hypot(e.clientX-drag.startX,e.clientY-drag.startY)<5)return;drag.moved=true;const p=canvas.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const pt=p.matrixTransform(canvas.getScreenCTM().inverse()),d=devices.find(x=>x.id===drag.id);if(!d)return;d.x=Math.max(4,pt.x-drag.dx);d.y=Math.max(4,pt.y-drag.dy);render()});
+if(panDrag&&e.pointerId===panDrag.pointerId){const dx=e.clientX-panDrag.startX,dy=e.clientY-panDrag.startY;if(!panDrag.moved&&Math.hypot(dx,dy)<4)return;panDrag.moved=true;panX=panDrag.originX+dx/zoom;panY=panDrag.originY+dy/zoom;render();return}if(!drag)return;if(!drag.moved&&Math.hypot(e.clientX-drag.startX,e.clientY-drag.startY)<5)return;
+if(!drag.moved){for(const l of links){const side=l.a===drag.id?'a':l.b===drag.id?'b':null;if(!side)continue;const a=devices.find(d=>d.id===l.a),b=devices.find(d=>d.id===l.b);if(a&&b)rebaseCableForDevice(l,a,b,side)}}
+drag.moved=true;const p=canvas.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const pt=p.matrixTransform(canvas.getScreenCTM().inverse()),d=devices.find(x=>x.id===drag.id);if(!d)return;d.x=Math.max(4,pt.x-drag.dx);d.y=Math.max(4,pt.y-drag.dy);render()});
 canvas.addEventListener('pointerup',e=>{
  if(wireDrag&&e.pointerId===wireDrag.pointerId){const g=wireDrag;wireDrag=null;canvas.classList.remove('wire-dragging');if(g.moved)pushUndo(g.before);suppressClick=true;status.textContent=Layout.label(links[g.index],g.index)+(g.moved?' güzergâhı taşındı.':' seçildi · Sürükleyerek taşıyın.');render();return}
-if(panDrag&&e.pointerId===panDrag.pointerId){const gesture=panDrag;panDrag=null;canvas.classList.remove('panning');if(gesture.moved)suppressClick=true;return}if(!drag)return;const gesture=drag;drag=null;if(gesture.moved){pushUndo(gesture.before);suppressClick=true;render();return}if(connecting){suppressClick=false;return}suppressClick=true;selected=gesture.id;dialogOpen=false;render()});
+if(panDrag&&e.pointerId===panDrag.pointerId){const gesture=panDrag;panDrag=null;canvas.classList.remove('panning');if(gesture.moved)suppressClick=true;return}if(!drag)return;const gesture=drag;drag=null;if(gesture.moved){for(const l of links)if(Array.isArray(l.routePoints)&&l.routePoints.length){if(l.a===gesture.id)l.routeFollowSide='a';else if(l.b===gesture.id)l.routeFollowSide='b'}pushUndo(gesture.before);suppressClick=true;render();return}if(connecting){suppressClick=false;return}suppressClick=true;selected=gesture.id;dialogOpen=false;render()});
 canvas.addEventListener('pointercancel',e=>{
  if(wireDrag&&e.pointerId===wireDrag.pointerId){const before=wireDrag.before;wireDrag=null;canvas.classList.remove('wire-dragging');restoreHistory(before);return}
-if(panDrag&&e.pointerId===panDrag.pointerId){panDrag=null;canvas.classList.remove('panning')}if(drag)drag=null});
+if(panDrag&&e.pointerId===panDrag.pointerId){panDrag=null;canvas.classList.remove('panning')}if(drag){const before=drag.before;drag=null;restoreHistory(before)}});
 canvas.addEventListener('click',e=>{if(suppressClick){suppressClick=false;e.stopPropagation();return}const cable=e.target.closest?.('[data-link-index]');if(cable){e.stopPropagation();if(!connecting){selected=null;selectedLink=Number(cable.dataset.linkIndex);dialogOpen=false;status.textContent='Kablo seçildi. Delete ile sil veya sağ tıkla.';render()}return}const g=e.target.closest?.('[data-node]');if(!g)return;e.stopPropagation();if(!connecting){selected=g.dataset.node;selectedLink=-1;dialogOpen=false;render();return}const id=g.dataset.node,d=devices.find(x=>x.id===id);selected=id;if(!connectFrom){connectFrom=id;status.textContent=d.name+' seçildi. Şimdi bağlanacak ikinci cihazı seç.'}else if(connectFrom!==id){if(!links.some(l=>(l.a===connectFrom&&l.b===id)||(l.b===connectFrom&&l.a===id))){const before=historySnapshot();links.push({a:connectFrom,b:id,cableType:'Cat6 UTP'});normalizeLinkMetadata();pushUndo(before)}connectFrom=null;connecting=false;root.querySelector('[data-network-connect]').setAttribute('aria-pressed','false');status.textContent='Bağlantı eklendi.'}render()});
 function showLearning(){
  if(learningLabPage&&!learningLabPage.hidden)return;if(!learningPage)return;if(learningLabPage)learningLabPage.hidden=true;root.body.classList.add('dashboard-open');homeParts.forEach(sel=>{const el=dashboard.querySelector(sel);if(el)el.hidden=true});page.hidden=true;learningPage.hidden=false;dashboard.scrollTop=0;
