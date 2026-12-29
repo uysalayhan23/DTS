@@ -1247,5 +1247,14 @@ for(const card of [
   l.pedagogyReview={...l.pedagogyReview,physicalAcceptance:false,windowsVisualAcceptance:false};
  }
 }
+{
+ const l=L.byId['sensor-analog-apps-outline-144'];
+ if(!l||l.kind!=='quiz'||!l.project?.referenceOnly||l.project.wires.length||l.project.components.length!==1||l.project.components[0].typeId!=='thermocouple')throw Error('Termokupl referans kartı değişti');
+ l.explanation='Termokupl iki farklı iletkenin oluşturduğu devrede ölçüm ve referans birleşimleri arasındaki sıcaklık farkıyla ilişkili küçük bir gerilim üretir. Sıcaklık hesabında termokupl tipi, polarite ve referans birleşiminin sıcaklığı dikkate alınır. Gösterilen sembolde +/− ve +2/−2 iki ayrı ölçüm çiftidir. Bu bağlantısız kartta voltmetre veya canlı sıcaklık ölçümü yoktur. Tip ve üretici bilgisi doğrulanmadan belirli bir mV değeri ya da sıcaklık sonucu çıkarılamaz.';
+ l.beginnerSteps=['Tahmin et: ölçüm ve referans birleşimleri arasındaki sıcaklık farkı değişirse termokupl gerilimi değişebilir mi?','Kanıt topla: semboldeki iki ayrı +/− uç çiftini bul; kartta bağlantı ve voltmetre olup olmadığını incele.','Neden-sonuç kur: sıcaklık farkı küçük bir gerilimle ilişkilidir; doğru sıcaklık hesabında tip, polarite ve referans birleşimi gerekir.','Öz değerlendirme: Bu kartta sıcaklık ölçtün mü? Yalnız gerilim değerine bakarak tip ve referans sıcaklığı bilinmeden kesin sıcaklık söyleyebilir misin?'];
+ l.quiz={question:'Termokupl geriliminden sıcaklık belirlerken hangi bilgi gerekir?',options:['Termokupl tipi ve referans birleşiminin sıcaklığı.','Yalnız kablo rengi.','Her termokupl için sabit 24 V besleme.'],answer:0,why:'Termokupl tipi, polarite ve referans birleşimi sıcaklığı doğru yorum için gereklidir.'};
+ l.practiceGuide={...l.practiceGuide,steps:l.beginnerSteps.slice(),physicalTestAccepted:false,pedagogicalAcceptance:false};
+ l.pedagogyReview={...l.pedagogyReview,physicalAcceptance:false,windowsVisualAcceptance:false};
+}
 L._smartMotorReference=true;
 })(typeof window==='undefined'?globalThis:window);
