@@ -1189,5 +1189,14 @@ for(const card of [
  l.pedagogyReview={...l.pedagogyReview,physicalAcceptance:false,windowsVisualAcceptance:false};
  }
 }
+{
+ const l=L.byId['sensor-analog-apps-outline-132'];
+ if(l&&l.kind==='quiz'&&l.project?.referenceOnly){
+  l.explanation='Kızılötesi yansımalı bir sensör ışık gönderir ve yüzeyden dönen ışığı değerlendirir. Yüzeyin açısı ve yansıtıcılığı sonucu etkileyebilir. Bazı sensörler yalnızca yakınlık eşiğini bildirir; uygun analog mesafe çıkışı olan modellerde mesafe, modele özgü eğriyle yorumlanır. Gösterilen endüktif, kapasitif ve optik malzemeler algılama yöntemlerini karşılaştırmak içindir. Bu bağlantısız kart belirli bir IR mesafe modülünü veya canlı mesafe ölçümünü göstermez. Üretici verisi ve kalibrasyon olmadan kesin mesafe çıkarılamaz.';
+  l.beginnerSteps=['Tahmin et: aynı uzaklıktaki açık ve koyu yüzeyler kızılötesi yansımayı aynı ölçüde geri gönderir mi?','Kanıt topla: kartta kablo ve gerçek ölçüm olup olmadığını kontrol et. Yüzey, ışık dönüşü ve çıkış türü için varsayımsal bir karşılaştırma tablosu hazırla.','Neden-sonuç kur: yüzey ve açı dönen ışığı etkileyebilir; eşik çıkışı ile kalibre edilmiş analog mesafe ölçümü farklı bilgilerdir.','Öz değerlendirme: Bu bağlantısız kartta santimetre ölçtün mü? Bir sensörün gerçek aralığını ve eğrisini nereden doğrularsın?'];
+  l.practiceGuide={...l.practiceGuide,steps:l.beginnerSteps.slice(),physicalTestAccepted:false,pedagogicalAcceptance:false};
+  l.pedagogyReview={...l.pedagogyReview,physicalAcceptance:false,windowsVisualAcceptance:false};
+ }
+}
 L._smartMotorReference=true;
 })(typeof window==='undefined'?globalThis:window);
