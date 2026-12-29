@@ -35,3 +35,17 @@ test('atlas görselleri kaynak koordinatlarında kırpılır ve dekor etkileşim
   assert.match(svg,/class="panel-surface-decoration" pointer-events="none"/);
   assert.match(svg,/class="panel-part panel-selected"/);
 });
+
+test('kapak önü ve arkasında uygun kilit ayrıntıları görünür',()=>{
+  const {panel,byId}=fixture();
+  panel.doorAngle=0;
+  const closed=P.render(panel,byId,P.fit(panel,900,700,'3d'));
+  assert.match(closed,/class="panel-door-handle"/);
+  assert.doesNotMatch(closed,/class="panel-door-rear-latch"/);
+  panel.doorAngle=105;
+  const open=P.render(panel,byId,P.fit(panel,900,700,'3d'));
+  assert.match(open,/class="panel-door-rear-latch"/);
+  assert.doesNotMatch(open,/class="panel-door-handle"/);
+  assert.match(open,/class="panel-duct-channel"/);
+  assert.match(open,/class="panel-rail-slot"/);
+});

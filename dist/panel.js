@@ -220,6 +220,8 @@
       <linearGradient id="panel-device-edge" x1="0" y1="0" x2="0" y2="100%"><stop stop-color="#dce2e5"/><stop offset=".17" stop-color="#9ba8af"/><stop offset=".8" stop-color="#65747d"/><stop offset="1" stop-color="#34434d"/></linearGradient>
       <filter id="panel-contact-shadow" x="-30%" y="-30%" width="170%" height="180%"><feGaussianBlur stdDeviation="2.1"/></filter>
       <filter id="panel-enclosure-shadow" x="-15%" y="-15%" width="135%" height="140%"><feGaussianBlur stdDeviation="8"/></filter>
+      <linearGradient id="panel-duct-channel" x1="0" y1="0" x2="100%" y2="0"><stop stop-color="#61717b"/><stop offset=".12" stop-color="#a7b5bd"/><stop offset=".45" stop-color="#c6d0d4"/><stop offset=".87" stop-color="#95a4ac"/><stop offset="1" stop-color="#586973"/></linearGradient>
+      <linearGradient id="panel-door-rear" x1="0" y1="0" x2="100%" y2="100%"><stop stop-color="#f0f1eb"/><stop offset=".34" stop-color="#d2d8d1"/><stop offset=".7" stop-color="#c4cdc6"/><stop offset="1" stop-color="#e7ebe4"/></linearGradient>
       <pattern id="panel-rail-grain" width="4" height="3" patternUnits="userSpaceOnUse"><path d="M0 .5H4" stroke="#fff" stroke-width=".45" opacity=".45"/><path d="M1 2H4" stroke="#53636b" stroke-width=".35" opacity=".32"/></pattern>
     </defs>`;
     if(view!=='door'){
@@ -238,7 +240,9 @@
         const w=duct.vertical?duct.width:duct.length,h=duct.vertical?duct.length:duct.width,x=duct.x,y=duct.y;
         art+=shadow(plate,x,y,w,h,2,4);
         art+=`<g data-panel-id="${esc(duct.id)}" class="panel-part${selected(duct.id)}" transform="${transform(plate)}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="1" fill="url(#panel-duct-finish)" stroke="#72818a" stroke-width="1.2"/>`;
-        art+=decor(duct.vertical?`<path d="M${x+3} ${y+2}v${h-4}M${x+w-3} ${y+2}v${h-4}" stroke="#edf2f4" stroke-width="1.2"/>`:`<path d="M${x+2} ${y+3}h${w-4}M${x+2} ${y+h-3}h${w-4}" stroke="#edf2f4" stroke-width="1.2"/>`);
+        art+=decor(duct.vertical?
+          `<rect class="panel-duct-channel" x="${x+Math.min(9,w*.23)}" y="${y+2}" width="${Math.max(1,w-2*Math.min(9,w*.23))}" height="${Math.max(1,h-4)}" fill="url(#panel-duct-channel)"/><path d="M${x+3} ${y+2}v${h-4}M${x+w-3} ${y+2}v${h-4}" stroke="#edf2f4" stroke-width="1.2"/>`:
+          `<rect class="panel-duct-channel" x="${x+2}" y="${y+Math.min(9,h*.23)}" width="${Math.max(1,w-4)}" height="${Math.max(1,h-2*Math.min(9,h*.23))}" fill="url(#panel-duct-channel)"/><path d="M${x+2} ${y+3}h${w-4}M${x+2} ${y+h-3}h${w-4}" stroke="#edf2f4" stroke-width="1.2"/>`);
         for(let t=6;t<(duct.vertical?h:w)-3;t+=12)art+=duct.vertical
           ?`<path d="M${x} ${y+t}h7m${w-14} 0h7" stroke="#52636d" stroke-width="4"/><path d="M${x+1} ${y+t+2}h6m${w-14} 0h6" stroke="#e4eaed" stroke-width="1"/>`
           :`<path d="M${x+t} ${y}v7m0 ${h-14}v7" stroke="#52636d" stroke-width="4"/><path d="M${x+t+2} ${y+1}v6m0 ${h-14}v6" stroke="#e4eaed" stroke-width="1"/>`;
@@ -248,7 +252,7 @@
         const x=rail.x,y=rail.y;
         art+=shadow(plate,x,y-17.5,rail.length,35,2,3);
         art+=`<g data-panel-id="${esc(rail.id)}" class="panel-part${selected(rail.id)}" transform="${transform(plate)}"><rect x="${x}" y="${y-17.5}" width="${rail.length}" height="35" fill="url(#rail-metal)" stroke="#687c85"/><rect x="${x}" y="${y-17.5}" width="${rail.length}" height="35" fill="url(#panel-rail-grain)" pointer-events="none"/><path d="M${x} ${y-11}h${rail.length}m-${rail.length} 22h${rail.length}" stroke="#637680" stroke-width="2.4"/><path d="M${x} ${y-13}h${rail.length}m-${rail.length} 26h${rail.length}" stroke="#f2f7f8" stroke-width="1.5"/>`;
-        for(let k=10;k<rail.length-5;k+=24)art+=`<rect x="${x+k}" y="${y-3}" width="12" height="6" rx="3" fill="#647781" stroke="#e8edef" stroke-width=".8"/>`;
+        for(let k=10;k<rail.length-14;k+=24)art+=`<g class="panel-rail-slot" pointer-events="none"><rect x="${x+k}" y="${y-3}" width="12" height="6" rx="3" fill="#52636c" stroke="#e8edef" stroke-width=".8"/><path d="M${x+k+3} ${y-1.8}h6" stroke="#b9c5c9" stroke-width=".5" opacity=".7"/></g>`;
         art+='</g>';
       }
     }
@@ -287,10 +291,13 @@
     }
     if(view!=='plate'){
       art+=plane(door,3,4,p.width,p.height,'#21332c','rx="4" opacity=".22" pointer-events="none"');
-      art+=plane(door,0,0,p.width,p.height,'url(#panel-enamel)','data-panel-surface="door" rx="4"');
+      const rearFacing=view==='3d'&&(door.a*door.d-door.b*door.c)<-1e-9;
+      art+=plane(door,0,0,p.width,p.height,rearFacing?'url(#panel-door-rear)':'url(#panel-enamel)','data-panel-surface="door" rx="4"');
       art+=`<g class="panel-door-detail" transform="${transform(door)}" pointer-events="none"><path d="M3 ${p.height-3}V3H${p.width-3}" stroke="#fffef7" stroke-width="2.4" fill="none"/><path d="M${p.width-3} 3V${p.height-3}H3" stroke="#89968c" stroke-width="2.4" fill="none"/><rect x="11" y="11" width="${p.width-22}" height="${p.height-22}" rx="4" fill="none" stroke="#a4ada4" stroke-width="1.2"/>`;
-      if(view==='3d'&&p.doorAngle>85)art+=`<rect class="panel-door-gasket" x="18" y="18" width="${p.width-36}" height="${p.height-36}" rx="7" fill="none" stroke="#3e4b46" stroke-width="6"/><rect x="21" y="21" width="${p.width-42}" height="${p.height-42}" rx="5" fill="none" stroke="#6d7972" stroke-width="1.2"/>`;
-      art+=`<g class="panel-door-handle" transform="translate(${p.width-37} ${p.height/2-44})"><rect x="2" y="2" width="23" height="88" rx="10" fill="#2a3b32" opacity=".25"/><rect width="23" height="88" rx="9" fill="url(#panel-handle)" stroke="#1c2927"/><path d="M7 9v48q0 8 5 8h4" stroke="#7f8986" stroke-width="2" fill="none"/><circle cx="11.5" cy="74" r="5" fill="url(#panel-screw)" stroke="#171f1e"/><path d="M11.5 72v4" stroke="#1b2625" stroke-width="1.4"/></g>`+[p.height*.2,p.height*.8].map(y=>`<rect x="-2" y="${y-19}" width="8" height="38" rx="2" fill="url(#panel-metal)" stroke="#76847a"/>`).join('')+'</g>';
+      if(rearFacing)art+=`<rect class="panel-door-gasket" x="18" y="18" width="${p.width-36}" height="${p.height-36}" rx="7" fill="none" stroke="#3e4b46" stroke-width="6"/><rect x="21" y="21" width="${p.width-42}" height="${p.height-42}" rx="5" fill="none" stroke="#6d7972" stroke-width="1.2"/>`;
+      if(!rearFacing)art+=`<g class="panel-door-handle" transform="translate(${p.width-37} ${p.height/2-44})"><rect x="2" y="2" width="23" height="88" rx="10" fill="#2a3b32" opacity=".25"/><rect width="23" height="88" rx="9" fill="url(#panel-handle)" stroke="#1c2927"/><path d="M7 9v48q0 8 5 8h4" stroke="#7f8986" stroke-width="2" fill="none"/><circle cx="11.5" cy="74" r="5" fill="url(#panel-screw)" stroke="#171f1e"/><path d="M11.5 72v4" stroke="#1b2625" stroke-width="1.4"/></g>`;
+      else art+=`<g class="panel-door-rear-latch" transform="translate(${p.width-38} ${p.height/2-24})"><rect width="24" height="48" rx="3" fill="url(#panel-metal)" stroke="#6c7775"/><rect x="6" y="8" width="12" height="32" rx="3" fill="#64727a" stroke="#4a5b63"/>${screw(12,14,2.5)}${screw(12,34,2.5)}</g>`;
+      art+=[p.height*.2,p.height*.8].map(y=>`<rect x="-2" y="${y-19}" width="8" height="38" rx="2" fill="url(#panel-metal)" stroke="#76847a"/>`).join('')+'</g>';
       for(const item of p.items.filter(i=>i.mount==='door'))art+=itemArt(item,'door');
       art+=Wiring.render(p,byId,camera,{matrix,project},selection,draft,'door');
     }
