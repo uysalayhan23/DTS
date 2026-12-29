@@ -1451,3 +1451,20 @@ body.dts-full-mode .wire-settings,body.dts-sim-focus .wire-settings{display:bloc
 #propertiesPanel #noSelection{display:none!important}
 
 .project-mode.network{color:#183046}.project-mode .project-network-icon{width:30px;height:24px;fill:none;stroke:currentColor;stroke-width:3;stroke-linejoin:round}.project-mode .project-network-icon circle{fill:currentColor;stroke:none}
+
+/* Panel workshop: a quiet drafting surface behind the projected enclosure. */
+.panel-workspace .panel-viewport {
+  background-color:#dce5eb;
+  background-image:
+    radial-gradient(ellipse at 50% 28%,rgba(255,255,255,.88),rgba(238,245,249,.35) 48%,rgba(154,177,192,.18)),
+    linear-gradient(rgba(75,106,125,.055) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(75,106,125,.055) 1px,transparent 1px);
+  background-size:auto,24px 24px,24px 24px;
+  box-shadow:inset 0 2px 12px rgba(37,60,75,.10);
+}
+#panelSvg .panel-surface-decoration,
+#panelSvg .panel-cast-shadow { pointer-events:none; }
+#panelSvg .panel-selected > .panel-hit {
+  stroke:#008bd0;
+  stroke-width:3;
+}
