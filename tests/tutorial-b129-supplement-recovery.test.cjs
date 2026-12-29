@@ -36,7 +36,15 @@ function topologyHash(lessons,ids){
   const l=lessons[id];
   assert.ok(l,id+' still exists');
   const p=l.project;
-  return [id,l.kind,p.referenceOnly,p.components.map(c=>[c.id,c.typeId,c.ref]),p.wires,p.junctions??[],l.steps??[]];
+  // Lesson 126 deliberately replaces the three unconnected reference images.
+  // Check the exact approved replacement before comparing the original graph.
+  if(id==='sensor-analog-apps-outline-126'){
+   assert.deepEqual(Array.from(p.components,c=>c.typeId),['tutorial-microphone','arduino-sound-sensor','bpw34-photodiode']);
+   assert.equal(p.referenceOnly,true);
+   assert.equal(p.wires.length,0);
+  }
+  const originalTypes=['proximity','capacitive-detector','photoeye'];
+  return [id,l.kind,p.referenceOnly,p.components.map((c,i)=>[c.id,id==='sensor-analog-apps-outline-126'?originalTypes[i]:c.typeId,c.ref]),p.wires,p.junctions??[],l.steps??[]];
  });
  return crypto.createHash('sha256').update(JSON.stringify(graphs)).digest('hex');
 }
@@ -47,6 +55,19 @@ test('B129 batches 13–17 retain all 82 authored supplemental lesson markers wi
  await mode.ensureCurriculumLoaded();
  assert.deepEqual(r.errors,[],'actual offline loader must not report script errors');
  const L=r.ctx.DTSTutorialLessons;
+ for(const [n,types] of [
+  [126,['tutorial-microphone','arduino-sound-sensor','bpw34-photodiode']],
+  [127,['arduino-rain','sensor-ntc','capacitive-detector']],
+  [128,['sensor-hall','bpw34-photodiode','arduino-mq2']]
+ ]){
+  const l=L.byId['sensor-analog-apps-outline-'+n];
+  assert.deepEqual(Array.from(l.project.components,c=>c.typeId),types);
+  assert.equal(l.project.referenceOnly,true);
+  assert.equal(l.project.wires.length,0);
+  for(const phrase of ['Tahmin et','Kanıt topla','Neden-sonuç','Öz değerlendirme'])
+   assert.ok(Array.from(l.beginnerSteps).some(s=>s.startsWith(phrase)),n+' '+phrase);
+  assert.equal(l.practiceGuide.physicalTestAccepted,false);
+ }
  const all=batches.flatMap(([,ids])=>ids);
  assert.equal(all.length,82);
  assert.equal(new Set(all).size,82);

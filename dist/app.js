@@ -5,7 +5,7 @@
   const WorkspaceSpace=window.DTSWorkspaceSpace;
   const GRID=WorkspaceSpace?.gridScene||10,SHEET_W=WorkspaceSpace?.widthScene||6400,SHEET_H=WorkspaceSpace?.heightScene||4200,APP_VERSION='1.19.20';
   const Symbols=window.CCSSymbols,Simulation=window.CCSSimulation,Viewport=window.CCSViewport,Components=window.CCSComponents,Norms=window.CCSNorms,Labels=window.CCSLabels,Catalog=window.CCSCatalog,Selection=window.CCSSelection,Lines=window.CCSConductors,Leads=window.DTSProbeLeads,Sensors=window.CCSSensors,Clamp=window.DTSClampMeter,Physical=window.DTSPhysicalMetadata;
-  const SceneLayers=window.DTSSceneLayerOrder;
+  const SceneLayers=window.DTSSceneLayerOrder,Layout=window.DTSWireLayout;
   const Arduino=window.DTSArduino,Workspaces=window.DTSWorkspaces,favorites=Workspaces.favorites(localStorage);
   const allLib=Catalog.prepare(Symbols.prepareLibrary(window.DTSDesignLibrary.extend(window.COMPONENT_LIBRARY)));
   const libraryKey=d=>String(d?.name||'').toLocaleLowerCase('tr-TR').replace(/ü/g,'u').replace(/ö/g,'o').replace(/ş/g,'s').replace(/ı/g,'i').replace(/ğ/g,'g').replace(/ç/g,'c').replace(/\s+/g,' ').trim();
@@ -200,6 +200,7 @@
       if(document.body.classList.contains('dashboard-open')){deferredInitialScene=true;return}
     }
     deferredInitialScene=false;
+    Layout.ensure(project.wires,project);
     if(project.workspaceMode==='panel'){acSnapshot=null;acView?.clear();if(pendingScenePaint){cancelAnimationFrame(pendingScenePaint);pendingScenePaint=0}++scenePaintGeneration;running=false;clearTimeout(simulationTimer);syncSensorAnimation();sound.sync(project,byId,false);els.simulate.disabled=true;els.simulate.classList.remove('running');els.simulate.textContent='PANO YERLEŞİMİ';els.guard.hidden=true;window.DTSPanelEditor?.render();if(!simulationTick)scheduleSave();return}
     clearTimeout(simulationTimer);simulationTimer=null;
     window.DTSAssemblies.sync(project,byId,appearance);
@@ -404,7 +405,7 @@
       g.classList.toggle('pressing',!!c._pressed);
     }
     const wireById=new Map(project.wires.map(w=>[w.id,w]));
-    for(const g of els.scene.querySelectorAll('[data-wire]')){const w=wireById.get(g.dataset.wire),line=g.querySelector('.wire');if(!w||!line)continue;line.classList.toggle('energized',!!w._active);line.classList.toggle('flow-fault',running&&w._fault===true);line.classList.toggle('line-conflict',!!w._lineConflict);for(const cls of ['flow-forward','flow-reverse','flow-ac','flow-ambiguous'])line.classList.remove(cls);const fc=flowClass(w);if(fc)line.classList.add(fc);line.setAttribute('data-flow-direction',String(w._flowDirection||0));line.setAttribute('stroke',w.color);line.setAttribute('style','color:'+w.color);if(!w.probeLead)g.setAttribute('style',wireStyle(w));const label=g.querySelector('.wire-role-label');if(label)label.textContent=w.freeColor?'':w.role+(Lines.voltageLabel(project,w.color)?' · '+Lines.voltageLabel(project,w.color):'')}
+    for(const g of els.scene.querySelectorAll('[data-wire]')){const w=wireById.get(g.dataset.wire),line=g.querySelector('.wire');if(!w||!line)continue;line.classList.toggle('energized',!!w._active);line.classList.toggle('flow-fault',running&&w._fault===true);line.classList.toggle('line-conflict',!!w._lineConflict);for(const cls of ['flow-forward','flow-reverse','flow-ac','flow-ambiguous'])line.classList.remove(cls);const fc=flowClass(w);if(fc)line.classList.add(fc);line.setAttribute('data-flow-direction',String(w._flowDirection||0));line.setAttribute('stroke',w.color);line.setAttribute('style','color:'+w.color);if(!w.probeLead)g.setAttribute('style',wireStyle(w));const label=g.querySelector('.wire-role-label');if(label)label.textContent=wireCaption(w)}
     for(const g of els.scene.querySelectorAll('g.component')){
       const c=project.components.find(c=>c.id===g.dataset.id),d=c&&byId[c.typeId];if(!d)continue;
       if(c.id===selected&&d.positions)$('#propPacketPosition').value=c.position||0;
@@ -686,6 +687,7 @@
   }
   function roleName(id){if(id==='MEASURE')return 'Ölçüm probu';if(id==='FREE')return 'Sinyal · serbest renk';if(id==='MECHANICAL')return 'Mekanik mil bağlantısı';return conductorRoles.find(x=>x[0]===id)?.[1]||id||'Kumanda'}
   function wireLabelPoint(points){let best={length:0,x:points[0]?.x||0,y:points[0]?.y||0};for(let i=1;i<points.length;i++){const a=points[i-1],b=points[i],length=Math.hypot(b.x-a.x,b.y-a.y);if(length>best.length)best={length,x:(a.x+b.x)/2,y:(a.y+b.y)/2-6}}return best}
+  function wireCaption(w){const role=w.mechanical?'SHAFT':w.freeColor?'':roleName(w.role);return Layout.label(w,project.wires.indexOf(w))+(role?' · '+role:'')}
   function wireFreeDrag(w){
     if(project.workspaceMode==='arduino')return true;
     return [w.from,w.to].some(ref=>{const c=project.components.find(x=>x.id===ref?.c);return !!(c&&byId[c.typeId]?.arduinoBoard)});
@@ -698,8 +700,8 @@
     const g=svg('g',{'data-wire':w.id,style:wireStyle(w)+(preview?';opacity:.65;pointer-events:none':'')});
     if(preview){g.dataset.routingPreview='true';routingPreviewIds.add(w.id)}
     else routingPreviewIds.delete(w.id);
-    if(w.mechanical||role==='MECHANICAL')g.innerHTML=`<title>Mekanik mil bağlantısı · motor devri enkodere aktarılır</title><path d="${path}" fill="none" stroke="#475569" stroke-width="8" stroke-linecap="round" opacity=".18"/><path class="mechanical-shaft-link ${selectedWire===w.id?'selected':''}" d="${path}" fill="none" stroke="#64748b" stroke-width="3.2" stroke-dasharray="8 5" stroke-linecap="round"/><path class="wire-hit" d="${path}"/><text class="wire-role-label" x="${lp.x}" y="${lp.y}">SHAFT</text>`;
-    else g.innerHTML=`<title>${esc(colorNames[appearance.color]||appearance.color)} · ${esc(roleName(role))}</title><path class="wire-outline" d="${path}"/><path class="wire ${selectedWire===w.id?'selected':''} ${w._active?'energized':''} ${flowClass(w)} ${running&&w._fault===true?'flow-fault':''} ${w._lineConflict?'line-conflict':''}" d="${path}" stroke="${appearance.color}" style="color:${appearance.color}"/><path class="wire-hit" d="${path}"/><text class="wire-role-label" x="${lp.x}" y="${lp.y}">${esc(role==='FREE'?'':role+(Lines.voltageLabel(project,w.color)?' · '+Lines.voltageLabel(project,w.color):''))}</text>`;
+    if(w.mechanical||role==='MECHANICAL')g.innerHTML=`<title>Mekanik mil bağlantısı · motor devri enkodere aktarılır</title><path d="${path}" fill="none" stroke="#475569" stroke-width="8" stroke-linecap="round" opacity=".18"/><path class="mechanical-shaft-link ${selectedWire===w.id?'selected':''}" d="${path}" fill="none" stroke="#64748b" stroke-width="3.2" stroke-dasharray="8 5" stroke-linecap="round"/><path class="wire-hit" d="${path}"/><text class="wire-role-label" x="${lp.x}" y="${lp.y}">${esc(wireCaption(w))}</text>`;
+    else g.innerHTML=`<title>${esc(colorNames[appearance.color]||appearance.color)} · ${esc(roleName(role))}</title><path class="wire-outline" d="${path}"/><path class="wire ${selectedWire===w.id?'selected':''} ${w._active?'energized':''} ${flowClass(w)} ${running&&w._fault===true?'flow-fault':''} ${w._lineConflict?'line-conflict':''}" d="${path}" stroke="${appearance.color}" style="color:${appearance.color}"/><path class="wire-hit" d="${path}"/><text class="wire-role-label" x="${lp.x}" y="${lp.y}">${esc(wireCaption(w))}</text>`;
     const prior=renderedWireNodes.get(w.id);
     if(prior?.parentNode)prior.replaceWith(g);else els.scene.appendChild(g);
     renderedWireNodes.set(w.id,g);
@@ -746,8 +748,8 @@
     const route=editableRoute(w),range=editableSegmentRange(w,route),g=svg('g',{class:'wire-editors','data-editor-wire':w.id});
     const ends=[['from',endpointInfo(w.from).pos],['to',endpointInfo(w.to).pos]];
     ends.forEach(([end,p])=>g.appendChild(svg('circle',{class:'wire-end-handle','data-wire-end':end,cx:p.x,cy:p.y,r:9})));
-    const free=wireFreeDrag(w);
-    for(let i=range.first;i<=range.last;i++){const a=route[i],b=route[i+1];if(!a||!b||Math.hypot(b.x-a.x,b.y-a.y)<3)continue;const vertical=Math.abs(a.x-b.x)<1,axis=free?'free':vertical?'vertical':'horizontal';g.appendChild(svg('rect',{class:'wire-segment-handle '+(free?'wire-segment-free':vertical?'wire-segment-vertical':'wire-segment-horizontal'),'data-wire-segment':i,'data-wire-axis':axis,x:(a.x+b.x)/2-5,y:(a.y+b.y)/2-5,width:10,height:10,rx:2}))}
+    const free=false;
+    for(let i=range.first;i<=range.last;i++){const a=route[i],b=route[i+1];if(!a||!b||Math.hypot(b.x-a.x,b.y-a.y)<3)continue;const vertical=Math.abs(a.x-b.x)<1,axis=free?'free':vertical?'vertical':'horizontal';g.appendChild(svg('path',{class:'wire-segment-grab '+(vertical?'wire-segment-vertical':'wire-segment-horizontal'),'data-wire-segment':i,'data-wire-axis':axis,d:'M'+a.x+' '+a.y+'L'+b.x+' '+b.y,fill:'none'}));g.appendChild(svg('rect',{class:'wire-segment-handle '+(vertical?'wire-segment-vertical':'wire-segment-horizontal'),'data-wire-segment':i,'data-wire-axis':axis,x:(a.x+b.x)/2-5,y:(a.y+b.y)/2-5,width:10,height:10,rx:2}))}
     els.scene.appendChild(g);
   }
   function renderDraftWire(){
@@ -879,34 +881,22 @@
     if(gesture||labelDragging)return;
     const base=editableRoute(w),range=editableSegmentRange(w,base);if(segment<range.first||segment>range.last)return;
     const a=base[segment],b=base[segment+1],vertical=Math.abs(a.x-b.x)<1;if(!vertical&&Math.abs(a.y-b.y)>=1)return;
-    if(wireFreeDrag(w)){
-      const previous=clone(w),oldHistory=[...history],oldFuture=[...future];let moved=false,raf=0;
-      e.preventDefault();trackGesture(e,{
-        move:ev=>{
-          if(!moved&&Math.hypot(ev.clientX-e.clientX,ev.clientY-e.clientY)<4)return;
-          const p=canvasPoint(ev);if(!moved){if(!snapshot())return;moved=true}
-          const full=uniquePoints([...base.slice(0,segment+1),p,...base.slice(segment+1)]);
-          w.points=manualPointsBetween(w.from,w.to,full);delete w.fixedPoints;if(!raf)raf=requestAnimationFrame(()=>{raf=0;previewDraggedWire(w,[])})
-        },
-        finish:cancelled=>{
-          if(raf)cancelAnimationFrame(raf);
-          if(cancelled&&moved){Object.keys(w).forEach(k=>delete w[k]);Object.assign(w,previous);history=oldHistory;future=oldFuture}
-          if(moved){setStatus(cancelled?'Kablo hareketi iptal edildi · Önceki güzergâh korundu':'Arduino kablosu istediğiniz yöne taşındı · uç bağlantıları korundu');render(false,true);scheduleSave()}
-        }
-      });return;
-    }
     const junctionEnds=[];
     if(segment===0&&w.from?.j)junctionEnds.push({id:w.from.j,index:0,follow:junctionCanFollowSegment(w.from.j,w.id,vertical)});
     if(segment===base.length-2&&w.to?.j)junctionEnds.push({id:w.to.j,index:base.length-1,follow:junctionCanFollowSegment(w.to.j,w.id,vertical)});
-    const previous=clone(w),previousJunctions=junctionEnds.filter(x=>x.follow).map(x=>{const j=project.junctions.find(j=>j.id===x.id);return j&&{id:j.id,x:j.x,y:j.y}}).filter(Boolean),oldHistory=[...history],oldFuture=[...future];let moved=false,raf=0;
+    const pointerStart=worldPoint(e),previous=clone(w),previousJunctions=junctionEnds.filter(x=>x.follow).map(x=>{const j=project.junctions.find(j=>j.id===x.id);return j&&{id:j.id,x:j.x,y:j.y}}).filter(Boolean),oldHistory=[...history],oldFuture=[...future];let moved=false,raf=0;
     e.preventDefault();trackGesture(e,{
       move:ev=>{
         if(!moved&&Math.hypot(ev.clientX-e.clientX,ev.clientY-e.clientY)<4)return;
-        const p=canvasPoint(ev);if(!moved&&(vertical?p.x===a.x:p.y===a.y))return;
+        const pointer=worldPoint(ev),p={x:Math.round((a.x+pointer.x-pointerStart.x)/GRID)*GRID,y:Math.round((a.y+pointer.y-pointerStart.y)/GRID)*GRID};
+        p.x=Math.max(0,Math.min(SHEET_W,p.x));p.y=Math.max(0,Math.min(SHEET_H,p.y));
+        if(!moved&&(vertical?p.x===a.x:p.y===a.y))return;
+        const ma=vertical?{x:p.x,y:a.y}:{x:a.x,y:p.y},mb=vertical?{x:p.x,y:b.y}:{x:b.x,y:p.y};
+        if(routeObstacles.some(box=>Layout.intersects(ma,mb,box))){setStatus('Malzeme üzerinden geçilemez · Boş bir güzergâh seçin','warn');return}
         if(!moved){if(!snapshot())return;moved=true}
         const movedBase=base.map(q=>({...q}));
         for(const end of junctionEnds){if(!end.follow)continue;const j=project.junctions.find(j=>j.id===end.id);if(!j)continue;if(vertical)j.x=p.x;else j.y=p.y;movedBase[end.index]={...movedBase[end.index],x:j.x,y:j.y}}
-        const ma=movedBase[segment],mb=movedBase[segment+1],shifted=vertical?[{x:p.x,y:ma.y},{x:p.x,y:mb.y}]:[{x:ma.x,y:p.y},{x:mb.x,y:p.y}],full=uniquePoints([...movedBase.slice(0,segment+1),...shifted,...movedBase.slice(segment+1)]);
+        const full=Layout.shift(movedBase,segment,p);if(!full)return;
         w.points=manualPointsBetween(w.from,w.to,full);delete w.fixedPoints;if(!raf)raf=requestAnimationFrame(()=>{raf=0;previewDraggedWire(w,junctionEnds)})
       },
       finish:cancelled=>{
@@ -1731,7 +1721,7 @@
       e.stopPropagation();const w=project.wires.find(x=>x.id===wg.dataset.wire);if(!w)return;
       if(running&&!w.probeLead){electricalTouch(true);return}
       if(w.probeLead){if(pendingPort){toast('Ölçüm için probun ucunu hatta değdirin.');return}selectedWire=w.id;wireColor=w.color;setSelection([]);refreshSelection();beginProbeLeadDrag(w,e);return}
-      if(pendingPort)branchToWire(w,canvasPoint(e));else{selectedWire=w.id;wireColor=w.color;setSelection([]);const route=editableRoute(w),range=editableSegmentRange(w,route),hits=nearestOnRoute(route,canvasPoint(e)),hit=hits&&{...hits,segment:Math.max(range.first,Math.min(range.last,hits.segment))};refreshSelection();if(hit&&range.first<=range.last){setStatus('Kablo parçasını tutup sürükle · Dikey parça sağ/sol, yatay parça yukarı/aşağı taşınır');beginWireSegmentDrag(w,hit.segment,e)}}return;
+      if(pendingPort)branchToWire(w,canvasPoint(e));else{selectedWire=w.id;wireColor=w.color;setSelection([]);const route=editableRoute(w),range=editableSegmentRange(w,route),hits=nearestOnRoute(route,canvasPoint(e)),hit=hits&&{...hits,segment:Math.max(range.first,Math.min(range.last,hits.segment))};refreshSelection();if(hit&&range.first<=range.last){setStatus(wireCaption(w)+' · Parçayı tutup sürükle · Dikey sağ/sol, yatay yukarı/aşağı');beginWireSegmentDrag(w,hit.segment,e)}}return;
     }
     if(!component)return;e.stopPropagation();
     selectedWire=null;setSelection(Selection.clicked(selectedIds,component.dataset.id));refreshSelection();

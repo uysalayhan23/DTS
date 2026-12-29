@@ -1,0 +1,301 @@
+TAP version 13
+# Subtest: real baseline catalog is exhaustively inspected
+ok 1 - real baseline catalog is exhaustively inspected
+  ---
+  duration_ms: 1803.096041
+  type: 'test'
+  ...
+# Subtest: rejects duplicate pin identities and out-of-bound terminal positions
+ok 2 - rejects duplicate pin identities and out-of-bound terminal positions
+  ---
+  duration_ms: 36.006001
+  type: 'test'
+  ...
+# Subtest: rejects invalid sizing and calibration
+ok 3 - rejects invalid sizing and calibration
+  ---
+  duration_ms: 16.611091
+  type: 'test'
+  ...
+# Subtest: does not declare a physical scale error without manufacturer evidence
+ok 4 - does not declare a physical scale error without manufacturer evidence
+  ---
+  duration_ms: 0.21435
+  type: 'test'
+  ...
+# Subtest: declared external rows are REVIEW, not fatal footprint errors or physical PASS
+ok 5 - declared external rows are REVIEW, not fatal footprint errors or physical PASS
+  ---
+  duration_ms: 0.298055
+  type: 'test'
+  ...
+# Subtest: external pin without explicit envelope remains fatal
+ok 6 - external pin without explicit envelope remains fatal
+  ---
+  duration_ms: 0.276209
+  type: 'test'
+  ...
+# Subtest: external pin beyond envelope remains fatal
+ok 7 - external pin beyond envelope remains fatal
+  ---
+  duration_ms: 0.216096
+  type: 'test'
+  ...
+# Subtest: horizontal or negative overflow is never exempted
+ok 8 - horizontal or negative overflow is never exempted
+  ---
+  duration_ms: 0.420889
+  type: 'test'
+  ...
+# Subtest: external rows without declared opt-in remain fatal
+ok 9 - external rows without declared opt-in remain fatal
+  ---
+  duration_ms: 0.326067
+  type: 'test'
+  ...
+# Subtest: missing or malformed pin collection is a catalog error
+ok 10 - missing or malformed pin collection is a catalog error
+  ---
+  duration_ms: 7.144504
+  type: 'test'
+  ...
+# Subtest: an explicit empty terminal list remains valid
+ok 11 - an explicit empty terminal list remains valid
+  ---
+  duration_ms: 2.726275
+  type: 'test'
+  ...
+# Subtest: external terminal exemption cannot be claimed by an unrelated catalog device
+ok 12 - external terminal exemption cannot be claimed by an unrelated catalog device
+  ---
+  duration_ms: 0.188851
+  type: 'test'
+  ...
+# Subtest: unauthorized external row declaration is invalid even without overflowing pins
+ok 13 - unauthorized external row declaration is invalid even without overflowing pins
+  ---
+  duration_ms: 0.115951
+  type: 'test'
+  ...
+# Subtest: DTSAssemblies.add creates an auxiliary contact linked to its parent
+ok 14 - DTSAssemblies.add creates an auxiliary contact linked to its parent
+  ---
+  duration_ms: 1.69912
+  type: 'test'
+  ...
+# Subtest: DTSAssemblies.sync updates the auxiliary reference after the parent is renamed
+ok 15 - DTSAssemblies.sync updates the auxiliary reference after the parent is renamed
+  ---
+  duration_ms: 0.745755
+  type: 'test'
+  ...
+# Subtest: DTSAssemblies.definition keeps the companion contact as an auxiliary only in material view
+ok 16 - DTSAssemblies.definition keeps the companion contact as an auxiliary only in material view
+  ---
+  duration_ms: 0.443605
+  type: 'test'
+  ...
+# Subtest: saved projects remain listed when the optional index write fails
+ok 17 - saved projects remain listed when the optional index write fails
+  ---
+  duration_ms: 6.155925
+  type: 'test'
+  ...
+# Subtest: door-only panel cable cannot be assigned a mounting-plate accessory route
+ok 18 - door-only panel cable cannot be assigned a mounting-plate accessory route
+  ---
+  duration_ms: 2.687435
+  type: 'test'
+  ...
+# Subtest: three-pole MCB dimensions follow the manufacturer record and family visual is staged
+ok 19 - three-pole MCB dimensions follow the manufacturer record and family visual is staged
+  ---
+  duration_ms: 1.803522
+  type: 'test'
+  ...
+# Subtest: auxiliary contact uses the current DTS assembly module and follows parent edits
+ok 20 - auxiliary contact uses the current DTS assembly module and follows parent edits
+  ---
+  duration_ms: 0.824724
+  type: 'test'
+  ...
+# Subtest: index HTML has no literal newline text and points at the fresh fix scripts
+ok 21 - index HTML has no literal newline text and points at the fresh fix scripts
+  ---
+  duration_ms: 2.087204
+  type: 'test'
+  ...
+# Subtest: B6 renders the approved PNG at its physical size with five ordered bottom terminals
+ok 22 - B6 renders the approved PNG at its physical size with five ordered bottom terminals
+  ---
+  duration_ms: 73.05316
+  type: 'test'
+  ...
+# Subtest: distance drives a live 4–20 mA loop and the NPN load across the Q threshold
+ok 23 - distance drives a live 4–20 mA loop and the NPN load across the Q threshold
+  ---
+  duration_ms: 158.781998
+  type: 'test'
+  ...
+# Subtest: open Qa loop removes current and an unpowered sensor clears its reading
+ok 24 - open Qa loop removes current and an unpowered sensor clears its reading
+  ---
+  duration_ms: 12.247598
+  type: 'test'
+  ...
+# Subtest: B6 distance edits keep the obstacle, display, and simulated distance in sync
+ok 25 - B6 distance edits keep the obstacle, display, and simulated distance in sync
+  ---
+  duration_ms: 4.307986
+  type: 'test'
+  ...
+# Subtest: B6 M conductor remains blue 0 V after initialization and wire edits
+ok 26 - B6 M conductor remains blue 0 V after initialization and wire edits
+  ---
+  duration_ms: 30.943535
+  type: 'test'
+  ...
+# Subtest: Arduino bench supplies have distinct voltage roles and cannot be paralleled
+ok 27 - Arduino bench supplies have distinct voltage roles and cannot be paralleled
+  ---
+  duration_ms: 1.132317
+  type: 'test'
+  ...
+# Subtest: B6 cable colors and labels stay stable across repeated obstacle-distance redraws
+ok 28 - B6 cable colors and labels stay stable across repeated obstacle-distance redraws
+  ---
+  duration_ms: 16.176167
+  type: 'test'
+  ...
+# Subtest: B6 obstacle drag and completion redraw explicitly skip conductor synchronization
+ok 29 - B6 obstacle drag and completion redraw explicitly skip conductor synchronization
+  ---
+  duration_ms: 6.137469
+  type: 'test'
+  ...
+# Subtest: manual main validation and release PR are permitted
+ok 30 - manual main validation and release PR are permitted
+  ---
+  duration_ms: 370.854918
+  type: 'test'
+  ...
+# Subtest: other refs and PR targets remain rejected
+ok 31 - other refs and PR targets remain rejected
+  ---
+  duration_ms: 399.432199
+  type: 'test'
+  ...
+# Subtest: direct and disconnected IPv4
+ok 32 - direct and disconnected IPv4
+  ---
+  duration_ms: 2.114889
+  type: 'test'
+  ...
+# Subtest: switch VLAN isolation and management
+ok 33 - switch VLAN isolation and management
+  ---
+  duration_ms: 0.489349
+  type: 'test'
+  ...
+# Subtest: router LAN WAN and return gateway
+ok 34 - router LAN WAN and return gateway
+  ---
+  duration_ms: 0.695467
+  type: 'test'
+  ...
+# Subtest: duplicate IP and unresolved DHCP rejected
+ok 35 - duplicate IP and unresolved DHCP rejected
+  ---
+  duration_ms: 0.280185
+  type: 'test'
+  ...
+# Subtest: kapalı kapakta iç kablolar, terminaller ve seçim tutamaçları görünmez
+ok 36 - kapalı kapakta iç kablolar, terminaller ve seçim tutamaçları görünmez
+  ---
+  duration_ms: 136.025498
+  type: 'test'
+  ...
+# Subtest: kapak iç yüzü görünürken bağlantılar geri gelir ve ayrı kapak görünümü düzenlenebilir
+ok 37 - kapak iç yüzü görünürken bağlantılar geri gelir ve ayrı kapak görünümü düzenlenebilir
+  ---
+  duration_ms: 56.945581
+  type: 'test'
+  ...
+# Subtest: pano çizimi proje verisini ve yerleşim dönüşümünü değiştirmez
+ok 38 - pano çizimi proje verisini ve yerleşim dönüşümünü değiştirmez
+  ---
+  duration_ms: 122.032578
+  type: 'test'
+  ...
+# Subtest: atlas görselleri kaynak koordinatlarında kırpılır ve dekor etkileşim almaz
+ok 39 - atlas görselleri kaynak koordinatlarında kırpılır ve dekor etkileşim almaz
+  ---
+  duration_ms: 4.199298
+  type: 'test'
+  ...
+# Subtest: family image and estimated terminal positions cannot promote the three-pole breaker
+ok 40 - family image and estimated terminal positions cannot promote the three-pole breaker
+  ---
+  duration_ms: 5.200284
+  type: 'test'
+  ...
+# Subtest: numeric solver exposes signed terminal current without changing positive measurement magnitude
+ok 41 - numeric solver exposes signed terminal current without changing positive measurement magnitude
+  ---
+  duration_ms: 18.528868
+  type: 'test'
+  ...
+# Subtest: wire orientation sign follows stored from-to order while current magnitude stays positive
+ok 42 - wire orientation sign follows stored from-to order while current magnitude stays positive
+  ---
+  duration_ms: 2.117081
+  type: 'test'
+  ...
+# Subtest: seal-in feedback is ambiguous while parallel and unique after Start release
+ok 43 - seal-in feedback is ambiguous while parallel and unique after Start release
+  ---
+  duration_ms: 8.746065
+  type: 'test'
+  ...
+# Subtest: UI direction classes come from runtime flow and AC is not rendered as one-way DC
+ok 44 - UI direction classes come from runtime flow and AC is not rendered as one-way DC
+  ---
+  duration_ms: 5.488278
+  type: 'test'
+  ...
+# Subtest: resource failures, runtime errors and missing exports are distinguished
+ok 45 - resource failures, runtime errors and missing exports are distinguished
+  ---
+  duration_ms: 2.099799
+  type: 'test'
+  ...
+# Subtest: unrelated errors do not misidentify required modules
+ok 46 - unrelated errors do not misidentify required modules
+  ---
+  duration_ms: 0.253597
+  type: 'test'
+  ...
+# Subtest: startup checks every required module and its global
+ok 47 - startup checks every required module and its global
+  ---
+  duration_ms: 1.41443
+  type: 'test'
+  ...
+# Subtest: dashboard keeps project, starter-example, and editor entry points
+ok 48 - dashboard keeps project, starter-example, and editor entry points
+  ---
+  duration_ms: 0.601407
+  type: 'test'
+  ...
+# Subtest: launcher preflight rejects missing essential markup
+ok 49 - launcher preflight rejects missing essential markup
+  ---
+  duration_ms: 4.783472
+  type: 'test'
+  ...
+# Subtest: diagnostics precede application modules and cache revisions are current
+ok 50 - diagnostics precede application modules and cache revisions are current
+  ---
+  duration_ms: 0.281739
+  type: 'test'
+  ...

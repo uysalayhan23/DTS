@@ -1,0 +1,108 @@
+{
+  "version": "v1.19.20-quality-gates1",
+  "generatedAt": "2026-12-29T06:55:46.126Z",
+  "ok": true,
+  "gates": [
+    {
+      "name": "G1-physical-terminal",
+      "ok": true,
+      "products": 13,
+      "mappings": 14,
+      "verifiedDimensions": 13,
+      "verifiedTerminalGeometry": 8,
+      "activeAnchorVisualEligible": 8,
+      "stagedTerminalGeometry": 6,
+      "verifiedProfiles": 3,
+      "verifiedProfileColliders": 1,
+      "digitalTwinRecords": 14,
+      "digitalTwinInvalid": 0
+    },
+    {
+      "name": "G2-asset-source-orientation",
+      "ok": true,
+      "manifests": {
+        "plc": {
+          "total": 202,
+          "sourceStatus": {
+            "declared": 202
+          },
+          "orientationStatus": {
+            "perspective": 198,
+            "orthographic-front": 3,
+            "front-perspective": 1
+          },
+          "matchQuality": {
+            "family": 114,
+            "exact": 88
+          },
+          "provenanceStatus": {
+            "partial": 202
+          }
+        },
+        "product": {
+          "total": 8,
+          "sourceStatus": {
+            "declared": 8
+          },
+          "orientationStatus": {
+            "perspective": 5,
+            "front-perspective": 3
+          },
+          "matchQuality": {
+            "exact": 7,
+            "family": 1
+          },
+          "provenanceStatus": {
+            "partial": 8
+          }
+        },
+        "material": {
+          "total": 48,
+          "sourceStatus": {
+            "missing": 48
+          },
+          "orientationStatus": {
+            "orthographic-front": 25,
+            "front-perspective": 11,
+            "side": 7,
+            "perspective": 4,
+            "unverified": 1
+          },
+          "matchQuality": {
+            "unverified": 48
+          },
+          "provenanceStatus": {
+            "unknown": 48
+          }
+        }
+      },
+      "criticalProducts": 8,
+      "criticalOrientationAudited": 8,
+      "panelReadyVisualPolicy": "exact-source+accepted-runtime-policy (orthographic-front | derived-front | sensor-flex)",
+      "selection2Total": 10,
+      "selection2Promoted": 9,
+      "selection2Blocked": 1,
+      "selection2Invalid": 0,
+      "licenseUnknown": 258,
+      "usageRightsUnknown": 258
+    },
+    {
+      "name": "G3-tutorial-meb",
+      "ok": true,
+      "lessons": 1655,
+      "sourceVerified": 1219,
+      "sourcePartial": 260,
+      "sourceUnverified": 176,
+      "officialOutcomeVerified": 0,
+      "appPrerequisites": 1604
+    },
+    {
+      "name": "G4-signed-flow",
+      "ok": true,
+      "tests": null,
+      "pass": null,
+      "fail": null,
+      "contract": "solver-derived-signed-wire-flow"
+    }
+  ]
+}

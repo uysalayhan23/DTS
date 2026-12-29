@@ -214,12 +214,12 @@ viewport.addEventListener('wheel',e=>{e.preventDefault();if(!drag)zoomTo(camera.
       if(!surfaceName||wireNode.classList.contains('panel-door-loom')||!editable()){render();$('#propertiesPanel').classList.add('open');return}
       const original=copy(panel()),wire=original.wires.find(w=>w.id===wireId),screen=point(e),m=P.matrix(original,camera,surfaceName,20),startPoint=P.unproject(m,screen.x,screen.y),route=wire&&W.routes(original,E.byId,wire).find(r=>r.surface===surfaceName),hit=route&&startPoint&&W.nearestSegment(route.flat,startPoint,true);
       if(!wire||!hit){render();$('#propertiesPanel').classList.add('open');return}
-      let candidate=null,moved=false,lastReason='';
+      const anchor=route.flat[hit.segment];let candidate=null,moved=false,lastReason='';
       start(e,ev=>{
         if(!moved&&Math.hypot(ev.clientX-e.clientX,ev.clientY-e.clientY)<4)return;
         const a=point(ev),q=P.unproject(m,a.x,a.y);if(!q)return;moved=true;
-        const next=copy(original),w=next.wires.find(w=>w.id===wireId),result=W.moveSegment(next,E.byId,w,surfaceName,hit.segment,q);lastReason=result.reason||'';
-        if(result.ok){candidate=next;art.innerHTML=P.render(next,E.byId,camera,selected);viewport.classList.add('wire-dragging')}else candidate=null;
+        const next=copy(original),w=next.wires.find(w=>w.id===wireId),result=W.moveSegment(next,E.byId,w,surfaceName,hit.segment,{x:anchor.x+q.x-startPoint.x,y:anchor.y+q.y-startPoint.y});lastReason=result.reason||'';
+        if(result.ok){candidate=next;art.innerHTML=P.render(next,E.byId,camera,selected);viewport.classList.add('wire-dragging')}
       },cancel=>{
         viewport.classList.remove('wire-dragging');
         if(!cancel&&moved&&candidate){if(!E.snapshot())return;E.getProject().panel=candidate;E.changed();E.scheduleSave();E.toast(hit.vertical?'Dikey kablo parçası sağ/sol taşındı.':'Yatay kablo parçası yukarı/aşağı taşındı.')}

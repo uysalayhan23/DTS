@@ -2,6 +2,7 @@
   'use strict';
   const Lines=typeof module==='object'&&module.exports?require('./conductors.js'):root.CCSConductors;
   const Physical=typeof module==='object'&&module.exports?require('./physical-metadata.js'):root.DTSPhysicalMetadata;
+  const Layout=typeof module==='object'&&module.exports?require('./wire-layout.js'):root.DTSWireLayout;
   const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const snap=v=>Math.round(v/5)*5,round=v=>Math.round(v*1000)/1000,same=(a,b)=>a&&b&&a.c===b.c&&a.p===b.p;
   const directions={top:{x:0,y:-1},bottom:{x:0,y:1},left:{x:-1,y:0},right:{x:1,y:0}};
@@ -61,7 +62,7 @@
       if(!Array.isArray(w.points)||w.points.length>1000||w.points.some(q=>!q||!['plate','door'].includes(q.surface)||!Number.isFinite(q.x)||!Number.isFinite(q.y)||Math.abs(q.x)>10000||Math.abs(q.y)>10000))throw Error('Pano kablosunun güzergâhı geçersiz.');
       w.color=/^#[0-9a-f]{6}$/i.test(w.color||'')?w.color.toLowerCase():'#808080';w.size=Lines.sizeLabel(w.size);
     }
-    if(byId)synchronize(p,byId);return p;
+    Layout.ensure(p.wires,p);if(byId)synchronize(p,byId);return p;
   }
   const graph=p=>({...p,components:p.items,junctions:[]});
   function copyLineState(p,g){for(const k of ['colorRoles','colorLocks','lineColors','colorSizes','conductorVersion'])p[k]=g[k]}
@@ -80,7 +81,7 @@
     const g=graph(p),defs=panelDefinitions(p,byId),plan=Lines.plan(g,defs,from,to,color,size);if(!plan.ok)return plan;
     const wire={id:'pw-'+Date.now().toString(36)+Math.random().toString(36).slice(2,7),from:{c:from.c,p:from.p},to:{c:to.c,p:to.p},color:/^#[0-9a-f]{6}$/i.test(color)?color:plan.color,role:plan.role,size:Lines.sizeLabel(size),points:points.map(q=>({x:snap(q.x),y:snap(q.y),surface:q.surface}))};
     if(!routes(p,byId,wire).length)return {ok:false,reason:'Terminal çıkışında yer açın veya ara noktalarla güzergâh seçin.'};
-    p.wires=p.wires||[];p.wires.push(wire);synchronize(p,byId);return {ok:true,wire};
+    p.wires=p.wires||[];p.wires.push(wire);Layout.ensure(p.wires,p);synchronize(p,byId);return {ok:true,wire};
   }
   function recolor(p,byId,id,color,size){const w=p.wires.find(w=>w.id===id);if(!w||!/^#[0-9a-f]{6}$/i.test(color))return {ok:false,reason:'Geçerli bir renk seçin.'};w.color=w.styleColor=color;w.size=w.styleSize=Lines.sizeLabel(size);return {ok:true}}
   function setSize(p,color,size){for(const w of p.wires||[])if(w.color===color)w.size=w.styleSize=Lines.sizeLabel(size);p.colorSizes={...p.colorSizes,[color]:Lines.sizeLabel(size)}}
@@ -149,7 +150,10 @@
     const flat=route.flat;if(segment<1||segment>flat.length-3)return {ok:false,reason:'Terminal çıkışındaki sabit kablo parçası taşınamaz.'};
     const a=flat[segment],b=flat[segment+1],vertical=Math.abs(a.x-b.x)<.001,horizontal=Math.abs(a.y-b.y)<.001;if(!vertical&&!horizontal)return {ok:false,reason:'Yalnız yatay veya dikey kablo parçası taşınabilir.'};
     const x=snap(Math.max(-180,Math.min(p.width+180,target.x))),y=snap(Math.max(-180,Math.min(p.height+180,target.y)));
-    const shifted=vertical?[{x,y:a.y},{x,y:b.y}]:[{x:a.x,y},{x:b.x,y}],full=tidy([...flat.slice(0,segment+1),...shifted,...flat.slice(segment+1)]);
+    const full=Layout.shift(flat,segment,{x,y});if(!full)return {ok:false,reason:'Kablo parçası taşınamadı.'};
+    const movedA=vertical?{x,y:a.y}:{x:a.x,y},movedB=vertical?{x,y:b.y}:{x:b.x,y};
+    if(p.items.some(i=>surface(i)===surfaceName&&Layout.intersects(movedA,movedB,{l:i.x-2,r:i.x+i.w+2,t:i.y-2,b:i.y+i.h+2})))
+      return {ok:false,reason:'Bu güzergâh malzemenin içinden geçiyor. Boş bir alan seçin.'};
     const oldPoints=(w.points||[]).map(q=>({...q})),oldAccessory=w.accessoryId;
     w.points=[...oldPoints.filter(q=>q.surface!==surfaceName),...full.slice(1,-1).map(q=>({x:snap(q.x),y:snap(q.y),surface:surfaceName}))];delete w.accessoryId;
     if(!routes(p,byId,w).length){w.points=oldPoints;if(oldAccessory!==undefined)w.accessoryId=oldAccessory;return {ok:false,reason:'Bu konumda geçerli kablo güzergâhı oluşturulamadı.'}}
@@ -161,13 +165,24 @@
     return d+` L${points.at(-1).x} ${points.at(-1).y}`;
   }
   function render(p,byId,camera,geometry,selection,draft,layer){
+    // Door terminals and their wiring are on the rear of the door. In the
+    // assembled view an opaque door hides them whenever its front faces us.
+    // The dedicated door work view still exposes the terminals for editing.
+    if(layer==='door'&&camera.view==='3d'){
+      const m=geometry.matrix(p,camera,'door',20);
+      if(Number(p.doorAngle)<=0.5||m.a*m.d-m.b*m.c>=-1e-9)return '';
+    }
     const {matrix,project}=geometry,visible=s=>camera.view===s||(s==='plate'&&camera.view==='3d'&&p.doorAngle>=12)||(s==='door'&&camera.view==='3d');
     const position=(q,s)=>project(matrix(p,camera,s,q.z||20),q.x,q.y);let art='';
-    const path=(d,w,cls='',surfaceName='')=>`<g data-panel-wire="${esc(w.id)}"${surfaceName?` data-panel-wire-surface="${esc(surfaceName)}"`:''} class="panel-wire ${selection.has(w.id)?'panel-wire-selected':''} ${cls}"><title>${esc(w.role||'Kablo')} · ${esc(w.size)} · Yatay/dikey parçayı sürükleyerek taşı</title><path class="panel-wire-shadow" d="${d}" fill="none" stroke="#24343d" stroke-opacity=".4" stroke-width="${(Lines.width(w.size)+1.5)*camera.scale}"/><path d="${d}" fill="none" stroke="${esc(w.color)}" stroke-width="${Lines.width(w.size)*camera.scale}"/><path d="${d}" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="${Math.max(.35,Lines.width(w.size)*.2)*camera.scale}"/><path class="panel-wire-hit" d="${d}" fill="none" stroke="transparent" stroke-width="${Math.max(12,Lines.width(w.size)*camera.scale+8)}"/></g>`;
+    const path=(d,w,cls='',surfaceName='')=>`<g data-panel-wire="${esc(w.id)}"${surfaceName?` data-panel-wire-surface="${esc(surfaceName)}"`:''} class="panel-wire ${selection.has(w.id)?'panel-wire-selected':''} ${cls}"><title>${esc(w.role||'Kablo')} · ${esc(w.size)} · Yatay/dikey parçayı sürükleyerek taşı</title><path class="panel-wire-shadow" d="${d}" fill="none" stroke="#24343d" stroke-opacity=".4" stroke-width="${(Lines.width(w.size)+1.5)*camera.scale}"/><path d="${d}" fill="none" stroke="${esc(w.color)}" stroke-width="${Lines.width(w.size)*camera.scale}"/><path d="${d}" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="${Math.max(.35,Lines.width(w.size)*.2)*camera.scale}"/><path class="panel-wire-hit" d="${d}" fill="none" stroke="transparent" stroke-width="${Math.max(20,Lines.width(w.size)*camera.scale+14)}"/></g>`;
     const wireOrder=[...(p.wires||[]).filter(w=>!selection.has(w.id)),...(p.wires||[]).filter(w=>selection.has(w.id))];
     for(const w of wireOrder){
       const route=routes(p,byId,w);
-      for(const s of route)if(s.surface===layer&&visible(s.surface)){art+=path(rounded(s.points.map(q=>position(q,s.surface)),5*camera.scale),w,'',s.surface);if(selection.has(w.id)){const accessory=p.ducts.find(d=>d.id===w.accessoryId),points=(accessory?accessoryPoints(accessory):(w.points||[])).filter(q=>q.surface===layer);const handles=points.length?points:s.flat.slice(1,-1);handles.forEach((q,index)=>{const a=position(q,layer);art+=`<circle data-wire-handle="${esc(w.id)}" data-handle-index="${index}" data-handle-surface="${layer}" data-handle-auto="${!points.length}" cx="${a.x}" cy="${a.y}" r="5" fill="#fff" stroke="#0079c9" stroke-width="2" style="cursor:move"/>`})}}
+      for(const s of route)if(s.surface===layer&&visible(s.surface)){art+=path(rounded(s.points.map(q=>position(q,s.surface)),5*camera.scale),w,'',s.surface);
+        const projected=s.points.map(q=>position(q,s.surface));let best=null;
+        for(let k=1;k<projected.length;k++){const a=projected[k-1],b=projected[k],len=Math.hypot(b.x-a.x,b.y-a.y);if(!best||len>best.len)best={x:(a.x+b.x)/2,y:(a.y+b.y)/2,len}}
+        if(best)art+=`<text class="panel-wire-number" x="${best.x}" y="${best.y-5}" text-anchor="middle" font-size="${Math.max(10,10*camera.scale)}" pointer-events="none">${Layout.label(w,p.wires.indexOf(w))}</text>`;
+        if(selection.has(w.id)){const accessory=p.ducts.find(d=>d.id===w.accessoryId),points=(accessory?accessoryPoints(accessory):(w.points||[])).filter(q=>q.surface===layer);const handles=points.length?points:s.flat.slice(1,-1);handles.forEach((q,index)=>{const a=position(q,layer);art+=`<circle data-wire-handle="${esc(w.id)}" data-handle-index="${index}" data-handle-surface="${layer}" data-handle-auto="${!points.length}" cx="${a.x}" cy="${a.y}" r="5" fill="#fff" stroke="#0079c9" stroke-width="2" style="cursor:move"/>`})}}
       if(route.length===2&&camera.view===layer){const first=route[0].surface===layer,s=first?route[0]:route[1],q=position(first?s.points.at(-1):s.points[0],layer),r=first?w.to:w.from,i=p.items.find(i=>i.id===r.c),t=endpoint(p,byId,r);art+=`<text class="panel-wire-continuation" x="${q.x+9*camera.scale}" y="${q.y-4*camera.scale}" font-size="${Math.max(7,7*camera.scale)}" pointer-events="none">↪ ${layer==='plate'?'Kapak':'Pano içi'} · ${esc(i?.ref)}:${esc(t?.label)}</text>`}
       if(route.length===2&&layer==='door'&&camera.view==='3d'&&p.doorAngle>=12){const a=position(route[0].points.at(-1),route[0].surface),b=position(route[1].points[0],route[1].surface),bulge=40*camera.scale;art+=path(`M${a.x} ${a.y} C${a.x-bulge} ${a.y+bulge} ${b.x-bulge} ${b.y+bulge} ${b.x} ${b.y}`,w,'panel-door-loom')}
     }

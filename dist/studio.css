@@ -1468,3 +1468,14 @@ body.dts-full-mode .wire-settings,body.dts-sim-focus .wire-settings{display:bloc
   stroke:#008bd0;
   stroke-width:3;
 }
+
+/* Generous picking areas keep thin conductors easy to move. */
+.topbar~.app-shell .wire-segment-grab{stroke:transparent;stroke-width:20px;pointer-events:stroke;cursor:grab;touch-action:none}
+.topbar~.app-shell .wire-segment-vertical{cursor:ew-resize}
+.topbar~.app-shell .wire-segment-horizontal{cursor:ns-resize}
+.panel-wire-hit,.net-link-hit{cursor:grab;touch-action:none}
+.net-link-hit{fill:none;stroke:transparent;stroke-width:20;pointer-events:stroke}
+.wire-dragging,.wire-dragging .net-link-hit{cursor:grabbing}
+.panel-wire-number{fill:#153e5a;stroke:#f5fbff;stroke-width:3;paint-order:stroke;font-family:Arial,sans-serif;font-weight:700}
+.net-wire-number .net-link-label rect{fill:#173e5a;stroke:#fff}
+.net-wire-number .net-link-label text{fill:#fff;font-weight:700}
