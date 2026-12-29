@@ -5,7 +5,7 @@ const root=path.resolve(__dirname,'..'),ctx={window:{}};
 for(const f of ['library.js','electronics-library-v119.js','electronics-ics-v11920.js','tutorial-components.js'])vm.runInNewContext(fs.readFileSync(path.join(root,'dist',f),'utf8'),ctx);
 const defs=require('../dist/symbols.js').prepareLibrary(require('../dist/design-library.js').extend([...ctx.window.COMPONENT_LIBRARY,...require('../dist/arduino-library.js').components]));
 const byId=Object.fromEntries(defs.map(d=>[d.id,d])),native=require('../dist/simulation.js'),conductors=require('../dist/conductors.js'),sensors=require('../dist/sensors.js');
-const samples=[['060','sensor-through-beam','barrier','s1','h1'],['049','sensor-diffuse','diffuse','s1','h1'],['084','sensor-through-beam','barrier','s1','h1'],['131','sensor-retroreflective','retro','s1','h1'],['067','sensor-fiber','fiber','s','h']];
+const samples=[['060','sensor-through-beam','barrier','s1','h1'],['049','sensor-diffuse','diffuse','s1','h1'],['133','sensor-diffuse','diffuse','s1','h1'],['084','sensor-through-beam','barrier','s1','h1'],['131','sensor-retroreflective','retro','s1','h1'],['067','sensor-fiber','fiber','s','h']];
 const name=n=>'sensor-analog-apps-outline-'+n,clone=v=>JSON.parse(JSON.stringify(v)),part=(p,id)=>p.components.find(c=>c.id===id),ep=(c,p)=>({c,p}),solve=p=>native.solve(p,byId,{now:1000});
 const edge=(from,to,id='optical-test-fault',extra={})=>({id,from,to,color:'#43a047',role:'SIGNAL',points:[],...extra});
 const pair=(a,b)=>[a.c+'/'+a.p,b.c+'/'+b.p].sort().join('|'),pairs=w=>Array.from(w,x=>pair(x.from,x.to)).sort();

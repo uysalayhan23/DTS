@@ -1345,5 +1345,16 @@ for(const card of [
  l.quiz={question:'Referans ve ölçüm birleşimleri aynı sıcaklıktaysa ne beklenir?',options:['Gerilim sıfıra yakın olur.','Her zaman 24 V oluşur.','Bağlantının sağlamlığı önemsizdir.'],answer:0,why:'Sanal modelde eşit birleşim sıcaklıkları yaklaşık sıfır gerilim verir.'};
  l.practiceGuide={...src.practiceGuide,steps:l.beginnerSteps.slice(),canonicalGraphUnchanged:false,physicalTestAccepted:false,pedagogicalAcceptance:false};l.pedagogyReview={...l.pedagogyReview,physicalAcceptance:false,windowsVisualAcceptance:false};l.meb={...l.meb,appLearningGoal:l.learningGoal};
 }
+{
+ const l=L.byId['sensor-analog-apps-outline-133'],src=L.byId['sensor-analog-apps-outline-049'];
+ if(!l||l.kind!=='quiz'||!l.project.referenceOnly||l.project.wires.length||!src||src.kind!=='wiring'||src.project.wires.length!==7)throw Error('Optik cisim algılama dersi tabanı değişti');
+ const p=JSON.parse(JSON.stringify(src.project));p.projectId='tutorial-session-source-sensor-analog-apps-outline-133';p.name='Öğretici · Optik cisim algılama';p.tutorialLesson.id=l.id;p.tutorialLesson.level=133;
+ l.kind='wiring';l.project=p;l.steps=JSON.parse(JSON.stringify(src.steps));l.powerSteps=JSON.parse(JSON.stringify(src.powerSteps));l.materials=JSON.parse(JSON.stringify(src.materials));
+ l.summary=l.learningGoal='Yansımalı optik cisim algılama ile röle ve yük yolunu gözlemle.';
+ l.explanation='Bu sanal 24 V devrede yansımalı optik sensör hedeften dönen ışığı değerlendirir. BN ve BU besleme, BK ise PNP çıkıştır. BK K1 bobinini sürer; K1 NO kontağı ayrı H1 lamba yolunu tamamlar. Bu genel optik model, belirli bir kızılötesi ürünün dalga boyu veya gerçek mesafe kalibrasyonu değildir. Yüzey ve hizalama gerçek ürünlerde algılamayı etkileyebilir.';
+ l.beginnerSteps=['Tahmin et: sanal hedef 80 mm’den 20 mm’ye yaklaşınca BK, K1 ve H1 nasıl değişir?','Kanıt topla: hedefi yaklaştır, uzaklaştır ve yana kaydır. BN ve BU besleme ile BK bağlantılarını ayrı kesip yeniden bağla.','Neden-sonuç kur: yansımalı algılama BK çıkışını, BK röleyi, NO kontak ise ayrı lamba yolunu kumanda eder.','Öz değerlendirme: K1 çalışırken H1 yük kablosu açıksa neden lamba sönük kalır? Sanal 40 mm gerçek ürün menzili midir?'];
+ l.quiz={question:'K1 çekili fakat H1 yük kablosu kopuksa ne beklenir?',options:['K1 çekebilir ama H1 yanmaz.','H1 mutlaka yanar.','Gerçek sensör kalibrasyonu tamamlanır.'],answer:0,why:'Röle bobini ile lamba yük yolu ayrı bağlantılardır.'};
+ l.practiceGuide={...src.practiceGuide,steps:l.beginnerSteps.slice(),canonicalGraphUnchanged:false,physicalTestAccepted:false,pedagogicalAcceptance:false};l.pedagogyReview={...src.pedagogyReview,physicalAcceptance:false,windowsVisualAcceptance:false,manufacturerCalibrationVerified:false};l.meb={...l.meb,appLearningGoal:l.learningGoal};
+}
 L._smartMotorReference=true;
 })(typeof window==='undefined'?globalThis:window);
