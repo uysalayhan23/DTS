@@ -1304,5 +1304,23 @@ for(const card of [
  l.safety='Yalnız sanal DC devre; gerçek kurulum ve fiziksel kalibrasyon yetkili öğretmen tarafından doğrulanmalıdır.';
  l.practiceGuide={...src.practiceGuide,steps:l.beginnerSteps.slice(),canonicalGraphUnchanged:false,physicalTestAccepted:false,pedagogicalAcceptance:false};l.pedagogyReview={...l.pedagogyReview,physicalAcceptance:false,windowsVisualAcceptance:false};l.meb={...l.meb,appLearningGoal:l.learningGoal};
 }
+{
+ const l=L.byId['sensor-analog-apps-outline-135'],src=L.byId['sensor-analog-apps-outline-139'];
+ if(!l||l.kind!=='quiz'||!l.project.referenceOnly||l.project.wires.length||!src||src.project.wires.length!==5)throw Error('PIR dersi tabanı değişti');
+ const p=JSON.parse(JSON.stringify(src.project));p.projectId='tutorial-session-source-sensor-analog-apps-outline-135';p.name='Öğretici · Sanal PIR hareket algılama';p.tutorialLesson.id=l.id;p.tutorialLesson.level=135;
+ const sensor=p.components.find(c=>c.id==='co');sensor.id='pir';sensor.typeId='arduino-pir';sensor.label='HC-SR501 · sanal PIR';delete sensor.coVirtualPpm;sensor.state=false;
+ for(const w of p.wires){w.id=w.id.replace('co139','pir135');for(const e of [w.from,w.to])if(e.c==='co'){e.c='pir';if(e.p==='V0')e.p='OUT'}if(w.to.c==='board'&&w.to.p==='A0')w.to.p='D2';w.tutorialHint=w.from.c+'/'+w.from.p+' → '+w.to.c+'/'+w.to.p}
+ p.wires[4].tutorialWhy='Sanal PIR çıkışı UNO D2 girişine ulaşır.';
+ p.components.find(c=>c.id==='board').arduinoSketch='void setup(){Serial.begin(9600);pinMode(2,INPUT);} void loop(){Serial.println(digitalRead(2));delay(100);}';
+ l.kind='wiring';l.project=p;l.steps=p.wires.map(w=>({from:{...w.from},to:{...w.to},hint:w.tutorialHint,why:w.tutorialWhy,color:w.color,role:w.role,size:w.size}));l.powerSteps=['Sanal 5 V besleme ve ortak dönüşü kontrol et.'];
+ l.materials=[{componentId:'ps',typeId:'arduino-bench-supply',label:'Sanal 5 V kaynak',why:'UNO ve PIR beslemesi.'},{componentId:'board',typeId:'arduino-uno',label:'Arduino UNO',why:'D2 dijital girişini okur.'},{componentId:'pir',typeId:'arduino-pir',label:'HC-SR501 · sanal PIR',why:'Temsili hareket durumunu OUT çıkışına aktarır.'}];
+ l.summary=l.learningGoal='PIR beslemesi ve hareket bilgisinin dijital girişe ulaşmasını açıkla.';
+ l.explanation='Sanal 5 V kaynak UNO ve PIR modülünü besler; VCC ve GND ortak besleme, OUT ise UNO D2 dijital girişidir. Sanal hareket durumunda OUT 1, hareket yokken 0 olur. PIR, görüş alanındaki kızılötesi ışınım dağılımının değişimine tepki verir; kesin mesafe ölçmez ve hareketsiz bir kişiyi her durumda algıladığı söylenemez. Bu basitleştirilmiş model gerçek ısınma, gecikme, hassasiyet ayarı veya menzil kalibrasyonu değildir.';
+ l.beginnerSteps=['Tahmin et: sanal hareket yokken ve varken UNO D2 hangi durumu okur?','Kanıt topla: PIR üzerindeki sanal hareketi açıp kapat; UNO seri çıktısını karşılaştır. OUT veya GND kablosunu ayır ve ölçümün geçerliliğini incele.','Neden-sonuç kur: besleme ve ortak dönüş tamamken OUT dijital bilgisini D2’ye taşır.','Öz değerlendirme: D2 bağlantısı kopukken okuma gerçek hareket yokluğu mudur? Bu model gerçek menzili kanıtlar mı?'];
+ l.quiz={question:'PIR OUT kablosu koparsa hangi yorum doğrudur?',options:['Hareket okuması geçersizdir.','Ortamda kesinlikle hareket yoktur.','Mesafe tam olarak sıfırdır.'],answer:0,why:'Bağlantı kopukluğu hareket yokluğuyla aynı değildir.'};
+ l.safety='Yalnız sanal eğitim devresi; gerçek güvenlik sistemi veya kalibrasyon kabulü değildir.';
+ l.practiceGuide={...l.practiceGuide,steps:l.beginnerSteps.slice(),observations:['Sanal hareket yok: D2 0.','Sanal hareket var: D2 1.','Besleme veya OUT kopuksa okuma geçersiz.'],method:'virtual-circuit-check',canonicalGraphUnchanged:false,physicalTestAccepted:false,pedagogicalAcceptance:false};
+ l.pedagogyReview={...l.pedagogyReview,physicalAcceptance:false,windowsVisualAcceptance:false};l.meb={...l.meb,appLearningGoal:l.learningGoal};
+}
 L._smartMotorReference=true;
 })(typeof window==='undefined'?globalThis:window);
