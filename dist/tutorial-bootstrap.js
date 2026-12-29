@@ -29,7 +29,7 @@ async function ensure(){
  loading=(async()=>{
   await load('tutorial-lessons.js?v=20261025-illuminated-bell1');
   await load('tutorial-micro-hints.js?v=1.19.20-micro-hints1');
-  await load('tutorial-mode.js?v=20261228-encoder-sound-pir-optical060-analog075-distance080-sensor090-classification100-sensor105-principles111-assess115');
+  await load('tutorial-mode.js?v=20261228-encoder-sound-pir-optical060-analog075-distance080-sensor090-classification100-sensor105-principles111-assess115-sensor120');
   await load('tutorial-enhancements.js?v=1.19.20-coach-restore1-a17-pointer1');
   // A browser can emit 'load' even if execution aborted before publishing an API.
   // Do not mark a partial initialization ready or rerun scripts that may have side effects.
