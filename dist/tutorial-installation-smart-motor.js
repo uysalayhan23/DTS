@@ -1292,5 +1292,17 @@ for(const card of [
  l.practiceGuide={...l.practiceGuide,steps:l.beginnerSteps.slice(),observations:['Alev yok: ADC 900, DO 0.','Alev var: ADC 80, DO 1.','Besleme, AO veya DO kopukken ölçüm geçersiz.'],method:'virtual-circuit-check',canonicalGraphUnchanged:false,physicalTestAccepted:false,pedagogicalAcceptance:false};
  l.pedagogyReview={...l.pedagogyReview,physicalAcceptance:false,windowsVisualAcceptance:false};l.meb={...l.meb,appLearningGoal:l.learningGoal};
 }
+{
+ const l=L.byId['sensor-analog-apps-outline-137'],src=L.byId['sensor-analog-apps-outline-050'];
+ if(!l||l.kind!=='quiz'||!l.project.referenceOnly||l.project.wires.length||!src||src.kind!=='wiring')throw Error('LDR dersi tabanı değişti');
+ const p=JSON.parse(JSON.stringify(src.project));p.projectId='tutorial-session-source-sensor-analog-apps-outline-137';p.name='Öğretici · LDR ile ışık algılama';p.tutorialLesson.id=l.id;p.tutorialLesson.level=137;
+ l.kind='wiring';l.project=p;l.steps=JSON.parse(JSON.stringify(src.steps));l.powerSteps=JSON.parse(JSON.stringify(src.powerSteps));l.materials=JSON.parse(JSON.stringify(src.materials));
+ l.summary=l.learningGoal='LDR direncinin ışıkla değişimini ve karanlıkta çalışan sanal yük devresini açıkla.';
+ l.explanation='24 V sanal devrede GL5528 LDR ve R1 ışığa bağlı algılama kolunu oluşturur. Karşılaştırıcı ve MOSFET, ayrı H1 yük yolunu kumanda eder. Işık artınca LDR direnci genellikle azalır; bu modelde H1 karanlıkta yanar. Sanal lüks değerleri gerçek cihaz kalibrasyonu değildir. Algılama ve yük düğümlerini köprülemek geçerli ölçüm değildir.';
+ l.beginnerSteps=['Tahmin et: 1 lux ve 1000 lux koşullarında LDR direnci ve H1 nasıl değişir?','Kanıt topla: sanal ışığı 1 ve 1000 lux yap; H1 durumunu karşılaştır. Kaynağı kapatıp sonucu gözle.','Neden-sonuç kur: LDR direnci ışıkla değişir; karşılaştırıcı ve MOSFET ayrı yük yolunu etkiler.','Öz değerlendirme: Besleme yokken sönük lamba ortamın aydınlık olduğunu kanıtlar mı?'];
+ l.quiz={question:'Bu sanal karanlık algılama devresinde ışık azalınca ne beklenir?',options:['H1 yanar.','LDR mutlaka gerilim üretir.','Besleme olmadan H1 yanar.'],answer:0,why:'Devre sanal karanlık durumunda ayrı H1 yükünü çalıştıracak biçimde modellenmiştir.'};
+ l.safety='Yalnız sanal DC devre; gerçek kurulum ve fiziksel kalibrasyon yetkili öğretmen tarafından doğrulanmalıdır.';
+ l.practiceGuide={...src.practiceGuide,steps:l.beginnerSteps.slice(),canonicalGraphUnchanged:false,physicalTestAccepted:false,pedagogicalAcceptance:false};l.pedagogyReview={...l.pedagogyReview,physicalAcceptance:false,windowsVisualAcceptance:false};l.meb={...l.meb,appLearningGoal:l.learningGoal};
+}
 L._smartMotorReference=true;
 })(typeof window==='undefined'?globalThis:window);
