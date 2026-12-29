@@ -189,6 +189,16 @@
     // terminal positions and projection matrices remain the interaction geometry.
     const decor=markup=>`<g class="panel-surface-decoration" pointer-events="none" aria-hidden="true">${markup}</g>`;
     const shadow=(m,x,y,w,h,dx=3,dy=5)=>`<g transform="${transform(m)}" pointer-events="none" aria-hidden="true"><rect x="${x+dx*.5}" y="${y+dy*.5}" width="${w}" height="${h}" rx="2" fill="#18242a" opacity=".16"/><rect x="${x+dx}" y="${y+dy}" width="${w}" height="${h}" rx="3" fill="#18242a" opacity=".14" ${p.items.length<150?'filter="url(#panel-contact-shadow)"':''}/></g>`;
+    // Extruded metal edges are painted behind the existing interactive faces.
+    // Hit targets and projection coordinates therefore keep their original positions.
+    const accessoryDepth=(x,y,w,h,depth,edgeFill,sideFill)=>{
+      if(view!=='3d'||w<=0||h<=0)return '';
+      const underside=matrix(p,camera,'plate',20-depth);
+      const sx=plate.e<underside.e?x:x+w,sy=plate.f<underside.f?y:y+h;
+      return decor(`<g class="panel-accessory-depth">`+
+        poly([project(underside,sx,y),project(plate,sx,y),project(plate,sx,y+h),project(underside,sx,y+h)],sideFill)+
+        poly([project(underside,x,sy),project(plate,x,sy),project(plate,x+w,sy),project(underside,x+w,sy)],edgeFill)+'</g>');
+    };
     function clipProductViews(markup,itemId){
       // A nested SVG's viewport can be wider than its fitted viewBox.
       // Clip in source coordinates so adjacent atlas cells cannot appear
@@ -220,6 +230,7 @@
       <linearGradient id="panel-device-edge" x1="0" y1="0" x2="0" y2="100%"><stop stop-color="#dce2e5"/><stop offset=".17" stop-color="#9ba8af"/><stop offset=".8" stop-color="#65747d"/><stop offset="1" stop-color="#34434d"/></linearGradient>
       <filter id="panel-contact-shadow" x="-30%" y="-30%" width="170%" height="180%"><feGaussianBlur stdDeviation="2.1"/></filter>
       <filter id="panel-enclosure-shadow" x="-15%" y="-15%" width="135%" height="140%"><feGaussianBlur stdDeviation="8"/></filter>
+      <linearGradient id="panel-duct-cover" x1="0" y1="0" x2="100%" y2="100%"><stop stop-color="#e2e9eb"/><stop offset=".24" stop-color="#b9c7cd"/><stop offset=".52" stop-color="#dce4e7"/><stop offset="1" stop-color="#9eafb7"/></linearGradient>
       <linearGradient id="panel-duct-channel" x1="0" y1="0" x2="100%" y2="0"><stop stop-color="#61717b"/><stop offset=".12" stop-color="#a7b5bd"/><stop offset=".45" stop-color="#c6d0d4"/><stop offset=".87" stop-color="#95a4ac"/><stop offset="1" stop-color="#586973"/></linearGradient>
       <linearGradient id="panel-door-rear" x1="0" y1="0" x2="100%" y2="100%"><stop stop-color="#f0f1eb"/><stop offset=".34" stop-color="#d2d8d1"/><stop offset=".7" stop-color="#c4cdc6"/><stop offset="1" stop-color="#e7ebe4"/></linearGradient>
       <pattern id="panel-rail-grain" width="4" height="3" patternUnits="userSpaceOnUse"><path d="M0 .5H4" stroke="#fff" stroke-width=".45" opacity=".45"/><path d="M1 2H4" stroke="#53636b" stroke-width=".35" opacity=".32"/></pattern>
@@ -239,6 +250,7 @@
       for(const duct of p.ducts.filter(d=>!d.kind)){
         const w=duct.vertical?duct.width:duct.length,h=duct.vertical?duct.length:duct.width,x=duct.x,y=duct.y;
         art+=shadow(plate,x,y,w,h,2,4);
+        art+=accessoryDepth(x,y,w,h,Math.min(10,Math.max(3,Math.min(w,h)*.2)),'#768892','#687b86');
         art+=`<g data-panel-id="${esc(duct.id)}" class="panel-part${selected(duct.id)}" transform="${transform(plate)}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="1" fill="url(#panel-duct-finish)" stroke="#72818a" stroke-width="1.2"/>`;
         art+=decor(duct.vertical?
           `<rect class="panel-duct-channel" x="${x+Math.min(9,w*.23)}" y="${y+2}" width="${Math.max(1,w-2*Math.min(9,w*.23))}" height="${Math.max(1,h-4)}" fill="url(#panel-duct-channel)"/><path d="M${x+3} ${y+2}v${h-4}M${x+w-3} ${y+2}v${h-4}" stroke="#edf2f4" stroke-width="1.2"/>`:
@@ -251,6 +263,7 @@
       for(const rail of p.rails){
         const x=rail.x,y=rail.y;
         art+=shadow(plate,x,y-17.5,rail.length,35,2,3);
+        art+=accessoryDepth(x,y-17.5,rail.length,35,4,'#8b999f','#63747d');
         art+=`<g data-panel-id="${esc(rail.id)}" class="panel-part${selected(rail.id)}" transform="${transform(plate)}"><rect x="${x}" y="${y-17.5}" width="${rail.length}" height="35" fill="url(#rail-metal)" stroke="#687c85"/><rect x="${x}" y="${y-17.5}" width="${rail.length}" height="35" fill="url(#panel-rail-grain)" pointer-events="none"/><path d="M${x} ${y-11}h${rail.length}m-${rail.length} 22h${rail.length}" stroke="#637680" stroke-width="2.4"/><path d="M${x} ${y-13}h${rail.length}m-${rail.length} 26h${rail.length}" stroke="#f2f7f8" stroke-width="1.5"/>`;
         for(let k=10;k<rail.length-14;k+=24)art+=`<g class="panel-rail-slot" pointer-events="none"><rect x="${x+k}" y="${y-3}" width="12" height="6" rx="3" fill="#52636c" stroke="#e8edef" stroke-width=".8"/><path d="M${x+k+3} ${y-1.8}h6" stroke="#b9c5c9" stroke-width=".5" opacity=".7"/></g>`;
         art+='</g>';
@@ -273,7 +286,11 @@
       if(view==='plate'||p.doorAngle>=12)for(const d of p.ducts.filter(d=>d.kind)){const w=d.vertical?d.width:d.length,h=d.vertical?d.length:d.width;let shape='';if(d.kind==='gland'){shape=`<rect x="${d.x}" y="${d.y+8}" width="${w}" height="${h-16}" rx="7" fill="#abb6be" stroke="#43505c" stroke-width="2"/><path d="M${d.x-3} ${d.y+17}h${w+6}v14h-${w+6}Z" fill="#71828e" stroke="#43505c"/><rect x="${d.x+w*.35}" y="${d.y}" width="${w*.3}" height="${h}" rx="4" fill="#18242c"/>`}else{shape=`<rect x="${d.x}" y="${d.y}" width="${w}" height="${h}" rx="8" fill="#9caeb322" stroke="#697b86"/>`;for(let t=4;t<(d.vertical?h:w)-4;t+=7)shape+=d.vertical?`<path d="M${d.x} ${d.y+t}l${w} 5" stroke="#536572" stroke-width="3"/>`:`<path d="M${d.x+t} ${d.y}l5 ${h}" stroke="#536572" stroke-width="3"/>`}
       art+=`<g data-panel-id="${esc(d.id)}" class="panel-part${selected(d.id)}" transform="${transform(plate)}">${shape}</g>`}
       
-      if(view==='plate'||p.doorAngle>=12)for(const d of p.ducts.filter(d=>d.coverClosed))art+=`<g data-panel-id="${esc(d.id)}" class="panel-part${selected(d.id)}" transform="${transform(plate)}"><rect x="${d.x}" y="${d.y}" width="${d.vertical?d.width:d.length}" height="${d.vertical?d.length:d.width}" fill="#c4ced6" stroke="#7e8e9b" stroke-width="2"/><path d="M${d.x+4} ${d.y+4}h${(d.vertical?d.width:d.length)-8}" stroke="#eef3f8" stroke-width="2"/></g>`;
+      if(view==='plate'||p.doorAngle>=12)for(const d of p.ducts.filter(d=>d.coverClosed)){
+        const w=d.vertical?d.width:d.length,h=d.vertical?d.length:d.width;
+        const edge=d.vertical?`M${d.x+3} ${d.y+3}v${Math.max(0,h-6)}M${d.x+w-3} ${d.y+3}v${Math.max(0,h-6)}`:`M${d.x+3} ${d.y+3}h${Math.max(0,w-6)}M${d.x+3} ${d.y+h-3}h${Math.max(0,w-6)}`;
+        art+=`<g data-panel-id="${esc(d.id)}" class="panel-part${selected(d.id)}" transform="${transform(plate)}"><rect x="${d.x}" y="${d.y}" width="${w}" height="${h}" rx="1.5" fill="url(#panel-duct-cover)" stroke="#738691" stroke-width="1.2"/><path class="panel-cover-edge" d="${edge}" fill="none" stroke="#eff5f6" stroke-width="1.2" opacity=".85" pointer-events="none"/></g>`;
+      }
     }
     if(view!=='door'){
       const rim=view==='3d'?front:plate;

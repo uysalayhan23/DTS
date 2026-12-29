@@ -49,3 +49,16 @@ test('kapak önü ve arkasında uygun kilit ayrıntıları görünür',()=>{
   assert.match(open,/class="panel-duct-channel"/);
   assert.match(open,/class="panel-rail-slot"/);
 });
+
+test('ray ve kanalın derinliği yalnız 3D görünümde çizilir, kapak yönüne göre aydınlatılır',()=>{
+  const {panel,byId}=fixture();
+  panel.ducts.push({id:'closed',x:160,y:70,width:30,length:280,vertical:false,coverClosed:true});
+  panel.ducts[0].coverClosed=true;
+  const before=JSON.stringify(panel),threeD=P.render(panel,byId,P.fit(panel,900,700,'3d'));
+  assert.equal((threeD.match(/class="panel-accessory-depth"/g)||[]).length,3);
+  assert.match(threeD,/class="panel-cover-edge" d="M553 43v714M577 43v714"/);
+  assert.match(threeD,/class="panel-cover-edge" d="M163 73h274M163 97h274"/);
+  const flat=P.render(panel,byId,P.fit(panel,900,700,'plate'));
+  assert.doesNotMatch(flat,/class="panel-accessory-depth"/);
+  assert.equal(JSON.stringify(panel),before);
+});
