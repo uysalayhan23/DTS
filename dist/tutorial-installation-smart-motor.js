@@ -1322,5 +1322,17 @@ for(const card of [
  l.practiceGuide={...l.practiceGuide,steps:l.beginnerSteps.slice(),observations:['Sanal hareket yok: D2 0.','Sanal hareket var: D2 1.','Besleme veya OUT kopuksa okuma geçersiz.'],method:'virtual-circuit-check',canonicalGraphUnchanged:false,physicalTestAccepted:false,pedagogicalAcceptance:false};
  l.pedagogyReview={...l.pedagogyReview,physicalAcceptance:false,windowsVisualAcceptance:false};l.meb={...l.meb,appLearningGoal:l.learningGoal};
 }
+{
+ const l=L.byId['sensor-analog-apps-outline-143'],src=L.byId['sensor-analog-apps-outline-137'];
+ if(!l||l.kind!=='quiz'||!l.project.referenceOnly||l.project.wires.length||!src||src.kind!=='wiring')throw Error('LDR 143 dersinin tabanı değişti');
+ const p=JSON.parse(JSON.stringify(src.project));p.projectId='tutorial-session-source-sensor-analog-apps-outline-143';p.name='Öğretici · LDR foto direnç';p.tutorialLesson.id=l.id;p.tutorialLesson.level=143;
+ l.kind='wiring';l.project=p;l.steps=JSON.parse(JSON.stringify(src.steps));l.powerSteps=JSON.parse(JSON.stringify(src.powerSteps));l.materials=JSON.parse(JSON.stringify(src.materials));
+ l.summary=l.learningGoal='LDR ışık-direnci ilişkisi ve kontrol edilen yük yolunu gözlemle.';
+ l.explanation='24 V sanal devrede GL5528 LDR ile R1 ışığa duyarlı bir algılama kolu oluşturur. LDR üzerine düşen ışık arttığında direnci genellikle azalır. Karşılaştırıcı ve MOSFET, H1 lambasının ayrı akım yolunu kontrol eder; bu sanal modelde lamba karanlıkta yanar. LDR kendi gerilimini üretmez. Gösterilen lüks değerleri gerçek bir kalibrasyon değildir.';
+ l.beginnerSteps=['Tahmin et: ışık 1 lux değerinden 1000 lux değerine çıkarsa LDR direnci ve H1 nasıl değişir?','Kanıt topla: iki sanal ışık değerinde H1 durumunu karşılaştır, ardından güç kaynağını kapatıp tekrar gözlemle.','Neden-sonuç kur: LDR direnci algılama kolunu değiştirir, karşılaştırıcı ve MOSFET ayrı yük yolunu kumanda eder.','Öz değerlendirme: H1 sönükse bunun aydınlıktan mı besleme eksikliğinden mi kaynaklandığını nasıl ayırt edersin?'];
+ l.quiz={question:'Bu sanal devrede LDR üzerindeki ışık arttığında hangi değişim beklenir?',options:['LDR direnci azalır ve H1 söner.','LDR kendi başına 24 V üretir.','Besleme kapalıyken H1 yanar.'],answer:0,why:'Bu eğitim devresi karanlıkta H1’i çalıştıracak şekilde düzenlenmiştir.'};
+ l.safety='Yalnız sanal DC eğitim devresi; gerçek cihaz kurulumu ve kalibrasyonu yetkili öğretmen tarafından doğrulanmalıdır.';
+ l.practiceGuide={...src.practiceGuide,steps:l.beginnerSteps.slice(),canonicalGraphUnchanged:false,physicalTestAccepted:false,pedagogicalAcceptance:false};l.pedagogyReview={...l.pedagogyReview,physicalAcceptance:false,windowsVisualAcceptance:false};l.meb={...l.meb,appLearningGoal:l.learningGoal};
+}
 L._smartMotorReference=true;
 })(typeof window==='undefined'?globalThis:window);

@@ -173,7 +173,7 @@
     if(id==='sensor-analog-apps-src-02')return 'ptc-lamp';
     if(id==='sensor-analog-apps-outline-032')return 'ptc-dual';
     if(['sensor-analog-apps-src-01','sensor-analog-apps-outline-031','sensor-analog-apps-outline-085'].includes(id))return 'ntc-lamp';
-    return ["sensor-analog-apps-src-10","sensor-analog-apps-outline-050","sensor-analog-apps-outline-051","sensor-analog-apps-outline-137"].includes(id)?'dark':["sensor-analog-apps-src-11","sensor-analog-apps-outline-052"].includes(id)?'dim':["opamp-apps-src-07","sensor-analog-apps-outline-054"].includes(id)?'compare':null;
+    return ["sensor-analog-apps-src-10","sensor-analog-apps-outline-050","sensor-analog-apps-outline-051","sensor-analog-apps-outline-137","sensor-analog-apps-outline-143"].includes(id)?'dark':["sensor-analog-apps-src-11","sensor-analog-apps-outline-052"].includes(id)?'dim':["opamp-apps-src-07","sensor-analog-apps-outline-054"].includes(id)?'compare':null;
   };
   function ldrWiring(project,from,to,ignoreWireId,byId){
     const mode=ldrMode(project);if(!mode)return true;
