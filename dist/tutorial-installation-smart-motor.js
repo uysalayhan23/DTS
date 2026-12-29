@@ -1198,5 +1198,21 @@ for(const card of [
   l.pedagogyReview={...l.pedagogyReview,physicalAcceptance:false,windowsVisualAcceptance:false};
  }
 }
+{
+ const cards=[
+ [133,'Kızılötesi cisim algılayıcı, modele göre cisimden yansıyan ışığı veya kesilen ışık yolunu değerlendirir. Yüzey, hizalama ve ortam ışığı algılamayı etkileyebilir. Dijital eşik çıkışı doğrudan mesafe değeri değildir. Karttaki üç sensör, farklı algılama ilkelerini karşılaştırmak içindir; bağlı IR devresi ve canlı ölçüm yoktur.','Opak cisim ışık yolunu keserse ne değişebilir?','Alıcıya ulaşan ışık değişebilir.'],
+ [134,'Oluklu optik algılayıcıda verici ve alıcı oluğun karşılıklı yanlarındadır. Delikli disk ışık yolunu sırayla açıp kapatır ve uygun elektronik devreyle darbeler oluşur. Hız için darbe sayısı, süre ve tur başına darbe sayısı gerekir. İdeal örnekte 20 darbe/tur ve saniyede 40 darbe, 2 tur/s yani 120 dev/dak eder. Bu karttaki optik sensör yalnız kavramsal örnektir; oluklu modül, disk ve canlı hız ölçümü yoktur.','20 darbe/tur ve saniyede 40 darbe kaç dev/dak eder?','120 dev/dak.'],
+ [135,'HC-SR501 pasif kızılötesi (PIR) hareket algılayıcı örneğidir. Ortamdaki kızılötesi ışınım dağılımındaki değişim uygun koşullarda çıkışı tetikleyebilir. Sabit bir insanı her durumda algıladığı veya kesin uzaklık ölçtüğü söylenemez. Besleme aralığı, çıkış seviyesi, gecikme ve hassasiyet kullanılan modülün belgesine göre doğrulanır. Karttaki optik malzeme HC-SR501 modeli değildir; bağlı PIR devresi veya canlı ölçüm yoktur.','PIR algılayıcı hangi değişime tepki verebilir?','Görüş alanındaki kızılötesi ışınım dağılımının değişimine.']
+ ];
+ for(const [n,body,question,answer] of cards){
+  const l=L.byId['sensor-analog-apps-outline-'+n];
+  if(!l||l.kind!=='quiz'||!l.project?.referenceOnly||l.project.wires.length)throw Error('Sensör dersinin bağlantısız kartı değişti: '+n);
+  l.explanation=body;
+  l.beginnerSteps=['Tahmin et: '+question,'Kanıt topla: kartta gerçek sensör modeli ve bağlı ölçüm devresi olup olmadığını kontrol et; açıklamadaki örneği incele.','Neden-sonuç kur: fiziksel değişim ile çıkış bilgisinin nasıl ilişkili olduğunu kendi cümlenle açıkla.','Öz değerlendirme: Bu kartta canlı ölçüm yapıldığını söyleyebilir misin? Gerçek ürünün sınırlarını nereden doğrularsın?'];
+  l.quiz={question,options:[answer,'Her durumda kesin mesafe ölçülür.','Besleme ve ürün bilgisi hiçbir zaman gerekli değildir.'],answer:0,why:body};
+  l.practiceGuide={...l.practiceGuide,steps:l.beginnerSteps.slice(),physicalTestAccepted:false,pedagogicalAcceptance:false};
+  l.pedagogyReview={...l.pedagogyReview,physicalAcceptance:false,windowsVisualAcceptance:false};
+ }
+}
 L._smartMotorReference=true;
 })(typeof window==='undefined'?globalThis:window);
