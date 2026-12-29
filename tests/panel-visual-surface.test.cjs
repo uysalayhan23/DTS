@@ -55,7 +55,7 @@ test('ray ve kanalın derinliği yalnız 3D görünümde çizilir, kapak yönün
   panel.ducts.push({id:'closed',x:160,y:70,width:30,length:280,vertical:false,coverClosed:true});
   panel.ducts[0].coverClosed=true;
   const before=JSON.stringify(panel),threeD=P.render(panel,byId,P.fit(panel,900,700,'3d'));
-  assert.equal((threeD.match(/class="panel-accessory-depth"/g)||[]).length,3);
+  assert.equal((threeD.match(/class="panel-accessory-depth(?: panel-duct-body)?"/g)||[]).length,3);
   assert.match(threeD,/class="panel-cover-edge" d="M553 43v714M577 43v714"/);
   assert.match(threeD,/class="panel-cover-edge" d="M163 73h274M163 97h274"/);
   const flat=P.render(panel,byId,P.fit(panel,900,700,'plate'));
@@ -71,5 +71,21 @@ test('kablo kanalı gri plastik, DIN rayı metal görünümünde çizilir',()=>{
   assert.match(svg,/<linearGradient id="panel-duct-cover"[^>]*><stop stop-color="#c0c1bf"/);
   assert.match(svg,/fill="url\(#panel-duct-cover\)"/);
   assert.match(svg,/fill="url\(#rail-metal\)"/);
+  assert.equal(JSON.stringify(panel),before);
+});
+
+
+test('kanal gövdesi ve kapağı 3D görünümde plakanın üstünde gösterilir',()=>{
+  const {panel,byId}=fixture();panel.ducts[0].coverClosed=true;
+  const before=JSON.stringify(panel),camera=P.fit(panel,900,700,'3d');
+  const base=P.matrix(panel,camera,'plate',20),top=P.matrix(panel,camera,'plate',60);
+  const matrix=m=>`matrix(${m.a} ${m.b} ${m.c} ${m.d} ${m.e} ${m.f})`;
+  assert.notDeepEqual(top,base);
+  const svg=P.render(panel,byId,camera);
+  assert.match(svg,/class="panel-accessory-depth panel-duct-body"/);
+  assert.match(svg,/class="panel-duct-side-slot"/);
+  assert.ok(svg.includes('transform="'+matrix(top)+'"><rect x="550" y="40"'));
+  const flat=P.render(panel,byId,P.fit(panel,900,700,'plate'));
+  assert.doesNotMatch(flat,/panel-duct-side-slot/);
   assert.equal(JSON.stringify(panel),before);
 });
