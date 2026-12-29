@@ -1256,5 +1256,22 @@ for(const card of [
  l.practiceGuide={...l.practiceGuide,steps:l.beginnerSteps.slice(),physicalTestAccepted:false,pedagogicalAcceptance:false};
  l.pedagogyReview={...l.pedagogyReview,physicalAcceptance:false,windowsVisualAcceptance:false};
 }
+{
+ const l=L.byId['sensor-analog-apps-outline-138'],source=L.byId['sensor-analog-apps-outline-139'];
+ if(!l||l.kind!=='wiring'||l.project.wires.length!==7||!source||source.project.wires.length!==5)throw Error('Kimyasal sensör devresi tabanı değişti');
+ const p=JSON.parse(JSON.stringify(source.project));p.projectId='tutorial-session-source-sensor-analog-apps-outline-138';p.name='Öğretici · Kimyasal sensör';p.tutorialLesson.id=l.id;p.tutorialLesson.level=138;
+ const gas=p.components.find(c=>c.id==='co');gas.id='gas';gas.typeId='arduino-mq2';gas.label='MQ-2 · sanal gaz örneği';delete gas.coVirtualPpm;gas.gasStimulus=0;gas.tutorialGasModel='relative-ratio-v1';
+ for(const w of p.wires){w.id=w.id.replace('co139','gas138');for(const e of [w.from,w.to])if(e.c==='co'){e.c='gas';if(e.p==='V0')e.p='AO'}w.tutorialHint=w.from.c+'/'+w.from.p+' → '+w.to.c+'/'+w.to.p}
+ p.wires[4].tutorialWhy='Analog çıkış UNO A0 girişine ulaşır.';
+ l.project=p;l.steps=p.wires.map(w=>({from:{...w.from},to:{...w.to},hint:w.tutorialHint,why:w.tutorialWhy,color:w.color,role:w.role,size:w.size}));l.powerSteps=['Sanal 5 V besleme ve ortak dönüşü kontrol et.'];
+ l.materials=[{componentId:'ps',typeId:'arduino-bench-supply',label:'Sanal 5 V kaynak',why:'Sensör ve UNO beslemesini sağlar.'},{componentId:'board',typeId:'arduino-uno',label:'Arduino UNO',why:'Analog gerilimi sayısal değere dönüştürür.'},{componentId:'gas',typeId:'arduino-mq2',label:'MQ-2 · sanal gaz örneği',why:'Temsili kimyasal etkiyi analog sinyale dönüştürür.'}];
+ l.summary=l.learningGoal='Kimyasal etki ile sanal analog çıkış ve ADC arasındaki ilişkiyi açıkla.';
+ l.explanation='Bu sanal devrede 5 V kaynak UNO ve MQ-2 örneğini besler; VCC ve GND ortak besleme, AO ise UNO A0 analog girişidir. Sensördeki 0–100 değeri birimsiz sanal uyarandır, ppm değildir. İdeal modelde uyarı artarken oran 4’ten 0,25’e iner ve AO gerilimi 1 V’tan 4 V’a yükselir. Bunlar üretici kalibrasyonu veya gerçek gaz konsantrasyonu değildir. Gerçek MQ-2 farklı gazlara duyarlı olabilir; seçicilik, ısınma, ortam ve kalibrasyon sonuca etki eder. Bu devre güvenlik alarmı değildir.';
+ l.beginnerSteps=['Tahmin et: sanal uyarı 0’dan 100’e çıkarsa AO gerilimi ve UNO ADC değeri nasıl değişir?','Kanıt topla: simülasyonda 0, 50 ve 100 sanal uyarı değerlerinde ADC sonucunu karşılaştır; AO veya GND bağlantısını ayırıp geçerli ölçümü kontrol et.','Neden-sonuç kur: sensörün temsili oranı değişince AO gerilimi değişir; A0 değeri besleme ve ortak dönüş tamamlandığında hesaplanır.','Öz değerlendirme: Birimsiz sanal uyarıyı ppm veya gerçek gaz güvenliği sonucu sayabilir misin?'];
+ l.quiz={question:'Sanal uyarı 100 doğrudan 100 ppm gaz anlamına gelir mi?',options:['Hayır, burada birimsiz sanal örnektir.','Evet, her gaz için 100 ppm’dir.','Güvenli ortam garantisidir.'],answer:0,why:'Bu model kalibre edilmiş gaz yoğunluğu veya güvenlik alarmı değildir.'};
+ l.safety='Yalnız sanal inceleme. Gerçek gazla deney yapma; gaz güvenliği için uygun sertifikalı cihaz ve yetkili uzman gerekir.';
+ l.practiceGuide={...l.practiceGuide,steps:l.beginnerSteps.slice(),observations:['0 sanal uyarı: AO 1 V, ADC yaklaşık 205.','100 sanal uyarı: AO 4 V, ADC yaklaşık 818.','Kopuk AO veya ortak dönüş geçerli ölçüm değildir.'],canonicalGraphUnchanged:false,physicalTestAccepted:false,pedagogicalAcceptance:false};
+ l.pedagogyReview={...l.pedagogyReview,physicalAcceptance:false,windowsVisualAcceptance:false};l.meb={...l.meb,appLearningGoal:l.learningGoal};
+}
 L._smartMotorReference=true;
 })(typeof window==='undefined'?globalThis:window);
