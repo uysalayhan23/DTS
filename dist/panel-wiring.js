@@ -164,6 +164,24 @@
     for(let i=1;i<points.length-1;i++){const a=points[i-1],b=points[i],c=points[i+1],l=Math.hypot(b.x-a.x,b.y-a.y),n=Math.hypot(c.x-b.x,c.y-b.y);if(!l||!n){d+=` L${b.x} ${b.y}`;continue}const r=Math.min(radius,l/2,n/2);d+=` L${b.x+(a.x-b.x)*r/l} ${b.y+(a.y-b.y)*r/l} Q${b.x} ${b.y} ${b.x+(c.x-b.x)*r/n} ${b.y+(c.y-b.y)*r/n}`}
     return d+` L${points.at(-1).x} ${points.at(-1).y}`;
   }
+  // Keep a label on its own wire using a normalized distance along its route.
+  function labelPoint(points,fraction){
+    if(!Array.isArray(points)||!points.length)return null;
+    const lens=points.slice(1).map((p,i)=>Math.hypot(p.x-points[i].x,p.y-points[i].y)),total=lens.reduce((a,b)=>a+b,0);
+    if(total<=1e-9)return {...points[0],fraction:0};
+    if(!Number.isFinite(fraction)){let i=0;for(let k=1;k<lens.length;k++)if(lens[k]>lens[i])i=k;fraction=(lens.slice(0,i).reduce((a,b)=>a+b,0)+lens[i]/2)/total}
+    fraction=Math.max(0,Math.min(1,fraction));let remain=total*fraction;
+    for(let i=0;i<lens.length;i++){const len=lens[i];if(!len)continue;if(remain<=len||i===lens.length-1){const t=Math.max(0,Math.min(1,remain/len));return {x:points[i].x+(points[i+1].x-points[i].x)*t,y:points[i].y+(points[i+1].y-points[i].y)*t,fraction}}remain-=len}
+    return {...points.at(-1),fraction};
+  }
+  function labelFraction(points,q){
+    if(!Array.isArray(points)||points.length<2||!q)return null;
+    const hit=Layout.nearest(points,q);if(!hit)return null;
+    const lens=points.slice(1).map((p,i)=>Math.hypot(p.x-points[i].x,p.y-points[i].y)),total=lens.reduce((a,b)=>a+b,0);
+    if(total<=1e-9)return null;
+    const a=points[hit.segment],walk=lens.slice(0,hit.segment).reduce((v,n)=>v+n,0)+Math.hypot(hit.point.x-a.x,hit.point.y-a.y);
+    return Math.max(0,Math.min(1,walk/total));
+  }
   // Join the two projected hinge leads with a smooth, size-aware service loop.
   // Tangents follow the existing wire routes, so endpoints and saved geometry stay fixed.
   function hingeCurve(first,second,scale=1){
@@ -195,14 +213,15 @@
     for(const w of wireOrder){
       const route=routes(p,byId,w);
       for(const s of route)if(s.surface===layer&&visible(s.surface)){art+=path(rounded(s.points.map(q=>position(q,s.surface)),5*camera.scale),w,'',s.surface);
-        const projected=s.points.map(q=>position(q,s.surface));let best=null;
-        for(let k=1;k<projected.length;k++){const a=projected[k-1],b=projected[k],len=Math.hypot(b.x-a.x,b.y-a.y);if(!best||len>best.len)best={x:(a.x+b.x)/2,y:(a.y+b.y)/2,len}}
-        if(best)art+=`<text class="panel-wire-number" x="${best.x}" y="${best.y-5}" text-anchor="middle" font-size="${Math.max(10,10*camera.scale)}" pointer-events="none">${Layout.label(w,p.wires.indexOf(w))}</text>`;
+        const marker=labelPoint(s.flat,w.labelPositions?.[s.surface]);
+        if(marker){const q=position(marker,s.surface),number=Layout.label(w,p.wires.indexOf(w)),font=Math.max(7,Math.min(8.5,8*camera.scale)),width=Math.max(24,number.length*font*.67+8),height=18;
+          art+=`<g data-panel-wire-label="${esc(w.id)}" data-label-surface="${s.surface}" class="panel-wire-label" role="button" aria-label="${esc(number)} etiketini kablo üzerinde taşı"><title>${esc(number)} · etiketi kablo boyunca sürükle</title><rect x="${q.x-width/2}" y="${q.y-height}" width="${width}" height="${height}" fill="transparent" pointer-events="all"/><text class="panel-wire-number" x="${q.x}" y="${q.y-3}" text-anchor="middle" font-size="${font}" pointer-events="none">${esc(number)}</text></g>`;
+        }
         if(selection.has(w.id)){const accessory=p.ducts.find(d=>d.id===w.accessoryId),points=(accessory?accessoryPoints(accessory):(w.points||[])).filter(q=>q.surface===layer);const handles=points.length?points:s.flat.slice(1,-1);handles.forEach((q,index)=>{const a=position(q,layer);art+=`<circle data-wire-handle="${esc(w.id)}" data-handle-index="${index}" data-handle-surface="${layer}" data-handle-auto="${!points.length}" cx="${a.x}" cy="${a.y}" r="5" fill="#fff" stroke="#0079c9" stroke-width="2" style="cursor:move"/>`})}}
       if(route.length===2&&camera.view===layer){
         const first=route[0].surface===layer,s=first?route[0]:route[1],q=position(first?s.points.at(-1):s.points[0],layer),r=first?w.to:w.from,i=p.items.find(i=>i.id===r.c),t=endpoint(p,byId,r);
         const label=Layout.label(w,p.wires.indexOf(w))+' ↪ '+(layer==='plate'?'Kapak':'Pano içi')+' · '+(i?.ref||'')+':'+(t?.label||'');
-        const size=Math.max(9,Math.min(12,9*camera.scale)),width=Math.max(70,Math.ceil(label.length*size*.6)+20),height=size+8,x=q.x+9,y=q.y-height-5;
+        const size=Math.max(7.5,Math.min(9,8*camera.scale)),width=Math.max(70,Math.ceil(label.length*size*.6)+20),height=size+8,x=q.x+9,y=q.y-height-5;
         art+=`<g class="panel-wire-continuation" data-continuation-wire="${esc(w.id)}" pointer-events="none"><title>${esc(label)}</title><path d="M${q.x} ${q.y}L${x} ${y+height}" fill="none" stroke="#526f7b" stroke-width="1"/><rect x="${x}" y="${y}" width="${width}" height="${height}" rx="4" fill="#f8fbfb" fill-opacity=".96" stroke="#9baeb5" stroke-width=".8"/><circle cx="${x+7}" cy="${y+height/2}" r="3" fill="${esc(w.color)}" stroke="#65747a" stroke-width=".6"/><text x="${x+14}" y="${y+height/2+size*.34}" font-size="${size}">${esc(label)}</text></g>`;
       }
       if(route.length===2&&layer==='door'&&camera.view==='3d'&&p.doorAngle>=12){
@@ -221,5 +240,5 @@
     if(draft){const a=endpoint(p,byId,draft.from);if(a&&a.surface===layer){const points=[a,{...a,x:a.x+a.v.x*12,y:a.y+a.v.y*12},...(draft.points||[]).filter(q=>q.surface===layer),...(draft.mouse?.surface===layer?[draft.mouse]:[])];art+=`<path class="panel-wire-draft" d="${rounded(points.map(q=>position(q,layer)))}" fill="none" stroke="${esc(draft.color)}" stroke-width="${Math.max(1.5,2.5*camera.scale)}" stroke-dasharray="7 4" pointer-events="none"/>`}}
     return art;
   }
-  const api={accessoryPoints,panelDefinition,panelDefinitions,ports,endpoint,canThreadThroughAccessory,normalize,synchronize,connect,recolor,setSize,remove,routes,nearestSegment,moveSegment,rounded,hingeCurve,render,same,surface};if(typeof module==='object'&&module.exports)module.exports=api;else root.DTSPanelWiring=api;
+  const api={accessoryPoints,panelDefinition,panelDefinitions,ports,endpoint,canThreadThroughAccessory,normalize,synchronize,connect,recolor,setSize,remove,routes,nearestSegment,moveSegment,rounded,labelPoint,labelFraction,hingeCurve,render,same,surface};if(typeof module==='object'&&module.exports)module.exports=api;else root.DTSPanelWiring=api;
 })(typeof window==='undefined'?globalThis:window);

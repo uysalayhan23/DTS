@@ -82,16 +82,33 @@ function updateWizard(){
 function openConnectionWizard(){if(devices.length<2){status.textContent='Bağlantı sihirbazı için önce en az iki cihaz ekle.';return}connecting=false;connectFrom=null;root.querySelector('[data-network-connect]')?.setAttribute('aria-pressed','false');const dialog=root.querySelector('#networkConnectionWizard');dialog.hidden=false;updateWizard();root.querySelector('[data-wizard-from]').focus()}
 function createWizardLink(){updateWizard();const a=devices.find(d=>d.id===root.querySelector('[data-wizard-from]').value),b=devices.find(d=>d.id===root.querySelector('[data-wizard-to]').value);if(!a||!b||root.querySelector('[data-wizard-create]').disabled)return;const pa=root.querySelector('[data-wizard-port-a]').value,pb=root.querySelector('[data-wizard-port-b]').value,link=wizardLink(a,b,pa,pb);link.cableType=root.querySelector('[data-wizard-cable]').value;const before=historySnapshot();links.push(link);normalizeLinkMetadata();pushUndo(before);root.querySelector('#networkConnectionWizard').hidden=true;status.textContent=a.name+' '+pa+' ↔ '+b.name+' '+pb+' bağlantısı '+link.cableType+' ile eklendi.';render()}
 function numberLinks(){const owner={wireNumberSequence};Layout.ensure(links,owner);wireNumberSequence=owner.wireNumberSequence}
+function initializeCableAnchors(l,a,b){
+ if(!Array.isArray(l.routePoints)||!l.routePoints.length||!a||!b)return;
+ const valid=p=>p&&Number.isFinite(p.x)&&Number.isFinite(p.y);
+ if(!valid(l.routeStart))l.routeStart={x:a.x+62,y:a.y+52};
+ if(!valid(l.routeEnd))l.routeEnd={x:b.x+62,y:b.y+52};
+}
 function netRoute(l,a,b){
  const start={x:a.x+62,y:a.y+52},end={x:b.x+62,y:b.y+52};
  if(Array.isArray(l.routePoints)&&l.routePoints.length){
    const points=l.routePoints.filter(p=>Number.isFinite(p.x)&&Number.isFinite(p.y)).map(p=>({x:p.x,y:p.y}));
    if(points.length){
-     const first=points[0],last=points.at(-1),oldStart=l.routeStart||start,oldEnd=l.routeEnd||end;
-     const pre=[],post=[];
-     if(start.x!==first.x&&start.y!==first.y)pre.push(Math.abs(oldStart.x-first.x)<1?{x:start.x,y:first.y}:{x:first.x,y:start.y});
-     if(end.x!==last.x&&end.y!==last.y)post.push(Math.abs(oldEnd.x-last.x)<1?{x:end.x,y:last.y}:{x:last.x,y:end.y});
-     return [start,...pre,...points,...post,end];
+     const oldStart=l.routeStart||start,oldEnd=l.routeEnd||end;
+     const source=[oldStart,...points,oldEnd],da={x:start.x-oldStart.x,y:start.y-oldStart.y},db={x:end.x-oldEnd.x,y:end.y-oldEnd.y};
+     // Preserve the manually shaped route while its ends follow their devices.
+     // The two halves translate with their respective endpoints. Only the
+     // middle transition stretches, and orthogonal corners are reconstructed.
+     const midpoint=(source.length-1)/2;
+     const moved=source.map((p,i)=>{const t=i<midpoint?0:i>midpoint?1:.5;return {x:p.x+da.x*(1-t)+db.x*t,y:p.y+da.y*(1-t)+db.y*t}});
+     moved[0]=start;moved[moved.length-1]=end;
+     const result=[moved[0]];
+     for(let i=1;i<moved.length;i++){
+       const a=moved[i-1],b=moved[i],oldA=source[i-1],oldB=source[i];
+       if(Math.abs(a.x-b.x)>1e-6&&Math.abs(a.y-b.y)>1e-6)
+         result.push(Math.abs(oldA.y-oldB.y)<1?{x:b.x,y:a.y}:{x:a.x,y:b.y});
+       result.push(b);
+     }
+     return result.filter((p,i)=>!i||Math.abs(p.x-result[i-1].x)>1e-6||Math.abs(p.y-result[i-1].y)>1e-6);
    }
  }
  const dx=end.x-start.x,dy=end.y-start.y;
@@ -108,7 +125,7 @@ function netLabelPoint(points){
 function netPointer(e){const p=canvas.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(canvas.getScreenCTM().inverse())}
 function normalizeLinkMetadata(){
  numberLinks();
- links.forEach(l=>{const a=devices.find(d=>d.id===l.a),b=devices.find(d=>d.id===l.b);if(!l.aPort)l.aPort=nextFreePort(l.a,l.b);if(!l.bPort)l.bPort=nextFreePort(l.b,l.a);for(const [side,d] of [['a',a],['b',b]])if(d?.kind==='switch'){if(!l[side+'Mode'])l[side+'Mode']=d.vlanMode==='trunk'?'trunk':'access';if(!l[side+'Vlan'])l[side+'Vlan']=String(d.vlanId||'10');if(!l[side+'AllowedVlans'])l[side+'AllowedVlans']=[d.managementVlan||'1',d.vlanId||'10'].filter((v,i,a)=>a.indexOf(v)===i).join(',')}});
+ links.forEach(l=>{const a=devices.find(d=>d.id===l.a),b=devices.find(d=>d.id===l.b);initializeCableAnchors(l,a,b);if(!l.aPort)l.aPort=nextFreePort(l.a,l.b);if(!l.bPort)l.bPort=nextFreePort(l.b,l.a);for(const [side,d] of [['a',a],['b',b]])if(d?.kind==='switch'){if(!l[side+'Mode'])l[side+'Mode']=d.vlanMode==='trunk'?'trunk':'access';if(!l[side+'Vlan'])l[side+'Vlan']=String(d.vlanId||'10');if(!l[side+'AllowedVlans'])l[side+'AllowedVlans']=[d.managementVlan||'1',d.vlanId||'10'].filter((v,i,a)=>a.indexOf(v)===i).join(',')}});
 }
 function linkEndpointLabel(l,side,d){const p=l[side+'Port']||'Port';if(d?.kind!=='switch')return p;return l[side+'Mode']==='trunk'?p+' · Trunk '+(l[side+'AllowedVlans']||'—'):p+' · Access VLAN '+(l[side+'Vlan']||d.vlanId||'1')}
 function parseVlanSet(value){const parts=String(value||'').split(',').map(v=>v.trim()),values=parts.map(Number);return {values,valid:parts.length>0&&parts.every(v=>/^\d+$/.test(v))&&values.every(v=>Number.isInteger(v)&&v>=1&&v<=4094)&&new Set(values).size===values.length}}

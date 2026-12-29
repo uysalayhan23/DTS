@@ -98,3 +98,14 @@ test('geçiş işareti kablo rengini gösterir ve sürükleme alanlarını engel
  }
  assert.equal(JSON.stringify(p),before);
 });
+test('kablo etiketi güzergâh boyunca kalır ve yüzeylere ayrı konum kaydedilir',()=>{
+ const {p,byId}=fixture(),w=p.wires[1];w.labelPositions={plate:.2,door:.8};
+ const before=JSON.stringify(p),routes=W.routes(p,byId,w);
+ for(const r of routes){
+  const start=W.labelPoint(r.flat,w.labelPositions[r.surface]);
+  assert.ok(Math.abs(W.labelFraction(r.flat,start)-w.labelPositions[r.surface])<1e-8);
+  const svg=W.render(p,byId,P.fit(p,900,700,r.surface),{matrix:P.matrix,project:P.project},new Set(),null,r.surface);
+  assert.match(svg,/data-panel-wire-label="cross-wire"/);assert.match(svg,/font-size="7(?:\.\d+)?"/);
+ }
+ assert.equal(JSON.stringify(p),before);
+});

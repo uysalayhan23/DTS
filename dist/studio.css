@@ -1476,7 +1476,7 @@ body.dts-full-mode .wire-settings,body.dts-sim-focus .wire-settings{display:bloc
 .panel-wire-hit,.net-link-hit{cursor:grab;touch-action:none}
 .net-link-hit{fill:none;stroke:transparent;stroke-width:20;pointer-events:stroke}
 .wire-dragging,.wire-dragging .net-link-hit{cursor:grabbing}
-.panel-wire-number{fill:#153e5a;stroke:#f5fbff;stroke-width:3;paint-order:stroke;font-family:Arial,sans-serif;font-weight:700}
+.panel-wire-number{fill:#153e5a;stroke:#f5fbff;stroke-width:2;paint-order:stroke;font-family:Arial,sans-serif;font-weight:700}.panel-wire-label{cursor:grab;touch-action:none}.panel-wire-label:active{cursor:grabbing}
 .net-wire-number .net-link-label rect{fill:#173e5a;stroke:#fff}
 .net-wire-number .net-link-label text{fill:#fff;font-weight:700}
 

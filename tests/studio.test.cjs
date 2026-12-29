@@ -101,3 +101,21 @@ test('circuit edits auto-save the browser draft and tab close warns while the fi
   const flushed=JSON.parse(a.storage.get('ods-project'));assert.equal(flushed.components.length,before+1);
   a.window.DTSStudio.markClean();assert.equal(a.window.emit('beforeunload').defaultPrevented,undefined);
 });
+
+test('pano kablo numarası sürüklenir, kablo uçları korunur ve konum kaydedilir',()=>{
+  const p=example('panel'),a1=p.panel.items.find(x=>x.typeId==='mcb-3p'),b1=p.panel.items.find(x=>x.typeId==='mcb-1p');
+  p.panel.wires=[{id:'label-wire',wireNumber:12,from:{c:a1.id,p:'1'},to:{c:b1.id,p:'2'},color:'#e53935',role:'CONTROL',size:'1,5 mm²',points:[]}];
+  const a=createApp({project:p}),E=a.window.DTSEditor,W=a.window.DTSPanelWiring;
+  a.$('[data-panel-view="plate"]').click();
+  const before=plain(a.save().panel.wires[0]),route=W.routes(E.getProject().panel,E.byId,E.getProject().panel.wires[0])[0];
+  const origin=W.labelPoint(route.flat),target=W.labelPoint(route.flat,.17);
+  const m=P.matrix(E.getProject().panel,a.window.DTSPanelEditor.camera,'plate',20),q=P.project(m,origin.x,origin.y),dest=P.project(m,target.x,target.y);
+  const label=a.$('[data-panel-wire-label="label-wire"]');assert.ok(label);
+  label.emit('pointerdown',{clientX:q.x,clientY:q.y-3});a.window.emit('pointermove',{clientX:dest.x,clientY:dest.y-3});a.window.emit('pointerup',{button:0,clientX:dest.x,clientY:dest.y-3});
+  const after=plain(a.save().panel.wires[0]);assert.ok(Number.isFinite(after.labelPositions.plate));
+  assert.notEqual(after.labelPositions.plate,origin.fraction);
+  assert.deepEqual(after.from,before.from);assert.deepEqual(after.to,before.to);assert.deepEqual(after.points,before.points);assert.equal(after.color,before.color);
+  const saved=plain(a.save());a.$('#undoBtn').click();assert.equal(a.save().panel.wires[0].labelPositions,undefined);
+  a.$('#redoBtn').click();assert.equal(a.save().panel.wires[0].labelPositions.plate,after.labelPositions.plate);
+  a.window.DTSStudio.load(saved);assert.equal(a.save().panel.wires[0].labelPositions.plate,after.labelPositions.plate);
+});

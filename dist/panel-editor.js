@@ -201,6 +201,23 @@ viewport.addEventListener('wheel',e=>{e.preventDefault();if(!drag)zoomTo(camera.
     if(!active()||drag||![0,2].includes(e.button))return;e.preventDefault();viewport.focus({preventScroll:true});
     if(e.button===2&&e.target.closest('[data-panel-id],[data-panel-terminal]'))return;
     if(e.button===2){const before={...camera},wireId=e.target.closest('[data-panel-wire]')?.dataset.panelWire;let moved=false;viewport.classList.add('panning');start(e,ev=>{moved=moved||Math.hypot(ev.clientX-e.clientX,ev.clientY-e.clientY)>3;camera={...before,x:before.x+ev.clientX-e.clientX,y:before.y+ev.clientY-e.clientY};render(false)},cancel=>{if(cancel){camera=before;render(false)}else if(!moved&&wireId){selected=new Set([wireId]);render();$('#propertiesPanel').classList.add('open')}});return}
+    const label=e.target.closest('[data-panel-wire-label]');if(label&&!draft){
+      const id=label.dataset.panelWireLabel,surface=label.dataset.labelSurface,original=copy(panel()),wire=original.wires.find(w=>w.id===id);
+      if(!wire)return;selected=new Set([id]);
+      if(!editable()){render();return}
+      const route=W.routes(original,E.byId,wire).find(r=>r.surface===surface),m=P.matrix(original,camera,surface,20),a=point(e),startPoint=P.unproject(m,a.x,a.y),anchor=route&&W.labelPoint(route.flat,wire.labelPositions?.[surface]);
+      if(!startPoint||!anchor){render();return}
+      let candidate=null,moved=false;
+      start(e,ev=>{
+        if(!moved&&Math.hypot(ev.clientX-e.clientX,ev.clientY-e.clientY)<4)return;
+        const screen=point(ev),q=P.unproject(m,screen.x,screen.y);if(!q)return;
+        const fraction=W.labelFraction(route.flat,{x:anchor.x+q.x-startPoint.x,y:anchor.y+q.y-startPoint.y});if(fraction===null)return;
+        candidate=copy(original);const w=candidate.wires.find(w=>w.id===id);w.labelPositions={...(w.labelPositions||{}),[surface]:fraction};moved=true;art.innerHTML=P.render(candidate,E.byId,camera,selected);
+      },cancel=>{
+        if(!cancel&&moved&&candidate){if(!E.snapshot())return;E.getProject().panel=candidate;E.changed();E.scheduleSave();E.toast('Kablo etiketi taşındı.')}
+        else{render();if(!cancel)$('#propertiesPanel').classList.add('open')}
+      });return
+    }
     const handle=e.target.closest('[data-wire-handle]');if(handle){
       if(!editable())return;const original=copy(panel()),id=handle.dataset.wireHandle,surface=handle.dataset.handleSurface,index=Number(handle.dataset.handleIndex),wire=original.wires.find(w=>w.id===id);
       if(wire.accessoryId){const accessory=original.ducts.find(d=>d.id===wire.accessoryId);if(accessory)wire.points=W.accessoryPoints(accessory);delete wire.accessoryId}if(handle.dataset.handleAuto==='true'){const route=W.routes(original,E.byId,wire).find(r=>r.surface===surface);wire.points=[...wire.points.filter(q=>q.surface!==surface),...route.flat.slice(1,-1).map(q=>({...q,surface}))]}
