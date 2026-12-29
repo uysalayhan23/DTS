@@ -1214,5 +1214,21 @@ for(const card of [
   l.pedagogyReview={...l.pedagogyReview,physicalAcceptance:false,windowsVisualAcceptance:false};
  }
 }
+{
+ const entries=[
+ [136,'Bazı alev sensörleri alevden yayılan belirli dalga boylarındaki ışınımı algılar. Güneş ışığı veya başka kaynaklar yanıltıcı olabilir; algılanan sinyal tek başına güvenilir yangın alarmı değildir. Karttaki endüktif, kapasitif ve optik elemanlar karşılaştırma içindir. Burada alev sensörü modeli, bağlı devre veya canlı ölçüm yoktur.','Bir ışık kaynağı alev sensörünü neden yanıltabilir?','Algılayıcının duyarlı olduğu ışınımı üretebilir.'],
+ [137,'LDR üzerine düşen ışık arttığında direnci genellikle azalır. LDR kendi başına gerilim üretmez; direncin gerilime dönüşmesi için uygun bir ölçüm devresi gerekir. Kartta GL5528 referansı bulunur, fakat bağlı devre ve canlı ölçüm yoktur. Gerçek direnç ve tepki süresi ışık koşulu ve ürün verisine bağlıdır.','Işık arttığında LDR direnci genellikle nasıl değişir?','Azalır.'],
+ [138,'Kimyasal sensörler bazı maddelerle etkileşimin oluşturduğu değişimi elektriksel bilgiye dönüştürebilir. Bu dersteki bağlı devre ise 24 V beslemeli endüktif PNP sensör, K1 rölesi ve H1 lambası içerir; kimyasal madde veya gaz ölçmez. BN ve BU besleme uçlarıdır, BK röle bobinini sürer, K1 NO kontağı ayrı lamba yolunu kumanda eder. Gaz türü, seçicilik, kalibrasyon ve güvenlik sınırları gerçek ürüne göre değerlendirilir.','Bu devreyle gaz yoğunluğu ölçülür mü?','Hayır, gösterilen sensör endüktiftir.']
+ ];
+ for(const [n,body,question,answer] of entries){
+  const l=L.byId['sensor-analog-apps-outline-'+n];
+  if(!l||!l.project||n===138&&(l.kind!=='wiring'||l.project.wires.length!==7)||n!==138&&(l.kind!=='quiz'||!l.project.referenceOnly||l.project.wires.length))throw Error('Sensör dersinin tabanı değişti: '+n);
+  l.explanation=body;
+  l.beginnerSteps=n===138?['Tahmin et: endüktif sensör gaz yerine hangi tür hedefe tepki verir?','Kanıt topla: BN, BU, BK uçlarını, K1 bobinini ve ayrı H1 yük yolunu incele. Devrede gaz sensörü olup olmadığını belirle.','Neden-sonuç kur: BK bobini sürer, K1 NO kontağı ayrı lamba yolunu açıp kapatır. Bu sonuç kimyasal ölçüm değildir.','Öz değerlendirme: Lambanın yanması gaz yoğunluğunu kanıtlar mı? Neden?']:['Tahmin et: '+question,'Kanıt topla: karttaki malzemeleri ve bağlantı olup olmadığını incele; bu gözlemle gerçek ölçümü ayır.','Neden-sonuç kur: fiziksel etki ile sensörün elektriksel tepkisini kendi cümlenle açıkla.','Öz değerlendirme: Bu kartta canlı ölçüm yaptın mı? Gerçek cihazın sınırlarını nereden doğrularsın?'];
+  l.quiz={question,options:[answer,'Her zaman kesin gaz yoğunluğu ve güvenlik sonucu verir.','Besleme ve gerçek ürün özellikleri hiçbir zaman önemli değildir.'],answer:0,why:body};
+  l.practiceGuide={...l.practiceGuide,steps:l.beginnerSteps.slice(),physicalTestAccepted:false,pedagogicalAcceptance:false};
+  l.pedagogyReview={...l.pedagogyReview,physicalAcceptance:false,windowsVisualAcceptance:false};
+ }
+}
 L._smartMotorReference=true;
 })(typeof window==='undefined'?globalThis:window);
