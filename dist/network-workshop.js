@@ -150,7 +150,7 @@ function renderCableProperties(index){
  const l=links[index];if(!l){props.innerHTML='<div class="network-empty"><b>Kablo bulunamadı</b></div>';return}
  const a=devices.find(d=>d.id===l.a),b=devices.find(d=>d.id===l.b);if(!a||!b)return;
  const portField=(side,d)=>{const key=side+'Port',opts=portChoices(d),current=l[key]||opts[0];if(!opts.includes(current))opts.unshift(current);return '<label>'+esc(d.name)+' · Port<select data-link-field="'+key+'">'+opts.map(p=>'<option value="'+esc(p)+'" '+(p===current?'selected':'')+'>'+esc(p)+'</option>').join('')+'</select></label>'};
- const vlanField=(side,d)=>{if(d.kind!=='switch')return '';const mode=l[side+'Mode']||'access';return '<label>'+esc(d.name)+' · Port VLAN modu<select data-link-field="'+side+'Mode"><option value="access" '+(mode==='access'?'selected':'')+'>Access · tek VLAN</option><option value="trunk" '+(mode==='trunk'?'selected':'')+'>Trunk · çoklu VLAN</option></select></label><label class="net-link-access-field" '+(mode==='access'?'':'hidden')+'>'+esc(d.name)+' · VLAN ID<input type="number" min="1" max="4094" step="1" data-link-field="'+side+'Vlan" value="'+esc(l[side+'Vlan']||d.vlanId||'10')+'"></label><label class="net-link-trunk-field" '+(mode==='trunk'?'':'hidden')+'>'+esc(d.name)+' · İzin verilen VLAN ID’leri<input type="text" data-link-field="'+side+'AllowedVlans" value="'+esc(l[side+'AllowedVlans']||'1,10')+'" placeholder="1,10,20"></label>'};
+ const vlanField=(side,d)=>{if(d.kind!=='switch')return '';const mode=l[side+'Mode']||'access';return '<label>'+esc(d.name)+' · Port VLAN modu<select data-link-field="'+side+'Mode"><option value="access" '+(mode==='access'?'selected':'')+'>Access · tek VLAN</option><option value="trunk" '+(mode==='trunk'?'selected':'')+'>Trunk · çoklu VLAN</option></select></label><label class="net-link-access-field" '+(mode==='access'?'':'hidden')+'>'+esc(d.name)+' · VLAN ID<input type="number" min="1" max="4094" step="1" data-link-field="'+side+'Vlan" value="'+esc(l[side+'Vlan']||d.vlanId||'10')+'"></label><label class="net-link-trunk-field" '+(mode==='trunk'?'':'hidden')+'>'+esc(d.name)+' · İzin verilen VLAN ID’leri<input type="text" data-link-field="'+side+'AllowedVlans" value="'+esc(l[side+'AllowedVlans']||'1,10')+'" placeholder="1,10,20"></label><label class="net-link-trunk-field" '+(mode==='trunk'?'':'hidden')+'>'+esc(d.name)+' · Native VLAN (etiketsiz)<input type="number" min="1" max="4094" data-link-field="'+side+'NativeVlan" value="'+esc(l[side+'NativeVlan']||'1')+'"></label>'};
  props.innerHTML='<div class="net-props-head"><div><small>AĞ BAĞLANTISI · '+Layout.label(l,selectedLink)+'</small><b>'+esc(a.name)+' ↔ '+esc(b.name)+'</b></div><button type="button" data-net-close aria-label="Bağlantı panelini kapat">×</button></div><p class="net-link-help">Kablo uçlarındaki portları seç. Switch portunda Access VLAN’ı veya Trunk izin listesini ayarla.</p>'+portField('a',a)+vlanField('a',a)+portField('b',b)+vlanField('b',b)+'<p class="net-link-help">Port adları ve VLAN modu çizimde bağlantının yanında görünür.</p>';
  props.querySelectorAll('[data-link-field]').forEach(el=>el.addEventListener('change',()=>{const before=historySnapshot();l[el.dataset.linkField]=el.value;pushUndo(before);render()}));
  page.classList.remove('dialog-open','device-dialog-switch','device-dialog-router','device-dialog-server','device-dialog-pc');
@@ -225,11 +225,12 @@ function renderProperties(d){
   if(tab==='management')content='<div class="device-info-grid">'+select('IPv4 yapılandırma yöntemi','managementMode',d.managementMode||'static',[['dhcp','DHCP ile otomatik'],['static','Elle / statik']])+input('Yönetim IP adresi','ip',d.ip,'192.168.1.2')+input('Alt ağ maskesi','mask',d.mask,'255.255.255.0')+input('Varsayılan ağ geçidi','gateway',d.gateway,'192.168.1.1')+'</div>';
   shell='<div class="device-console switch-console"><header class="device-console-head"><div><small>SWITCH · WEB YÖNETİMİ</small><h2>'+esc(d.name)+'</h2></div><div class="net-props-actions"><button type="button" class="net-delete" data-net-delete>Cihazı sil</button><button type="button" data-net-close aria-label="Kapat">×</button></div></header>'+nav(tabs,tab)+pane(tabs.find(x=>x[0]===tab)[1],'Switch yönetim ve anahtarlama ayarları.',content)+'<footer class="device-console-footer"><span>Generic switch yapılandırması</span><button type="button" data-net-close>Uygula</button></footer></div>';
  }else if(d.kind==='router'){
-  const tabs=[['overview','Durum'],['internet','İnternet / WAN'],['lan','Yerel ağ / LAN'],['dhcp','DHCP sunucusu'],['dns','DNS']],tab=d.settingsTab||'overview';
+  const tabs=[['overview','Durum'],['internet','İnternet / WAN'],['lan','Yerel ağ / LAN'],['vlans','VLAN yönlendirme'],['dhcp','DHCP sunucusu'],['dns','DNS']],tab=d.settingsTab||'overview';
   let content='';
   if(tab==='overview')content='<div class="router-status-cards"><div><small>İNTERNET</small><b>'+(d.wanMode==='static'?'Statik IPv4':'Otomatik IP')+'</b></div><div><small>YEREL AĞ</small><b>'+esc(d.ip)+'</b></div><div><small>DHCP</small><b>'+(d.dhcpMode==='on'?'Açık':'Kapalı')+'</b></div></div><div class="device-info-grid">'+input('Router adı','name',d.name,'Router-1')+select('Çalışma modu','routerMode',d.routerMode||'router',[['router','Router'],['ap','Erişim noktası (AP)']])+'</div>';
   if(tab==='internet')content=select('WAN bağlantı türü','wanMode',d.wanMode||'dhcp',[['dhcp','Dinamik IP (DHCP)'],['static','Statik IP'],['pppoe','PPPoE']])+input('WAN IP adresi','wanIp',d.wanIp,'10.0.0.2')+input('WAN alt ağ maskesi','wanMask',d.wanMask||'255.255.255.0','255.255.255.0')+input('Varsayılan ağ geçidi','wanGateway',d.wanGateway,'10.0.0.1');
   if(tab==='lan')content='<div class="device-info-grid">'+input('LAN IP adresi','ip',d.ip,'192.168.1.1')+input('LAN alt ağ maskesi','mask',d.mask,'255.255.255.0')+input('LAN adı','lanName',d.lanName||'Yerel Ağ','Yerel Ağ')+'</div><p class="device-hint">LAN adresi aynı zamanda yerel ağdaki varsayılan ağ geçididir.</p>';
+  if(tab==='vlans')content='<p class="device-hint">Router LAN portunu switch trunk portuna bağla. Her satıra VLAN ID, ağ geçidi IP, maske ve fiziksel LAN portunu yaz. Her VLAN için ayrı IP alt ağı kullan. Satırlardaki arayüzler etiketlidir. Etiketsiz native VLAN için router’ın LAN IP’sini kullanabilir veya trunk native VLAN’ını kullanılmayan bir VLAN’a ayarlayabilirsin.</p><label>802.1Q VLAN arayüzleri<textarea data-field="vlanInterfaces" rows="5" placeholder="10,192.168.10.1,255.255.255.0,LAN1&#10;20,192.168.20.1,255.255.255.0,LAN1">'+esc(d.vlanInterfaces||'')+'</textarea></label><p class="device-hint">Uç cihazlarda kendi VLAN arayüzünün IP adresini varsayılan ağ geçidi yap. Trunk izin listesine ilgili VLAN’ları ekle.</p>';
   if(tab==='dhcp')content=select('DHCP sunucusu','dhcpMode',d.dhcpMode||'off',[['on','Etkin'],['off','Devre dışı']])+'<div class="device-info-grid">'+input('Adres havuzu başlangıcı','dhcpStart',d.dhcpStart||'192.168.1.100','192.168.1.100')+input('Adres havuzu bitişi','dhcpEnd',d.dhcpEnd||'192.168.1.200','192.168.1.200')+input('Kiralama süresi (dakika)','leaseMinutes',d.leaseMinutes||'1440','1440')+'</div>';
   if(tab==='dns')content=select('DNS kaynağı','dnsMode',d.dnsMode||'auto',[['auto','İnternet sağlayıcısından otomatik'],['manual','Elle belirle']])+input('Birincil DNS','dns1',d.dns1||'8.8.8.8','8.8.8.8')+input('İkincil DNS','dns2',d.dns2||'1.1.1.1','1.1.1.1');
   shell='<div class="device-console router-console"><header class="device-console-head"><div><small>ROUTER · AĞ YÖNETİMİ</small><h2>'+esc(d.name)+'</h2></div><div class="net-props-actions"><button type="button" class="net-delete" data-net-delete>Cihazı sil</button><button type="button" data-net-close aria-label="Kapat">×</button></div></header>'+nav(tabs,tab)+pane(tabs.find(x=>x[0]===tab)[1],'İnternet bağlantısı ve yerel ağ ayarları.',content)+'<footer class="device-console-footer"><span>Router yapılandırması</span><button type="button" data-net-close>Kaydet</button></footer></div>';
@@ -342,6 +343,7 @@ function check(){
    const ports=Number(d.ports);if(!Number.isInteger(ports)||ports<4||ports>48)errors.push(d.name+': switch port sayısı 4–48 arasında olmalı.');
    const vlan=Number(d.vlanId);if(!Number.isInteger(vlan)||vlan<1||vlan>4094)errors.push(d.name+': VLAN ID 1–4094 arasında olmalı.');
   }
+  if(d.kind==='router')errors.push(...parseRouterVlans(d).errors.map(e=>d.name+': '+e));
   if(d.kind==='router'&&d.dhcpMode==='on'){
    if(!validIp(d.dhcpStart)||!validIp(d.dhcpEnd))errors.push(d.name+': DHCP havuzunun başlangıç ve bitiş adreslerini gir.');
    else if(!validIp(d.ip)||!validMask(d.mask)||!sameSubnet(d.ip,d.dhcpStart,d.mask)||!sameSubnet(d.ip,d.dhcpEnd,d.mask))errors.push(d.name+': DHCP havuzu router LAN alt ağıyla uyuşmuyor.');
@@ -363,6 +365,7 @@ function check(){
     const mode=l[side+'Mode']||'access';if(mode!=='access'&&mode!=='trunk'){errors.push(d.name+' '+port+': VLAN modu geçersiz.');continue}
     const set=mode==='trunk'?parseVlanSet(l[side+'AllowedVlans']):{values:[Number(l[side+'Vlan'])],valid:Number.isInteger(Number(l[side+'Vlan']))&&Number(l[side+'Vlan'])>=1&&Number(l[side+'Vlan'])<=4094};
     if(!set.valid)errors.push(d.name+' '+port+': '+(mode==='trunk'?'izin verilen VLAN listesi geçersiz; 1–4094 arasında benzersiz numaralar gir.':'VLAN ID 1–4094 arasında olmalı.'));
+    if(mode==='trunk'){const native=Number(l[side+'NativeVlan']||1);if(!Number.isInteger(native)||native<1||native>4094)errors.push(d.name+' '+port+': Native VLAN 1–4094 arasında olmalı.');}
 
    }
   }
@@ -375,29 +378,126 @@ function validIp(v){if(!/^\d{1,3}(\.\d{1,3}){3}$/.test(v||''))return false;retur
 function ipNumber(v){return v.split('.').reduce((n,p)=>((n<<8)|Number(p))>>>0,0)}
 function validMask(v){if(!validIp(v))return false;const mask=ipNumber(v);if(mask===0)return false;const inverse=(~mask)>>>0;return (inverse&(inverse+1))===0}
 function sameSubnet(a,b,mask){return (ipNumber(a)&ipNumber(mask))===(ipNumber(b)&ipNumber(mask))}
+// One router-on-a-stick interface per line: VLAN, IPv4, mask, LAN port.
+function parseRouterVlans(d){
+ const lines=String(d?.vlanInterfaces||'').split(/[\n;]+/).map(x=>x.trim()).filter(Boolean),entries=[],errors=[],seen=new Set();
+ for(const line of lines){
+  const [v,ip,mask,port,...extra]=line.split(',').map(x=>x.trim()),vlan=Number(v),key=port+':'+vlan;
+  if(extra.length||!/^\d+$/.test(v||'')||vlan<1||vlan>4094||!validIp(ip)||!validMask(mask)||!/^LAN[1-9]\d*$/.test(port||'')||!portChoices(d).includes(port)||seen.has(key)){
+   errors.push('Geçersiz veya tekrarlanan VLAN arayüzü: '+line);continue;
+  }
+  const n=ipNumber(ip),m=ipNumber(mask),host=(~m)>>>0;if(host>1&&((n&m)>>>0)===n||host>1&&((n|host)>>>0)===n){errors.push('VLAN arayüzü için geçersiz ana makine IP: '+ip);continue}
+  const overlaps=(otherIp,otherMask)=>validIp(otherIp)&&validMask(otherMask)&&(sameSubnet(ip,otherIp,mask)||sameSubnet(ip,otherIp,otherMask));
+  if(overlaps(d.ip,d.mask)||d.wanMode==='static'&&overlaps(d.wanIp,d.wanMask)||entries.some(e=>overlaps(e.ip,e.mask))){
+   errors.push('VLAN arayüzü farklı bir IP alt ağında olmalı: '+line);continue;
+  }
+  seen.add(key);entries.push({vlan,ip,mask,physical:port});
+ }
+ return {entries,errors};
+}
 // Read-only IPv4 diagnostic model. No host network access or project mutation.
 function networkPing(devices,links,sourceId,target){
  const by=new Map(devices.map(d=>[d.id,d])),fail=reason=>({ok:false,reason,path:[]});
  const bridge=d=>['switch','ap','phone'].includes(d.kind)||d.kind==='router'&&d.routerMode==='ap';
  const routing=d=>d.kind==='router'&&d.routerMode!=='ap'||d.kind==='firewall';
- const active=d=>d.kind!=='server'||d.serverStatus!=='off';
- const interfaces=d=>{if(!d||d.kind==='patch'||!active(d))return [];const a=[];if(!(d.kind==='pc'&&d.ipMode&&d.ipMode!=='static')&&!(d.kind==='switch'&&d.managementMode==='dhcp')&&validIp(d.ip)&&validMask(d.mask))a.push({d,ip:d.ip,mask:d.mask,port:'LAN',gateway:d.gateway});if(routing(d)&&d.wanMode==='static'&&validIp(d.wanIp)&&validMask(d.wanMask))a.push({d,ip:d.wanIp,mask:d.wanMask,port:'WAN',gateway:d.wanGateway});return a};
- const all=devices.flatMap(interfaces),src=interfaces(by.get(sourceId))[0];if(!src)return fail('Kaynak cihazın etkin statik IPv4 adresi yok.');
- if(!validIp(target))return fail('Geçerli bir IPv4 adresi girin.');const matches=all.filter(i=>ipNumber(i.ip)===ipNumber(target));if(matches.length!==1)return fail(matches.length?'Hedef IP çakışması.':'Hedef IP bu projede bulunamadı.');const dst=matches[0];if(all.filter(i=>ipNumber(i.ip)===ipNumber(src.ip)).length!==1)return fail('Kaynak IP çakışması.');
- const edges=new Map(devices.map(d=>[d.id,[]]));for(const l of links){if(!by.has(l.a)||!by.has(l.b))continue;edges.get(l.a).push([l,'a','b']);edges.get(l.b).push([l,'b','a'])}
- const portOK=(i,p)=>!routing(i.d)|| (i.port==='WAN'?p==='WAN':p!=='WAN');
- const tag=(d,l,s,v,send)=>{if(d.kind!=='switch')return v;const e=linkVlanEndpoint(l,s,d);if(!e?.valid)return undefined;if(e.mode==='access')return send?(v===e.values[0]?null:undefined):(v===null?e.values[0]:undefined);return v!==null&&e.values.includes(v)?v:undefined};
- const management=i=>i.d.kind==='switch'?Number(i.d.managementVlan||1):null;
- function layer2(a,b){if(a.d.id===b.d.id)return a.port===b.port?[a.d.name]:null;const q=[{d:a.d,v:management(a),path:[a.d.name],incoming:null}],seen=new Set();while(q.length){const s=q.shift(),key=JSON.stringify([s.d.id,s.v,s.incoming]);if(seen.has(key))continue;seen.add(key);for(const [l,x,y] of edges.get(s.d.id)||[]){const p=l[x+'Port'],other=by.get(l[y]);if(!active(other)||s.incoming===l)continue;if(s.d.id===a.d.id&&!portOK(a,p))continue;const out=tag(s.d,l,x,s.v,true);if(out===undefined)continue;const v=tag(other,l,y,out,false);if(v===undefined)continue;const path=[...s.path,other.name];if(other.id===b.d.id&&portOK(b,l[y+'Port'])&&v===management(b))return path;if(bridge(other))q.push({d:other,v,path,incoming:l});}}
- return null;}
- function route(a,b,visited=new Set()){const key=a.d.id+':'+a.port;if(visited.has(key))return null;visited=new Set(visited).add(key);if(a.d.id===b.d.id)return [a.d.name];if(sameSubnet(a.ip,b.ip,a.mask)){const p=layer2(a,b);if(p)return p;}if(routing(a.d)){if(a.d.kind==='firewall'&&a.d.defaultPolicy!=='İzin ver')return null;for(const i of interfaces(a.d)){if(i.port===a.port)continue;if(sameSubnet(i.ip,b.ip,i.mask)){const p=layer2(i,b);if(p)return p;}const p=via(i,b,visited);if(p)return p;}}return via(a,b,visited);}
- function via(a,b,visited){if(!validIp(a.gateway)||!sameSubnet(a.ip,a.gateway,a.mask))return null;const candidates=all.filter(i=>i.ip===a.gateway&&routing(i.d)&&i.d.id!==a.d.id);if(candidates.length!==1)return null;const g=candidates[0],p=layer2(a,g);if(!p)return null;const rest=route(g,b,visited);return rest?[...p,...rest.slice(1)]:null;}
- const forward=route(src,dst),back=route(dst,src);return forward&&back?{ok:true,path:forward,reason:'IPv4 gidiş ve dönüş yolu mevcut.'}:fail('Erişim yok: kablo, VLAN, IP maskesi, gateway veya dönüş yolunu kontrol edin.');
+ const active=d=>!!d&&(d.kind!=='server'||d.serverStatus!=='off');
+ function interfaces(d){
+  if(!d||d.kind==='patch'||!active(d))return [];
+  const list=[];
+  if(!(d.kind==='pc'&&d.ipMode&&d.ipMode!=='static')&&!(d.kind==='switch'&&d.managementMode==='dhcp')&&validIp(d.ip)&&validMask(d.mask))
+   list.push({d,ip:d.ip,mask:d.mask,port:'LAN',gateway:d.gateway,vlan:null});
+  if(routing(d)&&d.wanMode==='static'&&validIp(d.wanIp)&&validMask(d.wanMask))
+   list.push({d,ip:d.wanIp,mask:d.wanMask,port:'WAN',gateway:d.wanGateway,vlan:null});
+  if(d.kind==='router'&&routing(d))for(const v of parseRouterVlans(d).entries)
+   list.push({d,ip:v.ip,mask:v.mask,port:v.physical+'.'+v.vlan,physical:v.physical,vlan:v.vlan});
+  return list;
+ }
+ const all=devices.flatMap(interfaces),src=interfaces(by.get(sourceId))[0];
+ if(!src)return fail('Kaynak cihazın etkin statik IPv4 adresi yok.');
+ if(!validIp(target))return fail('Geçerli bir IPv4 adresi girin.');
+ const matches=all.filter(i=>ipNumber(i.ip)===ipNumber(target));
+ if(matches.length!==1)return fail(matches.length?'Hedef IP çakışması.':'Hedef IP bu projede bulunamadı.');
+ const dst=matches[0];if(all.filter(i=>ipNumber(i.ip)===ipNumber(src.ip)).length!==1)return fail('Kaynak IP çakışması.');
+ const edges=new Map(devices.map(d=>[d.id,[]]));
+ for(const l of links){if(!by.has(l.a)||!by.has(l.b))continue;edges.get(l.a).push([l,'a','b']);edges.get(l.b).push([l,'b','a'])}
+ const portOK=(i,p)=>!routing(i.d)||(i.physical?p===i.physical:i.port==='WAN'?p==='WAN':!!p&&p!=='WAN');
+ const management=i=>i.d.kind==='switch'?Number(i.d.managementVlan||1):i.vlan;
+ function encode(d,l,side,v){
+  if(d.kind!=='switch')return v;
+  const e=linkVlanEndpoint(l,side,d);if(!e?.valid)return undefined;
+  if(e.mode==='access')return v===e.values[0]?null:undefined;
+  if(!e.values.includes(v))return undefined;
+  return v===Number(l[side+'NativeVlan']||1)?null:v;
+ }
+ function decode(d,l,side,wire){
+  if(d.kind!=='switch')return wire;
+  const e=linkVlanEndpoint(l,side,d);if(!e?.valid)return undefined;
+  if(e.mode==='access')return wire===null?e.values[0]:undefined;
+  const v=wire===null?Number(l[side+'NativeVlan']||1):wire;
+  return e.values.includes(v)?v:undefined;
+ }
+ function layer2(a,b){
+  if(a.d.id===b.d.id)return a.port===b.port?[a.d.name]:null;
+  const q=[{d:a.d,v:management(a),path:[a.d.name],incoming:null}],seen=new Set();
+  while(q.length){
+   const s=q.shift(),key=JSON.stringify([s.d.id,s.v,s.incoming?links.indexOf(s.incoming):-1]);if(seen.has(key))continue;seen.add(key);
+   for(const [l,x,y] of edges.get(s.d.id)||[]){
+    const other=by.get(l[y]);if(!active(other)||s.incoming===l||s.d.id===a.d.id&&!portOK(a,l[x+'Port']))continue;
+    const wire=encode(s.d,l,x,s.v);if(wire===undefined)continue;
+    const v=decode(other,l,y,wire);if(v===undefined)continue;
+    const path=[...s.path,other.name];
+    if(other.id===b.d.id&&portOK(b,l[y+'Port'])&&v===management(b))return path;
+    if(bridge(other))q.push({d:other,v,path,incoming:l});
+   }
+  }
+  return null;
+ }
+ function via(a,b,visited){
+  if(!validIp(a.gateway)||!sameSubnet(a.ip,a.gateway,a.mask))return null;
+  const candidates=all.filter(i=>i.ip===a.gateway&&routing(i.d)&&i.d.id!==a.d.id);
+  if(candidates.length!==1)return null;
+  const g=candidates[0],p=layer2(a,g);if(!p)return null;
+  const rest=route(g,b,visited);return rest?[...p,...rest.slice(1)]:null;
+ }
+ function route(a,b,visited=new Set()){
+  const key=a.d.id+':'+a.port;if(visited.has(key))return null;
+  visited=new Set(visited).add(key);if(a.d.id===b.d.id)return [a.d.name];
+  if(routing(a.d)){
+   if(a.d.kind==='firewall'&&a.d.defaultPolicy!=='İzin ver')return null;
+   const connected=interfaces(a.d).filter(i=>sameSubnet(i.ip,b.ip,i.mask)).sort((x,y)=>ipNumber(y.mask)-ipNumber(x.mask));
+   if(connected.length)return layer2(connected[0],b);
+   for(const i of interfaces(a.d)){const p=via(i,b,visited);if(p)return p}
+   return null;
+  }
+  if(sameSubnet(a.ip,b.ip,a.mask))return layer2(a,b);
+  return via(a,b,visited);
+ }
+ const forward=route(src,dst),back=route(dst,src);
+ if(forward&&back)return {ok:true,path:forward,reason:'IPv4 gidiş ve dönüş yolu mevcut.'};
+ if(!forward&&sameSubnet(src.ip,dst.ip,src.mask))return fail('Aynı IP alt ağındaki hedefe Katman 2 yolu yok. Access/Trunk VLAN ayarlarını kontrol edin. Ayrı VLAN’lar için ayrı IP alt ağları ve router gerekir.');
+ if(!forward)return fail('Gidiş yolu yok. Kaynak ağ geçidini, VLAN izinlerini ve router arayüzlerini kontrol edin.');
+ return fail('Dönüş yolu yok. Hedefin ağ geçidini ve yönlendirmeyi kontrol edin.');
+}
+async function runSimulatedPing({target,probe,write,delay=ms=>new Promise(resolve=>setTimeout(resolve,ms)),cancelled=()=>false}){
+ let sent=0,received=0,lastFailure='';
+ write('Pinging '+target+' with 32 bytes of data:\n');
+ for(let i=0;i<4&&!cancelled();i++){
+  const initial=probe(),rtt=[28,34,26,31][i];
+  await delay(initial.ok?rtt:1000);
+  if(cancelled())break;
+  const result=probe();sent++;
+  if(initial.ok&&result.ok){received++;write('Reply from '+target+': bytes=32 time='+rtt+'ms TTL=64 (simülasyon)\n')}
+  else {lastFailure=result.reason||initial.reason||'';write('Request timed out.\n')}
+  if(i<3&&!cancelled()&&initial.ok)await delay(1000-rtt);
+ }
+ if(cancelled())return;
+ write('\nPing statistics for '+target+': Sent='+sent+' Received='+received+' Lost='+(sent-received)+'\n');
+ if(lastFailure)write('Tanı: '+lastFailure+'\n');
 }
 const terminals=new Map();let terminalZ=0;
 function closeTerminals(){for(const el of terminals.values())el.remove();terminals.clear()}
-function openTerminal(d){if(d.kind==='patch')return;const existing=terminals.get(d.id);if(existing){existing.style.zIndex=String(200+ ++terminalZ);existing.querySelector('input').focus();return}const el=root.createElement('section');el.className='net-terminal';el.setAttribute('aria-label',d.name+' terminal');el.style.left=Math.min(24+terminals.size*28,Math.max(8,innerWidth-480))+'px';el.style.top=Math.min(100+terminals.size*32,Math.max(8,innerHeight-330))+'px';el.style.zIndex=String(200+ ++terminalZ);el.innerHTML='<header><b></b><button type="button" aria-label="Terminali kapat">×</button></header><pre role="log" aria-live="polite"></pre><form><span>&gt;</span><input type="text" aria-label="Terminal komutu" autocomplete="off" spellcheck="false" placeholder="ping 192.168.1.1"><button type="submit">Gönder</button></form>';el.querySelector('b').textContent=d.name+' · IPv4 simülasyon terminali';const log=el.querySelector('pre'),input=el.querySelector('input');log.textContent='DTS ağ simülasyonu — gerçek ağ trafiği gönderilmez.\nhelp: komut listesi\n';el.querySelector('header button').onclick=()=>{el.remove();terminals.delete(d.id)};el.addEventListener('pointerdown',()=>el.style.zIndex=String(200+ ++terminalZ));const head=el.querySelector('header');head.addEventListener('pointerdown',e=>{if(e.button!==0||e.target.closest('button'))return;const r=el.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;head.setPointerCapture(e.pointerId);head.onpointermove=m=>{el.style.left=Math.max(0,Math.min(innerWidth-el.offsetWidth,m.clientX-x))+'px';el.style.top=Math.max(0,Math.min(innerHeight-40,m.clientY-y))+'px'};head.onpointerup=head.onpointercancel=()=>{head.onpointermove=null}});
- el.querySelector('form').onsubmit=e=>{e.preventDefault();e.stopPropagation();const cmd=input.value.trim();input.value='';if(!cmd)return;const current=devices.find(x=>x.id===d.id);if(!current){el.remove();terminals.delete(d.id);return}const [verb,...args]=cmd.toLowerCase().split(/\s+/);let result='';if(verb==='cls'||verb==='clear'){log.textContent='';return}if(verb==='help')result='ping <IPv4> | ipconfig [/all] | show interfaces | show vlan brief | cls | help';else if(verb==='ping'&&args.length===1){const r=networkPing(devices,links,d.id,args[0]);result=r.ok?Array(4).fill('Reply from '+args[0]+': bytes=32 (simülasyon)').join('\n')+'\nSent=4 Received=4 Lost=0\nYol: '+r.path.join(' → '):r.reason+'\nSent=4 Received=0 Lost=4';}else if(verb==='ipconfig')result='IPv4: '+(current.ip||'—')+'\nMask: '+(current.mask||'—')+'\nGateway: '+(current.gateway||'—')+'\nIP modu: '+(current.ipMode||'static')+(current.wanIp?'\nWAN: '+current.wanIp+' / '+current.wanMask:'');else if(verb==='show'&&args.join(' ')==='interfaces')result=portChoices(current).map(p=>p+'  '+(links.some(l=>l.a===d.id&&l.aPort===p||l.b===d.id&&l.bPort===p)?'connected':'not connected')).join('\n');else if(verb==='show'&&args.join(' ')==='vlan brief'&&current.kind==='switch')result=links.flatMap(l=>['a','b'].filter(s=>l[s]===d.id).map(s=>linkEndpointLabel(l,s,current))).join('\n')||'Bağlı port yok.';else result='Komut desteklenmiyor. help yazın.';log.textContent=(log.textContent+'\n'+current.name+'> '+cmd+'\n'+result+'\n').slice(-24000);log.scrollTop=log.scrollHeight};page.append(el);terminals.set(d.id,el);input.focus();}
+function openTerminal(d){if(d.kind==='patch')return;const existing=terminals.get(d.id);if(existing){existing.style.zIndex=String(200+ ++terminalZ);existing.querySelector('input').focus();return}const el=root.createElement('section');el.className='net-terminal';el.setAttribute('aria-label',d.name+' terminal');el.style.left=Math.min(24+terminals.size*28,Math.max(8,innerWidth-480))+'px';el.style.top=Math.min(100+terminals.size*32,Math.max(8,innerHeight-330))+'px';el.style.zIndex=String(200+ ++terminalZ);el.innerHTML='<header><b></b><button type="button" aria-label="Terminali kapat">×</button></header><pre role="log" aria-live="polite"></pre><form><span>&gt;</span><input type="text" aria-label="Terminal komutu" autocomplete="off" spellcheck="false" placeholder="ping 192.168.1.1"><button type="submit">Gönder</button></form>';el.querySelector('b').textContent=d.name+' · IPv4 simülasyon terminali';const log=el.querySelector('pre'),input=el.querySelector('input');let pingToken=0,pingRunning=false;const write=t=>{log.textContent=(log.textContent+t).slice(-24000);log.scrollTop=log.scrollHeight};el.addEventListener('keydown',e=>{if(e.ctrlKey&&e.key.toLowerCase()==='c'&&pingRunning){e.preventDefault();pingToken++;pingRunning=false;write('^C\n')}});log.textContent='DTS ağ simülasyonu — gerçek ağ trafiği gönderilmez.\nhelp: komut listesi\n';el.querySelector('header button').onclick=()=>{el.remove();terminals.delete(d.id)};el.addEventListener('pointerdown',()=>el.style.zIndex=String(200+ ++terminalZ));const head=el.querySelector('header');head.addEventListener('pointerdown',e=>{if(e.button!==0||e.target.closest('button'))return;const r=el.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;head.setPointerCapture(e.pointerId);head.onpointermove=m=>{el.style.left=Math.max(0,Math.min(innerWidth-el.offsetWidth,m.clientX-x))+'px';el.style.top=Math.max(0,Math.min(innerHeight-40,m.clientY-y))+'px'};head.onpointerup=head.onpointercancel=()=>{head.onpointermove=null}});
+ el.querySelector('form').onsubmit=e=>{e.preventDefault();e.stopPropagation();const cmd=input.value.trim();input.value='';if(!cmd)return;if(pingRunning){write('Ping sürüyor. Durdurmak için Ctrl+C kullanın.\n');return}const current=devices.find(x=>x.id===d.id);if(!current){el.remove();terminals.delete(d.id);return}const [verb,...args]=cmd.toLowerCase().split(/\s+/);if(verb==='ping'&&args.length===1){write('\n'+current.name+'> '+cmd+'\n');const token=++pingToken;pingRunning=true;runSimulatedPing({target:args[0],probe:()=>networkPing(devices,links,d.id,args[0]),write,cancelled:()=>token!==pingToken||!el.isConnected}).finally(()=>{if(token===pingToken)pingRunning=false});return}let result='';if(verb==='cls'||verb==='clear'){log.textContent='';return}if(verb==='help')result='ping <IPv4> | ipconfig [/all] | show interfaces | show vlan brief | cls | help';else if(verb==='ipconfig')result='IPv4: '+(current.ip||'—')+'\nMask: '+(current.mask||'—')+'\nGateway: '+(current.gateway||'—')+'\nIP modu: '+(current.ipMode||'static')+(current.wanIp?'\nWAN: '+current.wanIp+' / '+current.wanMask:'');else if(verb==='show'&&args.join(' ')==='interfaces')result=portChoices(current).map(p=>p+'  '+(links.some(l=>l.a===d.id&&l.aPort===p||l.b===d.id&&l.bPort===p)?'connected':'not connected')).join('\n');else if(verb==='show'&&args.join(' ')==='vlan brief'&&current.kind==='switch')result=links.flatMap(l=>['a','b'].filter(s=>l[s]===d.id).map(s=>linkEndpointLabel(l,s,current))).join('\n')||'Bağlı port yok.';else result='Komut desteklenmiyor. help yazın.';log.textContent=(log.textContent+'\n'+current.name+'> '+cmd+'\n'+result+'\n').slice(-24000);log.scrollTop=log.scrollHeight};page.append(el);terminals.set(d.id,el);input.focus();}
 
 function example(sample='small-office'){closeTerminals();
  const before=historySnapshot();historyMuted=true;

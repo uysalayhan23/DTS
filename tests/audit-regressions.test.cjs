@@ -80,6 +80,6 @@ test('index HTML has no literal newline text and points at the fresh fix scripts
     assert.match(html,new RegExp(file+'\\.js\\?rev=20261221-dts-audit-fix1'));
   assert.match(html,/panel-wiring\.js\?rev=20261229-wire-layout1/);
   for(const file of ['app','panel-editor','wire-layout']) assert.match(html,new RegExp(file+'\\.js\\?rev=20261229-wire-layout1'));
-  assert.match(html,/network-workshop\.js\?rev=20261229-terminal-contrast1/);
+  assert.match(html,/network-workshop\.js\?rev=20261229-vlan-ping1/);
   assert.match(html,/studio\.js\?rev=20261222-startup-diagnostic2/);
 });
