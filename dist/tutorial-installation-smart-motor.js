@@ -1273,5 +1273,24 @@ for(const card of [
  l.practiceGuide={...l.practiceGuide,steps:l.beginnerSteps.slice(),observations:['0 sanal uyarı: AO 1 V, ADC yaklaşık 205.','100 sanal uyarı: AO 4 V, ADC yaklaşık 818.','Kopuk AO veya ortak dönüş geçerli ölçüm değildir.'],canonicalGraphUnchanged:false,physicalTestAccepted:false,pedagogicalAcceptance:false};
  l.pedagogyReview={...l.pedagogyReview,physicalAcceptance:false,windowsVisualAcceptance:false};l.meb={...l.meb,appLearningGoal:l.learningGoal};
 }
+{
+ const l=L.byId['sensor-analog-apps-outline-136'],source=L.byId['sensor-analog-apps-outline-139'];
+ if(!l||l.kind!=='quiz'||!l.project.referenceOnly||l.project.wires.length||!source||source.project.wires.length!==5)throw Error('Alev dersi tabanı değişti');
+ const p=JSON.parse(JSON.stringify(source.project));p.projectId='tutorial-session-source-sensor-analog-apps-outline-136';p.name='Öğretici · Sanal alev algılama';p.tutorialLesson.id=l.id;p.tutorialLesson.level=136;
+ const sensor=p.components.find(c=>c.id==='co');sensor.id='flame';sensor.typeId='arduino-flame';sensor.label='KY-026 · sanal alev';delete sensor.coVirtualPpm;sensor.flamePresent=false;sensor.tutorialFlameModel='joy-it-inverted-v1';
+ for(const w of p.wires){w.id=w.id.replace('co139','flame136');for(const e of [w.from,w.to])if(e.c==='co'){e.c='flame';if(e.p==='V0')e.p='AO'}w.tutorialHint=w.from.c+'/'+w.from.p+' → '+w.to.c+'/'+w.to.p}
+ p.wires[4].tutorialWhy='AO analog sinyali UNO A0 girişine ulaşır.';
+ p.wires.push({id:'flame136-6',from:{c:'flame',p:'DO'},to:{c:'board',p:'D2'},role:'SIGNAL',color:'#43a047',size:'1.5',points:[],tutorialHint:'flame/DO → board/D2',tutorialWhy:'Dijital eşik bilgisini UNO D2 girişine taşır.'});
+ p.components.find(c=>c.id==='board').arduinoSketch='void setup(){Serial.begin(9600);pinMode(2,INPUT);} void loop(){Serial.print(analogRead(A0));Serial.print(" ");Serial.println(digitalRead(2));delay(100);}';
+ l.kind='wiring';l.project=p;l.steps=p.wires.map(w=>({from:{...w.from},to:{...w.to},hint:w.tutorialHint,why:w.tutorialWhy,color:w.color,role:w.role,size:w.size}));l.powerSteps=['Sanal 5 V besleme ve ortak dönüşü kontrol et.'];
+ l.materials=[{componentId:'ps',typeId:'arduino-bench-supply',label:'Sanal 5 V kaynak',why:'UNO ve sensör beslemesi.'},{componentId:'board',typeId:'arduino-uno',label:'Arduino UNO',why:'AO ve DO bilgilerini okur.'},{componentId:'flame',typeId:'arduino-flame',label:'KY-026 · sanal alev',why:'Temsili ışınım değişimini algılar.'}];
+ l.summary=l.learningGoal='Sanal alev algılama, analog değer ve dijital eşik çıkışını karşılaştır.';
+ l.explanation='Sanal 5 V kaynak UNO ve KY-026 örneğini besler. VCC ve GND ortak besleme, AO UNO A0 analog girişi, DO ise D2 dijital girişidir. Eğitim modelinde alev yokken ADC 900 ve DO 0, alev varken ADC 80 ve DO 1 kullanılır; bu değerler gerçek ışınım ölçümü veya üretici kalibrasyonu değildir. Gerçek alev sensörünü güneş veya başka ışık kaynakları yanıltabilir. Bu simülasyon yangın güvenlik alarmı değildir.';
+ l.beginnerSteps=['Tahmin et: sanal alev açılınca AO ve DO nasıl değişir?','Kanıt topla: sensördeki sanal alevi aç ve kapat; UNO değerlerini karşılaştır. AO, DO ve GND bağlantılarını ayrı kesince sonucu gözle.','Neden-sonuç kur: AO analog bilgidir, DO örnek eşik bilgisidir; her ikisi geçerli besleme ve bağlantı ister.','Öz değerlendirme: Sanal eşik veya sayısal değer gerçek alev şiddetini ve yangın güvenliğini kanıtlar mı?'];
+ l.quiz={question:'Sanal alev durumunda modelde hangi değer beklenir?',options:['ADC 80 ve DO 1.','Her zaman ADC 1023 ve DO 0.','Gerçek yangın güvenliği garantisi.'],answer:0,why:'Bunlar yalnız bu eğitim modeli için tanımlı temsili değerlerdir.'};
+ l.safety='Yalnız sanal inceleme. Gerçek alevle deney yapma; yangın güvenliği için uygun sertifikalı sistem ve yetkili uzman gerekir.';
+ l.practiceGuide={...l.practiceGuide,steps:l.beginnerSteps.slice(),observations:['Alev yok: ADC 900, DO 0.','Alev var: ADC 80, DO 1.','Besleme, AO veya DO kopukken ölçüm geçersiz.'],method:'virtual-circuit-check',canonicalGraphUnchanged:false,physicalTestAccepted:false,pedagogicalAcceptance:false};
+ l.pedagogyReview={...l.pedagogyReview,physicalAcceptance:false,windowsVisualAcceptance:false};l.meb={...l.meb,appLearningGoal:l.learningGoal};
+}
 L._smartMotorReference=true;
 })(typeof window==='undefined'?globalThis:window);
