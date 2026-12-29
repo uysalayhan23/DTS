@@ -88,3 +88,13 @@ test('geçiş her iki bağlantı yönünde aynı uçları ve kablo rengini korur
   assert.match(art,/panel-door-loom/);assert.match(art,/stroke="#1565c0"/);
   assert.equal(w.from.c,'a');assert.equal(w.to.c,'c');
 });
+test('geçiş işareti kablo rengini gösterir ve sürükleme alanlarını engellemez',()=>{
+ const {p,byId}=fixture();W.normalize(p,byId);const wire=p.wires[1],before=JSON.stringify(p);
+ for(const view of ['plate','door']){
+  const svg=W.render(p,byId,P.fit(p,900,700,view),{matrix:P.matrix,project:P.project},new Set([wire.id]),null,view);
+  assert.match(svg,/class="panel-wire-continuation" data-continuation-wire="cross-wire" pointer-events="none"/);
+  assert.match(svg,/<circle[^>]+fill="#1565c0"/);
+  assert.match(svg,/panel-wire-hit/);
+ }
+ assert.equal(JSON.stringify(p),before);
+});
