@@ -1230,5 +1230,22 @@ for(const card of [
   l.pedagogyReview={...l.pedagogyReview,physicalAcceptance:false,windowsVisualAcceptance:false};
  }
 }
+{
+ const entries=[
+ [140,'Dijital hava basıncı sensörü, basınç etkisini algılayıp uygun elektronik devreyle sayısal veriye dönüştürür. Ölçüm birimi hPa veya Pa olabilir; 1 hPa = 100 Pa. Mutlak ve bağıl basınç aynı kavram değildir. Gösterilen endüktif, kapasitif ve optik sensörler karşılaştırma örnekleridir; kartta dijital basınç sensörü modeli, bağlı devre veya canlı basınç ölçümü yoktur. Gerçek cihazın beslemesi ve veri uçları ürün belgesinden doğrulanır.','1013 hPa kaç Pa eder?','101300 Pa.'],
+ [141,'Mekanik, termal ve elektriksel sensörler farklı fiziksel büyüklükleri inceler. Örneğin NTC sıcaklık arttığında genellikle direnci azalan bir elemandır. Direnç bilgisini okumak uygun ölçüm düzeni gerektirir. Bu bağlantısız karttaki optik eleman, NTC veya canlı sıcaklık ölçümü değildir.','NTC ısındığında direnci genellikle ne yapar?','Azalır.'],
+ [142,'Manyetik, optik ve kimyasal algılamada fiziksel etki farklıdır. Hall sensörü manyetik alanı, optik sensör ışığı, uygun kimyasal sensör ise belirli maddelerle etkileşimi değerlendirebilir. Besleme ve çıkış türü gerçek ürüne bağlıdır. Bu bağlantısız kartta yalnız optik örnek bulunur; manyetik alan veya gaz ölçümü yapılmaz.','Manyetik alan algılamasına hangi örnek uygundur?','Hall sensörü.'],
+ [143,'LDR üzerine düşen ışık arttığında direnci genellikle azalır. LDR kendi başına besleme üretmez. Direnç değişimini gerilime çevirmek için uygun besleme ve gerilim bölücü kullanılabilir; voltmetre ölçülecek iki nokta arasına paralel bağlanır. Bu kart bağlantısız GL5528 referansıdır; canlı direnç veya gerilim ölçümü yoktur.','Işık artarsa LDR direnci genellikle ne yapar?','Azalır.']
+ ];
+ for(const [n,body,question,answer] of entries){
+  const l=L.byId['sensor-analog-apps-outline-'+n];
+  if(!l||l.kind!=='quiz'||!l.project?.referenceOnly||l.project.wires.length)throw Error('Sensör referans kartı değişti: '+n);
+  l.explanation=body;
+  l.beginnerSteps=['Tahmin et: '+question,'Kanıt topla: karttaki malzemeleri ve kablo bulunup bulunmadığını incele; açıklamadaki örnek ile gerçek ölçümü ayır.','Neden-sonuç kur: fiziksel etki ile sensörün elektriksel bilgisini kendi cümlenle açıkla.','Öz değerlendirme: Bu kartta canlı ölçüm yapıldı mı? Gerçek cihazın özelliklerini nereden doğrularsın?'];
+  l.quiz={question,options:[answer,'Her koşulda doğrudan güvenlik kararı verir.','Cihazın özelliklerini doğrulamaya gerek yoktur.'],answer:0,why:body};
+  l.practiceGuide={...l.practiceGuide,steps:l.beginnerSteps.slice(),physicalTestAccepted:false,pedagogicalAcceptance:false};
+  l.pedagogyReview={...l.pedagogyReview,physicalAcceptance:false,windowsVisualAcceptance:false};
+ }
+}
 L._smartMotorReference=true;
 })(typeof window==='undefined'?globalThis:window);
